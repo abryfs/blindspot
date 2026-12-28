@@ -64,7 +64,7 @@ Possible fix. Public commit history, with the protocol committed before the firs
 
 Nine holes, and the method found them by asking one question over and over. What here is claimed by exactly one source, with nothing able to contradict it.
 
-Seven of the nine close the same way, by writing an artefact down at the time instead of trusting the process afterwards. That is the same answer this project gives a lab, which is either a good sign or a sign that the method only knows one trick. Worth saying out loud either way.
+Seven of the nine close the same way, by recording an artefact at the time rather than trusting the process afterwards. That is also the answer this project gives a lab. Either the constraint is general, or the method has one move and applies it everywhere. The test would be whether it produces a different class of fix on a setup unlike this one.
 
 Number 5 does not close that way. It needs a genuinely independent second source, and that one is hard. That is the honest state of it.
 
