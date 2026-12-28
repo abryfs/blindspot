@@ -1,0 +1,37 @@
+# What a blind spot looks like
+
+Start here if the idea sounds abstract. None of these are exotic and most people have met one.
+
+## Away from the lab
+
+**The smoke alarm with a dead battery.** It never reports that it failed to detect anything. Silence means the same thing whether the air is clean or the alarm is dead.
+
+**The backup that runs every night and has never been restored.** The log says it ran. Nothing says it would work.
+
+**The thermometer in the sun.** Every reading is a real reading. Every reading is also wrong, and nothing in the data says so.
+
+Each one has the same shape. The thing that would tell you is the thing that broke.
+
+## At the bench
+
+**The incubator that reads 37.** The probe is in the right range and the wrong place.
+
+**The pipette that aspirated air.** The volume was set correctly and the setting is what gets recorded. What was actually delivered is not.
+
+**The plate read upside down.** Every number is valid. Every assignment is wrong. The file looks perfect.
+
+**The freezer logged every 15 minutes.** The door was open for 10.
+
+**The reagent that was thawed and refrozen.** The label says what it is. Nothing says what happened to it.
+
+**The centrifuge that hit the right speed with an unbalanced load.** The speed trace is clean.
+
+**The stage that counts from its own zero.** Move it by hand while a run is paused and every later coordinate is wrong by the same amount, in a way the coordinates themselves cannot reveal.
+
+**Two sensors on the same power supply.** They look like two sources. They are one.
+
+## The pattern
+
+In each case something exists that could be checked, and something else exists that is actually checked, and the two are not the same thing.
+
+The gap between them is the blind spot. It is not a failure of care. You cannot see it by being more careful, because carefulness is applied to the thing you are already watching.
