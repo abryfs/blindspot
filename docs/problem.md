@@ -51,8 +51,10 @@ Not by looking for faults. A blind spot shows none, so there is nothing to look 
 
 Every conclusion rests on a chain of claims. The needle reached the target. The dose went in. The vector was live. The readout could have seen an effect. For each claim ask one question. How do you know that happened? Then sort the answer.
 
-- **Witnessed.** Something else looked. A source that does not depend on the claim reports it, and could have reported otherwise.
-- **Self-reported.** The thing itself said so. A commanded position, a set volume, a label.
+- **Witnessed.** Something separate looked. A source that does not depend on the claim reports it, and could have reported otherwise.
+
+  The test for separate is whether it could have disagreed. A second source that shares a zero, a power supply, a batch, an operator or a model with the first would be wrong in the same way at the same time, so it cannot.
+- **Self-reported.** The thing itself said so, or something that shares its source did. A commanded position, a set volume, a label.
 - **Assumed.** Nothing said so.
 
 A blind spot is a claim in the second or third group.

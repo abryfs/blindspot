@@ -49,9 +49,11 @@ Ask of each one, how do you know?
 
 Every answer is one of three.
 
-1. Something else looked.
+1. Something separate looked.
 2. The thing itself said so.
 3. Nothing said so. It was assumed.
+
+Separate means it shares nothing with the thing it checks, so it could have disagreed. The two sensors fail that test. They look like a second look and they are the same look twice.
 
 All of the examples above gave the second or the third. That is what makes them blind spots.
 

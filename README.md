@@ -56,17 +56,19 @@ Take each thing the result depends on and ask one question.
 
 There are only three answers.
 
-1. Something else looked.
+1. Something separate looked.
 2. The thing itself said so.
 3. Nothing said so. It was assumed.
 
 The second and third are the blind spots.
 
+Separate is the word that matters. A second look only counts if it shares nothing with the first, so that it could have disagreed. Two sensors on one power supply are one look. So are two readings off the same zero, and two agents built on the same model.
+
 Try it on the rig.
 
 - The needle is at the target. **How do you know?** The controller says it moved there.
 - **How does the controller know where it started?** It counts from its own zero.
-- **Did anything else look at where the needle is?** No.
+- **Did anything separate look at where the needle is?** No.
 
 That is the blind spot from the run above. Finding it took the same question three times, and no knowledge of hand adjustments, holds or surgery.
 

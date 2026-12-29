@@ -143,10 +143,11 @@
 <p class="big">How do you know that happened?</p>
 <p>There are only three answers.</p>
 <ol class="piles">
-  <li>Something else looked.</li>
+  <li>Something separate looked.</li>
   <li>The thing itself said so.</li>
   <li>Nothing said so. It was assumed.</li>
 </ol>
+<p>Separate is the word that matters. A second look only counts if it shares nothing with the first, so that it could have disagreed. Two sensors on one power supply are one look.</p>
 <p>Pick an answer for each line.</p>
 
 <div class="card" id="steps"></div>
@@ -263,7 +264,7 @@
 "use strict";
 
 // ---------------------------------------------------------------- the toy rig
-// pile: 1 something else looked, 2 the thing itself said so, 3 nothing said so
+// pile: 1 something separate looked, 2 the thing itself said so, 3 nothing said so
 var STEPS = [
   { id: "vial", claim: "The vial holds live vector.", report: "The label on the vial.", pile: 2,
     why: "The label says what went into the vial. Nothing says what has happened to it since.", p: 0, loud: 0 },
@@ -283,7 +284,7 @@ var STEPS = [
     why: "A dead readout reads flat. So does a failed therapy.", p: 0.05, loud: 0 }
 ];
 var HIDDEN = { id: "needle", claim: "The needle was not blocked.", p: 0.03, loud: 0 };
-var PILES = ["", "Something else looked", "The thing itself said so", "Nothing said so"];
+var PILES = ["", "Something separate looked", "The thing itself said so", "Nothing said so"];
 
 // ---------------------------------------------------------------- step 1
 var picked = {};

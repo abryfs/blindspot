@@ -72,9 +72,9 @@ Added 29 Dec while checking whether the method holds up. All of these come from 
 
 The method here is one question asked of every step. How do you know that happened? That is not new either. Each of the sources read above asks it in its own terms.
 
-- Structural analysis asks whether a fault sits where there is more measurement than unknown. That is asking whether something else looked.
+- Structural analysis asks whether a fault sits where there is more measurement than unknown. That is asking whether something separate looked.
 - STPA prompts the analyst with "Controller incorrectly believes X because ...". That is asking where a belief came from.
-- Meta stopped expecting the output to report on itself and pushed known inputs through. That is supplying the something else.
+- Meta stopped expecting the output to report on itself and pushed known inputs through. That is supplying a separate source.
 
 What changes here is who asks and of what. An agent asks it, of a setup written in prose.
 
