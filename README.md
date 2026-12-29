@@ -6,7 +6,7 @@ A blind spot is something that can go wrong without producing a signal. When one
 
 The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows is an attempt to explain the problem properly and build the tool that follows from it.
 
-Early. One small blind run so far, with a mixed result. Reading a protocol found blind spots better than chance. The question did not beat the same model asked plainly. The write-up is in [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md).
+Early. There is no working tool yet and no result to rely on. One small blind run has been done. Three reviews then found its measurement too soft to conclude anything from, and a second run is being set up. The write-up and the reviews are in [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md).
 
 ## Why
 
@@ -96,7 +96,7 @@ What is missing is any of this pointed at a setup described in prose, in a loop 
 
 ## How I check the map is any good
 
-The map is written and frozen before anything else runs. A separate agent invents the faults and never sees the map. Scoring is code against a sealed answer.
+The plan is this. The map is written and frozen before anything else runs. A separate agent invents the faults and never sees the map. Scoring is code against a sealed answer.
 
 Then the same simulated worlds are run four ways on the same budget. As the setup is today, with the map's checks, with the same number of checks placed at random, and with checks placed knowing the faults. The count that matters is how many working candidates get written down as failures.
 
@@ -104,13 +104,13 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up rig that shows how the test works. Its second half reports the first real run and how that run was kept honest.
+A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up example. Its second half reports the first real run and how that run was kept honest.
 
-The first real run is in [runs/2026-12-29](runs/2026-12-29). The rules were committed before any test protocol existed, the answer keys were sealed while the model ran, and the replies were frozen before the keys were opened.
+The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
 ## What I don't know
 
-Whether the map beats a random list. That is what the test is for, and if it doesn't, that goes in the results.
+Whether the map beats a random list. The first run could not settle it. Its lists beat a random list on some protocols and not others, against an answer key that is itself in doubt.
 
 I also ran the idea on this harness and found nine holes in it. The worst is that the sealed answer comes from one source with nothing able to contradict it. They are in [docs/self-check.md](docs/self-check.md).
 
@@ -120,6 +120,6 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a page to run, with a made-up rig and the first real result
-- [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run, what held and what did not
+- [docs/demo/index.html](docs/demo/index.html), a page with a made-up example and the state of the testing
+- [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run and what three reviews found wrong with it
 - [docs/self-check.md](docs/self-check.md), the holes in this one

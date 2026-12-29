@@ -2,6 +2,8 @@
 
 The rules for this run are in [PROTOCOL.md](PROTOCOL.md) and were committed before any test protocol existed. This file was written after the answer keys were opened.
 
+**Read this first.** After this file was published, three AI reviewers were each told to attack a different part of the run. The order of events and every number held up. The measurement did not, and several sentences under "In short" are stronger than the run can support. Their findings are in [After review](#after-review) at the end. The text between here and there is left as first written. Nothing is claimed from this run.
+
 ## In short
 
 The hypothesis had two parts. One held and one did not.
@@ -63,6 +65,51 @@ Each step is a commit, in this order.
 - Four protocols is few. The spread between them is wider than the gap between the two prompts.
 - A line counts as found when its number is listed. The reason given is not checked.
 - Nothing here says that unwatched steps are where real labs lose results. That needs real incidents.
+
+## After review
+
+Added on 29 Dec 2026, after the sections above were published. Three AI reviewers, run as separate agents with no view of how the run was built, were each given the repository and one target. One recomputed every claim from the raw replies and keys. One went through the scoring code. One checked whether the run was blind and whether the keys are right. Their scripts were rerun before anything here was written.
+
+### What held
+
+- Every number above recomputes from the replies, the keys and the code. `results.json` and the tables regenerate exactly.
+- No prompt, scoring rule or line of PROTOCOL.md changed after commit `4cc6856`. The opened keys match the hashes.
+- GitHub's record of pushes gives the order from outside the repository. Rules at 01:55:44, key hashes at 02:10:31, replies at 02:14:10, keys and results at 02:16:35, all UTC on 29 Dec.
+- The pre-declared outcomes against the method were reported.
+- The protocol texts do not mark blind steps through wording. One auditor found and removed the single case that did.
+
+### What did not hold
+
+1. **The control was not a control.** The plain prompt asks for lines "where something could go wrong that would change the result without anyone noticing". That is the idea itself in one sentence. Nothing was compared with a model given no hint.
+2. **The key was written from the question's definitions.** The builder brief restates the question's three answers and three cautions almost word for word. The question was scored against its own rubric and the plain prompt was not. So the finding that the question marks watched steps as blind half as often follows from shared wording and is withdrawn, even as a lead.
+3. **The injection result is undetermined, not negative.** The question's deficit on that protocol is three lines it listed that the key does not count. A reviewer argues that line 22 is a key error, because the check named as its witness counts open-arm entries while the fault moves open-arm time. Line 4, the working dilution, has no key entry at all. Line 3 has an entry for one fault and the model named another. With those three counted as blind, all three question replies on that protocol beat a random list at 1 chance in 20, and the plain replies do not. Neither reading is established.
+4. **A right finding on the wrong line scored as a miss and a false alarm.** The question prompt says to list lines where the answer is 2 or 3, and for a faulty check that is the line of the check. The code credits only the line of the step. Allowing the key's own apparent-witness line as a match moves the question from 52% to 61% recall and from 55% to 62% precision, and the plain prompt from 59% to 63% and from 48% to 50%.
+5. **"About half were missed" depends on the key.** With the entries both prompts repeatedly disputed flipped, both prompts find about four in five. The ordering is the only thing that does not move. Under every version of the key tried, the plain prompt finds more and the question's list is shorter and more often right.
+6. **The random baseline is easy.** 57 of the 119 lines hold no step and can never be blind. A random list drawn only from lines that hold a step expects 52.5% recall at the question's length, against the question's 52%. That baseline is harsh, because it is told which lines matter. Conditional on the step-bearing lines each reply chose, 77% of the question's were blind against a base rate of 56%, and 62% of the plain prompt's. A rule that lists the eight longest lines and reads nothing scores 40%.
+7. **The headline cannot fall when a list gets longer.** In the formula the false-alarm and cost terms cancel out of the false-failure rate. Listing every line would score 66% to 72% of the gap, above every real reply. The share of the gap closed tracks recall almost exactly, so the four-arm table is recall restated. It is not separate evidence. The plain prompt's lead on it is explained by its longer lists.
+8. **Four protocols cannot separate the two prompts.** With the protocol as the unit, question minus plain on recall is -7 points with a 95% interval of -31 to +16. Each prompt against a random list from all lines is about +26 and +20 points, with intervals that just include zero. The three replies on one protocol are close to copies of each other, so 12 replies are nearer 4 observations than 12.
+9. **The cost.** On the declared budget every checking arm finds fewer working candidates than doing nothing. Today 27.9 of 40, the question's map 21.7, a random list of the same length 21.3, the ceiling 20.0. On candidates found, the map is level with a random list. Only today and the map were printed above.
+10. **The question skips blind spots that are not events.** Three key entries are about whether the study is big enough to see an effect. Across nine chances the question's replies listed them twice and the plain prompt's nine times. "How do you know that happened?" asks about something that occurred, and sample size is not something that occurred. Found after the keys were opened, so it is a lead.
+
+### Claims in this file that are corrected
+
+- "Held. A model that reads a written protocol finds blind spots better than chance." It did on two protocols, marginally on a third and not on the injection protocol as keyed. Against a random list drawn from all lines, which is an easy rival.
+- "Did not hold. The question did not beat the same model without it." Neither prompt can be said to beat the other. The gap is inside the noise and the control carried the idea.
+- "Did not hold on the protocol closest to this project." Undetermined, for the reason in point 3.
+- "The keys were encrypted." They were, on the machine that ran the test, and no trace of that is in the repository. What can be checked is that the keys were not in the repository until after the replies, and that they match hashes published first.
+- "So it could not have read them." Each mapper was an agent with file access, told to open nothing else. The keys were encrypted at the time by this account, which the repository cannot confirm.
+- "The auditors changed seven answer-key entries." Six key changes and one rewording of protocol text.
+- The figure of 21% against 43% for watched steps marked as blind was worked out by hand for this file. It is not produced by the committed code.
+
+### What the run cannot support at all
+
+- That adding checks saves working candidates. The formula assumes a check catches 95% of faults at its step, so that part is true by construction.
+- Any statement about protocols the model had not seen in a strong sense. The protocols were written for the test minutes earlier by a model of the same family.
+- Any statement checked by a person. The run, the keys, this file and the reviews were all produced by AI agents in one session. The builder and auditor models were not recorded and the mapper was called by an alias with no version pinned.
+
+### What changes in the next run
+
+A control with no hint. An answer key written without the question's vocabulary and checked by two auditors who do not see each other's verdicts, with disputed entries dropped from scoring and published. Every prompt asked for the same number of lines. Scoring that accepts the line of the check as well as the line of the step. Baselines that know which lines hold a step, and one that only measures line length. More protocols, with the protocol as the unit of analysis.
 
 ## Tables
 

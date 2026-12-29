@@ -61,6 +61,13 @@ Dated 29 Dec, with no harness built and nothing run.
 
 The first draft had two baselines and one headline, the share of undetectable faults the mapper named. The limit-check baseline scores zero on that by definition, because the metric counts only faults limit checks cannot see. So beating it proved nothing. The headline also rewarded naming a fault, not changing what gets written down. Coverage is kept below as a diagnostic.
 
+
+## Changed after the first run
+
+29 Dec 2026. One sentence under "Four arms" was reworded after the first run's results were out, to say what the map is. No arm, metric or rule changed. Noted here because this file says at the top that it was written first.
+
+The first run also showed three things about this protocol. The headline rate cannot fall when a list gets longer, because the false-alarm and cost terms cancel out of it. The random arm draws from every line, including lines that hold no step. And no interval was reported, although one is promised here. See the review section of [runs/2026-12-29/RESULTS.md](../runs/2026-12-29/RESULTS.md).
+
 ## Diagnostics, not headline
 
 Coverage, the share of undetectable faults the mapper named. False alarm count. List length. Which fault families are missed. Time and token cost.
