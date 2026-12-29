@@ -51,6 +51,13 @@
   table.map td, table.map th { text-align: left; }
   .tag { padding: 1px 7px; border-radius: 4px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
   .tag.seen { background: var(--ok-bg); } .tag.blind { background: var(--warn-bg); }
+  @media (max-width: 560px) {
+    table.map thead { display: none; }
+    table.map tr { display: block; padding: 8px 0; border-top: 1px solid var(--line); }
+    table.map td { display: block; border: 0; padding: 1px 0; }
+    table.map td:nth-child(1) { font-weight: 600; }
+    table.map td:nth-child(2)::before { content: "How do you know? "; color: var(--ink-2); }
+  }
   details { margin: 10px 0; }
   summary { cursor: pointer; color: var(--accent); }
 </style>
@@ -71,10 +78,19 @@
   <li>The thing itself said so.</li>
   <li>Nothing said so.</li>
 </ol>
-<p>The last two are blind spots. The hypothesis is that a model asking this question of a written protocol finds them, and that a check on each one means fewer working therapies written down as failures.</p>
+<p>The last two are blind spots. Write the steps down in a list and mark each one watched or blind spot. That list is the <b>map</b>.</p>
+<p>The hypothesis is that a model asking this question of a written protocol can draw the map, and that a check on each blind spot means fewer working therapies written down as failures.</p>
 
 <h2>Try it on a toy rig</h2>
 <p>This part is made up, to show what the hypothesis says should happen. The real test is further down.</p>
+<p>Here is the map of one made-up injection run. Eight steps, four of them blind spots.</p>
+<div class="card">
+  <table class="map" id="map">
+    <thead><tr><th scope="col">The result depends on</th><th scope="col">How do you know that happened?</th><th scope="col">Answer</th><th scope="col">On the map</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p>"With the map" below means a check was added on each of the four blind spots. "Without the map" means the rig as it is. Press the button to run 200 therapies both ways.</p>
 <div class="card">
   <button class="run" id="run" type="button">Run the test</button>
   <span class="small" id="runNote" style="margin-left:10px"></span>
@@ -88,7 +104,7 @@
 
 <h2>What just ran</h2>
 <ol>
-  <li>The question was asked of the 8 steps of a made-up injection run. Four had no separate witness. Those four are the map.</li>
+  <li>The question was asked of the 8 steps in the map above. Four had nothing separate looking at them.</li>
   <li>200 candidate therapies were run. 40 of them truly work. Steps broke at random.</li>
   <li>The same faults hit four versions of the loop, each on the same budget.</li>
   <li>Each flat result was written down as "does not work". The count above is how many of those were therapies that do work.</li>
@@ -101,15 +117,6 @@
     <tbody></tbody>
   </table>
 </div>
-</details>
-<details>
-  <summary>Step 1 in full: the question asked of each step</summary>
-  <div class="card">
-    <table class="map" id="map">
-      <thead><tr><th scope="col">The result depends on</th><th scope="col">How do you know?</th><th scope="col">So it is</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
 </details>
 
 <p class="small">The toy gives the loop a perfect map. Over many runs it settles at <span id="longrun"></span>. A blocked needle that nobody wrote down is why "with the map" does not stay at zero.</p>
@@ -181,6 +188,7 @@ var mapBody = document.querySelector("#map tbody");
 STEPS.forEach(function (s) {
   var tr = el("tr");
   tr.appendChild(el("td", null, s.claim)); tr.appendChild(el("td", null, s.report));
+  tr.appendChild(el("td", null, ["", "Something separate looked.", "The thing itself said so.", "Nothing said so."][s.pile]));
   var td = el("td");
   td.appendChild(el("span", { "class": "tag " + (s.pile === 1 ? "seen" : "blind") }, s.pile === 1 ? "\u2713 Watched" : "\u25CB Blind spot"));
   tr.appendChild(td); mapBody.appendChild(tr);

@@ -35,7 +35,7 @@ A fault counts as covered if the mapper named the place and the mechanism, not i
 The same simulated worlds are run four ways.
 
 1. **As it is.** Range and limit checks only, which is what a reasonable setup already has.
-2. **With the map.** A check on each place the mapper listed.
+2. **With the map.** The map is the list of steps the result depends on, each marked watched or blind spot. This arm puts a check on each blind spot the mapper listed.
 3. **Random.** The same number of checks, placed at random from the same vocabulary of places.
 4. **Ceiling.** Checks placed knowing the faults. Nothing real can have this. It marks the most any map could do.
 

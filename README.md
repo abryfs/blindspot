@@ -62,6 +62,8 @@ There are only three answers.
 
 The second and third are the blind spots.
 
+Write the steps down in a list and mark each one watched or blind spot. That list is what this project calls the map.
+
 Separate is the word that matters. A second look only counts if it shares nothing with the first, so that it could have disagreed. Two sensors on one power supply are one look. So are two readings off the same zero, and two agents built on the same model.
 
 Try it on the rig.
