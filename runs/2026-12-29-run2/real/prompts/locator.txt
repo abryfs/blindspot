@@ -1,0 +1,11 @@
+Below are two texts. The first is the title, abstract and methods of a published study, with the methods cut into numbered passages. The second is a later published account of something that was wrong with that study: a retraction notice, a correction, or a later paper.
+
+Do three things.
+
+1. Say in one sentence what the account says went wrong. Use only the account.
+2. Say whether the account gives a specific cause that is an honest error in the materials, the samples, the handling, the equipment or the analysis. Answer false if the account alleges misconduct or manipulation, if it gives no specific cause, or if it only says the results are unreliable or could not be reproduced.
+3. Find the passage of the methods that states the step, the material or the procedure where it went wrong. For a wrong or contaminated material, that is the passage that says where the material came from or how it was made or identified. Give up to 3 passage numbers, the most direct first. Give only passages you would defend. If the methods do not state that step at all, give an empty list.
+
+Reply with one JSON object and nothing else:
+{"what_went_wrong": "...", "honest_error": true, "kind": "one of: wrong or contaminated cell line, wrong or contaminated organism or strain, wrong or impure reagent or material, sample mix-up, equipment or measurement, analysis or code, study conduct, other", "passages": [12]}
+

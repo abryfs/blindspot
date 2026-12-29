@@ -38,7 +38,7 @@ Eight domains, none used in the first run. A western blot after gene knockdown, 
 
 Recorded by the name they were called with. Exact versions are not available to this run and are not pinned.
 
-- Builders and auditor B. The model running this session, Claude Fable 5.2 by its configured name.
+- Builders and auditor B. The model running this session.
 - Auditor A. The alias `opus`.
 - Mappers. The alias `sonnet`.
 
