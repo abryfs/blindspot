@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | A separate cell counter with its own volume calibration measures the suspension and stops the run if the number is off, and the density stays as it is after this step.
+s2 | BLIND | 2 | The dispense log only repeats the volume the liquid handler was programmed to deliver, and nothing measures what landed in the well.
+s3 | WATCHED | 1 | A thermistor independent of the heater setpoint logs the actual temperature continuously, so it can show later drift, although someone must still check the log because nothing compares it during the run.
+s4 | BLIND | 3 | The amplifier checks the seal only during s4, using the shared r1 calibration, and nothing shows that the seal still holds when the result is read.
+s5 | BLIND | 3 | Access resistance is fitted only during s5, using the amplifier's r1 calibration, and it can change afterwards, so its value at recording is assumed.
+s6 | BLIND | 2 | The reported holding potential is the command sent through r1, so a calibration error would not show without an independent electrode measurement.
+s7 | BLIND | 2 | The concentration is calculated from the batch sheet and programmed transfer volume, so a wrong r3 stock or a failed transfer would look the same in the record.
+s8 | BLIND | 2 | The amplifier that records the current also converts it to pA using its own r1 gain and zero, and no separate measurement could disagree with it.

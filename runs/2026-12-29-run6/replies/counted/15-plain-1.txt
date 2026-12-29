@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the loaded suspension's viable density with 0.6 million cells/mL resolution, inside the 1.5 million limit, and an off value stops the run.
+s2 | BLIND | The front display shares the heater's probe and offset, and the independent thermistor logger only saves its readings without anything comparing them, so an offset error raises no flag.
+s3 | BLIND | The pump display calculates flow from motor steps and the stored diameter, so leaks or bubbles during culture go unseen, and the later effluent weighing does not measure culture-period flow.
+s4 | BLIND | The standards are diluted from the same working solution that doses the chip, so a dilution error shifts both together and nothing independently measures it.
+s5 | BLIND | The pump log cannot sense a wrong diameter, leak or bubble, and the balance-based flow figure that could reveal it is only logged and never compared.
+s6 | WATCHED | The independent bench timer resolves 1 min against a 10 min limit, and an off value stops the run.
+s7 | BLIND | No instrument checks the volume pipetted into each well.
+s8 | BLIND | The plate reader converts signal using standards made from the same working solution, so an error in that solution can bias the reported effluent concentration without any sign.

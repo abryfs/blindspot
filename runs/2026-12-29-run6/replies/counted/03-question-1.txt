@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The window-edge focus check (i1) measures tilt from relative stage travel, resolves 1 deg against a 3 deg limit and stops the run, although it cannot see any tilt change after this step.
+s2 | WATCHED | 1 | The thermal power meter (i3) measures the light without using the Pockels curve, resolves 3 mW against a 12 mW limit and stops the run (the software readout i2 only repeats r1), although later power changes would go unseen.
+s3 | BLIND | 3 | The zero is set by eye and no instrument measures its offset from the true dura, since the later stage display counts from that zero and the image match and drift estimate do not locate the dura.
+s4 | WATCHED | 1 | The reference-image match (i5) uses anatomy rather than r2, resolves 6 um against an 8 um limit and stops the run, while the post-session drift estimate (i10) can show later depth changes if someone reads it.
+s5 | BLIND | 2 | The PMT gain value (i6) is only the requested voltage echoed by the software, and the voltage at the tube is never measured.
+s6 | BLIND | 2 | The photodiode (i7) sees the screen but times it on r3, whose errors carry straight into this step, and the stimulus log (i8) only records when the stimulus computer asked for each flip.
+s7 | BLIND | 2 | The alignment check (i9) compares triggers, photodiode edges and assigned onsets that all rest on r3, so a clock error would not make them disagree.
+s8 | BLIND | 2 | The dF/F value (i11) is the extraction pipeline's own output, with its baseline taken from the same recording, and nothing independent measures the response.

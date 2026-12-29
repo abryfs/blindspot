@@ -1,0 +1,9 @@
+s1 | BLIND | 3 | No instrument reads the coating antibody concentration, so the nominal dilution is simply assumed.
+s2 | BLIND | 2 | The QC control's expected value was assigned from the same standard lot (r1), so the standard is vouching for itself, and its 200 pg/mL limit also cannot resolve the 150 pg/mL that matters.
+s3 | BLIND | 3 | The visual check can only tell errors of 20 uL or more, so nothing would notice the 8 uL error that matters.
+s4 | BLIND | 2 | The front-panel display relies on the same probe that controls the heater (r3), and the independent logger is not compared during the run.
+s5 | BLIND | 2 | The washer reports its own programmed settings without sensing residual liquid, and nothing compares that report during the run.
+s6 | BLIND | 2 | The pipette dial only states the pipette's own setting, which cannot reveal a calibration, seal or channel fault in the volume delivered.
+s7 | BLIND | 2 | The timer that sets the development time is also the only judge of it (r4), so a timing fault would not show.
+s8 | BLIND | 2 | The blank acceptance check is made by the reader using its own stored calibration and air zero (r5), so it cannot disagree with an error in them.
+s9 | BLIND | 2 | The absorbance values come from the reader's own calibration and stored blank (r5, r6), and nothing independent compares them during the run.

@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The barrel graduations are read by eye by the operator and only logged, so the syringe is reporting its own volume and nothing separate checks it.
+s2 | BLIND | 2 | The coordinate readout only displays the zero set by the operator's own visual judgement of bregma contact, so it cannot disagree with that judgement.
+s3 | BLIND | 2 | The AP/ML encoder reports the commanded position counted from the stored zero r1, not where the tip physically is, so a zero error passes straight through.
+s4 | BLIND | 2 | The DV encoder counts from the same stored zero r1 and does not see tissue dimpling, so it repeats the same reference rather than checking it.
+s5 | BLIND | 2 | The pump display shows the commanded volume based on the entered diameter r2, so a wrong diameter or a clogged tip goes undetected and is only logged.
+s6 | BLIND | 2 | The countdown timer runs off r4, the same bench clock that times the dwell, so no independent time reference exists.
+s7 | BLIND | 3 | No instrument measures the retraction speed, so it is assumed to match the set value.
+s8 | WATCHED | 1 | The microscope and image analysis measure the labelled area directly on the sectioned tissue, separate from every upstream encoder, pump and timer, so it could disagree with them.

@@ -1,0 +1,8 @@
+s1 | BLIND | i1 would stop the run for a tilt present when it is read, but the window can still tilt afterwards and nothing measures tilt again.
+s2 | BLIND | i3 independently checks power before the mouse is in place, but power can drift afterwards, and the later logged readout (i2) measures no light and is not compared.
+s3 | BLIND | No instrument measures the stored zero against the true dura, since i4 counts from that zero and i5 judges the imaging plane by anatomy without using it.
+s4 | BLIND | i5 catches a wrong plane when it is read, but the depth can drift afterwards, and i10, which would register the drift, is only saved and never compared.
+s5 | BLIND | i6 shows only the requested control voltage, not the voltage at the tube, and nothing compares it.
+s6 | BLIND | A DAQ clock error carries into this timing and is shared by i7 and i9, while i8 cannot see the screen and neither i7 nor i8 is compared during the run.
+s7 | BLIND | i9 stops on mismatches, but all the times it compares come from the same DAQ sample clock, so an error in that clock would not appear.
+s8 | BLIND | i11 is the pipeline's own dF/F value, which is saved without being compared with any independent measure, so a motion-correction, mask, neuropil or baseline error would pass.

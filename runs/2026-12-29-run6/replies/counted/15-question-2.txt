@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The cell counter images a separate stained sample, shares nothing listed with the loading, can resolve 0.6 against a 1.5 million cells/mL limit, and stops the run if the density is off.
+s2 | WATCHED | 1 | The front display only repeats the control probe and offset (r1), but the standalone logger has its own sensor, calibration and battery and records finely enough (0.5 °C against 1 °C), though nothing compares its file during the run, so it must be checked before the result is accepted.
+s3 | BLIND | 2 | The pump display calculates flow from its own motor steps and stored diameter and never senses liquid, so a leak, bubble or wrong diameter during culture would not show.
+s4 | BLIND | 3 | No instrument measures the working solution's concentration, and the standard curve made from the same tube cannot reveal a dilution error.
+s5 | WATCHED | 1 | The pump log is only self-report, but the balance independently measures delivered mass over the timed collection finely enough (0.05 against 0.15 µL/min), though nothing compares it during the run, so it must be checked before the result is accepted.
+s6 | WATCHED | 1 | A separate quartz timer measures the collection to 1 min against a 10 min limit, and the run stops if the time is off.
+s7 | BLIND | 3 | Nothing checks the volume actually pipetted into each well, so it is assumed from the act of pipetting.
+s8 | BLIND | 2 | The plate reader's concentration rests on standards diluted from the same tube that dosed the chip (r3), so an error in that solution shifts the reference too and the reading cannot expose it.

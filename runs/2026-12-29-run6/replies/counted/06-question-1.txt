@@ -1,0 +1,7 @@
+s1 | WATCHED | 1 | The spectrophotometer reads the DNA absorbance independently of the lipid lot, resolves 0.01 ug/uL against a 0.05 tolerance, and stops the run if the value is off.
+s2 | WATCHED | 1 | The image-based cell counter counts the cells independently, resolves 3000 against an 8000 tolerance, and logs the count, so it could have disagreed even though nothing compares it during the run.
+s3 | BLIND | 2 | The incubator probe is referenced to the same stored zero that defines the setpoint, so the controller is vouching for itself and a zero error would go unseen.
+s4 | BLIND | 2 | The dispense log records the commanded volume rather than a measured one, so it reports what the handler intended, not what it delivered.
+s5 | BLIND | 2 | Elapsed time is the difference of two timestamps from the same run clock the timer uses, so a clock error is not an independent check.
+s6 | BLIND | 3 | No instrument checks the substrate volume, so it is simply assumed.
+s7 | BLIND | 2 | The reader scales its own counts with the same calibration/gain file that could be wrong, so it cannot disagree with itself.

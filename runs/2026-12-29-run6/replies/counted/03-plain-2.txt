@@ -1,0 +1,8 @@
+s1 | BLIND | The window-edge check (i1) is fine enough and stops the run, but it is read only during s1, and nothing would show the tilt changing afterwards.
+s2 | BLIND | The power meter (i3) checks the power only before the mouse is in place, and the later readout (i2) measures no light, so subsequent laser or Pockels drift would not show.
+s3 | WATCHED | No instrument reads the zero itself, but a harmful zero error carries into imaging depth, where the anatomical match (i5) is independent of the zero, fine enough and stops the run.
+s4 | WATCHED | The anatomical match (i5) checks the starting depth, and the z-drift estimate (i10) records later shifts finely enough, although nothing automatically compares it.
+s5 | BLIND | The gain value (i6) shows only the requested voltage, so a wrong or drifting voltage at the PMT tube would not show.
+s6 | BLIND | The photodiode (i7) would show screen delays, but it shares the DAQ clock (r3) and so cannot show that clock's error, while the stimulus log (i8) never sees the screen change.
+s7 | BLIND | The alignment check (i9) takes all its times from the DAQ sample clock, so an error in that clock would pass its comparisons.
+s8 | BLIND | The dF/F summary (i11) is the pipeline's own output, so errors in motion correction, masks, neuropil subtraction or baseline have no independent check.

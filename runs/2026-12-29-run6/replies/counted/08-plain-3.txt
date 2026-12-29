@@ -1,0 +1,8 @@
+s1 | BLIND | i1 records only the dialled volume, not the liquid that left the tip, and nothing compares that number.
+s2 | BLIND | The cell counter would catch a wrong concentration at loading preparation, but cells can still settle or clump after that reading and nothing measures the concentration again.
+s3 | BLIND | A wrong lot-file target (r1) would shift both the detector setup and the i3 pass/fail check, so the report would still pass.
+s4 | WATCHED | The independent side stream camera (i4) checks the delay when it is set, and the break-off monitor (i5) stops the sort if the stream later moves too far.
+s5 | BLIND | The chiller controls and displays from the same thermistor, so its offset (r4) never appears on the display.
+s6 | BLIND | The unstained plot uses the same stored voltages and is read only at gating, so a later detector shift would go unseen, and a gate set too high would still show few unstained cells inside it.
+s7 | BLIND | The event counter records charge decisions rather than delivered cells, and the hemocytometer count is only logged and never compared.
+s8 | WATCHED | The water run directly counts cell-like events left in the line with enough resolution (1 % against a 3 % limit) and stops the run if they are too many.

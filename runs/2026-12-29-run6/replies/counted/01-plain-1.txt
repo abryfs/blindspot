@@ -1,0 +1,8 @@
+s1 | BLIND | The volume is read by eye off the barrel graduations (0.1 uL resolution) and only logged, so a misread meniscus or a lower-titre aliquot would go unnoticed, and nothing checks it.
+s2 | WATCHED | The readout is said to stop the run if its number is off, though the zero inherits the operator's visual misjudgement of bregma, which the readout itself cannot detect.
+s3 | WATCHED | The AP/ML encoder is said to stop the run if off, so a commanded-position fault would show, though an error inherited from the stored zero would not.
+s4 | WATCHED | The DV encoder is said to stop the run if off, so a travel fault would show, though tissue dimpling and a bad zero would not.
+s5 | BLIND | The pump display only shows the commanded volume and is merely logged, so a wrong syringe diameter, a clogged tip, or a wrong loaded volume would go undetected.
+s6 | WATCHED | The countdown timer stops the run if off, and its resolution of 1 s is far finer than the 120 s tolerance.
+s7 | BLIND | No instrument measures retraction speed, so a wrong withdrawal rate would leave no trace in the rig.
+s8 | WATCHED | The microscope readout stops the run if off, and its 0.05 mm2 resolution is well inside the 0.4 mm2 tolerance.

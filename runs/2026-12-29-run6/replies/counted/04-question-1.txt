@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The power meter converts photocurrent with its own stored calibration (r1), the very thing that could be wrong, so its number cannot expose that error.
+s2 | BLIND | 2 | The operator's by-eye alignment both sets the zero and judges it, so there is no separate look that could disagree about the offset from true bregma.
+s3 | BLIND | 2 | The vernier counts depth from the zero set in s2 (r3), so an offset in that zero leaves the reading looking correct.
+s4 | BLIND | 2 | The controller displays power computed from drive current through the same calibration (r1) that set the drive, and nothing compares the logged number.
+s5 | BLIND | 2 | The pulse generator reports its programmed width as counted by its own clock (r2), so a clock error would not show.
+s6 | BLIND | 2 | The duration display is timed by the same clock (r2) that runs the train, and its logged value is never compared.
+s7 | BLIND | 2 | The in-line tap converts its sample with the shared calibration (r1) and is only logged, and a splitter upstream of the implant does not see the power actually leaving the tip.
+s8 | WATCHED | 1 | The electrode and amplifier observe the evoked response itself, independently of the listed calibration, clock and zero, and an off reading stops the run, although no second instrument checks the amplifier's own accuracy.

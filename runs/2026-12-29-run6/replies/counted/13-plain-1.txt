@@ -1,0 +1,9 @@
+s1 | BLIND | The plate reader converts absorbance using the same BSA batch (r1) that could be wrong and takes the pipetted volume on trust, so a mass error from either would not appear.
+s2 | BLIND | The front panel uses the same thermistor and offset as the heater, and the independent thermocouple is read only later at 37 °C, logged without comparison, after reduction can no longer be corrected.
+s3 | BLIND | The dispense record reports only the commanded volume and the label concentration, so a short delivery, wrong stock or degraded trypsin would not show.
+s4 | BLIND | The independent thermocouple is read once at the start and merely logged, so a temperature excursion later in the overnight digest would go unseen.
+s5 | BLIND | The UV check can stop a bad preparation, but evaporation or adsorption to the vial after that reading could change the concentration with nothing measuring it again.
+s6 | BLIND | The heavy peak area comparison resolves only 0.5 µL at best, is confounded by spray changes and is not compared during the run, so an error just over 0.3 µL would pass.
+s7 | BLIND | The calibration report checks the fit using the file it has just written, so it cannot reveal a wrong reference or later drift, and the background ion value that could is not routinely checked.
+s8 | BLIND | The flow sensor sits upstream of the column, so a leak at a later fitting could reduce column flow while the sensor still reads normally.
+s9 | BLIND | The background ion check could reveal a mass error, but its value is only saved to the run file and nothing compares it unless someone finds the results odd.

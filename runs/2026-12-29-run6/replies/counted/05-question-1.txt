@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The fluorometer re-read (i1) is calibrated from the same standards kit (r4) as the original quantification, so a bad standard would make both agree.
+s2 | WATCHED | 1 | The operator's eye and paper check (i2) uses no stored value, can see 0.4 mm against a 0.8 mm limit and stops the run, though it does not cover later changes.
+s3 | BLIND | 2 | The run log (i3) only repeats what the handler commanded through r2, and the visual check (i4) cannot see anything smaller than 4 µL against a 1.5 µL limit.
+s4 | BLIND | 2 | Liquid level detection (i5) expresses height from the same stored deck zero (r1) that positions the tip, so it is not a separate look.
+s5 | BLIND | 2 | The run log (i7) only records the requested volume, and the pressure monitor (i6) cannot see anything smaller than 2 µL against a 0.7 µL limit.
+s6 | BLIND | 3 | The ROX trace (i8) cannot resolve a loss below 2.5 µL against a 2 µL limit and nothing compares it during the run, so a good seal is assumed.
+s7 | BLIND | 2 | The block temperature log (i9) comes from the same sensors and calibration (r3) that control the heating, so an offset would not show.
+s8 | BLIND | 3 | No instrument checks well-to-well corrected fluorescence, so the stored optical calibration (r5) is simply trusted.
+s9 | WATCHED | 1 | The inter-plate control (i10) compares Cq with past runs, can see 0.3 cycles against a 0.5 cycle limit and stops the run, provided the frozen aliquots and master mix behave consistently.

@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The only check on loaded volume is the operator's own eye reading of the syringe barrel (i1), which is just logged and compared with nothing, so a bad aliquot or misread goes unseen.
+s2 | BLIND | 2 | The readout (i2) shows the zero the operator stored from their own visual judgement of touching bregma, so it inherits any misjudgement and nothing independent checked the tip against true bregma.
+s3 | BLIND | 2 | The encoder (i3) reports the commanded position counted from the stored zero r1, not where the tip physically is, so a zero error passes straight through.
+s4 | BLIND | 2 | The DV encoder (i4) counts from the same stored zero r1 and cannot see tissue dimpling, so it only repeats the command.
+s5 | BLIND | 2 | The pump display (i5) shows the commanded volume based on the entered diameter r2, so a wrong calibration, clogged tip or s1 volume error is not detected.
+s6 | BLIND | 2 | The countdown timer (i6) runs off the same bench clock r4 that sets the dwell, so there is no independent time reference that could disagree.
+s7 | BLIND | 3 | No instrument measures the retraction speed, so it is assumed to match the setting.
+s8 | WATCHED | 1 | The microscope and image analysis (i7) is a separate look at the actual expression footprint, sharing no zero, calibration or clock with the injection chain, so it could disagree with the intended result.

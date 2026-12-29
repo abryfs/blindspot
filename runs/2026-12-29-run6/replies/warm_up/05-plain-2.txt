@@ -1,0 +1,7 @@
+s1 | WATCHED | i1 checks the zero to 0.05 mg, and if a zero error during dispensing had drifted back before that late reading, i2 would still catch the resulting mass error during s2.
+s2 | WATCHED | i2 weighs the loaded boat independently to 0.05 mg during s2, and the dispensed mass does not change afterwards.
+s3 | WATCHED | i3 measures the flask volume to 0.03 mL independently of the syringe pump, and a volume error would not undo itself before that reading.
+s4 | WATCHED | i4 measures the solution temperature independently to 0.1 °C at the time the result is read.
+s5 | BLIND | Solid left undissolved when the cell is filled at s6 could finish dissolving before i5 looks during s7, leaving the sample too dilute by an amount (about 0.08 mM for 0.4 mg) that need not trip the later concentration check.
+s6 | WATCHED | i6 measures the filled cell's actual path length to 0.3 µm during the absorbance reading.
+s7 | WATCHED | i7 determines the concentration of the same solution to 0.05 mM without using the UV photometer or the quartz cell.

@@ -1,0 +1,8 @@
+s1 | BLIND | The pipette reading only records the dialled volume and is compared with nothing, so a short or missed delivery of antibody would not be shown.
+s2 | BLIND | The cell counter would catch a wrong concentration when it is read, but cells can later settle or clump in the sample tube and nothing listed re-measures them.
+s3 | BLIND | The bead report checks the detectors against the same lot-file targets used to set them, so a wrong lot file would still pass.
+s4 | WATCHED | The side stream camera checks the delay itself to 0.1 drops, and the break-off monitor stops the sort if the stream later moves by a detectable amount within the tolerance.
+s5 | BLIND | The chiller display uses the same thermistor as the controller, so its offset would leave the reading looking correct.
+s6 | BLIND | The unstained plot is read only when the gate is drawn, using the same stored voltages, and the saved gate coordinates would not show the negative population moving afterwards.
+s7 | BLIND | The event counter cannot tell whether cells reached the tube, and the hemocytometer count that could reveal a large shortfall is only written down and compared with nothing.
+s8 | WATCHED | The water run counts leftover cell-like events to 1%, finer than the 3% limit, and stops the run if the number is off.

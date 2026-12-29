@@ -1,0 +1,9 @@
+s1 | WATCHED | The OD600 reading from i1 is taken against a fresh media blank and is resolved to 0.02 OD600, well inside the 0.3 tolerance, and a wrong value stops the run.
+s2 | BLIND | i2 only reports the dialed volume and assumed stock strength, so a degraded or mis-concentrated IPTG stock (r1) would shift the real final concentration with nothing showing it.
+s3 | BLIND | i3 shares the thermostat calibration (r4) that drives heating, so a calibration bias would shift the real temperature while the display looks normal, and nothing compares it.
+s4 | BLIND | i4 is a coarse by-eye reading (5 mL resolution) that is only noted, so a loaded-volume error approaching the 10 mL tolerance would not be flagged.
+s5 | BLIND | i5 reports the commanded %B assuming nominal Buffer B stock, so an off-spec imidazole stock (r2) would change the real wash concentration without showing up.
+s6 | BLIND | i6 reports the commanded elution value from the same Buffer B stock (r2), so a stock error would shift the real imidazole concentration undetected, even though the run would stop on a deviation in the commanded number.
+s7 | WATCHED | i7 reads the final volume at 0.05 mL resolution against a 0.3 mL tolerance and the run stops to top up if it is off target.
+s8 | BLIND | i8 depends on the blank (r3) being taken on matching buffer, and a bad blank would bias the concentration reading in a way that i8 itself would not detect, since its own number is what is affected.
+s9 | BLIND | i9 is only recorded and judged by eye, and uneven staining could skew the purity estimate beyond the 10 percent tolerance with nothing checking it.

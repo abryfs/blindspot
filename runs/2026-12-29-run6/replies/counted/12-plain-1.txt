@@ -1,0 +1,8 @@
+s1 | BLIND | No instrument reads the insert-to-vector molar ratio, so a wrong mix would pass unnoticed until later steps.
+s2 | BLIND | The display shows only the block's setpoint, not the tube temperature, and nothing compares it, so a real temperature deviation would go unseen.
+s3 | BLIND | The hand-started timer is logged but never compared against anything, so a mistimed or mis-started recovery would not be flagged.
+s4 | BLIND | Nothing measures the actual ampicillin concentration in the plates, so a bad stock batch (r3) would carry through unseen.
+s5 | BLIND | The built-in thermometer shares the thermostat loop and its drift, so it would read the same wrong value as the incubator and show nothing.
+s6 | WATCHED | The visual colony count is checked and the run stops if it is off.
+s7 | BLIND | The readout reports only the programmed annealing setpoint from the block controller, logged without comparison, so a real temperature deviation would not show.
+s8 | BLIND | The Nanodrop depends on its own stored blank calibration (r1), so a bad blank would shift the reading without being detected, and the run-stop check uses that same flawed number.

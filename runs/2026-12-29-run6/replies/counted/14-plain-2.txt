@@ -1,0 +1,8 @@
+s1 | BLIND | The only check, i1, builds its curve from the same BSA batch (r1) as the dilution, so a wrong stated standard concentration shifts both together and the re-check still agrees.
+s2 | BLIND | The block display (i2) uses the same sensor calibration (r2) that controls the heater and never touches the tube, so a wrong sample temperature would look normal.
+s3 | BLIND | The log entry (i3) is calculated from the programmed vacuum and draw time, so a bubble, partial clog or viscous lysate changes the plug volume without changing anything reported.
+s4 | WATCHED | Although the readback (i4) shares r3, marker migration (i5) depends on the voltage actually applied, resolves 18 V against a 25 V limit and leads to rejection of the capillary.
+s5 | BLIND | The UV dose entry (i6) is calculated from lamp-on time and nominal output with no light sensor, so an ageing lamp still logs a normal dose.
+s6 | BLIND | The timestamps (i7) come from the same clock (r4) that times the incubation, so a clock running fast or slow reports the intended contact time.
+s7 | WATCHED | A wrong stored dark level carries into the corrected images as a baseline offset, which the baseline check (i9) can detect at 25 counts, within the 40-count limit, and stop the run.
+s8 | WATCHED | The baseline check (i9) measures the offset left in the dark-subtracted signal, including one inherited from the stored frame, and resolves 25 counts against a 50-count limit.

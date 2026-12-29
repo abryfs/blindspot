@@ -1,0 +1,9 @@
+s1 | BLIND | The only re-read (i1) uses the same standards kit (r4) as the original quantification, so a kit error agrees with itself, and the concentration can also change after the reading.
+s2 | BLIND | The eye check (i2) is fine enough to catch a 0.8 mm error at teaching time, but the deck height can change afterwards and nothing looks again.
+s3 | BLIND | The run log (i3) only repeats the commanded volume from the calibration in r2, and the eye check (i4) cannot see errors below 4 µL, well above the 1.5 µL limit.
+s4 | BLIND | The level detection (i5) expresses height from the same stored deck zero (r1) that positions the tip, so an error in that zero would not show.
+s5 | BLIND | The pressure monitor (i6) resolves only 2 µL against a 0.7 µL limit, and the run log (i7) records the requested volume rather than the delivered one.
+s6 | BLIND | The ROX trace (i8) cannot resolve a loss below 2.5 µL, which is above the 2 µL limit, and nothing compares it during the run.
+s7 | BLIND | The temperature log (i9) uses the same sensors and calibration (r3) that control the block, so an offset would not appear.
+s8 | BLIND | No instrument independently checks well-to-well optical correction, so an error in the stored calibration (r5) would pass unnoticed.
+s9 | WATCHED | The inter-plate control comparison (i10) resolves 0.3 cycles against a 0.5 cycle limit, stops the run if off, and reads a result that does not change afterwards.

@@ -1,0 +1,8 @@
+s1 | BLIND | 3 | No instrument measures the stock concentration, so the bottle label records an intended or computed value that is assumed to remain true even though it can change before the result is read.
+s2 | WATCHED | 1 | The analytical balance measures the rat's mass independently against its own zero and can resolve 0.2 g against a 15 g limit, although the hand transcription into the spreadsheet is not checked by that reading.
+s3 | WATCHED | 1 | The collection tube shows the dispensed volume independently of the pump's stored calibration and resolves the 0.05 mL limit only marginally, and its logged reading is not compared during the run.
+s4 | BLIND | 3 | No instrument reads the programmed volume at this step or checks the calculation from body mass, concentration and calibration.
+s5 | BLIND | 2 | The control software reports its own baseline rate using the same PC clock that can corrupt it, so a clock error would not show up as a disagreement.
+s6 | BLIND | 2 | The pump's front panel reports the commanded volume through its own stored calibration, not what actually left the needle.
+s7 | BLIND | 2 | The same control software and PC clock report the post-dose rate, so no separate observer could disagree with a timing or counting fault.
+s8 | BLIND | 3 | No instrument or independent recalculation checks the rate change, which inherits any errors from the s5 and s7 readings.

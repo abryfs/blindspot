@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The window-edge focus check uses relative stage travel, resolves 1 deg against a 3 deg limit and stops the run, though it cannot see any tilt that develops after s1.
+s2 | WATCHED | 1 | The thermal power meter measures the light without using the Pockels curve, resolves 3 mW against a 12 mW limit and stops the run, though it cannot see later power drift.
+s3 | BLIND | 3 | The dura zero is set by eye and nothing independently checks it, since the later anatomy match and drift estimate do not use or test the stored zero.
+s4 | WATCHED | 1 | The match to the previous session's anatomy is independent of the z zero, resolves 6 um against an 8 um limit and stops the run, while later drift is only logged by the z-drift estimate and compared by nothing.
+s5 | BLIND | 2 | The software only repeats the gain voltage it requested, and the voltage at the PMT is never measured.
+s6 | BLIND | 2 | The stimulus computer only reports when it asked for each flip, and the photodiode that sees the screen is timed by the same DAQ clock whose error carries into this step, with its number compared by nothing.
+s7 | BLIND | 2 | The alignment check compares times that all come from the same DAQ sample clock, so it can catch mismatched counts or spacing but not an error in that clock.
+s8 | BLIND | 2 | The dF/F value and its error come from the extraction pipeline's own processing of the same recording, and nothing independent compares them.

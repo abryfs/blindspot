@@ -1,0 +1,8 @@
+s1 | BLIND | The only reading, i1, converts photocurrent to mW through r1, so a calibration error shifts the number without revealing itself, and no independent power reference exists.
+s2 | BLIND | The zero is marked wherever the operator judges bregma to be by eye, and i2 relies on that same judgement, so a misidentified bregma would still read as correctly zeroed.
+s3 | BLIND | i3 measures manipulator travel from r3, so it cannot show a wrong zero from s2, or a fibre tip that bends or shifts relative to the manipulator during lowering or cementing.
+s4 | BLIND | i4 computes its displayed power from drive current using the same r1 file and is only logged, while the later tap i7 also relies on r1 and is never compared.
+s5 | BLIND | i5 counts the pulse width with r2, the same clock that generates it, so a clock error leaves the displayed value looking correct.
+s6 | BLIND | i6 times the train from the same r2 clock and its number is only saved, never compared.
+s7 | BLIND | i7 uses the shared r1 calibration and nothing compares its log, so wrong delivered power, including a change after the step and before the result is read, would not be flagged.
+s8 | WATCHED | i8 reads the response amplitude with 2 mV resolution, well within the 20 mV limit, uses none of the shared references, and stops the run if its number is off.

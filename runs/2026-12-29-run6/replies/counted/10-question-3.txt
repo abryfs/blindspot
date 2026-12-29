@@ -1,0 +1,8 @@
+s1 | BLIND | 3 | The concentration is written on the label, but no instrument measures what is actually in the bottle, so it rests on the mixing having gone right and the stock staying stable.
+s2 | WATCHED | 1 | A separate analytical balance weighs the rat against its own tare zero, resolves 0.2 g against a 15 g limit, and stops the run if its number is off (the hand-typed copy is not itself checked).
+s3 | WATCHED | 1 | The operator reads the dispensed liquid in a graduated tube, independently of the pump's stored calibration, although the 0.05 mL resolution is only just fine enough and nothing compares the logged value during the run.
+s4 | BLIND | 3 | No instrument reads the programmed volume at this step, so the calculation and entry, along with any error inherited from the calibration, are assumed correct.
+s5 | BLIND | 2 | The software that runs the session reports its own baseline rate using the same PC clock (r3) that could be wrong, so a timing error would not show.
+s6 | BLIND | 2 | The pump readout only repeats the commanded volume through its own stored calibration (r2), not what left the needle, so a blockage, leak or calibration error would not show there.
+s7 | BLIND | 2 | The same software and PC clock report the post-dose rate, so stopping the run on a bad number cannot catch an error that the counter shares.
+s8 | BLIND | 3 | Nothing independently checks the computed change, which takes both of its rates from the same counter and clock.

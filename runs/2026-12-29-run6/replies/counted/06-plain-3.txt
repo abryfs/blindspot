@@ -1,0 +1,7 @@
+s1 | BLIND | The NanoDrop reads only DNA concentration and cannot see an error from the lipid lot (r3) that carries into the complex, so it would pass silently.
+s2 | WATCHED | The image-based cell counter independently measures seeding density with a resolution (3000) finer than the 8000 tolerance, so an error would appear in its logged count.
+s3 | BLIND | The probe is referenced to the same stored zero (r1) that defines the setpoint, so an offset in that zero shifts both and the reading looks normal.
+s4 | BLIND | The dispense log records only the commanded volume, not a measured one, so a real dispensing error would not appear.
+s5 | BLIND | Elapsed time is computed from the same shared run clock (r2) that drives the timer, so a clock error affects both and goes unseen.
+s6 | BLIND | No instrument checks the substrate volume dispensed, so an error here would not appear anywhere.
+s7 | BLIND | The reader's output is scaled by the same calibration/gain file (r4) that could be wrong, so a bad file would produce plausible but incorrect RLU with nothing to reveal it.

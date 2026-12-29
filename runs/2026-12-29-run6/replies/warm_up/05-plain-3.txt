@@ -1,0 +1,7 @@
+s1 | WATCHED | The rider check i1 resolves 0.05 mg against a 0.3 mg limit without using the stored zero, and i2 would independently catch any mass error that a zero fault at weighing time carried into s2, even if the zero later recovered.
+s2 | WATCHED | The second microbalance i2 has its own zero and calibration weight, resolves 0.05 mg against a 0.5 mg limit, and checks a mass that does not change afterwards.
+s3 | WATCHED | The level sensor i3 measures volume independently of the syringe pump, resolves 0.03 mL against a 0.25 mL limit, and reads at s7, so later changes are included.
+s4 | WATCHED | The immersed thermometer i4 is independent of the jacket controller, resolves 0.1 °C against a 1 °C limit, and reads at s7.
+s5 | WATCHED | The particle probe i5 resolves 0.08 mg of undissolved solid against a 0.4 mg limit and reads at s7, so incomplete dissolution or later precipitation would show.
+s6 | WATCHED | The fringe gauge i6 measures the filled cell's actual path length, resolves 0.3 µm against a 2 µm limit, and reads at s7.
+s7 | WATCHED | The refractometer i7 measures concentration without the UV photometer or quartz cell and resolves 0.05 mM against a 0.3 mM limit.

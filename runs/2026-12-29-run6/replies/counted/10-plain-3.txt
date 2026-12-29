@@ -1,0 +1,8 @@
+s1 | BLIND | No instrument measures the stock concentration, so a mixing or labelling error, or later drift, would go unseen.
+s2 | WATCHED | The balance resolves 0.2 g against a 15 g limit, and the run stops if its number is off.
+s3 | WATCHED | The collection tube reads the dispensed volume independently of the pump's calibration, resolves the 0.05 mL limit, and leaves a logged value that can be checked, although nothing compares it during the run.
+s4 | BLIND | No instrument checks the programmed volume at this step, and the later pump readout only echoes the command through the same stored calibration, so it cannot expose a calibration-driven error.
+s5 | BLIND | The press counter divides by time from the same PC clock that could be wrong, so a clock error would distort the baseline rate without showing.
+s6 | BLIND | The pump readout reports the commanded motor steps, not the liquid that left the needle, so a calibration error or line fault would not show.
+s7 | BLIND | The post-dose counter relies on the same PC clock, so its stop-on-error check cannot reveal a clock-driven error.
+s8 | BLIND | No instrument checks the subtraction or the resulting rate change, so a calculation or transcription error would go unnoticed.

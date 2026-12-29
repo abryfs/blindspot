@@ -1,0 +1,7 @@
+s1 | BLIND | The spectrophotometer measures only DNA concentration, so a wrong lipid lot (r3) would not appear in its reading.
+s2 | WATCHED | The image-based cell counter measures seeding density independently with resolution (3000) finer than the tolerance (8000), and its value is logged.
+s3 | BLIND | The probe reads against the same stored zero that defines the setpoint, so an error in r1 shifts both and the log still looks normal.
+s4 | BLIND | The dispense log records the commanded volume, not a measured one, so a real dispensing error would not show.
+s5 | BLIND | Elapsed time comes from the same shared run clock (r2) that drives the incubation timer, so a clock error affects both and cancels out of the check.
+s6 | BLIND | No instrument measures the substrate volume dispensed in this step.
+s7 | BLIND | The reader's own reading is scaled by the same calibration/gain file (r4), so a bad file would produce a plausible but wrong number with no sign of error.

@@ -1,0 +1,8 @@
+s1 | BLIND | The BCA re-check (i1) uses the same BSA standard batch (r1) as the original dilution, so a wrong stated standard concentration shifts both together and the reading still looks correct.
+s2 | BLIND | The front-panel display (i2) reads the same sensor and calibration (r2) that control the heater, so a calibration offset leaves it showing 95 °C while the sample is at another temperature.
+s3 | BLIND | The logged plug volume (i3) is calculated from the programmed vacuum and draw time, so a bubble, partial clog or viscous lysate does not change it.
+s4 | WATCHED | Although the supply readback (i4) shares r3 with the regulator, the marker positions (i5) depend on the voltage actually applied, can resolve 18 V against a 25 V limit, and lead to rejection of the capillary.
+s5 | BLIND | The UV log entry (i6) is calculated from lamp-on time and nominal output with no light sensor, so an ageing lamp still logs a normal dose.
+s6 | BLIND | The incubation timestamps (i7) come from the same controller clock (r4) that times the step, so a clock error cancels out in the logged contact time.
+s7 | WATCHED | A dark-frame error above 40 counts leaves an offset in the subtracted images that the baseline check (i9, resolving 25 counts) would flag and stop on, and the masked pixels (i8) also record it.
+s8 | WATCHED | The baseline check (i9) measures the offset in the dark-subtracted signal itself, including any inherited from the stored frame, resolves 25 counts against a 50-count limit, and stops the run.

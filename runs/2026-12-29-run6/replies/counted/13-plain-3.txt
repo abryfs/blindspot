@@ -1,0 +1,9 @@
+s1 | BLIND | The plate reader (i1) converts absorbance using the same BSA batch (r1), so a wrong standard shifts both the aliquot and its check, and the later A280 reading mixes protein input with digestion and desalting recovery.
+s2 | BLIND | The front panel (i2) shares the thermistor offset (r2), and the independent thermocouple reading comes only later at 37 °C, is not compared during the run, and cannot undo the reduction.
+s3 | BLIND | The pipette record (i3) reports only the commanded volume and label concentration, so a short dispense or a wrong or degraded trypsin aliquot would not appear.
+s4 | BLIND | The thermocouple (i4) is independent and precise enough, but its single reading at the start is only logged, never compared, and would miss an overnight change.
+s5 | BLIND | The A280 check (i5) can catch an error at the time of measurement, but nothing rechecks concentration if evaporation or adsorption changes it afterwards.
+s6 | BLIND | The heavy peak area (i6) resolves only 0.5 µL, which is coarser than the 0.3 µL limit, and it is also confounded by spray changes and not compared during the run.
+s7 | BLIND | The calibration report (i7) checks the new file against its own fit and cannot show later drift, while the background ion check (i9) is only logged.
+s8 | BLIND | The flow sensor (i8) sits upstream of the column, so a leak at a later fitting can lower column flow without being detected.
+s9 | BLIND | The background ion check (i9) could reveal the mass error, but nothing compares it during the run and it is looked at only if results seem odd.

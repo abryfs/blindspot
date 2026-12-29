@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The aliquot mass is worked out from the plate reader's own BCA result, which rests on the same BSA batch (r1), so an error in the standard passes into both the pipetting and the number that reports it.
+s2 | BLIND | 2 | The display reads the same thermistor and stored offset (r2) that control the heater, so an offset error cannot show.
+s3 | BLIND | 2 | The pipette only reports what its motor was told to do, and the trypsin mass is inferred from the vial label without sensing liquid or enzyme.
+s4 | WATCHED | 1 | A separately calibrated thermocouple reads water beside the samples finely enough to expose a 5 °C error, although it is only logged at the start and would miss later overnight drift.
+s5 | WATCHED | 1 | A separate UV spectrophotometer measures the redissolved peptides with enough resolution and stops samples that are far from target, although later concentration changes would go unseen.
+s6 | BLIND | 3 | The heavy-peak comparison can only detect errors of 0.5 µL or more, so nothing can tell whether the volume was within the required 0.3 µL.
+s7 | BLIND | 2 | The calibration report grades the new file using that same file and its own fit to the calibrant peaks, so it cannot independently disagree.
+s8 | BLIND | 2 | The flow reading comes from the pump's own internal sensor, which is upstream of the column and misses leaks at later fittings.
+s9 | WATCHED | 1 | The polysiloxane ion has a theoretical mass independent of the calibration file, so it can expose a mass error in each run, although the logged value is not routinely reviewed.

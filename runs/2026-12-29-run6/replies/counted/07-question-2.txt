@@ -1,0 +1,9 @@
+s1 | BLIND | 3 | No instrument reports the capture antibody concentration, so the nominal 2 ug/mL dilution is simply assumed.
+s2 | BLIND | 2 | The QC control's expected value was assigned from the same standard lot (r1), so the lot is vouching for itself, and its 200 pg/mL limit is too coarse for a 150 pg/mL error.
+s3 | BLIND | 3 | The visual check is independent of the pipette calibration but only detects errors of 20 uL or more, so nothing could show an 8 uL error.
+s4 | BLIND | 2 | The front-panel display relies on the same probe that controls the heater (r3), and the independent logger's record is not compared during the run.
+s5 | BLIND | 2 | The washer report only repeats its programmed settings and cycle count without sensing residual liquid, and nothing compares it.
+s6 | BLIND | 2 | The pipette dial only states its own setting, which depends on the same calibration (r2) and cannot reveal a leak or poor tip seal.
+s7 | BLIND | 2 | The timer that paces development is also the only judge of when it stopped, so an error in it (r4) would go unseen.
+s8 | BLIND | 2 | The blank acceptance check is the reader judging its own reading through the same stored calibration and air zero (r5).
+s9 | BLIND | 2 | The absorbance values come from the reader itself, using its own calibration and stored blank (r5, r6), and nothing compares them during the run.

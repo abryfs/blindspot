@@ -1,0 +1,8 @@
+s1 | BLIND | The bench meter converts photocurrent using the same stored calibration (r1) that could be wrong, so a calibration error would not show in its reading.
+s2 | WATCHED | The reticle view compares the fibre tip with bregma directly, resolves 0.05 mm against a 0.3 mm limit and stops the run, though this assumes the operator identifies bregma correctly by eye.
+s3 | BLIND | The vernier measures depth from the bregma zero (r3), so an error in that zero shifts the implant while the reading still looks correct.
+s4 | BLIND | The setpoint display is computed from the same calibration (r1) used to set the drive, and its logged number is never compared.
+s5 | BLIND | The pulse-width display counts from the same internal clock (r2) that times the pulse, so clock error cancels out in the reading.
+s6 | BLIND | The duration display relies on the same clock (r2), so it cannot reveal a clock error, and nothing compares its logged number.
+s7 | BLIND | The in-line tap converts its signal with the same calibration (r1), and its logged reading is never compared, so neither a calibration error nor a later power change would be flagged.
+s8 | WATCHED | The acquisition system resolves 2 mV against a 20 mV limit and stops the run if its number is off, and no shared reference is listed that could hide an error.

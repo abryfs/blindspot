@@ -1,0 +1,8 @@
+s1 | BLIND | The volume is read by eye off barrel graduations and only logged, and an aliquot error (wrong titre or dilution) or misreading beyond 0.5 uL would not be flagged by anything in the rig.
+s2 | WATCHED | The readout shows the zero position and a stop happens if it is off, although the by-eye bregma misjudgement is inherited into the stored zero (this is the only check for the step as described).
+s3 | BLIND | The encoder reports the commanded position from the stored zero r1, so an error in the zero carries through undetected and the encoder cannot show where the tip physically is.
+s4 | BLIND | The DV encoder counts from the same stored zero and does not see tissue dimpling or a zero error, so the depth error would not show.
+s5 | BLIND | The pump display shows the commanded volume relying on the entered diameter, so a wrong diameter, a clogged tip, or a wrong s1 loaded volume would only be logged and not flagged.
+s6 | WATCHED | The countdown timer reads elapsed time and the run stops if it is off, and the 120 s tolerance is coarse compared with its 1 s resolution.
+s7 | BLIND | No instrument measures the retraction speed, so a deviation of more than 2 mm/min would go unseen.
+s8 | WATCHED | The microscope software measures the labelled area directly and the run stops if its number is off, with 0.05 mm2 resolution against a 0.4 mm2 tolerance.

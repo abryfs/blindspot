@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The only record is the pipette's own dial setting (i1), and nothing measures the liquid that actually left the tip.
+s2 | WATCHED | 1 | The separate cell counter (i2) images an aliquot of the suspension, can resolve 1.5 million cells/mL against a limit of 4 million, and stops the run if the value is off.
+s3 | BLIND | 2 | The setup report (i3) uses the sorter's own detectors and the same lot-file target (r1) as the adjustment, so a wrong target would pass its own check.
+s4 | WATCHED | 1 | The side stream camera (i4), with its own diode laser, observes where the test beads actually land, resolves 0.1 drops against a limit of 0.3, and does not rely on the stored break-off image.
+s5 | BLIND | 2 | The display (i6) reads the same thermistor and offset (r4) that control the chiller, so a wrong temperature would still show as 4 C.
+s6 | BLIND | 2 | The gate file (i7) only records where the gate was drawn, and the unstained plot (i8) relies on the same stored voltages (r2) used to place it, so neither is a separate look.
+s7 | WATCHED | 1 | Although the sorter's event counter (i9) only reports its own decisions, the manual hemocytometer count (i10) separately samples the collection tube and can resolve 20000 cells against a limit of 30000, even though nothing compares it during the run.
+s8 | WATCHED | 1 | The water run (i11) looks for cells still coming out of the line after the backflush, resolves 1% of events against a limit of 3%, and stops the run if too many remain.

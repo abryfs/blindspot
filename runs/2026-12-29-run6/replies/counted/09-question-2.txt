@@ -1,0 +1,9 @@
+s1 | WATCHED | 1 | The OD600 spectrophotometer reads the culture aliquot independently against its own media blank, resolves 0.02 against a 0.3 tolerance, and gates induction.
+s2 | BLIND | 3 | The IPTG concentration is computed from the dialed volume and an assumed stock strength (r1) and never measured in the culture, so a weak stock goes unseen.
+s3 | BLIND | 2 | The display probe shares the thermostat calibration that drives heating, so it reports its own setpoint and cannot disagree with a bias.
+s4 | WATCHED | 1 | The molded tube graduations are a separate look at the volume with 5 mL resolution against a 10 mL tolerance, though they are coarse and only logged.
+s5 | BLIND | 3 | The controller reports the commanded %B assuming the Buffer B stock (r2) is at nominal imidazole, so the actual wash concentration is never sensed.
+s6 | BLIND | 2 | The pump controller reports its own commanded elution value from the same Buffer B stock (r2), so a wrong stock cannot show up.
+s7 | WATCHED | 1 | The final volume is read on a separate pipette scale with 0.05 mL resolution against a 0.3 mL tolerance, and the run stops to top up if it is off.
+s8 | BLIND | 2 | The NanoDrop subtracts the blank taken on the elution buffer (r3), so the sample and the check share the same zero and a bad baseline passes straight through.
+s9 | BLIND | 2 | The densitometry is the only readout of purity, it depends on even staining, and it is only recorded with nothing independent to compare it against.

@@ -1,0 +1,8 @@
+s1 | BLIND | The volume is read by eye off the barrel graduations (resolution 0.1 uL) and only logged, so a wrong reading or an aliquot problem such as titre or bubbles is never compared against anything.
+s2 | WATCHED | The zero is judged by eye, but the readout is a check on it and the run stops if it is off.
+s3 | WATCHED | The encoder reports commanded position and not physical tip position, so a bad zero would carry through unseen, but the rig stops the run if the number is off and the step is checked at 0.01 mm resolution.
+s4 | BLIND | The DV encoder reports commanded travel from r1 and does not see brain dimpling or a wrong zero, so a real depth error beyond 0.3 mm would not show.
+s5 | BLIND | The pump display shows the commanded volume and relies on the entered diameter, so a wrong diameter, a clogged tip or an s1 error is only logged and never flagged.
+s6 | WATCHED | The countdown timer is read at 1 s resolution against a 120 s tolerance, and if its number is off the run stops.
+s7 | BLIND | Retraction speed has no instrument reading it, so a wrong speed or a stall would not show anywhere in the rig.
+s8 | WATCHED | The microscope software measures the labelled area at 0.05 mm2 resolution against a 0.4 mm2 tolerance, and the run stops if its number is off.

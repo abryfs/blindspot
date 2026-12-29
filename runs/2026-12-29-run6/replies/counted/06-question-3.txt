@@ -1,0 +1,7 @@
+s1 | WATCHED | 1 | The spectrophotometer measures the DNA concentration against its own blank, independent of the lipid lot, with 0.01 ug/uL resolution against a 0.05 tolerance, and the run stops if it is off.
+s2 | BLIND | 3 | The cell counter is a separate look with enough resolution, but its number only goes to a log and nothing compares it, so in effect the seeding density was assumed.
+s3 | BLIND | 2 | The probe reads against the same stored zero that defines the setpoint, so a zero error shifts both and the controller is just reporting on itself.
+s4 | BLIND | 2 | The dispense log records the commanded volume rather than a measured one, so it only repeats what the handler was told to do.
+s5 | BLIND | 2 | Elapsed time is the difference of two timestamps from the same run clock the timer uses, so a clock error is common to both and cannot be seen.
+s6 | BLIND | 3 | No instrument checks the substrate volume, so it was assumed.
+s7 | BLIND | 2 | The reader converts counts to RLU using its own stored calibration/gain file, so a bad calibration passes its own check.

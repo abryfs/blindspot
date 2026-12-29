@@ -1,0 +1,8 @@
+s1 | WATCHED | The profilometer (i1) measures section thickness independently of the microtome, resolves 0.2 um against a 0.8 um limit, and the thickness cannot change afterwards.
+s2 | WATCHED | The gallium cell (i2) checks the stored offset against a physical fixed point through to the final scan, resolving 0.2 degC against a 1.5 degC limit, so later changes are also caught.
+s3 | WATCHED | The platinum probe (i3) averages the buffer temperature over the whole hold without using the controller or its offset, and resolves 0.3 degC against a 2 degC limit.
+s4 | WATCHED | The load cell (i4) measures the delivered volume independently of the pump and resolves 3 uL against a 15 uL limit.
+s5 | WATCHED | The slide thermistor (i5) averages temperature over the full incubation independently of the stored offset, and resolves 0.3 degC against a 2 degC limit.
+s6 | WATCHED | The optical sensor (i6) times DAB contact with its own quartz timer rather than the robot clock, and resolves 2 s against a 20 s limit.
+s7 | WATCHED | The thermopile meter (i7) reads irradiance at the slide plane throughout the scan with its own calibration, and resolves 0.1 mW/cm2 against a 0.5 mW/cm2 limit.
+s8 | WATCHED | The separate microspectrophotometer (i8) measures the same section area with its own lamp and detector, and resolves 0.01 OD against a 0.05 OD limit.

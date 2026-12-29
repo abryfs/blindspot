@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The BCA reading converts absorbance through the curve built from the same BSA batch (r1), so a wrong standard shifts the reported protein mass with nothing to disagree with it, and the pipetted volume is only taken as nominal.
+s2 | BLIND | 2 | The front panel reports the same thermistor and stored offset (r2) that control the heater, so an offset error cannot show.
+s3 | BLIND | 2 | The pipette record only repeats what its motor was told to do, and the mass relies on the vial label, so neither liquid nor enzyme was sensed.
+s4 | WATCHED | 1 | A thermocouple with its own calibration read water beside the samples, independently of r2 and finely enough to show a 5 °C error at the start of the digest, although nothing automatically acts on the logged value or follows the temperature overnight.
+s5 | WATCHED | 1 | A separate UV spectrophotometer measures the redissolved peptides themselves, can resolve an error well inside 0.15 µg/µL, and triggers dilution or rework.
+s6 | BLIND | 3 | The heavy-peak comparison cannot detect errors below 0.5 µL and is confounded by spray and ionisation, so a damaging 0.3 µL error would pass unseen.
+s7 | BLIND | 2 | The calibration report judges the fit using masses computed with the file it has just written, so it is the calibration vouching for itself.
+s8 | BLIND | 2 | The flow sensor is part of the pump's own flow control and sits upstream of the later fittings, so it cannot confirm what actually flows through the column.
+s9 | WATCHED | 1 | The polysiloxane ion's theoretical mass is a reference independent of the calibration file (r3) and can expose a 5 ppm error, although the logged value only protects the result if someone reviews it.

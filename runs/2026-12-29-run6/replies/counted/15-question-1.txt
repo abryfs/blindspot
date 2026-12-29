@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The automated cell counter independently images a sample of the loaded suspension, can resolve 0.6 million cells/mL against a 1.5 million limit, and stops the run if the count is off.
+s2 | BLIND | 2 | The front display reports from the same probe and offset (r1) that control the heater, and although the standalone logger is independent, nothing compares its record during the run.
+s3 | BLIND | 2 | The pump only calculates flow from its own motor steps and stored syringe diameter, so it cannot see leaks, bubbles or a wrong diameter.
+s4 | BLIND | 3 | No instrument independently measures the working solution, and the standard curve made from the same tube (r3) would shift with any error in it.
+s5 | BLIND | 2 | The run log repeats the pump's own calculation using the same stored diameter (r2), and although the balance measurement is independent, nothing compares it during the run.
+s6 | WATCHED | 1 | A separate quartz timer measures the collection interval to within 1 min against a 10 min limit, and the run stops if it is off.
+s7 | BLIND | 3 | Nothing checks the volume actually pipetted into each well, so 50 µL is assumed.
+s8 | BLIND | 2 | The plate reader's concentration is its own conversion against standards from the dosing solution (r3), with no separate measurement that could expose a shared error.

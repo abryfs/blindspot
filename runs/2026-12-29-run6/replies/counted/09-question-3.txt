@@ -1,0 +1,9 @@
+s1 | WATCHED | 1 | The OD600 spectrophotometer is a separate look at the culture against its own media blank, it resolves 0.02 against a 0.3 tolerance, and the run stops if it is off.
+s2 | BLIND | 3 | The pipette only reports the dialed volume and the concentration is computed from an assumed stock strength (r1), so nothing looked at the actual IPTG in the culture.
+s3 | BLIND | 2 | The probe shares the thermostat calibration that drives the heating, so it reports the controller's own belief and cannot show a calibration bias.
+s4 | WATCHED | 1 | The molded tube graduations are a separate look at the lysate volume, and their 5 mL resolution can resolve a 10 mL error.
+s5 | BLIND | 2 | The pump controller reports the commanded %B assuming nominal Buffer B (r2) and does not sense the actual imidazole.
+s6 | BLIND | 2 | The controller reports the commanded elution value from the same Buffer B stock (r2), so a stock error is invisible to it, and the UV peak only guides pooling.
+s7 | WATCHED | 1 | Reading the retentate volume on the pipette scale is a separate look, it resolves 0.05 mL against a 0.3 mL tolerance, and the run stops to top up if it is off.
+s8 | BLIND | 2 | The NanoDrop's result depends on its own blank (r3), so a bad baseline shifts the reading and nothing independent checks it.
+s9 | WATCHED | 1 | Densitometry of the scanned gel is a separate look at band fractions with 5% resolution against a 10% tolerance, though uneven staining is a residual risk.

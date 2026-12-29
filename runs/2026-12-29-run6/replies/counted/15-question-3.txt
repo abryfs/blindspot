@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The cell counter independently images a sample of the loaded suspension, can resolve 0.6 million cells/mL against a 1.5 million limit, and stops the run if the number is off.
+s2 | WATCHED | 1 | The front display only repeats the heater's own probe and offset, but the standalone logger has its own sensor, power and calibration and resolves 0.5 °C against a 1 °C limit, although its record must be checked afterwards because nothing compares it during the run.
+s3 | BLIND | 2 | The pump calculates flow from its own motor steps and stored syringe diameter without sensing liquid, so leaks, bubbles or a wrong diameter would not show.
+s4 | BLIND | 3 | No instrument measures the working solution's concentration, and standards diluted from the same tube cannot disagree with it.
+s5 | WATCHED | 1 | The pump log is only self-report, but the balance independently measures mean flow to 0.05 µL/min against a 0.15 limit, although its logged value must be checked afterwards because nothing compares it during the run.
+s6 | WATCHED | 1 | A separate hand-started quartz timer measures the collection time to 1 min against a 10 min limit and stops the run if it is off.
+s7 | BLIND | 3 | Nothing checks the volume actually delivered to each well, so 50 µL is assumed.
+s8 | BLIND | 2 | The plate reader vouches for its own conversion using standards made from the dosing solution, so an error in that solution shifts the scale without showing.

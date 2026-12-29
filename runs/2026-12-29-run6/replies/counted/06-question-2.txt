@@ -1,0 +1,7 @@
+s1 | WATCHED | 1 | The spectrophotometer is a separate instrument that reads the DNA concentration against its own blank, resolves 0.01 ug/uL (finer than the 0.05 tolerance), and stops the run if the number is off.
+s2 | BLIND | 3 | The cell counter is a separate look and resolves 3000 cells/well, but its number is only logged and nothing compares it, so a wrong density would go unnoticed.
+s3 | BLIND | 2 | The incubator probe is referenced to the same stored zero that defines the setpoint, so it reports on itself and cannot disagree with a zero error.
+s4 | BLIND | 2 | The dispense log records the commanded volume rather than a measured one, so the handler is only reporting its own intent.
+s5 | BLIND | 2 | The elapsed time is computed from the same shared run clock that times the incubation, so a clock error is in both readings.
+s6 | BLIND | 3 | No instrument checks the substrate volume, so it is assumed.
+s7 | BLIND | 2 | The reader converts counts to RLU with its own stored calibration file, so it vouches for itself and cannot show a calibration error.

@@ -1,0 +1,8 @@
+s1 | WATCHED | 1 | The cell counter draws its own aliquot, measures density on its own calibration finely enough (50,000 against a 300,000 cells/mL limit), and stops the run if the number is off.
+s2 | BLIND | 2 | The dispense log only repeats the volume the liquid handler was programmed to deliver, so a short or missed dispense would look the same.
+s3 | WATCHED | 1 | A separate thermistor logs the actual temperature continuously, independent of the heater setpoint, although nothing compares it during the run, so drift must be checked in the log before the result is trusted.
+s4 | WATCHED | 1 | The seal test measures the current actually passing the seal and can stop the run, but it relies on r1 and does not show whether the seal held after this step.
+s5 | WATCHED | 1 | The capacitive-transient fit measures the cell's actual electrical response and can stop the run, but it relies on r1 and does not show later changes in access resistance.
+s6 | BLIND | 2 | The holding potential reported is just the command sent through r1, with no independent electrode measurement to disagree with it.
+s7 | BLIND | 2 | The concentration is calculated from the batch sheet and programmed transfer volume, so a degraded or mislabelled stock or a failed transfer would go unseen.
+s8 | BLIND | 2 | The amplifier that records the current is the only witness to its own amplitude, using the same gain and zero calibration, and its ability to stop the run adds no separate look.

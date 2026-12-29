@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The only record is the volume dialled on the pipette itself (i1), and nothing measures the liquid that actually left the tip.
+s2 | WATCHED | 1 | A separate cell counter (i2) images an aliquot, can resolve 1.5 million cells/mL against a 4 million limit and stops the run, although it does not see later changes in the tube.
+s3 | BLIND | 2 | The setup report (i3) uses the sorter's own detectors and the same lot file (r1) as the adjustment, so a wrong target would pass its own check.
+s4 | WATCHED | 1 | The side stream camera (i4), with its own laser, sees where test beads actually go and can resolve 0.1 drops against a 0.3 limit, whereas the later stream monitor (i5) only checks for drift from the stored image (r3).
+s5 | BLIND | 2 | The display (i6) reads the same thermistor and offset (r4) that control the chiller, so an offset would never show.
+s6 | BLIND | 2 | The gate file (i7) only records what was drawn, and the unstained plot (i8) comes from the same detectors at the same stored voltages (r2), so it cannot independently expose an inherited detector error.
+s7 | WATCHED | 1 | The hemocytometer count (i10) independently examines the collected cells and can resolve 20000 against a 30000 limit, unlike the event counter (i9), although it is rough and nothing acts on it during the run.
+s8 | WATCHED | 1 | The water run (i11) directly observes what is still coming out of the sample line after the backflush, resolves 1% against a 3% limit and stops the run, even though it uses the sorter's own detection.

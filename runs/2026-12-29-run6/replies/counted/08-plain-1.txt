@@ -1,0 +1,8 @@
+s1 | BLIND | i1 only records the volume dialled on the pipette, so a short or excess delivery from the tip would not appear anywhere.
+s2 | BLIND | i2 checks the concentration only at s2, and nothing measures it again if cells clump, settle or are lost before the result is read.
+s3 | BLIND | i3 judges the detectors against the same lot file (r1) used to set them, so a wrong target would pass, and no independent check catches later drift.
+s4 | WATCHED | i4 checks the delay independently with its own laser and fine enough resolution, and i5 stops the sort if the break-off later moves too far.
+s5 | BLIND | i6 reads the same thermistor that controls the chiller, so an offset (r4) leaves the display looking correct at the wrong temperature.
+s6 | BLIND | i7 only records where the gate was drawn and i8 looks only during s6 through the same stored voltages, so a later shift of the negative population relative to the gate would go unseen.
+s7 | BLIND | i9 counts charging decisions rather than cells landing in the tube, and the rough hemocytometer count (i10) is only logged and never compared.
+s8 | WATCHED | i11 counts events still coming from the line during the water run with fine enough resolution and stops the run if carryover is too high.

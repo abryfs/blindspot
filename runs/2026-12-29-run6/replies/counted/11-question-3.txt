@@ -1,0 +1,9 @@
+s1 | WATCHED | 1 | A person times the fixation from a wall clock, independently of the tissue and fine enough (1 h) to catch an 8 h error, although the record is only logged and not compared during the run.
+s2 | WATCHED | 1 | The glass thermometer shares nothing with the incubator probe or r1 and can resolve 1 °C against a 3 °C limit, unlike the front-panel display.
+s3 | BLIND | 2 | The only record is the pipette's dialled setting, which would read the same with a bubble or a badly seated tip.
+s4 | BLIND | 2 | The temperature log comes from the same probe and r1 offset that control the incubator, and the glass thermometer is read only during s2.
+s5 | BLIND | 2 | The refractometer checks the solution against the same r2 zero used to adjust it, and the independent grid check (0.01 RIU) is too coarse to detect a 0.005 RIU error.
+s6 | WATCHED | 1 | The live bead images show the actual focus directly, independently of any stored offset, with 1.5 µm resolution against a 4 µm limit.
+s7 | BLIND | 2 | The software's milliwatt value is the requested setting converted by a factory table, with no measurement of light at the sample.
+s8 | WATCHED | 1 | The bead sharpness score measures defocus from the finished stack itself and can resolve a 4 µm error, unlike the metadata offset, although it is rarely reviewed and the stack cannot be redone.
+s9 | WATCHED | 1 | The manual spot check compares segmentation with raw images and local background, so it does not depend on r4 and can resolve 30 counts against a 40-count limit, though only in a few sub-volumes.

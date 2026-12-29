@@ -1,0 +1,9 @@
+s1 | BLIND | The fluorometer re-read (i1) uses the same standards kit (r4) as the original quantification, so a bad standard shifts both alike, and it cannot see concentration changes after it is read.
+s2 | BLIND | The eye check (i2) is fine enough at teaching time, but the height error can still change afterwards, and the later level detection (i5) is expressed from the same stored zero.
+s3 | BLIND | The run log (i3) only repeats the command based on the volume calibration (r2) and is never compared, while the visual check (i4) cannot see errors below 4 µL, well above the 1.5 µL limit.
+s4 | BLIND | Level detection (i5) expresses tip height from the same stored deck zero (r1) that positions the tip, so an error in that zero cancels out of its reading.
+s5 | BLIND | The pressure monitor (i6) resolves only 2 µL against a 0.7 µL limit, and the transfer log (i7) records the requested volume rather than what was delivered and is never compared.
+s6 | BLIND | The ROX trace (i8) resolves only 2.5 µL against a 2 µL limit and nothing compares it during the run.
+s7 | BLIND | The block temperature log (i9) shares the sensor calibration (r3) that controls heating, so an offset would not appear, and the log is never compared.
+s8 | BLIND | No instrument measures well-to-well optical correction error, and the ROX trace (i8) itself relies on the same optical calibration (r5).
+s9 | WATCHED | The inter-plate control comparison (i10) can detect a 0.3-cycle error against a 0.5-cycle limit, stops the run if it is off, and does not rely on anything that sets the baseline or threshold.

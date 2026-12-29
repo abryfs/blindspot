@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The re-read uses a curve from the same standards kit (r4) as the original quantification, so a bad standard would make both agree.
+s2 | WATCHED | 1 | The operator's eye and paper check uses no stored value, can resolve 0.4 mm against a 0.8 mm limit, and stops the run if the height is off.
+s3 | BLIND | 2 | The run log only repeats the commanded volume from the handler's own calibration, and the visual check cannot see errors below 4 µL against a 1.5 µL limit.
+s4 | BLIND | 2 | Liquid level detection expresses height from the same stored deck zero (r1) that positions the tip, so it is not a separate look.
+s5 | BLIND | 2 | The log only repeats the requested volume, and the pressure monitor cannot resolve errors below 2 µL against a 0.7 µL limit.
+s6 | BLIND | 3 | The ROX trace cannot resolve a 2 µL loss because its smallest detectable error is 2.5 µL, and nothing compares it during the run.
+s7 | BLIND | 2 | The block log comes from the same sensors and calibration (r3) that control the heating, so an offset would not show.
+s8 | BLIND | 3 | No instrument measures well-to-well error after correction, so the stored optical calibration is simply assumed to be right.
+s9 | WATCHED | 1 | The inter-plate control is an independent biological reference for the threshold setting, resolves 0.3 cycles against a 0.5 cycle limit, and stops the run if it is off.

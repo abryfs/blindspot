@@ -1,0 +1,8 @@
+s1 | BLIND | i1 would stop a tilt error over 3 deg at the time of adjustment, but the mouse or headplate can shift afterwards and nothing measures tilt again.
+s2 | BLIND | i3 checks real power only during s2, so later laser or Pockels drift goes unseen, and i2 only converts the command through the possibly stale curve r1.
+s3 | BLIND | No instrument measures the stored zero against the true dura, i4 counts from that zero, and i5 judges the imaging plane rather than the zero.
+s4 | BLIND | i5 checks the plane only when it is set, and although i10 could reveal later drift beyond 8 um, its value is only saved and never compared.
+s5 | BLIND | i6 shows the requested control voltage, not the voltage at the tube, and nothing compares even that value.
+s6 | BLIND | i7 could reveal an onset error over 100 ms and i8 logs the requested flip times, but neither is compared with the intended onset, and i9 only checks alignment to the recorded photodiode edges.
+s7 | BLIND | i9 would catch ordinary misalignment, but its times all come from the DAQ clock r3, so an error originating in that clock would carry into both the alignment and the check.
+s8 | BLIND | i11 is the pipeline's own result, built from the same masks, neuropil subtraction and baseline, and nothing compares it with an independent value.

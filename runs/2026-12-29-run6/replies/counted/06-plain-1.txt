@@ -1,0 +1,7 @@
+s1 | BLIND | The spectrophotometer reads the DNA concentration but not the lipid lot, so a weak or strong r3 lot that carries into the complex would pass unseen.
+s2 | WATCHED | The cell counter independently measures seeding density with 3000 cells/well resolution, finer than the 8000 tolerance, and records it in the log.
+s3 | BLIND | The probe is referenced to the same stored zero as the setpoint, so a shifted zero changes the real temperature while the reading still looks correct.
+s4 | BLIND | The dispense log records the commanded volume, not a measured one, so a real dispensing error would not appear.
+s5 | BLIND | Elapsed time is taken from the same shared run clock that drives the timer, so a clock error affects both equally and cannot be seen.
+s6 | BLIND | No instrument checks the substrate volume dispensed, so a wrong volume would go unnoticed.
+s7 | BLIND | The reader converts counts to RLU with the same calibration/gain file that could be wrong, so a bad r4 file would shift the readout without any sign.

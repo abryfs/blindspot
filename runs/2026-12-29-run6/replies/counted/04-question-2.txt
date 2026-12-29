@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The bench meter converts photocurrent to mW with r1, the same stored calibration this step depends on, so a wrong calibration would give a reassuring number.
+s2 | BLIND | 2 | The operator's by-eye alignment through the microscope both sets the zero and judges it, so no independent view could disagree about where true bregma is.
+s3 | BLIND | 2 | The vernier measures depth from r3, the zero set in s2, so an offset in that zero moves the implant without changing the reading.
+s4 | BLIND | 2 | The controller display is computed from drive current through r1 rather than from measured light, and its logged number is never compared.
+s5 | BLIND | 2 | The generator displays its own programmed width, counted by the same r2 clock that times the pulse, so clock error is invisible to it.
+s6 | BLIND | 2 | The displayed train duration is the generator's own setting timed by r2, and it is only logged, never compared.
+s7 | BLIND | 2 | The in-line tap does sense light, but it converts it with the shared r1 calibration and nothing compares its log, even though the power can still change before the result is read.
+s8 | BLIND | 2 | The electrode and amplifier that make the recording are also the only source of its amplitude, so stopping on an off number does not provide a second, independent look.

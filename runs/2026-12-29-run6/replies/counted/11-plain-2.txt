@@ -1,0 +1,9 @@
+s1 | BLIND | The handwritten times (i1) are precise enough to reveal an 8 h error, but they are only logged and nothing compares them, so a wrong fixation time would pass unflagged.
+s2 | WATCHED | The glass thermometer (i3) is independent of the faulty-probe risk r1, resolves 1 °C against a 3 °C limit, and stops the run, although the front-panel display would not reveal a probe offset.
+s3 | BLIND | The pipette record (i4) is only the dialled setting, so a bubble or poorly seated tip would not appear, and nothing compares the number anyway.
+s4 | BLIND | The temperature log (i5) comes from the same built-in probe as the controller, so an r1 offset is invisible in it, and nothing compares it during the run.
+s5 | BLIND | The refractometer (i6) shares the water zero r2 used to adjust the solution, and the grid check (i7) resolves only 0.01 RIU against a 0.005 RIU limit.
+s6 | WATCHED | The live bead view (i8) measures focus from the image itself, resolves 1.5 µm against a 4 µm limit, and stops the run if it is off.
+s7 | BLIND | The software power value (i9) comes from a factory table rather than a measurement at the sample, so fibre coupling loss would not show.
+s8 | BLIND | The metadata offset (i10) only repeats the commanded value and misses thermal drift, while the bead score (i11) could detect it but is merely saved and compared by nothing.
+s9 | WATCHED | The manual spot check (i13) compares the segmentation with raw images, resolves 30 counts against a 40-count limit, and stops the run, so a shifted dark level would show even though the script log (i12) would not reveal it.

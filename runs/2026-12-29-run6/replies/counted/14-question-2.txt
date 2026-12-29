@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The BCA re-check (i1) builds its curve from the same standard batch (r1), so a wrong stated concentration shifts the dilution and the check together.
+s2 | BLIND | 2 | The front-panel display (i2) reports from the same sensor and calibration (r2) that control the heater, and nothing measures the sample tube.
+s3 | BLIND | 2 | The log (i3) only restates the volume implied by the programmed vacuum and draw time, so a bubble or clog would not change it.
+s4 | WATCHED | 1 | Marker migration (i5) depends on the voltage actually applied without using r3, can resolve 18 V against a 25 V limit, and gets the capillary rejected if wrong.
+s5 | BLIND | 2 | The logged dose (i6) is calculated from programmed lamp time and nominal output, with no light sensor at the capillaries.
+s6 | BLIND | 2 | The stage and pressure sensors detect the events, but their times are stamped by the same clock (r4) that times the incubation, so a clock error is invisible.
+s7 | WATCHED | 1 | The masked pixels (i8) give a live dark level independent of the stored frame and fine enough to expose a 40-count error while it can still be corrected, although someone must open the metadata to act on it.
+s8 | BLIND | 2 | The baseline check (i9) works on images already corrected with the stored dark frame (r5), so it inherits that frame's error.

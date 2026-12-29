@@ -1,0 +1,8 @@
+s1 | BLIND | 2 | The bench meter converts photocurrent to mW with its own stored calibration (r1), so an error in that calibration passes into the reading unchallenged.
+s2 | BLIND | 2 | The operator's by-eye sighting through the microscope both sets the zero and judges it, so there is no independent view of true bregma.
+s3 | BLIND | 2 | The vernier measures depth from the zero set in s2 (r3), so an offset in that zero leaves the depth reading looking correct.
+s4 | BLIND | 2 | The controller displays a power computed from drive current using the same calibration (r1) that sets the drive, and nothing compares the logged number.
+s5 | BLIND | 2 | The pulse generator reports its programmed width as counted by its own clock (r2), so a clock error would not show.
+s6 | BLIND | 2 | The generator reports the train length from the same internal clock that times it, and the logged number is never compared.
+s7 | BLIND | 2 | The in-line photodiode is separate hardware but converts to mW with the shared calibration (r1), so it cannot expose that error, and its log is not compared during the run.
+s8 | BLIND | 2 | The amplifier and acquisition system that make the recording also report its amplitude, so no independent measurement could disagree, even though an off number would stop the run.

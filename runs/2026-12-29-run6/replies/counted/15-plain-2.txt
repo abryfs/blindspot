@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter independently measures the loaded suspension, resolves 0.6 million cells/mL against a 1.5 million limit, and stops the run if the value is off.
+s2 | WATCHED | The front display shares the heater's probe and offset and so would miss an offset error, but the standalone logger would record a 1 °C error in its downloaded file, although nothing checks it during the run.
+s3 | BLIND | The pump display only calculates flow from motor steps and the stored diameter, so a leak, bubble or wrong diameter during culture can go unseen, and the later balance reading cannot reveal a culture-only fault.
+s4 | BLIND | The standards are diluted from the same working solution that doses the chip, so a concentration error shifts both together and no other instrument measures it.
+s5 | WATCHED | The pump log cannot sense true flow, but the balance independently records mean flow during collection with enough resolution (0.05 against 0.15 µL/min), although only in a log that nothing compares during the run.
+s6 | WATCHED | The hand-started bench timer resolves 1 minute against a 10-minute limit and stops the run if the collection time is off.
+s7 | BLIND | No instrument checks the volume pipetted into each well.
+s8 | BLIND | The plate reader converts signal using standards made from the dosing solution, so an error in that solution can bias the reported effluent concentration without any sign.

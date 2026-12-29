@@ -1,0 +1,9 @@
+s1 | BLIND | The plate reader converts absorbance using the same BSA batch (r1) that could be wrong and does not sense the pipetted volume, and the later A280 check can be masked by dilution and is not a reliable test of the protein mass first loaded.
+s2 | WATCHED | The front panel cannot reveal its own offset error, but the independent thermocouple would record that same offset at digestion in the log, although nothing compares it automatically.
+s3 | BLIND | The dispense record only repeats what the motor was told to do, so a short delivery or a wrong or degraded trypsin aliquot would look normal.
+s4 | BLIND | The thermocouple value is written down only at the start, so a temperature change later in the overnight digest would go unrecorded.
+s5 | BLIND | The A280 reading is a one-time check, so later evaporation or peptide loss to the vial could change the concentration unnoticed.
+s6 | BLIND | The heavy peak area can only resolve errors of 0.5 µL or more, which is coarser than the 0.3 µL limit.
+s7 | WATCHED | The calibration report is self-referential, but the background ion check in each run independently records any mass error or later drift in the run file, although it is not compared automatically.
+s8 | BLIND | The flow sensor sits upstream of the column, so a small leak at a later fitting could reduce column flow without showing.
+s9 | WATCHED | The polysiloxane ion check resolves 1 ppm against a known mass and saves it for every run, although someone has to look at it.

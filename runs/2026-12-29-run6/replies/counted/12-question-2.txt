@@ -1,0 +1,8 @@
+s1 | BLIND | 3 | No instrument reads the insert-to-vector molar ratio, so the target ratio is simply assumed to have been achieved.
+s2 | BLIND | 2 | The heat block display reports its own setpoint rather than the temperature in the tube, so the block is only vouching for itself.
+s3 | WATCHED | 1 | A standalone hand-operated timer, independent of the shaker and cells, measures the recovery time, although its logged value is not compared during the run.
+s4 | BLIND | 3 | Nothing measures the ampicillin concentration in the plate, so any error in the r3 stock batch passes through unseen.
+s5 | BLIND | 2 | The incubator thermometer shares the thermostat loop and its drift (r2), so it could not disagree with the incubator's own error.
+s6 | WATCHED | 1 | The operator counts the separate colonies by eye before picking, independently of the plating process, and a wrong count stops the run.
+s7 | BLIND | 2 | The thermocycler reports its programmed annealing temperature from its own block controller, with no independent probe.
+s8 | BLIND | 2 | The Nanodrop's concentration rests on its own stored blank (r1), so a wrong zero carries straight into the number and the run-stop check cannot reveal it.

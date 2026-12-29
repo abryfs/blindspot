@@ -1,0 +1,8 @@
+s1 | BLIND | The i1 re-check can catch dilution mistakes, but it uses the same BSA standard batch (r1), so a wrong stated concentration shifts both the dilution and the check together.
+s2 | BLIND | The heat block display (i2) relies on the same sensor calibration (r2) that controls the heater, never touches the sample and is not formally compared.
+s3 | BLIND | The logged plug volume (i3) comes from the programmed vacuum and draw time, so a bubble, clog or viscous lysate leaves it unchanged.
+s4 | WATCHED | Although the voltage readback (i4) shares r3, the marker migration check (i5) depends on the applied voltage, can resolve 18 V against a 25 V limit and stops the run.
+s5 | BLIND | The logged UV dose (i6) is calculated from lamp-on time and nominal output, so an ageing lamp would not show.
+s6 | BLIND | The incubation timestamps (i7) come from the same controller clock (r4) that times the step, and nothing compares them.
+s7 | WATCHED | A wrong stored dark level leaves a nonzero baseline in the subtracted images, which i9 can resolve to 25 counts against a 40-count limit and stops the run, even though the i8 comparison is only logged.
+s8 | WATCHED | The baseline check (i9) compares the dark-subtracted signal with zero, so it detects offsets well within the 50-count limit, including one inherited from the dark frame, and stops the run.

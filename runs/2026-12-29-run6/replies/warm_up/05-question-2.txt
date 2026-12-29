@@ -1,0 +1,7 @@
+s1 | BLIND | 3 | i1 is independent of the stored zero but checks it only at s7, after the zero has already been used to dispense in s2 and could since have changed, so nothing shows what it was when it mattered.
+s2 | WATCHED | 1 | i2 weighs the loaded boat during this step with its own zero, internal weight and power supply, and can resolve 0.05 mg against a 0.5 mg limit.
+s3 | WATCHED | 1 | i3 finds the liquid level at readout from the meniscus and flask geometry, taking nothing from the syringe pump, and can resolve 0.03 mL against a 0.25 mL limit.
+s4 | WATCHED | 1 | i4 measures the solution itself at readout with its own sensor and bridge, sharing nothing with the jacket controller, and can resolve 0.1 °C against a 1 °C limit.
+s5 | BLIND | 3 | i5 looks only at s7, after the cell was filled at s6, so solid present at filling could have dissolved in the meantime and the late reading would not show it.
+s6 | WATCHED | 1 | i6 measures the filled cell's actual path by near-infrared fringes, independently of the spacer's nominal thickness and the UV photometer, and can resolve 0.3 µm against a 2 µm limit.
+s7 | WATCHED | 1 | i7 determines concentration by refractive index with its own source, detector and calibration, without the UV absorbance or quartz cell, and can resolve 0.05 mM against a 0.3 mM limit.

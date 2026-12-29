@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the suspension during loading, resolves 0.6 million cells/mL against a 1.5 million limit, stops the run if off, and the loaded density cannot change afterwards.
+s2 | WATCHED | The front display shares the probe's offset error, but the standalone logger records temperature independently and finely enough (0.5 °C against 1 °C), although the error would only be seen if someone checks its file.
+s3 | BLIND | The pump display only calculates flow from motor steps and stored diameter, so a leak or bubble during culture would go unseen, and the later effluent weighing does not measure culture-period flow.
+s4 | BLIND | No independent instrument measures the working solution, and the plate reader's standards are diluted from the same tube, so a dilution error shifts them too.
+s5 | WATCHED | The pump log cannot see diameter errors or leaks, but weighing the effluent independently records mean flow to 0.05 µL/min against a 0.15 limit, at the lower outlet only and visible only if the log is checked.
+s6 | WATCHED | The bench timer resolves 1 min against a 10 min limit and stops the run if the collection time is off.
+s7 | BLIND | No instrument checks the volume pipetted into each well.
+s8 | BLIND | The plate reader converts signal using standards made from the dosing solution, so an error in that solution can bias the reported effluent concentration without any sign.

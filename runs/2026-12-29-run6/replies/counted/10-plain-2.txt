@@ -1,0 +1,8 @@
+s1 | BLIND | No instrument measures the stock concentration, so a mixing or labelling error, or a later change in the solution, would go unseen.
+s2 | WATCHED | The balance reads body mass directly, resolves far finer than the 15 g limit, and stops the run if its number is off.
+s3 | WATCHED | The collection tube independently measures the dispensed volume to the required 0.05 mL and the reading is logged, although it is only caught if someone checks the log because nothing compares it during the run.
+s4 | WATCHED | The pump readout at s6 reports the commanded volume to 0.01 mL and stops the run if it is off, so a wrongly programmed volume would show.
+s5 | BLIND | The baseline counter takes elapsed time from the same PC clock (r3) that could be wrong, so a clock-induced rate error would look normal.
+s6 | BLIND | The pump readout reports the command rather than what left the needle, so a leak, blockage or calibration fault during infusion would not show.
+s7 | BLIND | The post-dose counter relies on the same PC clock (r3), so its stop check cannot reveal a rate error caused by that clock.
+s8 | BLIND | No instrument reads or checks the computed rate change, so an arithmetic or transcription error would pass unnoticed.

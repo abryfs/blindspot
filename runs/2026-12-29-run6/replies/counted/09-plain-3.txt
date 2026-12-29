@@ -1,0 +1,9 @@
+s1 | WATCHED | The OD600 reader resolves 0.02, far finer than the 0.3 tolerance, and the run stops if its value is off.
+s2 | BLIND | The final IPTG concentration is computed from the dialed volume and the assumed stock strength, so a weak or degraded stock (r1) is never detected.
+s3 | BLIND | The probe shares the thermostat calibration that drives heating, so a calibration bias shifts the real temperature while the display looks normal.
+s4 | WATCHED | The tube graduations are an independent reading that resolves 5 mL, finer than the 10 mL tolerance, so a wrong volume would show in the logged number.
+s5 | BLIND | The pump reports the commanded %B assuming nominal Buffer B, so an off-strength imidazole stock (r2) gives the wrong wash concentration with a normal-looking reading.
+s6 | BLIND | The commanded elution value comes from the same Buffer B stock (r2) and is not sensed in-line, so a stock error passes the check unseen.
+s7 | WATCHED | The retentate volume is read directly on the pipette scale at 0.05 mL resolution, and the run stops to top up if it is off target.
+s8 | BLIND | A bad baseline blank (r3) shifts the A280 concentration, and the instrument's own number looks consistent, so the stop check cannot catch it.
+s9 | BLIND | The densitometry value is only recorded and judged by eye, and uneven staining biases the band fraction in a way nothing in the rig would flag.

@@ -1,0 +1,9 @@
+s1 | WATCHED | The OD600 spectrophotometer resolves 0.02 against a 0.3 tolerance, and the run stops if its reading is off.
+s2 | BLIND | The IPTG concentration is computed from the dialed pipette volume and an assumed stock strength, so a weak or degraded thawed stock (r1) would go unseen.
+s3 | BLIND | The temperature probe shares the thermostat calibration that drives heating, so a calibration bias shifts both together and shows nothing.
+s4 | WATCHED | The tube graduations are an independent reading that resolves 5 mL against a 10 mL tolerance, and the value is recorded, so a volume error would show.
+s5 | BLIND | The pump controller reports the commanded %B assuming nominal Buffer B, so an off-strength stock (r2) gives the wrong wash imidazole with a normal-looking reading.
+s6 | BLIND | The elution value is the commanded one from the same Buffer B stock (r2), so a stock error is invisible even though the run stops on the displayed value.
+s7 | WATCHED | The final volume is read directly on the pipette scale at 0.05 mL resolution, and the run stops to top up if it is off.
+s8 | BLIND | The A280 reading depends on a blank taken on elution buffer (r3), and a bad blank shifts the concentration with no independent check.
+s9 | WATCHED | The densitometry is an independent measurement of the purity itself and resolves 5% against a 10% tolerance, so an error would show in the recorded value.

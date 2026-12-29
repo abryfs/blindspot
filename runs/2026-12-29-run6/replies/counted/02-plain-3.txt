@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reports particles per mL, not viable cells, so a suspension with many dead cells or debris could pass while viable density is too low.
+s2 | BLIND | The dispense log only repeats the programmed volume, so a clogged tip, short dispense or missed well would look normal.
+s3 | WATCHED | An independent thermistor with 0.1 degC resolution logs the actual temperature continuously, so drift would appear in the log, although nothing flags it during the run.
+s4 | BLIND | Seal resistance is checked only during s4, so a seal that degrades afterwards, before the result is read, would not be seen.
+s5 | BLIND | Access resistance is checked only during s5, so later resealing or a rise in resistance would not be seen.
+s6 | BLIND | The reported holding potential is just the command sent through the calibration file (r1), so a wrong scale or zero would still read as correct.
+s7 | BLIND | The concentration is calculated from the batch sheet and programmed volume, so a degraded or mislabelled stock or a failed transfer would not show.
+s8 | BLIND | The current is converted using the amplifier's own gain and zero calibration with no independent reference, so a calibration error would bias the amplitude unnoticed.
