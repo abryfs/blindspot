@@ -1,0 +1,34 @@
+Dexamethasone and NFE2L2 mRNA in A549 cells by SYBR Green RT-qPCR
+
+A flat result is meant to show: No difference in NFE2L2 mRNA between dexamethasone and vehicle wells is meant to show that 100 nM dexamethasone for 6 h does not alter NFE2L2 expression in A549 cells.
+
+1. A549 cells (ATCC CCL-185) were grown in Ham's F-12K medium with 10% fetal bovine serum and 1% penicillin-streptomycin at 37 °C and 5% CO2, and passaged twice a week at a 1:6 split with 0.25% trypsin-EDTA.
+2. Cells between passages 8 and 15 were counted on a Countess 3 with trypan blue and seeded at 3 × 10^5 cells per well in 6-well plates in 2 mL medium, then left to attach for 24 h.
+3. Dexamethasone (Sigma-Aldrich D4902) was dissolved in DMSO to 10 mM and stored at −20 °C in 20 µL aliquots; each aliquot was thawed once.
+4. On the day of treatment the stock was diluted 1:100 in warm medium to 100 µM and 2 µL was added per well for a final concentration of 100 nM; vehicle wells received 2 µL of medium containing 1% DMSO.
+5. Each plate held three dexamethasone wells and three vehicle wells laid out according to the plate map in the lab notebook, and tubes carried the well code through every later step.
+6. Plates were swirled and returned to the incubator for 6 h; the times of addition and harvest were written on the plate lid.
+7. Medium was aspirated, wells were rinsed once with 1 mL ice-cold PBS, and cells were lysed in the well with 350 µL Buffer RLT containing 1% β-mercaptoethanol.
+8. Lysates were passed through QIAshredder columns and RNA was purified with the RNeasy Mini Kit on a QIAcube Connect, including the 15 min on-column DNase I digestion, and eluted in 40 µL RNase-free water.
+9. Benches, racks and pipettes were wiped with RNaseZap before RNA work, and filter tips were used throughout.
+10. RNA concentration was read on a NanoDrop One from 1.5 µL of each eluate.
+11. RNA integrity was assessed on a TapeStation 4200 with RNA ScreenTape, and samples with a RIN of 7.0 or higher were taken forward.
+12. RNA was kept at −80 °C until reverse transcription.
+13. For each sample 1 µg RNA was reverse transcribed in 20 µL with the iScript cDNA Synthesis Kit (Bio-Rad) on a C1000 Touch thermal cycler (25 °C for 5 min, 46 °C for 20 min, 95 °C for 1 min); a matching reaction without reverse transcriptase was set up for every sample.
+14. cDNA was diluted 1:10 in nuclease-free water and kept at −20 °C.
+15. Primers for NFE2L2, FKBP5, GAPDH and RPLP0 were designed in Primer-BLAST against RefSeq mRNA to span an exon-exon junction, with amplicons of 80 to 140 bp, and were ordered desalted from IDT.
+16. Primer efficiency was measured on a separate plate from a five-point, four-fold dilution series of pooled cDNA; every pair gave an efficiency between 93% and 104% with R² above 0.99.
+17. Reactions of 10 µL contained 5 µL PowerUp SYBR Green Master Mix (Applied Biosystems), 300 nM of each primer and 2 µL of diluted cDNA, and were assembled in a UV-treated PCR workstation.
+18. For each sample and primer pair one premix was prepared and dispensed by hand into three wells of a 384-well plate following a printed plate layout; all four primer pairs for an experiment were on the same plate.
+19. The plate was sealed with optical film, spun at 1,000 × g for 1 min and run on a QuantStudio 5 (50 °C for 2 min, 95 °C for 2 min, then 40 cycles of 95 °C for 15 s and 60 °C for 1 min), followed by a melt curve from 60 °C to 95 °C.
+20. Melt curves showed a single peak for every primer pair in all sample wells.
+21. Reactions without reverse transcriptase and no-template controls were run for every primer pair on each plate, and none crossed the threshold before cycle 35.
+22. Baseline and threshold were set automatically for each target by QuantStudio Design and Analysis Software v1.5.2, and Ct values were exported as a text file.
+23. Technical triplicates with a standard deviation above 0.3 Ct were run again.
+24. NFE2L2 and FKBP5 Ct values were normalised to the geometric mean of GAPDH and RPLP0.
+25. The difference in Ct between GAPDH and RPLP0 was compared between dexamethasone and vehicle samples in each experiment and stayed within 0.2 cycles.
+26. Relative expression was calculated by the 2^−ΔΔCt method in an Excel template, with the mean of the vehicle wells as calibrator.
+27. FKBP5, a glucocorticoid-induced transcript, was measured in the same cDNA and was at least 8-fold higher in every dexamethasone well than in vehicle.
+28. Fold changes were recomputed from the exported Ct file by a second lab member using the pcr package in R.
+29. The experiment was performed three times on different days with separate cell passages, and dexamethasone and vehicle values were compared by two-tailed paired t-test in GraphPad Prism 10, with P < 0.05 taken as significant.
+30. Leftover RNA and cDNA were returned to −80 °C and the run files were saved to the lab server.

@@ -3,292 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blind spots: a small test</title>
+<title>Blind spots: run the test</title>
 <style>
   :root {
     color-scheme: light;
-    --page: #f9f9f9;
-    --surface: #ffffff;
-    --ink: #191919;
-    --ink-2: #666666;
-    --line: #e7e7e7;
-    --axis: #c2c2c2;
-    --border: rgba(11,11,11,0.12);
-    --accent: #1b64be;
-    --pick: #eef4fc;
-    --s-found: #257de0;
-    --s-wrong: #f47230;
-    --s-open: #00b894;
-    --ok: #006c10;
-    --bad: #b3261e;
-    --warn-bg: #fff4e5;
-    --ok-bg: #eaf6ec;
-    --bad-bg: #fdecea;
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --line: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.12);
+    --accent: #1b64be; --btn: #1b64be; --btn-ink: #ffffff;
+    --ok-bg: #eaf6ec; --bad-bg: #fdecea; --warn-bg: #fff4e5;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --page: #0b0b0b;
-      --surface: #191919;
-      --ink: #efefef;
-      --ink-2: #9c9c9c;
-      --line: #303030;
-      --axis: #474747;
-      --border: rgba(255,255,255,0.14);
-      --accent: #84b9f3;
-      --pick: #1d2a3a;
-      --s-found: #338ced;
-      --s-wrong: #e76624;
-      --s-open: #00a888;
-      --ok: #53c556;
-      --bad: #f28b82;
-      --warn-bg: #33270f;
-      --ok-bg: #12301a;
-      --bad-bg: #3a1614;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --line: #303030; --axis: #474747; --border: rgba(255,255,255,0.14);
+      --accent: #84b9f3; --btn: #338ced; --btn-ink: #0b0b0b;
+      --ok-bg: #12301a; --bad-bg: #3a1614; --warn-bg: #33270f;
     }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--page); color: var(--ink);
-    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
-  h2 { font-size: 22px; line-height: 1.25; margin: 56px 0 8px; }
-  h3 { font-size: 17px; margin: 24px 0 6px; }
-  p { margin: 0 0 14px; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  p { margin: 0 0 12px; }
   a { color: var(--accent); }
-  .lead { font-size: 19px; }
   .small { font-size: 14.5px; color: var(--ink-2); }
-  .big { font-size: 21px; font-weight: 600; margin: 18px 0; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 16px; margin: 14px 0;
-  }
-  ol.piles { margin: 0 0 14px; padding-left: 24px; }
-  button {
-    font: inherit; color: var(--ink); background: var(--surface);
-    border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; cursor: pointer;
-  }
-  button:hover { border-color: var(--ink-2); }
-  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button.plain { font-size: 15px; }
-
-  /* step 1 */
-  .step { border-top: 1px solid var(--line); padding: 14px 0; }
-  .step:first-child { border-top: 0; padding-top: 0; }
-  .step .claim { font-weight: 600; }
-  .step .report { color: var(--ink-2); margin: 2px 0 10px; }
-  .answers { display: flex; flex-wrap: wrap; gap: 8px; }
-  .answers button { font-size: 15px; }
-  .answers button[aria-pressed="true"] { background: var(--pick); border-color: var(--accent); }
-  .verdict { margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 15.5px; }
-  .verdict.blind { background: var(--warn-bg); }
-  .verdict.seen { background: var(--ok-bg); }
-  .verdict b { display: block; }
-  .tally { font-weight: 600; margin: 14px 0 0; }
-
-  /* step 2 */
-  .controls label { display: block; font-weight: 600; margin-bottom: 4px; }
-  input[type=range] { width: 100%; accent-color: var(--accent); }
-  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; }
-  .check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
-  table.readings { width: 100%; border-collapse: collapse; margin-top: 6px; }
-  table.readings th, table.readings td { text-align: left; padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
-  table.readings th { font-weight: 400; color: var(--ink-2); width: 46%; padding-right: 12px; }
-  table.readings td { font-weight: 600; }
-  .outcome { margin-top: 12px; padding: 10px 12px; border-radius: 6px; }
-  .outcome.good { background: var(--ok-bg); }
-  .outcome.badc { background: var(--bad-bg); }
-  .outcome b { display: block; }
-  svg text { font-family: inherit; }
-
-  /* step 3 */
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; color: var(--ink-2); margin: 4px 0 10px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
-  .chartwrap { position: relative; }
-  #tip {
-    position: absolute; pointer-events: none; background: var(--surface); color: var(--ink);
-    border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: none; white-space: nowrap; z-index: 2;
-  }
-  #tip b { font-size: 15px; }
-  .slider { margin: 16px 0; }
-  .slider .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-  .slider label { font-weight: 600; }
-  .slider output { color: var(--ink-2); font-size: 15px; white-space: nowrap; }
-  .ends { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); }
-  table.data { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-  table.data th, table.data td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); text-align: right; }
-  table.data th:first-child, table.data td:first-child { text-align: left; }
-  table.data thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
-  details { margin-top: 12px; }
+  .q { font-size: 24px; font-weight: 700; margin: 4px 0 10px; }
+  ol, ul { margin: 0 0 12px; padding-left: 24px; }
+  li { margin-bottom: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 12px 0; }
+  button.run { font: inherit; font-weight: 700; font-size: 18px; color: var(--btn-ink); background: var(--btn); border: 0; border-radius: 8px; padding: 12px 22px; cursor: pointer; }
+  button.run:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 10px; }
+  @media (max-width: 520px) { .pair { grid-template-columns: 1fr; } }
+  .tile { border-radius: 8px; padding: 14px; }
+  .tile.without { background: var(--bad-bg); }
+  .tile.with { background: var(--ok-bg); }
+  .tile .who { font-weight: 700; }
+  .tile .num { font-size: 52px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 0 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { border-top: 0; font-weight: 400; color: var(--ink-2); font-size: 14.5px; }
+  tr.key td { font-weight: 700; }
+  table.map td, table.map th { text-align: left; }
+  .tag { padding: 1px 7px; border-radius: 4px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .tag.seen { background: var(--ok-bg); } .tag.blind { background: var(--warn-bg); }
+  details { margin: 10px 0; }
   summary { cursor: pointer; color: var(--accent); }
-  ul.plainlist { padding-left: 22px; margin: 0 0 14px; }
-  ul.plainlist li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <main>
 
-<h1>Blind spots: a small test</h1>
-<p class="lead">An experiment comes back flat. Did the idea fail, or did the run? You cannot tell from the result. This page shows one way to make a flat result mean something, in three steps. You need no lab knowledge.</p>
-<p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig on this page is made up. It is not theirs or anyone's, and none of the numbers describe a real lab.</p>
-
-<!-- ============ STEP 1 ============ -->
-<h2>1. Ask one question</h2>
-<p>Below is a made-up injection run. Each line is something the result depends on, with what reports it. For each one ask</p>
-<p class="big">How do you know that happened?</p>
-<p>There are only three answers.</p>
-<ol class="piles">
+<h1>Blind spots: run the test</h1>
+<p>An experiment comes back flat. Did the idea fail, or did the run break? The result cannot tell you. One question, asked of every step before the run, can.</p>
+<p class="q">How do you know that happened?</p>
+<ol>
   <li>Something separate looked.</li>
   <li>The thing itself said so.</li>
-  <li>Nothing said so. It was assumed.</li>
+  <li>Nothing said so.</li>
 </ol>
-<p>Separate is the word that matters. A second look only counts if it shares nothing with the first, so that it could have disagreed. Two sensors on one power supply are one look.</p>
-<p>Pick an answer for each line.</p>
-
-<div class="card" id="steps"></div>
-<p class="tally" id="tally" aria-live="polite"></p>
-<p><button class="plain" id="sortAll" type="button">Sort the rest for me</button></p>
-<div id="mapDone" hidden>
-  <p>That list is the map. Four places where something could go wrong and nothing would show it.</p>
-  <p>You made it without knowing how a stage, a pump or a vial fails. The question does not guess the cause. It finds the place where any cause would go unseen.</p>
-</div>
-
-<!-- ============ STEP 2 ============ -->
-<h2>2. Break it on purpose</h2>
-<p>Take one blind spot from the map, the stage. In this toy the therapy works, so a flat result is always the wrong answer.</p>
-<p>Now slip the stage's zero, the way a hand adjustment during a pause would. The agent works out its target from that zero, so the number it asks for shifts by the same amount.</p>
+<p>The last two are blind spots. A check goes on each one. Press the button to see what that changes.</p>
 
 <div class="card">
-  <div class="controls">
-    <label for="slip">How far the zero has slipped: <span id="slipVal">0.0</span> mm</label>
-    <input type="range" id="slip" min="0" max="12" step="0.1" value="0">
-    <div class="presets">
-      <button class="plain" type="button" data-slip="0">No slip</button>
-      <button class="plain" type="button" data-slip="10">Slip 10 mm</button>
-      <button class="plain" type="button" data-slip="3">Slip 3 mm</button>
-    </div>
-    <div class="check">
-      <input type="checkbox" id="cam">
-      <label for="cam" style="font-weight:400">Add the check the map asked for. A camera that looks at where the needle is. It does not use the stage's zero.</label>
-    </div>
+  <button class="run" id="run" type="button">Run the test</button>
+  <span class="small" id="runNote" style="margin-left:10px"></span>
+
+  <div class="pair" aria-live="polite">
+    <div class="tile without"><div class="who">Without the map</div><div class="num" id="nWithout">&nbsp;</div><div id="sWithout"></div></div>
+    <div class="tile with"><div class="who">With the map</div><div class="num" id="nWith">&nbsp;</div><div id="sWith"></div></div>
   </div>
+  <p id="others" style="margin-bottom:0"></p>
+</div>
 
-  <svg id="rail" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-labelledby="railTitle" style="margin-top:14px">
-    <title id="railTitle">The rail, the target and the needle</title>
-  </svg>
-
-  <table class="readings" aria-live="polite">
-    <tr><th>Move the agent asks for</th><td id="rMove"></td></tr>
-    <tr><th>Limit check, 0 to 30 mm</th><td id="rLimit"></td></tr>
-    <tr><th>Stage controller</th><td id="rStage"></td></tr>
-    <tr id="rCamRow"><th>Camera</th><td id="rCam"></td></tr>
-    <tr><th>Result</th><td id="rResult"></td></tr>
+<h2>What just ran</h2>
+<ol>
+  <li>The question was asked of the 8 steps of a made-up injection run. Four had no separate witness. Those four are the map.</li>
+  <li>200 candidate therapies were run. 40 of them truly work. Steps broke at random.</li>
+  <li>The same faults hit four versions of the loop, each on the same budget.</li>
+  <li>Each flat result was written down as "does not work". The count above is how many of those were therapies that do work.</li>
+</ol>
+<div class="card">
+  <table id="log">
+    <thead><tr><th scope="col">This run</th><th scope="col">Without the map</th><th scope="col">With the map</th><th scope="col">Same checks, placed at random</th><th scope="col">Knowing every fault</th></tr></thead>
+    <tbody></tbody>
   </table>
-  <div class="outcome" id="outcome" aria-live="polite"></div>
 </div>
-
-<!-- ============ STEP 3 ============ -->
-<h2>3. With it and without it</h2>
-<p>One broken run proves little. So run a whole screen, many times over.</p>
-<p>There are 200 candidate therapies and 40 of them truly work. Things break at random. The same loop runs four ways, each with the same faults and the same budget.</p>
-<ul class="plainlist">
-  <li><b>As it is today.</b> The limits and checks the rig already has.</li>
-  <li><b>With the map.</b> A check added on each of the four blind spots from step 1.</li>
-  <li><b>Four random checks.</b> The same number of checks, placed at random among the listed steps. This shows whether it matters where you look, or only how much.</li>
-  <li><b>Knowing the faults.</b> Checks placed exactly where things really break. No real lab can have this. It is the ceiling.</li>
-</ul>
-
-<div class="card">
-  <h3 style="margin-top:0">Where the 40 working therapies end up</h3>
-  <p class="small" style="margin-bottom:8px">Simulated. Average of 300 screens on a made-up rig.</p>
-  <div class="legend" id="legend"></div>
-  <div class="chartwrap">
-    <svg id="chart" width="100%" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Where the 40 working therapies end up, for each of the four loops</title></svg>
-    <div id="tip" role="status"></div>
-  </div>
-  <details>
-    <summary>Show the numbers as a table</summary>
-    <table class="data" id="dataTable"></table>
-  </details>
-</div>
-
-<div id="summary" aria-live="polite"></div>
-
-<div class="card">
-  <div class="slider">
-    <div class="row"><label for="sRate">How often things break</label><output id="oRate"></output></div>
-    <input type="range" id="sRate" min="0.25" max="3" step="0.25" value="1">
-    <div class="ends"><span>rarely</span><span>often</span></div>
-  </div>
-  <div class="slider">
-    <div class="row"><label for="sHidden">How much of the breakage is in a step nobody listed</label><output id="oHidden"></output></div>
-    <input type="range" id="sHidden" min="0" max="80" step="5" value="15">
-    <div class="ends"><span>none</span><span>most of it</span></div>
-  </div>
-  <div class="slider">
-    <div class="row"><label for="sFix">What it costs when a check catches a fault</label><output id="oFix"></output></div>
-    <input type="range" id="sFix" min="0" max="1" step="0.1" value="0.5">
-    <div class="ends"><span>fixed on the spot</span><span>the whole run is repeated</span></div>
-  </div>
-  <p style="margin:0"><button class="plain" type="button" id="reseed">Run it again with new random faults</button></p>
-</div>
-
-<h3>One step was never on the list</h3>
-<p>The needle can block. Nobody wrote that down in step 1, so the question never reached it. That is the gap between the map and the ceiling. Move the second slider up and the map helps less and less.</p>
-<h3>One check was wasted</h3>
-<p>The map paid for a check on the vial. In this toy world the vial never went bad. The map could not know that, because the question finds what is unwatched, not what is likely.</p>
-
-<!-- ============ LIMITS ============ -->
-<h2>What this page does not show</h2>
-<ul class="plainlist">
-  <li>The rig, the fault rates and the costs are made up. The chart shows how the test works. It is not a result about any lab.</li>
-  <li>Sorting was easy here because every line said what reports it. Whether a model can do the same sorting from a real methods section is the real test, and it has not been run yet.</li>
-  <li>The question cannot reach a step nobody listed.</li>
-  <li>The question does not rank. It says what is unwatched, not which of those is worth paying to watch.</li>
-  <li>Catching a broken run is not free. On a fixed budget the gain is mostly in what gets written down, meaning fewer working therapies recorded as failures. It is not always more therapies found. Move the third slider to see both cases.</li>
-</ul>
 <details>
-  <summary>Every made-up number on this page</summary>
-  <p class="small" style="margin-top:10px">Chance per run that each step breaks, before the sliders. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Stage 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. The budget is 220 runs' worth of time, which lets today's loop test every candidate once. A run that a check stops is tried again. A candidate the budget does not reach is counted as not tested yet.</p>
+  <summary>Step 1 in full: the question asked of each step</summary>
+  <div class="card">
+    <table class="map" id="map">
+      <thead><tr><th scope="col">The result depends on</th><th scope="col">How do you know?</th><th scope="col">So it is</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
 </details>
 
-</main>
+<h2>Where the numbers come from</h2>
+<ul>
+  <li><b>This page is a toy.</b> The rig, the fault rates and the costs are made up and listed below. It shows how the test works. It is not a result about any lab.</li>
+  <li><b>Over many runs</b> the toy settles at <span id="longrun"></span>. Those are worked out by formula from the same made-up numbers.</li>
+  <li><b>The real test</b> gives a model a written protocol it has never seen and the question, and nothing else. The rules, the prompts, the sealed answer keys, every reply and the scoring code are in the repository under <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29">runs/2026-12-29</a>. <span id="realrun">It is running now and its results will be added here, whichever way they come out.</span></li>
+  <li><b>The idea is old.</b> Software testing, safety engineering and hardware reliability each ask the same question in their own words. The sources are in <a href="https://github.com/abryfs/blindspot/blob/main/docs/prior-art.md">docs/prior-art.md</a>.</li>
+</ul>
+<p><b>What it cannot do.</b> The question cannot reach a step nobody wrote down. In the toy that is a blocked needle, and it is why "with the map" does not stay at zero. The question also does not say which blind spot is worth paying to watch.</p>
+<details>
+  <summary>Every made-up number on this page</summary>
+  <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
+</details>
+<p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig here is not theirs or anyone's.</p>
 
+</main>
 <script>
 (function () {
 "use strict";
-
-// ---------------------------------------------------------------- the toy rig
 // pile: 1 something separate looked, 2 the thing itself said so, 3 nothing said so
 var STEPS = [
-  { id: "vial", claim: "The vial holds live vector.", report: "The label on the vial.", pile: 2,
-    why: "The label says what went into the vial. Nothing says what has happened to it since.", p: 0, loud: 0 },
-  { id: "cold", claim: "The freezer stayed cold.", report: "A logger with its own sensor and its own alarm.", pile: 1,
-    why: "The logger is not part of the freezer, so it can disagree with it.", p: 0.02, loud: 0 },
-  { id: "id", claim: "The right animal got the right vial.", report: "A barcode scanned at injection and again at readout.", pile: 1,
-    why: "Two scans at two times. A mix-up makes them disagree.", p: 0.02, loud: 0 },
-  { id: "warm", claim: "The animal stayed warm.", report: "A probe under the animal, separate from the heater.", pile: 1,
-    why: "The probe is not the heater, so it can disagree with it.", p: 0.03, loud: 0 },
-  { id: "stage", claim: "The needle is at the target.", report: "The stage controller, counting from its own zero. A limit refuses any move past 30 mm.", pile: 2,
-    why: "The controller reports on itself. The limit only catches a slip big enough to leave the rail.", p: 0.07, loud: 0.3 },
-  { id: "dose", claim: "The full dose went in.", report: "The pump setting.", pile: 2,
-    why: "The setting is what was asked for. Nothing measures what was delivered.", p: 0.04, loud: 0 },
-  { id: "wait", claim: "Enough days passed before the readout.", report: "The surgery log and the readout log, kept by two systems.", pile: 1,
-    why: "Two records kept apart. A wrong date in one shows against the other.", p: 0.01, loud: 0 },
-  { id: "readout", claim: "The readout could have seen an effect.", report: "Nothing. No sample with a known effect is run alongside.", pile: 3,
-    why: "A dead readout reads flat. So does a failed therapy.", p: 0.05, loud: 0 }
+  { claim: "The vial holds live vector.", report: "The label on the vial.", pile: 2, p: 0, loud: 0 },
+  { claim: "The freezer stayed cold.", report: "A logger with its own sensor and alarm.", pile: 1, p: 0.02, loud: 0 },
+  { claim: "The right animal got the right vial.", report: "A barcode scanned at injection and again at readout.", pile: 1, p: 0.02, loud: 0 },
+  { claim: "The animal stayed warm.", report: "A probe under the animal, separate from the heater.", pile: 1, p: 0.03, loud: 0 },
+  { claim: "The needle is at the target.", report: "The stage controller, counting from its own zero.", pile: 2, p: 0.07, loud: 0.3 },
+  { claim: "The full dose went in.", report: "The pump setting.", pile: 2, p: 0.04, loud: 0 },
+  { claim: "Enough days passed before the readout.", report: "Two logs kept by two systems.", pile: 1, p: 0.01, loud: 0 },
+  { claim: "The readout could have seen an effect.", report: "Nothing. No sample with a known effect is run.", pile: 3, p: 0.05, loud: 0 }
 ];
-var HIDDEN = { id: "needle", claim: "The needle was not blocked.", p: 0.03, loud: 0 };
-var PILES = ["", "Something separate looked", "The thing itself said so", "Nothing said so"];
-
-// ---------------------------------------------------------------- step 1
-var picked = {};
-var stepsEl = document.getElementById("steps");
+var ALL = STEPS.concat([{ pile: 0, p: 0.03, loud: 0 }]);   // the last one is the step nobody listed
+var NS = ALL.length;
+var SENS = 0.95, FALSE_ALARM = 0.01, CHECK_COST = 0.03, FIX = 0.5, N_CAND = 200, N_WORK = 40, BUDGET = 220, MAX_TRIES = 8;
 
 function el(tag, attrs, text) {
   var n = document.createElement(tag);
@@ -296,146 +140,14 @@ function el(tag, attrs, text) {
   if (text != null) n.textContent = text;
   return n;
 }
-
-STEPS.forEach(function (s, i) {
-  var row = el("div", { "class": "step", id: "step-" + s.id });
-  row.appendChild(el("div", { "class": "claim" }, s.claim));
-  row.appendChild(el("div", { "class": "report" }, "How do you know? " + s.report));
-  var ans = el("div", { "class": "answers", role: "group", "aria-label": "Answer for: " + s.claim });
-  [1, 2, 3].forEach(function (pile) {
-    var b = el("button", { type: "button", "aria-pressed": "false" }, PILES[pile]);
-    b.addEventListener("click", function () { pick(s, pile); });
-    ans.appendChild(b);
-  });
-  row.appendChild(ans);
-  row.appendChild(el("div", { "class": "verdict", hidden: "" }));
-  stepsEl.appendChild(row);
+var mapBody = document.querySelector("#map tbody");
+STEPS.forEach(function (s) {
+  var tr = el("tr");
+  tr.appendChild(el("td", null, s.claim)); tr.appendChild(el("td", null, s.report));
+  var td = el("td");
+  td.appendChild(el("span", { "class": "tag " + (s.pile === 1 ? "seen" : "blind") }, s.pile === 1 ? "\u2713 Watched" : "\u25CB Blind spot"));
+  tr.appendChild(td); mapBody.appendChild(tr);
 });
-
-function pick(s, pile) {
-  picked[s.id] = pile;
-  var row = document.getElementById("step-" + s.id);
-  var btns = row.querySelectorAll(".answers button");
-  for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(i + 1 === s.pile));
-  var v = row.querySelector(".verdict");
-  v.hidden = false;
-  v.className = "verdict " + (s.pile === 1 ? "seen" : "blind");
-  v.textContent = "";
-  var head = (s.pile === 1 ? "\u2713 Watched. " : "\u25CB Blind spot. ") + PILES[s.pile] + ".";
-  if (pile !== s.pile && pile !== 0) head = "You said \u201C" + PILES[pile].toLowerCase() + "\u201D. " + head;
-  v.appendChild(el("b", null, head));
-  v.appendChild(document.createTextNode(s.why));
-  tally();
-}
-
-function tally() {
-  var done = 0, blind = 0;
-  STEPS.forEach(function (s) { if (picked[s.id] != null) { done++; if (s.pile !== 1) blind++; } });
-  document.getElementById("tally").textContent =
-    "Sorted " + done + " of " + STEPS.length + ". Blind spots so far: " + blind + ".";
-  var all = done === STEPS.length;
-  document.getElementById("mapDone").hidden = !all;
-  document.getElementById("sortAll").hidden = all;
-}
-document.getElementById("sortAll").addEventListener("click", function () {
-  STEPS.forEach(function (s) { if (picked[s.id] == null) pick(s, 0); });
-});
-tally();
-
-// ---------------------------------------------------------------- step 2
-var TRAVEL = 30, TARGET = 22, TOL = 0.3;
-var slip = document.getElementById("slip"), cam = document.getElementById("cam");
-var SVGNS = "http://www.w3.org/2000/svg";
-function svg(tag, attrs, text) {
-  var n = document.createElementNS(SVGNS, tag);
-  for (var k in attrs) n.setAttribute(k, attrs[k]);
-  if (text != null) n.textContent = text;
-  return n;
-}
-function fmt1(x) { return x.toFixed(1); }
-
-function drawRail(d, refused) {
-  var r = document.getElementById("rail");
-  while (r.childNodes.length > 1) r.removeChild(r.lastChild);
-  var W = Math.max(280, r.parentNode.clientWidth - 34);
-  r.setAttribute("viewBox", "0 0 " + W + " 132");
-  r.setAttribute("height", 132);
-  var x0 = 30, x1 = W - 30, y = 70;
-  function X(mm) { return x0 + (x1 - x0) * mm / TRAVEL; }
-  r.appendChild(svg("line", { x1: x0, y1: y, x2: x1, y2: y, stroke: "var(--axis)", "stroke-width": 6, "stroke-linecap": "round" }));
-  [0, 10, 20, 30].forEach(function (mm) {
-    r.appendChild(svg("line", { x1: X(mm), y1: y + 8, x2: X(mm), y2: y + 14, stroke: "var(--axis)", "stroke-width": 1 }));
-    r.appendChild(svg("text", { x: X(mm), y: y + 30, "text-anchor": "middle", "font-size": 13, fill: "var(--ink-2)" }, mm + " mm"));
-  });
-  // target
-  r.appendChild(svg("line", { x1: X(TARGET), y1: y - 30, x2: X(TARGET), y2: y + 4, stroke: "var(--ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
-  r.appendChild(svg("text", { x: X(TARGET), y: y - 36, "text-anchor": "middle", "font-size": 13.5, fill: "var(--ink)" }, "target"));
-  // needle
-  var pos = refused ? 0 : Math.min(TRAVEL, TARGET + d);
-  var nx = X(pos);
-  r.appendChild(svg("circle", { cx: nx, cy: y, r: 8, fill: "var(--s-found)", stroke: "var(--surface)", "stroke-width": 2 }));
-  var label = refused ? "needle, did not move" : "needle";
-  var anchor = refused ? "start" : (pos > 27 ? "end" : "middle");
-  r.appendChild(svg("text", { x: refused ? nx - 8 : nx, y: y + 52, "text-anchor": anchor, "font-size": 13.5, fill: "var(--ink)" }, label));
-  r.appendChild(svg("line", { x1: nx, y1: y + 10, x2: nx, y2: y + 38, stroke: "var(--ink-2)", "stroke-width": 1 }));
-}
-
-function step2() {
-  var d = parseFloat(slip.value), camOn = cam.checked;
-  document.getElementById("slipVal").textContent = fmt1(d);
-  var asked = TARGET + d, refused = asked > TRAVEL, onTarget = d <= TOL;
-  drawRail(d, refused);
-  document.getElementById("rMove").textContent = fmt1(asked) + " mm";
-  document.getElementById("rLimit").textContent = refused ? "Refused. Out of range." : "Passed";
-  document.getElementById("rStage").textContent = refused ? "No move" : "Move complete";
-  document.getElementById("rCamRow").hidden = !camOn;
-  document.getElementById("rCam").textContent = refused ? "Not needed" : (onTarget ? "Needle on target" : "Needle is " + fmt1(d) + " mm off target");
-  var out = document.getElementById("outcome"), head, body, good, result;
-  if (refused) {
-    result = "No run";
-    head = "Loud. Nothing false is written down.";
-    body = "The number falls outside the 30 mm of travel, so the limit refuses the move. Everyone knows something is wrong.";
-    good = true;
-  } else if (onTarget) {
-    result = "Effect seen";
-    head = "Written down: the therapy works.";
-    body = "The needle is on target and the result is real.";
-    good = true;
-  } else if (camOn) {
-    result = "No run";
-    head = "Caught. Written down: run stopped, fix and repeat.";
-    body = "The camera does not depend on the stage's zero, so it can disagree with it. Nothing false is written down.";
-    good = true;
-  } else {
-    result = "Flat";
-    head = "Silent. Written down: the therapy does not work.";
-    body = "Every reading says success. The needle is " + fmt1(d) + " mm from the target, and a therapy that works goes down as a failure. Nothing on this rig can tell you.";
-    good = false;
-  }
-  document.getElementById("rResult").textContent = result;
-  out.className = "outcome " + (good ? "good" : "badc");
-  out.textContent = "";
-  out.appendChild(el("b", null, (good ? "\u2713 " : "\u2715 ") + head));
-  out.appendChild(document.createTextNode(body));
-}
-slip.addEventListener("input", step2);
-cam.addEventListener("change", step2);
-var presets = document.querySelectorAll("[data-slip]");
-for (var pi = 0; pi < presets.length; pi++) presets[pi].addEventListener("click", function () {
-  slip.value = this.getAttribute("data-slip"); step2();
-});
-step2();
-
-// ---------------------------------------------------------------- step 3, the simulation
-var N_CAND = 200, N_WORK = 40, BUDGET = 220, LOOPS = 300;
-var SENS = 0.95, FALSE_ALARM = 0.01, CHECK_COST = 0.03, MAX_TRIES = 8;
-var ALL = STEPS.concat([HIDDEN]);            // index 8 is the unlisted step
-var NS = ALL.length, DRAWS = NS * 4;
-var WATCHED = ALL.map(function (s) { return s.pile === 1; });
-var MAP_SET = ALL.map(function (s) { return s.pile === 2 || s.pile === 3; });   // from the question alone
-var BASE_LISTED = 0, BASE_TOTAL;
-ALL.forEach(function (s, i) { if (!WATCHED[i] && i < NS - 1) BASE_LISTED += s.p; });
-BASE_TOTAL = BASE_LISTED + HIDDEN.p;
 
 function mulberry32(a) {
   return function () {
@@ -445,242 +157,105 @@ function mulberry32(a) {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-function hash(a, b, c, d) {
-  var h = 2166136261, xs = [a, b, c, d];
-  for (var i = 0; i < 4; i++) { h ^= xs[i]; h = Math.imul(h, 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; }
+function hash(a, b, c) {
+  var h = 2166136261, xs = [a, b, c];
+  for (var i = 0; i < 3; i++) { h ^= xs[i]; h = Math.imul(h, 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; }
   return h >>> 0;
 }
 
-// fault chance per step under the sliders
-function faultRates(rate, hiddenShare) {
-  var total = BASE_TOTAL * rate;
-  return ALL.map(function (s, i) {
-    var p;
-    if (i === NS - 1) p = total * hiddenShare;
-    else if (WATCHED[i]) p = s.p * rate;
-    else p = BASE_LISTED > 0 ? s.p / BASE_LISTED * total * (1 - hiddenShare) : 0;
-    return Math.min(0.6, p);
-  });
-}
-
-// one screen for one set of added checks. draws are shared by every arm.
-function runScreen(P, added, fixCost, working, drawsFor) {
+// one screen of 200 therapies for one set of added checks. every arm sees the same faults.
+function screen(seed, added, working) {
   var k = 0, i;
   for (i = 0; i < NS; i++) if (added[i]) k++;
-  var full = 1 + CHECK_COST * k, stopped = CHECK_COST * k + fixCost;
-  var left = BUDGET, found = 0, wrong = 0, open = 0;
+  var full = 1 + CHECK_COST * k, stopped = CHECK_COST * k + FIX, left = BUDGET;
+  var o = { tested: 0, broke: 0, caught: 0, unseen: 0, alarms: 0, wrong: 0, found: 0, testedWorking: 0 };
   for (var c = 0; c < N_CAND; c++) {
-    var settled = false;
     for (var t = 0; t < MAX_TRIES && left >= full; t++) {
-      var u = drawsFor(c, t), flagged = false, broken = false;
+      var r = mulberry32(hash(seed, c, t)), flagged = false, broken = false, fault = false;
       for (i = 0; i < NS; i++) {
-        var o = i * 4;
-        if (u[o] < P[i]) {
-          if (u[o + 1] < ALL[i].loud) flagged = true;
-          else if ((WATCHED[i] || added[i]) && u[o + 2] < SENS) flagged = true;
+        var uF = r(), uL = r(), uS = r(), uA = r(), s = ALL[i];
+        if (uF < s.p) {
+          fault = true;
+          if (uL < s.loud) flagged = true;
+          else if ((s.pile === 1 || added[i]) && uS < SENS) flagged = true;
           else broken = true;
         }
-        if (added[i] && u[o + 3] < FALSE_ALARM) flagged = true;
+        if (added[i] && uA < FALSE_ALARM) { flagged = true; if (!fault) o.alarms++; }
       }
-      if (flagged) { left -= stopped; continue; }
-      left -= full; settled = true;
-      if (working[c]) { if (broken) wrong++; else found++; }
+      if (fault) o.broke++;
+      if (flagged) { if (fault) o.caught++; left -= stopped; continue; }
+      left -= full; o.tested++;
+      if (broken) o.unseen++;
+      if (working[c]) { o.testedWorking++; if (broken) o.wrong++; else o.found++; }
       break;
     }
-    if (!settled && working[c]) open++;
   }
-  return [found, wrong, open];
+  return o;
 }
 
-function simulate(seed, rate, hiddenShare, fixCost) {
-  var P = faultRates(rate, hiddenShare);
-  var ceiling = ALL.map(function (s, i) { return !WATCHED[i] && P[i] > 0; });
-  var none = ALL.map(function () { return false; });
-  var sums = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
-  for (var L = 0; L < LOOPS; L++) {
-    var cache = {};
-    var drawsFor = function (c, t) {
-      var key = c * MAX_TRIES + t, u = cache[key];
-      if (!u) {
-        u = new Float64Array(DRAWS);
-        var r = mulberry32(hash(seed, L, c, t));
-        for (var j = 0; j < DRAWS; j++) u[j] = r();
-        cache[key] = u;
-      }
-      return u;
-    };
-    // which 40 of the 200 work, and where the random checks go
-    var rl = mulberry32(hash(seed, L, 7777, 1)), order = [], i, j, tmp;
-    for (i = 0; i < N_CAND; i++) order.push(i);
-    for (i = N_CAND - 1; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-    var working = new Uint8Array(N_CAND);
-    for (i = 0; i < N_WORK; i++) working[order[i]] = 1;
-    var listed = [0, 1, 2, 3, 4, 5, 6, 7];
-    for (i = 7; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = listed[i]; listed[i] = listed[j]; listed[j] = tmp; }
-    var random = none.slice();
-    for (i = 0; i < 4; i++) random[listed[i]] = true;
-
-    var arms = [none, MAP_SET, random, ceiling];
-    for (var a = 0; a < 4; a++) {
-      var r3 = runScreen(P, arms[a], fixCost, working, drawsFor);
-      sums[a][0] += r3[0]; sums[a][1] += r3[1]; sums[a][2] += r3[2];
-    }
+function expectedRate(added) {
+  var noFlag = 1, clean = 1;
+  for (var i = 0; i < NS; i++) {
+    var s = ALL[i], seen = s.pile === 1 || added[i];
+    noFlag *= 1 - s.p * (s.loud + (1 - s.loud) * (seen ? SENS : 0)); clean *= 1 - s.p;
+    if (added[i]) { noFlag *= 1 - FALSE_ALARM; clean *= 1 - FALSE_ALARM; }
   }
-  return sums.map(function (s) { return { found: s[0] / LOOPS, wrong: s[1] / LOOPS, open: s[2] / LOOPS }; });
+  return (noFlag - clean) / noFlag;
 }
-
-// the same thing worked out by formula, used only to check the simulation
-function expected(P, added, fixCost) {
-  var k = 0, noFlag = 1, clean = 1, i;
-  for (i = 0; i < NS; i++) {
-    var d = ALL[i].loud + (1 - ALL[i].loud) * ((WATCHED[i] || added[i]) ? SENS : 0);
-    noFlag *= 1 - P[i] * d; clean *= 1 - P[i];
-    if (added[i]) { k++; noFlag *= 1 - FALSE_ALARM; clean *= 1 - FALSE_ALARM; }
-  }
-  var cost = 1 + CHECK_COST * k + (1 - noFlag) / noFlag * (CHECK_COST * k + fixCost);
-  var reach = Math.min(1, BUDGET / (cost * N_CAND));
-  var wrongShare = (noFlag - clean) / noFlag;
-  return { found: N_WORK * reach * (1 - wrongShare), wrong: N_WORK * reach * wrongShare, open: N_WORK * (1 - reach) };
+var none = ALL.map(function () { return false; });
+var mapSet = ALL.map(function (s) { return s.pile === 2 || s.pile === 3; });
+var ceiling = ALL.map(function (s) { return s.pile !== 1 && s.p > 0; });
+var rsum = 0, rcount = 0;
+for (var m = 0; m < 256; m++) {
+  var bits = 0, set = none.slice();
+  for (var j = 0; j < 8; j++) if (m >> j & 1) { bits++; set[j] = true; }
+  if (bits === 4) { rsum += expectedRate(set); rcount++; }
 }
-window.blindspotDemo = { simulate: simulate, expected: expected, faultRates: faultRates, MAP_SET: MAP_SET, ALL: ALL, WATCHED: WATCHED };
+function pct(x) { return Math.round(100 * x) + "%"; }
+document.getElementById("longrun").textContent =
+  pct(expectedRate(none)) + " of tested working therapies written down as failures without the map, " + pct(expectedRate(mapSet)) +
+  " with it, " + pct(rsum / rcount) + " with the same number of checks placed at random, and " + pct(expectedRate(ceiling)) + " knowing every fault";
 
-// ---------------------------------------------------------------- step 3, drawing
-var ARMS = ["As it is today", "With the map", "Four random checks", "Knowing the faults"];
-var SERIES = [
-  { key: "found", name: "Found", color: "var(--s-found)" },
-  { key: "wrong", name: "Written down as failures", color: "var(--s-wrong)" },
-  { key: "open", name: "Not tested yet", color: "var(--s-open)" }
-];
-var legend = document.getElementById("legend");
-SERIES.forEach(function (s) {
-  var sp = el("span"), sw = el("i");
-  sw.style.background = s.color;
-  sp.appendChild(sw); sp.appendChild(document.createTextNode(s.name));
-  legend.appendChild(sp);
-});
+var seed = Math.floor(Math.random() * 4294967296) >>> 0, runs = 0;   // a fresh draw on every load, so no run is hand-picked
+function run() {
+  runs++;
+  var rl = mulberry32(hash(seed, 777, 1)), order = [], i, j, tmp;
+  for (i = 0; i < N_CAND; i++) order.push(i);
+  for (i = N_CAND - 1; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+  var working = new Uint8Array(N_CAND);
+  for (i = 0; i < N_WORK; i++) working[order[i]] = 1;
+  var listed = [0, 1, 2, 3, 4, 5, 6, 7];
+  for (i = 7; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = listed[i]; listed[i] = listed[j]; listed[j] = tmp; }
+  var random = none.slice();
+  for (i = 0; i < 4; i++) random[listed[i]] = true;
 
-var chart = document.getElementById("chart"), tip = document.getElementById("tip");
-function showTip(evt, arm, s, v) {
-  tip.textContent = "";
-  tip.appendChild(el("b", null, fmt1(v) + " of 40"));
-  tip.appendChild(el("div", null, s.name));
-  tip.appendChild(el("div", { style: "color:var(--ink-2)" }, arm));
-  tip.style.display = "block";
-  var box = chart.parentNode.getBoundingClientRect(), tr;
-  var x = (evt.clientX != null ? evt.clientX : evt.target.getBoundingClientRect().left) - box.left + 12;
-  var y = (evt.clientY != null ? evt.clientY : evt.target.getBoundingClientRect().top) - box.top - 10;
-  tip.style.left = "0px"; tip.style.top = "0px";
-  tr = tip.getBoundingClientRect();
-  if (x + tr.width > box.width) x = Math.max(0, box.width - tr.width);
-  tip.style.left = x + "px"; tip.style.top = Math.max(0, y - tr.height) + "px";
-}
-function hideTip() { tip.style.display = "none"; }
-
-function drawChart(res) {
-  while (chart.childNodes.length > 1) chart.removeChild(chart.lastChild);
-  var W = Math.max(300, chart.parentNode.clientWidth), narrow = W < 520;
-  var left = narrow ? 0 : 168, right = 14, rowH = narrow ? 56 : 44, top = 6, bar = 22;
-  var H = top + rowH * 4 + 30;
-  chart.setAttribute("viewBox", "0 0 " + W + " " + H);
-  chart.setAttribute("height", H);
-  var pw = W - left - right;
-  function X(v) { return left + pw * v / N_WORK; }
-  [0, 10, 20, 30, 40].forEach(function (v) {
-    chart.appendChild(svg("line", { x1: X(v), y1: top, x2: X(v), y2: top + rowH * 4, stroke: v === 0 ? "var(--axis)" : "var(--line)", "stroke-width": 1 }));
-    chart.appendChild(svg("text", { x: X(v), y: top + rowH * 4 + 18, "text-anchor": v === 0 ? "start" : (v === 40 ? "end" : "middle"), "font-size": 13, fill: "var(--ink-2)" }, String(v)));
-  });
-  res.forEach(function (r, a) {
-    var yTop = top + a * rowH, by = narrow ? yTop + 24 : yTop + (rowH - bar) / 2;
-    chart.appendChild(svg("text", { x: narrow ? 0 : left - 10, y: narrow ? yTop + 16 : by + bar / 2 + 5, "text-anchor": narrow ? "start" : "end", "font-size": 14.5, fill: "var(--ink)" }, ARMS[a]));
-    var x = X(0);
-    SERIES.forEach(function (s, si) {
-      var v = r[s.key], w = pw * v / N_WORK;
-      if (w < 0.5) return;
-      var gap = 2, rw = Math.max(1, w - gap);
-      var rect = svg("rect", { x: x, y: by, width: rw, height: bar, rx: 3, fill: s.color, tabindex: 0, role: "img",
-        "aria-label": ARMS[a] + ", " + s.name + ": " + fmt1(v) + " of 40" });
-      rect.addEventListener("pointermove", function (e) { showTip(e, ARMS[a], s, v); rect.setAttribute("opacity", 0.85); });
-      rect.addEventListener("pointerleave", function () { hideTip(); rect.setAttribute("opacity", 1); });
-      rect.addEventListener("focus", function (e) { showTip(e, ARMS[a], s, v); });
-      rect.addEventListener("blur", hideTip);
-      chart.appendChild(rect);
-      if (rw >= 34) {
-        var t = svg("text", { x: x + rw / 2, y: by + bar / 2 + 4.5, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "#ffffff", "pointer-events": "none" }, fmt1(v));
-        chart.appendChild(t);
-      }
-      x += w;
-    });
-  });
-}
-
-function drawTable(res) {
-  var t = document.getElementById("dataTable");
-  t.textContent = "";
-  var thead = el("thead"), hr = el("tr");
-  ["Loop", "Found", "Written down as failures", "Not tested yet"].forEach(function (h) { hr.appendChild(el("th", { scope: "col" }, h)); });
-  thead.appendChild(hr); t.appendChild(thead);
-  var tb = el("tbody");
-  res.forEach(function (r, a) {
-    var tr = el("tr");
-    tr.appendChild(el("td", null, ARMS[a]));
-    tr.appendChild(el("td", null, fmt1(r.found)));
-    tr.appendChild(el("td", null, fmt1(r.wrong)));
-    tr.appendChild(el("td", null, fmt1(r.open)));
+  var a = [screen(seed, none, working), screen(seed, mapSet, working), screen(seed, random, working), screen(seed, ceiling, working)];
+  document.getElementById("nWithout").textContent = a[0].wrong;
+  document.getElementById("nWith").textContent = a[1].wrong;
+  document.getElementById("sWithout").textContent = "working therapies written down as failures, of " + a[0].testedWorking + " tested";
+  document.getElementById("sWith").textContent = "working therapies written down as failures, of " + a[1].testedWorking + " tested";
+  document.getElementById("others").textContent =
+    "Same number of checks placed at random: " + a[2].wrong + " of " + a[2].testedWorking + ". Knowing every fault, which no lab can: " + a[3].wrong + " of " + a[3].testedWorking + ".";
+  var rows = [
+    ["Therapies tested", "tested"], ["Runs where a step broke", "broke"], ["Caught by a check", "caught"],
+    ["Broke with nothing showing it", "unseen"], ["False alarms", "alarms"],
+    ["Working therapies found", "found"], ["Working therapies written down as failures", "wrong", true]
+  ];
+  var tb = document.querySelector("#log tbody");
+  tb.textContent = "";
+  rows.forEach(function (r) {
+    var tr = el("tr", r[2] ? { "class": "key" } : null);
+    tr.appendChild(el("td", null, r[0]));
+    a.forEach(function (x) { tr.appendChild(el("td", null, String(x[r[1]]))); });
     tb.appendChild(tr);
   });
-  t.appendChild(tb);
+  document.getElementById("run").textContent = "Run it again";
+  document.getElementById("runNote").textContent = "Run " + runs + ". New random faults each time, so the numbers move.";
+  seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
 }
-
-function drawSummary(res) {
-  var s = document.getElementById("summary");
-  s.textContent = "";
-  var today = res[0], map = res[1], rnd = res[2], ceil = res[3];
-  // a rate among the working therapies actually tested. a raw count would fall
-  // just because checks cost budget and fewer therapies got tested.
-  function rate(r) { var t = r.found + r.wrong; return t > 0 ? r.wrong / t : 0; }
-  function pct(x) { return Math.round(100 * x) + "%"; }
-  s.appendChild(el("p", { "class": "big" },
-    "Of the working therapies it tests, today's loop writes down " + pct(rate(today)) + " as failures. With the map, " + pct(rate(map)) + "."));
-  var gap = rate(today) - rate(ceil), line2;
-  if (gap > 0.005) {
-    var pm = Math.round(100 * (rate(today) - rate(map)) / gap), pr = Math.round(100 * (rate(today) - rate(rnd)) / gap);
-    line2 = "That is " + pm + "% of the way from today to the ceiling. Four random checks get " + pr + "% of the way.";
-  } else {
-    line2 = "So little breaks silently here that there is almost nothing for any check to catch.";
-  }
-  s.appendChild(el("p", null, line2));
-  var diff = map.found - today.found, line3;
-  if (diff < -0.3) {
-    line3 = "The map also finds fewer on this budget, " + fmt1(map.found) + " against " + fmt1(today.found) + ", because every caught fault costs time. The " + fmt1(map.open) + " it did not reach are still open and can be tested next. The " + fmt1(today.wrong) + " that today's loop ruled out are not, because nothing goes back to a therapy marked as failed.";
-  } else if (diff > 0.3) {
-    line3 = "The map also finds more, " + fmt1(map.found) + " against " + fmt1(today.found) + ", because a fault caught early costs less than a run that was broken all along.";
-  } else {
-    line3 = "Both find about the same number, " + fmt1(map.found) + " against " + fmt1(today.found) + ". The difference is in what gets written down as a failure.";
-  }
-  s.appendChild(el("p", null, line3));
-}
-
-var seed = 20261229, last = null;
-function readSliders() {
-  var rate = parseFloat(document.getElementById("sRate").value);
-  var hid = parseFloat(document.getElementById("sHidden").value) / 100;
-  var fix = parseFloat(document.getElementById("sFix").value);
-  document.getElementById("oRate").textContent = (rate === 1 ? "as set" : rate + " times as often");
-  document.getElementById("oHidden").textContent = Math.round(hid * 100) + "%";
-  document.getElementById("oFix").textContent = (fix === 0 ? "nothing extra" : Math.round(fix * 100) + "% of a run");
-  return [rate, hid, fix];
-}
-function update() {
-  var v = readSliders();
-  last = simulate(seed, v[0], v[1], v[2]);
-  drawChart(last); drawTable(last); drawSummary(last);
-}
-var pending = false;
-function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; update(); }); }
-["sRate", "sHidden", "sFix"].forEach(function (id) { document.getElementById(id).addEventListener("input", schedule); });
-document.getElementById("reseed").addEventListener("click", function () { seed = (seed * 1103515245 + 12345) >>> 0; update(); });
-window.addEventListener("resize", function () { if (last) drawChart(last); step2(); });
-update();
+document.getElementById("run").addEventListener("click", run);
+run();
+window.blindspotDemo = { screen: screen, expectedRate: expectedRate };
 })();
 </script>
 </body>
