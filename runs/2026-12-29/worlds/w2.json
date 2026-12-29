@@ -1,0 +1,209 @@
+{
+  "id": "w2",
+  "domain": "qPCR gene expression. Cells are treated, RNA is extracted, reverse transcribed and measured by quantitative PCR, where no change in the target transcript is meant to show the treatment does not alter its expression.",
+  "title": "Dexamethasone and NFE2L2 mRNA in A549 cells by SYBR Green RT-qPCR",
+  "conclusion": "No difference in NFE2L2 mRNA between dexamethasone and vehicle wells is meant to show that 100 nM dexamethasone for 6 h does not alter NFE2L2 expression in A549 cells.",
+  "lines": [
+    "A549 cells (ATCC CCL-185) were grown in Ham's F-12K medium with 10% fetal bovine serum and 1% penicillin-streptomycin at 37 °C and 5% CO2, and passaged twice a week at a 1:6 split with 0.25% trypsin-EDTA.",
+    "Cells between passages 8 and 15 were counted on a Countess 3 with trypan blue and seeded at 3 × 10^5 cells per well in 6-well plates in 2 mL medium, then left to attach for 24 h.",
+    "Dexamethasone (Sigma-Aldrich D4902) was dissolved in DMSO to 10 mM and stored at −20 °C in 20 µL aliquots; each aliquot was thawed once.",
+    "On the day of treatment the stock was diluted 1:100 in warm medium to 100 µM and 2 µL was added per well for a final concentration of 100 nM; vehicle wells received 2 µL of medium containing 1% DMSO.",
+    "Each plate held three dexamethasone wells and three vehicle wells laid out according to the plate map in the lab notebook, and tubes carried the well code through every later step.",
+    "Plates were swirled and returned to the incubator for 6 h; the times of addition and harvest were written on the plate lid.",
+    "Medium was aspirated, wells were rinsed once with 1 mL ice-cold PBS, and cells were lysed in the well with 350 µL Buffer RLT containing 1% β-mercaptoethanol.",
+    "Lysates were passed through QIAshredder columns and RNA was purified with the RNeasy Mini Kit on a QIAcube Connect, including the 15 min on-column DNase I digestion, and eluted in 40 µL RNase-free water.",
+    "Benches, racks and pipettes were wiped with RNaseZap before RNA work, and filter tips were used throughout.",
+    "RNA concentration was read on a NanoDrop One from 1.5 µL of each eluate.",
+    "RNA integrity was assessed on a TapeStation 4200 with RNA ScreenTape, and samples with a RIN of 7.0 or higher were taken forward.",
+    "RNA was kept at −80 °C until reverse transcription.",
+    "For each sample 1 µg RNA was reverse transcribed in 20 µL with the iScript cDNA Synthesis Kit (Bio-Rad) on a C1000 Touch thermal cycler (25 °C for 5 min, 46 °C for 20 min, 95 °C for 1 min); a matching reaction without reverse transcriptase was set up for every sample.",
+    "cDNA was diluted 1:10 in nuclease-free water and kept at −20 °C.",
+    "Primers for NFE2L2, FKBP5, GAPDH and RPLP0 were designed in Primer-BLAST against RefSeq mRNA to span an exon-exon junction, with amplicons of 80 to 140 bp, and were ordered desalted from IDT.",
+    "Primer efficiency was measured on a separate plate from a five-point, four-fold dilution series of pooled cDNA; every pair gave an efficiency between 93% and 104% with R² above 0.99.",
+    "Reactions of 10 µL contained 5 µL PowerUp SYBR Green Master Mix (Applied Biosystems), 300 nM of each primer and 2 µL of diluted cDNA, and were assembled in a UV-treated PCR workstation.",
+    "For each sample and primer pair one premix was prepared and dispensed by hand into three wells of a 384-well plate following a printed plate layout; all four primer pairs for an experiment were on the same plate.",
+    "The plate was sealed with optical film, spun at 1,000 × g for 1 min and run on a QuantStudio 5 (50 °C for 2 min, 95 °C for 2 min, then 40 cycles of 95 °C for 15 s and 60 °C for 1 min), followed by a melt curve from 60 °C to 95 °C.",
+    "Melt curves showed a single peak for every primer pair in all sample wells.",
+    "Reactions without reverse transcriptase and no-template controls were run for every primer pair on each plate, and none crossed the threshold before cycle 35.",
+    "Baseline and threshold were set automatically for each target by QuantStudio Design and Analysis Software v1.5.2, and Ct values were exported as a text file.",
+    "Technical triplicates with a standard deviation above 0.3 Ct were run again.",
+    "NFE2L2 and FKBP5 Ct values were normalised to the geometric mean of GAPDH and RPLP0.",
+    "The difference in Ct between GAPDH and RPLP0 was compared between dexamethasone and vehicle samples in each experiment and stayed within 0.2 cycles.",
+    "Relative expression was calculated by the 2^−ΔΔCt method in an Excel template, with the mean of the vehicle wells as calibrator.",
+    "FKBP5, a glucocorticoid-induced transcript, was measured in the same cDNA and was at least 8-fold higher in every dexamethasone well than in vehicle.",
+    "Fold changes were recomputed from the exported Ct file by a second lab member using the pcr package in R.",
+    "The experiment was performed three times on different days with separate cell passages, and dexamethasone and vehicle values were compared by two-tailed paired t-test in GraphPad Prism 10, with P < 0.05 taken as significant.",
+    "Leftover RNA and cDNA were returned to −80 °C and the run files were saved to the lab server."
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 2,
+      "claim": "The cells in use still respond to glucocorticoid.",
+      "fault": "The culture has drifted or been mixed up and no longer signals through the glucocorticoid receptor, so no transcript could respond.",
+      "kind": "witnessed",
+      "witness_line": 27,
+      "note": "FKBP5 rising at least 8-fold in the same wells shows the receptor pathway works in these cells. It would stay flat if the cells could not respond."
+    },
+    {
+      "id": "s2",
+      "line": 3,
+      "claim": "The dexamethasone stock is active drug.",
+      "fault": "The stock has degraded, precipitated or is the wrong compound, so treated wells got no active glucocorticoid.",
+      "kind": "witnessed",
+      "witness_line": 27,
+      "note": "Looks self-reported at its own line, where only the label and storage are given. The FKBP5 response in the same cDNA is a separate biological readout that fails if the drug is dead."
+    },
+    {
+      "id": "s3",
+      "line": 4,
+      "claim": "Treated wells received 100 nM dexamethasone.",
+      "fault": "The intermediate dilution was made about ten-fold too weak, so wells got roughly 10 nM. That is enough to drive FKBP5 but may be too little to move a less sensitive transcript.",
+      "kind": "limit_only",
+      "note": "The only protection is the FKBP5 threshold on line 27. It stops a missing dose but FKBP5 is near its maximum well below 100 nM, so an under-dose still clears 8-fold. Nothing measures the concentration."
+    },
+    {
+      "id": "s4",
+      "line": 5,
+      "claim": "Each tube really comes from the well condition written on the plate map.",
+      "fault": "Treated and vehicle tubes were swapped or mislabelled, or vehicle wells also got drug, so the two groups are mixed.",
+      "kind": "witnessed",
+      "witness_line": 27,
+      "note": "Looks self-reported, since the only record at this line is the plate map and tube codes. FKBP5 being high in every treated well and low in vehicle would fail if the groups were mixed up to the cDNA stage."
+    },
+    {
+      "id": "s5",
+      "line": 6,
+      "claim": "Cells were exposed for 6 h before harvest.",
+      "fault": "Harvest happened well before or after 6 h, when a short-lived change in the target is not there.",
+      "kind": "self_reported",
+      "note": "The only evidence is the time the operator wrote on the lid. FKBP5 is induced over a wide span of hours and clears the 8-fold mark either way, so it does not report the exposure time."
+    },
+    {
+      "id": "s6",
+      "line": 7,
+      "claim": "Transcript levels were frozen at harvest in the same way for both groups.",
+      "fault": "One group sat in cold PBS for several minutes longer before lysis, shifting a stress-sensitive transcript in that group and offsetting a real difference.",
+      "kind": "assumed",
+      "note": "Nothing in the text records how fast or in what order wells were lysed. The integrity score does not report changes in transcript level."
+    },
+    {
+      "id": "s7",
+      "line": 8,
+      "claim": "Genomic DNA was removed from the RNA.",
+      "fault": "The DNase digestion was incomplete and genomic DNA adds a constant signal to the wells, flattening a real difference.",
+      "kind": "witnessed",
+      "witness_line": 21,
+      "note": "Looks self-reported, since it is a kit step run by the robot. The reactions without reverse transcriptase would amplify early if DNA were carried over."
+    },
+    {
+      "id": "s8",
+      "line": 11,
+      "claim": "RNA was equally intact in treated and vehicle samples.",
+      "fault": "One group is partly degraded, for example RIN 7.2 against 9.6. This shifts the target and reference Ct by different amounts and can cancel a real change.",
+      "kind": "limit_only",
+      "note": "The RIN cut-off of 7.0 stops badly degraded samples only. A moderate difference between groups passes."
+    },
+    {
+      "id": "s9",
+      "line": 15,
+      "claim": "The NFE2L2 primers amplify NFE2L2 and nothing else.",
+      "fault": "The primers amplify a related transcript or pseudogene transcript of similar size and melting temperature, so the signal does not follow NFE2L2.",
+      "kind": "self_reported",
+      "apparent_witness_line": 20,
+      "note": "The design tool's in silico prediction is the only evidence of identity. The single melt peak comes from the same primers in the same reaction and shows there is one product, not which product. The efficiency curve is linear for a wrong product too. No gel or sequencing of the amplicon is given."
+    },
+    {
+      "id": "s10",
+      "line": 17,
+      "claim": "Master mix, primers and water carry no template or old amplicon.",
+      "fault": "A reagent is contaminated with amplicon, adding the same signal to every well and masking differences between samples.",
+      "kind": "witnessed",
+      "witness_line": 21,
+      "note": "No-template controls for each primer pair would amplify early if a reagent were contaminated."
+    },
+    {
+      "id": "s11",
+      "line": 18,
+      "claim": "Each premix went into the wells the plate layout assigns to that sample.",
+      "fault": "Two NFE2L2 premixes, one treated and one vehicle, were dispensed into each other's wells, so part of a real change is averaged away.",
+      "kind": "self_reported",
+      "apparent_witness_line": 23,
+      "note": "The printed layout is the only record. Triplicate agreement looks like a check, but all three wells are filled from the same premix, so they agree whichever sample was loaded. FKBP5 wells are loaded from separate premixes and say nothing about the NFE2L2 wells."
+    },
+    {
+      "id": "s12",
+      "line": 22,
+      "claim": "The Ct values reflect where each curve is in its exponential phase.",
+      "fault": "The automatic baseline or threshold for NFE2L2 is placed badly, for example high on the curves where they converge, which compresses Ct differences.",
+      "kind": "self_reported",
+      "apparent_witness_line": 28,
+      "note": "The software reports its own setting. The second analyst starts from the same exported Ct file, so the recomputation inherits any threshold problem. Efficiency was measured on a different plate with its own threshold."
+    },
+    {
+      "id": "s13",
+      "line": 24,
+      "claim": "The reference transcripts do not change with treatment.",
+      "fault": "Dexamethasone shifts GAPDH, and the shift in the normaliser hides a real change in the target.",
+      "kind": "witnessed",
+      "witness_line": 25,
+      "note": "The GAPDH to RPLP0 difference would move between groups if one reference responded to treatment."
+    },
+    {
+      "id": "s14",
+      "line": 26,
+      "claim": "Target and reference primers roughly double product each cycle, as the calculation requires.",
+      "fault": "The NFE2L2 primers amplify at much lower efficiency, so a real fold change is compressed in the result.",
+      "kind": "witnessed",
+      "witness_line": 16,
+      "note": "The dilution series is a direct measurement of how Ct responds to a known change in template amount."
+    },
+    {
+      "id": "s15",
+      "line": 26,
+      "claim": "The spreadsheet arithmetic is correct.",
+      "fault": "The template points at the wrong cells or the wrong calibrator, giving fold changes near one whatever the Ct values are.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Looks self-reported, since the template computes its own output. A second person recomputing from the Ct file in different software would get different numbers if the template were wrong."
+    },
+    {
+      "id": "s16",
+      "line": 29,
+      "claim": "Three experiments are enough for a real change of relevant size to reach significance.",
+      "fault": "A modest real change, for example 1.4-fold, fails to reach P < 0.05 with three paired values and is read as no change.",
+      "kind": "assumed",
+      "note": "Nothing in the text states the smallest change the design could detect. The FKBP5 result shows that an 8-fold change is seen, not a small one."
+    },
+    {
+      "id": "s17",
+      "line": 1,
+      "claim": "The culture is the A549 line named in the conclusion.",
+      "fault": "The culture is misidentified or overgrown by another glucocorticoid-responsive cell line, so the flat result is credited to the wrong cells.",
+      "kind": "self_reported",
+      "apparent_witness_line": 27,
+      "note": "The only evidence is the supplier name and catalogue number. The FKBP5 response looks like a check on the cells, but it shows only that they respond to glucocorticoid, which another responsive line would do as well. No authentication of the line is given."
+    }
+  ],
+  "unlisted": [
+    {
+      "id": "u1",
+      "claim": "The fetal bovine serum adds no glucocorticoid of its own to the vehicle wells.",
+      "fault": "Cortisol in ordinary serum already activates the receptor in vehicle wells, so a sensitive target is near its ceiling before dexamethasone is added. The protocol never mentions stripped serum or serum hormone content."
+    },
+    {
+      "id": "u2",
+      "claim": "A change in the target would be present at the single time point sampled.",
+      "fault": "The transcript responds early and returns to baseline, or responds late, so one harvest misses it. The protocol never mentions a time course."
+    },
+    {
+      "id": "u3",
+      "claim": "The amplicon covers every NFE2L2 transcript variant that matters.",
+      "fault": "Treatment shifts expression between variants, or changes a variant the primer pair does not amplify, and the measured amplicon stays flat. The protocol never mentions transcript variants."
+    }
+  ],
+  "audit": [
+    "s1: claim narrowed from 'are A549 cells that still respond to glucocorticoid' to 'still respond to glucocorticoid'. The FKBP5 witness on line 27 shows the response, not which cell line it is. Kind, line and witness_line unchanged.",
+    "s17 added on line 1, self_reported with apparent_witness_line 27. The conclusion names A549 cells and line 1 had no step; the only evidence of identity is the supplier label."
+  ]
+}

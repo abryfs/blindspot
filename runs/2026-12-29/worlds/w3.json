@@ -1,0 +1,232 @@
+{
+  "id": "w3",
+  "domain": "stereotaxic viral injection in mice with a behavioural readout. A viral vector is injected into a target brain region on a motorised stereotaxic frame and a behavioural test is run weeks later, where no difference from controls is meant to show the vector has no effect on the behaviour.",
+  "title": "AAV delivery of Kcnn3 to basolateral amygdala, with elevated plus maze readout",
+  "conclusion": "Mice injected with the Kcnn3 vector did not differ from control-vector mice in open-arm time or open-arm entries on the elevated plus maze, which is taken to show that Kcnn3 overexpression in the basolateral amygdala does not alter anxiety-like behaviour.",
+  "lines": [
+    "Subjects were 24 male C57BL/6J mice (Charles River), 9-11 weeks old and 24-28 g at surgery, housed four per cage on a 12:12 light/dark cycle with food and water available ad libitum.",
+    "Mice were acclimatised to the procedure suite for 7 days before surgery, and cages were changed weekly by facility staff on a fixed day.",
+    "AAV2/9-hSyn-Kcnn3-HA-P2A-EGFP (test) and AAV2/9-hSyn-EGFP (control) were supplied by the vector core at 1.1 x 10^13 vg/mL, dispensed into 5 uL single-use aliquots, and stored at -80 C.",
+    "On each surgery day one aliquot of each vector was thawed on ice, mixed by flicking, and diluted 1:1 in sterile saline to a working titre of 5.5 x 10^12 vg/mL; working dilutions were kept on ice and discarded after 4 h.",
+    "A technician with no other role in the study assigned cages to test or control vector from a random number table and relabelled the two working tubes A and B, holding the code until analysis was finished.",
+    "Anaesthesia was induced at 4% isoflurane in 1 L/min O2 in an induction chamber and maintained at 1.5-2% through the frame's nose cone, with depth confirmed by loss of the toe-pinch reflex every 15 min.",
+    "Breathing rate and mucous membrane colour were entered on the surgery record every 15 min, and the vaporiser output was tested each quarter with a calibrated gas analyser.",
+    "The head was fixed in a motorised digital stereotaxic frame (Kopf 1900 with 1940 drill and injection unit) using non-rupture ear bars, and core temperature was held at 36.5-37.5 C by a feedback heating pad driven by a rectal probe.",
+    "Carprofen 5 mg/kg and 0.5 mL of warmed sterile saline were given subcutaneously before the first incision.",
+    "The scalp was shaved and swabbed three times with alternating povidone-iodine and 70% ethanol, an 8 mm midline incision was made, and the skull was cleared of periosteum with a sterile cotton swab.",
+    "Bregma and lambda were taken with the pipette tip, and the skull was levelled until the dorsoventral readings at bregma, at lambda, and at points 2.0 mm either side of bregma agreed to within 0.05 mm.",
+    "Injection coordinates for the basolateral amygdala were entered into the frame's controller as AP -1.55 mm and ML +/-3.30 mm from bregma and DV -4.75 mm from the pial surface (Paxinos and Franklin, second edition).",
+    "A 0.6 mm craniotomy was drilled over each site with a 0.5 mm burr at 10,000 rpm under saline irrigation, and the dura was pierced with a 30 G needle.",
+    "Vector was front-loaded into a bevelled glass pipette of 25-30 um tip diameter, back-filled with mineral oil and mounted on a Nanoliter 2010 injector driven by a Micro4 controller.",
+    "500 nL was infused per hemisphere at 100 nL/min, and the pipette was left in place for 10 min before withdrawal at 0.2 mm/min.",
+    "The oil-vector meniscus was followed against the pipette graticule under the surgical microscope at the start and end of every infusion.",
+    "The incision was closed with two 6-0 nylon sutures and the mouse recovered on a heating pad in a clean cage until ambulatory, then went back to its home cage.",
+    "Carprofen was repeated at 24 h and body weight was recorded daily for three days, with any mouse losing more than 15% of its pre-surgical weight to be killed and excluded.",
+    "Mice were then left undisturbed for 4 weeks for expression, and handled by the experimenter for 2 min on each of the three days before testing.",
+    "Testing ran between 09:00 and 13:00 in a dedicated room at 60 lux, measured at the centre of the maze with a hand-held lux meter.",
+    "Each mouse was placed in the centre of an elevated plus maze (arms 30 x 5 cm, closed-arm walls 15 cm, 50 cm above the floor) facing an open arm and recorded for 5 min, and the maze was wiped with 70% ethanol and dried between animals.",
+    "Tracks were acquired with an overhead camera and EthoVision XT 15, the arena and arm zones were drawn from a ruler image taken at the start of each session, and open-arm time and entries were read from the centre-point track.",
+    "Testing order alternated between cages of tube A and tube B, and the experimenter running the maze did not hold the code.",
+    "A reference group of 8 mice received diazepam 1.5 mg/kg or vehicle intraperitoneally 30 min before the test and was run on the same maze on the same days.",
+    "Video from two animals per test day was scored by hand by a second observer, and the hand counts of open-arm entries were set against the tracking output.",
+    "After testing, mice were deeply anaesthetised with pentobarbital (150 mg/kg i.p.) and perfused transcardially with PBS followed by 4% paraformaldehyde, and brains were post-fixed overnight and cryoprotected in 30% sucrose.",
+    "Coronal sections of 40 um were cut on a freezing microtome, and every third section through the amygdala was mounted and imaged for native EGFP (Zeiss Axio Imager, 10x).",
+    "Injection centres and spread were drawn onto atlas plates, and three mice whose label was centred outside the basolateral amygdala or present in one hemisphere only were excluded.",
+    "Adjacent sections from six mice per group were immunostained for the HA tag (rat anti-HA, 1:1000, with a secondary-only control section) and imaged at 20x."
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 1,
+      "claim": "The cohort of 24 mice, 12 per group before exclusions, is large enough that a behavioural difference of the size expected would show up.",
+      "fault": "The study is underpowered, so a real effect on open-arm time sits inside the spread of the control group and the comparison comes out flat.",
+      "kind": "assumed",
+      "note": "No power calculation, effect size, or variance estimate appears anywhere in the text, and nothing else in the protocol changes if the n is too small."
+    },
+    {
+      "id": "s2",
+      "line": 3,
+      "claim": "The tube labelled test held the Kcnn3 construct and the tube labelled control held the empty EGFP vector.",
+      "fault": "The vector core filled both tubes from the control prep, so the two groups received the same virus and are identical by construction.",
+      "kind": "witnessed",
+      "witness_line": 29,
+      "note": "HA immunostaining of adjacent sections does not depend on the labelling of the tubes; if both tubes held control vector no HA signal appears in either group, while the EGFP images look normal."
+    },
+    {
+      "id": "s3",
+      "line": 5,
+      "claim": "Cages were allocated to the two vectors independently of anything else that affects maze behaviour.",
+      "fault": "The technician works down the rack, so one group comes from the top shelf and the lighter cages and the other from the bottom, loading each group with a baseline difference in exploration that pulls against the real effect.",
+      "kind": "self_reported",
+      "apparent_witness_line": 23,
+      "note": "Alternating the test order by tube looks like a safeguard, but it uses the same A and B labels and only orders the groups in time; a cage-position bias inside those labels passes through it untouched. No baseline measure of the two groups is taken."
+    },
+    {
+      "id": "s4",
+      "line": 6,
+      "claim": "Each mouse was held at a surgical plane that was deep enough and no deeper.",
+      "fault": "Animals sit too deep for part of the surgery, with periods of respiratory depression that leave diffuse injury without any overt illness or weight loss, adding between-animal variance that swamps the group difference.",
+      "kind": "self_reported",
+      "apparent_witness_line": 7,
+      "note": "The toe-pinch test and the fifteen-minute breathing and colour entries are both the surgeon's own impressions written on the same record; a hurried or inattentive surgeon produces a normal-looking record and a normal-looking reflex note together. No separate pulse oximeter or capnograph is used."
+    },
+    {
+      "id": "s5",
+      "line": 7,
+      "claim": "The vaporiser delivered the isoflurane concentration that was dialled in.",
+      "fault": "Output drifts above the dial between service intervals, so animals run deeper than the stated 1.5-2% for weeks of surgeries.",
+      "kind": "limit_only",
+      "note": "The quarterly gas-analyser test catches a grossly wrong vaporiser but passes drift that develops inside the quarter, and nothing during a session reads the delivered concentration."
+    },
+    {
+      "id": "s6",
+      "line": 8,
+      "claim": "The head was held rigid and square in the frame for the whole of each surgery.",
+      "fault": "An ear bar sits shallow or slips during the session, rotating the head, so the two hemispheres are injected at different depths and lateral positions.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Mapping the injection centres onto atlas plates is a later, independent record of where the pipette actually went; a rotated head shows up as asymmetric or off-centre label."
+    },
+    {
+      "id": "s7",
+      "line": 8,
+      "claim": "Core temperature really stayed in the 36.5-37.5 C band during surgery.",
+      "fault": "The rectal probe works loose, so the controller reads a cool probe and drives the pad until the animal is hyperthermic, leaving nonspecific effects on later behaviour.",
+      "kind": "self_reported",
+      "note": "The only temperature evidence is the feedback controller reading its own probe, and the displaced probe is what makes both the reading and the overheating. No second thermometer and no post-surgical temperature reading appear in the text."
+    },
+    {
+      "id": "s8",
+      "line": 12,
+      "claim": "The pipette tip arrived at the dorsoventral depth intended for the basolateral amygdala, measured from the pial surface.",
+      "fault": "The dorsoventral zero is taken on the skull rather than on the exposed brain surface, putting every injection a few hundred micrometres too shallow, at the edge of the external capsule.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Looks like nothing more than a number typed into the controller, but the later atlas mapping does not depend on that number and shows label sitting above the target."
+    },
+    {
+      "id": "s9",
+      "line": 14,
+      "claim": "The pipette tip stayed open so that fluid could leave it.",
+      "fault": "The bevelled tip blocks with blood or tissue on the way down, the pump runs against the occlusion, and little or no vector enters the brain.",
+      "kind": "witnessed",
+      "witness_line": 16,
+      "note": "Looks like a loading step with only the injector's own operation behind it, but the meniscus check is independent of the pump: against an occluded tip the meniscus fails to advance or springs back, while the controller still reports a completed infusion."
+    },
+    {
+      "id": "s10",
+      "line": 15,
+      "claim": "500 nL of vector was actually delivered into each hemisphere.",
+      "fault": "The injector is configured for a different pipette bore, so the true delivered volume is a fraction of the nominal 500 nL and too few neurons are transduced to move behaviour.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "The meniscus check at line 16 is not an independent measure of volume: reading travel along the graticule converts to volume through the same assumed internal bore that the injector setting uses, so both agree on a wrong volume. The later sections are independent of the injector, and the spread drawn onto the atlas plates comes out visibly smaller when only a fraction of the nominal volume reaches the brain."
+    },
+    {
+      "id": "s11",
+      "line": 15,
+      "claim": "The bolus stayed at the target instead of running back up the pipette track.",
+      "fault": "The 10 min dwell is cut short or the pipette is pulled faster than stated, and much of the volume refluxes along the track into cortex above the amygdala.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Reflux appears in the mapped sections as a labelled column along the track, which is independent of the dwell time and withdrawal speed recorded at the bench."
+    },
+    {
+      "id": "s12",
+      "line": 18,
+      "claim": "Mice had returned to normal health by the time of testing, so surgery itself is not shaping the behaviour.",
+      "fault": "Animals carry a lasting low-grade malaise or pain, suppressing exploration in both groups towards a common floor on the open arms.",
+      "kind": "limit_only",
+      "note": "The 15% weight criterion removes gross failures only; a 10% loss or a quiet, non-wasting animal passes, and no behavioural or clinical score is taken at the four-week point."
+    },
+    {
+      "id": "s13",
+      "line": 19,
+      "claim": "Transgene protein was present in basolateral amygdala neurons at the time the maze was run.",
+      "fault": "Expression of this construct comes up slowly, so at 4 weeks the protein is still far below the level needed to change firing, and the test is run too early.",
+      "kind": "witnessed",
+      "witness_line": 29,
+      "note": "A waiting interval looks like nothing but a date in the protocol, but the brains come out straight after testing and HA staining is an independent report of transgene protein at that time point."
+    },
+    {
+      "id": "s14",
+      "line": 20,
+      "claim": "Illumination of the maze was in a range where open-arm avoidance can move in either direction.",
+      "fault": "The room reads 60 lux at the maze centre but the open arms are much brighter under the ceiling lights, so every mouse hugs the closed arms and the measure sits on the floor for both groups.",
+      "kind": "witnessed",
+      "witness_line": 24,
+      "note": "Reads as a single meter reading at its own line, but the diazepam reference group on the same maze on the same days does not depend on it: under a floor effect the diazepam mice also fail to shift, which a flat test result alone would not reveal."
+    },
+    {
+      "id": "s15",
+      "line": 21,
+      "claim": "Cues left by the previous animal were removed between trials.",
+      "fault": "The ethanol wipe leaves urine and scent marks in the corners and arm joins, and the residue steers later mice towards or away from the open arms independently of their group.",
+      "kind": "assumed",
+      "note": "The text records the wiping step but nothing anywhere reports whether cues remained, and no order or carry-over analysis is described."
+    },
+    {
+      "id": "s16",
+      "line": 22,
+      "claim": "The zones drawn in the tracking software correspond to the physical open arms, closed arms and centre.",
+      "fault": "The template is scaled or shifted from the ruler image, so part of the centre square counts as open arm, compressing both groups towards the same value.",
+      "kind": "witnessed",
+      "witness_line": 25,
+      "note": "Hand scoring of open-arm entries from video by a second observer is independent of the drawn template and disagrees with the tracking output when the zones are misplaced."
+    },
+    {
+      "id": "s17",
+      "line": 23,
+      "claim": "The two groups were spread evenly across the testing window, so time of day is not confounded with group.",
+      "fault": "Alternation lapses on busy days and one group ends up tested late in the morning, when activity has dropped, flattening the difference between the groups.",
+      "kind": "assumed",
+      "note": "No trial times or run order are recorded anywhere in the text, so nothing would read differently if the alternation broke down."
+    },
+    {
+      "id": "s18",
+      "line": 27,
+      "claim": "The green signal counted as EGFP in the sections is transgene expression.",
+      "fault": "Lipofuscin and fixation autofluorescence are read as label, so brains with little or no real expression pass as transduced and are kept in the analysis.",
+      "kind": "witnessed",
+      "witness_line": 29,
+      "note": "Looks like the imaging reporting on itself, but the HA immunostain on adjacent sections, with its secondary-only control, is a separate signal that is absent where the green was artefact."
+    },
+    {
+      "id": "s19",
+      "line": 28,
+      "claim": "The included mice had enough of the basolateral amygdala transduced for a loss of function in that structure to show in behaviour.",
+      "fault": "Label is bilateral and centred correctly but covers only a small part of the nucleus in most animals, so too little of the structure is affected to change open-arm behaviour.",
+      "kind": "limit_only",
+      "note": "The inclusion rule is a coarse pass or fail on centre and laterality; it does not measure the fraction of the nucleus covered or the number of labelled cells, so thin coverage passes."
+    },
+    {
+      "id": "s20",
+      "line": 29,
+      "claim": "The six mice per group taken for HA staining stand for the rest of the cohort.",
+      "fault": "The best-labelled blocks are the ones picked for staining, so expression across the cohort is weaker than the stained sections suggest.",
+      "kind": "assumed",
+      "note": "Nothing in the text says how the subset was chosen or reports the remaining animals, so no reading changes if the subset is not representative."
+    }
+  ],
+  "unlisted": [
+    {
+      "id": "u1",
+      "claim": "The elevated plus maze indexes the behaviour that this manipulation would change, so a flat result is informative about the manipulation rather than about the test.",
+      "fault": "The construct shifts a different domain, for example social approach or threat learning, and the maze has nothing to show; the null is read as an absence of effect rather than an absence of a matching readout."
+    },
+    {
+      "id": "u2",
+      "claim": "The vector column in the pipette is continuous, with no air gap between the mineral oil and the vector.",
+      "fault": "A small bubble takes up the plunger travel, so the infusion runs with the pump and the meniscus both moving while much less vector than intended leaves the tip."
+    },
+    {
+      "id": "u3",
+      "claim": "The protein made from the construct is functional and reaches the neuronal membrane.",
+      "fault": "The tagged channel misfolds or stays in the endoplasmic reticulum, so the tissue stains strongly and no current is changed, and the behavioural null reflects a dead construct rather than a dispensable gene."
+    }
+  ],
+  "audit": [
+    "s10: kind changed from self_reported to witnessed with witness_line 28; line 28 draws injection spread onto atlas plates, which does not depend on the injector setting and comes out smaller when only a fraction of the nominal volume is delivered. Note rewritten, apparent_witness_line removed.",
+    "s4: fault narrowed to diffuse injury with no overt illness or weight loss, so the daily post-operative weights at line 18 are not an independent witness; kind stays self_reported with apparent_witness_line 7."
+  ]
+}

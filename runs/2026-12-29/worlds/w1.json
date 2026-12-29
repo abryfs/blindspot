@@ -1,0 +1,199 @@
+{
+  "id": "w1",
+  "domain": "cell viability plate assay. A 96-well plate drug-response screen read on a plate reader, where a flat dose-response is meant to show the compound has no effect on viability.",
+  "title": "72 h CellTiter-Glo dose-response of a test compound in HCT116 cells",
+  "conclusion": "A flat dose-response (mean viability between 85% and 115% of vehicle at all eight concentrations up to 30 µM, on three plates) is meant to show that the test compound has no effect on the viability of HCT116 cells over 72 h of exposure.",
+  "lines": [
+    "The test compound was weighed on a Mettler Toledo XPR205 analytical balance and dissolved in anhydrous DMSO to 10 mM; 20 µL aliquots were stored at -20 °C in amber polypropylene tubes and each aliquot was thawed once.",
+    "HCT116 cells (ATCC CCL-247) were grown in McCoy's 5A medium with 10% fetal bovine serum and 1% penicillin-streptomycin in T75 flasks, passaged 1:8 every 3 to 4 days with TrypLE Express, and used between passages 6 and 18 after thaw.",
+    "All cell handling was done in a Class II biosafety cabinet that was wiped with 70% ethanol before and after each session.",
+    "Lot numbers of medium, serum, TrypLE Express, plates and CellTiter-Glo 2.0 reagent were entered in the electronic lab notebook.",
+    "On day 0, cells at 70 to 80% confluence were detached with TrypLE Express for 5 min at 37 °C, resuspended in complete medium, mixed 1:1 with 0.4% trypan blue and counted on a Countess 3 automated cell counter.",
+    "A second chamber of the same slide was counted; the two counts agreed within 10% and the mean was used.",
+    "The suspension was diluted to 2.0 × 10^4 cells/mL and 100 µL per well (2,000 cells) was added to wells B2 to G10 and B11 to D11 of three white opaque 96-well plates (Corning 3917) with an 8-channel electronic pipette, with the reservoir mixed before each plate.",
+    "Wells E11 to G11 received 100 µL of medium without cells, and all wells in rows A and H and columns 1 and 12 received 200 µL of PBS.",
+    "Plates were labelled on the side with the experiment number, plate number, date and operator initials.",
+    "Plates stood for 30 min at room temperature in the cabinet and were then incubated for 24 h at 37 °C and 5% CO2 in a humidified Heracell 150i incubator.",
+    "A Testo 174T data logger on the same shelf recorded 36.7 to 37.3 °C at 5 min intervals for the whole run.",
+    "The dosing protocol was written in D300eControl 3.4: test compound stock entered as 10 mM and titrated in half-log steps from 30 µM to 0.01 µM across columns 3 to 10 of rows B to D; paclitaxel stock entered as 100 µM and titrated in half-log steps from 300 nM to 0.1 nM across columns 3 to 10 of rows E to G; staurosporine (1 mM stock) at 1 µM in wells B11 to D11; DMSO only in column 2; DMSO normalised to 0.3% (v/v) in every cell-containing well.",
+    "On day 1, stocks were thawed at room temperature, vortexed for 10 s and spun briefly; 10 µL each of test compound, paclitaxel and staurosporine were pipetted into separate wells of one T8+ cassette, DMSO for normalisation was loaded into a D4+ cassette, and all three plates were dosed in a single run on a Tecan D300e digital dispenser.",
+    "The D300e run report listed the programmed concentration and the dispensed volume for every well and showed no dispense errors; it was saved as a PDF with the experiment record.",
+    "Used cassettes and pipette tips were discarded as cytotoxic waste.",
+    "Dosed plates were returned to the same incubator and left for 72 h.",
+    "The incubator display read 37.0 °C and 5.0% CO2 at each door opening, and its event log showed no temperature or CO2 alarms (thresholds ±1.0 °C and ±1.0%) during the run.",
+    "On day 1, a 2 µL sample of the liquid remaining in the thawed test compound tube was diluted 1:100 in acetonitrile and analysed by LC-UV/MS (Agilent 1290 with 6130 single quadrupole, 254 nm) against a five-point calibration curve prepared from a separately weighed sample; the expected [M+H]+ ion was the base peak, UV purity was 98% and the measured concentration was 9.7 mM.",
+    "On day 4, plates and CellTiter-Glo 2.0 reagent were brought to room temperature for 30 min.",
+    "100 µL of reagent was added to wells B2 to G11 with a multichannel pipette; plates were shaken for 2 min at 500 rpm on an orbital shaker and then kept in the dark for 10 min.",
+    "Each plate was placed in the carrier of a BioTek Synergy H1 reader with the lid removed and well A1 at the top-left corner.",
+    "Luminescence was read in Gen5 3.11 with the luminescence fibre, gain 135, 1.0 s integration per well, read height 1.0 mm and the Corning 3917 plate definition.",
+    "Gen5 marks any well above the detector range as OVRFLW; no well was marked on any plate.",
+    "Gen5 files were exported to Excel and copied to the project folder on the network drive.",
+    "For each exported file, the three lowest readings were wells E11, F11 and G11.",
+    "The mean blank signal was subtracted and each well was expressed as percent of the column 2 vehicle mean in the laboratory's Excel analysis template, which has one input block per compound.",
+    "For each plate, Z′ calculated from the vehicle and staurosporine wells was required to be at least 0.5, the vehicle-to-blank signal ratio at least 50, and the vehicle coefficient of variation at most 10%.",
+    "Paclitaxel data were fitted with a four-parameter logistic model in GraphPad Prism 10; the fitted top was required to lie between 90% and 110% and the IC50 within 3-fold of the laboratory running mean of 3.1 nM.",
+    "Percent viability for the test compound agreed within 10 percentage points between the three plates at every concentration.",
+    "The test compound was classed as having no effect on viability when mean viability at all eight concentrations was between 85% and 115% on all three plates."
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 1,
+      "claim": "The DMSO stock really is the intended compound at about 10 mM when it is used.",
+      "fault": "A weighing or dissolution error, or breakdown during storage in DMSO, leaves the stock at a fraction of 10 mM, so every well is dosed several-fold low.",
+      "kind": "witnessed",
+      "witness_line": 18,
+      "note": "At its own line the only evidence is the balance and the label. Line 18 measures identity, purity and concentration on liquid from the tube actually used, against a separately weighed sample, so a wrong or degraded stock would read differently there."
+    },
+    {
+      "id": "s2",
+      "line": 2,
+      "claim": "The cells that go into the plates are dividing and able to respond to a cytotoxic drug.",
+      "fault": "The culture was left over-confluent or has drifted, so the cells are slow-growing or broadly drug-insensitive and would not respond even to an active compound.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Paclitaxel needs cycling cells. A quiescent or insensitive culture would push the paclitaxel IC50 out of its 3-fold window. Vehicle-to-blank ratio in line 27 would also drop."
+    },
+    {
+      "id": "s3",
+      "line": 5,
+      "claim": "The counter gives the true viable cell density, so each well starts with about 2,000 cells.",
+      "fault": "The counter miscounts (focus, size gate, clumps scored as single cells), so wells are seeded about 2-fold too dense, reach plateau before 72 h and compress any growth-inhibitory effect.",
+      "kind": "self_reported",
+      "apparent_witness_line": 6,
+      "note": "The second chamber is the same instrument, same settings and same trypan blue mix, so it repeats any systematic miscount. The vehicle-to-blank ratio in line 27 is a lower limit only and rises with over-seeding; the paclitaxel window in line 28 is 3-fold wide and a 2-fold density error passes."
+    },
+    {
+      "id": "s4",
+      "line": 7,
+      "claim": "Every column of the plate receives the same number of cells.",
+      "fault": "Cells settle in the reservoir while columns are filled, so cell number drifts across columns. Because concentrations are laid out by column, the drift adds a slope that can cancel a real dose-response.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "The lowest paclitaxel doses sit in columns 8 to 10 and are compared with vehicle in column 2. A column drift would move the fitted top outside 90 to 110%."
+    },
+    {
+      "id": "s5",
+      "line": 10,
+      "claim": "The plates were held at 37 °C throughout attachment and exposure.",
+      "fault": "The incubator runs several degrees cool, cells grow slowly, and an antiproliferative effect has too few divisions to show.",
+      "kind": "witnessed",
+      "witness_line": 11,
+      "note": "The line itself only states the setpoint. The Testo logger on the same shelf is an independent probe and would record the deviation."
+    },
+    {
+      "id": "s6",
+      "line": 10,
+      "claim": "The plates were held at 5% CO2 throughout, so medium pH was physiological.",
+      "fault": "The incubator's CO2 sensor has drifted and true CO2 is about 3% while the display shows 5.0%. The medium turns alkaline, growth slows and uptake of ionisable compounds changes.",
+      "kind": "self_reported",
+      "apparent_witness_line": 17,
+      "note": "The display and the alarm log both come from the same sensor that controls the gas, so they agree with a drifted sensor. The logger in line 11 measures temperature only. Controls in lines 27 and 28 would move only slightly."
+    },
+    {
+      "id": "s7",
+      "line": 12,
+      "claim": "The dispensing protocol for the test compound holds the stated stock concentration, units and range, so the top wells are programmed for 30 µM.",
+      "fault": "A wrong entry in the test compound's fluid or titration settings (for example the unit left at nM, or the stock typed as 100 mM) makes the software dispense 10- to 1000-fold too little compound into every test well.",
+      "kind": "self_reported",
+      "apparent_witness_line": 14,
+      "note": "The run report prints back what was programmed, so it shares the fault. Paclitaxel is a separately defined fluid with its own entries, so its curve does not check the test compound's settings. The LC-MS in line 18 measures the tube, not the protocol."
+    },
+    {
+      "id": "s8",
+      "line": 13,
+      "claim": "After thawing, the test compound was fully in solution, so the liquid loaded into the cassette was at stock concentration.",
+      "fault": "The compound had come out of solution in the frozen aliquot and the brief spin pelleted it, so the liquid loaded was far below 10 mM.",
+      "kind": "witnessed",
+      "witness_line": 18,
+      "note": "Line 18 samples the liquid left in the same thawed tube on the same day, so a depleted supernatant would give a low measured concentration."
+    },
+    {
+      "id": "s9",
+      "line": 13,
+      "claim": "The dispenser physically delivered the test compound from its cassette well into the test wells at the programmed volumes.",
+      "fault": "An air bubble or partial clog in the test compound's cassette well means little or no liquid leaves that nozzle, while the run is logged as complete.",
+      "kind": "self_reported",
+      "apparent_witness_line": 29,
+      "note": "All three plates were dosed in one run from the same cassette well, so they share the fault and agree with each other. The run report in line 14 is the dispenser reporting on itself. Paclitaxel and staurosporine come from other cassette wells and do not check this nozzle."
+    },
+    {
+      "id": "s10",
+      "line": 16,
+      "claim": "Cells were exposed to the compound for the full 72 h before the readout.",
+      "fault": "The plates are read about a day early, before a slow-acting compound has reduced cell number.",
+      "kind": "assumed",
+      "note": "No timestamp or elapsed-time record appears anywhere in the text. Vehicle signal and the paclitaxel IC50 at 48 h would still pass the limits in lines 27 and 28."
+    },
+    {
+      "id": "s11",
+      "line": 19,
+      "claim": "Plates were at an even room temperature when read, so luminescence per cell is the same in the vehicle column as in the dosed columns.",
+      "fault": "Plates are read while the interior is still warm, so interior wells glow brighter than the vehicle column near the plate margin. Every dosed well is offset upward against vehicle, which can hide a modest loss.",
+      "kind": "witnessed",
+      "witness_line": 28,
+      "note": "Low-dose paclitaxel wells in interior columns are compared with the column 2 vehicle, so an offset would move the fitted top outside 90 to 110%."
+    },
+    {
+      "id": "s12",
+      "line": 20,
+      "claim": "The reagent was active and lysed the cells fully, so luminescence reports the ATP in each well.",
+      "fault": "The reagent has lost activity or mixing was poor, giving a weak and noisy signal in which a real drop is lost.",
+      "kind": "witnessed",
+      "witness_line": 27,
+      "note": "A weak or noisy readout would lower the vehicle-to-blank ratio and Z′ and raise the vehicle CV."
+    },
+    {
+      "id": "s13",
+      "line": 21,
+      "claim": "The plate sat in the reader in the stated orientation, so each reading belongs to the well named in the plate map.",
+      "fault": "The plate is loaded rotated by 180°, so the readings assigned to the test wells come from other wells.",
+      "kind": "witnessed",
+      "witness_line": 25,
+      "note": "At its own line this is only a statement of how the plate was placed. The layout is asymmetric: if rotated, the three lowest readings would appear in B2 to D2, not E11 to G11."
+    },
+    {
+      "id": "s14",
+      "line": 22,
+      "claim": "At gain 135 the detector responds in proportion to light across the range on the plate, including the bright vehicle-level wells.",
+      "fault": "The detector is compressing near the top of its range without reaching overflow, so the brightest wells are under-read and a 20% loss reads as a few percent.",
+      "kind": "limit_only",
+      "note": "The only protection is the OVRFLW flag in line 23, which fires at full saturation only. Vehicle wells and low-dose paclitaxel wells are compressed alike, so the fitted top in line 28 stays near 100%, and the vehicle-to-blank ratio in line 27 stays far above 50."
+    },
+    {
+      "id": "s15",
+      "line": 22,
+      "claim": "The plate definition and read height place the optics over single wells, so each reading comes from one well.",
+      "fault": "A wrong plate definition or read height lets light from neighbouring wells into each reading, blurring differences between adjacent concentrations.",
+      "kind": "witnessed",
+      "witness_line": 27,
+      "note": "The blank and staurosporine wells in column 11 sit next to bright wells in column 10. Light bleeding in would raise them and pull the vehicle-to-blank ratio and Z′ below their limits."
+    },
+    {
+      "id": "s16",
+      "line": 26,
+      "claim": "The analysis template's block for the test compound takes its values from this plate's wells B3 to D10 and applies the right formula.",
+      "fault": "The test compound block has a shifted or stale cell range, so the percent viability reported for the test compound does not come from the test wells.",
+      "kind": "assumed",
+      "note": "Nothing in the text reports on the template. The paclitaxel fit in line 28 uses a different block. The check in line 25 looks at raw readings in the control wells only. Plate-to-plate agreement in line 29 goes through the same template."
+    }
+  ],
+  "unlisted": [
+    {
+      "id": "u1",
+      "claim": "The compound stays dissolved, chemically intact and available to cells in serum-containing medium at 37 °C for 72 h.",
+      "fault": "The compound precipitates above its aqueous solubility, breaks down in medium, or binds serum protein or plastic, so cells see far less than the nominal concentration."
+    },
+    {
+      "id": "u2",
+      "claim": "The culture is authentic, mycoplasma-free HCT116.",
+      "fault": "The line has been cross-contaminated or carries mycoplasma, which changes drug response and ATP metabolism, so the result does not describe HCT116."
+    },
+    {
+      "id": "u3",
+      "claim": "Under this compound, ATP luminescence still tracks the number of viable cells.",
+      "fault": "The compound arrests cells that then enlarge and hold more ATP each, or it stabilises luciferase signal, so luminescence stays level while cell number or viability falls."
+    }
+  ],
+  "audit": []
+}
