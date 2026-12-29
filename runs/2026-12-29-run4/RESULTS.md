@@ -39,7 +39,15 @@ In the third run the model was asked for a general judgement and it doubted almo
 
 ## Group B
 
-Not yet run. The matched studies for group B are still being found.
+Group B is 43 fresh pairs where the study was retracted for some other stated error, with no cell-line reason on record. Its pairs were pushed at 06:29 UTC and the check was run on them once, after that.
+
+| | Catch | Miss | False alarm | Right |
+|---|---|---|---|---|
+| The check, group B | 5 | 38 | 3 | 40 |
+
+In 5 pairs only the retracted study was flagged and in 3 only the matched one. That is no better than chance (p = 0.73), as expected. The check knows about one kind of fault and says nothing about the others.
+
+Group B is also a second yardstick for group A. These are retracted studies on cells and cancer from the same years, and 5 of 43 name a listed line (12 in 100). In group A it was 27 of 62 (44 in 100). This comparison was not set beforehand.
 
 ## The other counts set beforehand
 
@@ -49,6 +57,8 @@ Not yet run. The matched studies for group B are still being found.
 | Group A, any year | 62 | 37 | 7 | 30 | 0 |
 | Group A, stricter filter | 11 | 4 | 2 | 2 | 0 |
 | Group A, wider rule | 51 | 23 | 5 | 18 | 0 |
+| Group B, year rule | 43 | 5 | 3 | 5 | 3 |
+| Group B, any year | 43 | 5 | 3 | 5 | 3 |
 | Third run's 44 pairs, not fresh | 44 | 11 | 3 | 10 | 2 |
 
 The last row is the trial on which three of the matching rules were chosen. It is not a result.
@@ -113,13 +123,13 @@ One more weakness found while writing this: the word search does not know some u
 - **A catch is counted when any listed line is named.** Nobody checked that it is the line the retraction was about.
 - **Cell lines only.** Nothing here covers reagents, animals, instruments or software.
 - **Published write-ups, not a running lab.** The value of adding a check inside a run, in results saved or time lost, is still not measured.
-- **62 pairs.** Five retracted studies had no match and were left out. 93 candidates could not be fetched at all, mostly because their journals are not in the open archive.
+- **62 pairs in group A and 43 in group B.** Five retracted studies in group A and 17 in group B had no match and were left out. 93 candidates could not be fetched at all, mostly because their journals are not in the open archive.
 - **"Nothing on record" is not "sound".**
 
 ## Files
 
 - `results.json`: every study, every match and the counts. `rival.json`: the plain review's verdicts. `replies/`: the 124 review texts. `calls.jsonl`: the log of those calls.
-- `pairs-A.json`: the pairs and every study turned down. `broken.json`, `not_fetched.json`: the fresh studies.
+- `pairs-A.json`, `pairs-B.json`: the pairs and every study turned down. `broken.json`, `not_fetched.json`: the fresh studies.
 - `old_pairs.json`: the trial on the third run's pairs.
 - `explore1/`: the follow-up with the narrow question, its replies and counts.
 - `tools/`: the code that found the pairs and made the counts.
