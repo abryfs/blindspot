@@ -4,19 +4,27 @@ A tool that finds an experimental setup's blind spots before a run, not after it
 
 A blind spot is something that can go wrong without producing a signal. When one happens, the flat result that comes back looks like a failed idea.
 
+The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows is an attempt to explain the problem properly and build the tool that follows from it.
+
 Early. No results yet.
 
 ## Why
+
+Exin Therapeutics asks this in a [job posting](https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure):
+
+> How can it distinguish a failed hypothesis from a poorly executed experiment?
 
 An agent proposes an experiment. The result comes back flat. Did the idea fail, or did the run?
 
 You cannot tell from the result. A flat reading from a good run and a flat reading from a broken one are the same number.
 
+Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, derived injection coordinates and drove a stereotaxic rig. A connection dropped partway through. The stage had been adjusted by hand during an earlier pause, so its reference was wrong, and the agent then asked for a position outside the arm's range. The rig refused. The agent would not retry, and held that position when calibration was restarted. A person found the fault and fixed the code by hand. The mouse recovered. Reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/), from the company's own account.
+
+That is the system working, and it is the easy case. The error was large enough to break a limit the rig already enforced.
+
+A smaller error stays inside the range. The needle goes to the wrong place, no reading changes, and the result comes back flat. Downstream, that reads as a therapy that did not work.
+
 So it has to be worked out before the run. List what could go wrong without showing up anywhere, fix what you can, and watch the rest. Then a flat result afterwards means something.
-
-What started me on this was a surgical rig that lost its position mid-run. The next move it asked for fell outside the arm's physical range, so the machine refused and a person fixed it by hand. Good outcome, and the system worked.
-
-But the catch was luck. A smaller slip stays inside the range, the needle goes to the wrong place, and no reading changes.
 
 ## The idea
 
@@ -32,7 +40,7 @@ If nothing is watching, a person has to look. That is a real answer. But a perso
 
 ## Where this comes from
 
-None of this is new. The parts are old and most are solved for systems easier to describe than a wet lab.
+The question above is Exin's. The problem behind it is older than the question, and most of its parts are solved for systems easier to describe than a wet lab.
 
 - Write a system as equations and sensors, and which faults are detectable follows from the structure. Choosing sensors is then a hitting set problem. [Frisk and Krysander](https://www.fs.isy.liu.se/Publications/Articles/DX_07_EF_MK.pdf).
 - STPA already treats missing or inadequate feedback as a cause of unsafe control. [Thomas, MIT](https://psas.scripts.mit.edu/home/wp-content/uploads/2020/07/JThomas-STPA-Introduction.pdf).
