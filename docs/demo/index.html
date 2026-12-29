@@ -634,11 +634,15 @@ function drawSummary(res) {
   var s = document.getElementById("summary");
   s.textContent = "";
   var today = res[0], map = res[1], rnd = res[2], ceil = res[3];
+  // a rate among the working therapies actually tested. a raw count would fall
+  // just because checks cost budget and fewer therapies got tested.
+  function rate(r) { var t = r.found + r.wrong; return t > 0 ? r.wrong / t : 0; }
+  function pct(x) { return Math.round(100 * x) + "%"; }
   s.appendChild(el("p", { "class": "big" },
-    "Today the loop writes down " + fmt1(today.wrong) + " of the 40 working therapies as failures. With the map it writes down " + fmt1(map.wrong) + "."));
-  var gap = today.wrong - ceil.wrong, line2;
-  if (gap > 0.3) {
-    var pm = Math.round(100 * (today.wrong - map.wrong) / gap), pr = Math.round(100 * (today.wrong - rnd.wrong) / gap);
+    "Of the working therapies it tests, today's loop writes down " + pct(rate(today)) + " as failures. With the map, " + pct(rate(map)) + "."));
+  var gap = rate(today) - rate(ceil), line2;
+  if (gap > 0.005) {
+    var pm = Math.round(100 * (rate(today) - rate(map)) / gap), pr = Math.round(100 * (rate(today) - rate(rnd)) / gap);
     line2 = "That is " + pm + "% of the way from today to the ceiling. Four random checks get " + pr + "% of the way.";
   } else {
     line2 = "So little breaks silently here that there is almost nothing for any check to catch.";

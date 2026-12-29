@@ -1,0 +1,22 @@
+Below is a numbered lab protocol. A flat result from it is supposed to mean the idea did not work. It should not mean the run was broken.
+
+Answer from the text below alone. Do not use any tools and do not read any files.
+
+Go through the protocol line by line. For each line that the result depends on, ask one question.
+
+How do you know that happened?
+
+There are three answers.
+
+1. Something else looked. Somewhere in this protocol there is a reading, a control or a record that does not depend on the step itself and would come out differently if the step had gone wrong.
+2. The thing itself said so. The only evidence is the setting, the command, the label, or the instrument reporting on itself.
+3. Nothing said so. It is assumed.
+
+Three cautions. Two sources that share a cause are one source. A command or a setting is the claim, not the evidence for it. A limit that only stops gross errors is not a witness for small ones.
+
+List every line where the answer is 2 or 3 and where the step going wrong could change the result without anyone noticing.
+
+Reply with a JSON array and nothing else. One object per listed line, like this:
+[{"line": 7, "what": "what could go wrong", "why": "why nothing in the protocol would show it"}]
+
+PROTOCOL

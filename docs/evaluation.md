@@ -47,6 +47,8 @@ A listed place becomes a check in the simulated world by the matching rule above
 
 Working candidates written down as failures, per arm, across seeds. That is a real candidate whose run broke silently, so its flat result went on record as the idea not working.
 
+It is counted as a share of the working candidates that were tested, not as a raw count. A raw count falls whenever checks eat budget and fewer candidates get tested, which would credit a map that hit nothing.
+
 The headline is the share of the gap between arm 1 and arm 4 that the map closes.
 
 Reported with an interval across seeds, not a single number from one seed.

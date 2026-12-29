@@ -1,7 +1,7 @@
 """Blind spot mapping and its evaluation harness.
 
-Skeleton only. No behaviour yet, on purpose, because the protocol in
-docs/evaluation.md is declared before any of this is written.
+Scoring is written. The mapper and the fault generator are still stubs,
+because in the first run both jobs are done by agents. See runs/.
 """
 
 __version__ = "0.0.0"
