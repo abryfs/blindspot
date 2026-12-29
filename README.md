@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and three tests of that idea.
+An idea for telling a failed hypothesis from a broken run, and four tests of that idea.
 
 A result comes back and someone decides whether to believe it. There are four ways that can go.
 
@@ -13,17 +13,24 @@ With no process at all, every result is believed and every broken one is a miss.
 
 The idea was that one question, asked of every step before a run, would do that: how do you know that happened? Steps where nothing separate looked are blind spots, and the list of them is the map.
 
-**It has not passed.** In the third run a model read 44 published studies later retracted for an error in their materials, each paired with a matched study that has nothing on record against it.
+**One narrow form of it has passed, and how much it gains is not settled.** In the fourth run 62 published studies later retracted over their cell lines were each paired with a study from the same journal and year that has nothing on record against it. The studies were fresh and the rules were published first.
 
 | | Catch | Miss | False alarm | Right |
 |---|---|---|---|---|
-| No process | 0 | 44 | 0 | 44 |
-| Without the map | 36 | 8 | 43 | 1 |
-| With the map | 38 | 6 | 43 | 1 |
+| No process | 0 | 62 | 0 | 62 |
+| A model reviews the study | 59 | 3 | 53 | 9 |
+| A separate check, by code | 27 | 35 | 7 | 55 |
+| The same question put to the model, tried after | 52 | 10 | 11 | 51 |
 
-The model doubted nearly everything, so its catches came with as many false alarms. The map made no difference. It marked about two steps in three as blind spots in broken and sound studies alike.
+The separate check is the question put to one material: the study says which cells it used, so did something separate from the study say what those cells are? Plain code looks in the text for any cell line that a public list had already reported as misidentified before the study was published. No model takes part and the check is not told which studies were retracted. In the 20 pairs where it flagged only one study, it was the retracted one every time.
 
-One thing did separate them, and it was found afterwards. A reviewer saw that the model often named the real fault in its own words and then scored the study like any other. Asked one narrow question, whether the study names a material publicly known to be bad, the model flagged 16 of the 44 broken studies and 4 of the 44 sound ones. That was found after looking at these same studies, and it only covers cell lines. It is a lead to test, not a result. All of it is in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
+A general review by a model doubted nearly everything, so it gives no signal. That matches the third run, where a model judged 44 other pairs with and without the map and did not pass (38 catches and 43 false alarms with the map, 36 and 43 without).
+
+The narrow question is what works. Put to the model afterwards it caught 52 and raised 11 false alarms. But the model used reports newer than the studies, and at least one flag was plain memory that the study had been retracted. The code check can do neither.
+
+**The formula, from these counts.** Each process comes down to two numbers: of 100 broken results how many it flags, and of 100 sound results how many it flags. The general review: 95 and 85. The code check: 44 and 11. The narrow question put to the model: 84 and 18. Broken results that get through = the share of results that are broken × (1 − the first number). Reruns wasted = the share that are sound × the second number. When the two numbers are about equal the process tells nothing.
+
+These numbers are rough. An independent review found the pairs are not alike enough: the retracted studies are far more often on the cancers and from the country that one of the lists covers. In the fairest 17 pairs the check flagged 8 retracted studies and 4 matched ones. The test is also partly circular, because a study retracted over its cell lines was often retracted because the line is on such a list. A flag means a listed line is named, not that a broken result was stopped. And it covers cell lines only. All of it is in [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), and the third run in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
 
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
@@ -125,19 +132,25 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can open is in [docs/demo/index.html](docs/demo/index.html). It reports the third run and how it was kept honest, and then shows the idea with a made-up example whose numbers are assumed.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It reports the fourth run and how it was kept honest, and then shows the idea with a made-up example whose numbers are assumed.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
 The second run is in [runs/2026-12-29-run2](runs/2026-12-29-run2). It fixed those points and added real cases: published studies later retracted for a stated reason, where the answer is the step that actually failed. A model read each study's methods three ways, as an ordinary review, with a one-sentence hint, and with the question. Nothing in it shows the hint or the question helping. An ordinary review named the real fault in about one reply in six. The test was small, a review found faults in how several cases were prepared, and three of my first conclusions are withdrawn in the write-up.
 
-The third run is in [runs/2026-12-29-run3](runs/2026-12-29-run3). It dropped the search for the failed step and counted the four outcomes above, on 54 pairs of a retracted study and a matched one. It is the result at the top of this page.
+The third run is in [runs/2026-12-29-run3](runs/2026-12-29-run3). It dropped the search for the failed step and counted the four outcomes above, on 54 pairs of a retracted study and a matched one. A model did the judging and it did not pass.
+
+The fourth run is in [runs/2026-12-29-run4](runs/2026-12-29-run4). It took the model out of the decision. Plain code checked 62 fresh pairs against a public list of misidentified cell lines. It is the result at the top of this page.
 
 ## What I don't know
 
 Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
 
-Whether the narrow question holds up on fresh studies, with the public register of misidentified cell lines in place of a model's memory of it.
+Whether a separate check works for anything other than cell lines. A public record exists for few other materials.
+
+Whether the two together work: the model names the materials and code looks each one up in a current, dated register. That would keep memory out of the decision. It has not been run.
+
+How large the gain is on pairs that are properly alike.
 
 Whether a lab's own records would show what a published paper does not.
 
@@ -152,7 +165,8 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
 - [docs/demo/index.html](docs/demo/index.html), a page with the result and a made-up example
-- [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md), the third run, which counts the four outcomes on real studies
+- [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), the fourth run, a separate check with no model in it
+- [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md), the third run, where a model judged and did not pass
 - [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md), the second run, on whether a model can point at the step that failed
 - [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run and what three reviews found wrong with it
 - [docs/self-check.md](docs/self-check.md), the holes in this one
