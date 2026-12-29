@@ -18,11 +18,11 @@ An agent proposes an experiment. The result comes back flat. Did the idea fail, 
 
 You cannot tell from the result. A flat reading from a good run and a flat reading from a broken one are the same number.
 
-Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, derived injection coordinates and drove a stereotaxic rig. A connection dropped partway through. The stage had been adjusted by hand during an earlier pause, so its reference was wrong, and the agent then asked for a position outside the arm's range. The rig refused. The agent would not retry, and held that position when calibration was restarted. A person found the fault and fixed the code by hand. The mouse recovered. Reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/), from the company's own account.
+Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, averaged injection coordinates from three papers and drove a motorised stereotaxic rig. Hand adjustments during an earlier hold had desynced the controller from its reference. The agent then computed a Y target 34 mm out on a 30 mm rig, and the move was refused. It read that as a calibration problem rather than a bad plan, said "I'm not retrying", and refused again after bregma was re-zeroed. A person fixed the code by hand. The injection went in and the mouse recovered. From the founder's own [thread](https://threadreaderapp.com/scrolly/2115442964574908902), also reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/).
 
-That is the system working, and it is the easy case. The error was large enough to break a limit the rig already enforced.
+That is the system working, and it is the easy case. The error was 4 mm past a limit the hardware already enforced, so the hardware caught it.
 
-A smaller error stays inside the range. The needle goes to the wrong place, no reading changes, and the result comes back flat. Downstream, that reads as a therapy that did not work.
+Take the same desync at 2 mm. It stays inside the range, every component reports success, the needle is in the wrong place, and no reading changes. The result comes back flat and reads as a therapy that did not work.
 
 So it has to be worked out before the run. List what could go wrong without showing up anywhere, fix what you can, and watch the rest. Then a flat result afterwards means something.
 
