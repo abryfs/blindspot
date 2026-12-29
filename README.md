@@ -22,9 +22,13 @@ Their own published run shows the shape of it. In October 2026 an agent chose a 
 
 That is the system working, and it is the easy case.
 
-Notice what caught it. Not a check on the stage's reference, because there wasn't one. A travel limit, which the desync happened to exceed by 4 mm. The refused move is what gave the agent something to reason about, and it reasoned well from there.
+The agent caught it, and caught it well. It saw the target was past the rig's range, read that as a calibration fault rather than a bad plan value, and would not retry even after bregma was re-zeroed.
 
-A smaller desync puts the commanded position inside the 30 mm of travel. The stage moves, every component reports success, and the needle sits off target by the size of the desync with no reading anywhere to show it. The result comes back flat and reads as a therapy that did not work.
+But look at what it had to work with. The error was large enough to put the number outside a known bound, and that is what made it visible. Nothing independently reported where the stage actually was.
+
+A smaller desync puts the commanded position inside the 30 mm of travel. The number then looks ordinary. The stage moves, every component reports success, and the needle sits off target by however far the reference had drifted. The result comes back flat and reads as a therapy that did not work.
+
+The agent's reasoning is not the limit here. The available signal is.
 
 So it has to be worked out before the run. List what could go wrong without showing up anywhere, fix what you can, and watch the rest. Then a flat result afterwards means something.
 
