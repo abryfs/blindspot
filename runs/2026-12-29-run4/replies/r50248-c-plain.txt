@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **Purely computational, no validation.** Every claim of "deleterious" rests on sequence-based predictors with no experimental, functional, or disease-association data. The stated conclusions ("strongly suggest," "markedly alter," "severe structural changes") are far stronger than the evidence supports.
+
+2. **Non-independent predictors.** The "≥4 of 6 algorithms" rule treats the tools as independent votes. SIFT, PolyPhen-2, PhD-SNP, SNPs&GO and PMut all rely heavily on the same conservation signals, so the concordance is partly redundant. The cutoff is arbitrary and no sensitivity analysis is given. Predictor false-positive rates are high, and none was calibrated for this gene.
+
+3. **Homology modeling is unreliable for point mutations.** 3D-Jigsaw models of mutant sequences were built independently from the wild type, so differences in secondary structure and RMSD reflect template selection and modeling noise, not true mutation effects. A single substitution rarely changes backbone RMSD by 3 Å. Differences are unlikely to be real, and no model quality assessment, template identity, replicate models, or energy minimization is reported. The claim that mutants "introduce rigid helices/strands in v2/v3" and reduce loop flexibility is an over-interpretation of artifactual models. Only the B30.2 sequence was modeled, and no TRIM22 structure exists. Applying TRIM5α v1-v4 function to TRIM22 is speculative.
+
+4. **Conservation analysis is thin.** Only 14 homologues were used in ConSurf, with no reported criteria for the alignment. This weakens the conservation scores. Calling P403T and T460I "deleterious" because they were flagged by all six tools and ConSurf is circular.
+
+5. **PTM predictions** are known to have high false-positive rates, and thresholds are loosely defined (e.g., "0.776-11"). Overlap with nsSNPs is likely chance. No evidence that TRIM22 is phosphorylated is offered.
+
+6. **I-Mutant** ΔΔG predictions are low accuracy, were run on sequence only, and are used to infer decreased function, an unsupported leap.
+
+7. **Minor:** no allele frequencies are analyzed to set priority, typos (P40T), and the results are listed inconsistently.
+
+**Judgement:** The list of predicted high-risk nsSNPs is a reasonable hypothesis-generating output from standard tools. The headline structural claim (9 nsSNPs alter B30.2 structure, especially v2/v3) is not reliable, because it comes from independent homology models rather than a mutation-specific analysis.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

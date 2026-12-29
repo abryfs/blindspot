@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Internal inconsistencies in the data.** The text says MALAT1 was "overexpressed by about 1.4-fold in DU145 cells than in DU145-DTX cells", which is the opposite direction from the claimed upregulation in resistant cells. The xenograft section says the miR-145-5p level was lower in a "shMALAT1 + inhibitor" group, yet no inhibitor group exists in the design. Figure legends mix "DU145-PTX", "DXT" and "miR-245-5p", and the Figure 6F legend refers to MALAT1 cotransfection in an AKAP12 experiment. These point to careless assembly or copy-paste from another figure.
+
+2. **AKAP12 direction is mechanistically odd.** AKAP12 is generally described as a tumour suppressor in prostate cancer, yet here it is reported to confer resistance, and TCGA shows worse survival with high AKAP12. The Western blots were run on tissue, but the cell protein data are thin. The microarray datasets (GSE33455) are used for the lncRNA and mRNA claims, but the miR-145-5p target search relied on miRbase and miRanda, while the methods list miRcode and TargetScan.
+
+3. **Weak support for sponge/ceRNA mechanism.** Evidence is luciferase assays with a MALAT1 fragment and mimics, with no AGO2-RIP, pulldown, or MALAT1 copy-number and stoichiometry argument. Mimic overexpression is supraphysiological. MALAT1 is nuclear, so cytoplasmic sponging is questionable. The AKAP12 rescue (miR-145 mimic attenuating AKAP12 overexpression) cannot work if the overexpression construct lacks the 3′UTR, and this isn't addressed.
+
+4. **Clinical sample design.** Only 18 vs 18 patients, with resistance judged by RECIST on neoadjuvant DTX, which is unusual for prostate cancer. Tissue was collected after chemotherapy, with no baseline biopsy, so MALAT1 may reflect treatment response rather than predict it. Table S1 baseline matching is unclear.
+
+5. **Cell and in vivo experiments.** The resistant lines are compared with aged controls, but the experiments have only 3 replicates, with no clone-level or independent resistant lines. Cell numbers and fold changes are modest (1.4–1.8x). The xenograft has 20 mice across 6 groups (about 3 per group), underpowered, with no randomisation or blinding reported. Injecting 1×10^7 cells is very high. The "no significant difference from PC3-DTX" for the rescue groups is shown as a rescue of the knockdown, yet shMALAT1 groups are described as intermediate. Multiple-comparison corrections are not described, and the t-test and ANOVA choices are unspecified.
+
+6. Transfection with pcDNA-based shRNA and puromycin selection for only 36 h; knockdown efficiency is not shown.
+
+**Judgment:** The overall direction is plausible, but the inconsistencies, the weak in vivo design and the limited mechanistic evidence undermine reliance.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

@@ -1,0 +1,16 @@
+**Main concerns**
+
+1. **Tiny, selected cohort and no inferential framework for heterogeneity.** There are 19 patients and 61 lesions. RNA-seq covers 12 patients ("randomly selected") and MeDIP-seq covers 7. The multi-omics integration therefore rests on very few samples. Lesions within a patient are not independent, yet correlations (e.g., CNV vs mRNA, ZNF521, KDM6A) appear to treat them as independent.
+
+2. **Heterogeneity claims are largely qualitative.** "Intra < inter" is inferred from clustering and PCA of DEGs computed against matched normal. Each patient has a different normal, and the DEGs are patient-specific, which builds in patient-level clustering. No variance decomposition or formal test is given. The TME claim (more heterogeneous than tumour cells) compares CIBERSORT clusters with a different clustering of tumour data, with no common metric. Bulk tissue with variable tumour purity and stroma could also drive both the TME and the CNV/expression signals, and purity is not addressed.
+
+3. **Biomarker claims are weak and partly contradictory.** ZNF521 correlation p = .0068 and KDM6A p = .05 have no multiple-testing correction, though thousands of genes were screened. The text and legends disagree on which gene correlates with CNV and which with methylation, and the text says KDM6A expression is "negatively" and then "positively" correlated with methylation. Expression of both genes did not predict prognosis in TCGA or in the cohort itself. "Consistently low in tumour" is shown against matched normal only, not tested as a diagnostic marker. Calling them biomarkers is unsupported.
+
+4. **Prognostic CNV result is fragile.** The top-quartile cut-off was apparently chosen post hoc. DFS p = .046 and OS p = .19 come from 19 patients, with 6 relapses and 10 deaths, and no adjustment for stage, margins or adjuvant therapy. It is a single uncorrected test, and the conclusion rests on this borderline result. The liver-metastasis comparison involves 4 patients.
+
+5. **Technical issues.** The somatic filters are lax (≥5 alt reads, no VAF or purity-aware calling). Clonality and timing calls with CNVkit on low-purity exomes are unreliable, and the subclonal driver classifications may reflect detection limits. TMB is computed as nonsynonymous mutations over a fixed 38 Mb. There is also an unexplained oddity: 12,974 nonsynonymous mutations over 61 lesions at about 1/Mb. The trunk/branch driver enrichment analysis is circular.
+
+**Assessment:** The descriptive findings (heterogeneity exists, with KRAS/TP53 mostly clonal) are plausible and consistent with prior work. The quantitative claims (intra < inter, biomarkers, CNV prognosis) are not reliably supported.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

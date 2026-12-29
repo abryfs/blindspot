@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Weak selection logic.** Key genes were chosen by network degree in a module that is largely a proliferation/cell-cycle cluster. Of 20 hub genes, 17 were prognostic, which is expected for any cell-cycle gene. SPC25 was picked for being understudied in HCC, not because the data singled it out. The "first report" claim is also doubtful, since the same module contains many well-known genes.
+
+2. **WGCNA design flaws.** The clinical traits (survival time, doubling time, sex) come from a microarray dataset of tumor and normal samples. Survival time and doubling time are not meaningful for normal tissue. The "yellow module" correlates with tissue type, which mostly reflects tumor versus normal and proliferation. Power selection and module-trait statistics are poorly documented.
+
+3. **Overstated mechanism.** The title claims that SPC25 acts "via p53", but the only evidence is a GSEA association and western blots showing higher p53, p-p53 and p21 after knockdown. There is no rescue, no p53 knockdown or knockout, and no test of p53 status. HepG2 is p53 wild-type, while SMMC7721 is reported to have mutant or ambiguous p53 status, so the p21 induction in SMMC7721 is not straightforwardly explained. Cell-cycle arrest or mitotic stress from knockdown of a kinetochore protein will activate p53 non-specifically. The data show correlation, not a causal pathway.
+
+4. **Single siRNA, no controls for off-target effects.** Only one SPC25 siRNA is used, with no second siRNA, no rescue and no overexpression. Transient knockdown effects on migration and invasion at 24–48 h are confounded by reduced proliferation, and the Transwell and scratch assays were not normalized for it. There are no apoptosis or cell-cycle data.
+
+5. **Statistics and reproducibility.** "Triplicate" is unclear: technical or biological replicates? Student's t-tests are used with no multiple-comparison correction. Western blots have no stated quantification or biological replicates. The methods contain errors (the 12% "polypropylene" gel, "2 mV·cm⁻²", Giemsa staining details). The qPCR primers are given without naming the target. Cell-line choice by highest expression is reasonable, but there is no in vivo work. Public database analyses (Oncomine, UALCAN, GEPIA) are descriptive only.
+
+6. **Overreaching conclusions.** Calling SPC25 a "biomarker of molecular subtypes" or a "therapeutic target" is unsupported.
+
+The in vitro finding that SPC25 knockdown reduces proliferation is plausible, since it is an essential kinetochore component, but this is expected and not specific. The p53 mechanism is weakly supported.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

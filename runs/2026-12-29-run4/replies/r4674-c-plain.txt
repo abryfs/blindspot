@@ -1,0 +1,19 @@
+**Assessment.** The central claim is that, with recorded capture times, the proposed estimator is nearly unbiased, while the multicatch estimator flattens density gradients and underestimates g0 as traps saturate. This is credible. The direction of the multicatch bias follows from its ignoring filled traps, and it agrees with earlier work.
+
+The authors seem to undersell their likelihood. They call λ̂ an approximation that may not give an MLE. As I read it, integrating the Poisson population against the observed trap-availability history yields exactly this term, as a counting-process likelihood. They should verify and state this.
+
+**Main concerns**
+
+1. **Excluded replicates.** Quadratic runs that failed to converge or gave very large variances were dropped. This could flatter either estimator, especially for bias and RMSE. Report failure counts by method and sensitivity to exclusion.
+2. **Narrow conditions.** There is one 5×4 array, one σ, one spacing and one g0. The fitted density form is always correct, hazards are constant, times are exact, and there is no behavioural response or individual heterogeneity. "Unbiased in all scenarios" should not be generalised beyond this.
+3. **Overstated unbiasedness.** The authors note positive bias when extrapolating, occasional steep-gradient estimates and edge discrepancies. The estimator often has no RMSPE advantage, and is worse in some scenarios. The bias–variance trade-off belongs prominently in the conclusions.
+4. **The 60% threshold.** Saturation was only about 60–96% and was confounded with surface shape. No crossover was located.
+5. **Comparison.** The new method uses capture times and the multicatch fit does not. A continuous-time multicatch fit would separate the value of timing from that of modelling trap filling.
+6. **Reporting.** The simulation description should state explicitly that trapped animals leave the risk set. Coverage should be summarised in the text, and code released.
+
+I could assess the tables and figures only through their captions and the text, so the size of the biases and the coverage are unchecked.
+
+**Judgement.** The main qualitative result can be relied on within the simulated conditions. The practical recommendation is weaker.
+
+CONFIDENCE: 82
+VERDICT: BELIEVE

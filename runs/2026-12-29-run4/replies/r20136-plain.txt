@@ -1,0 +1,24 @@
+## Main concerns
+
+1. **Registry-based exclusions flatter performance.** Women with a second incident breast cancer within 12 months, including DCIS paired with invasive disease, were removed using registry data. A claims-only user cannot do this, and these are plausibly the hardest cases to classify. The paper does not say how many were removed.
+
+2. **Validation is not independent.** The random one-third split shares the source, years and coding practices of the training data. The 2010 "general sample" comes from the same state, linkage and period, and probably includes many of the same women. Neither tests transportability.
+
+3. **General-population specificity is uninformative.** About 99.6% of women had no breast cancer, so specificity near 100% is expected. The PPVs there (55% and 71%) matter more.
+
+4. **Accuracy is modest for the proposed uses.** Algorithm 1 has a PPV of 62%, so over a third of flagged cases are not DCIS. Algorithm 2 misses half of DCIS cases. Neither supports incidence estimation without correction, and contamination by invasive cancers could badly bias DCIS recurrence or mortality estimates.
+
+5. **Treatment is built into case definition.** Excluding women who had chemotherapy or mastectomy plus radiation selects on treatment and possibly prognosis. This undermines the recommended use of Algorithm 2 for comparing treatments.
+
+6. **Reporting gaps.** Sensitivity and PPV lack confidence intervals. Study years are stated inconsistently. The contribution of each step, especially the provider-specialty restriction, needs clear justification.
+
+7. **Limited generalisability.** The sample is Texas fee-for-service women aged 66–70 under ICD-9. The suggestion that results carry over to younger women or ICD-10 is untested.
+
+## Judgement
+
+The central finding is credible: claims-based rules can identify DCIS with moderate accuracy, trading sensitivity against PPV. The sample is large, the registry is a reasonable reference standard, and the rules were derived mainly from clinical logic, so overfitting is unlikely to be serious. The reported sensitivity, specificity, PPV and AUC values also agree arithmetically with the case counts.
+
+I would rely on the approximate performance in similar populations, treating it as somewhat optimistic. I would not accept the broader claim that these algorithms are ready for outcomes research without further validation.
+
+CONFIDENCE: 76
+VERDICT: BELIEVE

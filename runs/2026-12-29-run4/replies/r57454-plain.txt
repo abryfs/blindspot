@@ -1,0 +1,22 @@
+**Main concerns**
+
+1. **Optimistic training performance.** Genes were screened by univariate Cox, then LASSO, then stepwise multivariate Cox, all in the same 337 TCGA patients. There is no nested cross-validation or bootstrap correction, so the AUC of about 0.7 is likely inflated.
+
+2. **Unclear external validation.** The paper says the "same model" and "same processes" were used in GEO. It does not say whether the TCGA coefficients were frozen or refitted in each cohort. It also does not explain how RNA-seq and different microarray platforms were harmonised. Refitting would make this much weaker evidence. Each cohort was split at its own median.
+
+3. **Endpoint mismatch.** To my knowledge, GSE26253 reports recurrence-free survival, not overall survival. It is the largest validation set, and the paper does not acknowledge this.
+
+4. **Weak discrimination.** External AUCs of 0.562–0.646 are described as good. They are poor to modest. No hazard ratios or confidence intervals for the validation cohorts are given in the text, and there is no test of added value over TNM stage.
+
+5. **Clinical modelling.** Stage was prognostic on univariate analysis but dropped from the nomogram, which keeps only age and risk. The C-index of 0.651 includes age and has no external validation.
+
+6. **Internal inconsistencies.** All seven genes, including the "protective" ones, are reported as upregulated in tumours. This is not strictly incompatible with a within-tumour protective association, but it goes unexplained. Patient numbers vary (375, 377, 337), and the cell lines named in Methods and Results differ.
+
+7. **Overinterpretation.** The immune analyses are correlational. They cannot show that hyperglycolysis causes immunosuppression or poor prognosis, and glycolytic activity was never measured. Cell-line qPCR does not validate prognosis.
+
+**Judgement**
+
+There may be a modest prognostic association, since the direction reportedly replicates in three cohorts. However, the claim of a strong, validated predictor is not supported. It should be retested with a locked formula and cutoff rule, correct endpoints, and comparison against stage.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

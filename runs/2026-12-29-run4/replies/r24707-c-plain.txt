@@ -1,0 +1,22 @@
+**Main concerns**
+
+1. **The null model is probably confounded by network position.** Significance comes from comparing each input set with random lncRNA sets of equal size, apparently not matched for degree, expression or connectivity. Disease-associated and differentially expressed lncRNAs (e.g. MALAT1, NEAT1) are likely to be better expressed and better connected than a random draw from 11,391. Low p-values could therefore reflect generic hubness rather than anything specific to the input set. A degree-matched permutation is essential.
+
+2. **There is no specificity test or ground truth.** The paper shows no negative controls, such as unrelated or housekeeping-like lncRNA sets, and no benchmark against perturbation data (e.g. pathways altered after lncRNA knockdown). Support rests largely on post hoc literature matching, which can be found for almost any broad KEGG pathway in cancer.
+
+3. **The expression validation lacks a background rate.** About 40–46% of core genes change more than twofold, but the figure for all genes or non-core genes is not reported. In a comparison of cancer and normal cell lines, it could easily be similar. It also reuses the data that defined the input lncRNAs.
+
+4. **Core genes are not selective.** For chemokine signalling, 131 of 186 genes are "core". Path lengths of two or three in a network of nearly 300,000 edges are also unlikely to be informative.
+
+5. **Reproducibility and robustness do not show correctness.** Overlap between prostate sets could arise from the shared network favouring the same pathways whatever the input. No chance overlap is estimated. Edge-deletion recall measures only self-consistency, and falls to about 55%.
+
+6. **Finding more exclusive pathways than other tools is not evidence of better performance.** These could be false positives, and the methods use different corrections and background data.
+
+7. **Reporting:** the expression filter "FPKM >115" looks like an error and should be clarified. Sensitivity to the restart probability and co-expression thresholds should be shown.
+
+**Judgement**
+
+The pipeline is reasonable and may be useful for generating hypotheses. The experiments as run do not show that the significant pathways are specifically influenced by the input lncRNAs. Degree-matched nulls, random-input controls and perturbation benchmarks are needed before anyone builds on the result.
+
+CONFIDENCE: 25
+VERDICT: DOUBT

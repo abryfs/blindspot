@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **The cohort may not be OSCC.** About 500 TCGA tumours and 44 normals matches the whole head and neck (HNSC) cohort, not its oral cavity subset. The Results also swap the tumour and normal counts. If other sites are included, site and HPV status are serious confounders. CDKN2A expression is a strong HPV marker, so its "protective" effect may largely reflect HPV-positive oropharyngeal cancer.
+
+2. **The independence claim is doubtful.** The adjusted Cox p values (1.34E-5, 0.024, 0.021) exactly match those reported for the risk-group comparisons. This suggests the "multivariate" results may be unadjusted, or mislabelled. Which covariates entered each model, including stage, is not clearly reported.
+
+3. **External validation is ambiguous.** The paper does not say clearly that the TCGA coefficients were frozen. Nor does it explain how expression was scaled across platforms. Cutoffs were reset at each dataset's median. If any coefficients or directions were refitted, this is not validation. The two p values are also modest, with wide confidence intervals (lower limits about 1.14).
+
+4. **Gene selection is optimistic and unstable.** Four genes were picked by outcome from 24 and then modelled in the same data, with no multiplicity control or resampling. The text describes both Cox and Kaplan-Meier screening. Removing patients with under 14 days of survival added a fifth gene.
+
+5. **Performance is weak.** The TCGA mean AUC is 0.615, with a minimum of 0.375. There is no comparison with a clinical-only model, so added prognostic value is unknown.
+
+6. **Biological claims outrun the data.** Enrichment of genes preselected as autophagy-related is largely circular. Nothing shows that the signature reflects autophagy activity.
+
+**Judgement**
+
+A modest association between this score and survival in TCGA is plausible, and same-direction results in two GEO sets are some support. However, the claim of a validated, independent OSCC prognostic signature needs reanalysis. This should use oral cavity cases only, locked coefficients, adjustment for stage and HPV, and a test of incremental value over clinical variables.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

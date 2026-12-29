@@ -1,0 +1,16 @@
+**Main concerns**
+
+1. **Internal contradictions about miR-192-3p.** The text says miR-192-3p is higher in GC tissues and cells than in normal ones (abstract), but the results and figure legends say it is lower in GC. Miscommunication at this level raises doubts about the care taken. Also, the Results text states "upregulated in GES-1, compared to the four GC cell types," which is consistent with the lower-in-GC reading, so the abstract appears wrong.
+
+2. **Weak miRNA validation.** The negative correlation (r = −0.38) is modest. Only one miRNA was followed up, and the luciferase assay was reported in "HGC-7901" cells (a cell line not listed; the methods say SGC-7901). There is no rescue experiment and no test of whether miR-192-3p alters proliferation or invasion. The authors admit the regulatory effect is unclear. The miR-192 vs. miR-192-3p naming is also inconsistent (LinkedOmics miR-192 is usually the 5p arm).
+
+3. **Meta-analysis is not independent.** It pools TCGA and GEO datasets with Kaplan-Meier Plotter, which itself reuses those datasets. Datasets may overlap (GSE15459, GSE62254, and GSE14210 all appear in Kaplan-Meier Plotter), cutoffs were presumably auto-optimized (inflating HRs), and non-significant sets were included. There was no multivariable adjustment and no registered protocol, so the term "meta-analysis" overstates this. The PFS HR of 3.08 with a wide CI is unstable.
+
+4. **Small, thin experimental validation.** Only 10 paired tissues (western blot, no quantification or loading control described). The IHC description is muddled ("20 cases from 11 patients," only 2 normal samples), and it mostly relies on HPA. Functional assays were done only in SGC-7901, with a single siRNA, no second siRNA or rescue to exclude off-target effects, no knockdown efficiency in protein, no replicate numbers, and no proliferation time course. The wound-healing assay is described as "invasion," and a 48-hour wound closure is confounded by proliferation. The text uses "knockout" for siRNA knockdown.
+
+5. **Overreaching conclusions.** "Novel oncogene," diagnostic value (AUC 0.997 in a single dataset, no validation), and the proposed adhesion mechanism are not supported. Multiple comparisons are not addressed.
+
+The core finding (AMAP1 upregulated in GC, with a modest association with worse survival) is plausible and agrees with public data, but the mechanistic and functional claims rest on thin, internally inconsistent experiments.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

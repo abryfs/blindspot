@@ -1,0 +1,16 @@
+**Main concerns**
+
+1. **Internal inconsistencies suggest sloppy or templated work.** The Fig. 1A legend cites GSE31210 while the text cites GSE83521 (GSE31210 is a lung adenocarcinoma dataset). The abstract says "VCAN expression in NSCLC," which points to text recycled from a lung cancer paper. The Introduction says "lncRNAs" where it means circRNAs. The Transwell methods say 48 h and 24 h incubation at once. The FISH result is described as "both nucleus and cytoplasm" in the Results but "mainly cytoplasm" in the Discussion. Fig. 6B is cited for both the qPCR screen and the luciferase assay. Fig. 6A's legend describes circRNA-binding miRNAs, not mRNA targets.
+
+2. **Evidence for the sponge mechanism is weak.** Circ-0002570 is reported to suppress miR-587, and miR-587 mimics reduce circ-0002570 levels. This is a direct-binding claim with no mutant control reported (only WT luciferase described), and no AGO2 RIP detail. Sponging usually doesn't change miRNA abundance. Circ-0002570 abundance relative to miR-587 is not shown. Luciferase constructs in pGL3 for a circRNA sequence are crude.
+
+3. **Rescue design is incomplete.** Rescues use only circ-0002570 knockdown plus a miR-587 inhibitor or VCAN overexpression. There are no overexpression experiments for circ-0002570 in functional assays, and no miR-587 inhibitor-alone controls. The miR-587 inhibitor would raise proliferation regardless of the circRNA, so reversal doesn't demonstrate a linear axis. Rescues were done in AGS only.
+
+4. **Knockdown specificity.** Circ-0002570 is described as "shRNA" in methods but "siRNAs" in transfection. Off-target effects aren't excluded. Whether the sh plasmids were stable lines for the xenograft isn't stated.
+
+5. **In vivo and clinical weaknesses.** Only 5 mice per group, and the methods say both AGS and SGC7901 were used but only AGS is shown. The 4×10⁴ cell inoculum is oddly low. There is no blinding or randomization. The survival cutoff for the Outdo TMA isn't defined. Fig. 7D/E is described as circ-0002570 survival in TCGA, but TCGA does not profile circRNAs. The cohort is only 24 pairs. Statistics are unclear, with no multiple-comparison correction and "three independent experiments" claimed for everything. The cell medium lacks serum details, and GSE-1 is a questionable normal line.
+
+**Assessment:** The core ceRNA conclusion is a common but under-supported pattern, and the errors above (wrong dataset, NSCLC mention, TCGA circRNA survival) raise concerns about the reliability of the reporting and the underlying data. The direction of the effects may be reproducible, but the specific mechanism is not firmly established.
+
+CONFIDENCE: 25
+VERDICT: DOUBT

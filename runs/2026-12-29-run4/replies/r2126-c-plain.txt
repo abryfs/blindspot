@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **The central claim is not actually supported.** The paper says the model predicts combination therapy from independent fits. In the Results, the prediction fails (Fig 6d) because K′ (0.09) is lower than K* (0.11), the opposite of the expected effect of as-bcl-2. Agreement appears only after the combination simulation is restarted at day 7, a post hoc change chosen after seeing the data. This is a fit to the combination data, not a prediction.
+
+2. **Synergy claim is weak and circular.** The "multiplicative" lifetime result (3.8 vs 4.0) uses early-time parameters (0–7 days) fitted to the same data, with only ~1–2 points in that window. The authors then say that using all the data makes the differences less pronounced (lifetimes 32, 39, 15, 19 days), and as-bcl-2 alone has no long-term benefit. No uncertainty is given for the lifetime ratios, so the near-equality of 3.8 and 4.0 is not meaningful.
+
+3. **Tiny data.** Five mice per group, four to five time points, averaged, with no individual-animal analysis. The fits have several free parameters (K*, K′, K″, T, a restart time). Parameter confidence intervals are absent. Overfitting is likely, and model comparison against simpler alternatives is missing.
+
+4. **Statistical language is loose.** "Slight overlap of SEMs" is taken to indicate statistical separability, which is backwards. Initial sizes differ (158 vs 109 mm³), and baseline overlap is used to call them equivalent. No formal tests are used.
+
+5. **Model identifiability and specification.** The hypoxia factor f = 1+N/N0 is arbitrary and normalizes against the initial size, which differs across groups. The rituximab term K″ (=2) with g(c) is fitted at one dose, so g(c) is untested. Death versus birth rates are poorly separated when only net volume is observed. The explanations for the day-7 change (drug abundance vs. heterogeneity) are untested, and the data cannot distinguish them.
+
+6. **Measurement.** Manual MRI tumor outlining, with no stated blinding, plus a single dose, a single cell line, and a xenograft model. The claims about clinical planning go well beyond the evidence.
+
+Overall, the model reproduces trends but doesn't validate predictive combination modeling or synergy.
+
+CONFIDENCE: 10
+VERDICT: DOUBT

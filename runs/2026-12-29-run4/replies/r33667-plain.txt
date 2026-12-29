@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Internal inconsistencies in the reporting.** The text says miR-130a was found to target CYLD, but the Discussion says "CYLD was identified as a target gene of miR-130b." Methods say cells were transfected with MYB siRNA for 48 h, yet in vivo "CAL-2" cells are mentioned. The stats description in the figure legends is incoherent: the same panels are assigned both one-way ANOVA and independent t-tests, and two-way ANOVA is used for simple two-group comparisons.
+
+2. **Table 2 and Table 3 chi-square values.** Table 2 (MYB vs. stage) shows chi-square 0.210 with p = 0.001, and lymph node 0.260 with p = 0.001, which is mathematically impossible. With n = 30 and these counts, the values do not match the reported p. Cell counts are small, so Fisher's exact test would be needed. Table 3 values also look off for the age data.
+
+3. **Weak in vivo design.** Only 5 mice per group. The method is unclear: cells are injected, then siRNA is injected subcutaneously every 2 days. Naked siRNA in vivo is unlikely to persist or knock down efficiently, and the knockdown of MYB in the tumors was never verified. The in vivo section claims MYB knockdown acts via miR-130a/CYLD, but only correlative miR-130a and CYLD levels were measured. No randomization or blinding details are given.
+
+4. **Mechanism not established.** MYB regulation of miR-130a is only shown by expression changes, with no promoter binding assays (ChIP, luciferase). The rescue experiments show miR-130a modulates MYB's effects, but CYLD itself was not manipulated (no CYLD knockdown rescue), so the "axis" is inferred. The text states miR-130a "partly" rescues, yet also describes opposite effects ambiguously.
+
+5. **Methodological issues.** Transwell seeding at 1 × 10³ cells/well is very low. CCK-8 seeding at 1 × 10⁴ cells in a 96-well plate over 72 h will saturate. Proliferation, colony formation and Transwell assays have no mitomycin or proliferation controls for migration. Only one cell line per direction (CAL-27 for loss, SCC-4 for gain). The luciferase assay was done in HEK293T. Western blots are semi-quantitative with a single secondary antibody and no uncropped blots. Tissue analysis uses mean-split dichotomization with n = 30.
+
+6. **Text issues** (the introduction describes "OSCC" interchangeably with "OTSCC") suggest limited care.
+
+The core associations are plausible, but the numerical inconsistencies, unverified in vivo knockdown, and missing CYLD rescue make the claimed axis not firmly supported.
+
+CONFIDENCE: 30
+VERDICT: DOUBT
