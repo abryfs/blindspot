@@ -48,7 +48,8 @@
   th:first-child, td:first-child { text-align: left; padding-left: 0; }
   thead th { border-top: 0; font-weight: 400; color: var(--ink-2); font-size: 14.5px; }
   tr.key td { font-weight: 700; }
-  table.map td, table.map th { text-align: left; }
+  table.map td, table.map th, table.words td, table.words th { text-align: left; }
+  table.words tbody th { font-weight: 600; padding-left: 0; }
   .tag { padding: 1px 7px; border-radius: 4px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
   .tag.seen { background: var(--ok-bg); } .tag.blind { background: var(--warn-bg); }
   @media (max-width: 560px) {
@@ -69,6 +70,19 @@
 
 <h2 class="first">The story</h2>
 <p>A lab tests a therapy and the result comes back flat. Either the therapy does not work, or the run broke and nothing showed it. The two look the same. If the run broke, a therapy that works is written down as a failure and nobody tests it again.</p>
+
+<h2>What is being judged</h2>
+<p>A result comes back and someone decides whether to believe it. There are four ways that can go.</p>
+<div class="card">
+  <table class="words">
+    <thead><tr><th scope="col"></th><th scope="col">Believed</th><th scope="col">Doubted</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The result was sound</th><td>Right</td><td>False alarm. A rerun is wasted.</td></tr>
+      <tr><th scope="row">The result was broken</th><td>Miss. The story above is one of these.</td><td>Catch</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms. Everything on this page is in service of that count.</p>
 
 <h2>The hypothesis</h2>
 <p>Ask one question of every step the result depends on, before the run.</p>
@@ -129,30 +143,11 @@
   <summary>Every made-up number on this page</summary>
   <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run plus its checks and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
 </details>
-<h2>The test on real studies</h2>
-<p>On 29 December 2026 the idea was tested on 27 published studies that were later retracted, or shown to be wrong, for a stated reason. In each one something had gone wrong that nobody noticed at the time. Most often a cell line or a reagent was not what its label said.</p>
-<p>A model read each study's methods as they were first published, with nothing about what came later. It listed the three passages most likely to hide a problem. It did this three ways: asked for an ordinary review, told in one sentence to look for faults nobody would notice, and given the question.</p>
-<div class="card">
-  <table>
-    <thead><tr><th scope="col">How the model was asked</th><th scope="col">Listed the passage where it failed</th><th scope="col">Named the real fault</th></tr></thead>
-    <tbody>
-      <tr class="key"><td>An ordinary review</td><td>32%</td><td>16%</td></tr>
-      <tr class="key"><td>Told to look for faults nobody would notice</td><td>16%</td><td>8%</td></tr>
-      <tr class="key"><td>Given the question</td><td>24%</td><td>16%</td></tr>
-      <tr><td>Three passages picked at random</td><td>26%</td><td>no figure</td></tr>
-    </tbody>
-  </table>
-  <p class="small" style="margin-top:10px">25 studies the model did not recognise. Two replies per study for each way of asking. The first column was the score set in advance. The second was added after a review showed the first to be a poor measure: two other models, kept apart, read each reply and said whether it names what really went wrong.</p>
-</div>
-<p><b>The idea did not pass.</b></p>
-<ul>
-  <li>Nothing here shows the hint or the question helping. Neither was ahead of an ordinary review on either count. The differences between the three are too small to tell apart with 25 studies.</li>
-  <li>No way of asking was shown to beat three passages picked at random. The test was small. It could have shown a doubling over chance and nothing less.</li>
-  <li>An ordinary review named the real fault in about one reply in six.</li>
-  <li>Most of the three passages went to study design, statistics and controls. The fault that sank the study was usually a plain line saying what a material was and where it came from.</li>
-  <li>The model recognised 2 other studies from memory, and scored 100% on both every time. Those are left out of the table.</li>
-</ul>
-<p class="small">Two smaller things were tried. The question was put to every passage in place of asking for three. It marked the failed step in 22 of the 25 studies, but it marked three passages in every five, so that many marks would catch it three times in four by chance. And the three ways of asking were run on eight made-up protocols, where they came out level and three of the eight answer keys did not survive two independent checks. An earlier run on four made-up protocols is kept as a first attempt. All of it, with every reply and the reviewer's findings, is in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
+<h2>The test of the four outcomes</h2>
+<p id="run3">This test is being run. Its rules were written down first and are in <a href="https://github.com/abryfs/blindspot/blob/claude/magical-keller-yot5ad/runs/2026-12-29-run3/PROTOCOL.md">PROTOCOL.md</a>.</p>
+
+<h2>An earlier test</h2>
+<p>Before that, a model read the methods of 25 published studies that were later retracted for a stated error, and listed where each might have gone wrong. It named the real fault in about one review in six. Giving it the question did no better than an ordinary review. That test asked whether a model can point at the step that failed. It did not count the four outcomes. The full account is in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
 
 <h2>How the test is kept honest</h2>
 <ol>
