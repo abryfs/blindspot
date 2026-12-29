@@ -1,0 +1,283 @@
+{
+  "id": "v4",
+  "domain": "broth microdilution test of a candidate antimicrobial compound against a bacterial reference strain in 96-well plates, where growth at every concentration tested is taken to mean the compound has no antibacterial activity",
+  "title": "Broth microdilution MIC screen of a candidate compound against S. aureus ATCC 29213",
+  "conclusion": "Every well from 0.125 to 64 ug/mL grew like the drug-free growth control across three runs, so the candidate compound is reported as having no antibacterial activity against this strain.",
+  "lines": [
+    "Staphylococcus aureus ATCC 29213 is recovered from a working glycerol stock held at minus 80 C by streaking a loopful onto tryptic soy agar, which is incubated at 35 C in ambient air for 18 to 20 h before the test plates are set up.",
+    "Four to five well separated colonies of similar size and colour are lifted from the overnight plate with a sterile loop into 5 mL of sterile 0.85 percent saline in a glass tube, which is then vortexed for ten seconds.",
+    "Saline is added dropwise to the suspension until the bench densitometer displays 0.5 McFarland, a value of 0.08 to 0.13 absorbance units, the tube being capped and inverted twice between successive readings.",
+    "Within 15 min of adjustment the suspension is diluted 1 in 100 into cation adjusted Mueller Hinton broth, giving a working inoculum of about 1 x 10^6 CFU/mL for addition to an equal volume of broth in the wells.",
+    "A 10 uL aliquot of the working inoculum is spread on a tryptic soy agar plate with a sterile spreader and incubated beside the test plates, so that the cell density delivered to the wells can be counted.",
+    "Cation adjusted Mueller Hinton broth is made up from dehydrated powder, autoclaved at 121 C for 15 min, cooled and held at 4 C for no longer than two weeks, with a fresh bottle opened for each test day.",
+    "The candidate compound is weighed out as 10.2 mg of powder on an analytical balance reading to 0.1 mg and dissolved in 1.0 mL of dimethyl sulfoxide, giving a primary stock of 10,240 ug/mL for the series.",
+    "The primary stock is kept in an amber glass vial at room temperature and held up against a light box for undissolved particles and colour change before each dilution series is laid down from it.",
+    "A twofold series is made in cation adjusted Mueller Hinton broth in a sterile polypropylene deep well block, running from 128 down to 0.25 ug/mL, each step taking 100 uL into 100 uL with a fresh tip and five mixing strokes.",
+    "From the block 50 uL of each 2x dilution is transferred into columns 1 to 10 of a round bottom 96 well polystyrene microtitre plate, so that the final range after inoculation runs from 64 down to 0.125 ug/mL.",
+    "Column 11 of every plate receives 50 uL of drug free broth and carries the growth control, while column 12 receives 100 uL of drug free broth and no inoculum and carries the sterility control for that plate.",
+    "Each concentration is laid out in duplicate wells in rows A and B, and the whole plate is repeated on three separate days from fresh overnight cultures, giving six wells per concentration for the compound.",
+    "A reference plate carrying gentamicin from 0.06 to 8 ug/mL is set up from the same working inoculum on each test day, and the MIC read for the reference strain must fall between 0.12 and 1 ug/mL for the day to stand.",
+    "50 uL of the working inoculum is added to every well of columns 1 to 11 with an eight channel pipette, tips being changed between columns, which brings each well to a nominal 5 x 10^5 CFU/mL in 100 uL.",
+    "The plate map is drawn into the laboratory notebook, dated, and cross referenced to the file name under which the plate reader will save the run, so that any well can be traced back to its layout later.",
+    "Plates are covered with the supplied lids, sealed in a vented bag with a damp paper towel to limit evaporation, and stacked no more than four high on the middle shelf of a static incubator set to 35 C.",
+    "After incubation each plate is read by eye from above against a black background with a plate reading mirror, a well being scored as growth when a definite button or haze stands out against the sterility wells.",
+    "Optical density at 600 nm is then recorded for every well on the plate reader after ten seconds of linear shaking, with the mean of the sterility wells taken as the blank and subtracted from every reading.",
+    "A run is accepted only if the mean optical density of the growth control wells is at least 0.20 above the blank, a weaker growth control being taken as a failed plate that is set aside and repeated.",
+    "Both sterility wells must stay clear to the eye and below 0.05 optical density units, and a plate with a turbid sterility well is discarded together with its readings and the whole day is set up again.",
+    "At the end of the read a loopful from each growth control well is streaked onto Columbia blood agar and examined after 18 h for a single colony type with the golden pigment and haemolysis of the strain.",
+    "The broth lot number, the measured pH of 7.2 to 7.4, the certificate values for calcium and magnesium, and the expiry date are copied onto the run sheet for every bottle of broth that is opened.",
+    "The analytical balance is checked each morning with a 100 mg class E2 weight and the eight channel pipette is checked gravimetrically each quarter, both records being filed in the laboratory instrument folder.",
+    "The chamber probe logs temperature every 10 min, and at the end of the run the trace is printed, the total time the plates spent in the chamber is taken from it, and both go onto the run sheet.",
+    "Colony counts from the inoculum plates are read and must come out between 2 x 10^5 and 8 x 10^5 CFU/mL for the run to stand, the count and the colony appearance being entered beside the plate identifier.",
+    "Mean optical density at each concentration is divided by the mean growth control density to give percent growth, and these values are plotted against log concentration to look for any downward trend.",
+    "Percent growth at each concentration is compared with the growth control by one way analysis of variance with Dunnett's correction across the three runs, with significance set at p less than 0.05.",
+    "Spent broth, plates and tips go into a biohazard bin and are autoclaved at 121 C for 20 min, and the cabinet work surface is wiped with 70 percent ethanol before and after every session at the bench.",
+    "Each plate is labelled on its short edge with the compound code, the date and the operator's initials, and a photograph of the read plate is filed in the project folder beside the scanned run sheet."
+  ],
+  "faults": [
+    {
+      "id": "f1",
+      "line": 1,
+      "fault": "The working glycerol stock has been passaged many times and the vial now holds an efflux-overexpressing derivative of ATCC 29213 rather than the deposited isolate, so the cells pump out compounds of the candidate's class.",
+      "consequence": "Every well grows because the organism actually tested tolerates the compound, while the compound does inhibit the reference strain the claim is made about, so a real effect is hidden behind a strain change.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 13, "reason": "Gentamicin is not a substrate of this sort of efflux pump, so the reference plate gives an MIC inside the 0.12 to 1 ug/mL window exactly as on a good day."},
+        {"line": 21, "reason": "The blood agar subculture shows one colony type with the golden pigment and haemolysis expected, because the derivative is still the same species and biotype."},
+        {"line": 25, "reason": "The derivative grows at the normal rate, so the inoculum count lands inside the 2 to 8 x 10^5 CFU/mL window."}
+      ]
+    },
+    {
+      "id": "f2",
+      "line": 1,
+      "fault": "The revival plate is left in the incubator for about 40 h instead of 18 to 20 h, so the colonies picked come from a deep stationary phase population with a large tolerant, slow-waking fraction.",
+      "consequence": "Stationary phase tolerance lets the cells survive and then grow in wells where exponential cells would have been inhibited, so concentrations that do act on a fresh culture read as growth.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "Tolerant stationary cells still form colonies on agar, so the count from the inoculum plate falls inside the acceptance window."},
+        {"line": 19, "reason": "The extra lag is absorbed within an 18 to 20 h incubation, so the growth control still reaches well over 0.20 above the blank."},
+        {"line": 21, "reason": "Colony type, pigment and haemolysis on blood agar are unchanged by the age of the plate the colonies came from."}
+      ]
+    },
+    {
+      "id": "f3",
+      "line": 2,
+      "fault": "A resistant Gram-negative contaminant that grew as small colonies among the staphylococci on the overnight plate is lifted into the saline along with the intended colonies.",
+      "consequence": "The contaminant multiplies in every well whatever the drug concentration, so all wells are turbid and any inhibition of the reference strain is buried under the contaminant's growth.",
+      "shown_by": [
+        {"line": 21, "reason": "The blood agar subculture from the growth control wells yields two colony types, one of them non-pigmented and non-haemolytic, instead of a single golden haemolytic type."},
+        {"line": 13, "reason": "The gentamicin reference plate, set up from the same suspension, shows growth through to 8 ug/mL so no MIC inside 0.12 to 1 ug/mL can be read and the day fails its acceptance rule."},
+        {"line": 25, "reason": "The inoculum count plate carries two colony appearances and a total count above the 8 x 10^5 CFU/mL limit, and the colony appearance entered beside the identifier records the mixture."}
+      ],
+      "looks_related": [
+        {"line": 17, "reason": "Turbidity by eye looks the same whichever organism produced it, so the visual read gives the same growth scores."},
+        {"line": 20, "reason": "The sterility wells receive no inoculum at all, so they stay clear and below 0.05 whatever is in the suspension."}
+      ]
+    },
+    {
+      "id": "f4",
+      "line": 3,
+      "fault": "The densitometer was last blanked against a saline tube that was already cloudy, so a suspension the instrument displays at 0.10 absorbance units is in fact about tenfold denser than 0.5 McFarland.",
+      "consequence": "Each well starts near 5 x 10^6 CFU/mL rather than 5 x 10^5, and the inoculum effect lets the culture grow through concentrations that would inhibit a correctly sized inoculum.",
+      "shown_by": [
+        {"line": 25, "reason": "The inoculum plate count comes out near 5 x 10^6 CFU/mL, an order of magnitude above the 2 to 8 x 10^5 window the run must meet."},
+        {"line": 13, "reason": "The gentamicin MIC on the reference plate, inoculated from the same suspension, reads two or three dilutions high and falls outside the 0.12 to 1 ug/mL range."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The growth control criterion is a floor of 0.20 above the blank, so an over-dense culture passes it as easily as a correct one."},
+        {"line": 17, "reason": "Buttons in a denser culture look like ordinary heavy growth by eye, with nothing to mark them as out of specification."}
+      ]
+    },
+    {
+      "id": "f5",
+      "line": 4,
+      "fault": "The broth-diluted working inoculum is left standing on the bench for about three hours while the dilution series and plates are prepared, and the cells multiply in the nutrient broth during that wait.",
+      "consequence": "The wells receive far more than the nominal 5 x 10^5 CFU/mL, and the inoculum effect carries growth through concentrations at which the compound does act.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "The count aliquot was spread immediately after the dilution, before the wait, so the recorded count sits inside the acceptance window."},
+        {"line": 19, "reason": "The growth control reads fully turbid after overnight incubation whether it started at 5 x 10^5 or at ten times that."},
+        {"line": 24, "reason": "The logged trace records only the time the plates spent in the incubator, not the hours the inoculum stood on the bench beforehand."}
+      ]
+    },
+    {
+      "id": "f6",
+      "line": 6,
+      "fault": "The cation supplement is added twice to the batch of Mueller Hinton broth, leaving calcium and magnesium well above the specified 20 to 25 and 10 to 12.5 mg/L, and the excess divalent cations antagonise the compound.",
+      "consequence": "The compound is held inactive in this particular medium, so every well grows although the same compound inhibits the strain in correctly supplemented broth.",
+      "shown_by": [
+        {"line": 13, "reason": "Gentamicin activity falls sharply with excess divalent cations, so the reference plate MIC reads above 1 ug/mL and the day fails its acceptance rule."}
+      ],
+      "looks_related": [
+        {"line": 22, "reason": "The pH still measures 7.2 to 7.4 and the certificate values copied onto the run sheet come from the manufacturer, so the record shows nothing about the double supplement."},
+        {"line": 19, "reason": "Excess cations do not hinder staphylococcal growth, so the growth control passes its 0.20 threshold normally."},
+        {"line": 25, "reason": "Counts are read on tryptic soy agar, not in the test broth, so the delivered density is in range."}
+      ]
+    },
+    {
+      "id": "f7",
+      "line": 7,
+      "fault": "The powder is a hygroscopic dihydrochloride salt supplied at about 62 percent free base and already carrying adsorbed water, and it is weighed as though it were pure dry free base.",
+      "consequence": "The real top concentration in the plate is well under half the stated 64 ug/mL, so the compound is tested below the range in which it acts and every well grows.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 23, "reason": "The daily 100 mg class E2 weight check passes, because the balance is accurate and the error lies in the potency taken for the powder."},
+        {"line": 8, "reason": "The stock looks clear and colourless against the light box whatever its free base content."},
+        {"line": 13, "reason": "Gentamicin comes from a separately certified standard, so its MIC is unaffected and stays in range."}
+      ]
+    },
+    {
+      "id": "f8",
+      "line": 7,
+      "fault": "The vial taken from the compound box holds the inactive earlier analogue of the same synthetic series, whose code differs from the candidate's by one digit on a handwritten label.",
+      "consequence": "Growth at every concentration is a true result for the analogue but is written up for the candidate, so the candidate's real activity is hidden by a mix-up of identity.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 8, "reason": "Both powders dissolve in dimethyl sulfoxide to a clear colourless stock with no particles, so the inspection against the light box reads the same."},
+        {"line": 29, "reason": "The compound code written on the plate edge and in the photograph is the code read off that vial, so the record agrees with itself."},
+        {"line": 13, "reason": "The reference plate carries gentamicin and is untouched by which vial of the series was opened."}
+      ]
+    },
+    {
+      "id": "f9",
+      "line": 9,
+      "fault": "The first step of the series is made by carrying 100 uL of stock into 900 uL of broth rather than into an equal volume, so every concentration in the block sits about fivefold below the figure written on it.",
+      "consequence": "The wells labelled 64 down to 0.125 ug/mL in fact hold about a fifth of those amounts, so the active range is never reached and growth is seen everywhere.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 8, "reason": "The inspection at the light box concerns the primary stock, which was made correctly; the error is one step downstream of it."},
+        {"line": 26, "reason": "Percent growth is plotted against the labels, so the curve is flat and gives no sign that the labels are wrong."},
+        {"line": 23, "reason": "The quarterly gravimetric pipette check passes; the volumes delivered were accurate, just not the ones intended."}
+      ]
+    },
+    {
+      "id": "f10",
+      "line": 9,
+      "fault": "The aqueous dilution block is laid down early in the morning and stands capped at room temperature for about five hours before the plates are filled, and the compound hydrolyses in broth with a half life near two hours.",
+      "consequence": "Most of the compound is already broken down when the plates are inoculated, so wells that should have been inhibited grow and the compound reads as inactive.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 20, "reason": "The sterility wells contain drug free broth only, so they stay clear whether or not the compound in the other wells has degraded."},
+        {"line": 17, "reason": "A degraded compound gives wells that look exactly like wells of an inactive compound, with the same buttons and haze."},
+        {"line": 11, "reason": "The growth control is drug free, so its reading says nothing about how long the dilutions stood."}
+      ]
+    },
+    {
+      "id": "f11",
+      "line": 10,
+      "fault": "The microtitre plates drawn that week are an untreated polystyrene lot, and the lipophilic compound adsorbs to the well walls, so the free concentration in the broth falls by roughly an order of magnitude within the first hour.",
+      "consequence": "The cells are exposed to far less compound than the labels state, so growth appears at every concentration although the compound is active at the nominal amounts.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 18, "reason": "Optical density reports only turbidity, so adsorption of a colourless compound to the plastic changes no reading on the plate reader."},
+        {"line": 13, "reason": "Gentamicin is highly polar and does not adsorb to polystyrene, so the reference plate MIC stays inside its range."},
+        {"line": 15, "reason": "The plate map and reader file name record the layout, not the plate lot or its surface treatment."}
+      ]
+    },
+    {
+      "id": "f12",
+      "line": 10,
+      "fault": "The series is laid out to a top final concentration of 64 ug/mL although this compound class only begins to inhibit staphylococci somewhere above 256 ug/mL, so the tested range stops short of any active concentration.",
+      "consequence": "No well on the plate could have shown inhibition, so flat growth reflects the range chosen rather than any property of the compound, and real activity above that range is missed.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 26, "reason": "The percent growth plot is flat because the active range was never entered, which looks the same as a compound with no activity at all."},
+        {"line": 27, "reason": "Dunnett's test on those wells returns no significant difference, since none of the concentrations tested could move the readout."},
+        {"line": 19, "reason": "Every control on the plate behaves exactly as it should, so nothing in the acceptance rules questions the range."}
+      ]
+    },
+    {
+      "id": "f13",
+      "line": 12,
+      "fault": "The three plates described as separate days are in fact set up in one morning from a single overnight plate and one working suspension, with the run sheets dated by the day each plate was read.",
+      "consequence": "A systematic error in that one suspension or stock runs through all six wells of every concentration, and the close agreement between runs is taken for reproducibility rather than for one shared preparation.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 27, "reason": "The analysis of variance across the three runs still runs, and the small between-run variance reads as good agreement."},
+        {"line": 25, "reason": "The count from that single suspension falls inside the window, and one count per plate is recorded as the protocol asks."},
+        {"line": 24, "reason": "Each plate still spends 18 to 20 h in the chamber, so the printed traces look ordinary."}
+      ]
+    },
+    {
+      "id": "f14",
+      "line": 14,
+      "fault": "The operator loses track part way along and dispenses the 50 uL of working inoculum into columns 1 to 11 a second time, so those wells hold 150 uL with twice the cells and the compound diluted to two thirds of its intended level.",
+      "consequence": "The heavier cell load and the lower compound concentration together carry growth through wells that would have been inhibited at the intended dose.",
+      "shown_by": [
+        {"line": 17, "reason": "Read from above, columns 1 to 11 sit visibly fuller with a deeper meniscus than the 100 uL sterility wells beside them."},
+        {"line": 18, "reason": "Optical density across the whole plate, growth control included, is raised by about half again by the longer light path through 150 uL."}
+      ],
+      "looks_related": [
+        {"line": 25, "reason": "The count plate was spread from the working inoculum tube and is unaffected by how many times that inoculum was dispensed into the wells."},
+        {"line": 20, "reason": "The sterility wells are skipped on both passes, so they still hold 100 uL and read clear."}
+      ]
+    },
+    {
+      "id": "f15",
+      "line": 16,
+      "fault": "The plates go in on a Friday and are left in the incubator until Monday, so they are read at about 44 h instead of 18 to 20 h and trailing growth fills wells that were clear at the protocol read time.",
+      "consequence": "Wells that showed inhibition at 20 h are scored as growth after the long incubation, so an effect that the assay did capture is read out as no effect at all.",
+      "shown_by": [
+        {"line": 24, "reason": "The printed trace spans two further nights and the total time taken from it reads about 44 h rather than 18 to 20 h."},
+        {"line": 17, "reason": "The wells show a dried rim and a noticeably lower volume from evaporation over the extra two days, with unusually heavy buttons."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The growth control is saturated at 20 h and at 44 h alike, so it clears the 0.20 threshold either way."},
+        {"line": 21, "reason": "The subculture from the growth control still yields the single golden haemolytic colony type whatever the length of incubation."}
+      ]
+    },
+    {
+      "id": "f16",
+      "line": 17,
+      "fault": "The plate is scored under dim overhead light without the mirror in place, and the faint shadow of the round bottom is taken for a button, so wells that are actually clear are written down as growth.",
+      "consequence": "Inhibited wells enter the record as grown, which erases the upper end of the concentration range and turns a real MIC into flat growth.",
+      "shown_by": [
+        {"line": 18, "reason": "Optical density for those wells sits at or barely above the blank, contradicting the growth scores written for them minutes earlier."},
+        {"line": 26, "reason": "Percent growth computed from the optical densities falls away at the top concentrations, so the plotted trend disagrees with the visual table."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The growth control wells are plainly turbid, so the acceptance criterion passes and flags nothing about how the other wells were scored."},
+        {"line": 20, "reason": "The sterility wells are clear and are scored clear, since the error only bites on wells the reader expects to see growth in."}
+      ]
+    },
+    {
+      "id": "f17",
+      "line": 18,
+      "fault": "The plate is read with the lid still on, and condensation has pooled unevenly across the lid so that droplets over several drug-containing columns add 0.2 to 0.4 optical density units to those wells.",
+      "consequence": "Wells that were inhibited return readings above the growth threshold, so the numbers used for the analysis show growth where the plate had none.",
+      "shown_by": [
+        {"line": 17, "reason": "The visual read of those same wells, made from above against the black background, records no button and no haze."},
+        {"line": 26, "reason": "Percent growth for those columns comes out near or above 100 percent while their visual scores were clear, so the two records of the same plate disagree."}
+      ],
+      "looks_related": [
+        {"line": 20, "reason": "The sterility wells happen to sit under a dry corner of the lid, so they stay below 0.05 and the plate passes its sterility criterion."},
+        {"line": 19, "reason": "The growth control reads high as it always does, so the added condensation leaves the acceptance rule untouched."}
+      ]
+    },
+    {
+      "id": "f18",
+      "line": 26,
+      "fault": "Instead of one value per concentration, the analyst averages all ten concentrations into a single treated mean before dividing by the growth control, so the concentration axis is collapsed into one number.",
+      "consequence": "Inhibition confined to the top two or three concentrations is averaged away against seven inactive ones, so a real dose-dependent effect disappears into a flat overall percent growth.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 27, "reason": "The analysis of variance is run on that single collapsed mean and returns a clean non-significant result, so the statistics agree with the flattened summary."},
+        {"line": 18, "reason": "Every well's optical density was recorded correctly and the raw file is unchanged, so nothing on the reader side looks wrong."},
+        {"line": 15, "reason": "The plate map and file name cross reference are exactly as laid down, since the mistake is in how the saved numbers were grouped."}
+      ]
+    },
+    {
+      "id": "f19",
+      "line": 27,
+      "fault": "With duplicate wells per run and Dunnett's correction over ten concentrations, the test cannot detect anything short of about a halving of growth, and this limit is never worked out before the design is settled.",
+      "consequence": "A genuine partial inhibition of thirty or forty percent at the top concentrations returns p above 0.05 and is written up as no effect, so the assay was never able to support the claim it is used for.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 26, "reason": "The percent growth plot shows only a shallow downward trend at the top end, which the eye discounts as scatter."},
+        {"line": 19, "reason": "Every acceptance criterion on the plate passes, so nothing marks the run as too small to answer the question."},
+        {"line": 12, "reason": "Six wells per concentration are counted and recorded as the protocol asks, so the replication looks as planned."}
+      ]
+    }
+  ],
+  "no_dependency": [15, 22, 23, 28, 29]
+}

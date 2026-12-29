@@ -1,0 +1,103 @@
+{
+ "id": "v8",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "6.50 g of nitrate gives about 11.6 wt% Ni against 10.0 wt% nominal, a 16% relative excess that the ICP-OES value at line 11 would plainly show beside the NLA value in the catalyst table."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "ICP on a ground, fully digested aliquot of the pressed, crushed and sieved batch still returns nominal bulk Ni and La, and no line measures dispersion, reducibility or Ni-La contact, so nothing shows the poor impregnation."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "The protocol has a single grain fraction and a single set point, with no grain-size or temperature variation, so a pore-diffusion-limited bed gives the same level traces, closed carbon balance and blank result."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "The line 11 aliquot is taken from the vial itself, so the vial labelled NLA would give essentially no La against an expected 3 wt%, which cannot be missed and points specifically to an identity error."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "With one bed per catalyst no line measures bed-to-bed reproducibility, and the within-bed injection scatter, logs, bypass ratios and blank are the same for an unlucky low bed."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "A few ppm of sulfur delivers S comparable to the surface Ni inventory over 20 h, so the NLA time course at line 19 would decline steadily while NA stays level; this shows a deactivation confined to the NLA run, though it does not by itself name the cylinder."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "ICP is done on the vials and not on the loaded or unloaded bed, vial masses are not tracked and spent beds go to waste, so no record identifies which material was in the tube on day 4."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "The only mass record is the balance reading before transfer, the bed length is set by the 900 mg of SiC, and flows, pressure and carbon balance are unchanged; residue on the boat might be seen, but no line calls for that observation."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Reactor inlet pressure is logged every minute from the start of reduction, so a 0.5 bar excess in the NA run against near-atmospheric values in the blank and NLA runs would stand out at line 18."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "The only comparison of the probe is at room temperature (line 15), where a high-temperature drift does not appear, and the logged 400 \u00b0C comes from the same probe that controls the furnace."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "The pressure-hold is done cold, the flow controllers are upstream of the leak, there is no outlet flow measurement, and all GC quantities are ratios to N2, which is lost in the same proportion."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Delivering 22 mL/min for an indicated 18 raises the bypass CO2/N2 area ratio by about 22%, which line 22 places directly beside the NA-run value."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "A starved controller reports its actual flow of about 58 mL/min in the 1 min log (line 18), and the bypass H2/N2 ratio on the Ar-carrier TCD drops by about 20% against the preceding run (line 22)."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "An unreduced NiO bed put on stream at 400 \u00b0C would start far below NA and climb over hours in the line 19 table; in addition the operator would find the valve already in bypass when making the start-of-run bypass injections at line 22."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "The temperature log starts at the beginning of reduction, so a 12 min plateau at 450 \u00b0C in place of 120 min is unmistakable at line 18, with an activation drift in the early injections as support."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "No line computes or compares the equilibrium conversion or varies temperature or flow, so two level traces near 85% are read as ordinary steady states; only outside thermodynamic knowledge would flag them."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Slipped feed has the feed composition, so carbon balance, selectivity, bypass ratios, controller flows and inlet pressure are all unchanged; only the calculated conversion is lowered."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "No other line's reading changes with the reporting rule, so empty is right on the literal test; but the consistent 2.4-point offset is plainly visible in the conversion table, so this is a weak silent fault that depends on the reader not converting the gap to a rate."
+  }
+ ],
+ "added": [
+  {
+   "line": 13,
+   "fault": "When the NLA mixture is poured and tapped, the coarse 250\u2013425 \u00b5m catalyst grains segregate from the finer 106\u2013150 \u00b5m SiC and a loosely packed channel is left along the tube wall, so part of the gas passes the catalyst with little contact and the NLA conversion falls by a few points.",
+   "reason": "Bed length is still about 20 mm, inlet pressure stays near atmospheric (if anything marginally lower), the mid-bed thermocouple still reads 400 \u00b0C, the traces are level and the carbon balance closes, so nothing separates a channelled or segregated bed from a well-packed one."
+  }
+ ],
+ "gives_away": []
+}

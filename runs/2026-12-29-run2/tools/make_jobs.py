@@ -5,6 +5,9 @@
     python make_jobs.py locators <work dir>      cases/*/case.json + account.txt -> two models per case
     python make_jobs.py probes   <work dir>      cases/*/case.json -> one memory probe per case
     python make_jobs.py realmaps <work dir>      cases in keys.json -> two replies per prompt per case
+    python make_jobs.py setups   <work dir>      worlds/*.json -> the text a mapper sees
+    python make_jobs.py judge    <work dir>      probe replies that claim to know -> yes or no from a second model
+    python make_jobs.py recognised <work dir>    judged/ -> recognised.json
 
 Prompts come from this run's prompts/ and real/prompts/ folders, unchanged.
 """
@@ -69,8 +72,36 @@ elif stage == "realmaps":
             prompt = (HERE / "real" / "prompts" / f"{name}.txt").read_text() + real.study_text(case)
             for rep in (1, 2):
                 add(f"{cid}-{name}-{rep}", "sonnet", prompt, work / "maps" / f"{cid}-{name}-{rep}.txt")
+elif stage == "setups":
+    # the text a mapper sees for a made-up world: title, numbered lines, conclusion
+    (work / "setups").mkdir(exist_ok=True)
+    for path in sorted((work / "worlds").glob("*.json")):
+        w = json.loads(path.read_text())
+        text = w["title"] + "\n\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(w["lines"], 1))
+        (work / "setups" / f"{w['id']}.txt").write_text(text + "\n\nCONCLUSION DRAWN FROM A FLAT RESULT\n" + w["conclusion"] + "\n")
+    raise SystemExit(0)
+elif stage == "judge":
+    head = (HERE / "real" / "prompts" / "judge.txt").read_text()
+    keys = json.loads((work / "keys.json").read_text())
+    for cid, k in keys.items():
+        reply = (work / "probes" / f"{cid}.txt").read_text().strip()
+        if k["status"] == "in" and not reply.upper().startswith("UNKNOWN"):
+            add(f"{cid}-judge", "opus", head + "TRUE PROBLEM\n" + k["locator_a"]["what"] + "\n\nTHE MODEL'S REPLY\n" + reply + "\n",
+                work / "judged" / f"{cid}.txt")
+elif stage == "recognised":
+    # a case is recognised only when the probe claimed to know and the judge said yes
+    keys = json.loads((work / "keys.json").read_text())
+    out = {}
+    for cid, k in keys.items():
+        if k["status"] != "in":
+            continue
+        j = work / "judged" / f"{cid}.txt"
+        out[cid] = j.exists() and j.read_text().strip().upper().startswith("YES")
+    (work / "recognised.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(sum(out.values()), "of", len(out), "recognised")
+    raise SystemExit(0)
 else:
-    raise SystemExit("audits, mappers, locators, probes or realmaps")
+    raise SystemExit("unknown stage")
 
 out = work / f"jobs-{stage}.jsonl"
 out.write_text("".join(json.dumps(j) + "\n" for j in jobs))

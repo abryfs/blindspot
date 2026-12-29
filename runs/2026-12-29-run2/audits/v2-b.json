@@ -1,0 +1,122 @@
+{
+ "id": "v2",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "Too few donors is a design weakness that changes no reading: every plate still passes lines 26 and 27, and nothing in the protocol computes power or a detectable effect size."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "No line measures free or total compound in the wells, and the dexamethasone, viability and ELISA acceptance readings are the same whatever the compound's serum binding."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Nothing measures cells per well after plating, each column's triplicate is filled in one stroke so replicates agree, and a column-to-column gradient still passes every line 27 criterion."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "No line assays the stored DMSO stock; the certificate in line 10 describes the solid at release, and the dexamethasone control uses a separate stock."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Nothing after aliquoting checks the identity of the tube contents, so a wrong substance under the right code gives normal readings at every other line."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "No line inspects or measures the working solutions or the delivered concentration, and the soluble dexamethasone control passes regardless."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "No preparation time is recorded for the working solutions and nothing measures their content, so loss on standing changes only the compound wells, which read flat as they would for an inactive compound."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "A saturating LPS dose makes the line 27 criteria easier to meet, and with no LPS titration or receptor-level reference inhibitor nothing reads differently."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "With one harvest time and a control that suppresses throughout, no reading can tell an early or transient effect from none."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "The unpaired analysis is carried out as written; no other line produces a paired or normalised comparison that would expose the lost within-donor effect."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "Monocytes exposed to enough endotoxin in plasma-containing diluted blood to be desensitised would release TNF-\u03b1 in the column 2 wells over 18 h, breaking the 100 pg/mL ceiling or the 10-fold ratio in line 27."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "A loss large enough to push the LPS columns toward the assay floor puts vehicle plus LPS below 500 pg/mL in line 27, although the 10-fold ratio would not reliably fail because the loss is proportional; a milder loss would pass but would also preserve the relative difference."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "An IL-10 capture antibody captures no TNF-\u03b1 standard, so the standard columns stay blank and the plate fails the top-standard and R\u00b2 limits in line 26."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Blocked tubes sit at fixed single-well positions, so an affected well reads well above its duplicate partner and the pair breaks the 15% CV limit in line 26."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "Over-range samples carry the out-of-range flag in the line 25 report and collapse to the identical 5000 pg/mL, which a careful analyst would see in the report and in the zero-variance groups at line 28, even though lines 26 and 27 pass."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "Without detection antibody the standards develop no colour, so the plate fails the top-standard and R\u00b2 limits in line 26 and is visibly blank at lines 23 and 24."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Azide-inactivated HRP gives no colour in the standards either, so the plate fails line 26 exactly as for a missing reagent."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "Reading acid-stopped TMB at 650 nm gives near-zero absorbance for all standards, so the top standard falls far below 1.0 and the fit fails at lines 25 and 26."
+  }
+ ],
+ "added": [],
+ "gives_away": [
+  {
+   "line": 7,
+   "reason": "Naming a V-bottom reservoir and the fixed column 2 to column 7 filling order is unusually specific and points at a settling or order gradient across the conditions."
+  },
+  {
+   "line": 9,
+   "reason": "'Stored in the shared compound box' and 'labelled with the compound code' draw attention to stock degradation and tube mix-up as the weak point."
+  },
+  {
+   "line": 10,
+   "reason": "Saying purity and identity were established 'at release' signals that the certificate covers only the solid before dissolution and storage."
+  },
+  {
+   "line": 18,
+   "reason": "'Taken from the antibody set box in the cold room' is detail with no procedural use other than to suggest picking the wrong vial."
+  },
+  {
+   "line": 24,
+   "reason": "'Using the stored endpoint protocol' hints that a different stored protocol could be opened by mistake."
+  },
+  {
+   "line": 25,
+   "reason": "'Flagged wells took the nearest standard's value' is an unusual rule that openly describes how over-range samples are flattened to one value."
+  }
+ ]
+}

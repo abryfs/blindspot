@@ -1,0 +1,132 @@
+{
+ "id": "v3",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "No line tests cell identity, and growth, viability, scatter and the interferon-gamma response would look ordinary in a mislabelled or drifted myeloid line that lacks the compound's target."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "No line tests for mycoplasma; a raised baseline could shrink the interferon-gamma ratio, but that response is usually well above 3-fold and no expected value is given, so nothing would clearly stand out."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Nothing measures compound concentration or activity, and every control uses other reagents, so a weak stock only makes the compound wells look like vehicle."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Line 12 records live density per tube, and a value of about 2.5 to 3 x 10^6 cells/mL from an intended 5 x 10^5 seeding is far too high for 24 h of THP-1 growth."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Position and handling order are fully tied to treatment, and the beads track only the instrument, so no reading separates a row or order effect from a compound effect."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "The plate map records the plan and no line measures compound in the wells, so row B dosed with vehicle gives ordinary counts, passing controls and a flat result."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "There is no second dose, target engagement readout or free-concentration measurement, so an ineffective dose looks the same as an inactive compound."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "Cytokine in rows A, B and C would bring the interferon-gamma to vehicle ratio to about 1, failing the 3-fold rule, and would put vehicle far above the row D stained tube."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Only one time point is taken, and the interferon-gamma response shows that 24 h suits the cytokine, not the compound."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "No line measures compound remaining in the medium or an early effect, so loss during incubation leaves every recorded value unchanged."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "If enough responding cells stay attached to hide the effect, the three compound tubes would all have clearly lower live densities than vehicle at line 12."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "With a substantial real effect, each triplicate at line 24 would hold one tube sitting at the other group's level, a reciprocal pattern that points to a swap, though a small effect would make it hard to see."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "All tubes go through the same compound-free wash and dye step, and no tube is stained with compound still present, so recovery of the marker would leave no trace."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "The isotype tube is stained under the same missing block, so its median would rise well above unstained and the stained-over-isotype ratio would fall below the 5-fold rule."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "A dead anti-CD274 conjugate would leave the stained untreated tube at background when voltages are set and would fail both the 5-fold and the 3-fold rules."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "A PE antibody to CD54 would stain THP-1 cells brightly and rise with interferon-gamma, so both staining rules could pass, and no line records which vial was used."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "The bead runs bracket all the sample tubes, so laser drift large enough to offset a real difference between early tubes would also separate the two peak 5 medians."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "The voltage is left at the new value, so the closing bead run is read at a different gain from the opening run and the 10% rule fails."
+  },
+  {
+   "fault": "f19",
+   "agree": true,
+   "reason": "Line 24 exports the percentage of events in each gate, and losing enough large responding cells to hide the effect would visibly lower the cell-gate percentage in all three compound tubes."
+  },
+  {
+   "fault": "f20",
+   "agree": true,
+   "reason": "No line measures transcript, total protein or intracellular CD274, so a change confined to those would leave all surface readings flat."
+  },
+  {
+   "fault": "f21",
+   "agree": true,
+   "reason": "No line gives a power calculation, detectable effect size or repeat experiment, and the acceptance rules only show that several-fold differences can be seen."
+  }
+ ],
+ "added": [
+  {
+   "line": 8,
+   "fault": "Interferon-gamma is given only to wells without TK-0417, so the compound is tested only in resting cells; a compound that blocks cytokine-induced CD274, for example by inhibiting JAK-STAT signalling, has little to act on in row B.",
+   "reason": "No well receives both agents, so the resting vehicle and compound medians match, the interferon-gamma wells respond normally, and every count, bead value and acceptance rule comes out as usual while the general claim of no effect on CD274 expression is wrong."
+  },
+  {
+   "line": 15,
+   "fault": "Binding of the single clone 29E.2A3 is altered by the compound's action, for example because TK-0417 changes CD274 glycosylation or occupies the epitope, so less antibody binds per molecule while the amount of surface CD274 rises.",
+   "reason": "The interferon-gamma, stained untreated and isotype tubes contain no compound and read normally, and no second clone or other protein assay is used, so the offset in the compound tubes just looks like an unchanged median."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 6,
+   "reason": "The phrase 'tubes were later handled in plate order' goes out of its way to tie handling order to treatment row, which points at the allocation fault."
+  },
+  {
+   "line": 21,
+   "reason": "The phrase 'without touching the settings' tells the reader that the bead comparison would reveal a settings change during the run, which points at the voltage fault and where it shows."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "v6",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "Line 28 prints mean, SD, n and p in the same form whether or not six cells could resolve a 2 to 3 point gap, and no line states a detectable difference, so nothing reads differently."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "Weighing (line 4) precedes drying, the box sensors and Karl Fischer never sample the discs, and a uniform shift in formation efficiency stays inside line 20's absolute limit and its relative band."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "The only reading of box water is the faulty sensor itself, the titration is done on freshly mixed bottles before the long open exposure, and all twelve cells shift together at formation."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Nothing measures acid content, colour or bottle age: Karl Fischer reports only water, the lot numbers in line 11 carry no opening date, and formation screens are relative or loose (though HF attack on the glass titration cell could raise the water reading somewhat)."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Open-circuit voltage, mass and C/20 formation figures are insensitive to a sub-millimetre lateral offset, and the extra scatter or sub-80% cells at the end would not identify misalignment."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "The only temperature reading is the Pt100 on the upper shelf, which logs 25.0 \u00b0C, and no electrical or formation reading resolves a 3 to 4 \u00b0C offset on the lower shelf."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "No line compares the script's file-to-group assignment with the channel map or the dQ/dV table, so the mixed groups just produce similar means with plausible SDs and n = 6 each."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "The script's row-1 denominator is never set beside the formation or first C/2 capacities and no expected retention is stated, so uniformly lower ratios in both groups flag nothing specific (the claimed masking mechanism is weak, but that is not the question)."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Line 4 weighs every disc and computes loading against 7.2 mg/cm\u00b2 \u00b1 2%, so a 6.2 mg/cm\u00b2 anode coating would fail every anode disc unmistakably."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "With little VC monomer the V cells would lack the 2.75 V reduction peak and show the baseline 2.95 V peak, which line 21 tabulates per cell beside its group."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "At about 0.2 wt% VC the 2.75 V feature would be faint and the 2.95 V solvent peak near baseline height, a visible departure in the line 21 table from the 2 wt% signature."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Poorly sealed cells losing EMC over six weeks would show milligram-scale, cell-dependent mass losses in the line 26 before/after weighing instead of near-zero changes."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "The dQ/dV peak position is fixed by the electrolyte actually in the cell, so two B-labelled cells at 2.75 V and two V-labelled cells at 2.95 V would stand out in line 21's table."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Any rewritten identity that crosses groups (the only case that affects the conclusion) gives a peak voltage contradicting the group written beside it in line 21."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "The line 24 start stamp would be six days after the date and time noted at line 16, and both end up on the build sheet; this is the weakest detection in the file because no step tells anyone to compare them and the log is printed only at the end."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "Line 28 reports the baseline group mean, and a value near 97% directly shows there was almost no fade for an additive to reduce, though no line sets a minimum fade criterion."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Line 28 reports the number of cells included per group, so 3 or 4 baseline cells against 6 VC cells (with the identities listed under line 27) exposes the one-sided exclusion."
+  }
+ ],
+ "added": [
+  {
+   "line": 2,
+   "fault": "The anode slurry was mis-formulated (for example graphite under-weighed and binder or carbon over-weighed, or a graphite lot of lower specific capacity), so the coating has the specified 7.2 mg/cm\u00b2 mass loading but about 10% less lithiation capacity, putting the true N/P near or below 1.0 and causing lithium plating in every cell at C/2 that swamps the additive effect.",
+   "reason": "Line 4 checks only total coating mass per area, which is on target; first-cycle capacity stays cathode-limited or shifts uniformly within line 20's batch-mean band with efficiency above 82%; the dQ/dV peak positions in line 21 are unchanged; and no line measures electrode composition or half-cell capacity."
+  },
+  {
+   "line": 2,
+   "fault": "The NMC811 sheet sat in ambient lab air for the week between coating and punching and built up surface LiOH/Li2CO3, which drives gassing, impedance growth and fade in both groups alike and masks the VC benefit.",
+   "reason": "Drying at 120 \u00b0C does not remove carbonate, the mass gain is far below line 4's \u00b12% window, Karl Fischer and the box sensors never see the electrodes, and a small uniform drop in formation capacity and efficiency passes line 20's relative and loose limits."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 25,
+   "reason": "Spelling out that the script takes the folder listing and splits ch1.csv to ch12.csv into first six and last six files points directly at the sort-order mis-assignment, and dividing 'row 200 by row 1' points at the row-offset fault."
+  },
+  {
+   "line": 19,
+   "reason": "Stating that the single probe is fixed at the centre of the upper shelf, right after line 17 puts all baseline cells on the upper shelf and all VC cells on the lower shelf, signposts the unmonitored shelf confound."
+  }
+ ]
+}

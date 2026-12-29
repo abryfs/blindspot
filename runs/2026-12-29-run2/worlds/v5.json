@@ -1,0 +1,250 @@
+{
+  "id": "v5",
+  "domain": "zebrafish larval locomotion assay in multi-well plates with automated video tracking after waterborne exposure to a test compound, where no difference in distance moved is taken to mean the compound has no effect on locomotor behaviour.",
+  "title": "Zebrafish larval light-dark locomotion assay after 60 min waterborne exposure",
+  "conclusion": "No concentration of the test compound (1-30 µM, 60 min waterborne exposure) changed the total distance moved by 5 dpf larvae relative to vehicle, so the compound has no effect on larval locomotor behaviour.",
+  "lines": [
+    "Adult wild-type AB zebrafish were housed at 28.5 °C on a 14 h light:10 h dark cycle in a recirculating system (pH 7.2–7.6, conductivity 500–550 µS/cm) and fed dry flake twice daily and Artemia nauplii once daily.",
+    "Embryos from four pair-wise crosses were collected within 30 min of lights-on, pooled, rinsed in E3 medium and reared at 50 per 90 mm dish in an incubator set to 28.5 °C on the same light cycle, with medium renewed daily, until 5 dpf.",
+    "At 24 hpf dead and unfertilised eggs were removed under a stereomicroscope, and the number removed from each dish was entered in the clutch log together with the cross identifiers and the date of collection.",
+    "The test compound (lot 2207, supplier-stated purity 98.6%) was weighed on a five-place analytical balance, dissolved in anhydrous DMSO to 30 mM, divided into 50 µL aliquots in amber tubes and stored at −20 °C for up to four weeks.",
+    "Pentylenetetrazole (PTZ) was dissolved in E3 medium to 7.5 mM on the morning of each run and kept at room temperature in a capped glass vial until the plate was dosed; unused solution was discarded at the end of the day.",
+    "On the day of a run one aliquot was thawed and diluted in DMSO to 10, 3 and 1 mM; 15 µL of each of the four DMSO solutions, or of DMSO alone for vehicle, was added with a P20 pipette to 10 mL E3 in a glass vial (1.5× final) and vortexed for 30 s.",
+    "At 5 dpf larvae with an inflated swim bladder and no malformation were moved singly in 100 µL E3 with a wide-bore pipette into a 96-well polystyrene plate, column 1 first and column 12 last; rejects were counted on the plate sheet.",
+    "Columns 1–2 received vehicle, columns 3–4, 5–6, 7–8 and 9–10 received 1, 3, 10 and 30 µM test compound and columns 11–12 received 5 mM PTZ, giving 16 larvae per condition per plate; the same layout was used on every plate.",
+    "The 1.5× solutions were poured into a six-lane polystyrene reservoir in layout order and 200 µL was added to each well with an eight-channel pipette, one column at a time with fresh tips for each condition, giving 300 µL per well.",
+    "The plate was covered with its lid and held for 60 min in the 28.5 °C incubator under room light before recording, and the clock times at which the first and the last column were dosed were written on the plate sheet.",
+    "Each of the three plates was given a serial number (ZL-01 to ZL-03) that was written on the lid, on the plate sheet and on the run page of the laboratory notebook, and the plate sheet was scanned to the shared drive on the day of the run.",
+    "Before each run the white light was switched on at 100% and its intensity at plate level was read with a lux meter at the centre and the four corners of the holder; the five readings (about 4,400 lx) were entered on the plate sheet.",
+    "The plate was placed without its lid in the DanioVision observation chamber with well A1 at the rear left corner of the holder, and the temperature control unit that circulates water under the plate was set to 28 °C.",
+    "Video was acquired at 25 frames/s under infrared backlight, and EthoVision XT 15 located each larva by dynamic subtraction (subject darker than background) within a 96-arena template whose condition labels were loaded from the saved experiment file.",
+    "The light programme, run from the trial control settings in the same file, was 10 min of acclimation in white light followed by three cycles of 10 min dark and 10 min light, so that each recording lasted 70 min in total.",
+    "Raw video files of about 9 GB per plate were copied to the departmental server at the end of each recording day, and the local disk of the acquisition computer was cleared at the end of each week to keep free space for later recordings.",
+    "For every well EthoVision reported the percentage of samples in which the subject was not found; wells above 5% were listed on the plate sheet, and their tracks were replayed over the video before the data were exported.",
+    "After recording each larva was inspected under the stereomicroscope for heartbeat, oedema and spinal curvature; wells with a dead or malformed larva were removed from analysis and the number removed was tabulated for each condition.",
+    "A thermocouple probe resting in the water layer under the plate logged temperature once per minute throughout each recording, and the printed trace was attached to the plate sheet of that run.",
+    "Samples of 100 µL from each 1.5× vial at preparation, and of medium pooled from the 16 wells of each condition after recording, were centrifuged at 16,000 g for 5 min and the supernatant was diluted 1:1 in acetonitrile for LC-MS/MS.",
+    "The compound was quantified on a C18 column with a water–acetonitrile gradient in 0.1% formic acid, two MRM transitions and a seven-point curve (0.1–50 µM) from a second supplier's reference standard; measured and nominal values were tabulated.",
+    "After the inspection all larvae were euthanised by immersion in 300 mg/L buffered tricaine for at least 10 min followed by 10% bleach, and the plate and the reservoir were discarded as chemical waste.",
+    "Tracks were processed with a minimal distance moved filter of 0.2 mm, and the total distance moved (mm) over the 60 min after acclimation, light and dark phases together, was exported for each well as the single endpoint.",
+    "Distance per 1 min bin was plotted in EthoVision for the vehicle and PTZ wells of each plate; a plate was accepted when vehicle wells averaged 100–250 mm/min in the dark phases and PTZ wells moved at least 1.5 times the vehicle total.",
+    "Per-well totals for the vehicle and test-compound wells were exported from EthoVision as a spreadsheet with one row per arena and pasted by hand, one block of 16 values at a time, into GraphPad Prism 10 columns headed by condition.",
+    "Values from the three plates were pooled, giving up to 48 wells per condition, and analysed by one-way ANOVA followed by Dunnett's test of each concentration against vehicle, with P < 0.05 taken as the threshold for a difference.",
+    "The EthoVision experiment files, exported spreadsheets and the Prism project were stored in a dated folder on the departmental server, and the folder path was entered in the notebook next to the plate serial numbers.",
+    "The compound was reported as having no effect on locomotor behaviour when no concentration differed from vehicle in Dunnett's test and all three plates had met the acceptance limits for vehicle and PTZ wells."
+  ],
+  "faults": [
+    {
+      "id": "f1",
+      "line": 2,
+      "fault": "The rearing incubator ran at about 25 °C for the five days because its setpoint dial had been knocked, so at 120 hpf the larvae were about a day behind in development.",
+      "consequence": "Delayed larvae swim very little in the dark phases, so vehicle activity sits near the floor and a compound-induced reduction has no room to appear; the flat result is then read as no effect.",
+      "shown_by": [
+        {"line": 7, "reading": "A large share of the larvae has no inflated swim bladder at picking, and the reject count on the plate sheet is several times the usual figure."},
+        {"line": 24, "reading": "Vehicle wells average below 100 mm/min in the dark phases, so the plate misses the acceptance window."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The thermocouple logs the water under the plate during recording, which holds 28 °C whatever the rearing incubator did on the days before."},
+        {"line": 18, "reason": "Delayed larvae have a heartbeat and no oedema or curvature, so none is removed and the removal table is the same."}
+      ]
+    },
+    {
+      "id": "f2",
+      "line": 4,
+      "fault": "Static charge on the weighing boat made the balance reading drift upward, and about 1.5 mg of compound was transferred where 4.1 mg was recorded, so the stock was near 11 mM and not 30 mM.",
+      "consequence": "Every exposure was about a third of nominal (0.4–11 µM), so an effect that starts between 10 and 30 µM was hardly tested and its absence is read as no effect across the stated range.",
+      "shown_by": [
+        {"line": 21, "reading": "Against the curve from the second supplier's standard, every vial sample and every pooled well sample reads about a third of its nominal value in the table."}
+      ],
+      "looks_related": [
+        {"line": 6, "reason": "The volumes pipetted and the DMSO percentage are as written whatever the strength of the stock, and nothing at that step measures the compound."}
+      ]
+    },
+    {
+      "id": "f3",
+      "line": 4,
+      "fault": "The aliquot used had been stored for close to four weeks in a freezer box opened many times; the DMSO had taken up water and the compound had partly come out of solution and broken down, leaving about a quarter of the nominal 30 mM in the liquid drawn from the tube.",
+      "consequence": "All four concentrations were about fourfold below nominal, so the top of the intended range was never reached and a real effect there was missed.",
+      "shown_by": [
+        {"line": 21, "reading": "Measured concentrations in all four vials and in the pooled well medium are about a quarter of nominal in the table."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f4",
+      "line": 6,
+      "fault": "The 15 µL for the top vial was drawn from the tube of plain DMSO standing next to the 30 mM tube in the rack, so the vial labelled 45 µM held no compound.",
+      "consequence": "The 30 µM group was in fact a second vehicle group; if only the top concentration is active, no group differs from vehicle and the compound is reported as without effect.",
+      "shown_by": [
+        {"line": 21, "reading": "The at-preparation sample of the 45 µM vial and the pooled medium from columns 9–10 show no compound peak, while the other three concentrations read near nominal."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f5",
+      "line": 6,
+      "fault": "At 45 µM, and partly at 15 µM, the compound exceeded its solubility in E3 and came out as a fine precipitate that settled on the glass after vortexing, leaving about 8 µM dissolved in both vials.",
+      "consequence": "The two top groups were exposed to much the same low dissolved concentration, so an effect that needs more than 10 µM in solution was never produced and the flat result is wrongly extended to 30 µM.",
+      "shown_by": [
+        {"line": 21, "reading": "After the centrifugation step the supernatants of the 15 and 45 µM vials and of the column 7–10 medium read close to each other and far below nominal in the table."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f6",
+      "line": 7,
+      "fault": "Larvae were taken in the order they came to the pipette: the slowest, least evasive larvae were caught first and went into columns 1–2, and the fastest swimmers were left for the last columns.",
+      "consequence": "Vehicle wells hold the least active larvae and the higher-dose columns the most active ones, so a compound-induced reduction in the later columns is offset by their higher starting activity and the groups come out alike.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "Vehicle wells stay inside the wide 100–250 mm/min window and PTZ wells still exceed 1.5 times vehicle, so the plate is accepted as usual."},
+        {"line": 18, "reason": "All larvae have a heartbeat and normal morphology whichever column they were put in, so the removal table does not change."}
+      ]
+    },
+    {
+      "id": "f7",
+      "line": 8,
+      "fault": "With the same ordered layout on every plate, dose rises from left to right, and the side of the holder where the warmed water enters keeps columns 9–12 about 1 °C warmer than columns 1–2 on every run.",
+      "consequence": "Warmer larvae move more, so a rising activity gradient across the columns runs against a dose-dependent decrease and cancels it on all three plates alike; position and dose cannot be told apart.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 19, "reason": "The single probe sits at one point under the plate and reads close to 28 °C; it reports no difference between the two sides."},
+        {"line": 12, "reason": "The five lux readings describe the white light, which is even across the holder, and say nothing about temperature across the plate."},
+        {"line": 24, "reason": "Vehicle wells remain within the window and the PTZ wells on the warm side pass the 1.5-fold limit with ease."}
+      ]
+    },
+    {
+      "id": "f8",
+      "line": 9,
+      "fault": "After column 6 the operator lost the place in the reservoir and drew columns 7–8 from the 4.5 µM lane again and columns 9–10 from the 15 µM lane, so the 45 µM lane was never used.",
+      "consequence": "The highest concentration on the plate was 10 µM although the groups are labelled up to 30 µM; an effect present only at 30 µM is missed and reported as absent.",
+      "shown_by": [
+        {"line": 21, "reading": "Pooled medium from columns 7–8 reads about 3 µM and from columns 9–10 about 10 µM, a third of their nominal values, while the vial samples are at nominal."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f9",
+      "line": 9,
+      "fault": "In the dilute aqueous solution the compound bound to the polystyrene of the reservoir lanes and the well walls from the moment it was poured, and the dissolved concentration in the wells fell to about a fifth of nominal within the hour.",
+      "consequence": "Larvae were exposed to roughly 0.2–6 µM, not 1–30 µM, so an effect that needs 10 µM or more never developed and the flat result says nothing about the nominal range.",
+      "shown_by": [
+        {"line": 21, "reading": "At-preparation samples from the glass vials read near nominal, but the pooled well medium taken after recording reads about a fifth of nominal in every dosed condition."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f10",
+      "line": 10,
+      "fault": "Sixty minutes of static exposure was too short for this compound to cross the skin and gills of a 5 dpf larva and build up in the brain; tissue levels were still a small fraction of the water concentration throughout the recording.",
+      "consequence": "The larvae were tracked before the compound had reached its site of action, so the absence of a difference reflects the short exposure and not an absence of effect on locomotor behaviour.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 21, "reason": "The medium reads at nominal before and after the run; that describes the water, not what is inside the larva."},
+        {"line": 24, "reason": "PTZ at 5 mM acts within minutes, so the positive-control wells pass however slowly the test compound is taken up."}
+      ]
+    },
+    {
+      "id": "f11",
+      "line": 13,
+      "fault": "The temperature control unit was set to 28 °C but its circulation pump had been left switched off after cleaning, so the water under the plate drifted to room temperature, about 22 °C, during the 70 min.",
+      "consequence": "Cooled larvae swim far less, vehicle activity collapses toward the floor and a compound-induced reduction can no longer be separated from it, so all groups look the same.",
+      "shown_by": [
+        {"line": 19, "reading": "The printed trace falls toward 22–23 °C over the recording in place of a flat line at 28 °C."},
+        {"line": 24, "reading": "Vehicle wells average below 100 mm/min in the dark phases and the plate misses the acceptance window."}
+      ],
+      "looks_related": [
+        {"line": 12, "reason": "The lux readings concern the light only and are the same at any water temperature."}
+      ]
+    },
+    {
+      "id": "f12",
+      "line": 14,
+      "fault": "The saved experiment file still carried condition labels from an earlier study in which treatments ran along rows, so every labelled group on the plate was a mixture of wells from all six real conditions.",
+      "consequence": "Each labelled group contains the same blend of vehicle, dosed and PTZ wells, so all group means converge and a real dose effect is averaged away into a flat result.",
+      "shown_by": [
+        {"line": 24, "reading": "Wells labelled PTZ and wells labelled vehicle give the same per-minute trace and a ratio near 1, so the 1.5-fold limit is not met."}
+      ],
+      "looks_related": [
+        {"line": 21, "reason": "Medium is pooled by physical column from the plate sheet, so each measured concentration matches its nominal value."},
+        {"line": 17, "reason": "Detection of each larva does not depend on the label attached to its arena, so the subject-not-found percentages are the same."}
+      ]
+    },
+    {
+      "id": "f13",
+      "line": 14,
+      "fault": "The detection settings and arena outlines in the file were left from an assay in round-well plates, so larvae near the walls of the square wells fell outside the arenas or below threshold and tracks dropped out or jumped to shadows.",
+      "consequence": "Distances in all groups carry large tracking noise and missing stretches, which buries a moderate difference between dosed and vehicle wells.",
+      "shown_by": [
+        {"line": 17, "reading": "Most wells exceed 5% of samples with the subject not found, and the replayed tracks visibly leave the larva."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f14",
+      "line": 15,
+      "fault": "The trial control rule that switches the light had been disabled in the experiment file during a test recording and was left that way, so the white light stayed on at 100% for the full 70 min and no dark phase occurred.",
+      "consequence": "Larvae stay at their low light-phase activity throughout, leaving almost no movement from which a reduction could be seen, and all groups look equally flat.",
+      "shown_by": [
+        {"line": 24, "reading": "The per-minute vehicle plot shows no rise in the nominal dark phases and the vehicle dark-phase average is far below 100 mm/min."}
+      ],
+      "looks_related": [
+        {"line": 12, "reason": "The lux reading is taken before the run with the light switched on by hand and is about 4,400 lx either way."},
+        {"line": 19, "reason": "The water under the plate holds 28 °C whether or not the light switches."}
+      ]
+    },
+    {
+      "id": "f15",
+      "line": 23,
+      "fault": "The compound lowers distance moved in the dark phases and raises it in the light phases; because the endpoint adds all six phases into one total, the fall and the rise offset each other.",
+      "consequence": "Total distance in treated wells equals that in vehicle wells although behaviour in both phases is altered, and the equal totals are read as no effect.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "The per-minute plots are drawn only for vehicle and PTZ wells, so the phase pattern of the treated wells is never displayed."}
+      ]
+    },
+    {
+      "id": "f16",
+      "line": 23,
+      "fault": "The compound changes how larvae swim and not how far: fewer and longer bouts, more time along the well wall and a delayed reaction at light-off, with total path length the same; only distance was exported.",
+      "consequence": "Locomotor behaviour is altered but the single exported measure cannot register it, so the statement that the compound has no effect on locomotor behaviour is wrong.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 17, "reason": "The subject-not-found percentage concerns detection quality and is the same for any swimming pattern."}
+      ]
+    },
+    {
+      "id": "f17",
+      "line": 25,
+      "fault": "The export listed arenas in text order (A1, A10, A2, A3 and so on) and the blocks were read off as if in numeric order, so the vehicle column in Prism took half its values from 30 µM wells and each other column was a half-and-half mix of two neighbouring conditions.",
+      "consequence": "The vehicle group and the top-dose group each contain the same share of 30 µM wells, so an effect at 30 µM cancels in the comparison and no concentration differs from vehicle.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "The acceptance plots are drawn inside EthoVision from the arena labels, which are right, so vehicle and PTZ traces look normal."},
+        {"line": 14, "reason": "The condition labels in the experiment file are correct; the mix-up happens after export."},
+        {"line": 26, "reason": "Each Prism column still holds 16 values per plate, so the group sizes in the ANOVA are as expected."}
+      ]
+    },
+    {
+      "id": "f18",
+      "line": 26,
+      "fault": "With 48 wells per condition and a well-to-well coefficient of variation of about 45% in total distance, the test can detect only differences of roughly 30% or more; the compound's real effect is a 15–20% reduction.",
+      "consequence": "The reduction is present in the data but falls short of P < 0.05, and the non-significant result is reported as no effect.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "PTZ changes distance by half or more, which this group size detects with ease, so passing the limit says nothing about sensitivity to a small change."}
+      ]
+    },
+    {
+      "id": "f19",
+      "line": 26,
+      "fault": "The three plates came from different spawnings whose overall activity differed by up to twofold, and the wells were pooled into one ANOVA with no term for plate.",
+      "consequence": "The plate-to-plate spread is added to the error term, so a reduction that is consistent within each plate is swamped and does not reach the threshold.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "Each plate is judged alone against a window that spans 100–250 mm/min, so plates that differ twofold all pass."}
+      ]
+    }
+  ],
+  "no_dependency": [1, 3, 11, 16, 22, 27]
+}

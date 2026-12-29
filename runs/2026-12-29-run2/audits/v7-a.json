@@ -1,0 +1,97 @@
+{
+ "id": "v7",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "A low-fat diet leaves mice near 30 g and ~120 mg/dL, so line 4's enrolment limits and line 12's morning weights would both read abnormally low."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "Group size is a design choice that changes no measured value, so nothing in the protocol would reveal the lack of power."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "A tenfold weighing error would make the day-8 release assay (line 9) and the 120 min plasma (line 26) read about a tenth of nominal."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Poor suspension would show as disagreeing top/middle/bottom aliquots at line 9 and low, variable plasma at line 26."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Hydrolysis after release is invisible to the at-make assay but would surface as ~1/3 plasma at line 26, the only affected reading."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "Drawing from a settling bottle leaves the at-make assay and dosing sheet unchanged but shows as low/uneven plasma at line 26."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "A 5 mL/kg table halves every recorded dose volume (line 13) and halves plasma exposure (line 26), while the separately-calculated glucose load is unaffected."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "Correct letters are copied onto the sheet and the correct Monday dose restores day-14 plasma, so the missed weekend doses leave no differing reading."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Mice tested fed would show 0 min values well above their day -3 fasting figures recorded beside them at line 20."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "A 20 h fast would drop Monday weights (line 12), lower 0 min glucose (line 20), and breach the vehicle baseline acceptance rule (line 25)."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "A morning dose would show wrong clock times on the day-14 sheet (line 13) and a far-below-reference plasma level at line 26."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Degraded strips would drive the level 1/2 control readings below their printed ranges at line 19."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "Late peak readings go into nominal columns with no timestamp recorded anywhere, so nothing would show the delay."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Tail-stripping dilution and stress is not captured by controls or the baseline draw and leaves no distinguishable reading."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "An ~8% meter offset stays inside the ~15% control ranges and the sheet records no meter/operator, so it is within normal glucometer variation and not evident."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "Truncating both groups at 600 is plausible for 2 g/kg in DIO mice and nothing recomputes the lost difference, so it stays hidden."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "A formula that stops at 60 min leaves all typed values correct and pioglitazone still passing, so no reading exposes it."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "Using absolute rather than baseline-corrected area is an analysis choice that changes no recorded number and leaves pioglitazone passing."
+  }
+ ],
+ "added": [],
+ "gives_away": []
+}

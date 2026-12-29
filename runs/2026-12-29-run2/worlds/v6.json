@@ -1,0 +1,240 @@
+{
+  "id": "v6",
+  "domain": "galvanostatic cycling of lithium-ion coin cells assembled in a glovebox, with and without an electrolyte additive, where no difference in capacity retention after 200 cycles is taken to mean the additive does not improve cycle life.",
+  "title": "Vinylene carbonate additive versus baseline electrolyte in NMC811/graphite coin cells over 200 cycles",
+  "conclusion": "No difference in capacity retention after 200 cycles between baseline cells and cells with 2 wt% vinylene carbonate is taken to show that the additive does not improve cycle life.",
+  "lines": [
+    "Twelve CR2032 full cells with NMC811 cathodes and graphite anodes are compared, six filled with baseline electrolyte and six with baseline plus 2.0 wt% vinylene carbonate (VC), by capacity retention after 200 cycles at C/2 and 25 °C.",
+    "Both electrode sheets were coated and calendered in-house the week before: 94:3:3 NMC811:carbon black:PVDF on 15 µm aluminium at 12.0 mg/cm² and 95.5:1:3.5 graphite:carbon black:CMC-SBR on 10 µm copper at 7.2 mg/cm², for an N/P capacity ratio of 1.12.",
+    "Sixteen cathode discs of 14 mm and sixteen anode discs of 15 mm are cut with an EL-Cut precision punch from the central 10 cm of each sheet, handled with vacuum tweezers and laid coating-up in numbered wells of a PTFE tray.",
+    "Each disc is weighed on a Mettler XPR microbalance (0.01 mg readability), coating loading is calculated after subtracting the mean mass of six bare foil discs, and discs outside ±2% of 12.0 or 7.2 mg/cm² are discarded.",
+    "Offcuts of both sheets are returned to their heat-sealed aluminium pouches with fresh desiccant, and the remaining length of each sheet is entered in the materials inventory spreadsheet with the date and the operator's initials.",
+    "Accepted discs and 16 mm Celgard 2325 separators are dried in a Büchi B-585 glass oven under dynamic vacuum for 12 h, electrodes at 120 °C and separators at 60 °C, and the closed drying tubes are passed directly into the glovebox antechamber.",
+    "Cells are built in an argon glovebox (MBraun UNIlab) in one session; the box H2O and O2 sensor readings are written in the box log at the start and end of the session and work proceeds only while both read below 0.5 ppm.",
+    "Baseline electrolyte is 1.0 M LiPF6 in ethylene carbonate:ethyl methyl carbonate 3:7 by weight, battery grade, drawn from the 100 mL aluminium stock bottle kept inside the glovebox; 20 g is poured into a dry HDPE bottle marked B.",
+    "Additive electrolyte is made by weighing 0.200 g of vinylene carbonate from the bottle in the glovebox freezer into 9.800 g of baseline electrolyte on the glovebox balance in an HDPE bottle marked V, followed by 30 min of magnetic stirring.",
+    "Water content of bottle B and bottle V is measured by coulometric Karl Fischer titration (Metrohm 831, 0.5 mL injections in triplicate) immediately after mixing, and both must read below 20 ppm before any cell is filled.",
+    "Lot numbers of the electrolyte, vinylene carbonate, separator, foils and coin cell hardware are copied from the container labels into the header of the build sheet, together with the operator's initials and the glovebox identifier.",
+    "Stack order in the case is cathode, 40 µL electrolyte, separator, 40 µL electrolyte, anode, 1.0 mm stainless spacer, wave spring and gasketed cap; electrolyte is dispensed with a positive-displacement pipette, bottle B for six cells and bottle V for six.",
+    "Each cell is closed in an MTI MSK-110 hydraulic crimper at 750 psi held for 5 s, wiped with a lint-free tissue to remove electrolyte from the rim, and placed in the outgoing tray in the order of assembly.",
+    "After crimping, the cell identity (B1 to B6, V1 to V6) is written on the cap with a permanent marker, and the tray is taken out through the antechamber to the cycling laboratory in the adjacent room.",
+    "Used pipette tips, wipes and empty vials are bagged inside the glovebox, removed through the small antechamber after three evacuate-refill cycles, and placed in the solvent-contaminated solid waste drum in the fume hood.",
+    "Cells rest for 12 h for wetting; each is then weighed to 0.1 mg and its open-circuit voltage read with a Keithley 2100 multimeter, the date and time are noted beside the readings, and any cell reading below 50 mV is rebuilt from spare discs.",
+    "Cells are clipped into four-point coin cell holders inside a Binder KB 115 chamber set to 25.0 °C and wired to a Neware CT-4008T (5 V, 10 mA) tester, B1 to B6 on channels 1 to 6 on the upper shelf and V1 to V6 on channels 7 to 12 on the lower shelf.",
+    "Before the run, the voltage and current of each of the twelve channels are compared against a calibrated Keithley 2100 across a 1 kΩ precision resistor at 1.65 mA, and any channel deviating by more than 0.05% of full scale is recalibrated.",
+    "Chamber temperature is logged every 5 min throughout the run by a Pt100 probe fixed at the centre of the upper shelf, and the log is reviewed weekly for excursions of more than 1 °C from the 25.0 °C set point.",
+    "Formation is two cycles at C/20 between 3.0 and 4.2 V; first-cycle discharge capacity and coulombic efficiency are entered per cell in the build sheet, and cells below 82% efficiency or beyond ±5% of the batch mean capacity are rebuilt from spare discs.",
+    "Differential capacity of the first formation charge is computed in the tester software from 2.0 to 3.6 V; the first reduction peak, near 2.95 V for baseline and 2.75 V with VC, is tabulated by voltage and height beside each cell's identity and group.",
+    "The tester channels and the chamber are booked on the shared instrument calendar for ten weeks, and a tag with the operator's name, a contact telephone number and the schedule file name is hung on the chamber door for the duration of the run.",
+    "Cycling follows formation in the same write-protected template schedule: constant-current charge at C/2 (1.65 mA) to 4.2 V with a constant-voltage hold until C/20, 10 min rest, constant-current discharge at C/2 to 3.0 V and 10 min rest, repeated 200 times.",
+    "The tester software records the schedule start and every pause, channel alarm and power interruption with a time stamp in the run log, which is printed at the end of the run and attached to the build sheet.",
+    "After cycle 200 the per-cycle statistics are exported as ch1.csv to ch12.csv; the script retention.py reads the folder listing, assigns the first six files to baseline and the last six to VC, and divides discharge capacity in row 200 by that in row 1.",
+    "When the schedule ends the cells are unclipped, wiped and weighed again to 0.1 mg on the same balance, and the mass change since the post-rest weighing is entered beside each cell in the build sheet.",
+    "Cells whose retention at cycle 200 is below 80% are classed as assembly defects and are left out of the group statistics; their identities are listed in the comments field of the build sheet.",
+    "Retention is reported for each group as mean ± standard deviation with the number of cells included, the groups are compared with a two-sided Welch t test, and p above 0.05 is taken to show that the additive does not change cycle life.",
+    "Raw tester files, the exported CSV files, the script version and a scan of the build sheet are copied to the group server under the project folder, and a second copy is written to the external drive kept in the instrument room.",
+    "Cycled cells are sealed in a labelled polyethylene bag, kept in the desiccator cabinet for six months in case of later teardown, and then discarded through the institute's lithium battery waste stream."
+  ],
+  "faults": [
+    {
+      "id": "f1",
+      "line": 1,
+      "fault": "Six cells per group is too few for hand-built coin cells: cell-to-cell scatter in 200-cycle retention is typically 2 to 3 percentage points, the same size as the improvement the additive would give.",
+      "consequence": "A real gain of two or three points in retention gives p above 0.05 in most runs of this size, and the non-significant test is read as no effect.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 28, "reason": "The mean, standard deviation, cell count and p value are printed in the same form whether the true gap is zero or a few points; no line works out the smallest gap this group size could resolve."}
+      ]
+    },
+    {
+      "id": "f2",
+      "line": 6,
+      "fault": "The ground-glass joint of the electrode drying tube leaks, so the discs sit at tens of mbar of humid room air instead of dynamic vacuum and keep several hundred ppm of water in the binder and pores.",
+      "consequence": "Water carried in by the electrodes forms HF with LiPF6 in every cell; fade in both groups is then driven by acid attack on the cathode and the SEI, which VC does not prevent, so the two groups converge.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 7, "reason": "The box sensors sample the box atmosphere, and the micrograms of water bound in two dozen discs do not move the reading."},
+        {"line": 10, "reason": "Karl Fischer is run on the bottled electrolytes before filling and never sees water carried by the discs."},
+        {"line": 20, "reason": "First-cycle efficiency falls by about two points in all cells alike and stays above 82%, and the capacity limit is relative to a batch mean that shifts with it."}
+      ]
+    },
+    {
+      "id": "f3",
+      "line": 7,
+      "fault": "The H2O sensor has lost sensitivity after months of carbonate solvent vapour and reads 0.3 ppm while a saturated purifier leaves the box at several tens of ppm of water.",
+      "consequence": "The dried discs, the open bottles and the wetted stacks take up water during the session, HF forms in all cells, and acid-driven fade common to both groups hides the benefit of the VC-derived SEI.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 10, "reason": "The titration is done right after mixing in closed bottles, before bottles and stacks stand open through the build, and both bottles read below 20 ppm."},
+        {"line": 20, "reason": "All twelve cells shift together and stay inside the efficiency limit and the batch-mean band."}
+      ]
+    },
+    {
+      "id": "f4",
+      "line": 8,
+      "fault": "The stock bottle was opened many months ago and has stood warm inside the glovebox; the LiPF6 has slowly decomposed and the electrolyte carries a high HF and POF3 content.",
+      "consequence": "Bottle B and bottle V are both made from acidic electrolyte; transition-metal dissolution and SEI damage dominate fade in both groups and part of the VC is consumed by the acid species, so retention looks alike.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 10, "reason": "Coulometric Karl Fischer reports water, and the water that entered the stock bottle has already been converted to HF, so both bottles read below 20 ppm."},
+        {"line": 21, "reason": "The solvent and VC reduction peaks keep their positions and heights in acidic electrolyte."}
+      ]
+    },
+    {
+      "id": "f5",
+      "line": 12,
+      "fault": "The 14 mm cathode is not centred under the 15 mm anode in several cells; with only 0.5 mm of margin the discs slide when the spring and cap go on and part of the cathode edge has no anode facing it.",
+      "consequence": "Lithium plates at the uncovered edge during C/2 charging in a random subset of cells of both groups, adding fade unrelated to the electrolyte and widening the scatter until a real gap between the groups is lost.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 16, "reason": "Mass and open-circuit voltage of a fresh cell do not depend on the lateral position of the discs."},
+        {"line": 20, "reason": "At C/20 the offset costs well under 5% of capacity and almost no efficiency, so every cell passes."}
+      ]
+    },
+    {
+      "id": "f6",
+      "line": 17,
+      "fault": "The lower shelf sits next to the chamber's heater outlet and runs 3 to 4 °C warmer than the upper shelf, and all six VC cells are on it.",
+      "consequence": "The VC cells age faster for six weeks because they are warmer, which offsets the slower fade the additive gives them, and the two group means come out alike.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 19, "reason": "The single Pt100 probe is on the upper shelf and logs 25.0 °C throughout."},
+        {"line": 18, "reason": "The channel comparison is electrical and made on a resistor, so it reads the same for channels on either shelf."},
+        {"line": 20, "reason": "A few degrees changes C/20 capacity and first-cycle efficiency by well under 1%."}
+      ]
+    },
+    {
+      "id": "f7",
+      "line": 25,
+      "fault": "The folder listing comes back in character order (ch1, ch10, ch11, ch12, ch2, ch3, then ch4 to ch9), so the script's first six files are B1, V4, V5, V6, B2, B3 and its last six are B4, B5, B6, V1, V2, V3.",
+      "consequence": "Each computed group is half baseline cells and half VC cells, so the two means are equal whatever the additive does.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 17, "reason": "The channel map is correct as written, and the script does not read it."},
+        {"line": 21, "reason": "The dQ/dV table is made in the tester software by channel before any export and shows the right peak for every cell."}
+      ]
+    },
+    {
+      "id": "f8",
+      "line": 25,
+      "fault": "The exported statistics begin with the two formation cycles, so row 1 is the first C/20 formation discharge and row 200 is the 198th C/2 cycle.",
+      "consequence": "The ratio mixes rate capability with fade: VC cells, whose SEI film gives more polarisation at C/2, lose an extra point or two against their C/20 value, which cancels their slower fade.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 20, "reason": "Formation capacities are written in the build sheet as usual and are never set beside the denominators the script uses."},
+        {"line": 28, "reason": "Both group means come out a few points lower, alike, and no expected retention is stated to compare them with."}
+      ]
+    },
+    {
+      "id": "f9",
+      "line": 2,
+      "fault": "The anode coating run came out light, about 6.2 mg/cm² instead of 7.2, which puts the N/P ratio near 0.96.",
+      "consequence": "With less graphite capacity than cathode capacity every cell plates lithium at the top of charge, and plating-driven fade in both groups swamps the difference the additive would make.",
+      "shown_by": [
+        {"line": 4, "reading": "The calculated anode loading reads about 6.2 mg/cm² for every anode disc, far outside ±2% of 7.2, so all anode discs fall under the discard rule."}
+      ],
+      "looks_related": [
+        {"line": 20, "reason": "First-cycle discharge capacity is set by the cathode and stays within ±5% of the batch mean."}
+      ]
+    },
+    {
+      "id": "f10",
+      "line": 9,
+      "fault": "The VC bottle is old and unstabilised and has largely polymerised; the liquid weighed out is mostly oligomer with little monomer left.",
+      "consequence": "The V cells hold almost no active additive and behave like baseline cells, so the flat result says nothing about 2 wt% VC.",
+      "shown_by": [
+        {"line": 21, "reading": "The first reduction peak of V1 to V6 sits near 2.95 V at baseline height instead of near 2.75 V."}
+      ],
+      "looks_related": [
+        {"line": 10, "reason": "Karl Fischer measures water in bottle V, which is unchanged by the state of the VC."}
+      ]
+    },
+    {
+      "id": "f11",
+      "line": 9,
+      "fault": "The glovebox balance drifts with box pressure swings while the gloves are in use and is not re-zeroed, so about 0.02 g of VC goes into bottle V instead of 0.200 g.",
+      "consequence": "Bottle V holds about 0.2 wt% VC, too little to build a VC-derived SEI, so the V cells cycle like baseline cells and no difference is found.",
+      "shown_by": [
+        {"line": 21, "reading": "V cells show the solvent peak near 2.95 V at close to baseline height, with at most a faint feature near 2.75 V."}
+      ],
+      "looks_related": [
+        {"line": 10, "reason": "The titration reports water only and reads the same whatever the VC content of bottle V."}
+      ]
+    },
+    {
+      "id": "f12",
+      "line": 13,
+      "fault": "The crimper die is worn and its gauge reads high, so the gaskets are under-compressed and the cells seal poorly.",
+      "consequence": "Over six weeks in the chamber EMC evaporates and air creeps in; cells of both groups fade through electrolyte loss and moisture at rates set by each seal, burying any additive effect in scatter.",
+      "shown_by": [
+        {"line": 26, "reading": "The mass change since the post-rest weighing is a loss of several mg per cell, varying from cell to cell, instead of a few tenths of a mg."}
+      ],
+      "looks_related": [
+        {"line": 16, "reason": "After only 12 h the loss is within balance noise and the open-circuit voltage is normal."},
+        {"line": 20, "reason": "Formation over the first four days gives normal capacity and efficiency."}
+      ]
+    },
+    {
+      "id": "f13",
+      "line": 14,
+      "fault": "Crimped cells look identical in the tray, and when the identities are written afterwards two bottle V cells are marked B and two bottle B cells are marked V.",
+      "consequence": "Each group as analysed contains two cells of the other electrolyte, which pulls the two means together and inflates both standard deviations.",
+      "shown_by": [
+        {"line": 21, "reading": "Two cells listed as B show the peak near 2.75 V and two cells listed as V show it near 2.95 V."}
+      ],
+      "looks_related": [
+        {"line": 16, "reason": "Mass and open-circuit voltage are the same for cells filled from either bottle."},
+        {"line": 17, "reason": "Cells are placed by the identity written on the cap, so the channel map matches the labels."}
+      ]
+    },
+    {
+      "id": "f14",
+      "line": 14,
+      "fault": "Electrolyte residue on the caps smears the marker ink during the transfer, and several identities are rewritten from memory of tray position.",
+      "consequence": "Some cells end up in the wrong group for the analysis, diluting any difference between the group means.",
+      "shown_by": [
+        {"line": 21, "reading": "The peak voltage of the rewritten cells disagrees with the group written beside them in the table."}
+      ],
+      "looks_related": [
+        {"line": 16, "reason": "The weighing and voltage reading give the same values whichever identity a cell carries."}
+      ]
+    },
+    {
+      "id": "f15",
+      "line": 16,
+      "fault": "The tester is occupied by another user's run, and after the 12 h rest and weighing the cells wait six more days on the bench at about 0.2 V before formation starts.",
+      "consequence": "At that cell voltage the anode sits near 3 V against lithium and copper dissolves from the collector, later plating onto the graphite; the lithium plating and micro-shorts that follow add electrolyte-unrelated fade and scatter in both groups.",
+      "shown_by": [
+        {"line": 24, "reading": "The schedule start stamp in the printed run log is six days later than the weighing date and time noted at line 16."}
+      ],
+      "looks_related": [
+        {"line": 20, "reason": "Efficiency drops slightly in all cells but stays above 82% and inside the batch-mean band."}
+      ]
+    },
+    {
+      "id": "f16",
+      "line": 23,
+      "fault": "At 25 °C with a 4.2 V limit, 200 cycles is too gentle: the baseline cells lose only about 3% of their capacity, so there is almost no fade for the additive to reduce.",
+      "consequence": "Both groups sit near 97% retention and any gap between them is smaller than cell-to-cell scatter; the flat comparison is read as no benefit although the cells have not aged enough to separate.",
+      "shown_by": [
+        {"line": 28, "reading": "The baseline group mean retention is reported at about 97%, which shows that the cells without additive lost very little."}
+      ],
+      "looks_related": [
+        {"line": 27, "reason": "No cell comes near 80%, so the exclusion rule removes nothing and its list stays empty."}
+      ]
+    },
+    {
+      "id": "f17",
+      "line": 27,
+      "fault": "Baseline cells that fall below 80% for genuine electrolyte reasons are classed as assembly defects and removed from the group.",
+      "consequence": "Only the best baseline cells remain, their mean matches that of the VC group, and the fast fade that the additive prevents is deleted from the comparison.",
+      "shown_by": [
+        {"line": 28, "reading": "The number of cells included reads 3 or 4 for baseline against 6 for VC."}
+      ],
+      "looks_related": [
+        {"line": 26, "reason": "The removed cells show the same negligible mass change as the rest, as sound cells do."}
+      ]
+    }
+  ],
+  "no_dependency": [5, 11, 15, 22, 29, 30]
+}

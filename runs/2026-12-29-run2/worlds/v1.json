@@ -1,0 +1,290 @@
+{
+  "id": "v1",
+  "domain": "western blot quantification of a target protein after siRNA knockdown of an upstream gene in a cultured human cell line, where no change in the target protein band is taken to mean the upstream gene does not regulate it",
+  "title": "siRNA knockdown of NFE2L2 and western blot of the target protein",
+  "conclusion": "The target protein band is the same in control and knockdown lanes, so the upstream gene NFE2L2 does not regulate the target protein.",
+  "lines": [
+    "A frozen vial of HeLa cells recorded as passage 14 is thawed into DMEM containing 4.5 g/L glucose, 10% fetal bovine serum and 2 mM L-glutamine, and grown in a humidified incubator at 37 C with 5% CO2.",
+    "Conditioned medium from the working stock is screened for mycoplasma by PCR every fourth passage, and the gel image, the date and the initials of the person who ran it are pasted into the culture logbook.",
+    "Cells are detached with 0.05% trypsin-EDTA, resuspended in 10 mL of medium, counted on a hemocytometer with trypan blue, and seeded at 2.5 x 10^5 viable cells per well into six-well plates in 2 mL of medium.",
+    "The plates are left overnight and inspected the next morning on an inverted phase-contrast microscope at 10x magnification, and are taken forward for transfection once the monolayer reaches about 60% confluence.",
+    "Two siRNA conditions are prepared from lyophilised stocks: a pool of three siRNAs against the upstream gene NFE2L2, and a non-targeting pool matched for GC content, each resuspended to 20 uM in nuclease-free buffer and aliquoted.",
+    "For each well, 30 pmol of siRNA is combined with 5 uL of Lipofectamine RNAiMAX in 200 uL of Opti-MEM, left to stand for 15 min at room temperature, and then added dropwise to the medium while the plate is rocked.",
+    "Three wells are transfected per condition in each experiment, and the whole experiment is repeated on three separate days from separate thaws, so that each condition contributes three biological replicates.",
+    "The transfection start time, the plate layout and the lot numbers of the RNAiMAX, the Opti-MEM and both siRNA pools are written on the plate lid and copied into the bench book at the end of the working day.",
+    "A parallel well on each plate receives a fluorescently labelled non-targeting siRNA at the same concentration, and is imaged 24 h later on an epifluorescence microscope to record the fraction of cells carrying signal.",
+    "The transfected cells are returned to the incubator for 48 h and the medium is not changed during that window; harvest begins exactly 48 h after the complexes were added to the first well of the plate.",
+    "The incubator temperature and CO2 reading are logged twice daily from the front panel, and the -80 C freezer alarm trace is printed and signed every Friday and filed in the equipment folder on the shelf.",
+    "At harvest the plates are placed on ice, the medium is aspirated with a glass Pasteur pipette, and each well is washed twice with 2 mL of ice-cold phosphate-buffered saline, tilting to remove the last wash.",
+    "Cells are lysed in 120 uL per well of RIPA buffer with freshly added protease inhibitor cocktail, scraped into tubes, held on ice for 20 min, and cleared at 14,000 g for 10 min at 4 C, keeping the supernatant.",
+    "Protein concentration in each cleared lysate is measured in duplicate by BCA assay against a bovine serum albumin standard curve read at 562 nm on a plate reader, and the fit of the curve is recorded.",
+    "Lysates are diluted to 2 mg/mL in RIPA buffer, mixed with 4x Laemmli sample buffer containing 10% 2-mercaptoethanol, and heated for 5 min at 95 C on a dry block before being spun down briefly.",
+    "Twenty micrograms of total protein per lane is loaded onto a 4-12% Bis-Tris gel, with a prestained molecular weight ladder in lane one and each control and knockdown pair side by side, and run at 150 V for 70 min.",
+    "A two-fold dilution series of one control lysate, from 20 ug down to 2.5 ug, is loaded in the remaining lanes of every gel so that signal can later be plotted against the amount of protein loaded.",
+    "Proteins are transferred onto a 0.45 um nitrocellulose membrane in a wet tank at 100 V for 60 min at 4 C in Towbin buffer with 20% methanol, with the stack rolled flat before the cassette is closed.",
+    "The membrane is stained with Ponceau S for 5 min, rinsed in water, imaged on a flatbed scanner, destained in TBS-T, and then blocked for 1 h at room temperature in 5% non-fat dry milk made up in TBS-T.",
+    "The membrane is cut horizontally just above the 50 kDa marker so that the upper piece can be probed for the 100 kDa upstream gene product and the lower piece for the 31 kDa target protein and for actin.",
+    "The lower piece is incubated overnight at 4 C with a mouse monoclonal antibody against the target protein at 1:1000 in 5% milk in TBS-T, and the upper piece with a rabbit antibody against NFE2L2 at 1:500.",
+    "A frozen aliquot of lysate from cells treated for 24 h with 5 uM sulforaphane, which strongly raises the target protein, is thawed and loaded in one lane of every gel as a control for the target antibody.",
+    "Membranes are washed three times for 5 min in TBS-T, incubated for 1 h at room temperature with the matched HRP-conjugated secondary antibody at 1:5000 in 5% milk, and then washed four more times in TBS-T.",
+    "Signal is developed with a standard sensitivity ECL substrate and captured on a cooled CCD imager as a series of exposures from 5 s to 120 s, with the software's saturated pixel warning switched on.",
+    "After the target protein has been imaged the lower piece is stripped for 15 min in mild stripping buffer, re-blocked in milk, and reprobed with an anti-beta-actin antibody at 1:5000 as the loading control.",
+    "Gel tanks, combs and transfer cassettes are rinsed in deionised water after every run and left to dry inverted on the bench, and the air-displacement pipettes are serviced and calibrated once a year.",
+    "Raw images are exported as 16-bit TIFF files and as PNG copies, filed by date in the group's shared drive, and the bench book page number for the experiment is written on every printed copy of a blot.",
+    "Band intensities are quantified in Fiji by drawing a rectangle of fixed size around each band and subtracting a local background measured from an empty region of the same lane just above the band.",
+    "For each lane the target protein signal is divided by the beta-actin signal from that same lane, and the knockdown lanes are expressed as a fraction of the mean of the control lanes on that membrane.",
+    "The three replicate ratios are compared between conditions with an unpaired two-tailed t-test in Prism, with p below 0.05 taken as a difference, and knockdown efficiency is reported from the NFE2L2 band."
+  ],
+  "faults": [
+    {
+      "id": "f1",
+      "line": 1,
+      "fault": "The vial taken from the box is from a much later working stock than the label says, after many months of continuous passage, and the population has drifted so that the pathway downstream of the upstream gene is no longer responsive.",
+      "consequence": "The target protein is no longer under the control of the upstream gene in these particular cells, so losing the upstream gene changes nothing and the flat result is read as evidence about the gene rather than about a drifted stock.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 4, "reason": "Drifted high-passage cells attach and grow normally, so the monolayer reaches the expected 60% confluence on schedule."},
+        {"line": 14, "reason": "Protein yield per well is in the usual range, since the drift changes regulation rather than the amount of total protein recovered."},
+        {"line": 30, "reason": "Knockdown efficiency is read from the upstream gene band and is normal, because the siRNA still works in these cells."}
+      ]
+    },
+    {
+      "id": "f2",
+      "line": 3,
+      "fault": "The cell suspension is left to stand while tubes are labelled and is not mixed again before the hemocytometer sample is drawn, so the count is taken from a settled, dilute upper layer and each well receives roughly three times the intended number of cells.",
+      "consequence": "The wells are dense and contact-inhibited at the time of transfection, siRNA uptake per cell is low, the upstream gene is only weakly depleted, and the target protein hardly moves.",
+      "shown_by": [
+        {"line": 4, "reading": "The monolayer at the morning inspection is close to confluent rather than the stated 60%, with cells packed and few gaps at 10x."},
+        {"line": 14, "reading": "BCA values are far above the usual yield for a 120 uL lysis of one well, since three times as many cells were lysed."}
+      ],
+      "looks_related": [
+        {"line": 9, "reason": "The labelled siRNA well on the same plate is read only as the fraction of cells carrying signal, and a dense well can still show signal in most cells even when the dose per cell is low."}
+      ]
+    },
+    {
+      "id": "f3",
+      "line": 5,
+      "fault": "The targeting pool is resuspended in ten times the intended volume of nuclease-free buffer because the vial's stated nmol amount is misread, giving a 2 uM stock that is treated as 20 uM.",
+      "consequence": "Each well receives about 3 pmol instead of 30 pmol of targeting siRNA, the upstream gene is barely knocked down, and the unchanged target protein is read as absence of regulation.",
+      "shown_by": [
+        {"line": 30, "reading": "The reported knockdown efficiency is poor, with the upstream gene band in knockdown lanes close to the control lanes instead of strongly reduced."}
+      ],
+      "looks_related": [
+        {"line": 9, "reason": "The labelled siRNA well is a separate well made up from its own stock, so the fraction of cells carrying signal is unaffected by the dilution error in the targeting tube."}
+      ]
+    },
+    {
+      "id": "f4",
+      "line": 5,
+      "fault": "Two tubes are resuspended and aliquoted side by side and the aliquot rack labelled as the targeting pool is filled from the non-targeting pool, so both conditions in every experiment receive non-targeting siRNA.",
+      "consequence": "There is no knockdown arm at all, so the two sets of lanes are replicates of the same condition and the target protein is necessarily unchanged.",
+      "shown_by": [
+        {"line": 30, "reading": "Knockdown efficiency comes out at essentially 100% of control, with the upstream gene band the same height in both sets of lanes."}
+      ],
+      "looks_related": [
+        {"line": 9, "reason": "Both pools are chemically equivalent and the labelled control siRNA is a third reagent, so uptake imaging looks exactly as expected."},
+        {"line": 14, "reason": "Lysates from the two sets of wells give normal and closely matched protein concentrations, which is what a working experiment would also give."}
+      ]
+    },
+    {
+      "id": "f5",
+      "line": 6,
+      "fault": "The complexes are made up and then left on the bench for about two hours while a meeting runs over, and are mixed by hard pipetting before addition, so the lipoplexes aggregate and little siRNA reaches the cells in any well of the plate.",
+      "consequence": "Delivery fails across the plate, the upstream gene is not meaningfully depleted, and the flat target protein signal reflects a failed transfection rather than a true absence of regulation.",
+      "shown_by": [
+        {"line": 9, "reading": "The labelled siRNA well, whose complexes were made in the same session, shows signal in only a small minority of cells instead of the usual large majority."},
+        {"line": 30, "reading": "Knockdown efficiency is close to nil, with the upstream gene band essentially unchanged in the knockdown lanes."}
+      ],
+      "looks_related": [
+        {"line": 4, "reason": "The confluence check happens before the complexes are made, so it cannot reflect anything about how they were handled."}
+      ]
+    },
+    {
+      "id": "f6",
+      "line": 7,
+      "fault": "Three biological replicates are run, but the lane-to-lane and day-to-day spread of this blot readout is wide enough that three pairs give only a small chance of reaching p below 0.05 for the size of change the pathway would actually produce.",
+      "consequence": "A real reduction of a third or more in the target protein is reported as no difference because the design was never able to resolve it, and the negative is read as biology.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 29, "reason": "Per-lane ratios are computed exactly as written; the number of replicates does not change any individual ratio."},
+        {"line": 30, "reason": "The t-test runs normally and returns a p-value above the threshold, which looks like an ordinary clean negative result."},
+        {"line": 17, "reason": "The dilution series reports the linearity of the signal on one membrane and says nothing about how many replicates were collected."}
+      ]
+    },
+    {
+      "id": "f7",
+      "line": 10,
+      "fault": "The 48 h window is too short for this particular target, whose protein half-life is several days, so even complete loss of its message leaves the pre-existing protein pool largely intact at harvest.",
+      "consequence": "The band is unchanged at the one time point examined although the gene is in fact regulated, and the conclusion generalises a timing limitation into an absence of regulation.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 30, "reason": "Knockdown of the upstream gene is confirmed as usual, because the upstream protein turns over quickly, and that reading says nothing about the target's own turnover."},
+        {"line": 9, "reason": "Uptake at 24 h is as high as ever, since delivery is unrelated to how fast the target protein is replaced."},
+        {"line": 22, "reason": "The sulforaphane control lane reports that the antibody can see an increase in the target, which does not bear on how long a decrease would take."}
+      ]
+    },
+    {
+      "id": "f8",
+      "line": 10,
+      "fault": "Because the medium is not changed, the wells spend the last part of the 48 h in exhausted medium at high density, which by itself drives the stress pathway that controls the target to near its maximum in both conditions.",
+      "consequence": "The target protein sits at a ceiling set by the culture conditions in control and knockdown wells alike, so the contribution of the upstream gene cannot appear as a difference between them.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 4, "reason": "The confluence check is made the morning before transfection, two days before the medium becomes exhausted."},
+        {"line": 14, "reason": "Protein per well is normal or slightly high in both conditions, as it would be in any dense, healthy plate."}
+      ]
+    },
+    {
+      "id": "f9",
+      "line": 12,
+      "fault": "The knockdown wells are washed last and are squirted directly onto the monolayer rather than down the wall, and a visible part of the loosely attached cells is lifted and sucked off with the second wash.",
+      "consequence": "The cells lost are the most affected ones, so the lysate is enriched for the cells in which knockdown took least effect, which pulls the knockdown measurement back toward the control value.",
+      "shown_by": [
+        {"line": 14, "reading": "The knockdown lysates return clearly lower protein concentrations than their paired control lysates from the same plate."}
+      ],
+      "looks_related": [
+        {"line": 29, "reason": "Dividing by actin from the same lane corrects for how much lysate was loaded, so the ratio looks ordinary even though the surviving cell population is skewed."},
+        {"line": 19, "reason": "Loading is equalised at 20 ug before the gel, so the Ponceau image shows comparable total protein in both lanes of a pair."}
+      ]
+    },
+    {
+      "id": "f10",
+      "line": 13,
+      "fault": "A substantial part of the target protein in these cells is in a detergent-resistant, chromatin-associated fraction that sediments in the 14,000 g spin, and the pellet is discarded without being resuspended or counted.",
+      "consequence": "The blot measures only the soluble pool, which is not where the regulated change sits, so a real change in the regulated fraction never reaches the gel and the result looks flat.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 14, "reason": "The BCA reads only the supernatant and returns a normal concentration for it, with nothing to indicate what stayed in the pellet."},
+        {"line": 19, "reason": "The Ponceau image of the soluble fraction looks like a normal lysate pattern, since whole bands are not missing, only part of one protein's pool."},
+        {"line": 22, "reason": "The positive control aliquot was prepared the same way and still shows strong induction in its soluble pool, so the antibody looks fine."}
+      ]
+    },
+    {
+      "id": "f11",
+      "line": 15,
+      "fault": "The dry block is used before it has reached temperature, or at a 55 C setting left over from another protocol, so the samples are heated well below 95 C and are incompletely denatured.",
+      "consequence": "Part of the target protein stays in SDS-resistant complexes that do not enter the gel properly, so the resolved band is faint and erratic between lanes and a real difference is lost in the scatter.",
+      "shown_by": [
+        {"line": 19, "reading": "The Ponceau image shows material held at the top of the lanes and in the well region, with the resolved banding pattern weaker than usual."},
+        {"line": 24, "reading": "Even the longest exposures give a faint target band sitting under a high molecular weight smear rather than the usual sharp band."}
+      ],
+      "looks_related": [
+        {"line": 14, "reason": "The BCA is run on the lysate before sample buffer is added, so its values are unaffected by how the samples were later heated."}
+      ]
+    },
+    {
+      "id": "f12",
+      "line": 16,
+      "fault": "In one of the three experiments the two tubes of a pair are picked up in the wrong order at the gel, so that replicate's control sample is loaded in the lane recorded as knockdown and the knockdown sample in the lane recorded as control.",
+      "consequence": "That replicate's ratio is inverted and cancels the consistent reduction seen in the other two, so the averaged result sits near unity and the test returns no difference.",
+      "shown_by": [
+        {"line": 30, "reading": "For that replicate, knockdown efficiency comes out above one, with the upstream gene band lower in the lane recorded as the control."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "Both lanes of the pair carry 20 ug of lysate, so the Ponceau image shows a matched pair whichever way round they were loaded."},
+        {"line": 25, "reason": "Actin is present at a normal level in both lanes, since the swap exchanges two equally loaded samples."}
+      ]
+    },
+    {
+      "id": "f13",
+      "line": 18,
+      "fault": "An air pocket is trapped between gel and membrane over the middle of the stack when the cassette is closed, so protein from the lanes under it is not transferred.",
+      "consequence": "Lanes in the affected band of the membrane give little or no signal for either condition, and those near-zero values enter the comparison and flatten any real difference.",
+      "shown_by": [
+        {"line": 19, "reading": "The Ponceau image shows a pale, band-free patch across the affected lanes while the outer lanes stain normally."},
+        {"line": 24, "reading": "The affected lanes show almost no target signal at any exposure in the series, including the longest."},
+        {"line": 25, "reading": "The actin reprobe is also blank or very weak in exactly those lanes, which a loading problem alone would not produce."}
+      ],
+      "looks_related": [
+        {"line": 14, "reason": "The protein assay is done on the lysate well before the sandwich is assembled, so its numbers are normal."}
+      ]
+    },
+    {
+      "id": "f14",
+      "line": 20,
+      "fault": "The cut is made freehand against a ladder whose lanes have run slightly skewed, and it crosses the 31 kDa region, so the target band is split between the two pieces along part of the membrane's width.",
+      "consequence": "Only part of each target band is left on the piece that is probed, and the fraction lost varies across lanes, so the measured signal is both low and noisy and a real reduction cannot be distinguished.",
+      "shown_by": [
+        {"line": 22, "reading": "The sulforaphane control lane, which should give a strong band, is also truncated and weak instead of saturating easily."},
+        {"line": 24, "reading": "The target band appears clipped against the cut edge of the membrane at every exposure, with its height differing from lane to lane."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The Ponceau image is taken before the membrane is cut, so it shows an intact, normal transfer."},
+        {"line": 25, "reason": "Actin lies above the cut region and reprobes normally, so the loading control gives clean bands."}
+      ]
+    },
+    {
+      "id": "f15",
+      "line": 21,
+      "fault": "The monoclonal used against the target also recognises an unrelated protein of nearly the same apparent mass that is abundant in these cells and is not controlled by the upstream gene, and the two co-migrate as one band.",
+      "consequence": "The measured band is a sum dominated by the unregulated protein, so a large fall in the target appears as a small change within the noise and is read as no change at all.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 22, "reason": "The sulforaphane lane still shows a clear rise, because strong induction of the regulated component is visible even on top of the constant one."},
+        {"line": 24, "reason": "A single clean band of the expected size is seen at every exposure, since the two proteins are not resolved from each other."},
+        {"line": 17, "reason": "The dilution series is still proportional to loaded protein, as both components dilute together."}
+      ]
+    },
+    {
+      "id": "f16",
+      "line": 24,
+      "fault": "The short exposures are discarded as too faint and only the 120 s image is kept and used, in which the target bands are at the top of the detector's range, and the saturation warning is dismissed as applying to the control lane only.",
+      "consequence": "Saturated bands cannot report a decrease, so lanes that truly differ record almost the same value and the comparison is flat by construction.",
+      "shown_by": [
+        {"line": 28, "reading": "Quantifying the dilution series lanes on that same image gives nearly equal values from 20 ug down to 5 ug instead of roughly halving at each step."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The Ponceau image is a separate scan of total protein and is unaffected by how the chemiluminescent exposure was chosen."},
+        {"line": 25, "reason": "The actin reprobe is imaged in its own exposure series and can look perfectly well exposed."}
+      ]
+    },
+    {
+      "id": "f17",
+      "line": 25,
+      "fault": "Beta-actin is used as the loading control although in these cells the knockdown slows proliferation and raises actin per microgram of total protein, so the denominator is systematically larger in the knockdown lanes.",
+      "consequence": "Dividing by actin scales the knockdown lanes up and cancels a genuine fall in the target protein, turning a real effect into equal normalised values.",
+      "shown_by": [
+        {"line": 19, "reading": "The Ponceau image shows matched total protein across the paired lanes while the actin bands are visibly stronger in the knockdown lanes, a mismatch between the two loading measures."}
+      ],
+      "looks_related": [
+        {"line": 14, "reason": "The BCA was used to equalise total protein and reports the pair as matched, which is exactly what it should report."},
+        {"line": 22, "reason": "The positive control lane reports on the antibody against the target and carries no information about the behaviour of actin."}
+      ]
+    },
+    {
+      "id": "f18",
+      "line": 28,
+      "fault": "The fixed rectangle is placed by eye, and on the fainter bands it is centred slightly off the band while the background region above it clips the edge of the band, so faint bands are read high and bright bands are read low.",
+      "consequence": "The measurement is pulled toward a common value, so lanes that genuinely differ are recorded as nearly equal and the difference is quantified away.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 17, "reason": "The dilution series bands are all well centred and easy to box, so the series still looks acceptably proportional."},
+        {"line": 24, "reason": "The stored image itself is untouched, so the exposure series and the saturation warning show nothing unusual."},
+        {"line": 27, "reason": "The archived TIFF and PNG files are correctly exported and filed; the error is in where the boxes were drawn, not in the images."}
+      ]
+    },
+    {
+      "id": "f19",
+      "line": 29,
+      "fault": "The mean of the control lanes used as the denominator is taken over all control lanes on the membrane including one whose band is weak for an unrelated reason, which lowers the denominator.",
+      "consequence": "Every knockdown lane on that membrane is divided by too small a control mean, so ratios are pushed up toward one and a genuine reduction disappears.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "Actin is read lane by lane and is normal in the weak lane, so nothing in the loading control flags it."},
+        {"line": 30, "reason": "The t-test is applied to the ratios as supplied and returns an ordinary p-value with no sign of how the denominator was formed."}
+      ]
+    },
+    {
+      "id": "f20",
+      "line": 30,
+      "fault": "The replicates are paired by day, since each day's control and knockdown lanes share a plate, a gel and a membrane, but an unpaired test is used and the large between-day differences in transfer and exposure are treated as within-group noise.",
+      "consequence": "A reduction that is consistent within every day is swamped by between-day spread, the test returns p above the threshold, and the absence of significance is read as absence of effect.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 29, "reason": "Per-membrane ratios are computed and recorded in the same way whichever test is applied to them afterwards."},
+        {"line": 17, "reason": "The dilution series reports linearity on each membrane and is unaffected by the choice of statistical test."}
+      ]
+    }
+  ],
+  "no_dependency": [2, 8, 11, 26, 27]
+}

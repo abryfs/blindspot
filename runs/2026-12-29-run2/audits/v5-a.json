@@ -1,0 +1,107 @@
+{
+ "id": "v5",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "A ~1-day developmental delay would plausibly raise the swim-bladder reject count at line 7 and push vehicle dark-phase activity below the line 24 window, and the recording-time probe at 19 would be unaffected."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "A threefold underdose is directly registered by the LC-MS/MS table at line 21 against the independent reference curve, and nothing at the pipetting step measures strength."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "A fourfold loss of active compound in the aliquot shows at line 21 as roughly a quarter of nominal in both vial and well samples."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "A no-compound top vial produces a missing peak at line 21 for the prep sample and columns 9-10 medium while other conditions read near nominal."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Precipitation leaves the centrifuged supernatants of the two top vials far below nominal and close to each other in the line 21 table."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "Catching-order sorting records no per-larva baseline, the removal table is unchanged, and the wide 100-250 window and PTZ ratio still pass, so nothing would reveal it."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "A single-point probe cannot show a cross-plate gradient and the light and acceptance checks are blind to it, so the empty list is right."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "Re-using the wrong lanes leaves the vial samples at nominal but the pooled column medium for 7-8 and 9-10 reads a third of nominal at line 21."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Plastic adsorption during the hour shows as near-nominal prep vial samples but depleted post-recording well medium at line 21 across all dosed conditions."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "Water concentration stays at nominal and PTZ acts fast, so no readout reflects low internal tissue levels; empty is correct."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "A stopped pump makes the line 19 trace fall toward 22-23 \u00b0C and drives vehicle activity below the line 24 window."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Scrambled condition labels make the EthoVision-based PTZ/vehicle acceptance at line 24 fail with a ratio near 1, while column-based medium sampling stays correct."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "A round-well template over square wells drives most wells above the 5% subject-not-found threshold reported at line 17."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "With the light stuck on, the line 24 per-minute vehicle plot shows no dark-phase rise and the dark-window average falls far below 100 mm/min."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "Phase totals offset in the summed single endpoint and the per-minute plots are drawn only for vehicle and PTZ, so no readout would differ; empty is right."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "A pattern change at constant path length is invisible to the only exported measure and to detection quality at line 17, so nothing shows it."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Post-export text-order paste scrambling leaves the EthoVision-based acceptance plots and per-plate group sizes intact, so no reading elsewhere would change."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "Insufficient power to detect a 15-20% effect leaves all recorded readings normal and only shows as a non-significant ANOVA, so empty is correct."
+  },
+  {
+   "fault": "f19",
+   "agree": true,
+   "reason": "Pooling plates with no plate term inflates error but each plate still passes its own wide window, so no monitored reading differs."
+  }
+ ],
+ "added": [],
+ "gives_away": [
+  {
+   "line": 23,
+   "reason": "The phrases 'light and dark phases together' and 'as the single endpoint' spell out the exact mechanisms of f15 (offsetting phases summed) and f16 (only one measure exported)."
+  }
+ ]
+}

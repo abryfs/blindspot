@@ -1,0 +1,135 @@
+{
+ "id": "v3",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "No line tests cell identity or target presence; the counts, scatter gate, interferon-gamma fold and stained-over-isotype ratio would all look ordinary for another human suspension line."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "No line tests for mycoplasma; a raised baseline only enlarges the stained-over-isotype ratio, and no reference value for a clean culture is recorded."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Nothing measures the compound's concentration or activity and there is no positive control for the compound, so a weak stock gives the same readings on every line."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Line 12 would record about 2.5 to 3 x 10^6 live cells/mL in every tube against an expected value below 1 x 10^6 from the 5 x 10^5 seeding; yellow, thick wells at line 11 are a weaker supporting cue because that observation is not recorded."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "The fixed row and handling order leaves no reading that separates position or order effects on the cells from the treatment, and the beads at line 21 track only the instrument."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "Vehicle in row B gives ordinary counts, gates and medians, and the plate map records the plan, not what was pipetted."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "A single 1 \u00b5M dose with no measure of exposure or target engagement leaves every reading the same whether or not the dose is high enough."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "With interferon-gamma in rows A to C, the vehicle medians at line 24 would sit at the interferon level, many-fold above the stained untreated tube, and the 3-fold rule at line 25 would fail at about 1-fold."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Only one time point is sampled, and the interferon-gamma control speaks only to that cytokine's kinetics, so a transient or delayed effect leaves no trace."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "No line measures the compound in the medium during or after incubation, so its loss changes no reading."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "For the retained cells to hide the effect they must be a large fraction of row B, so the three compound tubes would count clearly below vehicle at line 12, although a reader might first take that for growth inhibition."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "For any effect large enough to be detected with three wells, the exported medians at line 24 would show one tube in each triplicate sitting at the other group's level; this would be less clear for a marginal effect."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "The compound-free interval is the same in every tube, and the interferon-gamma induction survives it, so no control or record differs."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Without Fc block the isotype tube would read many-fold above the unstained tube at line 24, and if Fc binding dominates as stated the stained tube would miss the 5-fold rule at line 25."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "A dead conjugate leaves the stained untreated tube on top of the unstained one when voltages are set at line 19, puts the stained medians at isotype level at line 24, and fails both fold rules at line 25."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "A PE conjugate to an abundant, interferon-inducible marker passes both fold rules and the voltage set-up, and no line records the identity of the vial pipetted."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "A laser drift large enough to offset a detectable difference between tubes read in sequence would also separate the bead medians before and after the run by more than 10%, failing line 25."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "A voltage change left in place means the closing bead run is read at the new gain, so peak 5 at line 21 moves and the 10% agreement rule at line 25 fails."
+  },
+  {
+   "fault": "f19",
+   "agree": true,
+   "reason": "Responders falling outside the copied scatter gate would lower the cell-gate percentage for the compound tubes relative to vehicle in the export at line 24."
+  },
+  {
+   "fault": "f20",
+   "agree": true,
+   "reason": "Only surface staining on intact cells is measured, so changes in transcript, total protein or the intracellular pool leave every recorded value unchanged."
+  },
+  {
+   "fault": "f21",
+   "agree": true,
+   "reason": "No line states a power calculation, a minimum detectable effect or a repeat experiment, and the acceptance rule only shows that a 3-fold change is visible."
+  }
+ ],
+ "added": [
+  {
+   "line": 8,
+   "fault": "The untreated wells of row D are the only source of the unstained and isotype tubes, so background is never measured on compound-treated cells; TK-0417 itself fluoresces in the 561 nm 586/15 channel, or raises cell autofluorescence or non-specific antibody binding, and so adds PE-channel signal to the row B tubes while specific CD274 staining falls.",
+   "reason": "The unstained and isotype medians come from untreated cells and are unchanged, both fold rules and the bead agreement pass, and the counts and gate percentages are ordinary, so the flat row B medians look like no effect."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 6,
+   "reason": "The closing clause 'tubes were later handled in plate order' goes beyond a plate map and points at the confound between treatment and position or order."
+  },
+  {
+   "line": 3,
+   "reason": "'For up to six months before use' draws mild attention to stock age and breakdown as a weak point."
+  },
+  {
+   "line": 1,
+   "reason": "'Departmental ... vial labelled passage 6' mildly signals that the cells' provenance rests on a label alone."
+  },
+  {
+   "line": 21,
+   "reason": "'Without touching the settings' mildly signals that the bead runs are what would expose a change in settings or drift."
+  }
+ ]
+}

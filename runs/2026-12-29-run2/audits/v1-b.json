@@ -1,0 +1,135 @@
+{
+ "id": "v1",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "Nothing reads out pathway responsiveness in the cells actually used: the sulforaphane lysate is a pre-made frozen aliquot, and growth, protein yield and NFE2L2 knockdown would all look normal."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "Three times the cell number would be plainly over the stated 60% confluence at the line 4 inspection and would also weaken the NFE2L2 knockdown at line 30; the BCA reading at line 14 is less convincing because both conditions would be confluent by harvest."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "If a tenfold under-dose really leaves NFE2L2 barely depleted, the NFE2L2 band used for knockdown efficiency at line 30 shows it directly, though about 1.4 nM siRNA with RNAiMAX often still knocks down well."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "With non-targeting siRNA in both arms, the NFE2L2 band on the upper membrane piece is identical in both sets of lanes, so line 30 reports no knockdown."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "Failed delivery leaves the NFE2L2 band undiminished at line 30 whatever happens in the labelled well, and line 9 also shows it if that well's complexes sat through the same delay."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "No line sets a detectable effect size, a power calculation or a confidence interval, so an underpowered three-replicate design returns an ordinary p above 0.05 with nothing reading differently."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "There is a single 48 h harvest and no measure of target turnover, and the sulforaphane lane only shows that an increase is detectable, so a long half-life changes no reading."
+  },
+  {
+   "fault": "f8",
+   "agree": false,
+   "reason": "If exhausted medium drove the target to near maximum in every experimental lane, those lanes would be about as strong as the sulforaphane-induced lane at line 22 instead of well below it, and the unusually strong bands would also show in the exposure series at line 24."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Visible, repeated loss of cells from the knockdown wells would give consistently lower BCA values than the paired controls at line 14 and a weaker apparent knockdown at line 30, though low yield alone could equally be put down to siRNA toxicity."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "The pellet is discarded and never assayed, and the BCA, Ponceau and positive-control lane all report only the soluble fraction, so nothing differs."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "If under-heating really left the target in complexes, faint and erratic target bands across the samples, positive-control and dilution lanes would be noticed at line 24; the Ponceau reading at line 19 is not credible, and the smear above 50 kDa would not be on the lower piece at all."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "The swapped pair shows the NFE2L2 band low in the lane recorded as control and high in the lane recorded as knockdown, which is obvious when efficiency is read at line 30."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "A trapped air pocket leaves a blank patch on the Ponceau scan at line 19 and matching blank target and actin signal in the same lanes."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Target bands clipped against the cut edge are visible on the image at line 24; the file's claim that actin reprobes normally is wrong, since 42 kDa actin would sit on the upper piece in the affected lanes and be missing at line 25, which also shows the fault."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "There is no specificity control for the target antibody, such as a target knockdown or knockout lane, and a co-migrating unregulated protein still gives one clean band, a sulforaphane rise and a proportional dilution series."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "On a saturated 120 s image the top of the dilution series plateaus instead of halving, so the signal-versus-load plot from lines 17 and 28 bends over visibly, and the sulforaphane lane would be blown out as well."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "The Ponceau scan itself reads the same as in a clean run, but actin consistently stronger in every knockdown lane despite matched Ponceau and BCA loading is a mismatch a careful person would see when the line 29 denominators are compared with line 19; this is only weakly persuasive because the protocol never tells anyone to make that comparison."
+  },
+  {
+   "fault": "f18",
+   "agree": false,
+   "reason": "A box-placement bias strong enough to pull genuinely different lanes to a common value would also compress the eightfold dilution series, whose 2.5 ug lanes are the faintest bands on the membrane, so the plot at line 17 would be visibly non-proportional; the claim that those bands are all well centred is special pleading."
+  },
+  {
+   "fault": "f19",
+   "agree": false,
+   "reason": "The fault needs one control lane with a markedly weak target band and normal actin, and that outlier is plainly visible among only three control lanes on the image at line 24 and in the per-lane values from line 28."
+  },
+  {
+   "fault": "f20",
+   "agree": true,
+   "reason": "No reading reveals the choice of test, so the empty list stands; however, line 29 already normalises each membrane to its own control mean, which removes the between-day spread the fault depends on, so the fault itself is doubtful."
+  }
+ ],
+ "added": [
+  {
+   "line": 5,
+   "fault": "One siRNA in the single NFE2L2 pool has a seed-mediated off-target effect on a repressor of the target (or the non-targeting pool itself lowers the target), so the target is pushed up in the knockdown arm (or down in the control arm) by about as much as loss of NFE2L2 lowers it.",
+   "reason": "There is only one targeting pool, no second independent siRNA, no rescue and no mock-transfected or untransfected lane, so NFE2L2 knockdown at line 30 looks normal and every other reading is unchanged."
+  },
+  {
+   "line": 2,
+   "fault": "The mycoplasma PCR, run only every fourth passage on conditioned medium, returns a false negative or misses an infection acquired between screens, and the infected culture has altered stress signalling that uncouples the target from NFE2L2.",
+   "reason": "The line is listed as no-dependency but is a real check; infected cells grow, transfect and knock down NFE2L2 acceptably, the positive-control lysate is a pre-made aliquot, and the logbook shows a clean gel, so nothing else differs."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 1,
+   "reason": "The phrase 'recorded as passage 14' draws attention to a possible gap between the label and the true identity or passage of the vial, which is fault f1."
+  },
+  {
+   "line": 10,
+   "reason": "Stating that 'the medium is not changed during that window' and stressing 'exactly 48 h' points straight at the medium-exhaustion and timing faults on this line."
+  },
+  {
+   "line": 22,
+   "reason": "Saying the sulforaphane lysate 'strongly raises the target protein' and is 'a control for the target antibody' spells out that the control tests only an increase and only the antibody, cueing f7, f10 and f15."
+  },
+  {
+   "line": 24,
+   "reason": "Mentioning that the 'saturated pixel warning' is switched on, alongside an exposure series, signals that saturation is the issue at this step."
+  }
+ ]
+}

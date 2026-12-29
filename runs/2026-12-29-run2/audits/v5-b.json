@@ -1,0 +1,130 @@
+{
+ "id": "v5",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "A day's developmental delay leaves many larvae without an inflated swim bladder, so the reject count at line 7 would be visibly high; the line 24 reading is less certain because picking selects the more advanced larvae, but line 7 is enough."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "The line 21 curve comes from another supplier's standard and does not depend on the mis-weighed stock, so every vial and well sample would read about a third of nominal in the table."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Loss of dissolved compound in the aliquot carries into all four vials, and the at-preparation samples at line 21 would read about a quarter of nominal."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "The 45 \u00b5M vial sample and the pooled medium from columns 9\u201310 would show no compound peak at line 21 while the other three read near nominal, which points to this vial specifically."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "The 16,000 g spin in line 20 pellets the precipitate, so the 15 and 45 \u00b5M supernatants would read alike and far below nominal at line 21."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "No line records baseline activity before dosing or how larvae were allocated, and the bias leaves the vehicle window, the PTZ ratio, the inspection counts and the LC-MS values all unchanged."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "The single thermocouple reports one point under the plate and the layout is identical on every plate, so no reading separates a 1 \u00b0C left-to-right gradient from dose."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "Pooled post-recording medium is sampled by condition, so columns 7\u20138 and 9\u201310 would read about a third of nominal at line 21 while the vial samples read at nominal, which locates the error at dosing."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "Vial samples near nominal against well medium at about a fifth of nominal is a clear difference in the line 21 table and points to loss after the glass vial."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "Nothing in the protocol measures compound in tissue; the medium reads at nominal and the fast-acting PTZ control passes regardless, so no reading changes."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "The probe sits in the very water layer that stops circulating, so the printed trace at line 19 would fall toward room temperature, and the vehicle dark-phase average would probably also drop below the window."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "With labels running along rows, the wells labelled PTZ and vehicle are the same blend of conditions, so the line 24 ratio would be near 1 and the 1.5-fold limit would fail."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "Larvae outside the arenas or below threshold raise the subject-not-found percentage above 5% in many wells and the replays at line 17 would show it; the protocol text never says the wells are square, but the reading still follows."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "The per-minute vehicle plot at line 24 would lack the dark-phase rises and the vehicle average over the nominal dark phases would fall well below 100 mm/min."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "Only the 60 min total is exported and per-minute plots are drawn only for vehicle and PTZ wells, so opposite changes by phase in treated wells appear in no reading."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "No bout, wall-preference or latency measure is exported or plotted for treated wells, and detection quality at line 17 does not depend on swimming pattern."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "The mix-up happens after the EthoVision acceptance plots and leaves 16 values per block, so no other line changes; the described mixing only works if the export is sorted by column and then row, which the fault text does not make clear."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "The protocol has no power calculation or sensitivity control for small effects, and the PTZ control only shows that large changes are detectable, so nothing reveals the shortfall."
+  },
+  {
+   "fault": "f19",
+   "agree": false,
+   "reason": "Line 24 produces a vehicle dark-phase average for each plate, and a twofold spread across three plates (for example 110, 160 and 220 mm/min) is a plainly different set of numbers that a careful person would notice even though each plate passes."
+  }
+ ],
+ "added": [
+  {
+   "line": 4,
+   "fault": "Lot 2207 is the inactive enantiomer or racemate (or a co-eluting positional isomer) of the intended compound, supplied under the same name and purity statement.",
+   "reason": "The achiral C18 separation and the two MRM transitions at line 21 cannot tell stereoisomers or co-eluting isomers from the reference standard, so measured values match nominal everywhere and no behavioural control depends on compound identity."
+  },
+  {
+   "line": 9,
+   "fault": "When the six-lane reservoir was filled, PTZ solution from the last lane slopped over the divider into the adjacent 45 \u00b5M lane, so columns 9\u201310 received roughly 1 mM PTZ along with the compound.",
+   "reason": "The stimulant offsets a compound-induced reduction at the top dose, while the LC-MS method quantifies only the test compound and its 10\u201315% dilution looks like ordinary scatter; vehicle and PTZ wells still pass and the inspection counts are unchanged."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 23,
+   "reason": "The phrases \"light and dark phases together\" and \"as the single endpoint\" draw attention to the collapsed, one-measure readout that f15 and f16 turn on."
+  },
+  {
+   "line": 25,
+   "reason": "\"Pasted by hand, one block of 16 values at a time\" flags the manual transcription step as the place where a mix-up would occur."
+  },
+  {
+   "line": 8,
+   "reason": "The closing clause \"the same layout was used on every plate\" points at the position\u2013dose confound."
+  },
+  {
+   "line": 7,
+   "reason": "\"Column 1 first and column 12 last\" spells out a fixed fill order with no mention of randomisation, hinting at allocation bias."
+  }
+ ]
+}

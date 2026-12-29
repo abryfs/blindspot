@@ -1,0 +1,123 @@
+{
+ "id": "v8",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "6.50 g of the nitrate gives about 11.2 wt% Ni against about 9.7 wt% for the correct mass, and the ICP-OES table in line 11 would show NA clearly above both nominal and NLA."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "Bulk ICP-OES on a digested aliquot does not measure dispersion or Ni-La contact, no chemisorption, XRD or microscopy is done, and a poorly dispersed NLA bed would simply give a lower, level conversion."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Only one grain size is tested, and neither the injection table, the carbon balance nor the SiC blank reads differently when pore diffusion limits the rate."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "The line 11 aliquot is taken from the mislabelled vial itself, so La would be near zero instead of about 3 wt%, which points directly to the wrong material in the vial."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "With one bed per catalyst there is no repeat loading, and the injection-to-injection spread within a bed says nothing about bed-to-bed scatter."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "A few ppm of sulfur over 20 h is enough to poison a noticeable share of the surface Ni in 100 mg of catalyst, so the line 19 table would show NLA falling steadily while NA stays level, although the table alone would not name sulfur as the cause."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "ICP-OES is done on the vials and not on the loaded or spent bed, and no record of vial mass or bed composition would reveal that the NA vial was opened on day 4."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "The balance record is made before the transfer, the residue is not weighed back, and 15 mg missing from a bed of about 1 g would not visibly change its length, the flows or the pressure."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "The inlet pressure logged every minute in line 18 would sit about 0.5 bar above the blank and the NLA run at the same flows, which directly shows a flow restriction in that bed."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "The only hot temperature reading comes from the faulty probe, which is also the control sensor, and the comparison with the room thermometer in line 15 is made cold, where the probe reads correctly."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "The leak opens only when hot, after the cold pressure test, the controllers sit upstream of it, all GC results are ratios to N2, and no outlet flow is measured, so no reading would clearly change."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Delivering 22 instead of 18 mL/min CO2 raises the bypass CO2/N2 ratio by about 22%, which is plain in line 22 beside the preceding run and points to the feed composition."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "The logged H2 flow would stay near 58 mL/min against a set point of 72, and the bypass H2/N2 ratio would drop by about 20%, so both named lines show the H2 shortfall."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "An unreduced oxide bed would start with very low conversion and climb as the feed reduces it, and this contrast with the level NA trace in line 19 points to a failed reduction."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "The 1 min temperature log runs from the start of reduction and would show a 12 min plateau at 450 \u00b0C instead of 120 min, which identifies the fault directly."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "No line compares the conversions with the equilibrium value or repeats the test at another temperature or flow, so level conversions at the ceiling look like an ordinary steady state."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Slipped feed carries CO2 and N2 in the feed ratio, so the carbon balance closes, the bypass ratios and controller flows are unchanged, and the lower conversion looks like a property of the bed."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "The fault lies in the reporting rule, which changes no measurement; the 2.4-point gap is in the conversion table whichever rule is applied, and no line converts it to a rate or tests it against scatter."
+  }
+ ],
+ "added": [
+  {
+   "line": 2,
+   "fault": "The single NA batch happens to be impregnated more slowly and evenly than the NLA batch, so its Ni ends up better dispersed than is typical for this recipe at the same Ni loading.",
+   "reason": "The higher dispersion raises NA conversion to the level of NLA and hides the promoter's gain, while bulk ICP-OES still gives nominal Ni, no Ni surface area or particle size is measured, and no second batch is made."
+  },
+  {
+   "line": 10,
+   "fault": "The H2 regulator is changed between the runs for one previously used on a sulfur-containing gas, and it releases a short burst of sulfur into the NLA bed during the reduction, before the first injection.",
+   "reason": "The NLA bed loses Ni sites before going on stream and then gives a lower but level conversion, so line 19 shows no decline, the bypass ratios and flows are normal, and the spent bed is not analysed for sulfur."
+  },
+  {
+   "line": 13,
+   "fault": "While the NLA mixture is poured, the 250\u2013425 \u00b5m catalyst grains segregate from the 106\u2013150 \u00b5m SiC and collect to one side, so part of the gas channels past the catalyst.",
+   "reason": "Conversion in the NLA bed drops and hides the promoter's gain, but the bed length, inlet pressure, controller flows, mid-bed set-point temperature and carbon balance stay essentially the same, and the conversion is level with time."
+  },
+  {
+   "line": 16,
+   "fault": "The single total flow of 100 mL/min over 100 mg gives a contact time long enough for both catalysts to approach equilibrium conversion, the same mechanism as f16 but arising from the flow chosen here.",
+   "reason": "The controllers and bypass ratios read exactly as intended, and no second flow is run that would show the conversion failing to respond to contact time."
+  },
+  {
+   "line": 17,
+   "fault": "La strengthens the interaction between Ni and the alumina, so the specified 2 h at 450 \u00b0C reduces a smaller fraction of the Ni in NLA than in NA, and the remainder does not reduce under the feed at 400 \u00b0C.",
+   "reason": "The programme and log are exactly as specified and the NLA conversion is level from the start, and no TPR, H2 uptake or degree-of-reduction measurement is made, so the lost activity that offsets the promoter's gain is not seen."
+  }
+ ],
+ "gives_away": []
+}

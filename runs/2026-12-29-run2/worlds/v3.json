@@ -1,0 +1,287 @@
+{
+  "id": "v3",
+  "domain": "flow cytometry measurement of a cell-surface marker on a cultured immune cell line after 24 h treatment with a test drug, where no shift in marker fluorescence is taken to mean the drug does not change expression of the marker.",
+  "title": "Surface CD274 on THP-1 cells after 24 h of TK-0417, measured by flow cytometry",
+  "conclusion": "Equal PE medians for anti-CD274 staining in vehicle and TK-0417 wells (P above 0.05) are taken to show that 24 h of TK-0417 does not change CD274 expression in THP-1 cells.",
+  "lines": [
+    "THP-1 monocytic cells from a departmental liquid-nitrogen vial labelled passage 6 were grown in RPMI-1640 with 10% heat-inactivated FBS and 2 mM L-glutamine at 37 °C and 5% CO2, split to 2 x 10^5 cells/mL every 3 days and used at passages 9 to 15.",
+    "Medium bottles, serum lots and reagent aliquots were entered in the laboratory inventory spreadsheet with lot numbers and opening dates, and the biosafety cabinet was wiped with 70% ethanol before and after every session.",
+    "Compound TK-0417 arrived as a lyophilised powder, was dissolved in anhydrous DMSO to 10 mM on the day of receipt, divided into 20 µL aliquots in amber screw-cap tubes and kept at -20 °C for up to six months before use.",
+    "Recombinant human interferon-gamma was reconstituted to 20 µg/mL in PBS containing 0.1% BSA, frozen at -80 °C in single-use 10 µL aliquots, and one aliquot was thawed on ice on the day of treatment.",
+    "On day 0 cells were counted in a Neubauer haemocytometer with trypan blue, diluted to 5 x 10^5 cells/mL in fresh complete medium, and 1 mL per well was seeded into rows A to D, columns 1 to 3, of a 24-well plate.",
+    "Rows were assigned as A1-A3 vehicle, B1-B3 TK-0417, C1-C3 interferon-gamma and D1-D3 untreated cells for staining controls; the map was drawn on the lid and in the notebook, and tubes were later handled in plate order.",
+    "A 10 mM aliquot was thawed and diluted 1:100 in complete medium to 100 µM, and 10 µL was added to each TK-0417 well for a final 1 µM in 0.01% DMSO; vehicle wells received 10 µL of 1% DMSO in complete medium.",
+    "Interferon-gamma wells received 10 µL of a 2 µg/mL working dilution for a final 20 ng/mL, untreated wells received 10 µL of complete medium, and the plate was swirled in a figure-of-eight pattern for 10 s.",
+    "The plate was placed on the middle shelf of a humidified incubator at 37 °C and 5% CO2 for 24 h, and the displayed temperature and CO2 values were written on the door sheet at the start and the end of the incubation.",
+    "During the incubation the cytometer session was booked in the facility calendar for a 2 h slot, the sheath tank was topped up to 8 L, and the waste tank was emptied and dosed with 100 mL of household bleach.",
+    "After 24 h each well was pipetted up and down five times with a P1000 tip and its contents were transferred to a 5 mL polystyrene round-bottom tube pre-labelled with the well position; tubes were placed on ice.",
+    "A 10 µL sample from each tube was mixed 1:1 with 0.4% trypan blue and read on a Countess 3 automated counter, and the live cell density and percentage viability of every tube were entered in the notebook.",
+    "Tubes were centrifuged at 300 x g for 5 min, the medium was aspirated, cells were washed once in 2 mL PBS and stained with Zombie NIR fixable viability dye at 1:1000 in 100 µL PBS for 15 min at room temperature in the dark.",
+    "Cells were washed in 2 mL stain buffer (PBS, 2% FBS, 2 mM EDTA, 0.05% sodium azide), resuspended in 100 µL of the same buffer, and incubated with 2.5 µg Human BD Fc Block per tube for 10 min at room temperature.",
+    "PE anti-human CD274 (clone 29E.2A3, 0.2 mg/mL) and the PE mouse IgG2b kappa isotype control at the same concentration were kept at 4 °C in their original vials in the dark and used at 5 µL per 100 µL test.",
+    "Anti-CD274 PE (5 µL) was added to every treatment tube and to one untreated tube, isotype control (5 µL) to a second untreated tube and buffer alone to a third, and all tubes were kept for 30 min at 4 °C in the dark.",
+    "Tubes were washed twice with 2 mL stain buffer at 300 x g for 5 min, resuspended in 300 µL stain buffer, filtered through 35 µm cell-strainer caps and held on ice in the dark until acquisition, which began within 1 h.",
+    "The FACSymphony A3 cytometer was switched on with its 488, 561 and 637 nm lasers and left to warm up for 30 min while the fluidics start-up routine was run and the sample line was flushed with deionised water for 5 min.",
+    "PE was collected from the 561 nm laser through a 586/15 filter and Zombie NIR from the 637 nm laser through a 780/60 filter; detector voltages were set on the unstained and stained untreated tubes and saved as a template.",
+    "Sample tubes were vortexed for 3 s and run at 35 µL/min with a stopping gate of 10,000 live singlet events, one FCS 3.1 file was written per tube under its well name, and the template settings were loaded for the whole run.",
+    "Rainbow calibration particles (8 peaks) were run immediately before the first and after the last sample tube without touching the settings, and the PE median of peak 5 from each run was written on the session sheet.",
+    "After the last tube the cytometer was cleaned with 10% bleach for 5 min and deionised water for 10 min at the high flow rate, the fluidics shutdown routine was run, and the usage log was signed with the finishing time.",
+    "In FlowJo 10 a cell gate was drawn on FSC-A against SSC-A using tube A1, followed by a singlet gate on FSC-H against FSC-A and a Zombie NIR-negative live gate, and the three gates were copied unchanged to all other tubes.",
+    "For every tube the percentage of events in each gate and the PE median fluorescence intensity of the live singlet gate were exported to a spreadsheet, alongside the PE medians of the isotype and unstained tubes.",
+    "A run was accepted when the interferon-gamma wells gave a mean PE median at least 3-fold above vehicle, the stained untreated tube was at least 5-fold above isotype, and the two bead PE medians agreed within 10%.",
+    "PE medians of the three vehicle and three TK-0417 wells were compared with an unpaired two-tailed t test in GraphPad Prism 10, and a P value above 0.05 was reported as no effect of the compound on CD274 expression.",
+    "FCS files, the FlowJo workspace and the spreadsheet were copied to the group server under the experiment number, and the notebook pages were scanned to PDF and stored in the same folder within one week.",
+    "Liquid waste from the washes was collected in a beaker with 10% bleach for at least 20 min before disposal down the sink, and used plates, tubes and tips were placed in autoclave bags for the weekly collection.",
+    "Stocks of tubes, tips, stain buffer and antibody were compared with the reorder list at the end of the session, and items below two units were requested through the purchasing system with the grant code."
+  ],
+  "faults": [
+    {
+      "id": "f1",
+      "line": 1,
+      "fault": "The vial in the departmental bank is not authentic THP-1: it was banked under the wrong label, or is a long-drifted subculture, and the cells no longer carry the molecular target that TK-0417 acts on.",
+      "consequence": "The compound cannot act on these cells, so the flat result says nothing about THP-1 cells, in which the compound may well change CD274; it is still reported as no effect in THP-1.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "Interferon-gamma raises CD274 in almost any human myeloid or lymphoid line, so the 3-fold rule passes whatever the cells are."},
+        {"line": 23, "reason": "The scatter gate is drawn around whatever population is in tube A1, so a different suspension line gates just as cleanly."},
+        {"line": 12, "reason": "Density and viability after 24 h look ordinary for any healthy suspension line."}
+      ]
+    },
+    {
+      "id": "f2",
+      "line": 1,
+      "fault": "The culture picked up mycoplasma during the passages between thawing and use; the cells keep growing as a normal-looking suspension.",
+      "consequence": "Constant stimulation by mycoplasma lipoproteins holds the cells in an activated state with raised baseline CD274 and blunted signalling, so a compound that would shift the marker in clean cells produces no visible shift.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 12, "reason": "Infected cultures still count at ordinary density with viability above 90% by trypan blue."},
+        {"line": 25, "reason": "Interferon-gamma is a strong enough stimulus to give 3-fold over vehicle in infected cells, and the stained-over-isotype ratio only gets larger."},
+        {"line": 2, "reason": "The inventory entries and the cabinet wipe-down involve no test of the culture itself."}
+      ]
+    },
+    {
+      "id": "f3",
+      "line": 3,
+      "fault": "The DMSO stock holds far less active compound than 10 mM: the powder was under-weighed or partly insoluble, or the compound broke down over months at -20 °C as the DMSO took up water each time the box was opened.",
+      "consequence": "Wells receive far less than 1 µM active compound, so a marker change that 1 µM would cause does not occur and is reported as no effect of the compound.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "The interferon-gamma wells use a different reagent and respond normally whatever the state of the compound stock."},
+        {"line": 2, "reason": "The inventory lists lot number and opening date, which are the same whether or not the tube still holds active compound."},
+        {"line": 7, "reason": "The thawed aliquot and its dilution in medium are a clear colourless liquid at any real concentration."}
+      ]
+    },
+    {
+      "id": "f4",
+      "line": 5,
+      "fault": "The haemocytometer count is converted with the wrong chamber or dilution factor, and the wells are seeded at about 2 x 10^6 cells/mL, four times the intended density.",
+      "consequence": "By 24 h the wells are overcrowded and the medium is exhausted and acidic; crowded, stressed cells raise baseline CD274 and respond poorly, so a real compound effect is compressed into the well-to-well noise.",
+      "shown_by": [
+        {"line": 12, "reading": "Every tube would read around 2.5 to 3 x 10^6 live cells/mL instead of under 1 x 10^6, with lower viability."},
+        {"line": 11, "reading": "The medium in every well would be yellow and the suspension visibly thick when pipetted."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f5",
+      "line": 6,
+      "fault": "Treatment is tied to plate row and to handling order: vehicle always sits in outer row A and is harvested, stained and read first, the compound always in inner row B and second, with no shuffling of wells.",
+      "consequence": "Any row or order effect on the cells (more evaporation and faster warming in the outer row, a longer wait on ice before each step for later tubes) adds to the compound effect and can cancel it; with one fixed layout the two cannot be separated.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 12, "reason": "Row-to-row differences of a few percent in volume do not show in counts that vary by about 10% between wells."},
+        {"line": 21, "reason": "The beads follow drift of the instrument across the run, not what plate position and waiting time did to the cells."}
+      ]
+    },
+    {
+      "id": "f6",
+      "line": 7,
+      "fault": "The 10 µL of 100 µM intermediate never reaches row B: the tube of 1% DMSO in medium is used for both rows A and B, the two tubes being clear and identical in appearance on the rack.",
+      "consequence": "The wells called TK-0417 hold vehicle only, so their PE medians match vehicle and a real effect of the compound is reported as absent.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 6, "reason": "The map on the lid and in the notebook records the plan, not what was pipetted into each well."},
+        {"line": 25, "reason": "The interferon-gamma wells are dosed from a different tube and respond as usual."},
+        {"line": 12, "reason": "Density and viability are the same with or without a compound that is not toxic at 1 µM."}
+      ]
+    },
+    {
+      "id": "f7",
+      "line": 7,
+      "fault": "Only one concentration, 1 µM, is tested, in medium with 10% serum; binding to serum protein and limited uptake can leave the free concentration at the cell below what is needed to act.",
+      "consequence": "A compound that changes CD274 at 3 or 10 µM gives a flat result at 1 µM, and the single dose is read as no effect of the compound.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 12, "reason": "Unchanged density and viability at 1 µM say nothing about whether the dose reaches and engages its target."},
+        {"line": 25, "reason": "The interferon-gamma dose is a saturating one chosen for that cytokine and tells nothing about the compound dose."}
+      ]
+    },
+    {
+      "id": "f8",
+      "line": 8,
+      "fault": "The interferon-gamma working dilution is dispensed into rows A, B and C instead of row C alone, for example by running the repeater pipette down the whole treated part of the plate.",
+      "consequence": "Vehicle and compound wells are driven to maximal CD274 by the cytokine; against that ceiling a compound-induced change is swamped and the two groups read alike.",
+      "shown_by": [
+        {"line": 24, "reading": "Vehicle and compound tubes would have PE medians at the level of the interferon-gamma tubes and many-fold above the stained untreated tube from row D."},
+        {"line": 25, "reading": "Interferon-gamma over vehicle would come out near 1-fold, failing the 3-fold rule."}
+      ],
+      "looks_related": [
+        {"line": 12, "reason": "Interferon-gamma changes density and viability little in 24 h, so the counts look ordinary."}
+      ]
+    },
+    {
+      "id": "f9",
+      "line": 9,
+      "fault": "Cells are sampled at a single time, 24 h. A change in CD274 that peaks within the first hours and is reversed by feedback, or one that needs 48 to 72 h because existing surface protein turns over slowly, is not present at 24 h.",
+      "consequence": "The marker is back at, or still at, baseline when the cells are stained, so a real effect of the compound is reported as none.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "Interferon-gamma induction is near its plateau at 24 h, which shows that the timing suits that cytokine and nothing about the compound."}
+      ]
+    },
+    {
+      "id": "f10",
+      "line": 9,
+      "fault": "TK-0417 does not last in complete medium at 37 °C: it is hydrolysed, metabolised by the cells or adsorbed to the polystyrene within a few hours of addition.",
+      "consequence": "Exposure lasts a fraction of the 24 h and the marker has recovered by harvest, so the wells look like vehicle although the intact compound does change CD274.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 3, "reason": "Storage of the DMSO stock at -20 °C says nothing about how long the compound lasts in warm aqueous medium."},
+        {"line": 25, "reason": "Interferon-gamma is stable in culture and its wells respond normally."}
+      ]
+    },
+    {
+      "id": "f11",
+      "line": 11,
+      "fault": "Cells that responded to the compound have attached to the plastic; five strokes with the pipette lift only the loose cells, and the attached fraction stays behind in the wells of row B.",
+      "consequence": "The compound tubes hold mostly cells that did not respond, so their CD274 matches vehicle although the compound changed the marker on the cells left in the plate.",
+      "shown_by": [
+        {"line": 12, "reading": "The three compound tubes would read a third or more below the vehicle tubes in live cell density."}
+      ],
+      "looks_related": [
+        {"line": 24, "reason": "The cells that were transferred have ordinary scatter and viability, so the gate percentages match vehicle."}
+      ]
+    },
+    {
+      "id": "f12",
+      "line": 11,
+      "fault": "The contents of one vehicle well and one compound well go into each other's tubes, for example A3 into the tube marked B3 and B3 into the tube marked A3.",
+      "consequence": "Each group of three now holds one sample from the other group; the group means move together and the spread within groups grows, so the t test gives P above 0.05 for a real difference.",
+      "shown_by": [
+        {"line": 24, "reading": "Within each triplicate one tube's PE median would stand apart from the other two and sit at the level of the other group."}
+      ],
+      "looks_related": [
+        {"line": 12, "reason": "Density and viability are alike in vehicle and compound wells, so the counts do not tell which well a tube came from."},
+        {"line": 6, "reason": "The plate map shows where each treatment was meant to be, not which tube received which well."}
+      ]
+    },
+    {
+      "id": "f13",
+      "line": 13,
+      "fault": "The compound is removed with the medium, and the live cells then go through the PBS wash and the 15 min dye step at room temperature with no compound and no azide before any antibody is present.",
+      "consequence": "A surface change that holds only while the compound is present, such as faster internalisation or retention of CD274, relaxes by recycling during this interval, so the stained cells look like vehicle.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "The interferon-gamma rise comes from newly made protein and lasts for hours after wash-out, so the 3-fold rule passes."},
+        {"line": 24, "reason": "The Zombie NIR live percentage reports membrane integrity and is the same in every tube."}
+      ]
+    },
+    {
+      "id": "f14",
+      "line": 14,
+      "fault": "The Fc receptor blocking reagent is left out or has lost activity, so the PE mouse IgG2b conjugates bind the Fc gamma receptors that THP-1 cells carry in large numbers.",
+      "consequence": "Most of the PE signal on every tube is then Fc-receptor binding and not CD274; a real change in CD274 moves the total by a few percent and is lost in the well-to-well spread.",
+      "shown_by": [
+        {"line": 24, "reading": "The isotype tube's PE median would sit many-fold above the unstained tube instead of close to it."},
+        {"line": 25, "reading": "The stained untreated tube would fall short of 5-fold above isotype."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "The stained untreated tube looks bright against the unstained tube either way when voltages are set, so nothing stands out at that step."}
+      ]
+    },
+    {
+      "id": "f15",
+      "line": 15,
+      "fault": "The anti-CD274 PE vial has lost its staining activity, for example after a spell left out on the bench under the room lights or an accidental freeze at the back of the fridge.",
+      "consequence": "No tube carries specific CD274 signal; vehicle and compound tubes both read at background and look identical whatever the compound did.",
+      "shown_by": [
+        {"line": 19, "reading": "The stained untreated tube would sit on top of the unstained tube while the voltages are being set."},
+        {"line": 24, "reading": "The stained tubes would have PE medians at the level of the isotype tube."},
+        {"line": 25, "reading": "Both the 3-fold interferon-gamma rule and the 5-fold stained-over-isotype rule would fail."}
+      ],
+      "looks_related": []
+    },
+    {
+      "id": "f16",
+      "line": 16,
+      "fault": "A neighbouring PE conjugate from the same box, in the same style of vial, is pipetted in place of anti-CD274, for example anti-CD54, a marker that THP-1 cells carry in quantity and that interferon-gamma also raises.",
+      "consequence": "The run measures the wrong protein; its PE medians are equal in vehicle and compound tubes and this is reported as no change in CD274.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 24, "reason": "The stained untreated tube is far above the isotype and unstained tubes, as it would be for CD274."},
+        {"line": 25, "reason": "Interferon-gamma raises the other marker by more than 3-fold and the stained tube is more than 5-fold over isotype, so the run is accepted."},
+        {"line": 19, "reason": "Voltages are set on a bright stained tube and a dim unstained tube, which is what the operator expects to see."}
+      ]
+    },
+    {
+      "id": "f17",
+      "line": 18,
+      "fault": "Acquisition starts a few minutes after switch-on instead of after the 30 min warm-up, and the output of the 561 nm laser is still climbing while the first tubes are read.",
+      "consequence": "PE sensitivity differs between the vehicle tubes read first and the compound tubes read after them; the drift can offset a real difference in CD274 so that the medians coincide.",
+      "shown_by": [
+        {"line": 21, "reading": "The PE median of bead peak 5 after the last tube would differ plainly from the value before the first tube."},
+        {"line": 25, "reading": "The two bead medians would disagree by more than 10%, failing the acceptance rule."}
+      ],
+      "looks_related": [
+        {"line": 19, "reason": "Voltages are set at whatever the laser output is at that moment, and the populations look normal on screen."}
+      ]
+    },
+    {
+      "id": "f18",
+      "line": 20,
+      "fault": "The PE detector voltage is changed part-way through the run, between the vehicle tubes and the compound tubes, by a slip on the control or a nudge after a look at the plots, and is left at the new value.",
+      "consequence": "Vehicle and compound medians are on different scales; the gain change can cancel a real difference and the groups are reported as equal.",
+      "shown_by": [
+        {"line": 21, "reading": "The bead run after the last tube would give a PE median for peak 5 well away from the run before the first tube."},
+        {"line": 25, "reading": "The two bead medians would differ by more than 10%."}
+      ],
+      "looks_related": [
+        {"line": 24, "reason": "The exported medians and gate percentages carry no trace of the voltage at which each tube was read."}
+      ]
+    },
+    {
+      "id": "f19",
+      "line": 23,
+      "fault": "The cell gate is drawn tightly around the population in vehicle tube A1 and copied; cells that responded to the compound are larger and more granular and fall outside it.",
+      "consequence": "Only the cells that did not respond are measured in the compound tubes, so their PE median matches vehicle and the effect is missed.",
+      "shown_by": [
+        {"line": 24, "reading": "The percentage of events inside the cell gate would be clearly lower for the compound tubes than for the vehicle tubes."}
+      ],
+      "looks_related": [
+        {"line": 12, "reason": "Trypan blue counts do not depend on the scatter gate and are the same."}
+      ]
+    },
+    {
+      "id": "f20",
+      "line": 24,
+      "fault": "The readout is the PE median from antibody bound to the outside of live, non-permeabilised cells at one moment; it does not report CD274 transcript, total protein or the intracellular pool.",
+      "consequence": "The compound can change CD274 expression, for example by halving synthesis while slower internalisation holds the surface level, or by filling an intracellular store, and the surface median stays flat; this is reported as no change in expression.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "Interferon-gamma raises transcript, total and surface protein together, so its pass shows only that a surface rise can be seen."}
+      ]
+    },
+    {
+      "id": "f21",
+      "line": 26,
+      "fault": "Each group is three wells seeded from one flask, on one plate, on one day; with n = 3 and well-to-well variation of 10 to 15% the t test has little power, and the wells are not separate experiments.",
+      "consequence": "A real change in CD274 of 20 to 30% gives P above 0.05 more often than not and is reported as no effect; a culture that happened to be unresponsive that day cannot be told from a compound without effect.",
+      "shown_by": [],
+      "looks_related": [
+        {"line": 25, "reason": "The acceptance rule shows that a 3-fold change is visible, not that a 1.3-fold change would reach P below 0.05 with three wells."},
+        {"line": 24, "reason": "The spreadsheet lists the same six medians whatever the size of change the comparison is able to detect."}
+      ]
+    }
+  ],
+  "no_dependency": [2, 10, 22, 27, 28, 29]
+}

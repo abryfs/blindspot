@@ -1,0 +1,138 @@
+{
+ "id": "v7",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "Fourteen weeks on the 10 kcal% diet leaves mice near 30 g with normal fasting glucose, so almost all fail the 40 g and 140 mg/dL limits at line 4 and the six spares cannot cover it; line 12 weights also read low."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "Low power for a moderate effect changes no reading; the only sensitivity check (line 25) is passed by pioglitazone's much larger effect whatever the group size."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "Line 9 assays every batch against a standard curve, so a day 8 batch at about 10% of nominal fails release at all three levels, and line 26 plasma would be about tenfold low."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Agglomerates that sink within seconds would give discordant top, middle and bottom aliquots at line 9 even with stirring, and low, erratic plasma levels at line 26."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "The 120 min sample is 3 h after a dose from the six-day-old batch, so plasma at about a third of the 3 h reference would be noticed at line 26; line 9 would not show it because it is run only at manufacture."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "The fault includes the day 14 dose, so line 26 plasma would be low and uneven across the eight compound mice, while the release assay and dosing sheet are unchanged."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "Body weight and volume given sit on the same dosing sheet, so every volume being half of weight times 10 mL/kg is visible at line 13; the twofold plasma shortfall at line 26 is weaker support on its own."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "The sheet carries the cage's own letter, residual bottle volumes are never measured (line 29 discards them), and plasma is sampled only after the correctly drawn Monday dose, so nothing records the weekend mix-up."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "A run of eight consecutive mice with 0 min readings well above their day -3 values written alongside would be noticed at line 20, though 40 to 80 mg/dL is at the generous end for crumbs versus a 6 h fast."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "A 20 h fast gives a 2 to 3 g weight drop at 07:00, 0 min readings well below day -3 values, and a vehicle 0 min mean outside the 20 mg/dL window at line 25."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "Line 13 requires the clock time for every dose, so 08:30 to 09:30 entries on day 14 show the error directly, and plasma taken 6.5 h after dosing falls far below the 3 h reference."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Strips reading 20 to 40% low would put control-solution readings below the printed ranges at line 19, and would also pull the vehicle 0 min mean more than 20 mg/dL below its day -3 mean at line 25."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "Actual sampling times are never recorded; the sheet has nominal columns only and the timer and printed clock list leave no trace of a 4 to 8 min delay."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "No line records how drops were obtained, and the controls and 0 min readings come before any stripping, so the only trace is extra scatter that cannot be attributed to this cause."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "The sheet does not record which meter or operator took a reading, and an 8% offset between meters sits inside the control ranges at line 19, though the two handwritings on the shared sheet could in principle reveal the split."
+  },
+  {
+   "fault": "f16",
+   "agree": false,
+   "reason": "The truncation is not silent: HI is written on the data sheet, and the workbook used at line 24 holds blocks of identical 600 values at 15 and 30 min for two groups, which a careful person calculating AUCs would see."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "The protocol has no reference AUC magnitude and no check of the formula, and the pioglitazone ratio at line 25 is still met on a 0 to 60 min area."
+  },
+  {
+   "fault": "f18",
+   "agree": true,
+   "reason": "Total area to zero is what line 24 prescribes, so every reading and the acceptance rule come out exactly as in a clean run; the loss of sensitivity leaves no trace."
+  }
+ ],
+ "added": [
+  {
+   "line": 10,
+   "fault": "On ordinary dosing mornings the compound bottle gets only a few minutes of stirring before the 08:30 start (or the stir bar decouples in the cold, caked sediment), so the suspension is not fully resuspended and doses on days 1 to 13 are well under nominal. On day 14 the bottle has stood and stirred all morning before the 12:00 dose and is homogeneous.",
+   "reason": "Line 9 assays only at manufacture, line 13 records volume and not content, leftover suspension is discarded unmeasured, and line 26 reflects only the day 14 dose, so chronic under-dosing before the test day changes no reading."
+  },
+  {
+   "line": 16,
+   "fault": "The 60 min interval between dose and glucose load does not match the compound's absorption in fasted obese mice (plasma peak nearer 3 h), so little drug is on board during the 0 to 30 min excursion.",
+   "reason": "Plasma is sampled once, 3 h after dosing, and compared with the 3 h reference, so it reads as expected while saying nothing about exposure at the time of the glucose load."
+  },
+  {
+   "line": 18,
+   "fault": "Two vials of 50 give 100 strips, but 24 mice at five time points plus four control tests need 124, so the strips run out at the 120 min round. Those readings are then taken late or with strips from another opened vial or lot that was never control-tested and reads off.",
+   "reason": "The data sheet records neither strip vial or lot nor actual sampling times, the control readings at line 19 were made on the original vials, and the acceptance rule at line 25 does not look at the 120 min values."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 8,
+   "reason": "'So that they looked alike on the bench' points at a bottle mix-up that cannot be seen."
+  },
+  {
+   "line": 14,
+   "reason": "The unusual detail on the on-call technician taking bottles from the refrigerator and putting them back flags weekend dosing as a weak point."
+  },
+  {
+   "line": 18,
+   "reason": "'Kept in the wall cabinet of the procedure room since delivery' draws attention to strip storage as a fault site."
+  },
+  {
+   "line": 22,
+   "reason": "'Each keeping one meter and one strip vial for the whole session' on a single shared sheet points at an operator and meter confound that is not recorded."
+  },
+  {
+   "line": 23,
+   "reason": "'The column for the nominal time point' signals that actual sampling times are not captured."
+  },
+  {
+   "line": 28,
+   "reason": "'For an unrelated method trial' marks the line as one the conclusion does not depend on."
+  }
+ ]
+}

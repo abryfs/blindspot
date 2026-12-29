@@ -1,0 +1,117 @@
+{
+ "id": "v6",
+ "verdicts": [
+  {
+   "fault": "f1",
+   "agree": true,
+   "reason": "Line 28 prints a mean, SD, count and p value that look normal for hand-built cells, and no line sets the SD against a smallest detectable gap, so nothing departs from an ordinary flat run."
+  },
+  {
+   "fault": "f2",
+   "agree": true,
+   "reason": "No oven pressure or disc moisture is recorded, Karl Fischer sees only the bottled electrolyte, and the line 20 limits are a loose 82% floor and a band relative to a batch mean that shifts with the fault."
+  },
+  {
+   "fault": "f3",
+   "agree": true,
+   "reason": "The faulty sensor is the only monitor of box water, the titration comes before the long open exposure of the build, and a shift common to all cells passes the line 20 limits."
+  },
+  {
+   "fault": "f4",
+   "agree": true,
+   "reason": "Karl Fischer reports water rather than HF, no acid titration or bottle-opening date is recorded, and both groups shift together in formation."
+  },
+  {
+   "fault": "f5",
+   "agree": true,
+   "reason": "A sub-millimetre offset leaves mass, open-circuit voltage and C/20 formation within limits, and any wider SD at line 28 would look like ordinary cell scatter rather than misalignment."
+  },
+  {
+   "fault": "f6",
+   "agree": true,
+   "reason": "The only temperature probe is on the upper shelf, the channel comparison is purely electrical, and a 3 to 4 \u00b0C difference has too small an effect on C/20 formation data to be noticed."
+  },
+  {
+   "fault": "f7",
+   "agree": true,
+   "reason": "Character ordering does give three baseline and three VC cells in each computed group, and line 28 still reports plausible means with six cells each, with no line comparing file names with groups."
+  },
+  {
+   "fault": "f8",
+   "agree": true,
+   "reason": "Both retentions would be lower, but no expected retention or line 1 denominator is recorded for comparison, so the wrong reference row would not be recognised from any other line."
+  },
+  {
+   "fault": "f9",
+   "agree": true,
+   "reason": "A loading of 6.2 instead of 7.2 mg/cm\u00b2 is about 14% low, is easily resolved on 15 mm discs, and fails the \u00b12% limit at line 4 for every anode."
+  },
+  {
+   "fault": "f10",
+   "agree": true,
+   "reason": "With little VC monomer left, the V cells would lose the 2.75 V peak and show the baseline peak near 2.95 V, which the line 21 table sets beside the group name."
+  },
+  {
+   "fault": "f11",
+   "agree": true,
+   "reason": "A tenfold underdose would leave at most a faint 2.75 V feature and a dominant solvent peak near 2.95 V in all V cells, which is clear in the voltage and height table at line 21."
+  },
+  {
+   "fault": "f12",
+   "agree": true,
+   "reason": "Loss of several mg from roughly 95 mg of electrolyte is far above the 0.1 mg balance resolution and would stand out in the line 26 mass change as leakage."
+  },
+  {
+   "fault": "f13",
+   "agree": true,
+   "reason": "The peak voltage follows the actual electrolyte while the table follows the written identity, so four cells would show the wrong peak for their group at line 21."
+  },
+  {
+   "fault": "f14",
+   "agree": true,
+   "reason": "Any rewritten identity that puts a cell in the wrong group would give a peak voltage that contradicts its listed group at line 21."
+  },
+  {
+   "fault": "f15",
+   "agree": true,
+   "reason": "Formation and cycling share one schedule, so its start stamp at line 24 would fall six days after the weighing date and time noted at line 16, a plain mismatch in the build sheet records."
+  },
+  {
+   "fault": "f16",
+   "agree": true,
+   "reason": "The baseline mean of about 97% reported at line 28 directly shows that there was almost no fade for the additive to reduce."
+  },
+  {
+   "fault": "f17",
+   "agree": true,
+   "reason": "Line 28 reports the number of cells included, so 3 or 4 baseline cells against 6 VC cells would expose the one-sided exclusion."
+  }
+ ],
+ "added": [
+  {
+   "line": 2,
+   "fault": "The anode sheet is over-calendered, leaving its porosity far below target while its mass loading stays at 7.2 mg/cm\u00b2.",
+   "reason": "Poor ion transport can cause lithium plating at C/2 in both groups and mask the additive's benefit, but line 4 measures only mass, no line records thickness or porosity, and C/20 formation at lines 20 and 21 would look normal."
+  },
+  {
+   "line": 9,
+   "fault": "The vinylene carbonate is a poorly purified lot carrying chlorinated organic impurities that damage cycling, although most of the liquid is intact VC.",
+   "reason": "The impurities can cancel the benefit of the VC, yet the 2.75 V peak at line 21 still appears, Karl Fischer at line 10 reports only water, and line 11 copies a lot number without any purity result."
+  },
+  {
+   "line": 23,
+   "fault": "Under this 25 \u00b0C, 4.2 V, C/2 schedule the baseline cells fade by a moderate amount, but mainly through cathode particle cracking and impedance growth rather than the SEI-related lithium loss that VC reduces.",
+   "reason": "The test cannot reveal the additive's benefit, but line 28 shows an ordinary baseline retention near 90% and no line separates the fade mechanisms or includes a condition known to respond to VC."
+  }
+ ],
+ "gives_away": [
+  {
+   "line": 21,
+   "reason": "It states the expected peak voltage with and without VC and places it beside each cell's identity and group, which openly signals that this line reveals additive and labelling faults."
+  },
+  {
+   "line": 25,
+   "reason": "Spelling out ch1.csv to ch12.csv together with a script that takes the first six files from the folder listing points straight at the file-sorting fault."
+  }
+ ]
+}
