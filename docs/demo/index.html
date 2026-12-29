@@ -81,12 +81,12 @@
 <p>The last two are blind spots. Write the steps down in a list and mark each one watched or blind spot. That list is the <b>map</b>.</p>
 <p>The hypothesis has two parts.</p>
 <ol>
-  <li>A model reading a written protocol can find the blind spots. This is what the tests below try to measure.</li>
+  <li>A model reading a written protocol can find the blind spots that matter. This was tested, and it did not hold. The result is further down.</li>
   <li>A check on each blind spot means fewer working therapies written down as failures. This part is assumed here. Testing it needs real lab records.</li>
 </ol>
 
 <h2>A made-up example</h2>
-<p>This part is not a test. It is a made-up rig that shows what the hypothesis says should happen if both parts are true. The real test is further down.</p>
+<p>This part is not a test. It is a made-up rig that shows what the hypothesis says should happen if both parts are true. The first part has since been tested and did not hold. That test is further down.</p>
 <p>Here is the map of one made-up injection run. Eight steps, four of them blind spots.</p>
 <div class="card">
   <table class="map" id="map">
@@ -129,42 +129,45 @@
   <summary>Every made-up number on this page</summary>
   <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run plus its checks and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
 </details>
-<h2>The first real test</h2>
-<p>On 29 December 2026 a model was given four protocols written for the test, each with a hidden answer key saying which lines were blind spots. It read each one three times with the question and three times without it.</p>
+<h2>The test on real studies</h2>
+<p>On 29 December 2026 the idea was tested on 27 published studies that were later retracted, or shown to be wrong, for a stated reason. In each one something had gone wrong that nobody noticed at the time. Most often a cell line or a reagent was not what its label said.</p>
+<p>A model read each study's methods as they were first published, with nothing about what came later. It listed the three passages most likely to hide a problem. It did this three ways: asked for an ordinary review, told in one sentence to look for faults nobody would notice, and given the question.</p>
 <div class="card">
   <table>
-    <thead><tr><th scope="col">Blind spots found</th><th scope="col">Average</th><th scope="col">By protocol</th><th scope="col">Random list, same length</th></tr></thead>
+    <thead><tr><th scope="col">How the model was asked</th><th scope="col">Listed the passage where it failed</th><th scope="col">Named the real fault</th></tr></thead>
     <tbody>
-      <tr class="key"><td>With the question</td><td>52%</td><td>27% to 78%</td><td>27%</td></tr>
-      <tr class="key"><td>Same model, no question</td><td>59%</td><td>52% to 70%</td><td>40%</td></tr>
+      <tr class="key"><td>An ordinary review</td><td>32%</td><td>16%</td></tr>
+      <tr class="key"><td>Told to look for faults nobody would notice</td><td>16%</td><td>8%</td></tr>
+      <tr class="key"><td>Given the question</td><td>24%</td><td>16%</td></tr>
+      <tr><td>Three passages picked at random</td><td>26%</td><td>no figure</td></tr>
     </tbody>
   </table>
+  <p class="small" style="margin-top:10px">25 studies the model did not recognise. Two replies per study for each way of asking. The first column was the score set in advance. The second was added after a review showed the first to be a poor measure: two other models, kept apart, read each reply and said whether it names what really went wrong.</p>
 </div>
+<p><b>The idea did not pass.</b></p>
 <ul>
-  <li>Both versions found more blind spots than a random list on three of the four protocols. Four protocols is too few to say by how much.</li>
-  <li>The question did not find more than asking plainly. The gap between the two is smaller than this test can measure. The question's lists were shorter, and a larger share of each list was right.</li>
-  <li>The checks cost time. In the worked-out figures, the loop with the question's map found about 22 of 40 working therapies on the same budget, where today's loop found about 28. It wrote off about 6, where today's loop wrote off about 12.</li>
+  <li>Nothing here shows the hint or the question helping. Neither was ahead of an ordinary review on either count. The differences between the three are too small to tell apart with 25 studies.</li>
+  <li>No way of asking was shown to beat three passages picked at random. The test was small. It could have shown a doubling over chance and nothing less.</li>
+  <li>An ordinary review named the real fault in about one reply in six.</li>
+  <li>Most of the three passages went to study design, statistics and controls. The fault that sank the study was usually a plain line saying what a material was and where it came from.</li>
+  <li>The model recognised 2 other studies from memory, and scored 100% on both every time. Those are left out of the table.</li>
 </ul>
-<p><b>Why this run does not settle anything.</b> Three AI reviewers were then each told to attack a different part of it. The order of events and every number held up. The measurement did not.</p>
-<ul>
-  <li>The version with "no question" was still told what to look for, in one sentence. Nothing was compared with a model given no hint.</li>
-  <li>The answer keys were written by a model, from the same definitions the question uses. Several entries are disputed, including the ones behind the worst score, on the injection protocol.</li>
-  <li>A correct finding pinned to a neighbouring line was scored as a miss.</li>
-</ul>
-<p>So this run is kept as a first attempt and nothing is claimed from it. A second test is being set up to fix these points. The numbers, every reply and the reviewers' findings are in <a href="https://github.com/abryfs/blindspot/blob/014516a/runs/2026-12-29/RESULTS.md">RESULTS.md</a>.</p>
+<p class="small">Two smaller things were tried. The question was put to every passage in place of asking for three. It marked the failed step in 22 of the 25 studies, but it marked three passages in every five, so that many marks would catch it three times in four by chance. And the three ways of asking were run on eight made-up protocols, where they came out level and three of the eight answer keys did not survive two independent checks. An earlier run on four made-up protocols is kept as a first attempt. All of it, with every reply and the reviewer's findings, is in <a href="https://github.com/abryfs/blindspot/blob/claude/magical-keller-yot5ad/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
 
 <h2>How the test is kept honest</h2>
 <ol>
-  <li><b>The rules came first.</b> The method, the prompts and the scoring code were published before any test protocol was written. <a href="https://github.com/abryfs/blindspot/commit/4cc6856">Commit 4cc6856</a>.</li>
-  <li><b>The answers were held back.</b> The answer keys stayed out of the repository while the model ran. Only a fingerprint of each was published first. <a href="https://github.com/abryfs/blindspot/commit/bf2cad7">Commit bf2cad7</a>.</li>
-  <li><b>The model got one prompt and one protocol.</b> A fresh copy each time, told to open nothing else.</li>
-  <li><b>The replies were published before the answers.</b> <a href="https://github.com/abryfs/blindspot/commit/c33f817">Commit c33f817</a>. The opened keys match the fingerprints from step 2. GitHub's own record of pushes shows the order: rules at 01:55, fingerprints at 02:10, replies at 02:14, answers at 02:16, all UTC.</li>
-  <li><b>Code does the scoring.</b> The tables come from code that anyone can rerun.</li>
-  <li><b>What would count against it was written down first,</b> and it is reported when it happens.</li>
-  <li><b>Then it was attacked.</b> The reviewers' findings are published with the results, including the ones that undo the conclusions.</li>
+  <li><b>The answer was not written by a model.</b> It is where each study actually failed, as stated in its retraction notice or in a later paper.</li>
+  <li><b>The studies were chosen by a rule.</b> 42 came from a filter on the public Retraction Watch database and 12 from a list named beforehand. All 54 are listed with what happened to each. 27 could be used.</li>
+  <li><b>The rules came first.</b> The method, the prompts, the scoring code and what each outcome would mean were published before any model was asked about a study. <a href="https://github.com/abryfs/blindspot/commit/e6eef08">Commit e6eef08</a>, pushed at 03:08 UTC.</li>
+  <li><b>The failed step was fixed before any review.</b> Two models, kept apart, each read the study and the later account and named the passage. Only a passage both named counts. <a href="https://github.com/abryfs/blindspot/commit/b99983b">Commit b99983b</a>, pushed at 03:20. The reviews were run after that and pushed at 03:27. The times are GitHub's own record.</li>
+  <li><b>The reviewing model saw the text and nothing else.</b> Each review was a single call with no tools and no files.</li>
+  <li><b>Memory was checked.</b> The model was asked about each study by title alone. Studies it knew are reported apart.</li>
+  <li><b>Code does the scoring,</b> and anyone can rerun it on the published replies.</li>
+  <li><b>The result is reported as it came.</b> It went against the idea.</li>
+  <li><b>Then it was attacked.</b> A separate AI reviewer recomputed every number and went after the conclusions. The numbers held. Three of my first conclusions did not, and they are withdrawn in the results.</li>
 </ol>
-<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked the answer keys. Each key was written by one AI agent and checked by another, which is not a separate check. None of it is a real lab. The question also cannot reach a step nobody wrote down, and it does not say which blind spot is worth paying to watch.</p>
-<p class="small">The idea is old. Software testing, safety engineering and hardware reliability each ask the same question in their own words. Sources are in <a href="https://github.com/abryfs/blindspot/blob/014516a/docs/prior-art.md">docs/prior-art.md</a>.</p>
+<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. Models picked out the failed passages. The reviewer found several studies badly prepared, and about a third of them doubtful as clean cases. The studies were chosen for one kind of failure, wrong or contaminated materials, and half are cell lines, so this says little about other kinds. Nearly all of them reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
+<p class="small">The idea is old. Software testing, safety engineering and hardware reliability each ask the same question in their own words. Sources are in <a href="https://github.com/abryfs/blindspot/blob/claude/magical-keller-yot5ad/docs/prior-art.md">docs/prior-art.md</a>.</p>
 
 <p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig here is not theirs or anyone's.</p>
 

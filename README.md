@@ -1,12 +1,12 @@
 # Blind spots
 
-A tool that finds an experimental setup's blind spots before a run, not after it.
+An idea for finding an experimental setup's blind spots before a run, not after it, and two tests of that idea.
 
 A blind spot is something that can go wrong without producing a signal. When one happens, the flat result that comes back looks like a failed idea.
 
 The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows is an attempt to explain the problem properly and build the tool that follows from it.
 
-Early. There is no working tool yet and no result to rely on. One small blind run has been done. Three reviews then found its measurement too soft to conclude anything from, and a second run is being set up. The write-up and the reviews are in [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md).
+There is no working tool. The idea has been tested twice and has not passed. On 27 real studies that were later retracted, a model given the question found the step that actually failed no more often than a model asked for an ordinary review, and neither was shown to beat chance. The result is in [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md). What follows on this page is the idea as first written, kept so the test can be read against it.
 
 ## Why
 
@@ -104,13 +104,17 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up example. Its second half reports the first real run and how that run was kept honest.
+A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up example. Its second half reports the test on real studies and how that test was kept honest.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
+The second run is in [runs/2026-12-29-run2](runs/2026-12-29-run2). It fixed those points and added real cases: published studies later retracted for a stated reason, where the answer is the step that actually failed. A model read each study's methods three ways, as an ordinary review, with a one-sentence hint, and with the question. Nothing in it shows the hint or the question helping. An ordinary review named the real fault in about one reply in six. The test was small, a review found faults in how several cases were prepared, and three of my first conclusions are withdrawn in the write-up.
+
 ## What I don't know
 
-Whether the map beats a random list. The first run could not settle it. Its lists beat a random list on some protocols and not others, against an answer key that is itself in doubt.
+Whether anything can pick the few unwatched steps worth checking. In the second run the question, put to every passage of a real study, marked three passages in five. A map that long does not tell anyone where to look, and nothing tested here narrows it.
+
+Whether any of this bears on the case the project started from, a working thing written off as a failure. Nearly every real case I could get was the opposite, an effect reported that was not there.
 
 I also ran the idea on this harness and found nine holes in it. The worst is that the sealed answer comes from one source with nothing able to contradict it. They are in [docs/self-check.md](docs/self-check.md).
 
@@ -121,5 +125,6 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
 - [docs/demo/index.html](docs/demo/index.html), a page with a made-up example and the state of the testing
+- [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md), the second run, on real retracted studies, which the idea did not pass
 - [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run and what three reviews found wrong with it
 - [docs/self-check.md](docs/self-check.md), the holes in this one

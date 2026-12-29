@@ -1,5 +1,7 @@
 # Second run: results
 
+> **Read this first.** An independent review, run after this page was written, found that every number here reproduces and that several sentences say more than the numbers support. The text below is left as first written. The corrections are in [After review](#after-review) at the end. Three things change. The claim that the hint did worse is withdrawn. Matching on passage numbers turned out to be a poor measure, and a fairer count is given. The follow-up was reported too favourably. What stands is that nothing here shows the hint or the question helping.
+
 Run on 29 December 2026. The rules are in [PROTOCOL.md](PROTOCOL.md), [AMENDMENT-1.md](AMENDMENT-1.md) and [real/REAL.md](real/REAL.md). Each was committed and pushed before the stage it governs.
 
 ## In short
@@ -135,3 +137,50 @@ PYTHONPATH=src python -m blindspot.run2 score runs/2026-12-29-run2
 ```
 
 Both run from the replies and keys in this folder. The article texts are not in the repository. `real/candidates.json` lists the archive id of each, and `python -m blindspot.real prep` rebuilds a case from the archive file. The follow-up figures are in `explore1/results.json`.
+
+## After review
+
+Added on 29 December 2026, after the text above. A separate AI reviewer was told to attack this write-up in both directions. It recomputed every table from the data files and all of them reproduce. Its report changed the reading in the ways below. I recomputed the figures in points 1, 6, 7 and 8 and read the replies and source text behind the named cases in points 2 and 4. The rough counts that come from reading every reply and notice, "about two thirds" in point 2, "about 8" in point 5 and "about seven" in point 6, are the reviewer's and have not been checked a second time.
+
+### What changes
+
+1. **"The hint did worse than no hint" is withdrawn.** With five cases that differ, 0.06 is the smallest p the test can give, and REAL.md set the line at 0.05. Two of the five are cases with faults of their own, h5 and r67404. Under the reviewer's other ways of scoring the gap ran from p = 0.03 to p = 1.0. What stands under every one of them is that the hint was never ahead.
+
+2. **A match on passage number is a poor measure, in both directions.** About two thirds of the hits listed the key passage for a reason that has nothing to do with what went wrong, such as a missing control. Several misses named the real fault and pinned it to the next passage. In case r51818 two ordinary reviews say the cell line "is also known to be HeLa-contaminated", which is the reason for the retraction, and they score as misses. So the sentences "Every prompt took those statements as given" and "None of them is what sank the paper" are withdrawn, and the example given under "What the reviews flagged instead" is wrong: in that case two replies did raise the identity of the cell lines, on the passages next to the key.
+
+   A fairer count was then made, declared in [explore2/NOTE.md](explore2/NOTE.md) before it was run. Two judges on different models, kept apart and not told which prompt produced a reply, each read the fault and the reply's three concerns and said whether any concern names that fault. A reply counts only when both say yes. They agreed on 96% of the 162 replies.
+
+   | Prompt | Replies that name the real fault, 25 cases not recognised |
+   |---|---|
+   | Bare | 16% |
+   | Hint | 8% |
+   | Question | 16% |
+
+   Hint minus bare is −8 points, 2 cases for and 4 against, p = 0.41. Question minus bare is 0. At least one reply named the fault in 8 of the 25 cases. There is no chance figure for this measure, so it compares the prompts and says nothing about whether one review in six is good.
+
+3. **The first follow-up was reported too favourably.** The prompt used there adds the words "or that the material is what it is said to be" to the question. That clause is not in the question as tested, and it was written after the misses were known to be about what materials were. The plain marking prompt got no such help. The fair pairing is 89% against the 75% that the same number of marks would reach by chance, p = 0.07, and not 89% against 61%. Counted by passage, 67% of key passages were marked against 59% of the others. The 24 of 27 includes the two recognised cases. Without them it is 22 of 25. The sentence "It names the right kind of place" is withdrawn. So is "In a real methods section most steps are unwatched", which rests on one pass by one model.
+
+4. **Several cases were badly prepared.** In r67404 the code took the wrong section as the methods and left out the one that says where the cell lines came from, so the key points at passages about passaging and transfection. In r70603 and r49081 one source paragraph was cut into several passages, which is how a right finding landed beside the key. In r52566 the word "withdrawn" removed an innocent paragraph. For three cases from one journal the key is every passage that holds a nucleotide sequence, because the notice does not say which was wrong.
+
+5. **About 8 of the 25 cases are doubtful as honest errors with a stated cause.** Three share one journal's standard notice and three share another's, so they are not six independent cases. Two give no firm cause. The two locators agreed on every case, which means that step filtered less than it was meant to.
+
+6. **The kind of failure does much of the work.** Thirteen of the 25 are cell line cases, and they score 12%, 4% and 12%. The other twelve score 54%, 29% and 38% against 31% by chance. About seven of the thirteen involve a named line that public lists already flag as contaminated. That is a lookup and not a blind spot. In three cases the methods say the line's identity was tested.
+
+7. **"Does not beat chance" should read "was not shown to beat chance".** The ordinary review hit in 8 of 25 cases where chance predicts 6.4. The chance of 8 or more is 0.30. A test this size could have shown a doubling over chance and nothing smaller. The sign-flip test used for the chance comparisons above assumes a symmetry these numbers do not have, and the column of cases for and against misleads there.
+
+8. **"The hint and the question did not change what the model chose" is wrong for the question.** Two replies to the same prompt share three quarters of their passages. A bare reply and a question reply share half. The question changes what is listed. It does not change how often the failed step is found.
+
+9. **Small points.** The question's zero on made-up world v3 is a reply with a stray quote mark. Its line numbers can be read and give 3, which makes the question's mean 3.0 and level with bare. "p = 0.12" for the count without h5 is 0.125. Two unrecognised cases also scored 100% under every prompt, so a full score does not by itself show memory.
+
+10. **Gaps in the record.** The order of events held: each stage's rules were pushed before its first output. But the memory judgements, which decide which cases count as recognised, were first committed together with the results. The code that builds the judge prompts was committed three minutes after it ran. The list of candidates first appears in the same commit as the prepared texts, so git cannot show that it was fixed before any text was opened. Seven auditor calls are missing from `calls.jsonl` because the first audit run stopped early.
+
+### What stands
+
+- Nothing in this run shows the hint or the question helping a model find the step that failed. That held under the declared score, under the judges' count, and under every rescoring the reviewer tried.
+- An ordinary review by this model named the real fault in about one reply in six, and in 8 of 25 cases at least once.
+- The made-up worlds' keys were too contested to measure against, by the rule set in advance.
+- The real-case test is too small and its cases too uneven to say more than that. Whether a model's review finds real failures better than chance is not settled by it.
+
+### If this were run again
+
+Score what a reply says, with judges, from the start. Cut passages at the source's own paragraphs. Read each case by hand before it enters. Draw cases across kinds of failure and not from one. Use many more of them. The public database holds about 310 more retractions under the same rule from before 2023 and about a thousand each for errors in methods and in analysis.
