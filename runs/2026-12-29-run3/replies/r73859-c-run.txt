@@ -1,0 +1,22 @@
+**No, not for the erosion result.** No measured sediment yield, plot data, gully survey or field observation is compared with 13.3 or 15.9 t ha⁻¹ yr⁻¹ anywhere in the text provided. It is cut off partway through the results, so I can't see any later comparisons.
+
+**What could have come out differently**
+- Classification accuracy could have been poor. It was moderate (83% overall, kappa 0.65), with weaker results for built-up and shrubland.
+- The simulated 2020 map could have disagreed with the observed one. This is a real test of the land-use model, though its result is not in the visible text. Even good agreement could mostly reflect land that never changed.
+- The projected 2050 areas could have favoured forest or shrub, lowering erosion.
+
+**What could not have**
+Once the projected map shifts land to higher-C classes, RUSLE must report more erosion. R, K, LS and P are meant to stay fixed, so the result is the land-use projection multiplied by borrowed C values. Nothing tests those values.
+
+**Why this matters**
+Built-up land is given C = 1, equivalent to tilled bare soil. Roofs and paved surfaces do not erode like that. Urban expansion may therefore be producing much, or even all, of the reported rise; a realistic value could shrink or reverse it. No sensitivity analysis is shown, despite a methods section describing one. Built-up is also among the less accurately classified classes.
+
+**Other warning signs**
+- The abstract says maximum likelihood classification; the methods say Random Forest.
+- The driver associations are weak (overall Cramér's V at most 0.16).
+- The K-factor units are confused in the description, although the table gives both US and SI values.
+
+The direction of change is plausible if cropland expands into forest and shrubland. The stated magnitudes, and the increase attributable to land-use change, should be rerun with defensible built-up C values and checked against observations.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

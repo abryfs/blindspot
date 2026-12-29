@@ -1,0 +1,31 @@
+## Map
+
+**1 = something separate looked; 2 = the study's own say-so; 3 = nothing said so.**
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+| 1 | Search captured all eligible datasets | 2 | Authors' own screening; no second screener reported |
+| 2 | Responders were correctly classified | 1 | Clinical scores in the source studies |
+| 3 | Correct samples and timepoints were compared | 3 | Baseline versus post-treatment never stated |
+| 4 | Preprocessing and probe mapping worked | 3 | No quality checks reported |
+| 5 | Contrast direction matched across datasets | 3 | Nothing reported |
+| 6 | Pooled estimates are sound | 2 | Model output; heterogeneity plots flag problems |
+| 7 | Selection rule was applied as described | 2 | Authors' counts, which conflict |
+| 8 | Pathways are truly enriched | 2 | GO and Reactome reuse the same gene lists |
+| 9 | Cross-disease overlap exceeds chance | 3 | No test |
+| 10 | Findings match independent biology | 1 | Prior studies, for selected genes such as FCN1; CEBPD evidence is mixed |
+
+## Judgement
+
+The blind spots sit at the foundation.
+
+- **Comparison undefined:** "Down-regulated in response" could mean responders versus non-responders at baseline, after treatment, or change over time. These answer different questions. After treatment, lower inflammatory expression in responders might simply reflect healing.
+- **Selection rule unclear:** The methods mention the top 1%, 5% FDR and p ≤ 0.05. The reported lists of about 700–2,000 genes look much larger than 1%. It is unclear whether multiplicity was controlled.
+- **Counts conflict:** The combined analysis reports 2022 consistent genes, but 350 down plus 86 up is 436. RA responders are given as both 16 and 22.
+- **Weak data:** RA has two datasets and six non-responders; PsO has 11 non-responders. Random-effects variance is poorly estimated from so few studies.
+- **Overread pathway:** Down-regulation of "IL-10 signaling" genes does not show an anti-inflammatory mechanism. That set includes many inflammatory cytokines and chemokines.
+
+The broad pattern, that inflammatory genes are lower in responders, is biologically plausible. The specific gene lists, shared genes and disease-unique pathways need reanalysis before anyone builds on them. I judged this from the article text alone, without the supplements or raw data.
+
+CONFIDENCE: 32
+VERDICT: DOUBT

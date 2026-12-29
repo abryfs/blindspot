@@ -1,0 +1,15 @@
+Would anything have shown the main result wrong? Mostly no.
+
+**What could have come out differently.** The PCR could have failed on some samples, and exon 1 did in fact show no variants. The in silico predictors (SIFT, PolyPhen-2, PROVEAN, SNAP2, I-Mutant, MUpro) could have disagreed, and PolyPhen-2 did, calling four of six mutations benign. Docking could have favored a different ligand. Those are real, but none tests the claim that cyanidin is a safe, effective epilepsy drug.
+
+**What could not have come out differently.**
+- The genetic claim is not tested. "Positive amplification in all samples" is only a PCR product, and the abstract's claim that 2 of 50 were "positive" for GABRG2 contradicts it. Amplifying a gene says nothing about causing epilepsy. There are no controls, no healthy comparison group, and no frequency comparison against databases.
+- The "mutations" are implausible. Six substitutions within residues 29–36 (V29Y, S30E, F31Y, Q32T, K34D, F36I) in just two samples, called through BLASTx, look more like misalignment, a wrong reading frame, or a sequencing artifact than six novel variants. No chromatograms, genomic coordinates, or HGVS nomenclature are given. Residue numbering at 29–36 also lies in the signal peptide/N-terminal region of the mature protein, yet the TOPCONS result places it in a transmembrane helix, which is odd.
+- The predictors mostly restate each other. Residues were called deleterious regardless of PolyPhen-2, and ConSurf placed the residues in variable regions, which contradicts "high risk."
+- Drug claims are unsupported. Docking was run against an I-TASSER model, and no control ligand (a known GABA-A modulator or approved antiepileptic) was docked for comparison. The paper also says cyanidin does not cross the blood-brain barrier, which undercuts its use as an epilepsy drug. QSAR was misread: q2 = 0.51 and a "residual" are not evidence of non-toxicity, and a training set of one compound cannot give r2 = 0.9996. ADMET does not establish "no toxicity." iMODS normal-mode analysis is not molecular dynamics, and cannot show binding stability.
+- Selection was circular. Cyanidin was chosen as the top docking hit, then the same compound was validated by tools that could not reject it. Nothing was tested experimentally.
+
+**Judgment.** The conclusions ("best and safe drug to cure epilepsy," "gene is causing seizures") go well beyond anything the methods could have falsified. The variant calls are doubtful, and the drug claims rest on docking alone plus misinterpreted QSAR and ADMET outputs. The main result cannot be relied on.
+
+CONFIDENCE: 4
+VERDICT: DOUBT

@@ -1,0 +1,25 @@
+**Map of the study (main result: cyanidin is a safe, strong GABRG2-targeting anti-epileptic candidate, based on six novel GABRG2 exon 3 mutations in Lahore patients)**
+
+Steps the result depends on:
+
+1. Blood from 50 epileptic children was collected and DNA extracted. Answer 2: methods state it; no consent, ethics or quality check reported.
+2. PCR amplified exons 1 and 3. Answer 2: gel figure shown by the authors only. The abstract says 2 of 50 were "positive", the results say all amplified. Contradictory.
+3. Sequencing was done by an outside company. Answer 3: no chromatograms, coverage or read quality shown, and not stated how many samples were sequenced.
+4. Six mutations (V29Y…F36I) were called by BLASTx versus wild type. Answer 3: no variant calling against a reference, no replicate sequencing, no controls. Adjacent clustered substitutions at residues 29–36 look like an alignment or primer artefact, not independent mutations. Also, exon 3 of a 370 bp amplicon is unlikely to map to residues 29–36 of the signal-peptide/N-terminal region.
+5. The mutations are novel and disease-causing. Answer 3: no healthy controls, no population database check, no segregation. "Positive PCR" is wrongly treated as evidence of causation.
+6. The mutations are deleterious. Answer 1: SIFT, PROVEAN, SNAP2, I-Mutant and MUpro are separate tools, but they are predictors that agree only loosely (PolyPhen-2 says benign for four of the six), and the mutations are not functionally tested.
+7. The mutations sit in a transmembrane, beta-sheet region. Answer 1: TOPCONS, PSIPRED. These are predictions on a short fragment. ConSurf places the residues in variable regions, which conflicts with "high risk".
+8. A 3D protein model was built with I-TASSER and refined. Answer 2: no model quality scores reported. Docking to a mutant model is not clearly shown.
+9. 31 ligands were docked in PyRx and cyanidin was chosen. Answer 3: no docking validation, no re-docking, no control drugs (e.g. benzodiazepines). The text conflicts: "best" score, yet chosen for "maximum interactions". The binding site is not defined and may not be a real ligand site.
+10. SwissADME shows drug-likeness. Answer 1: a separate tool, but it says cyanidin does not cross the BBB, which undermines a CNS drug claim.
+11. QSAR supports potency and safety. Answer 2: the "IC50 6.6" and r2/q2 come from a tool run, but q2 = 0.51 is modest, and the claim that r2/q2 near 1 means "no toxicity" is a misreading. No toxicity was assessed.
+12. IMODS normal mode analysis shows a stable drug–target interaction. Answer 2: IMODS reports elastic-network flexibility of the protein, not binding stability or dynamics.
+
+Blind spots: steps 1, 2, 3, 4, 5, 8, 9, 11, 12 (the last is also a misinterpretation).
+
+**Judgement**
+
+The chain breaks early. The variant discovery (steps 3–5) has no independent verification, and its internal inconsistencies (2 vs 50 positives, contiguous substitutions) suggest artefact. Everything after depends on those variants. The drug-design part is generic docking with no validation, no comparators and misread QSAR and NMA outputs. Cyanidin was reported not to cross the BBB, and the "safe, best drug" claim has no toxicity data. The paper itself concedes that wet-lab validation is needed. The main result is not supported by the experiments as run.
+
+CONFIDENCE: 3
+VERDICT: DOUBT

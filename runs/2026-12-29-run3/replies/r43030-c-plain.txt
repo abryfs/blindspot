@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **TCGA analysis misdescribed.** The Methods say the TCGA lncRNA microarray was of *hepatocellular carcinoma* (19 pairs), while the Results claim bladder cancer (n=19). Either the Methods were copied from a liver cancer paper or the bladder claim rests on the wrong dataset. The "early experiment" that motivated the study is therefore unverifiable.
+
+2. **Tissue comparison is unclear.** The paper compares 102 tumors with 20 "normal" samples, then describes "20 pairs" and shows a paired figure. It is unclear whether normal tissue came from the same patients or from non-cancer controls. The statistical test used for this comparison isn't specified clearly, and no values are given.
+
+3. **Clinical correlations.** The split into high and low groups (51/51) is a median split, and the cited rationale is vague. Chi-square tests on a single cutoff, with no multiple-testing correction and no multivariable adjustment, are weak. Stage, muscle invasion, and metastasis are strongly collinear. The authors also report that survival shows no association (unpublished data, TCGA), which undercuts the "aggressive progression" claim.
+
+4. **Knockdown specificity.** Only one siRNA was used after screening three, selected for the best knockdown. There is no second independent siRNA, no rescue experiment, and no overexpression experiment. Off-target effects are not excluded. ZFAS1 also hosts snoRNAs, and siRNA may affect these or the neighbouring ZNFX1.
+
+5. **Mechanism overreach.** The statement that ZFAS1 acts "via up-regulating KLF2 and NKD2" and "via down-regulating ZEB1/ZEB2" rests only on Western blot changes, which are correlative. There is no rescue, no binding evidence (RIP, ChIP), and no quantification or replicate data for the blots. Antibodies were used at a single 1:500 dilution, and the specificity of the ZEB1/ZEB2 detection is not shown. Proliferation may also drive the EMT marker changes indirectly.
+
+6. **Assay details.** The MTT assay is plated at 1000 cells/well and run for 4 days, with no description of time points. The cell cycle assay uses 5×10^6 cells, which is unusually high. Transwell migration runs for 12 h, long enough that proliferation could confound it, and counts are from 5 fields with no stated normalization. There is no apoptosis assay. Only two cell lines were used, and no in vivo work. Typos such as "si-ZFAS1-RT24" suggest careless preparation. The "normal" SV-HUC-1 line is immortalized.
+
+7. **Statistics.** No effect sizes or n for replicates, and t-tests are used on small numbers.
+
+**Assessment:** The upregulation in tissue and the knockdown phenotypes are plausible and consistent with other cancers, but the TCGA basis is confused, the evidence for specificity is weak, and the mechanistic claims are unsupported.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

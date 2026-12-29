@@ -1,0 +1,23 @@
+**Map of the study (main result: FCGR3A is a pan-cancer biomarker tied to tumor immunity, prognosis and drug response)**
+
+Steps the result depends on:
+
+1. Tumor vs normal FCGR3A mRNA difference (TCGA+GTEx merged) – answer 2: the Sangerbox/GEPIA output itself; TIMER/GEPIA2 re-ran the same TCGA data (not independent).
+2. Protein-level confirmation – answer 1 (partly): CPTAC and HPA looked, but only for a few tissues, with IHC being one image each, and lung went the opposite direction.
+3. Expression reflects tumor cells rather than infiltrating immune cells – answer 3: nothing separated them; cell-line and single-cell data were not clearly tied to this.
+4. Survival associations (univariate Cox) – answer 2: the Cox output itself; no multiple-testing correction, no covariates, yet called "independent."
+5. Direction of prognosis – answer 3: mixed (risk in some, protective in others), a few weak hits among ~33 cancers.
+6. Immune infiltration correlations – answer 2: TIMER estimates, which are deconvolved from the same expression, so partly circular.
+7. Immune checkpoint/chemokine co-expression – answer 2: correlation output; any immune-cell gene would correlate.
+8. MMR gene correlation – answer 2: correlation only; the claim of "maintaining tumor viability" is unsupported.
+9. Methylation lower in tumor – answer 2: UALCAN output; the link to expression is not tested, and bulk tissue composition is unaddressed.
+10. PPI/GO/KEGG/GSEA – answer 2: enrichment output; the results are expected for an Fc receptor gene, and the text mentions APOC1 (copy-paste residue), so it is not carefully checked.
+11. Drug sensitivity – answer 2: cell-line correlations are weak (|r| ≤ 0.19), and the drug sets are inconsistent; cell lines have no immune infiltrate, so the biology is unclear.
+12. Clinical utility as biomarker – answer 3: no validation cohort, no experiments, no predictive performance (AUC etc.).
+
+**Blind spots:** steps 1, 3–12 are all answer 2 or 3. Only step 2 had a separate look, and that was thin.
+
+**Judgment:** The descriptive findings (FCGR3A is higher in many tumors, correlates with immune cell markers) are probably real, but they are expected given that FCGR3A is an NK/macrophage gene, so its signal mainly reflects immune cell content in bulk tissue. The headline claims go much further: "biomarker," "immuno-oncogenic molecule," effects on drug sensitivity, MMR upregulation, and influence on methylation. These rest on uncorrected correlations from one pooled public dataset, with no independent cohorts, no adjustment for immune content, and no experiments. Prognostic signals are scattered and inconsistent in direction. Drug correlations are tiny and, for cell lines, biologically ill-matched. Text errors (APOC1, a "Figure 6C" that doesn't exist, "six cancers" listing five) suggest a templated pipeline and weak checking. The main result as framed, a candidate biomarker with causal-sounding roles, is not supported by what was done.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

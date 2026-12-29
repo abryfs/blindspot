@@ -1,0 +1,23 @@
+**Map (main result: high LBX2-AS1 drives CRC progression and 5-FU resistance, via METTL3 m6A → LBX2-AS1 → miR-422a/AKT1, and predicts 5-FU benefit)**
+
+Steps and how we know:
+
+1. LBX2-AS1 is higher in CRC than normal tissue. **1** – GEPIA/TCGA and a separate cohort A by qPCR (but 256 vs 265 count inconsistency).
+2. High LBX2-AS1 independently predicts worse OS. **1** – retrospective cohort A and GEPIA, Cox model (CIs/HRs look odd; DFS null).
+3. METTL3 m6A stabilizes LBX2-AS1 via IGF2BP1. **2** – knockdown qPCR, meRIP, RIP; shRNA/siRNA mixed, no rescue, no m6A-site mutation.
+4. Knockdown reduces proliferation, migration, invasion. **2** – two cell lines, one shRNA, no rescue or off-target control; no in vivo growth.
+5. LBX2-AS1 upregulation lowers 5-FU IC50 when knocked down. **2** – cell viability in two lines; no independent method.
+6. 5-FU resistance genes (P-gp, MRP1, BCRP) fall with knockdown. **2** – mRNA only; no protein or efflux function.
+7. LBX2-AS1 sponges miR-422a to raise AKT1. **2** – luciferase, Ago2 RIP, antagomir; the antagomir reversal was only on AKT1 mRNA, with no AKT protein or phenotype rescue.
+8. AKT1 overexpression rescues the drug-resistance gene mRNAs. **2** – qPCR only; no rescue of IC50 or 5-FU sensitivity.
+9. Low LBX2-AS1 patients benefit more from 5-FU. **3** – cohort C survival; described as 192 in Methods but 87 in Results, no untreated comparator, so prognostic vs predictive effect is not separable.
+10. Cohort B: higher expression in 5-FU resistant patients. **3** – how sensitivity was defined is never stated.
+11. PDX: low-expression tumors respond to 5-FU, high do not. **2** – sample sizes, number of PDX lines, and blinding not given; duration conflicts (24 vs 28 days); animal ethics from a different institution; no manipulation of LBX2-AS1 in PDX.
+12. Causality of LBX2-AS1 for resistance (vs correlate). **3** – no gain-of-function or in vivo knockdown with 5-FU.
+
+**Judgment**
+
+The expression and prognosis finding (steps 1–2) has independent datasets behind it, although the numbers are sloppy. The headline claim, that LBX2-AS1 promotes 5-FU resistance through miR-422a/AKT1, rests mostly on steps where the same experimental system produced and reported the result, using single knockdowns, mRNA-only readouts, and no functional rescue. The clinical and PDX evidence is correlational, with unclear definitions, inconsistent cohort sizes (265 vs 256; 192 vs 87), and inconsistent treatment durations. Several reported statistics (Table 2 CIs where the HR lies outside its interval, "n = 3 independent experiments" for patient cohorts) suggest quality-control problems. The correlation of expression with outcome is plausible, but the mechanism and the causal resistance claim are not established.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

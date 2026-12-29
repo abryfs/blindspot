@@ -1,0 +1,16 @@
+**Main concerns**
+
+1. **Cell line inconsistencies.** The Methods list 786-O, A-498, Caki-1, 769-P and HK-2 as purchased, but the culture section mentions ACHN, which was never listed. HK-2 is also grown in K-SFM with 10% FBS, which is unusual. Authentication and mycoplasma testing are not reported. Cell lines were chosen for knockdown because they showed the highest LINC00460 expression.
+
+2. **Prognostic claim is weakly supported.** The sample is small (113 patients, one center), with a median split rather than a prespecified cutoff. The Cox model includes seven covariates, with probably few events, so the HR is unstable (CI 1.11–6.18). The number of deaths is not reported. Lymph node status and TNM stage are collinear, and both are in the model. The Kaplan–Meier P of 0.014 is modest. There is no validation cohort and no multiple-testing consideration. Patients with distant metastases were excluded, which limits generalizability. The claim of "distinguishing" tumor from normal tissue has no ROC analysis. The "5-year follow-up" is unclear for patients enrolled up to 2014.
+
+3. **Mechanism is overstated.** The miR-149-5p link rests on a database prediction, a luciferase assay and an Ago2 RIP assay. The RIP lacks proper controls (the "empty vector" control is odd), and no miR-149-5p rescue experiment is done. No LINC00460 knockdown effect on miR-149-5p levels is shown, and there is no FOXM1 data. The abstract's "LINC00460 could sponge to miR-149-5p" is not shown functionally. The luciferase is described as being done with the lncRNA construct, which is not standard. The Methods describe WT/MUT LINC00460 and "anti-miR-NC" as siRNA-style products.
+
+4. **Knockdown design.** The study uses a single siRNA, with no second siRNA, no overexpression and no rescue, so off-target effects are possible. The Results text says "upregulation promotes" while the experiments are knockdowns. Proliferation was measured only up to 72 h, and proliferation was not controlled for in the migration/invasion assays. No in vivo work was done. Replicate numbers, the statistical tests for each panel, and the normalization of tissue expression (GAPDH only) are underreported. Tissue handling and RNA integrity are unreported. The P values are stated as 0.001 thresholds and not exact.
+
+5. **Reporting.** Transwell counts and the knockdown efficiency numbers are not given, and the clinical association table shows only modest P values (0.010 and 0.023) with no correction.
+
+The broad finding that LINC00460 is up in ccRCC and linked to poor outcome is plausible and consistent with other cancers and public data. But the independent prognostic value and the sponge mechanism are weakly supported, and the paper has internal inconsistencies.
+
+CONFIDENCE: 45
+VERDICT: DOUBT

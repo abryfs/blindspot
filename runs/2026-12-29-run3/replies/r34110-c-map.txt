@@ -1,0 +1,27 @@
+**Map of the study (main result: high LINC00460 in ccRCC predicts poor survival and drives proliferation/migration/invasion, possibly via miR-149-5p)**
+
+Steps and how each is known:
+
+1. Tissues were true ccRCC and matched normal, 113 pairs: **3**. Histology is stated as an inclusion criterion; no pathology review is described.
+2. LINC00460 measured accurately by qRT-PCR in tissues (GAPDH normalized): **2**. The authors report it; no replication, no second method, no reference-gene check.
+3. Tumor higher than normal: **2**. Figure 1A is the authors' own readout; no external dataset check.
+4. Median split gave high/low groups tied to lymph node status and TNM: **2**. Chi-square p = 0.010 and 0.023 are the authors' own; no correction for multiple tests.
+5. Survival follow-up complete and accurate over 5 years: **3**. No loss to follow-up, censoring, or event counts are reported. Operations ran 2011–2014, and the survival data are said to cover 5 years.
+6. High expression gives worse overall survival (log-rank p = 0.014; HR 2.6, CI 1.1–6.2): **2**. Same authors' analysis. The cohort is small, events are few, the cutoff is the median, and there is no validation cohort. Cox model includes 7 covariates for an unknown number of events. Table 1 shows patients with distant metastasis were excluded.
+7. Knockdown worked in 786-O and Caki-1: **2**. qRT-PCR by the authors; one siRNA only, no rescue, no second siRNA.
+8. Knockdown reduces proliferation (CCK-8): **2**. Authors' readout; no independent proliferation assay.
+9. Knockdown reduces migration/invasion (Transwell): **2**. Counting method not stated as blinded; no control for proliferation effects on cell numbers in 24 h.
+10. Cell lines are what they say they are: **3**. Cell-line list is inconsistent (A-498 vs ACHN). HK-2 is a normal line but is cultured in unusual conditions; no authentication or mycoplasma testing reported.
+11. miR-149-5p binds LINC00460 (prediction, luciferase, RIP): **2**. Luciferase and RIP are the authors' own; Figure 5F lacks an appropriate control for specificity and "disposition to enrich" is weak wording. Luciferase uses miRNA overexpression only. Methods mention a mismatched reagent ("anti-miR-NC").
+12. The sponge mechanism drives the phenotype: **3**. No rescue experiment with miR-149-5p inhibitor or mimic, and no FOXM1 test; the authors admit it is speculation.
+
+**Judgment**
+
+No step has a separate, independent check (answer 1). Everything rests on the authors' own readouts, and several steps (survival completeness, cell line identity, causal mechanism) have no stated check at all.
+
+The core result has two parts. The prognostic claim comes from one small single-center cohort, using a median cutoff, a borderline log-rank p, a wide confidence interval (lower bound 1.1), and a Cox model with seven covariates and unreported event counts. This is typical of lncRNA prognostic papers that often fail to replicate. The functional claim (knockdown lowers proliferation, migration, invasion) is plausible and matches other cancers, but uses a single siRNA with no rescue, so off-target effects are not excluded. The miRNA sponge mechanism is only weakly supported and is not required for the main result.
+
+The direction (higher expression in tumor, worse prognosis) is plausible and consistent with prior reports in other cancers. But the effect size and its reliability as a prognostic factor are not secure, and the paper's methodological gaps leave it unverified.
+
+CONFIDENCE: 40
+VERDICT: DOUBT

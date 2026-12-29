@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Transcription-factor claim is weak.** PRL-3 is a phosphatase with no DNA-binding domain, yet the title and conclusions say it acts "as a transcriptional factor." The ChIP uses a PRL-3 antibody, with no antibody validation and no knockdown control showing signal loss. No ChIP-qPCR enrichment values, input normalization, or negative control regions are described. Indirect binding through RAP1 or another protein is likely, and RAP1 itself binds extratelomeric DNA. No ChIP-reChIP or RAP1-depleted ChIP was done.
+
+2. **Luciferase logic.** The −1,500/+150 construct responds but −500/+150 does not, so the responsive element is inferred to lie between −1,500 and −500. There are no deletion or mutation constructs, and no empty-vector baseline. The assays used duplicates in HCT116 and HEK293, though HEK293 results are not reported. Overexpressed PRL-3 may act indirectly.
+
+3. **Causality is not established.** The RAP1 rescue is shown only by imaging. PGC-1α, SOD2 and UCP2 were never restored, so "decreased SOD2/UCP2 are probably the main cause" rests on correlation. The TCGA/GEPIA correlations are confounded by tissue and add little. Only the PRL-3 → RAP1 → PGC-1α overexpression/knockdown epistasis is tested.
+
+4. **Quantification and statistics.** Superoxide, TMRE and MitoSOX were imaged by confocal microscopy, with no mention of quantification, blinding, or fixed acquisition settings. DHE and MitoSOX are prone to artifacts, since DHE is not specific for superoxide and MitoSOX depends on membrane potential. TMRE and MitoSOX both increase with hyperpolarization, so the readouts are partly confounded. CCCP depolarizes mitochondria and affects MitoSOX loading, so it is not a clean mechanistic test. No ΔΨm normalization, mitochondrial mass control (mtDNA was actually reduced), or direct respiration measurements were included.
+
+5. **Knockdown specificity.** Two shRNAs are listed, but it is not clear that both were used consistently. The CRISPR knockout is a polyclonal or clonal line, with no rescue by re-expressing PRL-3. Off-target and clonal effects are possible. The cell-cycle NAC rescue also lacks quantification, and the NAC dose (5 mM) is high. The cell types differ between cell lines for the same experiments (shRNA in HCT116, knockout in SW480).
+
+6. **Reporting.** Western blots have no quantification or replicate data. The luciferase and CCCP reagent catalog numbers are duplicated. Only two colorectal lines were studied, and there are no in vivo or primary-tissue data.
+
+Overall, the knockdown→superoxide phenotype is plausible, but the headline mechanism (direct transcriptional regulation of RAP1 by PRL-3) is insufficiently supported.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

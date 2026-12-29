@@ -1,0 +1,23 @@
+**Map of the study (main result: hsa_circ_0006117 promotes PC progression by sponging miR-96-5p, raising KRAS and MAPK signaling)**
+
+Steps, each with how we know it happened:
+
+1. circRNA is upregulated in PC (GEO datasets, 20 paired tissues, cell lines). Answer 1: two independent GEO datasets, plus RT-qPCR on tissues. Small n, no normalization details.
+2. It is a true circRNA (divergent primers, Sanger, RNase R). Answer 1: sequencing and RNase R resistance; separate checks.
+3. It is cytoplasmic. Answer 1: fractionation plus FISH.
+4. siRNA/shRNA knocks down the circRNA specifically. Answer 2: authors' own RT-qPCR; no off-target controls, no overexpression or second-modality confirmation.
+5. Knockdown reduces proliferation, migration, invasion. Answer 2: authors' assays, no independent replication, replicate numbers unstated, no in vivo work.
+6. Knockdown lowers KRAS mRNA/protein and p-MEK/p-ERK. Answer 2: authors' blots/qPCR; no quantification described beyond software, and the cell lines carry KRAS mutations (PANC-1, MIA PaCa-2), which makes dependence on KRAS expression level ambiguous.
+7. KRAS overexpression rescues the phenotype. Answer 2: authors' rescue, only partial; no empty-vector controls described.
+8. miR-96-5p is predicted to bind both circRNA and KRAS 3′UTR. Answer 1: databases, which are separate tools, but predictions only.
+9. miR-96-5p is inversely related to circRNA and KRAS. Answer 2: authors' RT-qPCR correlations.
+10. Luciferase assays show direct binding. Answer 2: authors' assay, with the circRNA sequence cloned as linear in the reporter, which doesn't show endogenous sponging.
+11. Evidence of physical interaction (AGO2 RIP, pulldown) between circRNA and miR-96-5p. Answer 3: not done.
+12. miR-96-5p inhibitor rescues the knockdown phenotype. Answer 2: authors' assays; the inhibitor alone also boosts growth, so this is additive rather than showing dependence. No miRNA-mimic rescue of circRNA overexpression, and circRNA overexpression is never tested.
+
+**Blind spots:** Steps 4–7, 9, 10, 12 rest on the authors' own readouts with no independent check. Step 11 is missing entirely. The sponge claim in particular rests on prediction, correlation, and a reporter assay, with no AGO2 RIP or pulldown, and nothing shows the circRNA is abundant enough to titrate miR-96-5p. Gain-of-function and in vivo experiments are absent.
+
+**Judgment:** The existence, upregulation, and localization of the circRNA are well supported. The functional claim (knockdown reduces malignant behavior) is plausible but rests on a single-lab, unreplicated in vitro setup with partial rescues. The specific mechanistic claim (miR-96-5p sponge → KRAS → MAPK, "dependent") is the weakest: the rescues are partial, KRAS is mutated in the lines used, and the physical sponge evidence is lacking. The mechanism as stated is not reliable without further checks.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

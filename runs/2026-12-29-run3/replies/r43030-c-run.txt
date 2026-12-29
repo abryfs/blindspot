@@ -1,0 +1,18 @@
+**Could the main result have come out wrong, and would the study have shown it?**
+
+Main result: ZFAS1 is overexpressed in bladder cancer and acts as an oncogene, promoting proliferation, migration and invasion via KLF2/NKD2 and ZEB1/ZEB2.
+
+**What could have come out differently.** The tissue qPCR (102 tumors vs 20 normals), the cell-line comparison, the clinical correlations, and the siRNA knockdown phenotypes (MTT, cell cycle, transwell) were all real tests that could have shown no difference. The knockdown effects on proliferation and invasion are plausible and directionally tested.
+
+**What could not have failed, or is compromised.**
+- The TCGA analysis is described in Methods as a *hepatocellular carcinoma* microarray with 19 pairs, yet the Results present it as bladder cancer (n=19). Either the Methods are wrong or the bladder "validation" came from the wrong tumor type. This undermines the first line of evidence and signals sloppy provenance.
+- Tissue comparison: "20 normal bladder samples" are called "20 pairs" in Results, though they're said to be unpaired normals. Statistical test choice is unclear. Normals likely come from different patients.
+- Patient split at the median guarantees 51/51 and says nothing about threshold robustness. Many correlations tested, no multiplicity correction. Notably, ZFAS1 had no survival association, which cuts against an oncogenic-aggressiveness story, and this was relegated to "unpublished data."
+- Functional work: one siRNA (the "most effective" of three, selected by qPCR), no second siRNA, no rescue, no off-target control, only in vitro. Selecting the best siRNA raises off-target risk. MTT seeded at 1000 cells with 4-day culture while the siRNA effect is transient. Proliferation differences in MTT could reflect transfection toxicity.
+- Mechanism: the claim "via up-regulating KLF2 and NKD2... via down-regulating ZEB1/ZEB2" rests only on Western blots showing correlated changes after knockdown. No rescue, no knockdown of the mediators, no binding evidence (RIP/ChIP). The mechanism borrows from other cancers. The causal "via" wording is untested. Blots appear unquantified, single antibody dilution of 1:500 across all targets, and loading control is just β-actin.
+- No in vivo data, and the cell lines' differing expression was used to choose T24 and RT4 (not J82 or SW780), so no cell-line with low expression served as a negative check.
+
+**Judgment.** The core descriptive claim (higher ZFAS1 in tumor, knockdown reduces malignant phenotypes in vitro) is plausible and consistent with the literature, but the evidence has a clear provenance error in the TCGA part, single-siRNA design, and the mechanistic claim is essentially unsupported by the experiments. The headline "oncogenic" conclusion is probably directionally right but the mechanism should not be relied on.
+
+CONFIDENCE: 40
+VERDICT: DOUBT

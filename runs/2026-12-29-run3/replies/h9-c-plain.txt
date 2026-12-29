@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **Edges are inferred, barely validated.** An edge means a motif overlaps a footprint within 5 kb of a TF's start site. Validation rests on two small, hand-picked, well-known circuits, with no genome-wide precision or recall against ChIP-seq or perturbation data at the network level. Paralogues sharing motifs were collapsed to a randomly chosen representative, so factor-specific claims can be ambiguous.
+
+2. **Footprint artefacts.** DNaseI has strong sequence preferences that can mimic or hide footprints. No naked-DNA correction is described.
+
+3. **Cell selectivity is confounded.** Footprint counts vary more than fivefold (434,000 to 2.3 million). No replicate networks, depth matching or noise baseline are reported. Some "cell-specific" edges may reflect detection differences, so the 5% shared figure is hard to interpret.
+
+4. **"Neuronal" architecture is overstated.** Triad significance profiles are coarse. Signal transduction, developmental and neuronal networks already fall in a similar superfamily, so resemblance to *C. elegans* neurons is not specific. Similarity is judged largely by eye, without a statistic or comparison against alternative network classes.
+
+5. **Controls are not matched.** The motif-only and pooled networks differ greatly in density from individual networks. Loss of similarity may partly reflect density, not the biological value of footprints. Random subsampling to equal edge numbers would test this.
+
+6. **Biological claims are anecdotal.** New identity regulators are not tested. The RAR-α result in APL comes from one cell line, with no null model or loop counts to judge its significance.
+
+**Judgement**
+
+The broad observation that the 41 networks have similar three-node motif profiles despite differing edges is plausible and probably reproducible computationally. Cell-type clustering that matches lineage also suggests real signal. However, the individual edges, the degree of cell selectivity and the biological meaning of the "neuronal" resemblance are much less secure. I would use the networks as hypothesis generators, not as established regulatory circuitry. Depth-matched replicates, bias-corrected footprints and systematic edge benchmarking should come first.
+
+CONFIDENCE: 52
+VERDICT: DOUBT

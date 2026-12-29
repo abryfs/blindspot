@@ -1,0 +1,18 @@
+**Would anything have shown the main result to be wrong?** For the hub-gene claim, only partly. For the prognostic model and nomogram, essentially no.
+
+**What could have come out differently**
+- The qPCR and IHC could have shown no tumor–normal difference. That check is real, but weak. Only 4 tumor and 4 normal samples were used, the "paired" t-test was applied to tissues that aren't obviously paired, and 10 hub genes were tested with only the three significant ones reported. The IHC has no quantification and only 5 normal samples.
+- The knockdowns could have had no effect, and for BUB1 on proliferation they apparently did not. The text itself reports significance only for CDC20 and CCNB2, yet the abstract and conclusions claim all three affect proliferation. That is the one place the study contradicted its own narrative, and the narrative was kept anyway.
+
+**What could not have come out differently**
+- Choosing mitotic genes (CDC20, BUB1, CCNB2) as hubs from tumor-vs-normal DEGs almost guarantees they are higher in tumors. Proliferation genes always are. This tests nothing about Wilms-specific biology.
+- Knockdown efficiency is never shown, and there is only one cell line, no normal-cell control and no rescue. Reduced proliferation after silencing a cell-cycle gene is the expected result and does not distinguish a specific role.
+- The Discussion says the hub genes are "significantly associated with survival," but no analysis shows this. None of the three appears in the 7-gene model.
+- The prognostic model went through univariate, LASSO and multivariate Cox selection on the same 125 TARGET patients. It then used a median cut-off and reported AUCs on those same patients. With no external or held-out validation, the good AUCs (0.73–0.82) are expected from overfitting. The authors acknowledge no validation set.
+- The nomogram includes the risk score, which was fitted on the same data. Beating its own components in AUC is therefore uninformative. The "preoperative prediction" claim also doesn't fit a model that uses stage.
+- Sloppy details lower trust: DEG counts that don't add up (4437 + 5327 > 5584), tumor/normal imbalance across merged GEO batches, and gene-name errors.
+
+**Judgment:** The hub-gene upregulation is plausible but nearly guaranteed by the selection method, and the functional evidence is thin and partly contradicted. The prognostic signature and nomogram are untested for generalization. Nothing in the study could have exposed their failure.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

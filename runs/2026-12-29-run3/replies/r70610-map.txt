@@ -1,0 +1,27 @@
+**Map of the study (main result: NR2F1-AS1/miR-190a/PHLDB2 ceRNA drives EMT in GC via AKT3 expression and phosphorylation)**
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+| 1 | Screen of TCGA genes picks NR2F1-AS1 as EMT-linked lncRNA | 1 | Public TCGA data via Xiantao (correlational) |
+| 2 | siRNA/OE actually changes NR2F1-AS1, PHLDB2, miR-190a levels | 1 | qPCR/WB per manipulation |
+| 3 | NR2F1-AS1 changes EMT phenotype (morphology, Transwell, markers) | 1 | Transwell, WB, IF; but only one siRNA lines, 2–3 cell lines |
+| 4 | miR-190a binds NR2F1-AS1 and PHLDB2 3'UTR | 1 | Dual luciferase WT vs mutant (BGC823 only) |
+| 5 | NR2F1-AS1 lowers miR-190a and raises PHLDB2 (sponge) | 1 | qPCR/WB after OE; no AGO2-RIP, no endogenous-level test |
+| 6 | Rescues: mimic-190a reverses NR2F1-AS1; PHLDB2-OE reverses mimic-190a | 2 | Supplementary only; text says so, no detail on controls |
+| 7 | PHLDB2 changes EMT markers | 1 | WB, IF, Transwell, morphology |
+| 8 | PI3K/AKT enrichment, AKT3 chosen over AKT1/2 | 2 | Bioinformatic correlation only; the choice rests on expression patterns, not on testing AKT1/2 |
+| 9 | NR2F1-AS1/PHLDB2 OE raise AKT3 and phospho-AKT | 2 | WB; the phospho antibody (S472/3/4) recognizes all three AKT isoforms, so it does not show AKT3-specific phosphorylation |
+| 10 | AKT3 knockdown blocks PHLDB2-induced EMT | 1 | WB in one cell line (BGC823); "knockout" is actually siRNA lentivirus |
+| 11 | AKT1/AKT2 not involved | 3 | Never tested experimentally |
+| 12 | Conclusion that AKT3 phosphorylation is "essential" and the axis is upstream of AKT3 | 3 | Nothing separately tested AKT3-specific phosphorylation or a rescue by re-expressing AKT3 |
+
+**Judgment**
+
+The upstream part (lncRNA–miR–mRNA axis affecting EMT) has reasonable support: luciferase with mutants, expression changes, and phenotype assays all agree. Weaknesses remain. These include the absence of RIP/AGO2 pulldown, ceRNA stoichiometry doubts for a lncRNA that is lowly expressed and slightly lower in tumor than normal, heavy reliance on overexpression (60–100x), key rescues relegated to supplements, one-sided statistics (t-tests on triplicates without multiple comparison correction), and "three independent experiments" without clear biological replication. Phenotype readouts such as proliferation and apoptosis also go in the same direction as EMT claims, which fits a general effect on cell health, not specifically EMT.
+
+The headline claim, that AKT3 phosphorylation is required, is the weakest part. The pan-AKT phospho antibody cannot attribute signal to AKT3. The knockdown was tested in one line, and siRNA knockdown of AKT3 may reduce EMT through any route, so it does not show a PHLDB2→AKT3 specific path. No AKT1/2 comparison and no AKT3 rescue were done. The "AKT3 over AKT1/2" selection is a TCGA correlation argument.
+
+So the axis is plausible, while the AKT3-specific mechanism is not demonstrated as stated.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

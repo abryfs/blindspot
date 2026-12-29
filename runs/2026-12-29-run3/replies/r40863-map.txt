@@ -1,0 +1,33 @@
+## Map
+
+Main result: *M. murinus* and *M. ravelobensis* occasionally hybridize, with low gene flow.
+
+Answers: **1** = something separate looked, **2** = the thing itself said so, **3** = nothing said so.
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+| 1 | Field species labels are right | 1 | Genomic clustering, PCA |
+| 2 | Samples are uncontaminated and unswapped | 3 | No check reported |
+| 3 | Reads and genotypes are free of reference or batch bias | 2 | Pipeline's own filters |
+| 4 | Admixed ancestry is detected | 1 | PCA beside NGSadmix (same data) |
+| 5 | The 26% individual is a real F2/F3 hybrid | 3 | No heterozygosity or ancestry-tract test |
+| 6 | Low-level admixture in 12 others is real | 2 | NGSadmix estimates only |
+| 7 | Allele sharing shows introgression | 1 | Patterson's D, block jackknife |
+| 8 | Gene-flow models beat no-flow models | 1 | fastsimcoal2 likelihoods |
+| 9 | Signal survives removing the top hybrid | 2 | Rerun, "results not shown" |
+| 10 | Gene-flow timing is correct | 2 | Model's own estimates |
+
+## Judgement
+
+**The qualitative result is reasonably supported.** Clustering, D statistics and demographic modelling all point to some gene flow. The last two use population-level patterns, so they don't rest solely on one odd animal.
+
+**The blind spots matter:**
+- **The headline individual.** A contaminated or mixed library could also give intermediate ancestry and an intermediate PCA position. PCA and NGSadmix use the same genotype likelihoods, so their agreement cannot rule this out.
+- **D statistics.** The signal appears only with the *ravelobensis* clusters as P1 and P2. The reference genome is *murinus*, so unequal reference bias, coverage or missing data between those clusters is worth excluding. Ancestral structure can also produce nonzero D. The main text gives no D values.
+
+**The dating should not be relied on.** The panmictic model puts substantial flow after about 18.7 kyr (2Nm = 0.432). The structured model gives much weaker flow (0.063) following a split around 142 kyr. The abstract's "54–142 kyr" refers to cluster splits across models, and the structure of those models ties gene flow to them. It is not a robust independent date for hybridization.
+
+I would rely on "these species have occasionally exchanged genes", but not on the F2/F3 assignment or the timing. The most useful checks would be to re-extract and resequence the 26% individual, test its heterozygosity at species-diagnostic sites, and check its mitochondrial genome. The last would show the maternal lineage, though it would not rule out contamination by itself.
+
+CONFIDENCE: 72
+VERDICT: BELIEVE

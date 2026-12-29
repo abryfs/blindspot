@@ -1,12 +1,31 @@
 # Blind spots
 
-An idea for finding an experimental setup's blind spots before a run, not after it, and two tests of that idea.
+An idea for telling a failed hypothesis from a broken run, and three tests of that idea.
 
-A blind spot is something that can go wrong without producing a signal. When one happens, the flat result that comes back looks like a failed idea.
+A result comes back and someone decides whether to believe it. There are four ways that can go.
 
-The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows is an attempt to explain the problem properly and build the tool that follows from it.
+| | Believed | Doubted |
+|---|---|---|
+| **The result was sound** | Right | False alarm. A rerun is wasted. |
+| **The result was broken** | Miss. A wrong result is built on. | Catch |
 
-There is no working tool. The idea has been tested twice and has not passed. On 27 real studies that were later retracted, a model given the question found the step that actually failed no more often than a model asked for an ordinary review, and neither was shown to beat chance. The result is in [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md). What follows on this page is the idea as first written, kept so the test can be read against it.
+With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
+
+The idea was that one question, asked of every step before a run, would do that: how do you know that happened? Steps where nothing separate looked are blind spots, and the list of them is the map.
+
+**It has not passed.** In the third run a model read 44 published studies later retracted for an error in their materials, each paired with a matched study that has nothing on record against it.
+
+| | Catch | Miss | False alarm | Right |
+|---|---|---|---|---|
+| No process | 0 | 44 | 0 | 44 |
+| Without the map | 36 | 8 | 43 | 1 |
+| With the map | 38 | 6 | 43 | 1 |
+
+The model doubted nearly everything, so its catches came with as many false alarms. The map made no difference. It marked about two steps in three as blind spots in broken and sound studies alike. The result is in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
+
+One part of the idea is untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
+
+There is no working tool. The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows on this page is the idea as first written, kept so the tests can be read against it.
 
 ## Why
 
@@ -104,15 +123,19 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up example. Its second half reports the test on real studies and how that test was kept honest.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It reports the third run and how it was kept honest, and then shows the idea with a made-up example whose numbers are assumed.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
 The second run is in [runs/2026-12-29-run2](runs/2026-12-29-run2). It fixed those points and added real cases: published studies later retracted for a stated reason, where the answer is the step that actually failed. A model read each study's methods three ways, as an ordinary review, with a one-sentence hint, and with the question. Nothing in it shows the hint or the question helping. An ordinary review named the real fault in about one reply in six. The test was small, a review found faults in how several cases were prepared, and three of my first conclusions are withdrawn in the write-up.
 
+The third run is in [runs/2026-12-29-run3](runs/2026-12-29-run3). It dropped the search for the failed step and counted the four outcomes above, on 54 pairs of a retracted study and a matched one. It is the result at the top of this page.
+
 ## What I don't know
 
-Whether anything can pick the few unwatched steps worth checking. In the second run the question, put to every passage of a real study, marked three passages in five. A map that long does not tell anyone where to look, and nothing tested here narrows it.
+Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
+
+Whether a lab's own records would show what a published paper does not. A wrong cell line leaves no mark in a methods section.
 
 Whether any of this bears on the case the project started from, a working thing written off as a failure. Nearly every real case I could get was the opposite, an effect reported that was not there.
 
@@ -124,7 +147,8 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a page with a made-up example and the state of the testing
-- [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md), the second run, on real retracted studies, which the idea did not pass
+- [docs/demo/index.html](docs/demo/index.html), a page with the result and a made-up example
+- [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md), the third run, which counts the four outcomes on real studies
+- [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md), the second run, on whether a model can point at the step that failed
 - [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run and what three reviews found wrong with it
 - [docs/self-check.md](docs/self-check.md), the holes in this one

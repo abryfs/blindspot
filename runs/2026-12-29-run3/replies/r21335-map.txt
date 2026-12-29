@@ -1,0 +1,25 @@
+**Map of the study (≤300 words)**
+
+Main result: miR-140-5p is down in Wilms' tumor (WT) and acts as a tumor suppressor by directly targeting TGFBR1, so its knockdown drives growth through TGFBR1 upregulation.
+
+Steps, with how each is known:
+
+1. Microarray on 3 tumor/adjacent pairs found 34 miRNAs differentially expressed. **Answer 2**: the array itself; no validation of array quality. Only 3 pairs, and the stated P<0.01 has no multiple-testing correction.
+2. RT-PCR in 95 pairs confirmed miR-140-5p is down. **Answer 1**: a separate method (qPCR). Weakness: U6 normalization only, and "adjacent normal" tissue is a questionable control.
+3. ROC AUC 0.961 for diagnosis. **Answer 2**: same samples, no independent cohort, and the AUC is optimistic from selecting the best of 34 miRNAs.
+4. Low miR-140-5p tracks size, stage, nodes, and survival. **Answer 2**: same cohort, with a cutoff for high/low not stated (66 vs 29). Survival follow-up is not described.
+5. Mimic/inhibitor altered miR-140-5p levels in cells. **Answer 3**: no transfection efficiency data are reported in the methods or results.
+6. Mimic/inhibitor changed proliferation, apoptosis, migration, and invasion. **Answer 2**: the assays themselves. Proliferation is read at a single time point, day 5, and no proliferation control is given for the migration assay.
+7. TGFBR1 is a predicted miR-140-5p target. **Answer 1**: prediction databases, a separate method.
+8. Luciferase assay shows direct binding via the 3′UTR. **Answer 1**: a wild-type vs. mutant reporter, a separate readout and a good control.
+9. miR-140-5p lowers TGFBR1 protein in cells. **Answer 3**: Western blot was described only for tissue (TGFBR1 up in tumor). No blot of TGFBR1 after mimic or inhibitor is reported.
+10. sh-TGFBR1 knocked TGFBR1 down in cells. **Answer 3**: no knockdown validation is reported, and no sh-control is described.
+11. Rescue: sh-TGFBR1 abolishes the inhibitor's effects on proliferation, apoptosis, and tumor growth. **Answer 2**: only the phenotype itself. Only G401 cells were used in the mouse and rescue work. There is no sh-TGFBR1-alone arm, so a rescue could simply reflect general growth suppression by TGFBR1 loss and not epistasis. The in vivo control is a "G401" group with no inhibitor-NC, and the mice (n=6) show no blinding.
+12. Therefore, miR-140-5p acts through TGFBR1 in WT. **Answer 2**: the authors' inference from steps 8–11.
+
+**Judgment**
+
+The association (steps 1–4) is partially supported by independent qPCR, though it is a single-center study with no independent validation. Direct binding (steps 7–8) is reasonably established. The weak part is the functional claim: three links (the effect of the mimic or inhibitor on miRNA level, on TGFBR1 protein, and the efficiency of sh-TGFBR1) are unverified, and the rescue design lacks an sh-alone control. Also, the in vivo group labeled "miR-140-5p + sh-TGFBR1" is inconsistent with the methods, and the discussion contradicts the data on the direction of the clinical association ("high expression deteriorated"). That is a reporting error. The core story is plausible and consistent with the literature on other cancers, but the causal chain from miR-140-5p through TGFBR1 to phenotype rests on unverified manipulations.
+
+CONFIDENCE: 42
+VERDICT: DOUBT

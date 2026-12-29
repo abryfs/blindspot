@@ -1,0 +1,22 @@
+Could the main result be wrong, and would anything here have shown it?
+
+Main result: high LINC00460 is a prognostic factor for poor survival in ccRCC, and promotes proliferation, migration and invasion, possibly via miR-149-5p.
+
+What could have come out differently:
+- Tumor vs. normal expression in 113 paired samples, and in cell lines. A null was possible.
+- Chi-square associations with clinical features. Some came out null (size, grade, age), so this test could discriminate.
+- Kaplan-Meier and multivariate Cox on survival. This could have failed, and the HR CI of 1.11–6.18 is wide but excludes 1.
+- Knockdown phenotypes in two cell lines, with si-NC controls.
+- Luciferase WT vs. MUT: the mutant control could have shown inhibition, and did not.
+
+What could not have come out differently, or is weakly tested:
+- The cutoff is the median, chosen without a validation cohort. Survival is a single-center retrospective set with no external validation. The multivariate model has 7 covariates and a modest event count, so it is probably overfit. Also, lymph node metastasis and TNM stage are both in the model and are collinear, and the stated exclusion of distant metastasis limits the population.
+- The cell lines were picked for "outstanding expression" of LINC00460, so the knockdown was done where an effect was most likely. Only knockdown was performed, with a single siRNA apparently. No second siRNA, no rescue, no overexpression. Off-target effects are not excluded. CCK-8 can't distinguish proliferation from viability.
+- The sponge claim: the miR-149-5p link never connected to the phenotype. There is no rescue with miR-149-5p inhibitor or mimic in the knockdown cells, and FOXM1 is not tested. RIP shows enrichment in Ago2, which is expected for many RNAs. Correlation with the miRNA in tissues is weak evidence. The abstract's "could sponge" is thus supported only at the binding level.
+- Inconsistencies: ACHN is listed in the culture methods but not in the purchased lines, and A-498 is absent from the culture list. "Anti-miR-NC" is mislabeled. The luciferase construct is described as WT-LINC00460 plasmid but claims about the "3'UTR" are made. This indicates sloppy reporting.
+- Normalization to GAPDH alone in tissue; no replicate or blinding details.
+
+Judgment: The tissue overexpression and the association with outcome are plausible and consistent with prior work, and they were tested by methods that could have failed. But the prognostic claim is single-cohort with a data-driven cutoff and modest significance (P = 0.014, 0.028). The mechanistic axis was not tested functionally. The core prognostic result is moderately reliable, while the biomarker/therapy-target and miR-149-5p conclusions are overstated.
+
+CONFIDENCE: 55
+VERDICT: DOUBT

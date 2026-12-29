@@ -1,0 +1,20 @@
+**Mostly, no.** The analysis could reveal whether inflamed-tissue datasets contain inflammation-related differences, but not whether those differences are reproducible features of anti-TNFα response.
+
+**The central ambiguity.** The paper says it compares responders with non-responders, but never clearly says whether samples were taken before or after treatment, or which direction "down-regulated" means. Before treatment, the genes might predict response. After treatment, lower inflammatory, neutrophil and proliferation signals would be expected simply because responders have healed. Response is defined by that healing.
+
+**What could have come out differently**
+- The diseases might have shared no genes or pathways. Eight down-regulated genes overlapping across all three is more than chance would suggest from the list sizes, assuming about 20,000 genes. This is some evidence of common signal.
+- Direction and pathway content could also have differed, for instance with no immune enrichment.
+
+**What could not have, or was never tested**
+- Gene selection relies on nominal p ≤ 0.05 and a small fold change (1.25). The stated 5% FDR is not clearly applied to the DEG lists, so long lists prove little.
+- There is no leave-one-dataset-out analysis, permutation of response labels, independent validation, or adjustment for cell composition or baseline severity.
+- The combined 75% rule can be met without both RA datasets, so "shared" need not include RA.
+- PsO has only 11 non-responders and RA only 6.
+- Enrichment of inflamed-tissue gene lists will readily return immune terms. It does not check the lists themselves.
+- "IL-10 signaling" among down-regulated genes does not show an anti-inflammatory response. That gene set includes many inflammatory cytokines and chemokines.
+
+**Judgement.** The broad pattern, that inflammatory genes differ with response, is plausible. The specific disease-unique and shared signatures are exploratory. Check the sampling times and contrasts, apply FDR control, and replicate before building on them.
+
+CONFIDENCE: 32
+VERDICT: DOUBT

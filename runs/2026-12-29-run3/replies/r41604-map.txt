@@ -1,0 +1,25 @@
+**Map (main result: TUBA4B suppresses GC progression by sponging miR-214/216a/b, raising PTEN, and inhibiting PI3K/AKT)**
+
+1. TUBA4B is lower in GC tissue, cells and plasma. Answer 1: separate patient samples, cell lines and healthy controls were compared by qRT-PCR. Normalization used GAPDH, which is itself a possible confound.
+2. Low TUBA4B tracks clinical features and survival. Answer 1: a TCGA cohort was used as an external check. Table 2 has implausible CIs: HR 0.542 with CI 0.225–0.813 is asymmetric, and several CIs do not bracket their HRs symmetrically.
+3. Stable overexpression worked. Answer 2: qRT-PCR from the authors only. No empty-vector detail or fold change is reported.
+4. Overexpression reduces proliferation, invasion and survival in vitro. Answer 2: the authors' own assays, in two lines. No independent check. There was no knockdown in a high-expressing line.
+5. In vivo growth and metastasis are reduced. Answer 2: the authors' own mouse work. Blinding and randomization are not stated.
+6. RNA-seq shows PI3K/AKT negatively associated and PTEN up. Answer 2: the authors' own sequencing. Replicates are not stated, and a 2-fold, p<0.05 cutoff is used without multiple-testing correction.
+7. Western blot shows PTEN up and p-PI3K/p-AKT down. Answer 2: authors' blots, with no quantification or replicates described.
+8. PTEN siRNA or myr-AKT rescues the phenotype. Answer 2: authors' assays. Knockdown efficiency is not shown, and rescue is only partial.
+9. TUBA4B is cytoplasmic. Answer 1: fractionation qRT-PCR plus FISH, two methods. Roughly 20% is nuclear.
+10. TUBA4B physically binds miR-214/216a/b. Answer 2: biotin pull-down from the authors only. Key controls are missing: no AGO2-RIP, no scrambled or mutant probe, no RNase test, and miRNAs were pre-selected from predictions.
+11. Binding sites are functional. Answer 2: luciferase with mutant sites, which is reasonable but done by the authors alone. TUBA4B-miRNA luciferase uses a full-length transcript.
+12. The sponge effect is required for PTEN regulation. Answer 2: mimic plus WT or mutant TUBA4B rescue, with miRNA mimics at supraphysiologic levels. Endogenous miRNA levels and stoichiometry were not tested. Fig. 4g shows miRNA levels falling after overexpression, which does not fit a pure sponge model, since sponging generally does not lower miRNA levels.
+
+**Judgment**
+
+The clinical association is the best supported part, with an external TCGA cohort. The tumor-suppressor phenotype is plausible, but it rests on one overexpression system in two lines, with no loss-of-function data and no independent replication.
+
+The mechanistic ceRNA claim is the weakest part. The miRNA pull-down lacks AGO2-RIP and proper controls. The miRNAs fall after TUBA4B overexpression, which points to something other than simple sponging. Overexpressed lncRNA and mimic levels may not reflect endogenous stoichiometry, and TUBA4B abundance relative to the miRNAs is not shown. Several statistical details look off, such as the odd hazard-ratio intervals. Nearly every causal link was checked only by the authors' own assay (answer 2).
+
+The main result is that TUBA4B acts through a ceRNA mechanism on PTEN. That needs to be checked before anyone builds on it.
+
+CONFIDENCE: 25
+VERDICT: DOUBT

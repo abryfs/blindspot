@@ -1,0 +1,23 @@
+**Could the main result have come out wrong, and would the study have shown it?**
+
+The main claim is a causal chain: circ_0000517 sponges miR-326, which de-represses SMAD6, which drives HCC progression.
+
+**What could have come out differently (real tests):**
+- Tissue expression (50 pairs): circ up/miR-326 down could have failed to appear. Correlations with miR-326 and SMAD6 could have been absent.
+- Knockdown with two siRNAs: proliferation, migration and invasion might not have changed.
+- Luciferase wt vs mut reporters and Ago2 RIP: these could have been null. The mutant reporter is a genuine control.
+- Rescue experiments (anti-miR-326 with si-circ; SMAD6 overexpression with miR-326 mimic) could have failed to reverse the phenotypes.
+
+**What could not have come out differently, or is weak:**
+- Nearly every result is directionally the expected one, in every assay, in both cell lines, with no null or discordant result reported. That pattern is typical of a template circRNA-sponge paper where the chain is assembled to fit.
+- Circ_0000517 is derived from RPPH1, so the siRNA spanning the back-splice junction is not shown to leave linear RPPH1 untouched. Off-target and linear-transcript effects are not excluded. Knockdown specificity versus RPPH1 isn't reported.
+- Sponge stoichiometry is not addressed. Circ abundance versus miR-326 and Ago2 binding is not shown; RIP lacks a circ-mutant or miR-326 pulldown control. A decrease in luciferase from a construct containing the circ sequence doesn't show sponging at endogenous levels.
+- The chain is not tested end to end. SMAD6 is never knocked down in the circ-overexpression context, and the SMAD6 rescue is partial. The SMAD6 biology is also muddled: SMAD6 knockdown raising pSMAD1/5/8 is offered as pathway activation, yet this doesn't explain how more SMAD6 would be pro-tumor.
+- Xenograft: 10 mice total (about 5 per group), one cell line, no rescue in vivo, no blinding or randomization stated. The in vivo miR-326/SMAD6 changes are only correlative.
+- Replication is "triplicate" for in vitro work, and statistics are unadjusted t-tests/ANOVA. Survival cut at the median with no multivariable analysis. The table's chi-square P values are plausible but the 50 patients were all followed for 5 years with none lost, which is unusually clean.
+- The text says "miR-326 expression was higher than miR-1296-5p and miR-330-5p" as justification for picking miR-326, which is weak selection logic.
+
+**Judgment:** The oncogenic role of circ_0000517 in HCC cell lines is likely directionally real (supported also by prior prognostic work). The specific ceRNA mechanism via miR-326/SMAD6 is plausible but supported only by overexpression-style assays with tests that were nearly guaranteed to agree, with limited specificity controls and a small in vivo test. The mechanism should be treated as unverified.
+
+CONFIDENCE: 40
+VERDICT: DOUBT

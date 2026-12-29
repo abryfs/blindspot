@@ -1,0 +1,22 @@
+**Could anything in this study have shown the main result to be wrong?** Mostly not.
+
+**What could have come out differently**
+- The rank order of Ne, Ar, Kr and Xe for area per lipid, volume, order parameter and partitioning could have been non-monotonic. Thickness did break the trend, and the authors report it. That is one real test that was partly failed, and it was explained after the fact.
+- Xenon's distribution could have matched the other gases. It showed about 10% more xenon near the headgroups.
+
+**What could not have come out differently**
+- The ordering is nearly built in. The four gases differ mainly in Lennard-Jones size and well depth (UFF parameters), which rise monotonically from Ne to Xe. Almost any membrane property driven by gas size or solubility would line up with that order, and so would potency, which also rises with size. Four ordered points from a one-parameter series are weak evidence of a link to anesthesia.
+- There was no negative control. Helium was not run, and no non-anesthetic with similar lipid solubility was run. Neon, which is not clinically anesthetic, still perturbs the membrane, so nothing here separates anesthetic from non-anesthetic gases.
+- No check could reveal whether the membrane changes matter for anesthesia. Protein targets such as NMDA receptors were not examined. The concentrations of 1 to 3 gas molecules per lipid, which give up to 12% area expansion, are far above clinical levels, so the relevance to anesthesia is untested.
+- The force field was never validated. Simulated partition percentages were not compared with measured values.
+
+**Statistical and reporting weaknesses**
+- Each condition was a single 200 ns run, with no replicates or error bars, so the differences between neighbouring gases (for example Ne versus Ar, or Kr versus Xe) may be within noise.
+- Concentrations varied across systems, and the authors dismiss the resulting fluctuation in partitioning.
+- The methods contain inconsistencies: DPPC is mentioned in a POPE study, and the text gives both 180 ns and 200 ns.
+- Conclusions about mechanism ("sufficiently support the membrane mediated mechanism") go well beyond what the simulations can show.
+
+**Judgment:** As a narrow computational observation, larger gases perturb a simulated POPE bilayer more, and that is probably qualitatively reproducible. As evidence that these effects explain xenon's anesthetic potency or support the membrane hypothesis, it was never tested in a way that could have failed. Replicates, a helium control, validated partitioning and clinically relevant concentrations are needed before anyone builds on it.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

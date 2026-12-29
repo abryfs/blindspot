@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **The central claim conflicts with basic quantum optics.** MBS1 puts n input modes into one transmitted mode, so only one linear combination reaches D. MBS2 cannot recover n independent quantum modes from it. Phase labels that are later undone do not enlarge the capacity of a single narrowband mode unless the spectral spreading and bandwidth cost are explicitly modeled.
+
+2. **Amplifier noise is effectively ignored.** A phase-insensitive amplifier with gain about n necessarily adds noise of order n−1 quanta at its output. This remains after splitting and degrades nonclassical states. Vacuum operators appear in Methods, but their effect on fidelity is never calculated. The gain of n+1 also appears inconsistent with compensating a 1/n loss.
+
+3. **Crosstalk is averaged away incorrectly.** A small mean phase factor, ⟨e^{iθ}⟩≈0, removes only the coherent mean of unwanted terms. Their photon flux and fluctuations remain as noise in each receiver. No filtering step or signal-to-noise analysis shows that they are rejected.
+
+4. **Fidelity is asserted, not derived.** "F≈1 when M≈0" comes with no density-matrix calculation, bound or simulation. The qudit and atom–cavity model is never carried through the network, and emission and capture are not analyzed.
+
+5. **Synchronization is assumed ideal.** No analysis shows that the proposed Duffing coupling synchronizes remote oscillators accurately enough, including delay, noise and parameter mismatch.
+
+6. **The network result is unsupported here.** Optimality rests on a reduction in supplementary material that is not provided. Replacing a shared channel by m distinct channels appears to assume away the bottleneck. No capacity definition, converse bound or proof of optimality is given. The claimed advantage over earlier schemes also compares different resources.
+
+**Judgment**
+
+This is a theoretical proposal with no experiments or numerical tests. The main result, faithful simultaneous transmission through a unit-capacity common channel, does not follow from the analysis shown. It needs a full noise-inclusive, multimode treatment with explicit fidelities. I would not build on it.
+
+CONFIDENCE: 4
+VERDICT: DOUBT

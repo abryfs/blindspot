@@ -1,0 +1,28 @@
+**Mostly not for the headline claim: that each cell type independently builds a biologically meaningful, neuron-like architecture.**
+
+**What could have come out differently**
+
+- The muscle and pluripotency circuits might not have matched the best in myoblasts and ES cells. These are real tests, but of a few hand-picked factors.
+- Clustering might have failed to group related cell types. It succeeded, so the networks carry cell-type signal. That signal could come largely from which promoters are accessible, without accurate footprint-level edges.
+- The triad profiles might have differed between cell types or from *C. elegans*. They did not.
+- The motif-only and pooled networks might still have looked neuronal. They did not.
+
+**What could not have**
+
+The controls do not isolate why the resemblance appears. The motif-only network removes accessibility and footprints together, and probably changes density greatly. It cannot show that footprints matter. Pooling also changes density.
+
+The missing tests are:
+- motifs within hypersensitive sites, ignoring footprints
+- motif networks randomly thinned to each cell type's edge number
+- shuffled footprint positions within those sites
+
+If any of these gave the same profile, the convergence would reflect network construction or generic sparsity, not specific regulatory wiring. The randomised networks used for z-scores do not address this.
+
+Cell selectivity also has no replicate baseline. Differences in depth, footprint number (434,000 to 2.3 million) and thresholding could inflate the apparent rewiring. Edge accuracy is not measured at network scale here; the ChIP-seq support is cited from another paper. DNaseI's sequence preference is another possible source of false footprints that is not examined.
+
+**Judgement**
+
+The broad finding that networks differ between related and unrelated cell types is plausible. The computed similarity of triad profiles would probably reproduce. Its interpretation as an organising principle, dependent on in vivo footprints and independently achieved by each cell type, is not established. I would run the matched controls before building on it.
+
+CONFIDENCE: 47
+VERDICT: DOUBT

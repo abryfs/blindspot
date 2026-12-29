@@ -1,0 +1,23 @@
+**Map of the study (main result: GU-like clustering by GIRlncRs predicts immunotherapy markers, and a four-axis lncRNA–miRNA–mRNA ceRNA network modulates genome integrity and is a biomarker set)**
+
+Steps the main result depends on:
+
+1. GU/GS groups defined by SNV count (top/bottom 25%) → DEG lncRNAs (123). Answer 2: the authors' own limma run; no independent check.
+2. Hierarchical clustering on those lncRNAs gives GU-like/GS-like clusters. Answer 2: the clustering itself. Note SNV-based selection and clustering share the same data, so circular; no external cohort.
+3. GU-like cluster has higher TMB/MSI, checkpoint expression, POLE mutation. Answer 2: Mann-Whitney in the same TCGA data. Partly circular, since TMB and MSI correlate with SNV count by construction.
+4. These markers mean predicted immunotherapy response. Answer 3: no ICI-treated cohort was ever used.
+5. Hub lncRNAs selected by LASSO, SVM and the prognostic signature. Answer 2: the authors' own algorithms; no held-out validation of the selection.
+6. Eight-lncRNA prognostic signature works. Answer 1 (partial): a split test cohort within TCGA. Not external, and the 1-year test AUC was under 0.7. Comparison with Li/Jin signatures was done by the authors.
+7. The signature did not predict TMB/TME/ICI features. Answer 2: the authors' own comparison. It undercuts the immunotherapy claim for the signature.
+8. ceRNA axes (lncRNA–miRNA–mRNA) predicted from StarBase. Answer 3: database prediction only. No luciferase assay, no AGO-pulldown, no knockdown or rescue.
+9. The miRNA mediates a sponge interaction. Answer 3: nothing tested; miRNAs were never measured in the qPCR.
+10. qPCR of 3 lncRNAs and SALL4 in cell lines vs normal cells. Answer 1 (weak): a separate wet-lab measurement. Only four genes, only cell lines, and the normal control is unspecified. NINL, TNFSF11 and PHYHIPL were not measured. The text says BOLA3-AS1 was "reduced" while the signature calls it a risk factor, and the discussion calls it positively correlated with SALL4 (also upregulated), which are inconsistent.
+11. Genes "modulate genomic integrity": negative TMB/MSI correlation plus MSI-H proportion higher in mutated patients. Answer 2: cBioPortal correlation. Mutations are rare (0.8–6%), so the MSI-H comparison rests on few patients with no stated statistics, and the direction conflicts with the negative expression correlations. Causal wording is unsupported.
+12. Genes regulate TME infiltration, stemness, drug resistance. Answer 2: correlations (NCI-60, DNAss/RNAss); no functional test.
+
+**Judgment**
+
+The clustering result (GU-like clusters show higher TMB/MSI/checkpoints) is largely circular and shows association, not prediction of immunotherapy outcomes. The ceRNA mechanism, the paper's stated main finding, has no experimental support: no miRNA measurement, no binding or perturbation assays, and the sole wet-lab validation covers four genes in cell lines with internal inconsistencies. The claims "modulate genomic integrity" and "novel immunotherapy biomarkers" rest on correlations and a handful of mutated cases. The prognostic signature is modestly supported but only internally validated.
+
+CONFIDENCE: 8
+VERDICT: DOUBT

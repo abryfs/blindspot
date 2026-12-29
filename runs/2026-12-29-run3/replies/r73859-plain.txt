@@ -1,0 +1,21 @@
+**Main concerns**
+
+1. **Genetic claims are internally incoherent.** The abstract says only 2 of 50 samples were "positive" for GABRG2, yet the results say all samples amplified. PCR amplification of an exon is not evidence of disease involvement; every human carries the gene. The conclusion that "this gene is strongly involved in epilepsy" does not follow.
+
+2. **The six "novel mutations" are implausible.** V29Y, S30E, F31Y, Q32T, K34D and F36I are six substitutions in a span of eight residues. That pattern looks like misalignment, a wrong reading frame, a pseudogene or paralog, or a sequencing artifact, not independent SNPs. The numbering and the exon 3 position are not reconciled with the canonical protein. BLASTx is not a variant-calling method. There are no chromatograms, no reference alignment, no HGVS nomenclature, no controls, no parental or population comparison, and no check against gnomAD or ClinVar. Primer product sizes (250 and 370 bp) are not tied to the exon sequence.
+
+3. **Pathogenicity predictions are weak and contradictory.** Polyphen-2 calls four of the six variants benign or unknown, yet the paper labels them all "high risk." The Provean and SIFT results are given only as thresholds. MUpro and I-Mutant scores are barely past cutoff in places (−0.58, −0.74).
+
+4. **The docking and drug claims are unsupported.**
+   - Docking was run on a homology-modeled (I-TASSER) protein with unvalidated binding sites. The paper does not say whether the docked structure was wild-type or mutant, and the site chosen is a transmembrane residue stretch rather than a GABA or benzodiazepine site.
+   - Cyanidin was chosen partly on "maximum interactions," not on affinity alone. It has no control drugs, no benchmark docking, and no redocking validation.
+   - The "molecular simulation" is iMODS normal-mode analysis, not molecular dynamics.
+   - ADMET predicts cyanidin does not cross the blood-brain barrier, which undermines its use as an antiepileptic. This is not discussed.
+   - The QSAR figures are misread: r² = 0.9996 with q² = 0.51 suggests overfitting, and neither value implies safety or non-toxicity. "IC50 6.6" is not a measured value.
+
+5. **The conclusions are overstated.** The paper calls cyanidin a "best and safe drug," says it has "no toxicity," and claims superiority over existing antiepileptic drugs. No comparison was made and no experiments support these claims.
+
+**Judgment:** The mutation discovery is doubtful, and the drug-design chain rests on those variants plus uncontrolled docking. The main result is not reliable as it stands.
+
+CONFIDENCE: 4
+VERDICT: DOUBT

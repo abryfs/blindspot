@@ -1,0 +1,41 @@
+## Map
+
+**Main result:** linear encoding with synchronized chaotic phase shifters sends quantum states faithfully through a shared channel, giving optimal multiple-source transmission under restricted maximum-flow.
+
+No experiment or simulation is reported.
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+| 1 | Network reduces to the primitive common-channel form | 3 | SI invoked; not supplied here |
+| 2 | Phase shifters can be built from Duffing oscillators | 2 | Authors' proposal, citing related work |
+| 3 | Remote shifters synchronize accurately enough | 2 | Cited chaos studies; this setup untested |
+| 4 | Beam splitters and amplifier give the stated input-output relation | 2 | Authors' own algebra |
+| 5 | Chaotic phases average to factor M | 2 | Authors' approximation, using a standard identity |
+| 6 | M is negligibly small | 3 | Asserted; no spectrum or numbers |
+| 7 | Each output recovers its own input at full strength | 2 | Authors' equation |
+| 8 | Amplifier noise does no harm | 3 | Not analysed |
+| 9 | Other senders' signals do no harm | 3 | Only mean amplitude considered |
+| 10 | Qudit fidelity is about 1 | 2 | Asserted from step 7; no calculation shown |
+| 11 | Common channel equals m separate channels | 3 | Asserted |
+| 12 | Scheme is optimal | 3 | No bound or proof given here |
+
+Every step is a blind spot.
+
+## Judgement
+
+The blind spots matter because steps 7–9 appear to fail. Several equations are missing from the text, so this rests on the components as described.
+
+- **Signal strength (step 7).** All inputs pass through one mode. If splitter amplitudes are αⱼ and βⱼ, each normalized, unit transmission needs √G·αⱼβⱼ = 1 for every j. Since Σαⱼβⱼ ≤ 1, this requires gain **G ≥ n²**. The paper gives n+1 in the Results and n in the Methods. With balanced splitters and two users, the recovered amplitude is about 0.87 or 0.71, not 1.
+
+- **Amplifier noise (step 8).** A phase-insensitive amplifier must add noise. At G = n², each balanced output gets (n² − 1)/n noise photons, which is 1.5 for two users. That is severe for states carried by single excitations.
+
+- **Crosstalk (step 9).** Random phases can make another sender's *mean field* vanish, but they do not remove its photons. At G = n², each output still receives about one photon's worth from each other sender per input photon. It arrives scrambled, as noise.
+
+So M ≈ 0 does not imply fidelity ≈ 1. Perfect synchronization would not repair this, because the problem lies in merging, amplifying and splitting.
+
+The network-level claims of equivalence and optimality depend on faithful transmission through the shared channel, so they fall with it. The reduction in the SI might be sound as graph theory, but it could not rescue the physical channel.
+
+The idea of using synchronized phase codes to separate users may still be useful for approximate or lossy multiplexing. That would need an explicit fidelity calculation that includes amplifier noise, crosstalk and synchronization error.
+
+CONFIDENCE: 4
+VERDICT: DOUBT

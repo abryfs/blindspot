@@ -1,0 +1,21 @@
+**Map (main result: acute psilocybin increases cortical/cingulate activity and connectivity in rats, corroborated by EGR1)**
+
+1. Psilocybin was delivered and active at 2 mg/kg i.p. — **1** (separate HTR cohort, blinded counters, showed head twitches; but those were different rats)
+2. Catheter injection inside the scanner worked, with timing consistent across rats — **3**
+3. Scan after the drug was comparable to the pre-drug scan, with anesthesia depth, physiology and drift stable — **3** (isoflurane 2–3% "adjusted"; no physiology reported)
+4. Pre/post change is due to the drug rather than time under anesthesia — **3** (no saline-injected fMRI control group)
+5. Preprocessing and registration were accurate — **2** (authors describe pipeline; no QC; they admit atlas mismatch)
+6. Motion and respiration effects were controlled — **3**
+7. Degree centrality and seed-based statistics were valid — **2** (two-sample tests on paired, same-animal data, p<0.05 voxel-wise, no correction, n=10)
+8. ROI-wise FC findings hold — **2** (explicitly uncorrected across 59×59 pairs)
+9. Cingulate is the key hub — **2** (selected from exploratory, uncorrected results, then used as seed; circular)
+10. EGR1 increase reflects neural activation, measured correctly — **1** partly (separate saline group, n=3, IF counts; but antibody and quantification blinding not stated)
+11. EGR1 agrees with fMRI — **2** (authors admit different animals, anesthetized vs. awake, cingulate EGR1 not significant, and thalamic decreases not matched)
+12. Conclusion of "hyperactivity and hyperconnectivity especially in cingulate" follows — **2**
+
+**Judgment**
+
+The central problem is design: the fMRI has no vehicle control. Everything is before versus after drug in the same anesthetized animals, so any drift in anesthetic depth, physiology, or time effect is confounded with the drug. Statistics are uncorrected and uses the wrong test for within-animal data, and the "cingulate is key" claim is derived circularly from exploratory findings. Degree centrality and FC are also not the same as "activity," and the title claims increased activity that BOLD amplitude was not directly measured for. The only independent support is EGR1 with n=3 per group in awake rats, which is a different state from the scan, and the cingulate itself was not significant there. Many steps are blind spots (2 or 3). The EGR1 broad increase is plausible given known 5-HT2A pharmacology, and the HTR confirms the drug works, so a general activating effect is likely. But the specific fMRI patterns and cingulate hub conclusions are not reliably supported.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

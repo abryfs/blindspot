@@ -1,0 +1,22 @@
+**Could the main result have come out differently?**
+
+The main result is a chain: TUBA4B is low in GC and suppresses it, acting as a ceRNA sponge for miR-214/216a/b, which raises PTEN and turns off PI3K/AKT.
+
+What could have failed:
+- Expression in 83 paired tissues, plasma (37 vs 37), and cell lines could have shown no difference. Low TUBA4B is a real, falsifiable finding, though it is correlational.
+- Overexpression could have had no effect on proliferation, invasion or xenografts. The effects are shown in two cell lines and in vivo.
+- The pull-down could have enriched none of the eight predicted miRNAs. Only three came out positive, so this step had some discriminating power.
+- Luciferase with mutant sites could have failed to distinguish wild-type from mutant. This is a standard test that can fail.
+
+What could not have failed, or is weakly tested:
+- Sponging is the key claim, and it is inferred from enrichment and reporter assays with overexpressed mimics. A true ceRNA effect needs TUBA4B to be stoichiometrically comparable to the miRNAs, and no copy-number or Ago2-RIP evidence is given. The reporter and mimic assays would work for any transcript with a seed match.
+- Overexpressing TUBA4B lowered miR-214/216a/b levels. A pure sponge would not usually reduce miRNA levels, so this is not what the model predicts, and it is not discussed.
+- Rescue experiments (PTEN siRNA, myr-AKT, LY294002) show that PI3K/AKT lies downstream of the phenotype. They do not test the miRNA route specifically. No experiment knocked down the miRNAs in TUBA4B-low cells, or showed that sponge-deficient TUBA4B loses its anti-tumor effect on phenotype. The mutant-TUBA4B test was done only for PTEN mRNA.
+- Everything is gain-of-function with lentiviral overexpression. There is no knockdown of endogenous TUBA4B in cells where it is expressed. TUBA4B also shares sequence with the protein-coding TUBA4A and with the tubulin gene family, so primer and probe specificity matters, and the study does not address it.
+- The statistics look questionable. Hazard ratio confidence intervals in Table 2 do not look symmetric on the log scale, and some p values are inconsistent with the CIs (for example, 0.612 with CI 0.286–0.842, p = 0.016). The ROC AUC is called "prognostic" when it is diagnostic. The survival cutoffs are unspecified. The study runs several tests with no multiplicity correction.
+- The mRNA-seq has no stated replicates.
+
+Overall, the tumor-suppressive phenotype is probably real, because the tests could have failed and there is both in vitro and in vivo support. The specific ceRNA mechanism is much less secure, because the design could not distinguish sponging from other routes.
+
+CONFIDENCE: 40
+VERDICT: DOUBT

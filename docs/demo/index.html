@@ -82,9 +82,43 @@
     </tbody>
   </table>
 </div>
-<p>With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms. Everything on this page is in service of that count.</p>
+<p>With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms. The test below makes that count.</p>
 
-<h2>The hypothesis</h2>
+<h2>The test</h2>
+<p>On 29 December 2026 this count was made on real studies. 44 published studies that were later retracted for a stated error in their materials were each paired with a study from the same journal and year that has nothing on record against it. A model read each one as it was first published and said believe or doubt. It did this without the map and with it.</p>
+<div class="card">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Broken, doubted<br>catch</th><th scope="col">Broken, believed<br>miss</th><th scope="col">Sound, doubted<br>false alarm</th><th scope="col">Sound, believed<br>right</th></tr></thead>
+    <tbody>
+      <tr><td>No process</td><td>0</td><td>44</td><td>0</td><td>44</td></tr>
+      <tr class="key"><td>Without the map</td><td>36</td><td>8</td><td>43</td><td>1</td></tr>
+      <tr class="key"><td>With the map</td><td>38</td><td>6</td><td>43</td><td>1</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>The idea did not pass.</b></p>
+<ul>
+  <li>The model doubted nearly every study, broken or sound. The catches came with as many false alarms, so the verdict says nothing about which result to doubt.</li>
+  <li>Asked for a number in place of a verdict, it gave the broken study less confidence than its matched sound one in 18 pairs with the map and more in 21. Without the map it was 17 and 23. Chance is an even split.</li>
+  <li>The map made no difference. Its verdicts and its numbers were nearly the same as without it.</li>
+</ul>
+<p><b>Why.</b> The map marked about two steps in three as blind spots in the broken studies, and about two in three in the sound ones. In a published study nearly every step is reported by the people who did it, with nothing separate looking. That is as true of studies that stood as of studies that fell, so the question gets the same answer for both.</p>
+<p><b>What is left.</b> One part of the idea has never been tested: adding a separate check to a run before it happens, such as a sample known to work, and counting whether fewer broken runs get through. That is a change to the experiment and not a way of reading it. It needs a lab.</p>
+<p class="small">The full result, with a third way of asking that did no better, is in <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run3/RESULTS.md">RESULTS.md</a>.</p>
+
+<h2>How the test is kept honest</h2>
+<ol>
+  <li><b>No model decided which studies were broken.</b> That comes from the public record of retractions.</li>
+  <li><b>Code chose the pairs.</b> Each broken study is matched to the nearest study in the open archive from the same journal, year and kind. Every pair is listed, with each study that was turned down and why.</li>
+  <li><b>The rules came first.</b> The method, the prompts, the pairs and the scoring code were published before any study was read. <a href="https://github.com/abryfs/blindspot/commit/30c9eb3">Commit 30c9eb3</a>, pushed at 05:02 UTC. The times are GitHub's own record.</li>
+  <li><b>The model saw the text and nothing else.</b> Each reading was a single call with no tools. Any paragraph that mentions a retraction or correction was removed, from broken and sound studies alike.</li>
+  <li><b>Memory was checked.</b> The model was first shown each title and abstract alone. Ten pairs where it claimed to know what happened later were set aside before the readings.</li>
+  <li><b>Code does the scoring,</b> and anyone can rerun it on the published replies.</li>
+  <li><b>The result is reported as it came.</b> It went against the idea.</li>
+</ol>
+<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. "Sound" means only that nothing is on record against a study. One model read each study once. The failures are of one kind, wrong or contaminated materials, which may leave no mark in a paper at all. Published papers are not lab records. And every broken study here reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
+
+<h2>The idea that was tested</h2>
 <p>Ask one question of every step the result depends on, before the run.</p>
 <p class="q">How do you know that happened?</p>
 <ol>
@@ -95,12 +129,12 @@
 <p>The last two are blind spots. Write the steps down in a list and mark each one watched or blind spot. That list is the <b>map</b>.</p>
 <p>The hypothesis has two parts.</p>
 <ol>
-  <li>A model reading a written protocol can find the blind spots that matter. This was tested, and it did not hold. The result is further down.</li>
+  <li>A model reading a written protocol can find the blind spots that matter. This was tested, and it did not hold. The result is above.</li>
   <li>A check on each blind spot means fewer working therapies written down as failures. This part is assumed here. Testing it needs real lab records.</li>
 </ol>
 
 <h2>A made-up example</h2>
-<p>This part is not a test. It is a made-up rig that shows what the hypothesis says should happen if both parts are true. The first part has since been tested and did not hold. That test is further down.</p>
+<p>This part is not a test. It is a made-up rig that shows what the hypothesis says should happen if both parts are true. Its numbers are assumed, not measured. The test above is the measurement, and it did not come out this way.</p>
 <p>Here is the map of one made-up injection run. Eight steps, four of them blind spots.</p>
 <div class="card">
   <table class="map" id="map">
@@ -138,30 +172,14 @@
 </div>
 </details>
 
-<p class="small">The example gives the loop a perfect map, with all four blind spots found. Over many runs it settles at <span id="longrun"></span>. If only two of the four are found, which is closer to what the first real test saw, it settles at <span id="halfrun"></span>. A blocked needle that nobody wrote down is the main reason "with the map" does not stay at zero.</p>
+<p class="small">The example gives the loop a perfect map, with all four blind spots found. Over many runs it settles at <span id="longrun"></span>. If only two of the four are found, it settles at <span id="halfrun"></span>. A blocked needle that nobody wrote down is the main reason "with the map" does not stay at zero.</p>
 <details>
   <summary>Every made-up number on this page</summary>
   <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run plus its checks and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
 </details>
-<h2>The test of the four outcomes</h2>
-<p id="run3">This test is being run. Its rules were written down first and are in <a href="https://github.com/abryfs/blindspot/blob/claude/magical-keller-yot5ad/runs/2026-12-29-run3/PROTOCOL.md">PROTOCOL.md</a>.</p>
+<h2>Two earlier tests</h2>
+<p>Before this, a model read the methods of 25 published studies that were later retracted for a stated error, and listed where each might have gone wrong. It named the real fault in about one review in six. Giving it the question did no better than an ordinary review. That test asked whether a model can point at the step that failed. It did not count the four outcomes. An earlier run on made-up protocols was too soft to show anything. The full account is in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
 
-<h2>An earlier test</h2>
-<p>Before that, a model read the methods of 25 published studies that were later retracted for a stated error, and listed where each might have gone wrong. It named the real fault in about one review in six. Giving it the question did no better than an ordinary review. That test asked whether a model can point at the step that failed. It did not count the four outcomes. The full account is in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
-
-<h2>How the test is kept honest</h2>
-<ol>
-  <li><b>The answer was not written by a model.</b> It is where each study actually failed, as stated in its retraction notice or in a later paper.</li>
-  <li><b>The studies were chosen by a rule.</b> 42 came from a filter on the public Retraction Watch database and 12 from a list named beforehand. All 54 are listed with what happened to each. 27 could be used.</li>
-  <li><b>The rules came first.</b> The method, the prompts, the scoring code and what each outcome would mean were published before any model was asked about a study. <a href="https://github.com/abryfs/blindspot/commit/e6eef08">Commit e6eef08</a>, pushed at 03:08 UTC.</li>
-  <li><b>The failed step was fixed before any review.</b> Two models, kept apart, each read the study and the later account and named the passage. Only a passage both named counts. <a href="https://github.com/abryfs/blindspot/commit/b99983b">Commit b99983b</a>, pushed at 03:20. The reviews were run after that and pushed at 03:27. The times are GitHub's own record.</li>
-  <li><b>The reviewing model saw the text and nothing else.</b> Each review was a single call with no tools and no files.</li>
-  <li><b>Memory was checked.</b> The model was asked about each study by title alone. Studies it knew are reported apart.</li>
-  <li><b>Code does the scoring,</b> and anyone can rerun it on the published replies.</li>
-  <li><b>The result is reported as it came.</b> It went against the idea.</li>
-  <li><b>Then it was attacked.</b> A separate AI reviewer recomputed every number and went after the conclusions. The numbers held. Three of my first conclusions did not, and they are withdrawn in the results.</li>
-</ol>
-<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. Models picked out the failed passages. The reviewer found several studies badly prepared, and about a third of them doubtful as clean cases. The studies were chosen for one kind of failure, wrong or contaminated materials, and half are cell lines, so this says little about other kinds. Nearly all of them reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
 <p class="small">The idea is old. Software testing, safety engineering and hardware reliability each ask the same question in their own words. Sources are in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/docs/prior-art.md">docs/prior-art.md</a>.</p>
 
 <p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig here is not theirs or anyone's.</p>

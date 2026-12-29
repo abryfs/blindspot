@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Built-up C-factor.** Built-up land gets C = 1, equivalent to tilled bare fallow. Much urban land is sealed by roofs and paving and yields little soil. Since built-up area is projected to be a major contributor in 2050, the rise from 13.3 to 15.9 t ha⁻¹ yr⁻¹ may largely reflect this assumption. Grassland (0.23) is also unusually high and close to cropland (0.28). No sensitivity test of these values appears.
+
+2. **Classification reliability.** The abstract says maximum likelihood, while the methods say Random Forest. Kappa is only 0.65, and built-up and shrubland have weaker accuracy. Errors in these classes feed directly into the transition probabilities and erosion estimates.
+
+3. **Projection validation.** The methods describe simulating 2020 for comparison with the observed map, but the supplied text is cut before any result. Agreement statistics, especially location agreement for changed pixels, are essential. The description also mixes CA-Markov, Land Change Modeler and AHP weighting, so the procedure is hard to reproduce.
+
+4. **RUSLE inputs.** R relies on three stations over eight years. P values and their spatial assignment are not clearly given. The LS calculation uses flow accumulation with no stated slope-length cap, which can inflate values in channels.
+
+5. **Uncertainty.** Sensitivity and Sobol methods are discussed, but I see no results. There is also no comparison with measured sediment yield or field erosion data. A difference of 2.6 t ha⁻¹ yr⁻¹ could easily change in size with plausible alternative inputs.
+
+**Judgement**
+
+Holding R, K, LS and P constant is a reasonable way to isolate land-use effects, and more erosion is plausible if vegetation gives way to cropland. However, the magnitude, and possibly much of the increase, depends on questionable C values and an inadequately demonstrated projection. Absolute rates should not guide planning without checks. I would rerun with realistic built-up and grassland C values, report projection validation and give uncertainty ranges. This assessment is limited to the supplied, truncated text.
+
+CONFIDENCE: 25
+VERDICT: DOUBT

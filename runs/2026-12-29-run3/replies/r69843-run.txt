@@ -1,0 +1,20 @@
+**Could the main result have come out differently?**
+
+The main claim is that psilocybin produces hyperactivity and hyperconnectivity in cortical regions, especially the cingulate, and that fMRI and EGR1 converge on this.
+
+What could have come out differently: the EGR1 immunofluorescence compared psilocybin to saline in separate, unanesthetized rats, so a null or decrease was possible, and some regions did show only trends. The HTR experiment had a saline control and could have shown no effect.
+
+What could not have shown the result wrong:
+
+1. The fMRI has no vehicle control. The design is pre versus post injection in the same rats under isoflurane, with 10 rats and no saline-injected scanned group. Any drift in anesthesia depth, temperature, time since induction, or injection stress would produce pre/post differences that look like drug effects. Nothing in the design separates psilocybin from time or injection. Also, post-scan data begin 10 min after injection, so they are not matched to the EGR1 timepoint (60 min).
+
+2. The statistics are lenient. Voxelwise maps used p<0.05 apparently uncorrected, and a "two-sample test" was applied to before/after data from the same animals, which is the wrong test for paired data. ROI-wise FC explicitly used no multiple-comparison correction across 59×59 pairs, so about 5% of pairs would flag by chance. The "cingulate changed most" conclusion was picked from this exploratory matrix, then used to choose the seed for the next analysis (circular). Smoothing of 0.3 mm FWHM at 0.35 mm voxels is minimal, and the DC threshold of 0.2 is arbitrary.
+
+3. The convergence between modalities is weak. The authors concede the regions don't match, the cingulate EGR1 increase was not significant, and thalamic/hypothalamic BOLD decreases had no EGR1 counterpart. Different rats, different anesthetic states, and n=3 per group for IF means "convergence" was judged loosely, and any pattern could be read as consistent. Both increases and decreases are interpreted as supporting the narrative.
+
+4. Cortical "hyperactivity" is inferred from degree centrality and FC, which are not activity measures, and BOLD under isoflurane with serotonergic vasoactive effects is confounded. The conclusion about the key role of hub regions is not tested by any manipulation.
+
+The EGR1 increase with a saline comparison is probably real in some regions, but the fMRI-based central claim lacked a control that could refute it.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

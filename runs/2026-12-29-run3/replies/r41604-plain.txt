@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Internal inconsistencies in the data.** Table 1 gives a significant association with tumor size (p = 0.036), but the counts (18/24 low vs 27/14 high) are borderline. The hazard ratios in Table 2 are suspect: several 95% CIs do not contain or are asymmetric around the point estimate (e.g., gender HR 1.089, CI 0.635–1.456; TUBA4B 0.542, CI 0.225–0.813), which is not how Cox CIs behave on a log scale. This suggests the numbers were not produced by standard software output.
+
+2. **Mislabelled and weak biomarker claims.** The ROC for plasma is called "prognostic" in the figure legend but is diagnostic. n = 37 per group, no validation cohort, and no early-stage analysis. The claim that loss of TUBA4B is "an early process" is unsupported. The median-split cutoff is not defined. The TCGA validation is not described.
+
+3. **Overexpression only.** All function is shown by ectopic overexpression in two lines, with no knockdown in a line with high endogenous expression. Overexpressed lncRNA at supraphysiological levels can sponge miRNAs nonspecifically.
+
+4. **Weak ceRNA evidence.** The pull-down and luciferase assays show binding, but there is no AGO2-RIP and no check of the stoichiometry of TUBA4B versus the miRNAs. Pull-down controls are unspecified (no sense/scrambled details, no RNase check). The sponge model predicts that miRNA levels would stay unchanged or that the miRNAs would be sequestered, yet miRNA levels fall after TUBA4B overexpression, which points to degradation or another mechanism. The miRNAs' quantification relies on U3 as the reference. Three unrelated miRNAs (miR-214 and miR-216a/b) sharing a site is unusual and unexplained.
+
+5. **Rescue design.** PTEN siRNA and myr-AKT rescues are not shown to be specific, and knockdown efficiency is not shown. The miRNA mimic "threefold proliferation" is large. The PI3K/AKT effect of LY294002 is not separated from general toxicity. There is no PTEN protein data for the miRNA experiments (mRNA only).
+
+6. **Methods gaps.** The RNA-seq has no replicate count, no multiple-testing correction (p < 0.05 raw), and no accession. The cell-line source is stated as ATCC for lines such as SGC-7901, BGC-823 and MGC-803, which are not ATCC lines; there is no authentication. The invasion assay is missing the Matrigel mention, and the in vivo work lacks blinding or randomization.
+
+Overall, the direction is plausible, but the statistical irregularities and weak mechanistic design reduce reliability.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

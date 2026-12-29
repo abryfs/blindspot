@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **The contrast is undefined.** The paper never says whether samples were taken before treatment, after it, or both, or what the reference group is. Several IBD datasets (e.g., GSE16879) include both baseline and post-treatment biopsies. Post-treatment differences would mostly reflect healing, not predictors or mechanisms of response. Pooling repeated samples from the same patients would also violate independence.
+
+2. **The significance criteria are unclear.** Genes are called differential at "p ≤ 0.05" with a fold change of at least 1.25, while a 5% FDR and a "top 1%" filter are also mentioned. If nominal p values were used, many of the hundreds to thousands of genes could be false positives.
+
+3. **The counts are inconsistent.** The combined analysis reports 2022 consistent genes, but only 350 down and 86 up. IBD totals 1998, but its parts sum to 1997. RA is given as 16/6 and also as 22/6.
+
+4. **The data are small and heterogeneous.** RA has only two datasets and very few non-responders, and PsO has 11 non-responders. Tissues, drugs, time points and response definitions differ. Random-effects variance cannot be estimated well from two or three studies. There is no leave-one-study-out analysis, assessment of effect direction by study, or independent validation.
+
+5. **Cell composition is confounded with expression.** Lower immune, neutrophil or cell-cycle transcripts in bulk biopsies probably reflect less infiltrate and proliferation. Reading IL-10 signalling as a revealed anti-inflammatory mechanism is unsupported, since these genes fall along with general inflammation.
+
+6. **Shared findings are weakly tested.** The overlap of 8 down and 3 up genes is not compared with chance. The combined analysis may be dominated by IBD, which has most of the patients. The enrichment background is not reported.
+
+**Judgement**
+
+The broad pattern, that inflammatory transcripts are lower in responding tissue, is biologically plausible and would probably recur. The specific gene lists, shared signature and combined-analysis pathways should not be relied on until the analysis is repeated with sampling time separated, one sample per patient per contrast, FDR control, and sensitivity analyses. It offers hypotheses, not validated biomarkers.
+
+CONFIDENCE: 32
+VERDICT: DOUBT

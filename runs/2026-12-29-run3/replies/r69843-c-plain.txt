@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **State definitions differ between groups.** Models and local minima were derived separately for AD and NC, then collapsed into "major" and "minor" states. In the DMN, AD has eight minima and NC five, so "minor" pools four basins in AD but apparently only one in NC. The headline contrast (14.4% vs 1.8%) may largely reflect this partition. CEN has a similar mismatch (eight vs six). Both groups should be scored against a common landscape.
+
+2. **The landscape differences are not shown to be robust.** Extra shallow minima can arise from noise or sampling. No model-fit accuracy is reported, and there is no bootstrap, split-half or subject-resampling analysis.
+
+3. **Head motion and noise are serious confounds.** AD patients typically move more. Preprocessing lists realignment and WM/CSF removal, but no motion-parameter regression, scrubbing or group comparison of motion. Noisier signals would produce shorter major-state durations, more minor states and more indirect transitions, which is exactly the reported pattern. Age and sex matching should also be verified and adjusted for.
+
+4. **The statistics are unclear.** Values such as p<10⁻²⁵ with 72 subjects are implausibly extreme unless the groups barely overlap. They may treat time points or simulations as independent. The three state frequencies also sum to 100%, so they are not independent findings.
+
+5. **Duration measures are incoherent.** A mean run length of 0.88 is impossible for observed visits (minimum one TR, or 3 s). Subjects with no visits were perhaps counted as zero. The units (TRs or seconds) are also confused.
+
+6. **The simulation is not independent validation.** It samples from the fitted model, so it largely reproduces that model's structure.
+
+**Judgment**
+
+The SN analysis, where both groups share the same minima, still shows more minor-state occupancy in AD (22.2% vs 16.8%). This suggests something may be there. However, the effect is much smaller and remains exposed to motion confounding. The claim of markedly unstable, hyper-flexible triple-network dynamics caused by AD should be reanalysed with a common state space, motion control and subject-level statistics before anyone builds on it.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

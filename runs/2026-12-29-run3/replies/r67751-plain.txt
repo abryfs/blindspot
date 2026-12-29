@@ -1,0 +1,20 @@
+**Main concerns**
+
+1. **Discovery sample size.** The recurrence-associated circRNA screen used only 2 recurrent versus 2 non-recurrent tumors, and the public dataset used 4 pairs. The intersection leaves four candidates, and circMARK2 was chosen mainly for high expression. That is a weak basis for a prognostic claim, though the 118-patient cohort partly addresses it.
+
+2. **Cell models.** Only G401 and SK-NEP-1 were used, and 293T serves as the "normal" comparator. HEK293 is not a true normal renal control, and SK-NEP-1 is arguably not a bona fide Wilms line. The PDX data are thinly described.
+
+3. **Knockdown specificity.** Backsplice-junction shRNAs and siRNAs can have off-target effects. Only sh-2 was carried forward after sh-1 was less effective. No rescue with a shRNA-resistant circMARK2 is described in the visible text, nor are controls with MARK2 linear knockdown. Overexpression gave only a slight proliferation effect but was claimed to increase metastasis, with n=6 mice and "representative" data.
+
+4. **Mechanism rests on correlative or in silico evidence.** The IGF2BP2 binding site comes from docking with a predicted 3D structure of a 234-nt circRNA. RNA pull-down with a junction probe and mass spectrometry is prone to nonspecific binding. The EMSA used an oligo rather than the circle, and the full-length-versus-mutant pulldown was done in 293T. A 7-nt motif on a small circRNA also has limited stoichiometric plausibility for stabilizing an mRNA, and no experiment shows that circMARK2 recruits LIN28B mRNA to IGF2BP2 beyond correlative assays. The key LIN28B section is cut off here, so I cannot assess it.
+
+5. **m6A and HNRNPC export.** The claim that m6A drives nuclear export via HNRNPC rests on antibody-based MeRIP, which is noisy for circRNAs. There is no site-specific mutation, and the title relies on it.
+
+6. **Statistics and reporting.** Figures show "representative experiments", and the replicates are often technical. Tests assume normality with small n. There is no blinding, no multiple-testing correction, and the cutoff for "high" circMARK2 is unspecified (the cohort may be split at the median or at an optimized point). The multivariable Cox model has few recurrence events.
+
+7. **Translational claim.** The C-SLN nanoparticle experiment is thin, with 5 mice per group, and no toxicity or off-target data.
+
+**Overall:** The association of circMARK2 with outcome and the cellular phenotypes are plausible, but the mechanistic chain (m6A, HNRNPC, export, IGF2BP2, LIN28B stabilization) rests on correlative, in silico, and antibody-based evidence with limited rescue and specificity controls. I'd want replication before building on it.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

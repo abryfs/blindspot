@@ -1,0 +1,22 @@
+**Map (main result: CDC20, BUB1, CCNB2 are hub genes upregulated in Wilms tumor and drive proliferation; a 7-gene risk score and nomogram predict OS well)**
+
+Steps:
+1. TARGET and GEO data are comparable and batch-corrected (sva, merged) — 2, authors' pipeline, no check shown.
+2. DEGs found by limma in each set and overlapped (688) — 2, software output; the TARGET count is internally inconsistent (4437+5327 ≠ 5584).
+3. PPI network hub ranking yields 10 hub genes, then 3 — 2, the selection of these 3 from the 10 isn't explained.
+4. qRT-PCR shows the 3 genes up in tumor (4 vs 4) — 1, separate assay, but tiny n, a "paired" t-test on unpaired samples, and the other 7 hubs unreported.
+5. IHC shows protein up (15 vs 5) — 1, microscopy, but no quantification or blinding stated.
+6. siRNA knockdown actually works — 3, no knockdown efficiency reported.
+7. Knockdown reduces proliferation (CCK-8, EdU) in SK-NEP-1 — 1, separate assays, but the text says BUB1 had no significant effect, while the abstract claims all three.
+8. Knockdown causes cell-cycle arrest — 1, flow cytometry; the text is vague and one cell line only.
+9. The 7-gene model is built by univariate Cox, then Lasso, then multivariate Cox on TARGET (125) — 2, the authors' fitting only.
+10. The risk score separates survival (KM, AUC 0.73–0.82) — 2, evaluated on the same data used to select and fit genes; no external validation, so AUC is optimistic.
+11. The nomogram beats single factors (C-index 0.766) — 2, same training data, no calibration or validation set.
+12. Hub genes are "associated with survival" — 3, none of the three hub genes is in the 7-gene model, and no survival analysis is shown for them.
+
+**Blind spots:** steps 1, 2, 3, 6, 9, 10, 11, 12.
+
+**Judgment:** The experimental part (the three genes are up in tumors and knockdown slows SK-NEP-1 growth) has some independent support. It is small, however, with a single cell line, no knockdown verification, an inappropriate paired test, and a claim for BUB1 that conflicts with the text. The hub-gene claim is also weakly linked to the prognostic claim: the signature contains none of the three genes. The prognostic model and nomogram rest entirely on in-sample fitting with a selection cascade on 125 patients, no validation cohort, and apparent performance reported as accuracy. Several numerical inconsistencies suggest a careless write-up. The prognostic main result cannot be relied on as it stands; the hub-gene overexpression is plausible, since these are known cell-cycle genes, but is thinly supported.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

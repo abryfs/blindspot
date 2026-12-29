@@ -1,0 +1,44 @@
+## Map
+
+**Answers:** 1 = something separate looked; 2 = the thing said so itself; 3 = nothing said so. "Looked" means reported in the text shown.
+
+| # | Step the result depends on | Answer | What looked |
+|---|---|---|---|
+| 1 | Groups really are AD and healthy | 1 | ADNI assessment, MMSE (ranges touch at 26) |
+| 2 | Groups comparable in age, sex, motion | 3 | Demographic table not shown; motion comparison absent |
+| 3 | Preprocessing removed artefacts | 3 | Steps listed, no quality check |
+| 4 | ROIs represent the three networks | 1 | External Stanford template; selection rule unstated |
+| 5 | Mean-threshold binarisation keeps the relevant signal | 3 | No sensitivity test |
+| 6 | Pairwise model fits each group | 2 | "Accurately fitted"; no fit value reported |
+| 7 | Local minima are stable, reproducible features | 3 | No resampling or split-half |
+| 8 | "Major" and "minor" states mean the same in both groups | 3 | Grouped after viewing each landscape |
+| 9 | Frequencies, transitions, durations correctly computed | 2 | The pipeline's own output |
+| 10 | Group differences are statistically sound | 2 | Its own t-tests; no multiplicity correction described |
+| 11 | Simulation confirms the dynamics | 2 | Random walk on the same fitted model |
+
+Blind spots: 2, 3 and 5–11.
+
+## Judgement
+
+**Step 8 is the serious problem.** "Minor" covers every minimum outside the two chosen pairs, and the number of such minima differs between groups:
+
+| Network | Minor minima, AD vs NC | Minor-state frequency, AD vs NC |
+|---|---|---|
+| DMN | 4 vs 1 | 14.4% vs 1.8% |
+| CEN | 4 vs 2 | 21.1% vs 11.9% |
+| SN | 4 vs 4 | 22.2% vs 16.8% |
+
+The headline gradient (DMN > CEN > SN) follows this mismatch. More minor basins would tend to produce more minor-state visits, more indirect transitions and shorter major-state stays. These are not three independent findings.
+
+The SN, where the listed patterns match, still shows a difference. That is some support for a real effect, but it is much smaller, and one major state shows no difference in frequency or duration.
+
+**Durations are also unclear.** The DMN minor state in controls lasts 0.88, although any observed visit must last at least one TR. The values may be in TR units, with non-visiting subjects counted as zero, but the paper doesn't say.
+
+**The simulation is not independent confirmation.** It can show what the fitted model implies, not whether the model or the state grouping is right.
+
+**What would settle it:** define one set of states for both groups, report model fit, match or adjust for motion, and resample subjects to see whether the minima and group differences persist.
+
+The text was cut off, so I haven't assessed the clinical correlations or any later checks.
+
+CONFIDENCE: 30
+VERDICT: DOUBT

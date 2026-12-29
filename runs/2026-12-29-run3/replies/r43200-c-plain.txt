@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Species mismatch.** Gm15290 is a mouse-annotated lncRNA (Gm prefix), yet it is measured in human NSCLC tissue and human cell lines (A549, etc.). No human ortholog or primer/sequence validation is given. The identity of the transcript detected by qPCR is unclear, and so is whether a human homolog could interact with human miR-615-5p.
+
+2. **Implausible correlation.** r² = 0.9677 between Gm15290 and miR-615-5p across 30 patients is extraordinarily tight for clinical tissue qPCR. It suggests data problems, such as pooled values, a few clustered points, or non-independent samples. Raw data are not shown.
+
+3. **Pull-down assays lack rigor.** The "cDNA probe" pull-down is detected by Northern blot with no quantification, replicates, or specificity controls. The miRNA pull-down has a mutant probe in the methods, but the results use only a scrambled control. There is no AGO2 RIP, no luciferase reporter with wild-type versus mutated binding sites, and no evidence of the direct binding that the title claims. Biotinylated probes against RNA can capture indirectly.
+
+4. **ceRNA logic not shown.** If Gm15290 sponges the miRNA, the expected effect is on miRNA activity, not necessarily on miRNA abundance. Gm15290 reduces miR-615-5p levels, which would imply degradation, and this is not addressed. Target genes (IGF2, AKT2, SHMT2) are not shown to be directly regulated, and no rescue is done with a miR-615-5p inhibitor in the knockdown cells. Western blots show only a single-cell-line, single-experiment readout with no quantification described.
+
+5. **Single cell line and design weaknesses.** Functional work is only in A549. Transfection concentrations are given in μg/ml, which is unusual. No siRNA controls beyond a scrambled one, and only one siRNA sequence, so off-target effects are not excluded. Apoptosis is measured only as early apoptotic cells. The invasion assay does not control for proliferation. The methods report PCR with 200 ng cDNA template and no clear normalization for lncRNA (18S used). Dunnett's test is used where other comparisons are needed, and "three independent experiments" are not clearly separated from technical replicates. No in vivo data.
+
+6. The miR-615-5p mimic alone is not shown relative to the co-transfection, and the rescue is only partial and not tested against a mimic control.
+
+**Assessment:** The phenotype and mechanism rest on a mouse-named lncRNA in human cells, an implausibly strong correlation, and weak evidence for direct binding. The conclusions are not adequately supported.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

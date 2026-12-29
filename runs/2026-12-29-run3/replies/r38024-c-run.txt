@@ -1,0 +1,19 @@
+**Mostly no.** The study could have produced a different gene list, but it had little chance of showing that its list was wrong.
+
+**What could have come out differently**
+- The twin comparison could have yielded other variant genes.
+- Elastic net and SVM-RFE could have selected other genes.
+- In validation, any of the 11 could have failed. Seven apparently did.
+
+**What could not have**
+- **Twin step:** One affected and one healthy twin, using blood, cannot show that the 126 variant genes relate to ENKTL. There is no replication or orthogonal confirmation, and no evidence that these variants are in the tumour or alter expression.
+- **Selection:** Choosing from 126 genes to separate 25 tumours from 15 normals would probably yield an apparently accurate classifier even if the twin step were irrelevant. There is no random-gene or permutation comparison. The 0.971 accuracy comes from the selection process, not an independent test.
+- **Pathway and immune analyses:** Samples were split by a score built to distinguish tumour from normal. Differences between high and low groups largely restate tumour-versus-normal tissue differences and cannot test the four genes.
+- **Validation:** This was the only real chance of failure, and it is badly compromised. GSE19067 is described as 21 ENKTL samples and 11 NK-cell lines, with **no normal samples**, yet the paper reports ENKTL versus normal. Either cell lines (not healthy controls) served as "normal", or the analysis used something other than what is described. The paper also does not show that the direction of change agreed with training.
+
+Sample counts are inconsistent too (70 in the abstract, 38 in the discussion, 40 and 32 in the methods). The conclusion claims "good predictive efficacy" in validation, but no predictive performance is reported there.
+
+**Judgement:** The four genes should not be relied on as ENKTL markers. A test would need independent ENKTL tumours and appropriate normal lymphoid or nasal tissue, with genes and directions fixed in advance.
+
+CONFIDENCE: 8
+VERDICT: DOUBT

@@ -1,0 +1,23 @@
+**Map of the study (main result: CDC27, ZNF141, FCGR2C, NES are ENKTL signature genes, validated in an independent set)**
+
+Steps the result depends on:
+
+1. WGS of one twin pair identifies 126 unique variant genes. Answer 2: the authors' own sequencing. Nothing separate checked the variant calls, and the paper says nothing about calling or filtering. Somatic versus germline status is not stated.
+2. The healthy twin is a valid control for the tumor. Answer 3: nobody checked it. Blood was sampled, not tumor tissue. Peripheral blood of an ENKTL patient may not carry tumor mutations.
+3. Variants in the twins link to expression-based discriminators. Answer 3: the paper concedes expression in the twins was never measured.
+4. Public datasets map the 126 genes. Answer 3: the two datasets cover different gene sets, and the overlap is not reported.
+5. The training set (GSE80632) is a fair ENKTL versus normal comparison. Answer 3: tissue types and batches are not examined.
+6. The test set (GSE19067) is a fair comparison. Answer 3: its controls are NK-cell lines, not normal tissue, which is a different contrast from training.
+7. Elastic net and SVM-RFE select 11 genes from 40 samples. Answer 2: the algorithms' own cross-validation on the training data. The "leave-one-study-out" validation is impossible with one study. No external check.
+8. The 11 genes are stable and generalize. Answer 3: the only accuracy figure (0.971) comes from the training data.
+9. Four of the 11 genes are significant in the test set. Answer 1: partially. A separate dataset was examined, but the choice of the four came after seeing the test results.
+10. Directions of change are consistent. Answer 2: limma and plots from the authors. Nothing says the directions match the training set.
+11. The four genes are linked to the twins' mutations, tumorigenesis and pathway/immune findings. Answer 2: ssGSEA and GSEA are descriptive, and causal claims ("ENKTL was caused by...") are unsupported.
+12. The genes are usable as diagnostic markers. Answer 3: no ROC or AUC on the test set, no comparison with other lymphomas or with the clinical diagnosis.
+
+**Judgment**
+
+Only step 9 involved something separate looking, and even there the control group differs (cell lines), so differences may reflect tumor versus cell-line biology, not disease. The twin-based mutation discovery, the claimed core of the study, is uncontrolled and disconnected from the expression analysis. The link between the twin variants and the expression signature is missing. The sample is tiny (n=1 per group in the twins, 40 and 32 later), and the selection and testing used overlapping logic. The "good predictive efficacy" claim has no reported performance metric on the validation set. Differential expression of four genes in a tumor versus cell-line comparison is plausible, but it does not show they are ENKTL-specific signatures, nor that the twin genetics matter.
+
+CONFIDENCE: 12
+VERDICT: DOUBT

@@ -1,0 +1,21 @@
+**Map (main result: PC-CARs recognize PHOX2B QYNPIRTTF on multiple HLAs and kill neuroblastoma, with regression in mice)**
+
+1. Peptide QYNPIRTTF really is presented on tumours (immunopeptidomics, 1% FDR): **1**, synthetic-peptide LC-MS/MS spectral match and crystal structure.
+2. Peptide is tumour-restricted (not in normal tissue): **2**, inferred from RNA and a published normal ligandome database; absence of detection is not absence of presentation.
+3. scFv 10LH selective for the peptide–HLA-A*24:02 (not MHC alone): **1**, ReD screen against 95 peptides, flow counterstains, alanine scan.
+4. Off-target safety predicted by sCRAP: **1**, tested against predicted peptides (ABCA8, MYO7B) by binding and pulsed killing; but benchmarked on one known case (MAGE-A3/TITIN), and the check is of the algorithm's own predictions.
+5. 10LH binds HLA-A*23:01 and B*14:02 with the same peptide: **1**, flow staining with recombinant pMHC; the models only guided selection.
+6. Cross-HLA binding is peptide-centric, not HLA-dependent: **2**, a structural rationale from models; the C*07:02 exception is explained post hoc; no crystal structures of the other complexes.
+7. Native PHOX2B is processed and presented on the cell lines: **1**, PHOX2B overexpression vs PRAME in SW620; tetramer staining of neuroblastoma lines. But no direct detection of the peptide on A*23:01 or B*14:02 tumour cells by MS: **3**; "ubiquitous" evidence is m/z matches only.
+8. Killing of neuroblastoma lines is antigen-specific: **1**, PHOX2B-negative HLA-matched lines, three donors, triplicate, peptide-pulse controls. B*14:02 killing never shown functionally: **3**.
+9. No toxicity to normal cells expressing the antigen: **3**, only three cancer lines tested; no primary normal cells or low-level-expression test. Fetal-only expression is inferred from RNA.
+10. In vivo regression is CAR-mediated and specific: **2**, mouse data with untransduced T-cell control, n=6, two studies per line; the details are partly in Extended Data and no PHOX2B-negative xenograft control is described.
+11. Tumour MHC upregulation: **2**, a single mouse per arm.
+12. Efficacy in A*23:01 in vivo: **2**, one line (NBSD), one construct.
+
+**Judgement**
+
+The core claim has independent support: peptide identity confirmed by synthetic spectra and structure, selective scFv with orthogonal binding and killing assays, and good in vitro specificity controls with several donors. Cross-HLA binding to A*23:01 is demonstrated functionally in vitro (pulsed) and in vivo (NBSD). The weaker points are that "breaking HLA restriction" is shown for one peptide and one receptor, B*14:02 has binding only, and safety against normal tissue is mostly predicted. Mouse studies are small but replicated and show clear regressions. Overall the claim as stated (potent killing and regression in neuroblastoma models on A*24:02 and A*23:01, with binding to B*14:02) is reasonably supported. Claims of clinical safety and generalisability are not.
+
+CONFIDENCE: 72
+VERDICT: BELIEVE

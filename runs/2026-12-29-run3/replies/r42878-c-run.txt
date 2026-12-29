@@ -1,0 +1,23 @@
+**Could the main result have come out differently?**
+
+The main result: Gly-tRF promotes LCSC-like properties and migration via NDFIP2 3′UTR targeting and AKT activation.
+
+What could have failed:
+- Mimic vs. inhibitor effects on migration (Transwell, wound healing) could have shown no change. Both directions were tested, which is a decent internal check.
+- The luciferase assay had a mutant 3′UTR control and an empty vector. The wild-type reporter was repressed while the mutant was not, so this could have failed.
+- NDFIP2 rescue could have failed to reverse the phenotype.
+
+What could not have failed, or is weak:
+- The "mimic" is a lentiviral construct carrying a hairpin-like pre-miRNA cassette (the Table 1 sequence resembles a miR-E/shRNA backbone) rather than a synthetic oligo. Its processing is uncertain, and the "NC-mimic" is not described as a matched backbone control. Gly-tRF is a 30-nt 5′-half-like fragment, so the mimic's identity and specificity are unproven. Seed-sequence mutation of the tRF itself was not done.
+- Target selection was cherry-picked from miRDB's top 8, and NDFIP2 was chosen with a strong prior. Only the mRNA qPCR pattern is shown, with no multiple-testing consideration. Other targets were not excluded as mediators.
+- The rescue overexpression is the only causal link, and it was done only in HCCLM3, only partially ("partially reverses" in the title versus "abolished" in the text), with no NDFIP2 knockdown phenocopy. Rescue with an overexpression plasmid lacking the 3′UTR would reverse almost any downstream effect, so it doesn't show that NDFIP2 is the mediator.
+- The AKT link is based on one Western blot of phospho-AKT, and the GO analysis is of NDFIP2 alone and doesn't test anything. The claim that "Gly-tRF functions via AKT" is untested, since no AKT inhibitor was used.
+- The LCSC claim relies on flow percentages (CD133 not significant in HCCLM3) and on sphere diameter rather than sphere number or limiting dilution. "Stemness" is thin.
+- Statistics are t-tests/ANOVA on triplicates, apparently without multiple-comparison correction. Inhibitor effects on stemness were not tested. The luciferase assay was done in HEK293T, not in HCC cells.
+- The clinical elevation is weak: 15 pairs, and a database difference of 755 vs 655 RPM. The IHC data concern NDFIP2 (58/84), not Gly-tRF.
+- The sequence for the inhibitor is the reverse complement of the fragment. Gly-tRF inhibition is confirmed by qPCR, but qPCR quantification of a modified, tRNA-derived fragment is prone to artifacts.
+
+The individual phenotypes (migration, sphere formation) likely reproduce in these cell lines because there are two cell lines and bidirectional manipulation. But the mechanism claims (direct targeting, AKT dependence, NDFIP2 as mediator) were not tested in ways that could have contradicted them. Overall, the phenotype is plausible, while the mechanism is overstated.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

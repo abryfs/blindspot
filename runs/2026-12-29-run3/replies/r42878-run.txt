@@ -1,0 +1,26 @@
+**Could anything have shown the main result was wrong?** Only partly. The study has several checks that could have failed, but the central claim, that LBX2-AS1 drives 5-FU resistance and predicts 5-FU benefit, is mostly tested in ways that would come out "right" even if it were false.
+
+**What could have come out differently:**
+- Tumor vs normal expression (TCGA and cohort A) could have shown no difference.
+- Knockdown of LBX2-AS1 could have left proliferation, invasion and 5-FU IC50 unchanged.
+- The vehicle-controlled PDX arms could have shown that both high and low expressers respond to 5-FU.
+- Luciferase assays with wild-type vs mutant binding sites are a genuine test of direct miR-422a binding.
+
+**What could not have shown it wrong:**
+- **Resistance is not shown to be causal.** Resistance rests on one hairpin (sh#2), two cell lines, and an IC50 shift. The text switches between siRNA and shRNA. There is no overexpression and no rescue of IC50 by antagomir-422a or AKT1. The rescue experiments read out only mRNA of P-gp, MRP1 and BCRP, not drug sensitivity.
+- **The clinical "predictor of 5-FU benefit" claim has no untreated comparison.** LBX2-AS1 already predicts poor OS in untreated-agnostic cohort A. Worse OS in high expressers within cohort C (all 5-FU treated) therefore cannot separate prognosis from prediction. No interaction test is reported.
+- **The PDX comparison is correlational.** High and low expressers come from different patients, so tumor biology is confounded. The number of models is unstated, and no in vivo manipulation was done. The duration is also inconsistent (24 days in Methods, 28 in the Fig. 7 legend).
+- **The cohort B resistance definition is not given.**
+- **Replication is thin.** "n = 3 independent experiments" with t-tests, no multiple-comparison control.
+
+**Internal inconsistencies that lower trust:**
+- Cohort A is 256 patients, but the analysis uses 265.
+- Cohort C is 192 patients in Methods but 87 in Results.
+- DFS shows no LBX2-AS1 effect, though TNM is associated with it; this was left unexplained.
+- The Table 2 hazard ratio and CIs look odd.
+- The Discussion says the axis "enhance[s] the 5-FU response," which contradicts the paper's own claim.
+
+The expression and progression findings are plausible and partly confirmed elsewhere, but the 5-FU resistance and predictive claims, and the m6A/ceRNA mechanism as the cause, are not adequately tested.
+
+CONFIDENCE: 27
+VERDICT: DOUBT

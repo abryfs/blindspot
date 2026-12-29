@@ -1,0 +1,18 @@
+**No. Nothing in this study would have exposed a wrong result.** It reports no experiment, simulation or numerical fidelity, only a derivation from an idealised model.
+
+**What could have come out differently:** Very little. The algebra could have shown that the chaotic phases fail to suppress unwanted terms. But only the averaged phase factor is examined, and "M ≈ 0" is obtained by assuming a suitable broadband, high-frequency chaotic signal.
+
+**What could not:** Fidelity is declared approximately 1 without computing an output state. Noise, imperfect synchronisation and crosstalk are never tested. The network-wide "optimality" rests on replacing each shared channel with separate channels, so it assumes the congestion has been solved. That reduction is in supplementary material not provided here.
+
+**Why the result appears wrong:**
+- Averaging e^{iθ} to zero removes other senders' mean amplitude, not their photons or fluctuations. They remain as noise at each receiver.
+- For balanced splitters (coefficients 1/√n), the wanted signal has amplitude √G/n. With the stated gain G = n+1, this is not 1 (about 0.87 for two users).
+- A phase-insensitive amplifier cannot restore loss without adding noise, which degrades unknown quantum states.
+- Sending n independent qudits at once through a channel rated for one state conflicts with basic capacity limits. Phase labels do not create extra capacity.
+
+The equations are partly missing from this copy, so I could not check every step. These objections rest on the described architecture.
+
+**Judgement:** The main claim of faithful, more efficient transmission should not be relied on. At minimum, it needs a full input-output calculation including all noise terms, with fidelity evaluated for two senders.
+
+CONFIDENCE: 3
+VERDICT: DOUBT

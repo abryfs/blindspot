@@ -1,0 +1,23 @@
+**Map (main result: Gm15290 promotes NSCLC proliferation/invasion by directly binding and suppressing miR-615-5p)**
+
+Steps, with answer number and what looked:
+
+1. Gm15290 is up-regulated in 30 NSCLC tissues and cell lines. Answer 2: the authors' own qPCR; no independent method, and primer specificity is unreported.
+2. Gm15290 is a real human transcript. Answer 3: it is a mouse-named lncRNA (Gm prefix), and no human ortholog or sequence is shown.
+3. The overexpression and siRNA constructs change Gm15290 levels. Answer 2: own qPCR (Fig 2A, 3A). The siRNA is "validated" by the vendor, with no independent check.
+4. Knockdown and overexpression change proliferation, invasion and apoptosis. Answer 2: own CCK-8, transwell and flow assays, in one cell line (A549) only. No second siRNA and no off-target controls.
+5. The effects are specific to Gm15290. Answer 3: no rescue with siRNA-resistant cDNA, and no scrambled-vector dose controls described beyond the labels.
+6. RNAhybrid predicts a Gm15290:miR-615-5p site. Answer 1: separate software, but it is only a prediction. A short miRNA will often match a long RNA.
+7. Gm15290 and miR-615-5p are inversely correlated in patients, r² = 0.9677. Answer 2: own data. An r² that high across 30 clinical samples is implausible and suggests an error or a pooled or processed dataset. Nothing checked it.
+8. Direct binding by pull-down. Answer 2: own pull-downs. The probe was a DNA oligo complementary to Gm15290, so it could pull down miR-615-5p only through the lncRNA. There was no mutant-site control for the lncRNA and no luciferase reporter. The miRNA pull-down used a mutant miRNA, but the results are described only versus a "scrambled" probe. Streptavidin-bead background is not excluded.
+9. Gm15290 lowers miR-615-5p. Answer 2: own qPCR. Mechanistically, a ceRNA sponge usually does not change miRNA abundance, so this is inconsistent with sponging. No Ago2-RIP was done.
+10. Gm15290 raises IGF2, AKT2 and SHMT2 protein. Answer 2: own western blots, 1:300–1:800 antibodies, no quantification shown. No evidence that these targets are regulated by miR-615-5p in A549 (no 3′UTR assay).
+11. miR-615-5p mimic rescues the Gm15290 phenotype. Answer 2: own assays. The rescue is partial and non-specific, since a tumor-suppressive miRNA would reduce proliferation regardless of the lncRNA. There is no miR-615-5p inhibitor or binding-site mutant to test necessity.
+12. Results are reproducible. Answer 2: "at least three independent experiments", with no separate replication. Dunnett's ANOVA is used for the tissue comparisons.
+
+**Judgment**
+
+Every step depends on the authors' own readouts. Only the binding prediction was done by an independent tool, and it is weak evidence. The causal chain (lncRNA → miRNA sponging → target proteins → phenotype) rests on correlation, a mimic rescue that cannot show specificity, and pull-downs lacking proper controls. The phenotype in a single cell line is plausible but unreplicated by a second method. The patient correlation (r² = 0.97) looks suspicious. The ceRNA claim is also internally inconsistent, because the lncRNA is said to change miR-615-5p levels. The nomenclature problem (a mouse gene name in human cells) adds doubt that the transcript was measured as claimed. The claim of direct interaction and a mechanism through miR-615-5p is not well supported. The simple observation that Gm15290 manipulation affects A549 growth might hold, but the main mechanistic result should be checked.
+
+CONFIDENCE: 15
+VERDICT: DOUBT

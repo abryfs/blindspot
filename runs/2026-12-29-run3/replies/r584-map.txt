@@ -1,0 +1,35 @@
+## Map
+
+| # | Step the result depends on | Answer | What did the looking |
+|---|---|---|---|
+| 1 | The colonies are the named species | 3 | Only collection origins given; no identity check shown |
+| 2 | The colonies still differ in host preference | 1 | Olfactometer choice assay |
+| 3 | Dissected samples contain only the intended organ | 3 | No purity or marker check reported |
+| 4 | Both species were sampled at matched age and time | 2 | The authors' stated design |
+| 5 | Replicates give reproducible profiles | 1 | Sequencing replicates, compared by clustering |
+| 6 | Both species' reads map equally well to the *gambiae* genome | 2 | The mapping software's own report |
+| 7 | "Absent" genes are truly unexpressed, not lost in mapping | 3 | No PCR or genomic check |
+| 8 | RPKM values are comparable across species and samples | 3 | No control-gene or normalization check shown |
+| 9 | Differences exceed replicate noise | 2 | Statistics on the same reads |
+| 10 | Key differences hold by another method | 3 | No qPCR or similar shown |
+| 11 | The antennal pattern recurs elsewhere | 1 | Rinker et al.'s daytime transcriptomes, with partial agreement |
+| 12 | Expression differences relate to host preference | 3 | Inference only |
+
+The Methods are cut off after rearing, so some "3" entries may be addressed in the missing text. The Results report no such checks.
+
+## Judgment
+
+**The antennal differences are the stronger part.** They rest on three replicates and have partial outside support. Still, many changes are modest (about 2-fold or less), each species is represented by one colony, and some genes reversed direction in the daytime comparison. They work as a candidate list, not as established species differences or host-preference genes.
+
+**The palp findings are much weaker**, with only two replicates per species and some warning signs:
+
+- **Broad shift:** Ors, Irs and Obps are all about 3-fold higher in *quadriannulatus* palps. This could be biology, but it could also come from tissue proportions, contamination or normalization.
+- **Possible antennal carryover:** Palp Ir profiles track antennal ones very closely (R² = 0.92 and 0.98), and many receptors appear in palps that an earlier study did not detect.
+- **Mapping imbalance:** Only 65.6% of *gambiae* palp reads mapped uniquely, against 76.4% for *quadriannulatus*. This is not explained.
+- **Species-specific genes:** Or52 and Gr48–52 were neither confirmed independently nor checked for sequence divergence or deletion in *quadriannulatus*.
+- **Internal inconsistency:** The number of Ors in *gambiae* palps is 45 in the Results and 49 in the Discussion.
+
+The claims that palps matter more in *quadriannulatus*, and that it is much more sensitive to CO₂, should not be built on without qPCR and clean repeat dissections. The proposed olfactory role for Gr48–52 also goes beyond what expression data can show.
+
+CONFIDENCE: 38
+VERDICT: DOUBT

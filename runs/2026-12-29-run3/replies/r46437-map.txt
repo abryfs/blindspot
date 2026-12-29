@@ -1,0 +1,23 @@
+**Map of the study (main result: quercetin inhibits CRC via suppressing M2-TAM polarisation and downregulating hsa_circ_0006990, acting through miR-132-3p/MUC13 and miR-342-3p/E2F1)**
+
+Steps, with the answer to "how do you know it happened?":
+
+1. THP-1 cells became M2-TAMs. **1**: flow cytometry for CD68/CD163/CD206 (but no M0/M1 comparison, and the morphology check is subjective).
+2. Quercetin inhibits M2 autophagy. **2**: MDC staining alone, with no LC3 or flux readout; the MDC staining result is the thing's own report.
+3. Quercetin shifts M2 cells to M1. **3**: only CD163/CD206 declined; no M1 markers measured, and "differentiation into M1" is asserted.
+4. M2 cells drive CRC proliferation, apoptosis resistance and invasion; quercetin reverses this. **2**: colony, TUNEL, wound and transwell assays done by the authors. The M2 cells were the same PMA+IL-4 cells and no direct quercetin effect on the CRC cells was separated out.
+5. Reversal occurs via autophagy inhibition. **3**: bafilomycin A1 is only a parallel drug; no autophagy rescue or knockdown (e.g. ATG5).
+6. M2 co-culture raises hsa_circ_0006990 in CRC cells, and quercetin lowers it. **2**: RT-qPCR, with no circular-vs-linear validation (RNase R, divergent primers, sequencing) reported.
+7. Circ_0006990 was picked from a screen. **2**: the screen table is only in the supplement; selection was by prior literature.
+8. Circ_0006990 sponges miR-132-3p and miR-342-3p. **2**: bioinformatic prediction, luciferase and expression correlation; no pulldown, AGO2-RIP or FISH.
+9. miR-342-3p targets E2F1 and miR-132-3p targets MUC13. **2**: TargetScan, luciferase and Western blots by the same lab.
+10. Circ_0006990 overexpression reverses quercetin's anti-tumour effect. **2**: rescue in colony, TUNEL and migration/invasion assays; these are the strongest causal data, but the two cell lines and the controls are not described.
+11. The full axis (circ/miR/mRNA) mediates quercetin's effect. **3**: no rescue experiment with miR mimics/inhibitors or MUC13/E2F1 overexpression under quercetin; the "confirmed" statement rests on inference from the literature.
+12. The effects occur in M2-TAM-mediated settings in vivo or in patients. **3**: no animal or clinical data; only two cell lines, three replicates, and no quercetin dose or concentration reported.
+
+**Judgement**
+
+Blind spots: steps 2 (partly), 3, 5, 11, 12 and, in part, the circular nature of the RNA. The paper connects two stories that are not tied together: quercetin acting on macrophages, and quercetin acting on circ_0006990 in tumour cells. There is no experiment showing that M2 macrophage suppression causes the circ_0006990 change, and the quercetin treatment of CRC cells may be a direct effect. The title claim (circ_0006990 downregulation mediates quercetin's effect) has some support from the rescue experiments, but the abstract's wider mechanistic claim, including the polarisation story and the miR/mRNA axis, goes beyond what was tested. Quantitative methods are thin: quercetin doses, circRNA validation, M1 markers, normalisation, and replicates are all underspecified, and the authors' own text relies on prior literature for conclusions ("it could be concluded"). The finding is plausible, but it is a typical in vitro circRNA-sponge paper with the weaknesses of that genre.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

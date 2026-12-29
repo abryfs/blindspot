@@ -1,0 +1,22 @@
+**Main concerns**
+
+1. **The validation set appears to have no normal controls.** GSE19067 is described as 21 ENKTL samples and 11 NK-cell lines, yet the authors report ENKTL-versus-normal differences in it. If the cell lines served as "normal", the comparison is invalid, since NK-cell lines are largely malignant or transformed. The direction of change for all four genes would then not show tumour-versus-normal regulation. This undermines the main claim.
+
+2. **The twin-based discovery cannot identify tumour mutations.** Only peripheral blood from one pair was sequenced. Differences could be germline (if not monozygotic), post-zygotic, clonal haematopoiesis or technical artefacts. Zygosity testing, variant-calling and filtering criteria, orthogonal confirmation and tumour sequencing are not reported.
+
+3. **Mutation and expression are conflated.** Carrying a variant in blood gives no reason to expect altered tumour expression, and no link is tested.
+
+4. **Selection is vulnerable to overfitting.** Elastic net and SVM-RFE were applied to about 40 samples, with unclear tuning and nesting of cross-validation. "Leave-one-study-out" is unintelligible with one training study. No independent classification performance (AUC, sensitivity, specificity) is reported, despite the claim of "good predictive efficacy".
+
+5. **Confounding by tissue composition.** Tumour and normal tissues likely differ in immune-cell content, site and processing, which could explain the expression differences.
+
+6. **Downstream analyses are circular or descriptive.** High and low signature-score groups largely recapitulate tumour versus normal. Enrichment and immune results therefore add no independent support. Causal statements (e.g., these pathways "cause" ENKTL) are unfounded.
+
+7. **Reporting is inconsistent.** Sample numbers are 70 in the abstract, 38 in the discussion, and 40 plus 32 in the methods. Cross-platform handling, effect sizes and adjusted P values are inadequately reported.
+
+**Judgement**
+
+The result should not be relied on. It needs reanalysis with genuine normal controls in an independent cohort, leakage-free feature selection, and confirmation of the variants in tumour tissue.
+
+CONFIDENCE: 8
+VERDICT: DOUBT

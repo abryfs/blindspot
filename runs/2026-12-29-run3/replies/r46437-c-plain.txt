@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Purely correlational, with an overreaching conclusion.** All results are from public databases with no experimental validation. Calling FCGR3A a "promising biomarker for detection, prognosis, therapeutic design and follow-up" and an "immune-oncogenic molecule" is unsupported.
+
+2. **Confounding by cell composition.** FCGR3A (CD16a) is expressed by NK cells, macrophages and monocytes. Its bulk expression therefore mostly reflects immune infiltration. The positive correlations with infiltration, checkpoint genes, chemokines and MMR genes are largely tautological. The study does not use purity adjustment or single-cell deconvolution to separate tumor-intrinsic from infiltrate-derived expression. The "overexpression in tumors" result may also reflect immune content, and TCGA-versus-GTEx comparisons carry batch effects.
+
+3. **Weak and inconsistent prognostic evidence.** Only a few cancers show significant univariate Cox results, with modest HRs (about 1.16–1.3) and no multiple-testing correction across about 33 cancers × 3 endpoints. The text calls them "independent" prognostic factors despite using univariate analysis. The direction differs by tumor (harmful in KIRC/LGG, protective in SKCM). The Discussion lists PRAD as poor-prognosis and THCA as good, which is not consistent across endpoints. "Mainly a risk factor" is therefore overstated.
+
+4. **Drug sensitivity is overinterpreted.** Correlations are tiny (|r| ≈ 0.07–0.19), and there is no FDR correction across 265 drugs. Cell lines (including hematopoietic lines with high CD16 expression) are confounded by lineage. Cell-line IC50 does not translate to patient response, and tumor cells themselves barely express FCGR3A. The claim that it is a "strong predictor" is unjustified.
+
+5. **Methylation and MMR claims are speculative.** The study concludes that FCGR3A "influences DNA methylation" and "maintains tumor viability by upregulating MMR genes", which is causal language drawn from correlation. Promoter hypomethylation in tumors is also plausibly an immune-infiltration artifact.
+
+6. **Reporting errors.** The text has copy-paste errors ("APOC1" in figure legends and the GSEA text, a wrong figure reference "Figure 6C", "six cancers" listing five). The PPI analysis described as "experimentally determined" also uses text mining. The IHC evidence rests on a few tissues, and lung contradicts the trend. The number of cell lines is inconsistent (962 vs 963 vs 886).
+
+The descriptive expression patterns are probably reproducible, but the biomarker and mechanistic conclusions are not supported.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

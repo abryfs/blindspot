@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **Tumor vs. normal comparison is unbalanced and confounded.** The GEO sets have few normals (16 total vs. 66 tumors), and the TARGET normals are likely few and not matched. Merging three microarray datasets with sva batch correction can introduce artifacts when tumor and normal proportions differ by batch. The DEG counts are also inconsistent (635+206≠841; 4437+5327≠5584).
+
+2. **Hub genes are selected by PPI degree.** Degree favors cell-cycle genes, which are nearly always proliferation-linked and upregulated in any tumor vs. normal comparison. The "hub gene" finding is thus unsurprising and weakly specific to Wilms tumor. The text says 10 hub genes were tested, yet the results show 3 and the rationale for choosing them is unclear. The selection also went from the top 10 to the top 30.
+
+3. **Experimental validation is thin.** qPCR used 4 tumors vs. 4 normals, and a paired t-test was applied to unpaired samples. Tissue counts are inconsistent (13+5 vs. 15+5). IHC is only qualitative, with no scoring. Only one cell line (SK-NEP-1) was used, with a single siRNA per gene and no rescue or knockdown-efficiency data shown. BUB1 reportedly did not affect proliferation, yet the abstract claims all three do. Knockdown of cell-cycle genes reducing proliferation is expected. No normal-kidney control cells were used. No multiple-testing handling was reported.
+
+4. **The prognostic model has no independent validation.** Univariate, then LASSO, then multivariate Cox were all done on the same 125 TARGET patients, with a median cut-off and AUCs computed on the training data. Overfitting is probable: 43 genes were reduced to 18 and then to 7, with few events. There is no external or cross-validated test. Calling the nomogram's AUC "highest" is circular, since it includes the risk score derived from the same data. Reporting 0.5-, 1-, 3-year predictions in the methods but different time points elsewhere is inconsistent.
+
+5. **The prognostic genes are disconnected from the hub genes.** None of the 7 signature genes are CDC20, BUB1 or CCNB2, yet the discussion says these three are "significantly associated with survival", which wasn't shown. Several claims (e.g., PRC1 discussion in S. pombe, "preoperative prediction of malignancy") don't match the analyses. The text has multiple errors (gene names such as CNNB2, "ender" for gender, and HR directions contradicting the discussion).
+
+6. **Missing clinical covariates**, such as histology and treatment, and no calibration curves.
+
+Overall, the upregulation of cell-cycle genes is plausible, but the claims of a validated prognostic signature and nomogram are not supported.
+
+CONFIDENCE: 22
+VERDICT: DOUBT

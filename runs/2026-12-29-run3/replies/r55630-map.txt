@@ -1,0 +1,23 @@
+**Map (main result: hsa_circ_0000517 drives HCC progression via miR-326/SMAD6 sponge axis)**
+
+Steps, with answer number and what looked:
+
+1. circ is upregulated in 50 HCC tissues vs. normal, linked to poor survival. Answer 1: qPCR on patient samples, but the same lab ran it; no independent cohort. Treated as 2 (lab's own report); Table 1 counts look odd (tumor size "≥5 cm" 22 high/8 low; sums fine).
+2. The transcript is truly circular (RNase R resistance). Answer 1: RNase R vs. linear RPPH1 control. Partial; no divergent primers, no sequencing of the junction described.
+3. siRNA knocks down circ specifically, not RPPH1 linear host. Answer 3: linear RPPH1 level after siRNA never reported. Blind spot.
+4. Knockdown reduces proliferation, colony formation, migration, invasion, cell cycle. Answer 2: CCK-8, colony, transwell, and so on, all lab-reported, two siRNAs, triplicate. Moderate.
+5. miR-326 is the relevant miRNA among candidates. Answer 2: chosen by database plus a qPCR comparison (Fig S3, oddly worded "higher").
+6. circ binds miR-326. Answer 1: luciferase wt/mut and Ago2 RIP, which are separate assays, but the RIP lacks a pulldown of the circ itself with miR-326 probe, and luciferase uses a circ sequence in a reporter, not the native circ.
+7. circ levels inversely control miR-326 in cells. Answer 1: qPCR after overexpression/knockdown.
+8. Anti-miR-326 rescues circ-knockdown phenotypes. Answer 2: rescue assays, reported by the same lab. Anti-miR could have independent pro-growth effects; the anti-miR-alone control is absent.
+9. miR-326 targets SMAD6 3′UTR. Answer 1: luciferase wt/mut plus RIP.
+10. circ controls SMAD6 protein via miR-326. Answer 2: western after circ overexpression in mimic cells; no circ-knockdown plus SMAD6 rescue, and no miR-326 inhibitor on SMAD6 level reported.
+11. SMAD6 overexpression rescues miR-326 mimic effects. Answer 2: rescue assays; "partly reversed" SMAD6 protein. Never tested in the full chain (circ knockdown plus SMAD6 re-expression).
+12. In vivo, sh-circ reduces tumor growth. Answer 3 for blinding and randomization: 10 mice total (about 5 per group), single cell line, no randomization, blinding, or exclusions mentioned; the readouts are the lab's own.
+
+**Blind spots:** steps 3, 12 (3); 4, 5, 8, 10, 11 (2). Steps 1, 2, 6, 7, 9 have separate checks, but all are internal to this lab.
+
+**Judgment:** The pieces are the standard circRNA-sponge template: correlation, luciferase, Ago2 RIP, rescues. They are internally consistent but weak on the usual failure points. Sponge stoichiometry is not addressed (a circ with a few sites sponging a miRNA with many targets is rarely plausible). Knockdown specificity relative to the linear host RPPH1 is unverified. Rescue designs lack single-agent controls. The axis is never tested end-to-end in one experiment. In vivo evidence is small. The oncogenic-phenotype claim (circ knockdown reduces growth) is likely reproducible, since RPPH1-locus knockdowns often do that. The specific miR-326/SMAD6 mechanism is much less secure.
+
+CONFIDENCE: 35
+VERDICT: DOUBT

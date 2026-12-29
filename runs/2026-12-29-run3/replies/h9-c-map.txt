@@ -1,0 +1,30 @@
+## Map
+
+Main result: TF networks are highly cell-selective, yet all share a neuronal-like architecture.
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+| 1 | DNaseI cuts in 41 cell types were sequenced | 1 | Sequencer |
+| 2 | Footprints mark protein occupancy, not cutting bias or noise | 2 | Caller's own 1% FDR; no naked-DNA control shown here |
+| 3 | Motif plus footprint identifies the bound TF | 1 | ENCODE ChIP-seq (companion paper; not shown here) |
+| 4 | A site within 5 kb of a TSS regulates that gene | 3 | Nothing |
+| 5 | Edges reflect real regulation | 1 | Literature on two four-factor circuits, one from mouse |
+| 6 | Each cell type's network is reproducible | 3 | No replicate comparison reported |
+| 7 | Edge differences are biological, not depth, quality or missed footprints | 3 | Nothing |
+| 8 | Networks group biologically | 1 | Known lineages, compared by eye |
+| 9 | Motif profiles exceed chance | 2 | Same networks, randomized |
+| 10 | Profiles resemble the *C. elegans* neuronal network | 1 | Independently mapped networks; no similarity statistic reported |
+| 11 | Resemblance depends on footprints | 1 | Motif-scan-only comparison |
+
+## Judgment
+
+**Blind spots are steps 2, 4, 6, 7 and 9.** Steps 6 and 7 matter most for cell selectivity. Footprint counts range from 434,000 to 2.3 million per cell type, so many "cell-specific" edges may be detection failures. Networks surely differ between cell types, but the figure of only 5% shared edges, and the 0.1% shared feed-forward loops, could be badly exaggerated.
+
+**The shared architecture is sturdier.** It recurs in all 41 samples, and noisy edges would not obviously create it. Pooling and motif-only analyses both change the profile. However, those networks probably differ in density too, so the comparisons do not isolate footprint accuracy. Resemblance in three-node profiles is also shared by several kinds of network, so it says little about anything specifically "neural".
+
+**The support elsewhere is thin.** The known-circuit checks are small and hand-picked. They test a few edges, not the roughly 11,000 per network.
+
+I would rely on the qualitative pattern as a hypothesis, but not on the magnitudes or the edges as regulatory facts. Before building on it, I would check replicates, match sequencing depth, correct for DNaseI sequence bias and test a sample of edges by perturbation.
+
+CONFIDENCE: 50
+VERDICT: DOUBT

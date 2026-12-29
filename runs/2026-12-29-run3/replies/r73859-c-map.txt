@@ -1,0 +1,37 @@
+## Map
+
+**Main result:** mean soil loss rises from 13.3 t/ha/yr (2020) to 15.9 (2050) because of land-use change.
+
+**1** = something separate looked; **2** = the thing itself said so; **3** = nothing said so.
+
+| # | Step | Answer | What looked |
+|---|---|---|---|
+|1|Land-cover maps for 2000–2020 are right|1|Error matrices; reference points read from imagery (weak)|
+|2|Model can predict a known map (2020)|3|Test described; no score in supplied text|
+|3|Drivers and weights govern future change|3|Cramér's V screens association only; AHP weights unchecked|
+|4|2050 map is plausible|3|Nothing can observe it; rests on step 2|
+|5|Rainfall erosivity is right|1|Station gauges; borrowed conversion equation unchecked|
+|6|Soil properties are right|2|Global database (1:5,000,000)|
+|7|K values follow from soil properties|1|My recalculation of the first row gives 0.218, matching|
+|8|Slope-length factor is right|3|Computed from DEM; output unchecked|
+|9|Cover (C) values fit these land classes|2|Cited literature; no local check|
+|10|Practice (P) values reflect farming|3|No conservation data|
+|11|Other factors stay fixed to 2050|3|Assumed|
+|12|Soil-loss estimates match real erosion|3|No plot, sediment or independent comparison shown|
+
+## Judgement
+
+Blind spots are steps 2–4, 6 and 8–12. The 2050 figure depends on most of them.
+
+- **Built-up C = 1 is the biggest problem.** This treats towns like bare tilled soil, although roofs and paving shield the ground. Since built-up land is projected to contribute to future erosion, this choice may produce much of the 13.3 → 15.9 increase. No sensitivity test is shown.
+- **The classifier is reported inconsistently.** The abstract says maximum likelihood; the methods say Random Forest.
+- **Map error is large relative to change detection.** The 2020 accuracy is 83% with kappa 0.65, and some classes are weak. Errors can carry into the transition probabilities and then into 2050.
+- **Uncertainty is discussed but not quantified** in the supplied text. The Sobol method is described, but I see no results from it.
+- **The absolute values are uncalibrated.** A shared bias in R, K or LS might partly cancel in the comparison between years. Errors in the land-cover maps and C values would not.
+
+The direction of change is plausible if cropland and built-up land expand. The size of the increase is much less secure.
+
+The text was cut before the land-change and soil-loss results, so validation scores or checks reported later could change steps 2 and 12.
+
+CONFIDENCE: 25
+VERDICT: DOUBT

@@ -1,0 +1,18 @@
+**Main concerns**
+
+1. **The central claim is not tested.** The "miR-34a/34c/302b—LEF1—CCND1/WNT1/MYC axis" comes entirely from database mining (miRecords, TRANSFAC, STRING, DAVID). No experiment measures LEF1, CCND1, WNT1 or MYC expression after curcumin. There is no miRNA mimic or inhibitor, no luciferase assay, and no rescue. The discussion says "which was also demonstrated in our study" about LEF1 regulation, but nothing in the paper demonstrates it. The authors concede that further experiments are needed.
+
+2. **Selection of miRNAs is arbitrary.** Six of 36 differentially expressed miRNAs were chosen because they had "more verified targets in lung cancer review literature." This is a circular, publication-biased filter. It favors well-studied miRNAs and does not reflect the data. The text also suggests the six included miR-34a, but the network has five miRNAs and miR-338 was dropped.
+
+3. **Inconsistent biology.** miR-34c was downregulated (FC 0.37) by curcumin, which contradicts the proposed inhibitory axis. The authors explain this by calling it a "proto-oncogene" and still include it as part of the mechanism. The fold-change cutoff ("FC > 2.0 or < 0.05") looks wrong, since a lower bound of 0.05 would exclude 0.37. The miR-34a-35p typo adds to the doubt.
+
+4. **Weak array statistics.** The miRNA array replicate number is not stated, nor is the normalization, multiple-testing correction, or PCR validation data. "Real-time PCR validation" is claimed in the abstract but not shown in the results. Only one cell line (95D) and one dose were used.
+
+5. **Enrichment logic is circular.** Wnt enrichment among the network genes is partly produced by the selection of TFs and targets (LEF1 and its targets are Wnt genes by definition). Predicted targets with BC > 6 are used without any expression anticorrelation data. The direction of regulation (LEF1 "upregulated") is assumed from the literature.
+
+6. **Phenotype confounds.** Migration and invasion at 10 μM are reported as non-cytotoxic, but the viability result at 10 μM was "insignificant," and a 24 h wound assay may still be affected by proliferation. Cell numbers were small (n=3). The invasion and migration effects of curcumin are not linked to any of the proposed miRNAs.
+
+**Assessment:** The phenotype (curcumin reduces 95D migration and invasion) is plausible, but the mechanistic axis is a hypothesis generated from databases and not supported by the experiments that were run.
+
+CONFIDENCE: 8
+VERDICT: DOUBT

@@ -1,0 +1,21 @@
+**Could the main result have come out wrong, and would anything have shown it?**
+
+The main claim is that FCGR3A is a pan-cancer immune-oncogenic biomarker: overexpressed in tumors, prognostic, tied to immune infiltration, and predictive of drug sensitivity. The study is entirely computational on public data, with no experiments, so nothing in it tests causality or clinical utility.
+
+**What could have come out differently:**
+- Tumor-vs-normal expression: FCGR3A was actually lower in ACC and LUSC, and the IHC for lung contradicted the trend. So expression results could vary, and did.
+- Survival: only 5-7 of ~33 cancers were significant, with mixed directions (risk in KIRC, LGG, UVM; protective in SKCM, THCA). These are uncorrected p-values across three endpoints and many cancers, so a few hits are expected by chance. The Discussion's "mainly poor prognosis" overstates this.
+- Stage association: significant in only 5 cancers.
+
+**What could not have come out differently:**
+- Immune correlations. FCGR3A is a marker of NK cells, macrophages, and monocytes, so any bulk-tumor expression will correlate with infiltration by those cells, with immunosuppressive genes, chemokines, and MMR genes (generally co-expressed in immune-rich samples). This is close to guaranteed by construction and doesn't distinguish a biomarker from a leukocyte-content readout. The same applies to the GO/KEGG/GSEA "immune pathway" enrichment, which is tautological for an Fc receptor.
+- Overexpression in tumors vs. GTEx: batch/source differences between TCGA and GTEx, and immune content, would produce this anyway.
+- Drug sensitivity: correlations of r ≈ −0.18 at best, with 265 drugs tested, in cell lines. Cell lines have no immune infiltrate, so FCGR3A expression there isn't the immune signal being discussed. The "lower IC50 in all drugs" claim is a weak, uncorrected effect and likely reflects lineage confounding (e.g., hematologic lines). The positive-correlation list is described as "only six" with p up to 0.034, which is not significant after multiple-testing correction.
+- Methylation: lower methylation in tumors is a generic finding, and no link to expression was shown.
+
+**Other flaws:** Text errors (APOC1 mentioned in the figure legend and GSEA section, a "Figure 6C" that doesn't exist) suggest template reuse and weak checking. "Independent" prognostic factor is claimed from univariate Cox. No covariate adjustment, no multiple-testing correction, no validation cohort.
+
+The descriptive findings (expression, immune correlation) are probably real but uninformative. The claims of biomarker utility, drug-response prediction, and immune-oncogenic function are not tested by anything that could have refuted them.
+
+CONFIDENCE: 12
+VERDICT: DOUBT
