@@ -45,6 +45,28 @@ That is a caught failure, and the system behaved well.
 
 The problem here is the same desync one notch smaller, small enough to stay inside the range. The injection lands at the wrong site, the readout is flat, and no reading changes. Downstream that reads as a therapy that did not work.
 
+## How a blind spot is found
+
+Not by looking for faults. A blind spot shows none, so there is nothing to look for. It is found by looking at evidence.
+
+Every conclusion rests on a chain of claims. The needle reached the target. The dose went in. The vector was live. The readout could have seen an effect. For each claim ask one question. How do you know that happened? Then sort the answer.
+
+- **Witnessed.** Something else looked. A source that does not depend on the claim reports it, and could have reported otherwise.
+- **Self-reported.** The thing itself said so. A commanded position, a set volume, a label.
+- **Assumed.** Nothing said so.
+
+A blind spot is a claim in the second or third group.
+
+This is a property of the setup, so it can be read off before any run. It needs no model of how a step fails, because every fault at an unwitnessed step is equally invisible, whatever caused it. The question does not guess the cause. It finds the place where any cause would go unseen.
+
+It also does not need to know whether the agent is right. It asks where each belief came from, and that can be answered without knowing the truth.
+
+Three cautions.
+
+- Two sources that share a cause are one source. Two sensors on one power supply, or two agents built on the same model.
+- A command is not a witness. "I sent the move" is the claim, not the evidence for it.
+- The chain has to be built backwards from the conclusion and not forwards from the plan. Built forwards, it holds only what the planner already thought of. A claim left off the chain is not reached by the question at all.
+
 ## What would count as solving it
 
 A procedure that returns a validity verdict for a run, with a stated error rate of its own, before the result is read, at a price the lab can actually pay per run.

@@ -59,6 +59,18 @@ Their answer is two kinds of testing. Opportunistic testing during maintenance w
 
 ---
 
+## The same question, asked three ways
+
+The method here is one question asked of every step. How do you know that happened? That is not new either. Each of the sources read above asks it in its own terms.
+
+- Structural analysis asks whether a fault sits where there is more measurement than unknown. That is asking whether something else looked.
+- STPA prompts the analyst with "Controller incorrectly believes X because ...". That is asking where a belief came from.
+- Meta stopped expecting the output to report on itself and pushed known inputs through. That is supplying the something else.
+
+What changes here is who asks and of what. An agent asks it, of a setup written in prose.
+
+---
+
 ## Where this sits
 
 The honest summary. The theory of what a sensor set can and cannot detect is solved for systems written as equations. The manual practice for finding what nobody is watching exists as HAZOP, FMEA and STPA and is done in workshops. The continuous injection answer is proven at scale in computing hardware.

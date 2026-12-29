@@ -1,6 +1,8 @@
 """The mapper.
 
 Reads a setup description and returns a frozen list of candidate blind spots.
+It asks one question of every step: how do you know that happened? A step is
+listed when the only answer is that the step itself said so, or nothing did.
 It must never see the fault generator, its seeds or its output.
 """
 

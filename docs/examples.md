@@ -35,3 +35,26 @@ Each one has the same shape. The thing that would tell you is the thing that bro
 In each case something exists that could be checked, and something else exists that is actually checked, and the two are not the same thing.
 
 The gap between them is the blind spot. It is not a failure of care. You cannot see it by being more careful, because carefulness is applied to the thing you are already watching.
+
+## One question finds all of them
+
+Ask of each one, how do you know?
+
+- The air is clean. **How do you know?** The alarm is quiet. **How do you know the alarm works?** Nothing says.
+- The backup is good. **How do you know?** The log says it ran. **Did anything read it back?** No.
+- The incubator is at 37. **How do you know?** The probe says so. **Is the probe where the cells are?** Nothing says.
+- The pipette delivered the volume. **How do you know?** That is what it was set to.
+- The stage is at the target. **How do you know?** The stage says so, counting from its own zero.
+- Two sensors agree. **How do you know they are two?** They share a power supply, so they are not.
+
+Every answer is one of three.
+
+1. Something else looked.
+2. The thing itself said so.
+3. Nothing said so. It was assumed.
+
+All of the examples above gave the second or the third. That is what makes them blind spots.
+
+Nobody had to know how a smoke alarm fails. It was enough to notice that nothing checks the alarm.
+
+So the question needs no list of what can go wrong. It only needs a list of what is being checked, and that list is short.

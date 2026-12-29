@@ -8,6 +8,14 @@ That a mapper reading only a setup description produces a blind spot list that b
 
 That is the whole claim. It is deliberately small.
 
+## What the mapper does
+
+It asks one question of every step in the description. How do you know that happened?
+
+A step goes on the list when the only answer is that the step itself said so, or that nothing said so.
+
+The mapper gets the description and that question. It gets no catalogue of faults and no rules for the domain. The test is of the question.
+
 ## Separation
 
 The mapper reads the setup description and nothing else. Its list is frozen and written to disk before any fault is generated.

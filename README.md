@@ -30,7 +30,7 @@ A smaller desync puts the commanded position inside the 30 mm of travel. Nothing
 
 The agent's reasoning is not the limit here. The available signal is.
 
-So it has to be worked out before the run. List what could go wrong without showing up anywhere, fix what you can, and watch the rest. Then a flat result afterwards means something.
+So it has to be worked out before the run. Find the places where something could go wrong and nothing would show it, fix what you can, and watch the rest. Then a flat result afterwards means something.
 
 ## The idea
 
@@ -44,9 +44,43 @@ Most of the effort in any lab goes into the first two, and it should. This is ab
 
 If nothing is watching, a person has to look. That is a real answer. But a person is also a single source, so it is worth writing down which checks rest on one pair of eyes.
 
+## The question
+
+A blind spot gives no sign. So how do you find one, without a rulebook of everything that can go wrong in a lab?
+
+You stop looking for what can go wrong. You look at what is being checked.
+
+Take each thing the result depends on and ask one question.
+
+**How do you know that happened?**
+
+There are only three answers.
+
+1. Something else looked.
+2. The thing itself said so.
+3. Nothing said so. It was assumed.
+
+The second and third are the blind spots.
+
+Try it on the rig.
+
+- The needle is at the target. **How do you know?** The controller says it moved there.
+- **How does the controller know where it started?** It counts from its own zero.
+- **Did anything else look at where the needle is?** No.
+
+That is the blind spot from the run above. Finding it took the same question three times, and no knowledge of hand adjustments, holds or surgery.
+
+The question does not guess the cause. It finds the place where any cause would go unseen.
+
+That is why no rulebook is needed. What can go wrong in a lab is an endless list, and a different one in every lab. What is being checked is a short list, and it can be written down before the run.
+
+It is also why this works on an agent that plans and runs the whole experiment itself. Nothing has to decide whether the agent is right, which would mean knowing the answer already. The tool only has to ask where each belief came from. "I sent the command" does not count. A reading from the world does.
+
+One limit. The question only reaches steps that are on the list, and a step nobody wrote down stays hidden. So the list is built backwards from the result. For a flat reading to mean the therapy failed, what had to be true? How much still gets missed is what the test below measures.
+
 ## Where this comes from
 
-The question above is Exin's. The problem behind it is older than the question, and most of its parts are solved for systems easier to describe than a wet lab.
+The question at the top is Exin's. The problem behind it is older than the question, and most of its parts are solved for systems easier to describe than a wet lab.
 
 - Write a system as equations and sensors, and which faults are detectable follows from the structure. Choosing sensors is then a hitting set problem. [Frisk and Krysander](https://www.fs.isy.liu.se/Publications/Articles/DX_07_EF_MK.pdf).
 - STPA already treats missing or inadequate feedback as a cause of unsafe control. [Thomas, MIT](https://psas.scripts.mit.edu/home/wp-content/uploads/2020/07/JThomas-STPA-Introduction.pdf).

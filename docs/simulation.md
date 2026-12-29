@@ -24,5 +24,5 @@ It does not close the one that matters most, which is that the sealed answer sti
 
 - Does the fault generator get a budget, and is it scored on faults that survive the mapper? That turns the two into adversaries, which is useful and makes the result harder to read. Decide before building, not after.
 - How faults get drawn so they are neither trivially findable nor arbitrary.
-- What a setup description looks like, how long, how technical, and who writes it. Ideally not us, for the reason in self-check.md.
+- What a setup description looks like, how long, how technical, and who writes it. Ideally not us, for the reason in self-check.md. One thing follows from the method. The mapper asks of each step, how do you know that happened, so the description has to say what reports each step. Where it does not, the answer is that nothing said so, and the step goes on the list.
 - Where the sealed ground truth about detectability comes from, and who is allowed to see it.

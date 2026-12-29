@@ -2,7 +2,9 @@
 
 Planned as the last chapter. If the method is worth anything it should find holes in this harness, so here is a first pass done by hand.
 
-Every item below is a single-source claim, which is this project's own definition of a blind spot.
+The method is one question, asked of every claim the harness makes. How do you know that happened?
+
+Every item below got one of two answers. The thing itself said so, or nothing said so. Either way it is a claim with nothing able to contradict it, which is this project's own definition of a blind spot.
 
 ## 1. The seed in the report
 
@@ -62,7 +64,9 @@ Possible fix. Public commit history, with the protocol committed before the firs
 
 ## What this pass says
 
-Nine holes, and the method found them by asking one question over and over. What here is claimed by exactly one source, with nothing able to contradict it.
+Nine holes, and the method found them by asking one question over and over. How do you know that happened? Each time the answer was one source at most, with nothing able to contradict it.
+
+None of the nine needed a guess about what would go wrong. Nobody had to imagine a wrong seed being logged. It was enough to see that nothing else checks the seed.
 
 Seven of the nine close the same way, by writing an artefact down at the time instead of trusting the process afterwards. That is also the answer this gives a lab. A setup unlike this one would show whether that is a general constraint or the method's only move.
 
