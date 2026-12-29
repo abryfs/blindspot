@@ -1,0 +1,145 @@
+{
+ "name": "A rig shaped like the published run",
+ "summary": "A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Weeks later the tissue is read for an effect. Only four things here come from the published account: the stage was adjusted by hand during a hold, that moved it away from the zero its controller counts from, the rig has 30 mm of travel, and a move to 34 mm was refused. Everything else is assumed for this example.",
+ "assumed": "The steps, the sizes, the pump, the timer, the readout and the 4 mm margin to the end of travel are assumptions made for this example. They are not facts about any lab's rig.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the zero stored in the stage controller",
+   "set_at": "s1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Touch the needle tip to bregma and store that point as zero",
+   "quantity": "where the stored zero sits against the skull",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Work out the target coordinates from published values",
+   "quantity": "the target coordinates",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Move the stage until the needle is over the target",
+   "quantity": "where the needle is over the skull",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [
+    "s1",
+    "r1",
+    "s2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Lower the needle to the target depth",
+   "quantity": "how deep the needle tip is",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [
+    "s1",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Push the dose through the needle",
+   "quantity": "the volume that leaves the needle",
+   "unit": "nl",
+   "window": 100,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Leave the needle in place, then withdraw it",
+   "quantity": "how long the needle stays in place",
+   "unit": "min",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "After three weeks, read the tissue for the effect",
+   "quantity": "how sensitive the readout is",
+   "unit": "percent",
+   "window": 30,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "The stage controller's position display",
+   "how": "It counts the motor steps it has sent since the zero was stored.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "The stage controller's depth display",
+   "how": "It counts the motor steps it has sent on the vertical axis since the zero was stored.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "The travel limit of the stage",
+   "how": "A move is refused if it would take the stage past the end of its 30 mm of travel.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 4,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "The pump's delivered-volume display",
+   "how": "It shows the volume the pump was set to push.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "A timer",
+   "how": "A separate clock counts the minutes the needle stays in place.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": true
+  }
+ ]
+}

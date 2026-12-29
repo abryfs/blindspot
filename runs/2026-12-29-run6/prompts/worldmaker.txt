@@ -1,0 +1,51 @@
+You are describing a laboratory rig for a simulation study. The kind of rig is:
+
+KIND
+
+Describe it as an ordinary working lab would have it today. Not a perfect rig, and not a deliberately bad one. Real rigs are a mix. Some quantities are measured by a separate instrument. Some are only reported by the device that did the step. Some instruments rely on the same zero, clock, power supply, calibration or batch as the thing they measure. Some are too coarse to notice a small error. Some readings are only saved in a log. Use whatever mix is true to this kind of rig. Do not make it tidy.
+
+Give 6 to 9 steps in the order they happen, from preparation to the final readout of the result. Each step has one quantity that must be right for the experiment to be able to show an effect.
+
+Reply with one JSON object and nothing else, in this form:
+
+{
+ "name": "a short name for the rig",
+ "summary": "two or three sentences: what the rig does and what result it gives",
+ "references": [
+  {"id": "r1", "what": "a shared thing that steps or instruments rely on, such as a stored zero, a clock, a power supply, a calibration file or a reagent batch", "set_at": "s1"}
+ ],
+ "steps": [
+  {"id": "s1",
+   "does": "what is done in this step",
+   "quantity": "the one physical thing that must be right",
+   "unit": "its unit",
+   "window": 0.3,
+   "follows": ["r1"],
+   "can_change_later": false}
+ ],
+ "instruments": [
+  {"id": "i1",
+   "what": "what the instrument is",
+   "how": "one sentence on how it physically gets its number",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": ["r1"],
+   "tolerance": 0.05,
+   "acted_on": true}
+ ]
+}
+
+What the fields mean:
+
+- references: shared things that can shift by themselves after they are set. "set_at" is the step that sets it, or leave "set_at" out if it is there from the start. A rig may have none.
+- window: how far the quantity may be off, in its unit, before the experiment can no longer show an effect.
+- follows: earlier steps or references whose error carries straight into this quantity. A step may follow another step only if both have the same unit, and all steps that follow one reference must have the same unit. If a step sets a reference, later steps that depend on it should follow both the step and the reference.
+- can_change_later: true if, once the step is done, the quantity can still change before the result is read, as a set temperature can drift. False if it cannot, as a dispensed volume cannot.
+- at_step: the step during which the instrument is read. reads: the step whose quantity it gives a number for. It cannot be read before that step.
+- senses: "actual" if its number comes from the quantity itself. "commanded" if its number comes from what the device was told to do.
+- measures_from: the references its own reading relies on. Often empty.
+- tolerance: the smallest error it can tell, in the unit of the quantity it reads.
+- acted_on: true if the run stops when its number is off. False if the number is only saved in a log.
+
+Ids are s1, s2 and so on for steps, r1 and so on for references, i1 and so on for instruments. Numbers are plain numbers.
