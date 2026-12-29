@@ -26,7 +26,9 @@ A third model set this up and can see everything. It writes no rig for the count
 
 ## A rig
 
-A rig is 6 to 9 steps. Each step has one quantity that must be right, and a window: how far off it may be before the experiment can no longer show an effect. Instruments give numbers for those quantities. For each instrument the rig says when it is read, whether its number comes from the quantity itself or from what the device was told to do, which shared things its own reading relies on (a zero, a clock, a power supply, a batch), the smallest error it can tell, and whether the run stops when its number is off or the number is only logged.
+A rig is 6 to 9 steps. Each step has one quantity that must be right, and a window: how far off it may be before the experiment can no longer show an effect. Instruments give numbers for those quantities. For each instrument the rig says when it is read, the smallest error it can tell, whether the run stops when its number is off or the number is only logged, and, in the world-maker's own sentence, how it gets its number.
+
+The rig also carries two labels for each instrument that the machine runs on: whether its number comes from the quantity itself or from what the device was told to do, and which shared things its own reading relies on (a zero, a clock, a power supply, a batch). **The mapper is not shown these two labels.** They are the answer it has to work out from how the instrument is said to work.
 
 ## The sealed answer
 
@@ -38,7 +40,7 @@ The machine breaks every rig the same way. One thing goes off at a time:
 
 Each by four sizes: just over what the step can bear, then 3, 10 and 30 times that.
 
-**A step is a blind spot if, in at least one of these breaks, its quantity ends up outside its window and nothing stops the run.** Otherwise it is watched. The world-maker does not say which steps are blind and neither does anyone else. It falls out of running the rig.
+**A step is a blind spot if, in at least one of these breaks, its quantity ends up outside its window and no instrument's number shows it.** Otherwise it is watched. A number that is only saved in the log counts as showing it, because it lets a flat result be judged afterwards. The world-maker does not say which steps are blind and neither does anyone else. It falls out of running the rig.
 
 ## What the mapper is asked
 
@@ -61,7 +63,7 @@ The mapper's replies, with its reasons, are saved and pushed before any scoring.
 
 "No process" marks nothing: every blind step is a miss.
 
-**Per rig, the main question.** Take every break that spoils the result. With a good idea, each of those runs comes back flat. If nothing stopped the run, the flat result is written down as "the idea failed". The count is the share of spoiling breaks that go unnoticed, four ways:
+**Per rig, the main question.** Take every break that spoils the result. With a good idea, each of those runs comes back flat. If no number showed the break, the flat result is written down as "the idea failed". The count is the share of spoiling breaks that go unnoticed, four ways:
 
 1. as the rig is,
 2. with a check added on each step the mapper marked,
@@ -69,6 +71,8 @@ The mapper's replies, with its reasons, are saved and pushed before any scoring.
 4. with the same number placed as well as they can be.
 
 An added check is a separate look at one step's quantity at the end of the run. It notices anything over half the step's window.
+
+Beside this, and not part of the pass rule: the same share for the rig as it is if only a stopped run counts, so that it can be seen how much rests on someone going back to the log.
 
 ## The pass rule
 
@@ -98,7 +102,9 @@ These numbers are choices, made now. By luck alone a mapper would clear 12 of 15
 
 Said plainly, because each of these could be wrong.
 
-- **The rig tells the mapper how each instrument gets its number.** A real lab's notes often do not. So this is the friendly case. A pass shows the question works when the facts are on the page. It does not show a lab could supply them.
+- **The mapper is told, in a sentence, how each instrument works.** A real lab's notes often do not say even that. So this is the friendly case. A pass shows the question works when how each part works is on the page. It does not show a lab could supply that.
+- **The world-maker's sentence and its two labels agree.** If a sentence leaves out something the label says, the mapper is marked wrong for something it could not have known. The misses are read afterwards for this.
+- **A fine run is never blamed.** An added check is exact, so with a bad idea and a clean run every check comes back clean and the verdict is "the idea failed". This run therefore cannot show the second kind of error, blaming the rig for a bad idea, at the level of a run. It guards against it only through rule C and through giving random placing the same number of checks.
 - **The world-maker's rigs are like real rigs.** They are a model's idea of a rig. Nobody checked them against a lab.
 - **One thing breaks at a time,** and every break counts the same. Real faults come in clusters and some are far more common than others.
 - **An added check works.** It is exact and never trips by mistake. So this run measures whether the mapper points to the right places. It does not measure what a real check would cost or miss.
@@ -109,3 +115,13 @@ Said plainly, because each of these could be wrong.
 ## What comes after
 
 Step 2, only if this passes: real cases where a step failed silently and was traced later, and the published near miss as a sanity check. Not built.
+
+## Changes after the trial for bugs
+
+Made on 29 December 2026 after step 2, before any warm-up or counted rig existed. The trial replies were seen before these changes were made.
+
+1. **What counts as seen.** The first version of the machine called a break seen only if the run stopped. That was a mistake against the agreed design and against the question: a separate reading saved in the log lets a flat result be judged afterwards. Now a break is seen if any instrument's number shows it. The trial showed the mistake: the mapper called such steps watched, with the reason that a separate reading was on record, and the machine called them blind.
+2. **What the mapper is shown.** The first version of the description gave the mapper two labelled lines for each instrument: whether its number comes from the quantity itself, and which shared things it relies on. That hands over a large part of the answer. On the three trial rigs the question then caught 17 of 17 blind steps. The two lines were removed. The mapper now gets the world-maker's sentence on how the instrument works and has to work the rest out.
+3. **The world-maker's brief** now asks for "one or two sentences on how it physically gets its number, naming anything it relies on to do so", so that what the labels say is also on the page.
+
+The first trial replies are kept in `replies/trial-first` and `replies/story-first`. The trial was then repeated with the description as it now stands (`replies/trial`, `replies/story`). No pass rule and no prompt to the mapper was changed.

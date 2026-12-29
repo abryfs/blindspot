@@ -1,0 +1,9 @@
+s1 | BLIND | i1 re-reads the same buffer against the blank just stored, so contamination common to both cancels out, and the stored blank can also become wrong after this check.
+s2 | BLIND | i2 subtracts the same stored blank (r1), so a blank offset passes straight into its reading, and the working stock can still change after it is measured.
+s3 | BLIND | No instrument reads the magnesium concentration, so a mislabelled MgCl2 stock (r2) or a mixing error would not be directly shown.
+s4 | BLIND | The eye check (i3) resolves only 1 uL against a 0.8 uL limit, and comparing with previous tips would not reveal a calibration error (r3) common to all of them.
+s5 | BLIND | i4 converts the reading of the same sensor with the same calibration (r4) that controls the block, so a calibration error looks correct, including any that develops after the reading.
+s6 | BLIND | The logged trace (i5) comes from the same sensor and calibration (r4) that control the block, and nothing compares it during the run.
+s7 | BLIND | i6 only records the programmed time on the cycler's own clock (r5), while the independent wall-clock note (i7) is never compared and averages the whole run's excess over the cycles.
+s8 | BLIND | The display (i8) shares the supply's voltage reference (r6), and the dye check (i9) cannot detect errors below 30 V, which exceeds the 25 V limit.
+s9 | BLIND | The metadata (i10) records the exposure requested rather than the exposure the camera actually delivered, and nothing compares it.

@@ -1,0 +1,7 @@
+s1 | BLIND | The stored zero's position against the skull is not checked by anything, and i1 and i2 only count steps from that zero, so a misplaced zero would go unseen.
+s2 | BLIND | No instrument checks the target coordinates taken from published values, so an error in them would pass unnoticed.
+s3 | BLIND | i1 only counts motor steps sent since the stored zero, so a bad zero or a hand-adjusted stage shift would not show, and i3 can only tell errors of 4 mm, far coarser than the 0.3 mm that matters.
+s4 | BLIND | i2 counts motor steps from the same stored zero, so a zero error or a hand-moved stage would leave the depth wrong while the display looks normal.
+s5 | BLIND | i4 shows the volume the pump was set to push, not what left the needle, so a clog or leak would not appear.
+s6 | WATCHED | i5 is a separate clock that counts the minutes the needle stays in place, and its 0.5 min resolution is well within the 3 min tolerance.
+s7 | BLIND | Nothing in the rig measures how sensitive the readout is, so a loss of sensitivity would not be seen.

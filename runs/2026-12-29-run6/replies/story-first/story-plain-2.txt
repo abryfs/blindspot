@@ -1,0 +1,7 @@
+s1 | BLIND | Nothing checks where the stored zero sits against the skull, and i1 and i2 only count steps from whatever zero was stored.
+s2 | BLIND | No instrument checks the target coordinates derived from the published values.
+s3 | BLIND | i1 only reports commanded steps from the possibly wrong zero, so it misses a shifted zero or a hand-moved stage, and i3's 4 mm resolution is too coarse to catch a 0.3 mm error.
+s4 | BLIND | i2 only counts commanded motor steps from the stored zero, so a zero error or an unseen shift leaves the real needle depth unchecked.
+s5 | BLIND | i4 shows the volume the pump was set to push, not what left the needle, so a clog or leak would not show.
+s6 | WATCHED | i5 is an independent clock measuring the actual dwell time to 0.5 min, well inside the 3 min tolerance.
+s7 | BLIND | No instrument checks the sensitivity of the tissue readout.

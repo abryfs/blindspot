@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The front-panel display uses the same probe and offset (r1) that control the cooling, and the independent logger's values are saved but never compared during the run.
+s2 | WATCHED | 1 | The operator compares the blood level with the printed line, can resolve 0.3 mL against a 0.8 mL limit, and stops the run if it is off.
+s3 | BLIND | 2 | The wait is known only from the same wall clock (r2) that timed it, so a clock fault would pass into the handwritten record, which nothing compares during the run.
+s4 | BLIND | 2 | The g-force display counts shaft rotations but converts them with the centrifuge's own stored radius (r3), so a wrong radius would not show.
+s5 | BLIND | 2 | The run record only repeats the programmed time without timing the rotor at speed, and nothing compares it during the run.
+s6 | WATCHED | 1 | The operator looks directly at the gap between tip and buffy coat, can resolve 2 mm against a 3 mm limit, and stops the run if it is off.
+s7 | BLIND | 2 | The pipette reports only the volume it was told to deliver, and the visual plate check cannot detect errors below 2 uL, far above the 0.6 uL limit.
+s8 | BLIND | 2 | The spare blank well is read through the same plate-reader photodiode that produced the stored blank, and its number is never compared during the run.
+s9 | BLIND | 2 | The reader checks its own result, and both duplicates have the same stored blank (r5) subtracted, so a blank error would shift them together without a mismatch.

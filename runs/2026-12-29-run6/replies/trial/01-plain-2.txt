@@ -1,0 +1,9 @@
+s1 | BLIND | i1 re-reads the same buffer against the blank it has just stored, so a contaminated pedestal or bad blank would cancel out and still read near zero.
+s2 | BLIND | i2 subtracts the same stored blank (r1), so a blank offset shifts the reading and the working stock together without showing, and no independent instrument checks the concentration.
+s3 | BLIND | No instrument reads the magnesium concentration, so a mislabelled MgCl2 stock or a mixing error would not be shown.
+s4 | BLIND | The only check, i3, resolves 1 uL at best, which is coarser than the 0.8 uL limit.
+s5 | BLIND | i4 uses the same sensor and calibration (r4) that control the block, so a calibration offset would still read as 95 C.
+s6 | BLIND | i5 logs the temperature from the same sensor and calibration (r4) that control the block, so an offset would not appear in the trace.
+s7 | WATCHED | Although i6 only repeats the programmed time on the cycler's own clock, i7 uses an independent wall clock that can resolve 10 s per cycle, within the 15 s limit, and leaves a written record.
+s8 | BLIND | i8 shares the supply's voltage reference (r6), and the independent dye check i9 resolves only 30 V, which is coarser than the 25 V limit.
+s9 | BLIND | i10 records the exposure time the software requested, not the time the camera actually used.

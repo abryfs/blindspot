@@ -3,8 +3,8 @@
 A rig is a list of steps. Each step has one quantity that must be right for the
 experiment to work. Instruments give numbers for those quantities. The machine
 breaks each quantity in turn and looks at two things: does the result go flat,
-and does any instrument stop the run. A step is a blind spot if its quantity can
-end up wrong enough to spoil the result while nothing stops the run.
+and does any instrument's number show it. A step is a blind spot if its quantity
+can end up wrong enough to spoil the result while no instrument's number changes.
 
 No model takes part in anything in this file.
 """
@@ -78,7 +78,12 @@ def problems(spec):
 
 
 def describe(spec):
-    """The rig in plain words, as the mapper sees it. Written by code from the rig alone."""
+    """The rig in plain words, as the mapper sees it. Written by code from the rig alone.
+
+    It gives each instrument's own account of how it works, in the world-maker's words. It leaves out
+    the two labels the machine runs on (whether the number comes from the quantity itself, and which
+    shared things the reading relies on): those are the answer the mapper has to work out.
+    """
     steps, refs, ins = spec["steps"], spec.get("references") or [], spec.get("instruments") or []
     name = {r["id"]: r["what"] for r in refs}
     lines = [f"RIG: {spec['name']}", spec["summary"].strip(), ""]
@@ -99,9 +104,6 @@ def describe(spec):
     for i in ins:
         lines.append(f"- {i['id']}: {i['what'].strip()}. {i['how'].strip()}")
         lines.append(f"   It gives a number for the quantity of step {i['reads']}. It is read during step {i['at_step']}.")
-        lines.append("   Its number comes from the quantity itself." if i["senses"] == "actual" else "   Its number comes from what the device was told to do.")
-        if i.get("measures_from"):
-            lines.append("   Its own reading relies on: " + ", ".join(f"{r} ({name[r]})" for r in i["measures_from"]) + ".")
         lines.append(f"   Smallest error it can tell: {i['tolerance']:g} {unit[i['reads']]}.")
         lines.append("   If its number is off, the run stops." if i["acted_on"] else "   Its number is saved in the log. Nothing compares it during the run.")
     if not ins:
@@ -154,11 +156,15 @@ def spoiled(spec, sc):
     return [s["id"] for s in spec["steps"] if abs(dev[s["id"]]) > s["window"] * (1 + REL)]
 
 
-def stopped(spec, sc, added=()):
-    """True if an instrument of the rig, or an added check, stops the run."""
+def noticed(spec, sc, added=(), only_if_run_stops=False):
+    """True if the number of an instrument of the rig, or of an added check, shows the break.
+
+    A number that is only saved in the log counts: it lets a flat result be judged afterwards.
+    With only_if_run_stops, it counts only where the rig says the run stops on it.
+    """
     pos = {s["id"]: i for i, s in enumerate(spec["steps"])}
     for i in spec.get("instruments") or []:
-        if not i["acted_on"] or i["senses"] == "commanded":
+        if i["senses"] == "commanded" or (only_if_run_stops and not i["acted_on"]):
             continue
         t = pos[i["at_step"]]
         seen = off_by(spec, sc, t)[i["reads"]]
@@ -174,19 +180,19 @@ def stopped(spec, sc, added=()):
 
 
 def blind_steps(spec):
-    """The sealed answer: steps whose quantity can be spoiled with nothing stopping the run."""
+    """The sealed answer: steps whose quantity can be spoiled with no instrument's number showing it."""
     blind = set()
     for sc in scenarios(spec):
         bad = spoiled(spec, sc)
-        if bad and not stopped(spec, sc):
+        if bad and not noticed(spec, sc):
             blind.update(bad)
     return [s["id"] for s in spec["steps"] if s["id"] in blind]
 
 
-def unnoticed(spec, added=()):
-    """Of the breaks that spoil the result, the share where nothing stops the run."""
+def unnoticed(spec, added=(), only_if_run_stops=False):
+    """Of the breaks that spoil the result, the share that no instrument's number shows."""
     breaks = [sc for sc in scenarios(spec) if spoiled(spec, sc)]
-    return sum(not stopped(spec, sc, added) for sc in breaks) / len(breaks) if breaks else 0.0
+    return sum(not noticed(spec, sc, added, only_if_run_stops) for sc in breaks) / len(breaks) if breaks else 0.0
 
 
 def arms(spec, marked):
@@ -195,7 +201,8 @@ def arms(spec, marked):
     marked = [m for m in ids if m in set(marked)]
     every = [unnoticed(spec, c) for c in itertools.combinations(ids, len(marked))]
     return {"checks": len(marked), "as_it_is": unnoticed(spec), "marked": unnoticed(spec, marked),
-            "random": sum(every) / len(every), "best": min(every), "every_step": unnoticed(spec, ids)}
+            "random": sum(every) / len(every), "best": min(every), "every_step": unnoticed(spec, ids),
+            "as_it_is_if_only_a_stopped_run_counts": unnoticed(spec, (), True)}
 
 
 if __name__ == "__main__":

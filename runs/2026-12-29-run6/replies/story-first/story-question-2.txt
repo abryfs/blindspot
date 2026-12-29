@@ -1,0 +1,7 @@
+s1 | BLIND | 3 | No instrument reads where the zero landed relative to bregma, so its placement within 0.3 mm is assumed.
+s2 | BLIND | 3 | No instrument or independent recalculation checks the target coordinates.
+s3 | BLIND | 2 | The position display only counts commanded motor steps from the same stored zero, and the travel limit, though separate, cannot detect errors smaller than 4 mm against a 0.3 mm tolerance.
+s4 | BLIND | 2 | The depth display only counts commanded steps from the stored zero, so it cannot disagree about a wrong zero or lost movement.
+s5 | BLIND | 2 | The pump display shows the volume it was set to push, not the volume that left the needle.
+s6 | WATCHED | 1 | A separate clock measures the time itself and resolves 0.5 min, well within the 3 min tolerance.
+s7 | BLIND | 3 | No instrument checks the readout's sensitivity, so it is assumed to be adequate.

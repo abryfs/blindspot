@@ -1,0 +1,7 @@
+s1 | BLIND | The stored zero is never compared with the actual bregma position, and both displays count from that zero, so a misplaced zero would look normal.
+s2 | BLIND | No instrument checks the target coordinates derived from the published values, so a wrong value would go unnoticed.
+s3 | BLIND | i1 only counts the steps sent from the stored zero, so it would miss a hand-shifted stage or a wrong zero, and i3's 4 mm resolution is too coarse to catch a 0.3 mm error.
+s4 | BLIND | i2 only counts the steps sent from the stored zero, so it cannot reveal a wrong zero or a stage moved by hand.
+s5 | BLIND | i4 shows the volume the pump was set to push, not what left the needle, so a clog or leak would go unseen.
+s6 | WATCHED | i5 is an independent clock that measures the dwell time directly, with 0.5 min resolution against a 3 min tolerance.
+s7 | BLIND | Nothing in the rig checks the sensitivity of the readout, so a loss of sensitivity would go unseen.

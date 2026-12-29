@@ -1,0 +1,257 @@
+{
+ "name": "Bench centrifuge plasma separation with plate-reader lactate assay",
+ "summary": "Blood drawn into EDTA tubes is spun in a refrigerated bench centrifuge, and the plasma is lifted off the cell layer and pipetted into a colorimetric lactate assay plate. The result is a blank-corrected absorbance for each sample, compared between treated and control donors. Late or poor separation lets blood cells keep making lactate or carry over into the plasma, which hides the difference.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "centrifuge's built-in chamber temperature probe and its calibration offset, used for both control and display"
+  },
+  {
+   "id": "r2",
+   "what": "wall clock in the prep room, used to time the wait between draw and spin"
+  },
+  {
+   "id": "r3",
+   "what": "rotor radius stored in the centrifuge, used to convert speed to g-force"
+  },
+  {
+   "id": "r4",
+   "what": "calibration of the 10 uL electronic pipette, last serviced some months ago"
+  },
+  {
+   "id": "r5",
+   "what": "stored blank absorbance in the plate reader, subtracted from every well",
+   "set_at": "s8"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Pre-cool the centrifuge chamber and rotor to 4 C",
+   "quantity": "chamber air temperature",
+   "unit": "C",
+   "window": 4,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Draw blood into a 4 mL EDTA vacuum tube and invert it to mix",
+   "quantity": "volume of blood in the tube",
+   "unit": "mL",
+   "window": 0.8,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Hold the tube on ice and load it into the centrifuge within the planned 15 minutes of the draw",
+   "quantity": "time from draw to start of spin",
+   "unit": "min",
+   "window": 10,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Spin the balanced tubes at a set 2000 x g",
+   "quantity": "relative centrifugal force at the tube",
+   "unit": "x g",
+   "window": 400,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Keep the spin going for 10 minutes, then let the rotor slow with a soft brake",
+   "quantity": "duration of the spin at speed",
+   "unit": "min",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Draw off the upper plasma by hand, keeping the pipette tip about 5 mm above the buffy coat",
+   "quantity": "height of the tip above the buffy coat",
+   "unit": "mm",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Dispense 5 uL of plasma into each assay well that already holds reagent mix",
+   "quantity": "volume of plasma in the well",
+   "unit": "uL",
+   "window": 0.6,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Read the reagent-only wells and store their mean as the plate blank",
+   "quantity": "error in the stored blank absorbance",
+   "unit": "AU",
+   "window": 0.04,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s9",
+   "does": "Read the sample wells at 450 nm after colour development and subtract the blank",
+   "quantity": "blank-corrected absorbance of the sample well",
+   "unit": "AU",
+   "window": 0.05,
+   "follows": [
+    "s8",
+    "r5"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "centrifuge front-panel temperature display",
+   "how": "It shows the resistance of the built-in chamber probe converted to temperature, using the same probe that controls the cooling.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "small battery temperature logger taped inside the chamber",
+   "how": "Its own thermistor samples the chamber air during the run and saves the values for later download.",
+   "at_step": "s5",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "fill mark on the blood tube",
+   "how": "The operator compares the blood level with the printed line by eye.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "handwritten draw and spin times on the sample sheet",
+   "how": "The operator reads the wall clock at the draw and at the start of the spin, and the difference gives the wait.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 2,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "centrifuge g-force display",
+   "how": "A sensor on the motor shaft counts rotations and the firmware converts the speed to g-force with the stored rotor radius.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 20,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "centrifuge run record",
+   "how": "The firmware saves the programmed run time when the program ends, without separately timing how long the rotor was at speed.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "operator's view of the tip and cell layer",
+   "how": "The operator judges the gap between tip and buffy coat by eye through the tube wall.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "electronic pipette volume display",
+   "how": "It shows the volume the piston motor was told to deliver, not the liquid that left the tip.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i9",
+   "what": "visual check of the filled plate",
+   "how": "The operator looks across the plate for wells whose liquid level or colour is plainly different from their neighbours.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i10",
+   "what": "spare reagent-only well read with the samples",
+   "how": "The plate reader's photodiode measures light through a blank well not used for the stored blank, and the stored value is subtracted so any remainder shows a blank error.",
+   "at_step": "s9",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.01,
+   "acted_on": false
+  },
+  {
+   "id": "i11",
+   "what": "plate reader absorbance channel, with duplicate sample wells",
+   "how": "A photodiode measures the light passing through each sample well at 450 nm and the software subtracts the stored blank, flagging out-of-range or mismatched duplicates.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.02,
+   "acted_on": true
+  }
+ ],
+ "kind": "plasma separation with a bench centrifuge"
+}

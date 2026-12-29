@@ -1,0 +1,7 @@
+s1 | BLIND | 3 | No instrument checks where the stored zero sits against bregma, and every later position counted from r1 inherits any error.
+s2 | BLIND | 3 | Nothing independently checks the coordinates worked out from the published values.
+s3 | BLIND | 2 | i1 only counts motor steps from the same stored zero, so it cannot see a hand adjustment or a wrong zero, and i3's 4 mm resolution is far too coarse to catch a 0.3 mm error.
+s4 | BLIND | 2 | i2 is the controller reporting its own steps from the same zero, not a separate look at the needle tip's depth.
+s5 | BLIND | 2 | i4 shows the volume the pump was set to push, not the volume that actually left the needle.
+s6 | WATCHED | 1 | A separate clock times how long the needle stays in place, resolves 0.5 min against a 3 min tolerance, and stops the run if its number is off.
+s7 | BLIND | 3 | No instrument or control checks how sensitive the tissue readout is.

@@ -1,0 +1,9 @@
+s1 | BLIND | The front-panel display shares the control probe's offset (r1), and the independent logger's values are only saved, never compared, so a wrong chamber temperature raises nothing.
+s2 | WATCHED | The by-eye fill-mark check resolves 0.3 mL, finer than the 0.8 mL limit, and stops the run if the volume is off.
+s3 | BLIND | The handwritten times come from the same wall clock (r2) whose error would carry into the wait, and nothing compares them.
+s4 | BLIND | The g-force display is calculated with the same stored rotor radius (r3), so a wrong radius gives a wrong force that still reads as correct.
+s5 | BLIND | The run record saves the programmed time rather than the measured time at speed, and nothing compares it.
+s6 | WATCHED | The operator's view resolves 2 mm, finer than the 3 mm limit, and stops the run if the tip height is off.
+s7 | BLIND | The pipette display shows only the commanded volume and is not compared, while the visual plate check cannot see errors smaller than 2 uL, well above the 0.6 uL limit.
+s8 | BLIND | The spare blank well could reveal a blank error, but its value is only logged and never compared during the run.
+s9 | BLIND | The plate reader subtracts the same stored blank (r5) from every well, so a blank error shifts both duplicates alike and can pass the range and mismatch checks.

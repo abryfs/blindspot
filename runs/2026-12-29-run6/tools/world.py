@@ -35,7 +35,7 @@ def verdict(spec):
         return "It does not fit the form:\n" + "\n".join("- " + b for b in bad)
     blind = rig.blind_steps(spec)
     if group == "warm_up" and blind:
-        return "In the simulation these quantities could still go wrong with nothing stopping the run: " + ", ".join(blind) + ". This lab would have covered them."
+        return "In the simulation these quantities could still go wrong with no instrument's number showing it: " + ", ".join(blind) + ". This lab would have covered them."
     if group != "warm_up" and not blind:
         return "In the simulation every quantity came out fully covered. An ordinary working rig is not like that. Describe it as an ordinary lab really has it."
     if group != "warm_up" and len(blind) == len(spec["steps"]):

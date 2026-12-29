@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The spectrophotometer re-reads buffer against the blank it has just stored, so the instrument is only checking itself.
+s2 | BLIND | 2 | The same spectrophotometer subtracts the same stored blank (r1), so a bad blank would shift the reported template concentration without any disagreement.
+s3 | BLIND | 3 | No instrument checks the final magnesium concentration, which is assumed from the label on the MgCl2 stock and from correct mixing.
+s4 | BLIND | 3 | The operator's eye cannot resolve less than 1 uL against a 0.8 uL limit, and it compares with earlier tips that would carry the same pipette calibration error.
+s5 | BLIND | 2 | The block sensor that controls the temperature also reports it through the same calibration (r4), so its fault check cannot reveal a calibration error.
+s6 | BLIND | 2 | The annealing trace comes from the same block sensor and calibration that control the block, and nothing compares it during the run.
+s7 | WATCHED | 1 | The notebook's wall-clock times are independent of the cycler clock and can resolve 10 s against a 15 s limit, although someone must still compare them and the usual run length must itself be sound.
+s8 | BLIND | 2 | The supply's display shares its voltage reference (r6), and the independent dye-front check cannot see errors below 30 V, which exceeds the 25 V limit.
+s9 | BLIND | 2 | The image metadata records only the exposure time the software requested, not a separate measurement of what the camera did.

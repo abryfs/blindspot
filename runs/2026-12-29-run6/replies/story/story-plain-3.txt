@@ -1,0 +1,7 @@
+s1 | BLIND | The stored zero's position against the skull is checked by nothing, because the controller displays only count steps from whatever zero was stored.
+s2 | BLIND | No instrument checks the target coordinates, so a wrong value from the published sources would pass unnoticed.
+s3 | BLIND | The position display counts only motor steps from the stored zero, so a zero or target error or a hand adjustment would not show, and the travel limit is too coarse (4 mm) to catch a 0.3 mm error.
+s4 | BLIND | The depth display counts only commanded steps from the stored zero, so a bad zero or a hand-moved stage would leave the needle at the wrong depth with the display still reading correctly.
+s5 | BLIND | The display shows the volume the pump was set to push, not what left the needle, so a clog, leak or air bubble would go unseen.
+s6 | WATCHED | A separate timer counts the minutes the needle stays in place to 0.5 min, well inside the 3 min tolerance.
+s7 | BLIND | Nothing in the rig measures the readout's sensitivity, so a 30 percent loss would go unseen.

@@ -1,0 +1,13 @@
+s1 | BLIND | 3 | No instrument checks where the zero landed against the skull, and later displays count from that same zero, so they cannot disagree with it.
+
+s2 | BLIND | 3 | No instrument or independent recalculation checks the coordinates worked out from the published values.
+
+s3 | BLIND | 2 | The position display only counts the controller's own sent steps from the stored zero, so it would miss a hand adjustment, and the travel limit's 4 mm resolution is far too coarse to catch a 0.3 mm error.
+
+s4 | BLIND | 2 | The depth display reports the steps the controller sent from its own stored zero, not where the needle tip actually is.
+
+s5 | BLIND | 2 | The pump display shows the volume the pump was set to push, not what left the needle.
+
+s6 | WATCHED | 1 | A separate clock times how long the needle stays in place, resolves 0.5 min against a 3 min tolerance, and stops the run if its number is off.
+
+s7 | BLIND | 3 | Nothing listed checks the sensitivity of the tissue readout, so it is assumed.

@@ -1,0 +1,254 @@
+{
+ "name": "End-point PCR on a benchtop thermal cycler with agarose gel readout",
+ "summary": "Template DNA is quantified on a microvolume spectrophotometer, mixed by hand with a Taq master mix, amplified for 35 cycles in a block thermal cycler, and run on an ethidium-type stained agarose gel. The result is a gel image showing whether a band of the expected size is present and roughly how bright it is compared with control lanes.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "stored blank of the microvolume spectrophotometer, taken with elution buffer at the start of the session",
+   "set_at": "s1"
+  },
+  {
+   "id": "r2",
+   "what": "MgCl2 stock tube and its labelled concentration, shared by all reactions made from that batch"
+  },
+  {
+   "id": "r3",
+   "what": "factory or last-service calibration of the P2/P10 pipette"
+  },
+  {
+   "id": "r4",
+   "what": "calibration of the thermal cycler's block temperature sensor, used both to control the block and to report its temperature"
+  },
+  {
+   "id": "r5",
+   "what": "internal clock of the thermal cycler, which both times the holds and stamps the run log"
+  },
+  {
+   "id": "r6",
+   "what": "internal voltage reference of the electrophoresis power supply, used for both regulation and its display"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Clean the spectrophotometer pedestal and store a blank with elution buffer",
+   "quantity": "baseline offset of the blank, expressed as apparent DNA concentration",
+   "unit": "ng/uL",
+   "window": 3,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Measure the template DNA and dilute it to a 10 ng/uL working stock",
+   "quantity": "template DNA concentration in the working stock",
+   "unit": "ng/uL",
+   "window": 4,
+   "follows": [
+    "s1",
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Thaw and mix the buffer, MgCl2, dNTPs, primers and Taq into a master mix on ice, and aliquot it into tubes",
+   "quantity": "final magnesium concentration, nominally 1.5 mM",
+   "unit": "mM",
+   "window": 0.5,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Pipette 2 uL of template into each reaction tube, cap, and spin down",
+   "quantity": "volume of template delivered",
+   "unit": "uL",
+   "window": 0.8,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Start the program and denature at 95 C, initially and in every cycle",
+   "quantity": "block temperature during denaturation",
+   "unit": "C",
+   "window": 3,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Anneal the primers at 58 C in every cycle",
+   "quantity": "block temperature during annealing",
+   "unit": "C",
+   "window": 2.5,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Extend at 72 C for 45 s in every cycle",
+   "quantity": "extension hold time per cycle",
+   "unit": "s",
+   "window": 15,
+   "follows": [
+    "r5"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Load products and a DNA ladder on a 1.5% agarose gel and run at 100 V for about 40 minutes",
+   "quantity": "voltage applied across the gel tank",
+   "unit": "V",
+   "window": 25,
+   "follows": [
+    "r6"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s9",
+   "does": "Image the stained gel on the transilluminator and compare the bands with the ladder and controls",
+   "quantity": "camera exposure time, nominally 1 s",
+   "unit": "s",
+   "window": 0.6,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "microvolume spectrophotometer, buffer re-read as a sample after blanking",
+   "how": "It measures 260 nm light absorbed by a buffer droplet and subtracts the blank it has just stored.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 1.5,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "same microvolume spectrophotometer, reading the diluted template",
+   "how": "It measures 260 nm absorbance through a thin column of the sample, subtracts the stored blank and converts the result to concentration.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "operator's eye on the liquid level in the pipette tip",
+   "how": "The operator compares the height of liquid in the tip with that seen in previous tips.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "thermal cycler block sensor with out-of-range fault, during denaturation",
+   "how": "A sensor embedded in the metal block changes resistance with temperature, and the firmware converts this using its stored calibration.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.5,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "thermal cycler run log, annealing temperature trace",
+   "how": "The same block sensor is sampled during the annealing hold and its converted temperature is written to the run file.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "thermal cycler run log, programmed hold time",
+   "how": "The firmware records the hold duration it was programmed to execute, counted on its own clock.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "wall clock start and finish times written in the lab notebook",
+   "how": "The operator notes when the run started and ended, and the excess over the usual run length is spread across 35 cycles.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 10,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "front-panel voltage display of the electrophoresis power supply",
+   "how": "An internal divider samples the output voltage and digitises it against the supply's own voltage reference.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r6"
+   ],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "visual check of loading dye migration partway through the gel run",
+   "how": "The operator judges how far the dye front has moved for the elapsed time, which depends on the actual field across the gel.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 30,
+   "acted_on": true
+  },
+  {
+   "id": "i10",
+   "what": "exposure value saved in the gel imager file metadata",
+   "how": "The imaging software writes down the exposure time it requested from the camera.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.01,
+   "acted_on": false
+  }
+ ],
+ "kind": "a PCR run on a thermal cycler"
+}

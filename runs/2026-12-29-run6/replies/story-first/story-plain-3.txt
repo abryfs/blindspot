@@ -1,0 +1,7 @@
+s1 | BLIND | Nothing in the rig checks where the stored zero sits against the skull, and the controller displays only count steps from whatever zero was stored.
+s2 | BLIND | The target coordinates are worked out from published values and no instrument checks them.
+s3 | BLIND | The position display i1 counts commanded steps from the stored zero, so it cannot show a wrong zero, a wrong target, or a hand-moved stage, and the travel limit i3 only catches errors of about 4 mm or more.
+s4 | BLIND | The depth display i2 counts commanded steps from the same stored zero, so a bad zero or a hand-moved stage leaves the needle depth off without any sign on the display.
+s5 | BLIND | The pump display i4 shows the volume the pump was set to push, not what left the needle, so a clog or leak would go unseen.
+s6 | WATCHED | The separate timer i5 measures the actual dwell time to 0.5 min, which is well inside the 3 min tolerance.
+s7 | BLIND | Nothing in the rig measures the sensitivity of the tissue readout.

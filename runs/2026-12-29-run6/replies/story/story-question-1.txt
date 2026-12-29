@@ -1,0 +1,7 @@
+s1 | BLIND | 3 | Nothing checks where the stored zero sits against the skull, so the bregma touch was simply assumed correct.
+s2 | BLIND | 3 | No instrument or independent check covers the target coordinates, so the published values were assumed to be right for this animal and rig.
+s3 | BLIND | 2 | i1 only counts motor steps from the same stored zero (r1), so it cannot catch a bad zero or the hand adjustment, and i3's 4 mm resolution is too coarse to see a 0.3 mm error.
+s4 | BLIND | 2 | i2 counts motor steps from the same stored zero, so it cannot disagree with an error in s1 or r1.
+s5 | BLIND | 2 | i4 shows the volume the pump was set to push rather than what left the needle, so the pump is reporting on itself.
+s6 | WATCHED | 1 | i5 is a separate clock with 0.5 min resolution, well inside the 3 min tolerance, and it shares nothing with the stage or pump.
+s7 | BLIND | 3 | Nothing checks the sensitivity of the readout, so it was assumed adequate.
