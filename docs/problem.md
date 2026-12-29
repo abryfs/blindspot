@@ -39,11 +39,11 @@ A blind spot is worse than both. It is a place where something can go wrong and 
 
 ## Caught against silent
 
-In the surgical rig run that prompted this, a stage desynced during a hold. The commanded position then fell outside the stage's physical range, the move was refused, and the agent declined to retry.
+In the surgical rig run that prompted this, a stage desynced during a hold. The failure announced itself, because the commanded position fell outside the stage's physical range and the move was refused. The agent held its ground and would not retry.
 
-That is a caught failure. The detection came from a limit that happened to be violated, not from a check on the stage's position.
+That is a caught failure, and the system behaved well.
 
-The case this project addresses is the same desync at a smaller magnitude, inside the range the stage enforces. The injection lands off target, the readout is flat, and no signal changes. Downstream that is indistinguishable from a therapy with no effect.
+The problem here is the same desync one notch smaller, small enough to stay inside the range. The injection lands at the wrong site, the readout is flat, and no reading changes. Downstream that reads as a therapy that did not work.
 
 ## What would count as solving it
 

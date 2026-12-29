@@ -1,6 +1,6 @@
 # What a blind spot looks like
 
-Concrete cases. None are exotic.
+Start here if the idea sounds abstract. None of these are exotic and most people have met one.
 
 ## Away from the lab
 
