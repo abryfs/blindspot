@@ -2,6 +2,10 @@
 
 An idea for telling a failed hypothesis from a broken run, and five tests of that idea.
 
+A result comes back flat. Did the idea fail, or did the run?
+
+The idea here is one question, asked of every step before a run: **how do you know that happened?** A step where nothing separate looked is a blind spot. If the blind spots are known before the run, a flat result afterwards can be judged.
+
 A result comes back and someone decides whether to believe it. There are four ways that can go.
 
 | | Believed | Doubted |
@@ -11,28 +15,24 @@ A result comes back and someone decides whether to believe it. There are four wa
 
 With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
 
-The idea was that one question, asked of every step before a run, would do that: how do you know that happened? Steps where nothing separate looked are blind spots, and the list of them is the map.
+## The five tests, each against that question
 
-**One narrow form of it has passed, and how much it gains is not settled.** In the fourth run 62 published studies later retracted over their cell lines were each paired with a study from the same journal and year that has nothing on record against it. The studies were fresh and the rules were published first.
+| Test | What it asked | What came out | Did it pass? |
+|---|---|---|---|
+| [1. Made-up protocols](runs/2026-12-29/RESULTS.md) | In invented lab protocols with unwatched steps planted in them, does the question find those steps? | It found about half. The same model asked plainly found slightly more. | No. The cases and the answers were both invented, so nothing is claimed. |
+| [2. Real studies, failed step known](runs/2026-12-29-run2/RESULTS.md) | In 27 real studies where the step that failed was traced later, does the question point to that step from the method alone? | It named the real fault in 16% of replies, the same as a plain review. Put to every step, it marked about 6 steps in 10, the failed ones hardly more than the rest. | No. |
+| [3. With or without the list](runs/2026-12-29-run3/RESULTS.md) | On 44 pairs, one study later retracted and one not, does a model judge better with the list of blind spots than without it? | Without: 36 catches, 43 false alarms. With: 38 and 43. | No. It doubts nearly every study. |
+| [4. One blind spot, one separate look](runs/2026-12-29-run4/RESULTS.md) | "These cells are what the label says. How do you know?" A public list is a separate look. On 62 pairs, does checking it tell the retracted study from the other? | The check: 27 catches, 7 false alarms. A plain review: 59 and 53. | Narrowly yes. But the flag follows the cell line and not the result, and it needs a list of known faults. |
+| [5. A second check on top](runs/2026-12-29-run5/RESULTS.md) | Does a second check, built on what the first missed, add catches? | The two together: 45 catches, 10 false alarms. | Not a test. It was counted on studies already seen. |
 
-| | Catch | Miss | False alarm | Right |
-|---|---|---|---|---|
-| No process | 0 | 62 | 0 | 62 |
-| A model reviews the study | 59 | 3 | 53 | 9 |
-| A separate check, by code | 27 | 35 | 7 | 55 |
-| The same question put to the model, tried after | 52 | 10 | 11 | 51 |
+Each process comes down to two numbers: of 100 retracted studies how many it flags, and of 100 matched ones how many. The plain review: 95 and 85. The check in test 4: 44 and 11. When the two numbers are about equal, the process tells nothing.
 
-The separate check is the question put to one material: the study says which cells it used, so did something separate from the study say what those cells are? Plain code looks in the text for any cell line that a public list had already reported as misidentified before the study was published. No model takes part and the check is not told which studies were retracted. In the 20 pairs where it flagged only one study, it was the retracted one every time.
+## What the tests say about the main question
 
-A general review by a model doubted nearly everything, so it gives no signal. That matches the third run, where a model judged 44 other pairs with and without the map and did not pass (38 catches and 43 false alarms with the map, 36 and 43 without).
-
-The narrow question is what works. Put to the model afterwards it caught 52 and raised 11 false alarms. But the model used reports newer than the studies, and at least one flag was plain memory that the study had been retracted. The code check can do neither.
-
-**A second process was then built on the first one's misses.** Most of the code check's misses had one cause: its list is old and a word search cannot read. In the fifth run a model names any material with a dated public report against it, and code keeps the item only if the name is in the text and the report is older than the study. On the same 62 pairs the first process alone caught 27 with 7 false alarms. The two stacked caught 45 with 10. That is a recount and not a new test: every extra catch is a study the same model had already flagged in the fourth run, and only 7 unused pairs could be found. The second process is weak at proof. The reports and years are the model's own word, and counting only lines on the public list with the list's dates it adds 1 catch, not 18. So the next process is a lookup of what the model names in a current, dated record. All of it is in [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md).
-
-**The formula, from these counts.** Each process comes down to two numbers: of 100 broken results how many it flags, and of 100 sound results how many it flags. The general review: 95 and 85. The code check: 44 and 11. The narrow question put to the model: 84 and 18. Broken results that get through = the share of results that are broken × (1 − the first number). Reruns wasted = the share that are sound × the second number. When the two numbers are about equal the process tells nothing.
-
-These numbers are rough. An independent review found the pairs are not alike enough: the retracted studies are far more often on the cancers and from the country that one of the lists covers. In the fairest 17 pairs the check flagged 8 retracted studies and 4 matched ones. The test is also partly circular, because a study retracted over its cell lines was often retracted because the line is on such a list. A flag means a listed line is named, not that a broken result was stopped. And it covers cell lines only: on 43 more fresh pairs where the study was retracted for some other error, the check flagged 5 retracted studies and 3 matched ones, which is no better than chance. All of it is in [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), and the third run in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
+- **Asking the question of a written method, from outside, has not worked.** It marks most steps, so it cannot say which one matters. That is tests 1 to 3.
+- **Doubt does not separate a sound result from a broken one. A separate look at one specific claim does.** That is tests 3 and 4, and it is the one part of the idea with support.
+- **Tests 4 and 5 moved away from the main question.** They judge published results that looked positive, using a list of known faults. The main question is about a flat result inside one setup, with no such list.
+- **The main question itself is not yet tested.** That test needs runs where it is known what was watching each step, and where one step failed silently and was traced later. Then the count is whether the question marked that step beforehand, and how many sound steps it marked with it.
 
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
