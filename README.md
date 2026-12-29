@@ -18,15 +18,15 @@ An agent proposes an experiment. The result comes back flat. Did the idea fail, 
 
 You cannot tell from the result. A flat reading from a good run and a flat reading from a broken one are the same number.
 
-Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, averaged injection coordinates from three papers and drove a motorised stereotaxic rig. Hand adjustments during an earlier hold had desynced the controller from its reference. The agent then computed a Y target 34 mm out on a 30 mm rig, and the move was refused. It read that as a calibration problem rather than a bad plan, said "I'm not retrying", and refused again after bregma was re-zeroed. A person fixed the code by hand. The injection went in and the mouse recovered. From the founder's own [thread](https://threadreaderapp.com/scrolly/2115442964574908902), also reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/).
+Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, averaged injection coordinates from three papers and drove a motorised stereotaxic rig. Hand adjustments during an earlier hold had desynced the controller from its reference. The agent then computed a Y target 34 mm out on a 30 mm rig. A person fixed the code by hand. The injection went in and the mouse recovered. From the founder's own [thread](https://threadreaderapp.com/scrolly/2115442964574908902), also reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/).
 
 That is the system working, and it is the easy case.
 
-The agent caught it, and caught it well. It saw the target was past the rig's range, read that as a calibration fault rather than a bad plan value, and would not retry even after bregma was re-zeroed.
+The agent tried the move and a fixed validator refused it, because the number was out of bounds. The agent then read that refusal correctly. Nothing had moved and the needle was still at bregma zero, so it called this a calibration problem rather than a bad plan value and would not retry. After bregma was re-zeroed and the number came back the same, it refused again. It was right.
 
-But look at what it had to work with. The error was large enough to put the number outside a known bound, and that is what made it visible. Nothing independently reported where the stage actually was.
+That reasoning is the good part of the run. Notice what set it off. The agent had no independent reading of where the stage actually was, so the one thing that told it something was wrong was a number crossing a bound.
 
-A smaller desync puts the commanded position inside the 30 mm of travel. The number then looks ordinary. The stage moves, every component reports success, and the needle sits off target by however far the reference had drifted. The result comes back flat and reads as a therapy that did not work.
+A smaller desync puts the commanded position inside the 30 mm of travel. Nothing gets refused, so there is nothing to diagnose. The stage moves, every component reports success, and the needle sits off target by however far the reference had drifted. The result comes back flat and reads as a therapy that did not work.
 
 The agent's reasoning is not the limit here. The available signal is.
 
