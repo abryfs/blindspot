@@ -20,9 +20,11 @@ You cannot tell from the result. A flat reading from a good run and a flat readi
 
 Their own published run shows the shape of it. In October 2026 an agent chose a gene therapy, averaged injection coordinates from three papers and drove a motorised stereotaxic rig. Hand adjustments during an earlier hold had desynced the controller from its reference. The agent then computed a Y target 34 mm out on a 30 mm rig, and the move was refused. It read that as a calibration problem rather than a bad plan, said "I'm not retrying", and refused again after bregma was re-zeroed. A person fixed the code by hand. The injection went in and the mouse recovered. From the founder's own [thread](https://threadreaderapp.com/scrolly/2115442964574908902), also reported by [The Decoder](https://the-decoder.com/a-claude-model-autonomously-chose-a-gene-therapy-and-operated-on-a-mouse-brain-with-no-human-decision-making/).
 
-That is the system working, and it is the easy case. The error was 4 mm past a limit the hardware already enforced, so the hardware caught it.
+That is the system working, and it is the easy case.
 
-Take the same desync at 2 mm. It stays inside the range, every component reports success, the needle is in the wrong place, and no reading changes. The result comes back flat and reads as a therapy that did not work.
+Notice what caught it. Not a check on the stage's reference, because there wasn't one. A travel limit, which the desync happened to exceed by 4 mm. The refused move is what gave the agent something to reason about, and it reasoned well from there.
+
+A smaller desync puts the commanded position inside the 30 mm of travel. The stage moves, every component reports success, and the needle sits off target by the size of the desync with no reading anywhere to show it. The result comes back flat and reads as a therapy that did not work.
 
 So it has to be worked out before the run. List what could go wrong without showing up anywhere, fix what you can, and watch the rest. Then a flat result afterwards means something.
 
