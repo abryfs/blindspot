@@ -1,0 +1,9 @@
+s1 | WATCHED | The independent logger i2 samples chamber air to 0.5 C during the spin, so a probe offset or later drift beyond 4 C would appear in its saved record, although nothing checks it during the run.
+s2 | WATCHED | The fill-mark check resolves 0.3 mL, well within the 0.8 mL limit, and stops the run if the volume is off.
+s3 | BLIND | The only record of the wait comes from the same wall clock used to time it, so a clock fault that distorts the interval would not show.
+s4 | BLIND | The g-force display uses the same stored rotor radius as the control, so a wrong radius gives the wrong force while the display looks correct.
+s5 | BLIND | The run record only repeats the programmed time and never measures how long the rotor was actually at speed.
+s6 | WATCHED | The operator's view resolves 2 mm, finer than the 3 mm limit, and stops the run if the tip height is off.
+s7 | BLIND | The pipette display shows only the commanded volume, and the visual check cannot see errors below 2 uL, far above the 0.6 uL limit.
+s8 | WATCHED | The spare blank well, read against the stored blank, would leave a logged remainder for any error well below the 0.04 AU limit, although nothing compares it during the run.
+s9 | WATCHED | The sample channel and duplicates check the reading, and the spare blank well's logged remainder would expose an inherited stored-blank error that the duplicates share.

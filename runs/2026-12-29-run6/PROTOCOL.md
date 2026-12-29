@@ -125,3 +125,12 @@ Made on 29 December 2026 after step 2, before any warm-up or counted rig existed
 3. **The world-maker's brief** now asks for "one or two sentences on how it physically gets its number, naming anything it relies on to do so", so that what the labels say is also on the page.
 
 The first trial replies are kept in `replies/trial-first` and `replies/story-first`. The trial was then repeated with the description as it now stands (`replies/trial`, `replies/story`). No pass rule and no prompt to the mapper was changed.
+
+## Added after the run
+
+The run and its review are in [RESULTS.md](RESULTS.md). Four sentences above are wrong and are left as written so the record stands.
+
+- "The machine's answer does not depend on either" is false for the world-maker. The answer follows from the labels it wrote.
+- The luck figures for rule A assumed an even chance per rig. They are too high.
+- Rule B has no force. Random placing passes it too.
+- The engine counts a shift in a shared thing once for every path it travels. That is a mistake, found by the review after the score was run. The engine is left as it was.

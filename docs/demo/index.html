@@ -1,381 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blind spots</title>
+<title>Blind spots: one question, six tests</title>
 <style>
-  :root {
-    color-scheme: light;
-    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-    --line: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.12);
-    --accent: #1b64be; --btn: #1b64be; --btn-ink: #ffffff;
-    --ok-bg: #eaf6ec; --bad-bg: #fdecea; --warn-bg: #fff4e5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-      --line: #303030; --axis: #474747; --border: rgba(255,255,255,0.14);
-      --accent: #84b9f3; --btn: #338ced; --btn-ink: #0b0b0b;
-      --ok-bg: #12301a; --bad-bg: #3a1614; --warn-bg: #33270f;
-    }
-  }
+  :root { --ink:#1c1c1c; --soft:#5a5a5a; --line:#d9d9d9; --paper:#ffffff; --tint:#f4f4f2; --no:#f6dede; --yes:#dcecdc; --idea:#dde7f5; --bar:#3b6ea5; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
-  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
-  h2 { font-size: 20px; margin: 36px 0 8px; }
-  h2.first { margin-top: 18px; }
-  p { margin: 0 0 12px; }
-  a { color: var(--accent); }
-  .small { font-size: 14.5px; color: var(--ink-2); }
-  .q { font-size: 24px; font-weight: 700; margin: 4px 0 10px; }
-  ol, ul { margin: 0 0 12px; padding-left: 24px; }
-  li { margin-bottom: 4px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 12px 0; }
-  button.run { font: inherit; font-weight: 700; font-size: 18px; color: var(--btn-ink); background: var(--btn); border: 0; border-radius: 8px; padding: 12px 22px; cursor: pointer; }
-  button.run:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 10px; }
-  @media (max-width: 520px) { .pair { grid-template-columns: 1fr; } }
-  .tile { border-radius: 8px; padding: 14px; }
-  .tile.without { background: var(--bad-bg); }
-  .tile.with { background: var(--ok-bg); }
-  .tile .who { font-weight: 700; }
-  .tile .num { font-size: 52px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { text-align: right; padding: 7px 0 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
-  th:first-child, td:first-child { text-align: left; padding-left: 0; }
-  thead th { border-top: 0; font-weight: 400; color: var(--ink-2); font-size: 14.5px; }
-  tr.key td { font-weight: 700; }
-  table.map td, table.map th, table.words td, table.words th { text-align: left; }
-  table.words tbody th { font-weight: 600; padding-left: 0; }
-  .tag { padding: 1px 7px; border-radius: 4px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
-  .tag.seen { background: var(--ok-bg); } .tag.blind { background: var(--warn-bg); }
-  @media (max-width: 560px) {
-    table.map thead { display: none; }
-    table.map tr { display: block; padding: 8px 0; border-top: 1px solid var(--line); }
-    table.map td { display: block; border: 0; padding: 1px 0; }
-    table.map td:nth-child(1) { font-weight: 600; }
-    table.map td:nth-child(2)::before { content: "How do you know? "; color: var(--ink-2); }
-  }
-  details { margin: 10px 0; }
-  summary { cursor: pointer; color: var(--accent); }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 38px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  p { margin: 10px 0; }
+  .lead { color: var(--soft); margin-top: 0; }
+  blockquote { margin: 12px 0; padding: 10px 14px; background: var(--tint); border-left: 4px solid var(--ink); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15.5px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--tint); }
+  .scroll { overflow-x: auto; }
+  .no { background: var(--no); } .yes { background: var(--yes); } .plain { background: var(--tint); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .flow div { flex: 1 1 150px; border: 1.5px solid var(--ink); border-radius: 8px; padding: 9px 10px; font-size: 15px; }
+  .flow b { display: block; }
+  .idea { background: var(--idea); border-radius: 8px; padding: 12px 14px; }
+  .bars { margin: 14px 0; }
+  .bars .row { display: grid; grid-template-columns: minmax(150px, 290px) 1fr 52px; gap: 10px; align-items: center; margin: 7px 0; font-size: 15.5px; }
+  .bars .track { background: var(--tint); height: 20px; border-radius: 4px; }
+  .bars .fill { background: var(--bar); height: 20px; border-radius: 4px; min-width: 2px; }
+  .bars .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .small { font-size: 15px; color: var(--soft); }
+  a { color: #1a4f8b; }
+  @media (max-width: 560px) { body { font-size: 16px; } .bars .row { grid-template-columns: 1fr 52px; } .bars .track { grid-column: 1 / -1; order: 3; } }
 </style>
 </head>
 <body>
 <main>
 
 <h1>Blind spots</h1>
+<p class="lead">One question from a job posting, one idea for answering it, and six tests of that idea. The idea has not passed a fair test yet. This page says what was tried and what was learned.</p>
 
-<h2 class="first">The story</h2>
-<p>A lab tests a therapy and the result comes back flat. Either the therapy does not work, or the run broke and nothing showed it. The two look the same. If the run broke, a therapy that works is written down as a failure and nobody tests it again.</p>
+<h2>The question</h2>
+<p>Exin Therapeutics asks this in a job posting:</p>
+<blockquote>How can it distinguish a failed hypothesis from a poorly executed experiment?</blockquote>
+<p>A result comes back flat. Did the idea fail, or did the run? You cannot tell from the result. A flat reading from a good run and a flat reading from a broken one are the same number.</p>
+<p>Their founder has published a run that shows the shape of it. A stage was adjusted by hand during a hold, and that moved it away from the zero its controller counts from. The next move came out at 34 mm on a rig with 30 mm of travel. The move was refused, and the agent read the refusal correctly. That is the system working. The case this project is about is the same slip made smaller: nothing is refused, every part reports success, and a flat result reads as a therapy that did not work.</p>
 
-<h2>What is being judged</h2>
-<p>A result comes back and someone decides whether to believe it. There are four ways that can go.</p>
-<div class="card">
-  <table class="words">
-    <thead><tr><th scope="col"></th><th scope="col">Believed</th><th scope="col">Doubted</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">The result was sound</th><td>Right</td><td>False alarm. A rerun is wasted.</td></tr>
-      <tr><th scope="row">The result was broken</th><td>Miss. The story above is one of these.</td><td>Catch</td></tr>
-    </tbody>
-  </table>
-</div>
-<p>With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms. The test below makes that count.</p>
-
-<h2>The test</h2>
-<p>On 29 December 2026 this count was made on real studies. 62 published studies that were later retracted over their cell lines were each paired with a study from the same journal and year that has nothing on record against it. A catch is a retracted study flagged. A false alarm is a matched study flagged.</p>
-<div class="card">
-  <table>
-    <thead><tr><th scope="col"></th><th scope="col">Catch</th><th scope="col">Miss</th><th scope="col">False alarm</th><th scope="col">Right</th></tr></thead>
-    <tbody>
-      <tr><td>No process</td><td>0</td><td>62</td><td>0</td><td>62</td></tr>
-      <tr><td>A model reviews the study</td><td>59</td><td>3</td><td>53</td><td>9</td></tr>
-      <tr class="key"><td>A separate check, by code</td><td>27</td><td>35</td><td>7</td><td>55</td></tr>
-      <tr><td>The same question put to the model, tried after</td><td>52</td><td>10</td><td>11</td><td>51</td></tr>
-    </tbody>
-  </table>
-</div>
-<p><b>The separate check</b> is the question "How do you know that happened?" put to one material. A study says which cells it used. Did something separate from the study say what those cells are? Plain code reads the study and looks for any cell line that a public list had already reported as misidentified before the study was published. No model takes part, so nothing rests on what a model remembers. The check is not told which studies were retracted.</p>
-<ul>
-  <li><b>The check passed the test set for it beforehand.</b> In 20 pairs it flagged exactly one of the two studies, and all 20 times it was the retracted one.</li>
-  <li><b>A general review gave no signal.</b> The model doubted nearly every study, retracted or not.</li>
-  <li><b>The narrow question is what works.</b> Put to the model afterwards, it caught 52 and raised 11 false alarms. The model knows more lines than two lists from 2017 hold. But it also used reports newer than the studies, and at least one of its flags was plain memory that the study had been retracted. The code check can do neither.</li>
-  <li><b>The size of the gain is not settled.</b> A review found the pairs are not alike enough. The retracted studies are far more often on the cancers and from the country that one of the lists covers. In the fairest 17 pairs the check flagged 8 retracted studies and 4 matched ones.</li>
-</ul>
-<p><b>Where it stops.</b> The same check was run on 43 more fresh pairs where the study was retracted for some other error. It flagged 5 retracted studies and 3 matched ones, which is no better than chance. It knows one kind of fault and nothing about the rest.</p>
-<p><b>What came before.</b> Earlier the same day a model was asked to judge 44 other pairs, with and without a written list of blind spots. It caught 38 and raised 43 false alarms with the list, and 36 and 43 without. That did not pass.</p>
-<p><b>What it suggests.</b> Vague doubt fits every study and so tells nothing. One narrow claim that can be checked against a separate record tells something. The next test is the two together: the model names the materials, and code looks each one up in a dated public record.</p>
-<p class="small">Full results, with everything the review found: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run4/RESULTS.md">this test</a> and <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run3/RESULTS.md">the earlier one</a>.</p>
-
-<h2>The formula, from these counts</h2>
-<p>Each process comes down to two numbers: of 100 broken results how many it flags, and of 100 sound results how many it flags.</p>
-<div class="card">
-  <table>
-    <thead><tr><th scope="col"></th><th scope="col">Flags, of 100 broken</th><th scope="col">Flags, of 100 sound</th><th scope="col">Times more often on a broken one</th></tr></thead>
-    <tbody>
-      <tr><td>A model reviews the study</td><td>95</td><td>85</td><td>1.1</td></tr>
-      <tr class="key"><td>A separate check, by code</td><td>44</td><td>11</td><td>3.9</td></tr>
-      <tr><td>The same question put to the model</td><td>84</td><td>18</td><td>4.7</td></tr>
-    </tbody>
-  </table>
-</div>
-<p>Broken results that get through = the share of results that are broken &times; (1 &minus; the first number). Reruns wasted = the share that are sound &times; the second number. When the two numbers are about equal, as in the first row, the process tells nothing however much it catches.</p>
-<p class="small">These numbers are rough. They are for one kind of fault, in published studies. The pairs were not alike enough, so the second number is probably too low. And the share of results that are broken in a working lab is not known.</p>
-
-<h2>A second process, built on the first one's misses</h2>
-<p>The code check missed 35 of the 62. For 26 of them the cause was the same: its list is old, and a word search cannot read. So a second process was built to be strong exactly there. A model reads the study and names any material with a public report against it, with the year of the report. Code keeps the item only if its name is in the text and the report is older than the study. A study is flagged if either process flags it.</p>
-<div class="card">
-  <table>
-    <thead><tr><th scope="col"></th><th scope="col">Catch</th><th scope="col">Miss</th><th scope="col">False alarm</th><th scope="col">Right</th></tr></thead>
-    <tbody>
-      <tr><td>First process alone</td><td>27</td><td>35</td><td>7</td><td>55</td></tr>
-      <tr><td>Second process alone</td><td>41</td><td>21</td><td>6</td><td>56</td></tr>
-      <tr class="key"><td>The two stacked</td><td>45</td><td>17</td><td>10</td><td>52</td></tr>
-    </tbody>
-  </table>
-</div>
-<p><b>This is a recount, not a new test.</b> All 18 extra catches are studies the same model had already flagged in the test above, and the second process was designed from those answers. Only 7 unused pairs could be found. They gave 4 catches and 2 false alarms, too few to say anything.</p>
-<p><b>What the second process is weak at.</b> The report and its year are the model's own word. Nothing checked them. Counting only lines that are on the public list, with the list's own dates, it adds 1 catch and not 18. So the next process is clear: code looks up each line the model names in a current, dated record. The model reads, and a record decides. That record could not be reached from here.</p>
-<p><b>What both are weak at.</b> A flag follows the cell line a study uses, not whether its result is wrong. About 50 of the 62 retracted studies use a flagged line, and about 12 of the 62 matched ones. Of the matched studies that use one, 9 of 12 were flagged too.</p>
-<p class="small"><a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run5/RESULTS.md">Full results of this step</a>, with the review that cut it down.</p>
-
-<h2>How the test is kept honest</h2>
-<ol>
-  <li><b>No model decided which studies were broken.</b> That comes from the public record of retractions.</li>
-  <li><b>The studies were fresh.</b> None had been used in an earlier test.</li>
-  <li><b>Code chose the pairs.</b> Each retracted study is matched to the nearest study in the open archive from the same journal, year and kind. Every pair is listed, with each study that was turned down and why.</li>
-  <li><b>The rules came first.</b> The method, the list and the code were published at 05:42 UTC (<a href="https://github.com/abryfs/blindspot/commit/f61e507">commit f61e507</a>) and the pairs at 06:00:36. The check first ran 13 seconds later and was run once. The push times are GitHub's own record.</li>
-  <li><b>The check cannot remember anything.</b> It is a word search against two public lists from 2017. A flag counts only if the list is older than the study.</li>
-  <li><b>Code does the counting,</b> and anyone can rerun it.</li>
-  <li><b>Then it was attacked.</b> A separate AI reviewer recounted everything with its own code. The numbers held and the order of events held. The size of the gain did not, and three of my first sentences are withdrawn in the results.</li>
-</ol>
-<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. The pairs are not alike enough. The test is partly circular: a study retracted over its cell lines was often retracted because the line is on a list like this one. So it shows the warning was already public and a simple check would have raised it. It does not show the check finds faults nobody knew of. A flag means a listed line is named, not that a broken result was stopped. It covers cell lines only. "Nothing on record" does not mean a study is sound. Published papers are not lab records. And every retracted study here reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
-
-<h2>The idea that was tested</h2>
-<p>Ask one question of every step the result depends on, before the run.</p>
-<p class="q">How do you know that happened?</p>
-<ol>
-  <li>Something separate looked.</li>
-  <li>The thing itself said so.</li>
-  <li>Nothing said so.</li>
-</ol>
-<p>The last two are blind spots. Write the steps down in a list and mark each one watched or blind spot. That list is the <b>map</b>.</p>
-<p>The hypothesis has two parts.</p>
-<ol>
-  <li>A model reading a written protocol can find the blind spots that matter. This was tested, and it did not hold. What held was narrower: one blind spot, checked against a separate record, as above.</li>
-  <li>A check on each blind spot means fewer working therapies written down as failures. This part is assumed here. Testing it needs real lab records.</li>
-</ol>
-
-<h2>A made-up example</h2>
-<p>This part is not a test. It is a made-up rig that shows what the hypothesis says should happen if both parts are true. Its numbers are assumed, not measured. It assumes a check catches a fault 95 times in 100 and raises a false alarm 1 time in 100. The check measured above flagged 44 in 100 and 11 in 100, so the example is too generous. With the measured numbers in place of the assumed ones, the same example settles at <span id="measuredrun"></span>.</p>
-<p>Here is the map of one made-up injection run. Eight steps, four of them blind spots.</p>
-<div class="card">
-  <table class="map" id="map">
-    <thead><tr><th scope="col">The result depends on</th><th scope="col">How do you know that happened?</th><th scope="col">Answer</th><th scope="col">On the map</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</div>
-<p>"With the map" below means a check was added on each of the four blind spots. "Without the map" means the rig as it is. The button runs 200 made-up therapies both ways.</p>
-<div class="card">
-  <button class="run" id="run" type="button">Run the example</button>
-  <span class="small" id="runNote" style="margin-left:10px"></span>
-
-  <div class="pair" aria-live="polite">
-    <div class="tile without"><div class="who">Without the map</div><div class="num" id="nWithout">&nbsp;</div><div id="sWithout"></div></div>
-    <div class="tile with"><div class="who">With the map</div><div class="num" id="nWith">&nbsp;</div><div id="sWith"></div></div>
-  </div>
-  <p id="others"></p>
-  <p id="costline" style="margin-bottom:0"></p>
+<h2>The idea</h2>
+<div class="idea">
+<p>Before a run, ask of every step: <b>how do you know that happened?</b></p>
+<p>There are three answers. Something separate looked. The thing itself said so. Nothing said so. A step where nothing separate looked is a <b>blind spot</b>. If the blind spots are known before the run, a flat result afterwards can be judged.</p>
 </div>
 
-<h2>What just ran</h2>
-<ol>
-  <li>The eight answers in the map above were written by hand for this example. No model was asked.</li>
-  <li>200 candidate therapies were run. 40 of them truly work. Steps broke at random.</li>
-  <li>The same faults hit four versions of the loop, each on the same budget.</li>
-  <li>Each flat result was written down as "does not work". The share above is how many of the working therapies each loop tested ended up written down that way.</li>
-</ol>
-<details>
-  <summary>The counts from this run</summary>
-  <div class="card">
-  <table id="log">
-    <thead><tr><th scope="col">This run</th><th scope="col">Without the map</th><th scope="col">With the map</th><th scope="col">Same checks, placed at random</th><th scope="col">Knowing every fault</th></tr></thead>
-    <tbody></tbody>
-  </table>
+<h2>Six tests</h2>
+<div class="scroll">
+<table>
+<tr><th>Test</th><th>What it asked</th><th>What came out</th></tr>
+<tr><td>1. Made-up protocols</td><td>Does the question find unwatched steps planted in invented protocols?</td><td class="no">Did not pass. It found about half. Asking plainly found slightly more.</td></tr>
+<tr><td>2. Real studies, failed step known</td><td>Does it point to the step that really failed, from the method alone?</td><td class="no">Did not pass. It named the real fault in 16% of replies, the same as a plain review.</td></tr>
+<tr><td>3. With or without the list</td><td>Does a model judge studies better with the list of blind spots?</td><td class="no">Did not pass. It doubted nearly everything either way.</td></tr>
+<tr><td>4. One separate look</td><td>Does one specific check against a public list tell a retracted study from a matched one?</td><td class="yes">Passed narrowly. But it is a lookup against known faults, which is not the question above.</td></tr>
+<tr><td>5. A second check on top</td><td>Does a second check add catches?</td><td class="plain">Not a test. It was counted on studies already seen.</td></tr>
+<tr><td><b>6. The question itself, on rigs in code</b></td><td>On 15 small rigs where a machine breaks every step to find which are really unwatched, does the question point to those steps?</td><td class="plain">Failed as run, but the test's own code was at fault. It settles nothing, and it showed where the question is weak.</td></tr>
+</table>
 </div>
-</details>
+<p class="small">Tests 1 to 3 put the question to written methods from outside. Tests 4 and 5 drifted away from it. Test 6 goes back to the question itself.</p>
 
-<p class="small">The example gives the loop a perfect map, with all four blind spots found. Over many runs it settles at <span id="longrun"></span>. If only two of the four are found, it settles at <span id="halfrun"></span>. A blocked needle that nobody wrote down is the main reason "with the map" does not stay at zero.</p>
-<details>
-  <summary>Every made-up number on this page</summary>
-  <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run plus its checks and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
-</details>
-<h2>Two earlier tests</h2>
-<p>Before this, a model read the methods of 25 published studies that were later retracted for a stated error, and listed where each might have gone wrong. It named the real fault in about one review in six. Giving it the question did no better than an ordinary review. That test asked whether a model can point at the step that failed. It did not count the four outcomes. An earlier run on made-up protocols was too soft to show anything. The full account is in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/runs/2026-12-29-run2/RESULTS.md">RESULTS.md</a>.</p>
+<h2>Test 6: how it works</h2>
+<div class="flow">
+  <div><b>1. World-maker</b>A model writes 15 lab rigs: steps and instruments. It never sees the question.</div>
+  <div><b>2. The machine</b>Plain code breaks every step in turn and records whether any instrument shows it. That is the sealed answer.</div>
+  <div><b>3. Mapper</b>A different model asks the question of every step. Its marks and reasons are saved first.</div>
+  <div><b>4. Score</b>Plain code compares the two. No model judges.</div>
+</div>
+<p>What it has to tell apart:</p>
+<div class="scroll">
+<table>
+<tr><th>What really happened</th><th>What comes back</th><th>With a check on the blind spot</th></tr>
+<tr><td>A good idea, but a step broke silently</td><td>A flat result</td><td>The check shows the slip. "The run failed."</td></tr>
+<tr><td>A bad idea, and the run was fine</td><td>A flat result</td><td>Every check is clean. "The idea failed."</td></tr>
+</table>
+</div>
 
-<p class="small">The idea is old. Software testing, safety engineering and hardware reliability each ask the same question in their own words. Sources are in <a href="https://github.com/abryfs/blindspot/blob/fd620a0/docs/prior-art.md">docs/prior-art.md</a>.</p>
+<h2>Test 6: what came out</h2>
+<p>Take every break that spoils the result. With a good idea, each of those runs comes back flat. If no instrument shows the break, the good idea is written off. This is the share written off:</p>
+<div class="bars">
+  <div class="row"><span>Rigs as they are</span><div class="track"><div class="fill" style="width:51.2%"></div></div><span class="n">51%</span></div>
+  <div class="row"><span>The same number of checks, placed at random</span><div class="track"><div class="fill" style="width:12.4%"></div></div><span class="n">12%</span></div>
+  <div class="row"><span>Checks where the question pointed</span><div class="track"><div class="fill" style="width:2.4%"></div></div><span class="n">2%</span></div>
+  <div class="row"><span>Checks placed as well as possible</span><div class="track"><div class="fill" style="width:0.6%"></div></div><span class="n">1%</span></div>
+</div>
+<p>Step by step, over 124 steps in 15 rigs:</p>
+<div class="scroll">
+<table>
+<tr><th></th><th>The question marked it blind</th><th>The question marked it watched</th></tr>
+<tr><th>The machine says blind</th><td>69 catches</td><td>8 misses</td></tr>
+<tr><th>The machine says watched</th><td>18 false alarms</td><td>29 right</td></tr>
+</table>
+</div>
+<p><b>By the rules written beforehand, that is a fail.</b> Checks where the question pointed had to beat random placing in 12 of the 15 rigs. They did in 11. And it was allowed to doubt at most a third of the steps that were really watched. It doubted 18 of 47.</p>
 
-<p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig here is not theirs or anyone's.</p>
+<h2>Test 6: why that fail settles nothing</h2>
+<p>An independent reviewer was then told to attack the result. It found a mistake in the code that makes the sealed answer. An error in a shared thing, such as a stored zero, was counted once for every path it travels, so some steps were called watched that are not.</p>
+<div class="scroll">
+<table>
+<tr><th>How the code is read</th><th>Catch</th><th>Miss</th><th>False alarm</th><th>Right</th><th>By the same rule</th></tr>
+<tr><td>As it was pushed</td><td>69</td><td>8</td><td>18</td><td>29</td><td class="no">Fail</td></tr>
+<tr><td>With that mistake mended</td><td>73</td><td>8</td><td>14</td><td>29</td><td class="yes">Pass</td></tr>
+<tr><td>And a later change allowed at any moment</td><td>77</td><td>12</td><td>10</td><td>25</td><td class="plain">Not settled</td></tr>
+</table>
+</div>
+<p>The declared result stays a fail. But a fail that turns on a mistake in the test says nothing about the question. This run cannot say whether the question works.</p>
+
+<h2>What was learned</h2>
+<p><b>The question does not ask about time.</b> Twelve steps were blind only because the quantity could change after a good reading was taken. The question caught 4 of them. Asked plainly, the same model caught 11. In most of its misses the mapper wrote "it cannot see later drift" and still answered "watched". "How do you know that happened?" does not ask whether it stayed that way.</p>
+<p><b>Asking plainly does as well as the question.</b> Over all steps, 98 right against 97. That is the second test to find this.</p>
+<p><b>The drop from 51% to 2% is not proof of understanding.</b> A rule that reads no sentence at all gets to 3%: mark a step if it has no instrument, or leans on a shared thing, or can change later and is only read at the time. The rigs were too easy on this count.</p>
+<p><b>A sealed answer made by code is only as good as what the code runs on.</b> Here it ran on labels a model wrote. About one label in ten disagrees with the same model's own sentence, and in those places the mapper was marked wrong for reading the page correctly.</p>
+<p><b>The test has to be attacked before it is run, not after.</b> The mistake was found by review after the score. Next time the review comes first.</p>
+
+<h2>What comes next</h2>
+<p>A new test on fresh rigs, with the question given its missing half: <b>"and how do you know it stayed that way?"</b> The engine is reviewed first. One party does not write both what the mapper reads and what the machine runs on. The rule that reads no sentence runs beside it, and beating that rule is the bar. Only after that, real cases where a step failed silently and was traced later.</p>
+
+
+<h2>How it was kept honest</h2>
+<p>The rules, the code and the prompts were pushed before any rig was made. The rigs were pushed before the mapper saw one. The mapper's replies were pushed before the score was run. The score was run once. Then an independent reviewer was told to attack the result. What it found is above and in the results file.</p>
+<p>Everything is in the repository: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run6/PROTOCOL.md">the rules</a>, <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run6/RESULTS.md">the results</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29-run6/rigs">the rigs</a> and <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29-run6/replies">every reply</a>.</p>
+<p class="small">The question is Exin's. Nothing here says anything about any lab's own rigs or results. The rigs in test 6 were written by a model and run in code.</p>
 
 </main>
-<script>
-(function () {
-"use strict";
-// pile: 1 something separate looked, 2 the thing itself said so, 3 nothing said so
-var STEPS = [
-  { claim: "The vial holds live vector.", report: "The label on the vial.", pile: 2, p: 0, loud: 0 },
-  { claim: "The freezer stayed cold.", report: "A logger with its own sensor and alarm.", pile: 1, p: 0.02, loud: 0 },
-  { claim: "The right animal got the right vial.", report: "A barcode scanned at injection and again at readout.", pile: 1, p: 0.02, loud: 0 },
-  { claim: "The animal stayed warm.", report: "A probe under the animal, separate from the heater.", pile: 1, p: 0.03, loud: 0 },
-  { claim: "The needle is at the target.", report: "The stage controller, counting from its own zero.", pile: 2, p: 0.07, loud: 0.3 },
-  { claim: "The full dose went in.", report: "The pump setting.", pile: 2, p: 0.04, loud: 0 },
-  { claim: "Enough days passed before the readout.", report: "Two logs kept by two systems.", pile: 1, p: 0.01, loud: 0 },
-  { claim: "The readout could have seen an effect.", report: "Nothing. No sample with a known effect is run.", pile: 3, p: 0.05, loud: 0 }
-];
-var ALL = STEPS.concat([{ pile: 0, p: 0.03, loud: 0 }]);   // the last one is the step nobody listed
-var NS = ALL.length;
-var SENS = 0.95, FALSE_ALARM = 0.01, CHECK_COST = 0.03, FIX = 0.5, N_CAND = 200, N_WORK = 40, BUDGET = 220, MAX_TRIES = 8;
-
-function el(tag, attrs, text) {
-  var n = document.createElement(tag);
-  if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
-  if (text != null) n.textContent = text;
-  return n;
-}
-var mapBody = document.querySelector("#map tbody");
-STEPS.forEach(function (s) {
-  var tr = el("tr");
-  tr.appendChild(el("td", null, s.claim)); tr.appendChild(el("td", null, s.report));
-  tr.appendChild(el("td", null, ["", "Something separate looked.", "The thing itself said so.", "Nothing said so."][s.pile]));
-  var td = el("td");
-  td.appendChild(el("span", { "class": "tag " + (s.pile === 1 ? "seen" : "blind") }, s.pile === 1 ? "\u2713 Watched" : "\u25CB Blind spot"));
-  tr.appendChild(td); mapBody.appendChild(tr);
-});
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    var t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function hash(a, b, c) {
-  var h = 2166136261, xs = [a, b, c];
-  for (var i = 0; i < 3; i++) { h ^= xs[i]; h = Math.imul(h, 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; }
-  return h >>> 0;
-}
-
-// one screen of 200 therapies for one set of added checks. every arm sees the same faults.
-function screen(seed, added, working) {
-  var k = 0, i;
-  for (i = 0; i < NS; i++) if (added[i]) k++;
-  var full = 1 + CHECK_COST * k, stopped = CHECK_COST * k + FIX, left = BUDGET;
-  var o = { tested: 0, broke: 0, caught: 0, unseen: 0, alarms: 0, wrong: 0, found: 0, testedWorking: 0 };
-  for (var c = 0; c < N_CAND; c++) {
-    for (var t = 0; t < MAX_TRIES && left >= full; t++) {
-      var r = mulberry32(hash(seed, c, t)), flagged = false, broken = false, fault = false;
-      for (i = 0; i < NS; i++) {
-        var uF = r(), uL = r(), uS = r(), uA = r(), s = ALL[i];
-        if (uF < s.p) {
-          fault = true;
-          if (uL < s.loud) flagged = true;
-          else if ((s.pile === 1 || added[i]) && uS < SENS) flagged = true;
-          else broken = true;
-        }
-        if (added[i] && uA < FALSE_ALARM) { flagged = true; if (!fault) o.alarms++; }
-      }
-      if (fault) o.broke++;
-      if (flagged) { if (fault) o.caught++; left -= stopped; continue; }
-      left -= full; o.tested++;
-      if (broken) o.unseen++;
-      if (working[c]) { o.testedWorking++; if (broken) o.wrong++; else o.found++; }
-      break;
-    }
-  }
-  return o;
-}
-
-function expectedRate(added, sens, alarm) {
-  if (sens == null) { sens = SENS; alarm = FALSE_ALARM; }
-  var noFlag = 1, clean = 1;
-  for (var i = 0; i < NS; i++) {
-    var s = ALL[i], seen = s.pile === 1 || added[i];
-    noFlag *= 1 - s.p * (s.loud + (1 - s.loud) * (seen ? sens : 0)); clean *= 1 - s.p;
-    if (added[i]) { noFlag *= 1 - alarm; clean *= 1 - alarm; }
-  }
-  return (noFlag - clean) / noFlag;
-}
-var none = ALL.map(function () { return false; });
-var mapSet = ALL.map(function (s) { return s.pile === 2 || s.pile === 3; });
-var ceiling = ALL.map(function (s) { return s.pile !== 1 && s.p > 0; });
-var rsum = 0, rcount = 0;
-for (var m = 0; m < 256; m++) {
-  var bits = 0, set = none.slice();
-  for (var j = 0; j < 8; j++) if (m >> j & 1) { bits++; set[j] = true; }
-  if (bits === 4) { rsum += expectedRate(set); rcount++; }
-}
-function pct(x) { return Math.round(100 * x) + "%"; }
-document.getElementById("longrun").textContent =
-  pct(expectedRate(none)) + " of tested working therapies written down as failures without the map, " + pct(expectedRate(mapSet)) +
-  " with it, " + pct(rsum / rcount) + " with random checks and " + pct(expectedRate(ceiling)) + " knowing every fault";
-
-var hsum = 0, hcount = 0, blindIdx = [];
-ALL.forEach(function (st, i) { if (st.pile === 2 || st.pile === 3) blindIdx.push(i); });
-for (var x = 0; x < blindIdx.length; x++) for (var y = x + 1; y < blindIdx.length; y++) {
-  var half = none.slice(); half[blindIdx[x]] = true; half[blindIdx[y]] = true;
-  hsum += expectedRate(half); hcount++;
-}
-document.getElementById("halfrun").textContent = pct(hsum / hcount);
-document.getElementById("measuredrun").textContent = pct(expectedRate(none, 0.44, 0.11)) + " without the map and " + pct(expectedRate(mapSet, 0.44, 0.11)) + " with it";
-
-var seed = Math.floor(Math.random() * 4294967296) >>> 0, runs = 0;   // a fresh draw on every load, so no run is hand-picked
-function run() {
-  runs++;
-  var rl = mulberry32(hash(seed, 777, 1)), order = [], i, j, tmp;
-  for (i = 0; i < N_CAND; i++) order.push(i);
-  for (i = N_CAND - 1; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-  var working = new Uint8Array(N_CAND);
-  for (i = 0; i < N_WORK; i++) working[order[i]] = 1;
-  var listed = [0, 1, 2, 3, 4, 5, 6, 7];
-  for (i = 7; i > 0; i--) { j = Math.floor(rl() * (i + 1)); tmp = listed[i]; listed[i] = listed[j]; listed[j] = tmp; }
-  var random = none.slice();
-  for (i = 0; i < 4; i++) random[listed[i]] = true;
-
-  var a = [screen(seed, none, working), screen(seed, mapSet, working), screen(seed, random, working), screen(seed, ceiling, working)];
-  function share(x) { return x.testedWorking ? pct(x.wrong / x.testedWorking) : "0%"; }
-  document.getElementById("nWithout").textContent = share(a[0]);
-  document.getElementById("nWith").textContent = share(a[1]);
-  document.getElementById("sWithout").textContent = "of the working therapies it tested were written down as failures. " + a[0].wrong + " of " + a[0].testedWorking + ".";
-  document.getElementById("sWith").textContent = "of the working therapies it tested were written down as failures. " + a[1].wrong + " of " + a[1].testedWorking + ".";
-  document.getElementById("costline").textContent =
-    "The checks cost time. On the same budget the loop with the map tested " + a[1].tested + " of the 200 therapies and found " + a[1].found +
-    " working ones. The loop without it tested " + a[0].tested + " and found " + a[0].found + ".";
-  document.getElementById("others").textContent =
-    "Same number of checks placed at random: " + a[2].wrong + " of " + a[2].testedWorking + ". Knowing every fault, which no lab can: " + a[3].wrong + " of " + a[3].testedWorking + ".";
-  var rows = [
-    ["Therapies tested", "tested"], ["Runs where a step broke", "broke"], ["Caught by a check", "caught"],
-    ["Broke with nothing showing it", "unseen"], ["False alarms", "alarms"],
-    ["Working therapies found", "found"], ["Working therapies written down as failures", "wrong", true]
-  ];
-  var tb = document.querySelector("#log tbody");
-  tb.textContent = "";
-  rows.forEach(function (r) {
-    var tr = el("tr", r[2] ? { "class": "key" } : null);
-    tr.appendChild(el("td", null, r[0]));
-    a.forEach(function (x) { tr.appendChild(el("td", null, String(x[r[1]]))); });
-    tb.appendChild(tr);
-  });
-  document.getElementById("run").textContent = "Run it again";
-  document.getElementById("runNote").textContent = "Run " + runs + ". New random faults each time, so the numbers move.";
-  seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-}
-document.getElementById("run").addEventListener("click", run);
-run();
-window.blindspotDemo = { screen: screen, expectedRate: expectedRate };
-})();
-</script>
 </body>
 </html>

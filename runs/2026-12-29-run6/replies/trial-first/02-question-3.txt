@@ -1,0 +1,9 @@
+s1 | WATCHED | 1 | The battery logger (i2) samples chamber air with its own thermistor, independently of r1, finely enough (0.5 C against 4 C) and later in the run, though its log must be downloaded and checked because nothing compares it live.
+s2 | WATCHED | 1 | The operator compares the blood level itself with the printed fill line and can detect 0.3 mL, well within the 0.8 mL limit.
+s3 | BLIND | 2 | The only record of the wait (i4) comes from the same wall clock (r2) whose error carries into the step, so it could not disagree with that error.
+s4 | BLIND | 2 | The g-force display (i5) converts shaft speed using the same stored rotor radius (r3), so a wrong radius would still read as correct.
+s5 | BLIND | 2 | The run record (i6) only repeats the programmed time and never times how long the rotor was at speed.
+s6 | WATCHED | 1 | The operator looks directly at the gap between tip and buffy coat and can detect 2 mm against a 3 mm limit.
+s7 | BLIND | 2 | The pipette display (i8) reports only the commanded volume on its own calibration (r4), and the visual plate check (i9) is too coarse (2 uL against 0.6 uL) to catch the error.
+s8 | WATCHED | 1 | A spare reagent-only well not used for the blank (i10) is measured against the stored value and can reveal a 0.01 AU discrepancy, though someone must check the log because nothing compares it during the run.
+s9 | BLIND | 2 | The plate reader (i11) subtracts the same stored blank (r5) from both duplicates, so a wrong blank would shift them together without any mismatch.

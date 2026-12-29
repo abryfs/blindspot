@@ -1,0 +1,9 @@
+s1 | WATCHED | The front-panel display shares probe r1 and would miss its offset, but the independent battery logger records chamber air to 0.5 C, well within the 4 C limit, although someone has to download and check it.
+s2 | WATCHED | The operator's fill-mark check looks at the blood level itself and resolves 0.3 mL, finer than the 0.8 mL limit.
+s3 | BLIND | The only record of the wait comes from wall clock r2, so a clock fault such as stalling or running slow would pass straight into the logged times.
+s4 | BLIND | The g-force display uses the same stored rotor radius r3 as the setting, so a wrong radius would still display 2000 x g.
+s5 | BLIND | The run record only repeats the programmed time and does not measure how long the rotor was actually at speed.
+s6 | WATCHED | The operator views the actual tip-to-buffy-coat gap and can tell 2 mm, finer than the 3 mm limit.
+s7 | BLIND | The pipette display shows only the commanded volume, and the visual plate check cannot see errors below 2 uL, far coarser than the 0.6 uL limit.
+s8 | WATCHED | The spare reagent-only well is a fresh measurement that exposes a stored-blank error down to 0.01 AU in the log, although nothing compares it during the run.
+s9 | WATCHED | Duplicate and range checks cover sample-well mismatches, and the spare blank well reveals the shared stored-blank error that those checks would miss.

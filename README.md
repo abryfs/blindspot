@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and five tests of that idea.
+An idea for telling a failed hypothesis from a broken run, and six tests of that idea. It has not passed a fair test yet. This is the record of the attempt and what it taught.
 
 A result comes back flat. Did the idea fail, or did the run?
 
@@ -15,7 +15,7 @@ A result comes back and someone decides whether to believe it. There are four wa
 
 With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
 
-## The five tests, each against that question
+## The six tests, each against that question
 
 | Test | What it asked | What came out | Did it pass? |
 |---|---|---|---|
@@ -24,6 +24,7 @@ With no process at all, every result is believed and every broken one is a miss.
 | [3. With or without the list](runs/2026-12-29-run3/RESULTS.md) | On 44 pairs, one study later retracted and one not, does a model judge better with the list of blind spots than without it? | Without: 36 catches, 43 false alarms. With: 38 and 43. | No. It doubts nearly every study. |
 | [4. One blind spot, one separate look](runs/2026-12-29-run4/RESULTS.md) | "These cells are what the label says. How do you know?" A public list is a separate look. On 62 pairs, does checking it tell the retracted study from the other? | The check: 27 catches, 7 false alarms. A plain review: 59 and 53. | Narrowly yes. But the flag follows the cell line and not the result, and it needs a list of known faults. |
 | [5. A second check on top](runs/2026-12-29-run5/RESULTS.md) | Does a second check, built on what the first missed, add catches? | The two together: 45 catches, 10 false alarms. | Not a test. It was counted on studies already seen. |
+| [6. The question itself, on rigs in code](runs/2026-12-29-run6/RESULTS.md) | On 15 small rigs built in code, where a machine breaks every step to find which are really unwatched, does the question point to those steps? | 69 catches, 8 misses, 18 false alarms, 29 right. With checks where it pointed, 2% of good ideas were written off, against 12% for the same number of checks at random and 51% with none. | It failed as run, but a review found a mistake in the test's own code. Mended, the same replies pass. It settles nothing. |
 
 Each process comes down to two numbers: of 100 retracted studies how many it flags, and of 100 matched ones how many. The plain review: 95 and 85. The check in test 4: 44 and 11. When the two numbers are about equal, the process tells nothing.
 
@@ -32,7 +33,32 @@ Each process comes down to two numbers: of 100 retracted studies how many it fla
 - **Asking the question of a written method, from outside, has not worked.** It marks most steps, so it cannot say which one matters. That is tests 1 to 3.
 - **Doubt does not separate a sound result from a broken one. A separate look at one specific claim does.** That is tests 3 and 4, and it is the one part of the idea with support.
 - **Tests 4 and 5 moved away from the main question.** They judge published results that looked positive, using a list of known faults. The main question is about a flat result inside one setup, with no such list.
-- **The main question itself is not yet tested.** That test needs runs where it is known what was watching each step, and where one step failed silently and was traced later. Then the count is whether the question marked that step beforehand, and how many sound steps it marked with it.
+- **Test 6 went back to the main question and did not settle it.** By the rules written beforehand it failed. An independent review then found that the code which makes the sealed answer counted some errors twice. With that mended the same replies pass, and with one more fair reading they come out undecided. A fail that turns on a mistake in the test says nothing about the question.
+- **The question does not ask about time.** In test 6 every miss was a step where a good reading was taken and the quantity could change afterwards. It caught 4 of 12 such steps. "How do you know that happened?" does not ask whether it stayed that way.
+- **Asking plainly does as well as the question.** That was so in test 1 and again in test 6.
+- **A sealed answer made by code is only as good as what the code runs on.** In test 6 it ran on labels a model wrote, and about one in ten disagrees with the same model's own sentence.
+
+## How the sixth test works
+
+```mermaid
+flowchart LR
+  W["World-maker, a model.<br/>Writes 15 rigs.<br/>Never sees the question."] --> R["A rig:<br/>steps and instruments"]
+  R --> M["The machine, plain code.<br/>Breaks every step in turn."]
+  M --> S["Sealed answer:<br/>which steps are blind"]
+  R --> P["Mapper, a different model.<br/>Asks the question of every step."]
+  P --> L["Its marks and reasons,<br/>saved first"]
+  S --> C["Score, by code"]
+  L --> C
+```
+
+What it has to tell apart:
+
+| What really happened | What comes back | With a check on the blind spot |
+|---|---|---|
+| A good idea, but a step broke silently | A flat result | The check shows the slip. "The run failed." |
+| A bad idea, and the run was fine | A flat result | Every check is clean. "The idea failed." |
+
+Next is a new test on fresh rigs, with the question given its missing half, "and how do you know it stayed that way?", and with the test's own code reviewed before the run. Real cases where a step failed silently and was traced later come only after that.
 
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
@@ -134,7 +160,7 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can open is in [docs/demo/index.html](docs/demo/index.html). It reports the fourth run and how it was kept honest, and then shows the idea with a made-up example whose numbers are assumed.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the six tests and what the sixth one taught.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
@@ -146,7 +172,13 @@ The fourth run is in [runs/2026-12-29-run4](runs/2026-12-29-run4). It took the m
 
 The fifth run is in [runs/2026-12-29-run5](runs/2026-12-29-run5). It built a second process on what the first was weak at and counted the two stacked.
 
+The sixth run is in [runs/2026-12-29-run6](runs/2026-12-29-run6). It is the first built to the plan above: rigs in code, a separate model that writes them, a sealed answer from breaking every step, and scoring by code. It failed as run, and the review found the fault was partly in the test.
+
 ## What I don't know
+
+Whether the question works at all. The one test built for it was faulty.
+
+Whether the question with its missing half, "and how do you know it stayed that way?", does better. That is the next test.
 
 Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
 
@@ -172,7 +204,8 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a page with the result and a made-up example
+- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the six tests and what was learned
+- [runs/2026-12-29-run6/RESULTS.md](runs/2026-12-29-run6/RESULTS.md), the sixth run, the question itself on rigs in code
 - [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md), the fifth run, a second process stacked on the first
 - [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), the fourth run, a separate check with no model in it
 - [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md), the third run, where a model judged and did not pass

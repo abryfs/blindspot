@@ -1,0 +1,9 @@
+s1 | BLIND | 2 | The buffer re-read is made by the same spectrophotometer against the blank it has just stored (r1), so a wrong zero would still read as correct.
+s2 | BLIND | 2 | The template reading subtracts the same stored blank (r1) whose error carries into the working stock, so it cannot disagree with that error.
+s3 | BLIND | 3 | No instrument reads the magnesium concentration, so it is assumed from the stock label and the hand mixing.
+s4 | BLIND | 3 | The operator's eye can only tell errors of 1 uL or more, which is coarser than the 0.8 uL limit, so nothing capable of catching the failure looked.
+s5 | BLIND | 2 | The block sensor that reports the denaturation temperature also controls it through the same calibration (r4).
+s6 | BLIND | 2 | The logged annealing trace comes from the same sensor and calibration (r4) that set the block temperature, and nothing compares it during the run.
+s7 | WATCHED | 1 | The notebook's wall clock times are independent of the cycler clock (r5) and can resolve 10 s against a 15 s limit, although someone still has to compare them.
+s8 | BLIND | 2 | The front-panel display shares the supply's voltage reference (r6), and the independent dye check cannot resolve errors below 30 V against a 25 V limit.
+s9 | BLIND | 2 | The image metadata records only the exposure time the software requested, not the time the camera actually exposed.

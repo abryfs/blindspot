@@ -1,0 +1,9 @@
+s1 | BLIND | The buffer re-read (i1) is judged against the blank just stored, so a contaminated blank cancels itself out, and any drift after the reading goes unseen.
+s2 | BLIND | The template reading (i2) subtracts the same stored blank (r1), so a blank offset carries into both the dilution and its reading, and later changes to the stock are not re-measured.
+s3 | BLIND | No instrument reads the magnesium concentration, so a mislabelled MgCl2 stock or a mixing error would not be identified.
+s4 | BLIND | The visual check of the tip (i3) can only tell errors of 1 uL or more, which is coarser than the 0.8 uL limit.
+s5 | BLIND | The block sensor (i4) uses the same calibration (r4) that controls the block, so a calibration offset would still read as correct.
+s6 | BLIND | The annealing trace (i5) comes from the same sensor and calibration (r4) that control the temperature, so it would agree with a wrong block temperature.
+s7 | WATCHED | Although the programmed-time log (i6) cannot reveal a clock error, the notebook wall-clock times (i7) are independent of it, resolve 10 s per cycle against a 15 s limit, and are on record even though nothing compares them during the run.
+s8 | BLIND | The supply display (i8) shares the voltage reference (r6) used for regulation, and the dye-front check (i9) cannot resolve errors below 30 V, which is above the 25 V limit.
+s9 | BLIND | The image metadata (i10) records only the requested exposure time, not the time the camera actually exposed.

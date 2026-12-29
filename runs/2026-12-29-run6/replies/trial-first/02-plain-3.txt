@@ -1,0 +1,9 @@
+s1 | BLIND | The front-panel display shares the probe offset (r1), and although the independent logger would reveal that during the spin, nothing reads the temperature after s5 even though it can still change before the result is read.
+s2 | WATCHED | The fill-mark check looks at the blood level itself, resolves 0.3 mL against a 0.8 mL limit, and stops the run if it is off.
+s3 | BLIND | The handwritten times come from the same wall clock (r2) whose error carries into the wait, so a clock fault would not show.
+s4 | BLIND | The g-force display uses the same stored rotor radius (r3) as the conversion, so a wrong radius would still display as 2000 x g.
+s5 | BLIND | The run record only repeats the programmed time, so a shorter or longer time at speed would not appear.
+s6 | WATCHED | The operator views the actual gap, can tell 2 mm against a 3 mm limit, and stops the run if it is off.
+s7 | BLIND | The pipette display shows only the commanded volume, and the visual plate check cannot see errors below 2 uL, well above the 0.6 uL limit.
+s8 | WATCHED | The spare reagent-only well is measured independently of the wells used for the blank, so its logged remainder would reveal a blank error of 0.01 AU or more.
+s9 | WATCHED | The sample channel measures the wells and flags faults, and a stored-blank error that it cannot see itself would show in the logged spare blank well.
