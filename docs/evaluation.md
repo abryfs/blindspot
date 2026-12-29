@@ -30,30 +30,46 @@ Plain code against a sealed answer. No model judges the result.
 
 A fault counts as covered if the mapper named the place and the mechanism, not if it merely named the subsystem. The matching rule goes in code before the first run and does not change afterwards.
 
-## Baselines, on the same budget
+## Four arms, on the same faults and the same budget
 
-1. A random list of the same length, drawn from the same vocabulary of places and mechanisms.
-2. Range and limit checks only, which is what a reasonable setup already has.
+The same simulated worlds are run four ways.
 
-The mapper has to beat both. Beating only the random list is not interesting.
+1. **As it is.** Range and limit checks only, which is what a reasonable setup already has.
+2. **With the map.** A check on each place the mapper listed.
+3. **Random.** The same number of checks, placed at random from the same vocabulary of places.
+4. **Ceiling.** Checks placed knowing the faults. Nothing real can have this. It marks the most any map could do.
+
+The map has to beat arms 1 and 3. Beating only arm 1 shows that checking more helps. It does not show the map knew where to look.
+
+A listed place becomes a check in the simulated world by the matching rule above, fixed in code before the first run.
 
 ## Primary metric
 
-Share of faults that are genuinely undetectable by the existing setup and that the mapper named, across seeds.
+Working candidates written down as failures, per arm, across seeds. That is a real candidate whose run broke silently, so its flat result went on record as the idea not working.
+
+The headline is the share of the gap between arm 1 and arm 4 that the map closes.
 
 Reported with an interval across seeds, not a single number from one seed.
 
+Two numbers are reported beside it and never folded into it. Working candidates found, and candidates the budget did not reach. A caught fault costs time, so a map can cut false failures and still find fewer candidates on a fixed budget. If that happens it goes in the result.
+
+## Changed before any run
+
+Dated 29 Dec, with no harness built and nothing run.
+
+The first draft had two baselines and one headline, the share of undetectable faults the mapper named. The limit-check baseline scores zero on that by definition, because the metric counts only faults limit checks cannot see. So beating it proved nothing. The headline also rewarded naming a fault, not changing what gets written down. Coverage is kept below as a diagnostic.
+
 ## Diagnostics, not headline
 
-False alarm count. List length. Which fault families are missed. Time and token cost.
+Coverage, the share of undetectable faults the mapper named. False alarm count. List length. Which fault families are missed. Time and token cost.
 
 ## What counts as a supportive result
 
-The mapper beats both baselines across seeds rather than on one, and the advantage survives on fault families held out from anything the mapper could have been tuned on.
+The map beats arms 1 and 3 across seeds rather than on one, and the advantage survives on fault families held out from anything the mapper could have been tuned on.
 
 ## What counts as a negative result
 
-A baseline matches it. The advantage comes only from list length. Or it works on familiar setups and collapses on an unfamiliar one.
+Arm 1 or arm 3 matches it. The advantage comes only from list length. Or it works on familiar setups and collapses on an unfamiliar one.
 
 Any of these gets published as the finding.
 

@@ -57,6 +57,15 @@ Their answer is two kinds of testing. Opportunistic testing during maintenance w
 - **Bandits robust to adversarial corruption**, Lykouris, Mirrokni and Paes Leme and the work after it. What the learner should do when some share of its observations are corrupted.
 - **Common cause failure analysis** in reliability engineering, which is the formal answer to why two sensors sharing a power supply are not two sources.
 
+Added 29 Dec while checking whether the method holds up. All of these come from search summaries and abstracts, not the papers.
+
+- **Checked coverage and pseudo-tested methods.** Software testing's version of the same question. Code can run under a test with no assertion depending on its result. [Schuler and Zeller](https://www.st.cs.uni-saarland.de/publications/files/schuler-stvr-2013.pdf) measure it, and [Vera-Pérez and colleagues](https://arxiv.org/pdf/1807.05030) report such methods even in well-tested projects. The closest tested relative of "executed is not the same as checked".
+- **Whether planted faults stand in for real ones.** [Just and colleagues, FSE 2014](https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html), on 357 real faults, report that catching planted faults goes with catching real ones, and that some real faults resemble no planted one. Later work reports the link weakens once test suite size is held fixed, which is the reason for a random arm of the same size in evaluation.md.
+- **Assurance cases and eliminative argumentation.** The formal version of asking how you know, with named ways a claim's evidence can be defeated. [SEI](https://sei.cmu.edu/blog/eliminative-argumentation-a-means-for-assuring-confidence-in-safety-critical-systems/) and [Assurance 2.0](https://arxiv.org/abs/2405.15800).
+- **Language models doing hazard analysis.** [Qi and colleagues](https://arxiv.org/abs/2304.01246) ran STPA with ChatGPT and report that without a person reviewing it the output was unreliable and less thorough. A warning for any mapper built on a model.
+- **A second model is not a second source.** [Goel and colleagues, ICML 2025](https://arxiv.org/abs/2502.04313) report that model judges favour models like themselves and that mistakes grow more alike as models get stronger.
+- **No hazard method has a measured miss rate.** Comparisons of STPA and FMEA are small case studies with no verified full list of hazards to score against, for example [Sulaman and colleagues](https://link.springer.com/article/10.1007/s11219-017-9396-0). So nothing here can claim to find everything, and neither can this.
+
 ---
 
 ## The same question, asked three ways

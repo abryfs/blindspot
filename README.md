@@ -92,11 +92,15 @@ What is missing is any of this pointed at a setup described in prose, in a loop 
 
 ## How I check the map is any good
 
-The map is written and frozen before anything else runs. A separate agent invents the faults and never sees the map. Scoring is code against a sealed answer. Two baselines get the same budget, a random list of the same length and the limit checks a setup already has.
+The map is written and frozen before anything else runs. A separate agent invents the faults and never sees the map. Scoring is code against a sealed answer.
+
+Then the same simulated worlds are run four ways on the same budget. As the setup is today, with the map's checks, with the same number of checks placed at random, and with checks placed knowing the faults. The count that matters is how many working candidates get written down as failures.
 
 Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
+
+A small version you can click through is in [docs/demo/index.html](docs/demo/index.html). It runs on a made-up rig and shows how the test works. It is not a result.
 
 ## What I don't know
 
@@ -110,4 +114,5 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
+- [docs/demo/index.html](docs/demo/index.html), a small test to click through, on a made-up rig
 - [docs/self-check.md](docs/self-check.md), the holes in this one
