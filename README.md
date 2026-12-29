@@ -21,9 +21,11 @@ The idea was that one question, asked of every step before a run, would do that:
 | Without the map | 36 | 8 | 43 | 1 |
 | With the map | 38 | 6 | 43 | 1 |
 
-The model doubted nearly everything, so its catches came with as many false alarms. The map made no difference. It marked about two steps in three as blind spots in broken and sound studies alike. The result is in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
+The model doubted nearly everything, so its catches came with as many false alarms. The map made no difference. It marked about two steps in three as blind spots in broken and sound studies alike.
 
-One part of the idea is untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
+One thing did separate them, and it was found afterwards. A reviewer saw that the model often named the real fault in its own words and then scored the study like any other. Asked one narrow question, whether the study names a material publicly known to be bad, the model flagged 16 of the 44 broken studies and 4 of the 44 sound ones. That was found after looking at these same studies, and it only covers cell lines. It is a lead to test, not a result. All of it is in [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md).
+
+Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
 There is no working tool. The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows on this page is the idea as first written, kept so the tests can be read against it.
 
@@ -135,7 +137,9 @@ The third run is in [runs/2026-12-29-run3](runs/2026-12-29-run3). It dropped the
 
 Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
 
-Whether a lab's own records would show what a published paper does not. A wrong cell line leaves no mark in a methods section.
+Whether the narrow question holds up on fresh studies, with the public register of misidentified cell lines in place of a model's memory of it.
+
+Whether a lab's own records would show what a published paper does not.
 
 Whether any of this bears on the case the project started from, a working thing written off as a failure. Nearly every real case I could get was the opposite, an effect reported that was not there.
 

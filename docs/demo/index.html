@@ -85,14 +85,15 @@
 <p>With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms. The test below makes that count.</p>
 
 <h2>The test</h2>
-<p>On 29 December 2026 this count was made on real studies. 44 published studies that were later retracted for a stated error in their materials were each paired with a study from the same journal and year that has nothing on record against it. A model read each one as it was first published and said believe or doubt. It did this without the map and with it.</p>
+<p>On 29 December 2026 this count was made on real studies. 44 published studies that were later retracted for a stated error in their materials were each paired with a study from the same journal and year that has nothing on record against it. A model read each one as it was first published and said believe or doubt. It did this without the map and with it. A catch is a broken study doubted. A false alarm is a sound study doubted.</p>
 <div class="card">
   <table>
-    <thead><tr><th scope="col"></th><th scope="col">Broken, doubted<br>catch</th><th scope="col">Broken, believed<br>miss</th><th scope="col">Sound, doubted<br>false alarm</th><th scope="col">Sound, believed<br>right</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Catch</th><th scope="col">Miss</th><th scope="col">False alarm</th><th scope="col">Right</th></tr></thead>
     <tbody>
       <tr><td>No process</td><td>0</td><td>44</td><td>0</td><td>44</td></tr>
       <tr class="key"><td>Without the map</td><td>36</td><td>8</td><td>43</td><td>1</td></tr>
       <tr class="key"><td>With the map</td><td>38</td><td>6</td><td>43</td><td>1</td></tr>
+      <tr><td>A narrow question, tried after</td><td>16</td><td>28</td><td>4</td><td>40</td></tr>
     </tbody>
   </table>
 </div>
@@ -103,8 +104,9 @@
   <li>The map made no difference. Its verdicts and its numbers were nearly the same as without it.</li>
 </ul>
 <p><b>Why.</b> The map marked about two steps in three as blind spots in the broken studies, and about two in three in the sound ones. In a published study nearly every step is reported by the people who did it, with nothing separate looking. That is as true of studies that stood as of studies that fell, so the question gets the same answer for both.</p>
-<p><b>What is left.</b> One part of the idea has never been tested: adding a separate check to a run before it happens, such as a sample known to work, and counting whether fewer broken runs get through. That is a change to the experiment and not a way of reading it. It needs a lab.</p>
-<p class="small">The full result, with a third way of asking that did no better, is in <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run3/RESULTS.md">RESULTS.md</a>.</p>
+<p><b>What was found afterwards.</b> A reviewer read the replies and saw that the model had often named the real fault in its own words, such as a cell line known to be contaminated, and then given the study the same low score as everything else. So the model was asked one narrow thing: does this study name a material that is publicly known to be bad? That is the last row of the table. It flagged 16 of the broken studies and 4 of the sound ones. This is the only thing here that separates the two. It was found after looking at these same studies, every flag was a cell line, and some of these studies were retracted because the line is on a public list. It is a lead to test on fresh studies, not a result.</p>
+<p><b>What it suggests.</b> A general doubt can be raised about any study and so says nothing. A specific claim that can be checked against a separate record says something. For some steps a separate look already exists, and the work is to compare against it.</p>
+<p class="small">The full result, with a third way of asking that did no better and what the review found, is in <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run3/RESULTS.md">RESULTS.md</a>.</p>
 
 <h2>How the test is kept honest</h2>
 <ol>
@@ -115,8 +117,9 @@
   <li><b>Memory was checked.</b> The model was first shown each title and abstract alone. Ten pairs where it claimed to know what happened later were set aside before the readings.</li>
   <li><b>Code does the scoring,</b> and anyone can rerun it on the published replies.</li>
   <li><b>The result is reported as it came.</b> It went against the idea.</li>
+  <li><b>Then it was attacked.</b> A separate AI reviewer recomputed every number and went after the conclusions. The numbers held. Several of my first sentences did not, and they are corrected in the results.</li>
 </ol>
-<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. "Sound" means only that nothing is on record against a study. One model read each study once. The failures are of one kind, wrong or contaminated materials, which may leave no mark in a paper at all. Published papers are not lab records. And every broken study here reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
+<p><b>What is still weak.</b> All of this was run by an AI agent in one session, and no person has checked any of it. About half the pairs are poorly matched: same journal and year did not make the two studies alike. "Sound" means only that nothing is on record against a study. One model read each study once. The failures are of one kind, wrong or contaminated materials. Published papers are not lab records. And every broken study here reported an effect that was not there. The story at the top of this page is the other case, a working therapy written off, and no test here reaches it.</p>
 
 <h2>The idea that was tested</h2>
 <p>Ask one question of every step the result depends on, before the run.</p>

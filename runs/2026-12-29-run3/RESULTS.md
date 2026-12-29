@@ -1,5 +1,7 @@
 # Third run: results
 
+> **Read this first.** An independent review, run after this page was written, found that every number here reproduces and that the record is in order. It also found that some sentences say more than the numbers support, and that the reader had named the real fault in many broken studies while its verdict ignored it. A follow-up on that point gave the first result in this project that separates broken from sound. The text below is left as first written. The corrections and the follow-up are in [After review](#after-review) at the end.
+
 29 December 2026. The rules are in [PROTOCOL.md](PROTOCOL.md) and were pushed before any study was read.
 
 ## In short
@@ -91,3 +93,61 @@ PYTHONPATH=src python -m blindspot.verdict score runs/2026-12-29-run3 runs/2026-
 ```
 
 This rebuilds every table above from the published replies. The study texts are not in the repository. `studies.json` holds a hash of each one and `pairs.json` the archive id of each study, so they can be fetched again from the open PubMed Central archive.
+
+## After review
+
+Added on 29 December 2026, after the text above. A separate AI reviewer was told to attack this write-up in both directions. It recomputed every table with its own code and all of them reproduce. It found no mark of retraction in any text given to the reader, and no change to the rules after the readings began. I checked its examples in point 1 against the replies myself. The sorting of pairs in point 2 is the reviewer's own and has not been checked a second time.
+
+### What changes
+
+1. **"A model cannot tell" should read "its verdict and its confidence did not tell".** The reviewer read the replies. In about 14 of the 44 broken studies at least one reply names the recorded fault or its kind, for example "KB cells are known to be HeLa-contaminated". The reader then gave that study much the same low confidence it gave everything else. So the sentence "A cell line that is not what its label says leaves no mark in the methods" is wrong for a good share of these studies. The name of the line is the mark.
+
+2. **About half the pairs are badly matched.** Same journal and year did not make the two studies alike. The reviewer sorted the 44 pairs into 22 good or fair and 22 bad. One bad pair sets a study of a gene in epilepsy against a study of soil erosion. "Of the same kind" above is not true for those. In the good and fair pairs the reader told them apart in 52%, 57% and 50% under the three processes, which is still chance, on few pairs. The result that went the wrong way lives entirely in the bad pairs, and should be read as an effect of bad matching.
+
+3. **"Three runs now point the same way" is withdrawn.** The first run claimed nothing. The second left open whether a model's review finds real faults better than chance. What the three share is narrower: the idea never did better than plain review.
+
+4. **The four-outcome table is one line drawn on one scale.** The prompt defined DOUBT as "should be checked or repeated before anyone builds on it", which fits nearly any single study. Only 28 of 264 replies said BELIEVE. No other line on the confidence scale separates the groups either, so the null on this measure stands. But "the only way to catch these failures by judgement was to doubt everything" is not shown. One wording was tried.
+
+5. **All 54 pairs.** The protocol promised these and the text above gave only part. Told apart: 50%, 51% and 46%. The whole-study question against plain review: −3.5 points, 20 pairs for and 33 against, p = 0.021, against the idea. Of the 13 memory answers that set pairs aside, only two recalled a retraction, and one of those was for a sound study.
+
+6. **"The question is not wrong about what it sees" has nothing behind it.** No answer key exists for the map's answers. In one broken study the map marked the step that failed as watched. The reviewer's own count of the maps agrees that broken and sound look alike: 31% of steps watched against 30%.
+
+7. **Faults in how texts were prepared.** The cut at 40,000 characters fell on 12 sound texts and 4 broken ones. One broken study went to the reader with its methods cut off. The filter for notices removed one innocent paragraph on each side, and the filter for end matter dropped part of two sound studies. Without the cut pairs the result is the same.
+
+8. **The reader was not one fixed model.** The alias was served by two versions of the model, as in the second run.
+
+9. **Small points.** The 29% to 58% range is an approximation. The exact range is 27% to 59%. "Same journal and year" is within one year. "Doubted nearly every study" fits the sound studies, 95% to 98%, better than the broken ones, 77% to 86%.
+
+### The follow-up: a narrow question
+
+Declared in [explore1/NOTE.md](explore1/NOTE.md) and pushed before it was run. It is exploratory. The idea for it came from reading replies to these same studies.
+
+The same reader was shown each study once more and asked one thing: does this study name a material that is publicly known, by name, to be misidentified, contaminated or not what it is sold as? It had to answer NONE or name the item.
+
+| Process | Broken, flagged (catch) | Broken, not flagged (miss) | Sound, flagged (false alarm) | Sound, not flagged |
+|---|---|---|---|---|
+| Plain review, from above | 36 | 8 | 43 | 1 |
+| The narrow question | 16 | 28 | 4 | 40 |
+
+On the 44 pairs, one study was flagged and the other not in 18. The flagged one was the broken study in 15 of them and the sound one in 3 (p = 0.0075). On all 54 pairs it is 17 against 3 (p = 0.0026). Every flag was a cell line.
+
+This is the first thing in the project that separates broken from sound. It catches fewer than half, and it raises few false alarms.
+
+It should not be read for more than it is.
+
+- **It was found after looking.** It has to be repeated on studies nobody has looked at.
+- **A flag and a retraction can share a cause.** Journals retract some studies because a cell line is on a public list. Then the list is not predicting the retraction. It is the reason for it.
+- **The reader knows today's lists.** Some of these lines were reported after the studies were published.
+- **A catch is not always the recorded fault.** Four of the 16 flagged studies were retracted for a different error in materials.
+- **Only cell lines.** In the seven pairs with no cell culture it flagged nothing.
+- **The four flagged sound studies may not be false alarms.** They use lines with a public report against them.
+
+### What stands
+
+- The verdict and the confidence of a model reading a study did not separate broken from sound, under any of the three processes.
+- The map and the whole-study question did no better than plain review.
+- A general doubt is raised about nearly every study and so says nothing. A specific claim that can be checked against a public record was raised about few studies, and mostly about broken ones.
+
+### If this were taken further
+
+The follow-up is the lead worth testing. It is the idea's own first answer, "something separate looked", turned around: for some steps a separate look already exists as a public record, and the check is to compare the study against it. A fair test would fix the list first, use the public register of misidentified cell lines and not a model's memory of it, draw fresh studies, and count the four outcomes.
