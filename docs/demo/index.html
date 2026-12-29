@@ -26,6 +26,7 @@
   main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
   h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
   h2 { font-size: 20px; margin: 36px 0 8px; }
+  h2.first { margin-top: 18px; }
   p { margin: 0 0 12px; }
   a { color: var(--accent); }
   .small { font-size: 14.5px; color: var(--ink-2); }
@@ -58,15 +59,22 @@
 <main>
 
 <h1>Blind spots: run the test</h1>
-<p>An experiment comes back flat. Did the idea fail, or did the run break? The result cannot tell you. One question, asked of every step before the run, can.</p>
+
+<h2 class="first">The story</h2>
+<p>A lab tests a therapy and the result comes back flat. Either the therapy does not work, or the run broke and nothing showed it. The two look the same. If the run broke, a therapy that works is written down as a failure and nobody tests it again.</p>
+
+<h2>The hypothesis</h2>
+<p>Ask one question of every step the result depends on, before the run.</p>
 <p class="q">How do you know that happened?</p>
 <ol>
   <li>Something separate looked.</li>
   <li>The thing itself said so.</li>
   <li>Nothing said so.</li>
 </ol>
-<p>The last two are blind spots. A check goes on each one. Press the button to see what that changes.</p>
+<p>The last two are blind spots. The hypothesis is that a model asking this question of a written protocol finds them, and that a check on each one means fewer working therapies written down as failures.</p>
 
+<h2>Try it on a toy rig</h2>
+<p>This part is made up, to show what the hypothesis says should happen. The real test is further down.</p>
 <div class="card">
   <button class="run" id="run" type="button">Run the test</button>
   <span class="small" id="runNote" style="margin-left:10px"></span>
@@ -85,12 +93,15 @@
   <li>The same faults hit four versions of the loop, each on the same budget.</li>
   <li>Each flat result was written down as "does not work". The count above is how many of those were therapies that do work.</li>
 </ol>
-<div class="card">
+<details>
+  <summary>The counts from this run</summary>
+  <div class="card">
   <table id="log">
     <thead><tr><th scope="col">This run</th><th scope="col">Without the map</th><th scope="col">With the map</th><th scope="col">Same checks, placed at random</th><th scope="col">Knowing every fault</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
+</details>
 <details>
   <summary>Step 1 in full: the question asked of each step</summary>
   <div class="card">
@@ -101,18 +112,44 @@
   </div>
 </details>
 
-<h2>Where the numbers come from</h2>
-<ul>
-  <li><b>This page is a toy.</b> The rig, the fault rates and the costs are made up and listed below. It shows how the test works. It is not a result about any lab.</li>
-  <li><b>Over many runs</b> the toy settles at <span id="longrun"></span>. Those are worked out by formula from the same made-up numbers.</li>
-  <li><b>The real test</b> gives a model a written protocol it has never seen and the question, and nothing else. The rules, the prompts, the sealed answer keys, every reply and the scoring code are in the repository under <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29">runs/2026-12-29</a>. <span id="realrun">It is running now and its results will be added here, whichever way they come out.</span></li>
-  <li><b>The idea is old.</b> Software testing, safety engineering and hardware reliability each ask the same question in their own words. The sources are in <a href="https://github.com/abryfs/blindspot/blob/main/docs/prior-art.md">docs/prior-art.md</a>.</li>
-</ul>
-<p><b>What it cannot do.</b> The question cannot reach a step nobody wrote down. In the toy that is a blocked needle, and it is why "with the map" does not stay at zero. The question also does not say which blind spot is worth paying to watch.</p>
+<p class="small">The toy gives the loop a perfect map. Over many runs it settles at <span id="longrun"></span>. A blocked needle that nobody wrote down is why "with the map" does not stay at zero.</p>
 <details>
   <summary>Every made-up number on this page</summary>
   <p class="small" style="margin-top:10px">Chance per run that each step breaks. Vial 0%. Freezer 2%. Animal mix-up 2%. Warming 3%. Needle position 7%, of which three in ten are big enough to trip the limit. Dose 4%. Waiting time 1%. Readout 5%. Blocked needle, the unlisted step, 3%. A check catches a fault at its step 95 times in 100 and raises a false alarm 1 time in 100. Each added check costs 3% of a run. A run that a check stops costs half a run and is tried again. The budget is 220 runs' worth of time, enough for the loop without the map to test all 200 once.</p>
 </details>
+<h2>The real test</h2>
+<p>A model was given four written protocols it had never seen. Each had a hidden answer key saying which lines were blind spots. It was run three times with the question and three times without it, on each protocol.</p>
+<div class="card">
+  <table>
+    <thead><tr><th scope="col">29 December 2026</th><th scope="col">Blind spots found</th><th scope="col">Random list of the same length</th></tr></thead>
+    <tbody>
+      <tr class="key"><td>With the question</td><td>52%</td><td>27%</td></tr>
+      <tr class="key"><td>Same model, no question</td><td>59%</td><td>40%</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><b>What held.</b> Reading a protocol finds blind spots better than a random list does. With the question, about twice as well.</li>
+  <li><b>What did not.</b> The question did not beat the same model asked plainly. That model listed more lines and found slightly more. This was written down beforehand as a result that would count against the question, and it happened.</li>
+  <li><b>Where it was worst.</b> On the injection protocol, the one closest to the story above, the question's list did no better than chance.</li>
+  <li><b>What the question did change.</b> Its list was shorter, and it marked a watched step as blind half as often. This was noticed after the answers were opened, so it is a lead and not a result.</li>
+  <li>Either way, about half of the blind spots were missed. The toy above assumes none are.</li>
+</ul>
+<p>The full numbers, every reply and every miss are in <a href="https://github.com/abryfs/blindspot/blob/8afab4f/runs/2026-12-29/RESULTS.md">RESULTS.md</a>.</p>
+
+<h2>How the test is kept honest</h2>
+<ol>
+  <li><b>The rules came first.</b> The method, the prompts and the scoring code were published before any test protocol was written. <a href="https://github.com/abryfs/blindspot/commit/4cc6856">Commit 4cc6856</a>.</li>
+  <li><b>The answers were sealed.</b> Each answer key was written by one model, checked by a second, then encrypted. Only its fingerprint was published. <a href="https://github.com/abryfs/blindspot/commit/bf2cad7">Commit bf2cad7</a>.</li>
+  <li><b>The model saw only the protocol.</b> A fresh copy each time, with no answer key and no list of faults.</li>
+  <li><b>The replies were frozen before the answers were opened.</b> <a href="https://github.com/abryfs/blindspot/commit/c33f817">Commit c33f817</a>. The opened keys match the fingerprints from step 2.</li>
+  <li><b>Code does the scoring.</b> No person and no model judges a reply.</li>
+  <li><b>Two comparisons that could sink it.</b> The same model without the question, and a random list of the same length.</li>
+  <li><b>What would count against it was written down first.</b> One of those things happened and is reported above.</li>
+</ol>
+<p><b>What is still weak.</b> A model wrote the protocols and the answer keys, so where the mapper and the key disagree the key may be the one that is wrong. Four protocols is few. None of this is a real lab. The question also cannot reach a step nobody wrote down, and it does not say which blind spot is worth paying to watch.</p>
+<p class="small">The idea is old. Software testing, safety engineering and hardware reliability each ask the same question in their own words. Sources are in <a href="https://github.com/abryfs/blindspot/blob/8afab4f/docs/prior-art.md">docs/prior-art.md</a>.</p>
+
 <p class="small">The opening question comes from a <a href="https://www.ycombinator.com/companies/exin-therapeutics/jobs/5qzm4GI-founding-engineer-ai-agents-experimental-infrastructure">job posting by Exin Therapeutics</a>. The rig here is not theirs or anyone's.</p>
 
 </main>
@@ -214,7 +251,7 @@ for (var m = 0; m < 256; m++) {
 function pct(x) { return Math.round(100 * x) + "%"; }
 document.getElementById("longrun").textContent =
   pct(expectedRate(none)) + " of tested working therapies written down as failures without the map, " + pct(expectedRate(mapSet)) +
-  " with it, " + pct(rsum / rcount) + " with the same number of checks placed at random, and " + pct(expectedRate(ceiling)) + " knowing every fault";
+  " with it, " + pct(rsum / rcount) + " with random checks and " + pct(expectedRate(ceiling)) + " knowing every fault";
 
 var seed = Math.floor(Math.random() * 4294967296) >>> 0, runs = 0;   // a fresh draw on every load, so no run is hand-picked
 function run() {

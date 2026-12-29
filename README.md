@@ -6,7 +6,7 @@ A blind spot is something that can go wrong without producing a signal. When one
 
 The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows is an attempt to explain the problem properly and build the tool that follows from it.
 
-Early. No results yet.
+Early. One small blind run so far, with a mixed result. Reading a protocol found blind spots better than chance. The question did not beat the same model asked plainly. The write-up is in [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md).
 
 ## Why
 
@@ -102,7 +102,9 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A small version you can click through is in [docs/demo/index.html](docs/demo/index.html). It runs on a made-up rig and shows how the test works. It is not a result.
+A page you can run is in [docs/demo/index.html](docs/demo/index.html). Its first half is a made-up rig that shows how the test works. Its second half reports the first real run and how that run was kept honest.
+
+The first real run is in [runs/2026-12-29](runs/2026-12-29). The rules were committed before any test protocol existed, the answer keys were sealed while the model ran, and the replies were frozen before the keys were opened.
 
 ## What I don't know
 
@@ -116,5 +118,6 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a small test to click through, on a made-up rig
+- [docs/demo/index.html](docs/demo/index.html), a page to run, with a made-up rig and the first real result
+- [runs/2026-12-29/RESULTS.md](runs/2026-12-29/RESULTS.md), the first blind run, what held and what did not
 - [docs/self-check.md](docs/self-check.md), the holes in this one
