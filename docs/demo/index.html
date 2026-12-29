@@ -124,6 +124,23 @@
 <p>Broken results that get through = the share of results that are broken &times; (1 &minus; the first number). Reruns wasted = the share that are sound &times; the second number. When the two numbers are about equal, as in the first row, the process tells nothing however much it catches.</p>
 <p class="small">These numbers are rough. They are for one kind of fault, in published studies. The pairs were not alike enough, so the second number is probably too low. And the share of results that are broken in a working lab is not known.</p>
 
+<h2>A second process, built on the first one's misses</h2>
+<p>The code check missed 35 of the 62. For 26 of them the cause was the same: its list is old, and a word search cannot read. So a second process was built to be strong exactly there. A model reads the study and names any material with a public report against it, with the year of the report. Code keeps the item only if its name is in the text and the report is older than the study. A study is flagged if either process flags it.</p>
+<div class="card">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Catch</th><th scope="col">Miss</th><th scope="col">False alarm</th><th scope="col">Right</th></tr></thead>
+    <tbody>
+      <tr><td>First process alone</td><td>27</td><td>35</td><td>7</td><td>55</td></tr>
+      <tr><td>Second process alone</td><td>41</td><td>21</td><td>6</td><td>56</td></tr>
+      <tr class="key"><td>The two stacked</td><td>45</td><td>17</td><td>10</td><td>52</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>This is a recount, not a new test.</b> All 18 extra catches are studies the same model had already flagged in the test above, and the second process was designed from those answers. Only 7 unused pairs could be found. They gave 4 catches and 2 false alarms, too few to say anything.</p>
+<p><b>What the second process is weak at.</b> The report and its year are the model's own word. Nothing checked them. Counting only lines that are on the public list, with the list's own dates, it adds 1 catch and not 18. So the next process is clear: code looks up each line the model names in a current, dated record. The model reads, and a record decides. That record could not be reached from here.</p>
+<p><b>What both are weak at.</b> A flag follows the cell line a study uses, not whether its result is wrong. About 50 of the 62 retracted studies use a flagged line, and about 12 of the 62 matched ones. Of the matched studies that use one, 9 of 12 were flagged too.</p>
+<p class="small"><a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run5/RESULTS.md">Full results of this step</a>, with the review that cut it down.</p>
+
 <h2>How the test is kept honest</h2>
 <ol>
   <li><b>No model decided which studies were broken.</b> That comes from the public record of retractions.</li>

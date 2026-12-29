@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and four tests of that idea.
+An idea for telling a failed hypothesis from a broken run, and five tests of that idea.
 
 A result comes back and someone decides whether to believe it. There are four ways that can go.
 
@@ -27,6 +27,8 @@ The separate check is the question put to one material: the study says which cel
 A general review by a model doubted nearly everything, so it gives no signal. That matches the third run, where a model judged 44 other pairs with and without the map and did not pass (38 catches and 43 false alarms with the map, 36 and 43 without).
 
 The narrow question is what works. Put to the model afterwards it caught 52 and raised 11 false alarms. But the model used reports newer than the studies, and at least one flag was plain memory that the study had been retracted. The code check can do neither.
+
+**A second process was then built on the first one's misses.** Most of the code check's misses had one cause: its list is old and a word search cannot read. In the fifth run a model names any material with a dated public report against it, and code keeps the item only if the name is in the text and the report is older than the study. On the same 62 pairs the first process alone caught 27 with 7 false alarms. The two stacked caught 45 with 10. That is a recount and not a new test: every extra catch is a study the same model had already flagged in the fourth run, and only 7 unused pairs could be found. The second process is weak at proof. The reports and years are the model's own word, and counting only lines on the public list with the list's dates it adds 1 catch, not 18. So the next process is a lookup of what the model names in a current, dated record. All of it is in [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md).
 
 **The formula, from these counts.** Each process comes down to two numbers: of 100 broken results how many it flags, and of 100 sound results how many it flags. The general review: 95 and 85. The code check: 44 and 11. The narrow question put to the model: 84 and 18. Broken results that get through = the share of results that are broken × (1 − the first number). Reruns wasted = the share that are sound × the second number. When the two numbers are about equal the process tells nothing.
 
@@ -142,13 +144,19 @@ The third run is in [runs/2026-12-29-run3](runs/2026-12-29-run3). It dropped the
 
 The fourth run is in [runs/2026-12-29-run4](runs/2026-12-29-run4). It took the model out of the decision. Plain code checked 62 fresh pairs against a public list of misidentified cell lines. It is the result at the top of this page.
 
+The fifth run is in [runs/2026-12-29-run5](runs/2026-12-29-run5). It built a second process on what the first was weak at and counted the two stacked.
+
 ## What I don't know
 
 Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
 
 Whether a separate check works for anything other than cell lines. A public record exists for few other materials.
 
-Whether the two together work: the model names the materials and code looks each one up in a current, dated register. That would keep memory out of the decision. It has not been run.
+Whether the stack of two processes holds on fresh studies. It was counted on studies already seen, and the open archive has almost no unused cases left.
+
+Whether the model's reports and years are right. Looking each one up in a current register would settle that, and the register could not be reached from here.
+
+Whether a flag says anything about the result. The flags follow which cell line a study uses. Matched studies that use a flagged line were flagged nearly as often as retracted ones.
 
 How large the gain is on pairs that are properly alike.
 
@@ -165,6 +173,7 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
 - [docs/demo/index.html](docs/demo/index.html), a page with the result and a made-up example
+- [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md), the fifth run, a second process stacked on the first
 - [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), the fourth run, a separate check with no model in it
 - [runs/2026-12-29-run3/RESULTS.md](runs/2026-12-29-run3/RESULTS.md), the third run, where a model judged and did not pass
 - [runs/2026-12-29-run2/RESULTS.md](runs/2026-12-29-run2/RESULTS.md), the second run, on whether a model can point at the step that failed

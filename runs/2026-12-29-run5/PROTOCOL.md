@@ -55,3 +55,7 @@ The second process earns its place if, among studies the first did not flag, it 
 - **The pairs of the fourth run are not alike enough,** as its review showed. That inflates every count on them, for both processes.
 - **Cell lines, mostly.** The question allows any material, but nearly every public report of this kind is about a cell line.
 - **Partly circular,** as in the fourth run: a study retracted over a cell line was often retracted because of such a report.
+
+## Added after the run
+
+Two sentences above are wrong and are left as written. The publication-year rule does not mend the fourth run's r36942, and all the replies were already on disk when this was pushed. See "Corrections" in [RESULTS.md](RESULTS.md).
