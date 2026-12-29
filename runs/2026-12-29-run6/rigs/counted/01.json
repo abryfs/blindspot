@@ -1,0 +1,198 @@
+{
+ "name": "MotoStereo injector",
+ "summary": "A motorised stereotaxic frame holds an anaesthetised mouse while a motorised micromanipulator drives a Hamilton syringe to a target brain coordinate and a syringe pump injects a small volume of viral vector. Weeks later the brain is sectioned and imaged, and the result is the area of labelled expression at the intended site.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the stereotaxic zero stored when the needle tip is set on bregma; the encoder counts all later moves from this stored position",
+   "set_at": "s2"
+  },
+  {
+   "id": "r2",
+   "what": "the syringe pump calibration (syringe diameter entered into the pump that converts plunger travel to displayed volume)"
+  },
+  {
+   "id": "r3",
+   "what": "the aliquot of viral vector of a given titre loaded for the day"
+  },
+  {
+   "id": "r4",
+   "what": "the bench timer clock used to time the dwell"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Back-fill the Hamilton syringe from the virus aliquot and read the loaded volume off the barrel graduations",
+   "quantity": "loaded volume",
+   "unit": "uL",
+   "window": 0.5,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Drive the needle tip down onto bregma under the scope and store this position as the coordinate zero",
+   "quantity": "tip offset from true bregma",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Motor the manipulator to the target anterior-posterior / medial-lateral coordinate",
+   "quantity": "horizontal position error from target",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [
+    "s2",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Lower the needle to the target dorsal-ventral depth",
+   "quantity": "depth error from target",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [
+    "s2",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Run the syringe pump to inject the set bolus at the target site",
+   "quantity": "injected volume",
+   "unit": "uL",
+   "window": 0.2,
+   "follows": [
+    "s1",
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Hold the needle in place after injection so the bolus diffuses rather than refluxing up the track",
+   "quantity": "dwell time",
+   "unit": "s",
+   "window": 120,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Slowly withdraw the needle at the set retraction speed",
+   "quantity": "retraction speed",
+   "unit": "mm/min",
+   "window": 2,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Section the fixed brain weeks later and image the fluorescent label to measure the expression footprint at the site",
+   "quantity": "labelled area at target",
+   "unit": "mm2",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "graduations on the Hamilton syringe barrel, read by eye",
+   "how": "the operator reads the meniscus against the printed scale; the number is only as good as the barrel markings and is written in the run log.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i2",
+   "what": "digital coordinate readout of the stereotaxic frame used while aligning on bregma",
+   "how": "the operator judges by eye through the scope when the tip touches bregma, then presses zero; the stored zero inherits whatever visual misjudgement was made at that moment.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "motor encoder on the AP/ML axes",
+   "how": "it counts motor steps from the stored zero and displays a position; it reports where it was commanded to go, not where the tip physically is, and reckons everything from r1.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "motor encoder on the DV axis",
+   "how": "same encoder chain counting downward travel from the stored zero; brain dimpling or tissue push-down is not seen, and the depth is reckoned from r1.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "syringe pump volume display",
+   "how": "the pump multiplies plunger travel by the entered syringe diameter to show a delivered volume; it shows the commanded figure and relies on r2, so a wrong diameter or a clogged tip is not detected and is only logged.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.05,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "bench countdown timer",
+   "how": "the operator starts it at end of injection and withdraws when it beeps; it reads elapsed time off r4.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "epifluorescence microscope with image-analysis software",
+   "how": "it captures the labelled section and the software thresholds and measures the labelled area; the number depends on exposure, threshold choice and section plane.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  }
+ ],
+ "kind": "a motorised stereotaxic rig that injects into a mouse brain"
+}

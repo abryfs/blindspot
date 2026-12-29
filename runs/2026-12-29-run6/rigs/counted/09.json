@@ -1,0 +1,229 @@
+{
+ "name": "His-tagged protein IPTG expression + Ni-NTA purification rig",
+ "summary": "An E. coli culture is grown, induced with IPTG to overexpress a His-tagged protein, then lysed and run over a nickel affinity column where the protein is washed and eluted with imidazole. The eluate is concentrated and its concentration and purity are read out, giving final yield (mg/mL) and purity (%).",
+ "references": [
+  {
+   "id": "r1",
+   "what": "1 M IPTG inducer stock aliquot (thawed working batch)",
+   "set_at": "s2"
+  },
+  {
+   "id": "r2",
+   "what": "Buffer B imidazole stock batch used for both wash and elution gradients"
+  },
+  {
+   "id": "r3",
+   "what": "NanoDrop blank/baseline taken on elution buffer before reading",
+   "set_at": "s8"
+  },
+  {
+   "id": "r4",
+   "what": "shaker-incubator thermostat calibration driving both control and the readout probe"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Grow the culture at 37C to the target density, then stop growth to induce",
+   "quantity": "culture optical density at induction",
+   "unit": "OD600",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Add IPTG from the thawed stock to the chilled culture to induce expression",
+   "quantity": "final IPTG concentration in the culture",
+   "unit": "mM",
+   "window": 0.2,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Express overnight in the shaker-incubator at the lowered expression temperature",
+   "quantity": "expression temperature",
+   "unit": "C",
+   "window": 3,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Resuspend the pellet and lyse by sonication, then clarify to get soluble lysate",
+   "quantity": "clarified lysate volume loaded onto the column",
+   "unit": "mL",
+   "window": 10,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Load lysate on the Ni-NTA column and wash with low-imidazole buffer",
+   "quantity": "wash imidazole concentration",
+   "unit": "mM",
+   "window": 10,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Elute the bound protein with high-imidazole buffer and pool the UV peak",
+   "quantity": "elution imidazole concentration",
+   "unit": "mM",
+   "window": 50,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Spin-concentrate and buffer-exchange the pooled eluate to the final volume",
+   "quantity": "final concentrated sample volume",
+   "unit": "mL",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Measure protein concentration of the final sample by A280",
+   "quantity": "protein concentration",
+   "unit": "mg/mL",
+   "window": 0.5,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s9",
+   "does": "Run SDS-PAGE and estimate the target band fraction as the purity readout",
+   "quantity": "target-band purity",
+   "unit": "percent",
+   "window": 10,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "benchtop OD600 spectrophotometer",
+   "how": "Reads absorbance of a culture aliquot at 600 nm against a media blank set just before; induction is triggered off this value.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.02,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "micropipette used to dispense the IPTG stock",
+   "how": "Delivers a set volume of the stock; the induction concentration is computed from the dialed volume and assumed stock strength, not measured in the culture.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.05,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "shaker-incubator temperature display/probe",
+   "how": "Shows the probe reading, but the probe shares the same thermostat calibration that drives heating, so bias in that calibration is invisible to it; value is only logged.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "graduated centrifuge tube markings",
+   "how": "Lysate volume is read off the molded graduations by eye; coarse and only noted in the notebook.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 5,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "FPLC gradient pump controller",
+   "how": "Reports the commanded %B mixed into the wash from the two pump strokes, assuming the Buffer B stock is at nominal imidazole; it does not sense actual imidazole in-line.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 2,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "FPLC gradient pump controller with inline UV monitor",
+   "how": "Commands the elution %B from the same Buffer B stock and marks the pooled peak by UV; the pooling is acted on but the imidazole value itself is the commanded one.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "pipette reading of final retentate volume",
+   "how": "Final volume is drawn up and read on the pipette scale; the run stops to top up if it is off target.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "NanoDrop micro-volume spectrophotometer",
+   "how": "Reads A280 of a drop and divides by the entered extinction coefficient after subtracting the buffer blank; relies on that blank being taken on matching buffer.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "gel densitometry (ImageJ on scanned SDS-PAGE)",
+   "how": "Integrates lane band intensities to give the target band as a fraction of total; depends on even staining and is only recorded, judged by eye.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 5,
+   "acted_on": false
+  }
+ ],
+ "kind": "expressing and purifying a protein"
+}

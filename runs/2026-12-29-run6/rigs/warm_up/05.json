@@ -1,0 +1,159 @@
+{
+ "name": "Gravimetric caffeine solution rig with UV readout",
+ "summary": "The rig weighs 48.55 mg of dry caffeine, dissolves it in water to a final volume of 25.00 mL, and holds the solution at 25 \u00b0C to give a 10.00 mM solution. A sample is loaded into a 100 \u00b5m quartz cell, and its UV absorbance at 273 nm gives the achieved concentration. Every quantity is checked by a separate instrument that can stop the run.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the stored zero of the main analytical balance",
+   "set_at": "s1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Close the draught shield, let the main balance settle with an empty weighing boat, and store its zero.",
+   "quantity": "true load on the pan, relative to the empty boat, at which the main balance indicates zero",
+   "unit": "mg",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Dispense dry caffeine powder into the boat until the main balance indicates 48.55 mg.",
+   "quantity": "mass of caffeine in the boat",
+   "unit": "mg",
+   "window": 0.5,
+   "follows": [
+    "s1",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Transfer all the powder to a stoppered volumetric flask and add water with a syringe pump to a final volume of 25.00 mL.",
+   "quantity": "volume of liquid in the flask",
+   "unit": "mL",
+   "window": 0.25,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Bring the flask to 25.0 \u00b0C in a thermostatted jacket and hold it there.",
+   "quantity": "temperature of the solution",
+   "unit": "\u00b0C",
+   "window": 1.0,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Stir the flask magnetically until the caffeine has dissolved.",
+   "quantity": "mass of caffeine remaining as undissolved solid",
+   "unit": "mg",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Assemble the demountable quartz cell with its 100 \u00b5m spacer and fill it with solution from the flask.",
+   "quantity": "optical path length of the filled cell",
+   "unit": "\u00b5m",
+   "window": 2.0,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Measure the absorbance of the filled cell at 273 nm and convert it to the final caffeine concentration.",
+   "quantity": "concentration of dissolved caffeine in the solution being read",
+   "unit": "mM",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "set of separately certified microgram rider weights with a robotic loader",
+   "how": "With the empty boat back on the pan, the loader adds or removes riders until the main balance crosses its indicated zero, and the rider mass needed gives the true zero offset. It relies on the riders' own certified masses, not on the stored zero.",
+   "at_step": "s7",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "second, independent microbalance",
+   "how": "The loaded boat is moved to a separate electromagnetic force balance and compared with the same boat's empty mass taken on that balance. It uses its own zero, internal weight and power supply.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "laser meniscus level sensor on the flask neck",
+   "how": "A laser triangulation sensor finds the height of the liquid surface in the narrow neck, and the flask's separately measured geometry converts height to volume. It takes nothing from the syringe pump.",
+   "at_step": "s7",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.03,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "sheathed platinum resistance thermometer in the solution",
+   "how": "The resistance of a platinum element immersed in the liquid changes with its temperature and is read by a dedicated bridge with its own standard resistor. It shares no sensor or electronics with the jacket controller.",
+   "at_step": "s7",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "in-flask laser backscatter particle probe",
+   "how": "A red laser scans the stirred liquid and light scattered from solid particles gives their number and size, which is converted to a remaining solid mass using the probe's own particle calibration. It does not use the stirrer setting or the elapsed time.",
+   "at_step": "s7",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.08,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "near-infrared interference fringe gauge",
+   "how": "A separate near-infrared spectrometer records the fringes from light reflected between the two inner faces of the filled cell, and their spacing gives the path length using the known refractive index of water. It does not rely on the nominal spacer thickness or on the UV photometer.",
+   "at_step": "s7",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "differential refractometer with its own flow cell",
+   "how": "A portion of the same solution is compared with pure water by the deflection of a light beam, and the refractive index difference gives the caffeine concentration through a separately prepared calibration. It has its own light source and detector and does not use the UV absorbance or the quartz cell.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  }
+ ],
+ "kind": "weighing and dissolving a compound to a set concentration"
+}

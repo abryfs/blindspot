@@ -1,0 +1,188 @@
+{
+ "name": "Instrumented slide immunostainer",
+ "summary": "The robot takes mounted tissue sections through heat retrieval, primary antibody incubation and DAB colour development, then scans them. It gives the mean DAB optical density of each section, so that treated and control tissue can be compared for the amount of target protein.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the temperature offset stored in the robot's heater controller, used for every heated position",
+   "set_at": "s2"
+  },
+  {
+   "id": "r2",
+   "what": "the robot's internal scheduler clock, which times reagent addition and rinsing"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Cut the paraffin section on the microtome, mount it on the slide, dry it and load it into the robot",
+   "quantity": "thickness of the mounted section",
+   "unit": "um",
+   "window": 0.8,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Calibrate the heater controller and store its temperature offset for the run",
+   "quantity": "error of the stored heater temperature offset",
+   "unit": "degC",
+   "window": 1.5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Dewax the slide and hold it in retrieval buffer at 97 degC for 20 minutes to unmask the target",
+   "quantity": "mean buffer temperature at the slide over the completed retrieval hold",
+   "unit": "degC",
+   "window": 2.0,
+   "follows": [
+    "s2",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Cool and rinse the slide, then dispense 150 uL of diluted primary antibody onto the section",
+   "quantity": "volume of primary antibody delivered to the slide",
+   "unit": "uL",
+   "window": 15,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Incubate the covered slide with primary antibody at 37 degC for 30 minutes, then rinse",
+   "quantity": "mean slide temperature over the completed antibody incubation",
+   "unit": "degC",
+   "window": 2.0,
+   "follows": [
+    "s2",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Apply the enzyme-linked secondary reagent, rinse, then add DAB and wash it off after 300 seconds",
+   "quantity": "time the DAB is in contact with the section",
+   "unit": "s",
+   "window": 20,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Dehydrate and coverslip the slide, move it to the scanner and set the scanner lamp to its working level",
+   "quantity": "lamp irradiance at the slide plane",
+   "unit": "mW/cm2",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Scan the section and calculate its mean DAB optical density as the final result",
+   "quantity": "mean DAB optical density reported for the section",
+   "unit": "OD",
+   "window": 0.05,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "white-light interference profilometer",
+   "how": "It scans the step in height between bare glass and the dried section and gets the thickness from the interference fringes. It uses its own optical wavelength scale and nothing from the microtome.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "gallium melting-point cell with a separate comparison circuit",
+   "how": "A sealed gallium cell on the heater block gives a fixed physical temperature, and the circuit compares it with the controller's corrected reading to find the actual error of the stored offset. The check is repeated through the run, with the last reading taken during the final scan.",
+   "at_step": "s8",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "platinum resistance probe in the retrieval buffer",
+   "how": "A separately calibrated platinum probe sits in the buffer beside the slide, and its resistance is logged and averaged over the whole hold by its own battery-powered meter. It does not use the heater controller or its stored offset.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "load cell under the slide holder",
+   "how": "It weighs the slide just before and just after dispensing and converts the gain in mass to volume using the measured density of the antibody diluent. It was calibrated with separate check weights and takes nothing from the pump.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 3,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "thin-film thermistor on the slide surface",
+   "how": "A thermistor touching the glass beside the section changes resistance with the slide's temperature, and its own meter averages this over the full incubation. Its calibration is separate from the heater controller and its stored offset.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "optical liquid sensor with its own quartz timer",
+   "how": "A photodiode looking at the slide detects the arrival of DAB and its removal by the wash from changes in reflected light. A free-running quartz timer in the sensor measures the interval without using the robot's clock.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "thermopile power meter at the slide plane",
+   "how": "A beam splitter sends a fixed share of the light at the slide plane onto a thermopile, which measures the heating it causes. It is read throughout the scan and has its own calibration, separate from the lamp driver and the camera.",
+   "at_step": "s8",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "separate microspectrophotometer",
+   "how": "It measures light transmitted through the same section area with its own lamp and detector, and calculates the DAB optical density against clear glass on the same slide. The run is stopped and the result withheld if the scanner's reported value disagrees with it.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.01,
+   "acted_on": true
+  }
+ ],
+ "kind": "a tissue staining robot for slides"
+}

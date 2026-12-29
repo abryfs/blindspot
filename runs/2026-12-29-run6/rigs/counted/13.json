@@ -1,0 +1,219 @@
+{
+ "name": "Bottom-up proteomics prep and nanoLC-MS/MS",
+ "summary": "Protein from cell lysates is quantified, reduced, digested with trypsin, desalted, spiked with heavy-labelled peptide standards and run on a nanoflow LC coupled to a high-resolution mass spectrometer. The result is the light-to-heavy peak area ratio for a set of target peptides, compared between treated and control samples.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the opened batch of BSA protein standard used to build the BCA assay curve"
+  },
+  {
+   "id": "r2",
+   "what": "the stored temperature offset of the thermistor in the shared heating block, used for both reduction and digestion"
+  },
+  {
+   "id": "r3",
+   "what": "the mass calibration file stored on the mass spectrometer",
+   "set_at": "s7"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Measure lysate protein by BCA assay and pipette a nominal 50 \u00b5g aliquot of each sample into a digest tube",
+   "quantity": "protein mass in the digest tube",
+   "unit": "\u00b5g",
+   "window": 12,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Add DTT and heat at 56 \u00b0C for 30 minutes in the heating block to reduce disulfides, then cool and alkylate with iodoacetamide in the dark",
+   "quantity": "sample temperature during reduction",
+   "unit": "\u00b0C",
+   "window": 8,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Dilute the denaturant and add a nominal 1 \u00b5g of trypsin from a thawed aliquot with an electronic pipette",
+   "quantity": "trypsin mass added per tube",
+   "unit": "\u00b5g",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Set the same heating block to 37 \u00b0C and leave the tubes to digest overnight",
+   "quantity": "sample temperature during digestion",
+   "unit": "\u00b0C",
+   "window": 5,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Acidify, desalt on C18 tips, dry in a vacuum centrifuge and redissolve in 0.1% formic acid to a nominal 0.5 \u00b5g/\u00b5L",
+   "quantity": "peptide concentration in the redissolved sample",
+   "unit": "\u00b5g/\u00b5L",
+   "window": 0.15,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Pipette a nominal 2 \u00b5L of heavy-labelled peptide standard mix into each sample and transfer to autosampler vials",
+   "quantity": "volume of heavy standard added",
+   "unit": "\u00b5L",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Infuse the calibration solution and run the mass calibration routine, saving a new calibration file before the batch",
+   "quantity": "mass error left after calibration",
+   "unit": "ppm",
+   "window": 5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Inject each sample and separate the peptides on a C18 nano column with a 60 minute gradient at a nominal 300 nL/min",
+   "quantity": "flow rate through the column",
+   "unit": "nL/min",
+   "window": 40,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s9",
+   "does": "Acquire MS and MS/MS spectra, extract the target peptide peaks in a narrow mass window and report the light-to-heavy area ratios",
+   "quantity": "mass error of the target peptide ions during acquisition",
+   "unit": "ppm",
+   "window": 5,
+   "follows": [
+    "s7",
+    "r3"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "absorbance plate reader running the BCA assay",
+   "how": "It reads absorbance at 562 nm in wells holding a small portion of the lysate and converts it to protein using the curve from the BSA standard batch. The aliquot mass is worked out from that concentration and the pipetted volume.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 4,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "heating block front panel display during reduction",
+   "how": "A thermistor buried in the metal block gives a resistance that the controller converts to temperature using its stored offset. It is the same sensor that controls the heater, so an offset error does not show.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.5,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "electronic pipette dispense record for trypsin",
+   "how": "The pipette reports the volume its motor was told to move, and the trypsin mass is calculated from that and the concentration on the vial label. It does not sense the liquid or the enzyme.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.02,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "thermocouple probe in a water-filled tube in the heating block",
+   "how": "A handheld thermocouple meter with its own calibration reads the water temperature in a spare tube beside the samples. Someone writes the value on the prep sheet at the start of the digest.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "microvolume UV spectrophotometer",
+   "how": "It measures absorbance at 280 nm through a drop of the redissolved peptides, blanked on the same formic acid solution, and converts it with a generic absorption coefficient. Samples that read far from target are diluted or redone before going further.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.06,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "heavy standard peak area compared across the batch",
+   "how": "The mass spectrometer's ion signal for the heavy peptides is integrated and compared with the batch median to infer how much standard went in. Spray and ionisation changes also move this signal, so it only shows large spiking errors.",
+   "at_step": "s9",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "calibration report from the mass spectrometer software",
+   "how": "The software fits the measured calibrant peaks to their known masses and reports the leftover error of that fit. The masses it checks are computed with the calibration file it has just written, and the batch is not started if the report fails.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "inline flow sensor in the nano LC pump",
+   "how": "A thermal sensor in the pump measures heat carried along a capillary by the solvent and converts it to flow. It sits upstream of the column, so a small leak at a later fitting is missed, but the pump stops if flow cannot be held near the setpoint.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 10,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "background ion mass check during acquisition",
+   "how": "The software compares the measured m/z of a known polysiloxane background ion at 445.12 with its theoretical value in each run. This shows drift in the stored calibration, but the value is only written to the run file and looked at if results seem odd.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  }
+ ],
+ "kind": "preparing samples for mass spectrometry and running them"
+}

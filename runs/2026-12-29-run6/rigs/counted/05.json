@@ -1,0 +1,260 @@
+{
+ "name": "96-well RT-qPCR plate set up by a liquid handler",
+ "summary": "A benchtop liquid handler dispenses master mix and normalised cDNA into a 96-well plate, which is sealed, spun and run on a real-time thermal cycler. The cycler reads dye fluorescence every cycle, and its software gives a Cq per well. The result is the difference in target-gene Cq between treated and control samples, corrected to a reference gene.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "stored deck height zero in the liquid handler, taught at setup and used for all later tip heights",
+   "set_at": "s2"
+  },
+  {
+   "id": "r2",
+   "what": "volume calibration file for the handler's pipetting channels, last checked at the annual service"
+  },
+  {
+   "id": "r3",
+   "what": "calibration of the thermal cycler's built-in block temperature sensors, used both to control and to report temperature"
+  },
+  {
+   "id": "r4",
+   "what": "opened kit of DNA standards used to calibrate the benchtop fluorometer"
+  },
+  {
+   "id": "r5",
+   "what": "optical calibration file stored on the cycler, covering well-to-well uniformity and dye spectra"
+  },
+  {
+   "id": "r6",
+   "what": "current master mix lot, which includes the ROX passive reference dye"
+  },
+  {
+   "id": "r7",
+   "what": "frozen aliquots of pooled cDNA used as the inter-plate control"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Quantify the purified cDNA on the fluorometer and dilute each sample by hand to a nominal 5 ng/\u00b5L in a source plate.",
+   "quantity": "cDNA concentration in the source plate wells",
+   "unit": "ng/\u00b5L",
+   "window": 1.0,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Load labware on the liquid handler and teach the deck height with a tip lowered to the plate surface.",
+   "quantity": "error in the taught deck height relative to the real plate surface",
+   "unit": "mm",
+   "window": 0.8,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Dispense a nominal 15 \u00b5L of master mix with primers and probe into each well of the PCR plate.",
+   "quantity": "master mix volume in each well",
+   "unit": "\u00b5L",
+   "window": 1.5,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Lower fresh tips into the source plate to a set depth below the cDNA surface.",
+   "quantity": "tip height in the source well during aspiration",
+   "unit": "mm",
+   "window": 1.0,
+   "follows": [
+    "s2",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Aspirate a nominal 5 \u00b5L of cDNA and dispense it into the master mix, then mix by pipetting.",
+   "quantity": "cDNA volume delivered to each well",
+   "unit": "\u00b5L",
+   "window": 0.7,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Seal the plate with optical film using a hand applicator, spin it briefly and load it into the cycler.",
+   "quantity": "liquid volume lost from a well through a poor seal",
+   "unit": "\u00b5L",
+   "window": 2.0,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Run the hot start and 40 cycles of denaturation at 95 \u00b0C and annealing and extension at 60 \u00b0C.",
+   "quantity": "block temperature during the annealing and extension hold",
+   "unit": "\u00b0C",
+   "window": 1.5,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Excite and image the plate at the end of each cycle, and correct the signals with the stored optical calibration.",
+   "quantity": "well-to-well error in corrected fluorescence for equal amounts of dye",
+   "unit": "%",
+   "window": 20,
+   "follows": [
+    "r5"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s9",
+   "does": "Set the baseline and threshold in the analysis software and read out Cq for each well.",
+   "quantity": "error in Cq introduced by the baseline and threshold setting",
+   "unit": "cycles",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "benchtop fluorometer re-reading a few diluted samples",
+   "how": "It excites a DNA-binding dye mixed with a small aliquot and converts the emission to concentration using a two-point curve. The curve comes from the same standards kit used for the original quantification.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.4,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "operator's eye check of the taught tip position",
+   "how": "The operator looks at the gap between the tip end and the plate surface, sometimes sliding a piece of paper under the tip. It relies on no stored value.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.4,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "liquid handler run log entry for master mix volume",
+   "how": "The software records the volume it told the channels to dispense, computed from plunger steps and the stored volume calibration. It does not sense the liquid that left the tip.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "visual check of the filled plate",
+   "how": "The operator tilts the plate against the light and compares liquid levels between wells by eye. It catches empty or badly short wells only.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 4,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "capacitive liquid level detection on the pipetting channels",
+   "how": "A jump in capacitance at the conductive tip marks contact with the liquid, and the channel's drive position gives tip height relative to that surface. The height is expressed from the same stored deck zero that positions the tip.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.4,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "in-channel aspiration pressure monitor",
+   "how": "A pressure sensor in the air space above the tip records the pressure curve during aspiration, and the software compares it with a stored band. It flags clots and air aspiration but is weak at small volumes.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "liquid handler run log entry for cDNA transfer volume",
+   "how": "The software writes down the requested transfer volume once the plunger move completes. The figure depends on the stored volume calibration and not on what was delivered.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "raw ROX signal trace from the cycler",
+   "how": "The cycler's camera reads the passive dye in each well, and a rising ROX signal suggests the well is concentrating as water is lost. It relies on the dye level in the master mix lot and on the optical calibration.",
+   "at_step": "s8",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r5",
+    "r6"
+   ],
+   "tolerance": 2.5,
+   "acted_on": false
+  },
+  {
+   "id": "i9",
+   "what": "cycler block temperature log",
+   "how": "Sensors embedded in the block report temperature through the electronics and calibration that also drive the heating control. An offset in that calibration would not show in the log.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.2,
+   "acted_on": false
+  },
+  {
+   "id": "i10",
+   "what": "inter-plate control wells compared with their past Cq",
+   "how": "Pooled cDNA from a frozen batch is amplified on the same plate, and the analyst compares its Cq with the running average to judge the threshold setting. It relies on the frozen aliquots staying stable and on the master mix lot behaving like earlier ones.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [
+    "r6",
+    "r7"
+   ],
+   "tolerance": 0.3,
+   "acted_on": true
+  }
+ ],
+ "kind": "a qPCR run set up by a liquid handler"
+}

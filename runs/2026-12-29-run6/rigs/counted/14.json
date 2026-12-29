@@ -1,0 +1,224 @@
+{
+ "name": "Capillary automated western blot",
+ "summary": "A benchtop instrument separates denatured lysate by size in small capillaries, fixes the protein to the capillary wall with UV light, probes it with antibodies and images the chemiluminescence. The result is a peak area for the target protein in each capillary, compared between treated and control samples. Lysate normalisation and denaturing are done by hand at the bench before the plate is loaded.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "BSA protein standard batch used for the BCA standard curve"
+  },
+  {
+   "id": "r2",
+   "what": "stored calibration of the heat block's built-in temperature sensor"
+  },
+  {
+   "id": "r3",
+   "what": "voltage divider and internal reference in the high-voltage supply, used for both regulation and readback"
+  },
+  {
+   "id": "r4",
+   "what": "instrument controller clock that times the incubations and stamps the run log"
+  },
+  {
+   "id": "r5",
+   "what": "stored camera dark frame subtracted from every chemiluminescence image",
+   "set_at": "s7"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Measure lysate protein by BCA assay and dilute every sample to a common 1.0 mg/mL",
+   "quantity": "total protein concentration of the diluted lysate",
+   "unit": "mg/mL",
+   "window": 0.2,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Mix lysate with SDS, DTT and fluorescent standards, then denature in a heat block set to 95 \u00b0C for 5 minutes",
+   "quantity": "sample temperature during denaturing",
+   "unit": "\u00b0C",
+   "window": 6,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Draw separation matrix, stacking matrix and then a sample plug of about 40 nL into each capillary by timed vacuum",
+   "quantity": "volume of sample plug in the capillary",
+   "unit": "nL",
+   "window": 8,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Apply about 375 V along the capillaries to separate the proteins by size",
+   "quantity": "voltage across the capillaries during separation",
+   "unit": "V",
+   "window": 25,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Expose the capillaries to the UV lamp to crosslink the separated proteins to the wall",
+   "quantity": "UV dose delivered to the capillaries",
+   "unit": "J/cm2",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Block, wash and incubate with primary antibody for 30 minutes, followed by HRP-conjugated secondary antibody",
+   "quantity": "primary antibody contact time",
+   "unit": "min",
+   "window": 5,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Take a dark frame with the cooled camera before substrate is added and store it for background subtraction",
+   "quantity": "error in the stored dark level relative to the camera's true dark level",
+   "unit": "counts",
+   "window": 40,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Draw in luminol-peroxide substrate, image the capillaries over a series of exposures, subtract the dark frame and integrate the target peak",
+   "quantity": "offset error in the dark-subtracted chemiluminescence signal",
+   "unit": "counts",
+   "window": 50,
+   "follows": [
+    "s7",
+    "r5"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "absorbance plate reader running a BCA re-check of the diluted lysates",
+   "how": "It measures absorbance at 562 nm and converts it to concentration using a curve made from the BSA standard batch. A wrong stated concentration for that batch shifts the reading and the dilution together.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "heat block front-panel temperature display",
+   "how": "It shows the block temperature from the same built-in sensor and calibration that control the heater. It does not touch the sample tube, and people glance at it without recording a formal check.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "sample loading entry in the run log",
+   "how": "The software reports the plug volume from the programmed vacuum level and draw time. A bubble, a partial clog or a viscous lysate does not change the reported number.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "high-voltage supply readback",
+   "how": "An internal divider scales down the output voltage for digitising, and the run aborts if the value leaves its limits. The same divider and reference regulate the output, so a drift in them is not visible here.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "fluorescent internal standards in each capillary",
+   "how": "The camera images how far the fluorescent marker proteins migrated, which depends on the voltage actually applied. It is a coarse check because matrix batch and temperature also move the markers, but the analyst rejects a capillary whose markers fall outside the expected positions.",
+   "at_step": "s8",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 18,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "UV exposure entry in the run log",
+   "how": "The dose is calculated from the programmed lamp-on time and the lamp's nominal output. No light sensor sits at the capillaries, so an ageing lamp still logs a normal dose.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "incubation timestamps in the run log",
+   "how": "The software records when the antibody draw and the following wash are detected by the stage and pressure sensors, and subtracts the two times. Both stamps come from the controller clock that also times the step.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "masked sensor pixels used as a dark-level check",
+   "how": "Covered pixels at the edge of the camera chip give a live dark level, which is compared with the average of the stored dark frame. The comparison is written to the image metadata and rarely opened.",
+   "at_step": "s8",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 15,
+   "acted_on": false
+  },
+  {
+   "id": "i9",
+   "what": "baseline check in the peak analysis software",
+   "how": "It averages the dark-subtracted signal in stretches of capillary with no peak and flags the capillary if the baseline is far from zero. It uses images already corrected with the stored dark frame, so it inherits any error in that frame.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 25,
+   "acted_on": true
+  }
+ ],
+ "kind": "an automated western blot"
+}

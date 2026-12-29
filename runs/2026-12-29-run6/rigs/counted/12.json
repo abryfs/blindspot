@@ -1,0 +1,171 @@
+{
+ "name": "Plasmid cloning and colony pick rig",
+ "summary": "A standard bench workflow that ligates an insert into a vector, transforms competent E. coli, plates them on antibiotic selection, and grows colonies overnight. Verified colonies are mini-prepped and the final readout is the plasmid DNA concentration of a correct clone.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "spectrophotometer (Nanodrop) blank/zero calibration used for nucleic-acid concentration"
+  },
+  {
+   "id": "r2",
+   "what": "benchtop incubator thermostat setting and its slow drift"
+  },
+  {
+   "id": "r3",
+   "what": "ampicillin stock batch used to pour the selection plates"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Set up the ligation by mixing linearised vector with insert at a target molar ratio",
+   "quantity": "insert-to-vector molar ratio",
+   "unit": "ratio",
+   "window": 2,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Heat-shock the competent cells with the DNA in a dry heat block",
+   "quantity": "heat shock temperature",
+   "unit": "degC",
+   "window": 2,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Recover transformed cells in SOC medium with shaking before plating",
+   "quantity": "recovery time",
+   "unit": "min",
+   "window": 15,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Spread the recovered cells onto an LB-agar plate carrying ampicillin selection",
+   "quantity": "ampicillin concentration in the plate",
+   "unit": "ugPermL",
+   "window": 30,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Incubate the plate overnight in the benchtop incubator",
+   "quantity": "incubation temperature",
+   "unit": "degC",
+   "window": 3,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Pick well-separated single colonies into liquid culture",
+   "quantity": "number of distinct single colonies picked",
+   "unit": "colonies",
+   "window": 2,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Run colony PCR to confirm the insert is present in picked clones",
+   "quantity": "primer annealing temperature",
+   "unit": "degC",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Mini-prep a verified colony and read plasmid yield on the spectrophotometer",
+   "quantity": "plasmid DNA concentration",
+   "unit": "ngPeruL",
+   "window": 15,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "heat block digital display",
+   "how": "Shows the block's own thermostat setpoint rather than a probe in the tube, so it reports what the device was told to hold.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i2",
+   "what": "bench timer",
+   "how": "A standalone countdown timer started and stopped by hand for the recovery incubation.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "incubator built-in thermometer",
+   "how": "Reads the air temperature from the same thermostat loop that controls the incubator, so it shares that setting and its drift; only logged on a sheet.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "visual colony count at the bench",
+   "how": "The operator counts separate colonies by eye against the plate background before picking.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "thermocycler block readout",
+   "how": "Reports the programmed annealing step temperature from the instrument's own block controller.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "spectrophotometer (Nanodrop)",
+   "how": "Computes concentration from absorbance against its stored blank/zero calibration, so its number depends on that calibration being correct.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 2,
+   "acted_on": true
+  }
+ ],
+ "kind": "cloning a plasmid and picking colonies"
+}

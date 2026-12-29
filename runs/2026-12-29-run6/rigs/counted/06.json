@@ -1,0 +1,172 @@
+{
+ "name": "Automated transfection + reporter rig",
+ "summary": "Cultured cells are seeded in a plate, grown in an automated incubator, transfected with a DNA:lipid complex by a liquid handler, and then assayed for a luminescent reporter on a plate reader. The result is the reporter luminescence per well, which reflects transfection and expression efficiency.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "incubator temperature setpoint and the controller's stored zero for its internal probe",
+   "set_at": "s3"
+  },
+  {
+   "id": "r2",
+   "what": "shared run clock used by the scheduler and the incubation timer",
+   "set_at": "s5"
+  },
+  {
+   "id": "r3",
+   "what": "lipid transfection reagent lot (potency varies batch to batch)"
+  },
+  {
+   "id": "r4",
+   "what": "plate reader calibration / gain file used to turn detector counts into RLU"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Dilute plasmid DNA stock and combine it with the lipid reagent to form the transfection complex",
+   "quantity": "DNA concentration in the complex mix",
+   "unit": "ug/uL",
+   "window": 0.05,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Dispense cell suspension into each well of the culture plate",
+   "quantity": "seeding density per well",
+   "unit": "cells/well",
+   "window": 8000,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Place the plate in the automated incubator and hold it at the growth setpoint",
+   "quantity": "incubation temperature",
+   "unit": "degC",
+   "window": 1.5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Liquid handler aspirates the complex and dispenses it onto the cells",
+   "quantity": "volume of complex dispensed per well",
+   "unit": "uL",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Hold the plate undisturbed to allow uptake and expression",
+   "quantity": "post-transfection incubation time",
+   "unit": "h",
+   "window": 4,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Dispense lysis buffer and luminescent substrate into each well",
+   "quantity": "substrate volume per well",
+   "unit": "uL",
+   "window": 10,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Read luminescence from each well on the plate reader",
+   "quantity": "reporter luminescence signal",
+   "unit": "RLU",
+   "window": 40000,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "UV microvolume spectrophotometer (NanoDrop-style)",
+   "how": "Reads absorbance at 260 nm of a droplet and converts to concentration against its own stored blank; it relies on the DNA reagent prep but not the lipid lot directly.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "automated image-based cell counter",
+   "how": "Counts cells in a known-volume chamber by brightfield segmentation and scales to cells per well.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 3000,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "incubator built-in temperature probe",
+   "how": "The controller reports the chamber temperature from its internal probe referenced to the same stored zero that defines the setpoint; the value is written to the incubator log.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.3,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "liquid handler dispense log",
+   "how": "The handler records the volume it was commanded to dispense from its pipetting step; it reports intended volume, not a measured one.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "scheduler timestamp on the run clock",
+   "how": "Elapsed incubation time is computed as the difference of two timestamps taken from the shared run clock.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "microplate luminescence reader",
+   "how": "A PMT integrates photons per well and the raw counts are scaled to RLU using the reader's stored calibration/gain file.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 5000,
+   "acted_on": true
+  }
+ ],
+ "kind": "transfecting cultured cells kept in an automated incubator"
+}

@@ -1,0 +1,235 @@
+{
+ "name": "Awake mouse two-photon calcium imaging rig (visual cortex, GCaMP)",
+ "summary": "A head-fixed, awake mouse on a running wheel views drifting gratings while a resonant-scanning two-photon microscope images GCaMP-labelled layer 2/3 neurons through a cranial window. The session gives trial-averaged dF/F responses per cell, used to test whether the neurons respond to the stimulus.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "Stored Pockels cell calibration curve that converts percent power in the acquisition software to mW under the objective, made some weeks ago"
+  },
+  {
+   "id": "r2",
+   "what": "Stored z zero of the objective stage, set by eye at the dura surface and liable to shift as the brain, headplate mount or stage settles",
+   "set_at": "s3"
+  },
+  {
+   "id": "r3",
+   "what": "Sample clock of the DAQ card that timestamps the frame triggers, photodiode and wheel signals"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Clamp the headplate in the holder, let the mouse settle on the wheel, and adjust the goniometer until the cranial window is square to the objective axis",
+   "quantity": "tilt of the cranial window relative to the plane perpendicular to the objective axis",
+   "unit": "deg",
+   "window": 3,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Warm up and mode-lock the laser at 920 nm, then set the imaging power through the Pockels cell",
+   "quantity": "average laser power leaving the objective",
+   "unit": "mW",
+   "window": 12,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Add immersion water, lower the objective, find the dura by eye in the live image and press zero on the z axis",
+   "quantity": "offset of the stored z zero from the true dura surface",
+   "unit": "um",
+   "window": 20,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Drive the focus down to the layer 2/3 plane and nudge it to match the field of view from the previous session",
+   "quantity": "depth of the focal plane below the dura",
+   "unit": "um",
+   "window": 8,
+   "follows": [
+    "s3",
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Set the green-channel PMT gain so that cells are visible without saturating the brightest pixels",
+   "quantity": "PMT gain control voltage",
+   "unit": "V",
+   "window": 0.05,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Start the acquisition and run the drifting-grating trials from the stimulus computer",
+   "quantity": "time of grating onset on the screen relative to the intended trial onset",
+   "unit": "ms",
+   "window": 100,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Align the stimulus onsets to imaging frames using the recorded frame triggers and trial markers",
+   "quantity": "error in the assigned stimulus onset time relative to the imaging frames",
+   "unit": "ms",
+   "window": 150,
+   "follows": [
+    "s6",
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Motion-correct the movie, extract cell traces, subtract neuropil and compute the trial-averaged response",
+   "quantity": "mean stimulus-evoked dF/F of the responsive cells",
+   "unit": "dF/F",
+   "window": 0.05,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "Window-edge focus check",
+   "how": "The operator focuses on opposite edges of the cranial window glass and works out the tilt from the difference in stage height over the known window width. It uses only relative stage travel, not the stored zero.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "Power readout in the acquisition software",
+   "how": "It converts the commanded Pockels cell voltage to mW using the stored calibration curve. No light is measured, so it still shows the expected number if the curve is out of date.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "Handheld thermal power meter under the objective",
+   "how": "A thermal sensor head is held under the objective before the mouse is moved into place, and absorbed light heats a thermopile. It has its own factory calibration and does not use the Pockels curve.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 3,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "Z position display of the motorised stage",
+   "how": "The controller counts the motor steps it has sent since the z axis was zeroed and shows them as depth. It does not sense where the brain is.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "Visual match to the previous session's reference image",
+   "how": "The operator compares the live averaged image with a saved image of the same cells and vessels and judges whether the plane is the same. It relies on the anatomy, not on the stage zero.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 6,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "PMT gain value in the acquisition software",
+   "how": "It shows the control voltage requested from the PMT controller and saves it in the image header. The voltage at the tube is not measured separately.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.005,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "Photodiode on the corner of the stimulus screen",
+   "how": "It detects a patch that flips from black to white with each grating, and the voltage is digitised by the DAQ card. Its times therefore rest on the same sample clock as the frame triggers.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 2,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "Stimulus computer trial log",
+   "how": "The stimulus script writes the time at which it asked the graphics card to flip each frame, using the computer's own system clock. It does not know when the screen actually changed.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 17,
+   "acted_on": false
+  },
+  {
+   "id": "i9",
+   "what": "Trigger count and alignment check in the analysis script",
+   "how": "It compares the number and spacing of recorded frame triggers with the saved frames, and the photodiode edges with the assigned trial onsets, and stops with an error on a mismatch. All of these times come from the DAQ sample clock.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 33,
+   "acted_on": true
+  },
+  {
+   "id": "i10",
+   "what": "Post-session z-drift estimate",
+   "how": "Averaged chunks of the movie are correlated with a short z-stack taken around the imaging plane at the start of the session, giving the depth shift over time. It uses the relative spacing of the stack, not the stored zero, and is saved with the processed data.",
+   "at_step": "s8",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 3,
+   "acted_on": false
+  },
+  {
+   "id": "i11",
+   "what": "dF/F summary from the extraction pipeline",
+   "how": "It averages the pixel values in each cell mask, subtracts scaled neuropil and divides by a running baseline taken from the same recording. The value is saved to the results file with trial-to-trial error.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.02,
+   "acted_on": false
+  }
+ ],
+ "kind": "a two-photon imaging session in an awake mouse"
+}

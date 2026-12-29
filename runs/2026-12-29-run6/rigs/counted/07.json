@@ -1,0 +1,245 @@
+{
+ "name": "Sandwich ELISA with absorbance plate reader",
+ "summary": "A 96-well sandwich ELISA captures a target protein from samples, tags it with an HRP-conjugated detection antibody and develops colour with TMB substrate. A plate reader measures absorbance at 450 nm, and sample concentrations in pg/mL are calculated from a standard curve on the same plate. The result is the difference in target concentration between sample groups.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the assigned concentration of the recombinant protein standard lot, which can fall with storage and freeze-thaw"
+  },
+  {
+   "id": "r2",
+   "what": "the calibration of the 8-channel pipette used for all 100 uL additions, last serviced months ago"
+  },
+  {
+   "id": "r3",
+   "what": "the calibration of the incubator's built-in temperature probe, used for both its control loop and its display"
+  },
+  {
+   "id": "r4",
+   "what": "the bench timer used to time substrate development"
+  },
+  {
+   "id": "r5",
+   "what": "the plate reader's photometric calibration and air zero, stored in the instrument"
+  },
+  {
+   "id": "r6",
+   "what": "the mean blank-well absorbance stored in the reader software and subtracted from every well",
+   "set_at": "s8"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Dilute capture antibody in carbonate buffer to a nominal 2 ug/mL, coat the plate overnight at 4 C, then wash and block it",
+   "quantity": "capture antibody concentration in the coating solution",
+   "unit": "ug/mL",
+   "window": 0.6,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Reconstitute the protein standard and dilute it to a nominal 1000 pg/mL top standard, from which the serial dilutions are made",
+   "quantity": "true concentration of the top standard",
+   "unit": "pg/mL",
+   "window": 150,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Pipette 100 uL of standards, controls and samples into duplicate wells",
+   "quantity": "volume delivered per well",
+   "unit": "uL",
+   "window": 8,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Seal the plate and incubate it for two hours in a 37 C incubator so the target binds",
+   "quantity": "plate temperature during binding",
+   "unit": "C",
+   "window": 2,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Wash the plate on an automated washer to remove unbound material, then tap it dry on paper towel; the same programme is repeated after the conjugate",
+   "quantity": "residual liquid left per well after the final aspiration",
+   "unit": "uL",
+   "window": 5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Add 100 uL of HRP-conjugated detection antibody to each well with the same multichannel pipette, incubate and wash again",
+   "quantity": "volume of conjugate delivered per well",
+   "unit": "uL",
+   "window": 8,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Add TMB substrate, let the colour develop for a nominal 15 minutes in the dark, then add sulfuric acid stop solution in the same well order",
+   "quantity": "substrate development time before stopping",
+   "unit": "min",
+   "window": 2,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Read the blank wells at 450 nm at the start of the plate read and store their mean as the background to subtract",
+   "quantity": "mean blank-well absorbance",
+   "unit": "OD",
+   "window": 0.05,
+   "follows": [
+    "r5"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s9",
+   "does": "Read all wells at 450 nm, subtract the blank, fit a four-parameter curve to the standards and calculate sample concentrations",
+   "quantity": "blank-corrected absorbance of the sample wells",
+   "unit": "OD",
+   "window": 0.08,
+   "follows": [
+    "s8",
+    "r5",
+    "r6"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "in-house quality control sample run on every plate",
+   "how": "The control's concentration is calculated from the plate's standard curve and compared with its expected range, exposing a wrongly diluted top standard. Its expected value was originally assigned using the same standard lot, so a decline in that lot can be hidden.",
+   "at_step": "s9",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 200,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "operator's visual check of well fill levels",
+   "how": "The operator looks across the plate for wells that are visibly low, empty or overfilled compared with their neighbours. It catches a missed well or loose tip but not a small volume error.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 20,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "incubator front-panel temperature display",
+   "how": "It shows chamber air temperature from the built-in probe that also drives the heater. If that probe's calibration shifts, the display still shows the setpoint.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "stand-alone temperature logger on the incubator shelf",
+   "how": "A battery-powered logger records shelf air temperature near the plate with its own thermistor. The file is downloaded monthly and is not normally checked during a run.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "plate washer run report",
+   "how": "The washer records the programmed aspiration height and completed cycles, from which a nominal residual volume is taken. It does not sense liquid left in the wells, so a partly blocked aspiration needle is not reported.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "volume setting on the multichannel pipette",
+   "how": "The dial shows the volume the piston is set to displace, and the operator copies it onto the worksheet. It relies on the pipette's calibration and does not detect a poor tip seal or a leaking channel.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "bench countdown timer",
+   "how": "It counts its own quartz oscillator from when the operator presses start, and the operator adds stop solution when it sounds. Stop time is judged from this same timer, with no routine second clock.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "plate reader blank acceptance check",
+   "how": "The reader measures light transmitted through the blank wells with its photodiode and converts it to absorbance using its stored calibration and air zero. The software flags the plate if the blank mean is outside the accepted range.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.02,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "plate reader 450 nm absorbance output",
+   "how": "The photodiode measures light transmitted through each well, and the software converts it to absorbance and subtracts the stored blank. It relies on the reader's calibration and that blank, and the values are exported to a file without an automatic stop.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [
+    "r5",
+    "r6"
+   ],
+   "tolerance": 0.01,
+   "acted_on": false
+  }
+ ],
+ "kind": "an ELISA plate assay read on a plate reader"
+}

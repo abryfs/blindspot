@@ -1,0 +1,198 @@
+{
+ "name": "Syringe-pump perfused endothelial barrier chip with dextran leak readout",
+ "summary": "A two-channel PDMS chip with a porous membrane is seeded with endothelial cells, perfused for several days in an incubator, then given a fluorescent dextran tracer in the upper channel. Effluent from the lower channel is collected and read on a plate reader. The result is the tracer concentration that leaked across the cell layer, compared between treated and control chips.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the incubator's built-in temperature probe and its stored offset, used by both the heater control loop and the front display"
+  },
+  {
+   "id": "r2",
+   "what": "the syringe diameter and calibration entry stored in the syringe pump, entered at the start of perfusion and reused for the tracer run",
+   "set_at": "s3"
+  },
+  {
+   "id": "r3",
+   "what": "the tube of dextran tracer working solution, used to dose the chip and also diluted to make the plate reader standard curve",
+   "set_at": "s4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Trypsinise and resuspend the endothelial cells, then load the suspension into the coated upper channel and let the cells attach.",
+   "quantity": "viable cell density of the loaded suspension",
+   "unit": "million cells/mL",
+   "window": 1.5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Place the chip and its tubing in the incubator at a 37 \u00b0C setpoint for culture and the later assay.",
+   "quantity": "temperature at the chip",
+   "unit": "\u00b0C",
+   "window": 1.0,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Enter the syringe diameter, connect the medium syringes and start continuous perfusion at 1 \u00b5L/min for about three days while the barrier forms.",
+   "quantity": "medium flow rate through the chip during culture",
+   "unit": "\u00b5L/min",
+   "window": 0.25,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Dilute fluorescent dextran stock into warm medium to a nominal 100 \u00b5g/mL working solution, protected from light.",
+   "quantity": "dextran concentration of the working solution",
+   "unit": "\u00b5g/mL",
+   "window": 12,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Swap to syringes holding tracer solution for the upper channel and plain medium for the lower channel, clear bubbles and restart the pump at 1 \u00b5L/min.",
+   "quantity": "flow rate through the chip channels during the tracer run",
+   "unit": "\u00b5L/min",
+   "window": 0.15,
+   "follows": [
+    "s3",
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "After discarding the first effluent, collect lower-channel effluent into a pre-weighed tube for a nominal 120 minutes.",
+   "quantity": "effluent collection time",
+   "unit": "min",
+   "window": 10,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Pipette 50 \u00b5L of each effluent sample and each standard into a black 96-well half-area plate.",
+   "quantity": "sample volume in the well",
+   "unit": "\u00b5L",
+   "window": 4,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Read plate fluorescence and convert it to leaked dextran concentration using the standard curve.",
+   "quantity": "dextran concentration in the lower-channel effluent",
+   "unit": "\u00b5g/mL",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "automated cell counter with trypan blue slides",
+   "how": "Images a small stained sample of the suspension in a slide chamber of fixed depth and counts bright and dark cells. It relies on the slide depth and on the sample being well mixed.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.6,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "incubator front-panel temperature display",
+   "how": "Shows the resistance reading of the built-in probe after the stored offset is applied. This is the same probe and offset the heater is controlled from, so an offset error does not show.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "standalone thermistor logger on the shelf beside the chip",
+   "how": "A battery-powered logger records the resistance of its own thermistor every few minutes using its factory calibration. The file is downloaded after the experiment.",
+   "at_step": "s5",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "syringe pump flow rate display during culture",
+   "how": "Calculates flow from the commanded motor step rate and the stored syringe diameter. It does not sense liquid, so leaks, bubbles and a wrong diameter are invisible to it.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "syringe pump run log during the tracer run",
+   "how": "Saves the programmed rate and the volume calculated from motor steps and the stored syringe diameter. No flow sensor is fitted in the line.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.01,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "analytical balance weighing the effluent tube",
+   "how": "The collection tube is weighed before and after, and the mass gain is divided by medium density and the noted collection time to give mean flow. Evaporation and droplets left in the tubing limit it.",
+   "at_step": "s6",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "bench timer",
+   "how": "A quartz countdown timer is started by hand when the tube is placed under the outlet and stopped when it is removed. The start and end times are written in the notebook.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "fluorescence plate reader with dextran standard curve",
+   "how": "Excites each well and measures emitted light with a photomultiplier, then converts the signal to concentration using standards diluted from the same working solution that dosed the chip. An error in that solution shifts the standards too.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  }
+ ],
+ "kind": "perfusing a microfluidic tissue chip"
+}

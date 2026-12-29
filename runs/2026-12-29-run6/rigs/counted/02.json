@@ -1,0 +1,200 @@
+{
+ "name": "Automated Planar Patch-Clamp Rig",
+ "summary": "A 384-well planar patch-clamp platform positions one cell over a micro-aperture in each well, forms a gigaseal, breaks into whole-cell voltage clamp, then applies a test compound and records the change in ionic current. The result is a compound-evoked current amplitude (in pA) at a fixed holding potential, used to score block or activation of an ion channel.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "amplifier command-voltage calibration file (sets the mV-per-DAC-count and the voltage zero used both to command and to compute currents/resistances)",
+   "what_note": "present from start"
+  },
+  {
+   "id": "r2",
+   "what": "bath/perfusion temperature setpoint held by the heater controller, which can drift between wells",
+   "set_at": "s3"
+  },
+  {
+   "id": "r3",
+   "what": "frozen compound stock batch used to make the dose plate",
+   "what_note": "present from start"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Thaw and resuspend the cell line and adjust the suspension to working density before loading",
+   "quantity": "viable cell density",
+   "unit": "cells/mL",
+   "window": 300000,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Liquid handler fills each recording well with extracellular solution",
+   "quantity": "extracellular fill volume per well",
+   "unit": "uL",
+   "window": 5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Bring the plate holder and perfusion line to recording temperature and hold it",
+   "quantity": "bath temperature",
+   "unit": "degC",
+   "window": 2,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Add cells and apply gentle suction so one cell seals onto the aperture",
+   "quantity": "seal resistance",
+   "unit": "GOhm",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Apply stronger suction to rupture the patch and reach whole-cell access",
+   "quantity": "series (access) resistance",
+   "unit": "MOhm",
+   "window": 5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Clamp the cell at the holding potential before compound addition",
+   "quantity": "holding potential",
+   "unit": "mV",
+   "window": 5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Liquid handler dispenses the test compound into the well from the dose plate",
+   "quantity": "final compound concentration in well",
+   "unit": "uM",
+   "window": 1,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Record the clamped current and extract the compound-evoked response amplitude",
+   "quantity": "evoked current amplitude",
+   "unit": "pA",
+   "window": 20,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "benchtop automated cell counter with impedance/imaging",
+   "how": "Draws a fixed aliquot and counts particles in a calibrated chamber volume to report cells/mL; relies on its own factory volume calibration.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 50000,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "liquid handler dispense log",
+   "how": "Reports the volume it was programmed to deliver per well from the pipetting script, not a re-measurement of what landed.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "thermistor in the plate holder",
+   "how": "Separate probe near the wells that reports the actual temperature it reads; logged continuously, independent of the setpoint value.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i4",
+   "what": "amplifier seal-test routine",
+   "how": "Applies a small voltage step from the command DAC and divides it by the measured current to compute seal resistance, so it inherits the same command-voltage calibration.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "amplifier whole-cell compensation readout",
+   "how": "Fits the capacitive transient from the same voltage step to estimate access resistance, using the amplifier's own command-voltage calibration.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.5,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "amplifier holding-potential setting",
+   "how": "Reports the commanded holding voltage sent to the DAC via the calibration file, not an independent electrode measurement.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "dose-plate dispense record",
+   "how": "Computes final well concentration from the stock concentration on the batch sheet and the programmed transfer volume; no in-well assay of concentration.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "patch-clamp current amplifier and ADC",
+   "how": "Digitizes the clamped membrane current and converts counts to pA using the same amplifier gain/zero calibration used to set the voltage.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 5,
+   "acted_on": true
+  }
+ ],
+ "kind": "an automated patch-clamp recording"
+}

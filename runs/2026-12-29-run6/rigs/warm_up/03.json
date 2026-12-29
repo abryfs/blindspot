@@ -1,0 +1,229 @@
+{
+ "name": "Independently checked HPLC purity rig",
+ "summary": "The rig dissolves a weighed drug substance, separates it on a reversed-phase column and detects the eluting peaks by UV absorbance. It reports purity as the main peak's percentage of total peak area. Each critical quantity is checked by a separate instrument that can stop the run or block release of the result.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "stored zero and span of the preparation balance used to weigh the sample"
+  },
+  {
+   "id": "r2",
+   "what": "calibration file of the column oven's built-in thermistor"
+  },
+  {
+   "id": "r3",
+   "what": "internal clock of the HPLC pump controller, which sets piston stroke rate"
+  },
+  {
+   "id": "r4",
+   "what": "stored grating zero position of the UV detector's monochromator"
+  },
+  {
+   "id": "r5",
+   "what": "certified check weights used only to calibrate the separate verification balances"
+  },
+  {
+   "id": "r6",
+   "what": "ice-point calibration of the independent platinum resistance thermometer"
+  },
+  {
+   "id": "r7",
+   "what": "quartz crystal in the standalone timer used for the flow check"
+  },
+  {
+   "id": "r8",
+   "what": "set of gravimetrically prepared acetonitrile-water standards used to calibrate the near-infrared cell"
+  },
+  {
+   "id": "r9",
+   "what": "certified impurity mixture used to calibrate the charged aerosol detector's response"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Weigh about 25 mg of the drug substance into a tared weighing boat on the preparation balance and transfer it to a volumetric flask.",
+   "quantity": "mass of sample transferred to the flask",
+   "unit": "mg",
+   "window": 0.5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Dissolve the sample and make it up to the 50 mL mark with diluent, then mix and cap the flask.",
+   "quantity": "volume of diluent dispensed into the flask",
+   "unit": "mL",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Blend acetonitrile and water to make the isocratic mobile phase, degas it and connect it to the pump.",
+   "quantity": "acetonitrile content of the mobile phase",
+   "unit": "% v/v",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Heat the column in its oven to 30 \u00b0C and let it equilibrate.",
+   "quantity": "column temperature",
+   "unit": "\u00b0C",
+   "window": 1.0,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Start the pump at 1.0 mL/min and equilibrate the column until the pressure is steady.",
+   "quantity": "mobile phase flow rate through the column",
+   "unit": "mL/min",
+   "window": 0.03,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Warm up the UV lamp and set the detector monochromator to 254 nm.",
+   "quantity": "wavelength of light passing through the flow cell",
+   "unit": "nm",
+   "window": 2.0,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Draw 10 \u00b5L of sample solution from the vial with the autosampler and inject it onto the column.",
+   "quantity": "volume of sample solution injected",
+   "unit": "\u00b5L",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Record the chromatogram until the last impurity has eluted, integrate all peaks and report the main peak as a percentage of total area.",
+   "quantity": "main peak share of total integrated peak area",
+   "unit": "area %",
+   "window": 0.2,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "separate analytical balance for the flask",
+   "how": "It weighs the dry flask before and after the powder is transferred and takes the difference as the sample mass. It is calibrated with its own certified check weights and shares no zero with the preparation balance.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "gravimetric volume check on a verification balance",
+   "how": "It weighs the flask before and after diluent is added and converts the gain in mass to volume using the diluent's known density. The balance is calibrated with the certified check weights.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "inline near-infrared absorption cell ahead of the injector",
+   "how": "It measures the water and acetonitrile absorption bands in the liquid flowing to the column throughout the run, up to elution of the last peak. It converts them to composition using a calibration from separately prepared gravimetric standards.",
+   "at_step": "s8",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [
+    "r8"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "platinum resistance thermometer clamped to the column body",
+   "how": "Its platinum element changes resistance with the temperature of the column wall and is read by its own meter until the last peak has eluted. It relies on its own ice-point calibration, not on the oven's thermistor.",
+   "at_step": "s8",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r6"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "volumetric burette flow meter on the detector outlet",
+   "how": "Effluent fills a graduated glass burette, and optical gates time the meniscus between two marks repeatedly through the end of the run. Timing comes from a standalone quartz timer, not the pump clock.",
+   "at_step": "s8",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r7"
+   ],
+   "tolerance": 0.005,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "holmium oxide filter with a separate photodiode on a split beam",
+   "how": "A small part of the light leaving the monochromator passes through a holmium oxide filter, and the ratio of transmitted to unfiltered light gives its position on the slope of a fixed absorption band. The band is a property of the glass, so the reading does not use the grating's stored zero, and it continues until the last peak has eluted.",
+   "at_step": "s8",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "microbalance under the sample vial",
+   "how": "It weighs the vial immediately before and after the draw and converts the loss in mass to volume using the solution's density. It is calibrated with the certified check weights and takes no signal from the autosampler syringe drive.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r5"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "charged aerosol detector in series with its own digitiser and integrator",
+   "how": "It dries the column effluent into particles, charges them and measures the current as each peak elutes, giving a second main-peak share corrected to the UV area scale with a certified impurity mixture. It shares no lamp, optics or integration software with the UV detector, and a mismatch blocks release of the result.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [
+    "r9"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  }
+ ],
+ "kind": "an HPLC purity run"
+}

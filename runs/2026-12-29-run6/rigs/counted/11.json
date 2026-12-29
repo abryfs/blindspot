@@ -1,0 +1,273 @@
+{
+ "name": "Cleared mouse brain hemisphere, immunolabelled and imaged on a light-sheet microscope",
+ "summary": "Fixed mouse brain hemispheres are delipidated, immunolabelled for a nuclear activity marker, refractive-index matched and imaged whole on a light-sheet microscope. The image stacks are segmented to give a count of labelled cells per brain region, which is compared between treated and control animals.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the calibration offset of the built-in temperature probe in the shaking incubator, used for both delipidation and antibody incubation"
+  },
+  {
+   "id": "r2",
+   "what": "the zero of the benchtop refractometer, set with distilled water and used to adjust the index-matching solution"
+  },
+  {
+   "id": "r3",
+   "what": "the stored light-sheet to focal-plane offset in the microscope software, saved at alignment and reused for the whole stack",
+   "set_at": "s6"
+  },
+  {
+   "id": "r4",
+   "what": "the camera dark offset, assumed by the segmentation script from an old dark frame"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Post-fix the perfused brain in 4% paraformaldehyde at 4 \u00b0C, then move it to buffer. Too long masks the epitope and too short lets protein wash out during clearing.",
+   "quantity": "time the tissue spends in fixative",
+   "unit": "h",
+   "window": 8,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Delipidate the hemisphere in detergent-based clearing reagent for several days in the shaking incubator at 37 \u00b0C.",
+   "quantity": "temperature of the delipidation bath",
+   "unit": "\u00b0C",
+   "window": 3,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Pipette primary antibody stock into the staining tube holding the hemisphere and blocking buffer.",
+   "quantity": "volume of primary antibody stock added",
+   "unit": "\u00b5L",
+   "window": 1.5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Incubate the tissue with primary and then fluorescent secondary antibody for about two weeks in the same incubator, with washes between.",
+   "quantity": "temperature of the antibody incubation",
+   "unit": "\u00b0C",
+   "window": 2.5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Adjust the index-matching solution to 1.520 by refractometer, equilibrate the tissue in it, and fill the imaging chamber from the same bottle.",
+   "quantity": "refractive index of the matching solution around the tissue",
+   "unit": "RIU",
+   "window": 0.005,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Mount the sample and align the light sheet to the detection focal plane using fluorescent beads in the mounting gel, then save the offset in the software.",
+   "quantity": "distance between the light sheet and the detection focal plane at alignment",
+   "unit": "\u00b5m",
+   "window": 4,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Set the excitation laser to the level used for every sample in the study.",
+   "quantity": "laser power reaching the sample",
+   "unit": "mW",
+   "window": 0.8,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Acquire the tiled z-stack over a few hours, with the software applying the saved sheet offset at every plane.",
+   "quantity": "distance between the light sheet and the focal plane during the stack",
+   "unit": "\u00b5m",
+   "window": 4,
+   "follows": [
+    "s6",
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s9",
+   "does": "Stitch the tiles, subtract the assumed camera offset, segment labelled nuclei with a fixed intensity threshold, and count cells per region after atlas registration.",
+   "quantity": "effective intensity threshold above true background used to call a cell",
+   "unit": "camera counts",
+   "window": 40,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "handwritten times on the tube label and in the notebook",
+   "how": "The person doing the transfer reads the wall clock when the brain goes into fixative and when it comes out, and the difference is worked out later. It is usually rounded to the nearest half hour or hour.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i2",
+   "what": "incubator front-panel temperature display during delipidation",
+   "how": "It shows the signal from the same built-in probe that the heater controller regulates to, so an offset in that probe does not show on the display.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "glass thermometer standing in a water-filled tube in the incubator rack",
+   "how": "Liquid expansion in the glass is read by eye against the printed scale. It does not depend on the incubator's probe or controller.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "volume setting on the adjustable micropipette",
+   "how": "The number is the dialled plunger setting copied into the staining sheet. It does not sense liquid, so a bubble or a poorly seated tip is not seen.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "incubator temperature log during antibody incubation",
+   "how": "The controller stores readings from its own built-in probe every few minutes. The file is only opened if a stain looks bad.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.2,
+   "acted_on": false
+  },
+  {
+   "id": "i6",
+   "what": "benchtop digital refractometer",
+   "how": "A drop of the solution on the prism shifts the critical angle of reflected light, which is converted to refractive index relative to the stored water zero. The same instrument and zero are used to adjust the solution.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.0005,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "visual transparency check against a printed grid",
+   "how": "The operator looks at grid lines through the equilibrated tissue just before mounting and judges whether they are sharp. It needs no calibration but only catches a gross index mismatch.",
+   "at_step": "s6",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "live camera view of fluorescent beads during alignment",
+   "how": "The operator steps the sheet through focus and judges where the bead images are smallest and brightest. The number comes from the image itself, with precision limited by the depth of field.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1.5,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "laser power value in the acquisition software",
+   "how": "The software converts the requested percentage to milliwatts with a factory table and writes it to the image metadata. It does not measure light at the sample, so fibre coupling loss is not seen.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i10",
+   "what": "sheet offset recorded in the stack metadata",
+   "how": "The software writes the offset it told the sheet galvo and detection focus drive to hold, taken from the saved alignment value. Thermal drift of the optics after alignment does not appear in it.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "commanded",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i11",
+   "what": "bead sharpness score from the finished stack",
+   "how": "A script fits the width of beads in the gel around the tissue and estimates defocus from the blur. The score is saved with the stitched data and rarely looked at before counting.",
+   "at_step": "s9",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 3,
+   "acted_on": false
+  },
+  {
+   "id": "i12",
+   "what": "threshold value in the segmentation script log",
+   "how": "The script prints the threshold it was given after subtracting the assumed camera offset. It repeats the setting and would not show that the real dark level had moved.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "commanded",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i13",
+   "what": "manual spot check of segmented cells in a few sub-volumes",
+   "how": "A person compares the outlines with the raw images and estimates how far the threshold sits from the edge of visibly labelled nuclei above local background. It depends on the observer's judgement and covers only a small part of the brain.",
+   "at_step": "s9",
+   "reads": "s9",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 30,
+   "acted_on": true
+  }
+ ],
+ "kind": "clearing tissue and imaging it on a light-sheet microscope"
+}

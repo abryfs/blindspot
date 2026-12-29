@@ -1,0 +1,203 @@
+{
+ "name": "Instrumented cryosection and fluorescence slide-scanning rig",
+ "summary": "The rig snap-freezes a tissue block, cuts a 10 \u00b5m cryosection, fixes and stains it with a fluorescent antibody, and scans the coverslipped slide. The result is the labelled fluorescence per unit area of tissue, compared between treated and control samples. Each critical quantity is checked by an instrument that shares no reference with the device that sets it and that can stop the run.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "stored calibration file and zero of the cryostat's specimen-advance motor"
+  },
+  {
+   "id": "r2",
+   "what": "rig controller clock that times the fixation robot and the scanner's light pulses"
+  },
+  {
+   "id": "r3",
+   "what": "labelled antibody stock batch, with the concentration printed on its label"
+  },
+  {
+   "id": "r4",
+   "what": "calibration file of the scanner's built-in laser power photodiode"
+  },
+  {
+   "id": "r5",
+   "what": "stored focus zero of the scanner's Z stage"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Embed the tissue in cutting medium and snap-freeze it in chilled isopentane, fast enough to avoid ice-crystal damage.",
+   "quantity": "time the tissue core takes to cool from 0 to -20 degrees C",
+   "unit": "s",
+   "window": 15,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Mount the block in the cryostat, trim it to the region of interest and cut one section at a nominal 10 \u00b5m.",
+   "quantity": "thickness of the frozen section as cut",
+   "unit": "\u00b5m",
+   "window": 1.5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Thaw-mount the section on a coated slide and have the robot immerse it in cold acetone for a nominal 600 s.",
+   "quantity": "time the section spends immersed in fixative",
+   "unit": "s",
+   "window": 60,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Dilute the fluorescent antibody to a nominal 10 nM, incubate the section in it in a sealed flow chamber, then wash.",
+   "quantity": "concentration of labelled antibody over the section during incubation",
+   "unit": "nM",
+   "window": 1.5,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Dispense mounting medium and lower a coverslip onto the section, leaving a nominal 20 \u00b5m layer.",
+   "quantity": "thickness of the mounting layer between slide and coverslip",
+   "unit": "\u00b5m",
+   "window": 5,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Load the slide in the scanner and set the excitation laser to a nominal 5 mW at the sample plane.",
+   "quantity": "excitation power arriving at the sample plane",
+   "unit": "mW",
+   "window": 0.25,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Drive the Z stage to bring the mid-plane of the section into the objective's focal plane.",
+   "quantity": "distance between the section mid-plane and the objective focal plane",
+   "unit": "\u00b5m",
+   "window": 1,
+   "follows": [
+    "r5"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Scan the section tile by tile with a nominal 0.020 s light pulse per tile, then compute labelled fluorescence per unit area as the final result.",
+   "quantity": "duration of the excitation light pulse delivered to each tile",
+   "unit": "s",
+   "window": 0.001,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "fine-wire thermocouple in the tissue core with a standalone logger",
+   "how": "A thin thermocouple embedded in the tissue core gives the temperature trace directly, and the logger times the 0 to -20 degrees C crossing with its own quartz oscillator and its own ice-point junction.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "low-coherence interferometer above the anti-roll plate",
+   "how": "Light reflected from the top and bottom faces of the cut section interferes, and the fringe spacing gives its thickness. The scale comes from a built-in atomic emission line and the known refractive index of frozen tissue, not from the advance motor.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "optical immersion sensor at the fixative bath with its own timer",
+   "how": "An infrared beam reflected from the slide surface changes sharply when liquid covers or leaves the section. A separate battery-powered quartz timer measures the interval between those two changes.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 5,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "long-path absorbance spectrometer on the staining chamber",
+   "how": "Liquid from over the section is circulated through a long-path liquid-core waveguide cell throughout incubation, and dye absorbance gives the labelled antibody concentration. It relies on the cell's path length, the published dye extinction coefficient and a separately measured dye-to-antibody ratio, not on the stock label.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.4,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "chromatic confocal thickness gauge at the scanner stage",
+   "how": "White light focused at different depths by wavelength reflects from the slide and coverslip surfaces, and the two peak wavelengths give the gap between them. It is read during the scan through the last tile, using its own spectrometer scale, so shrinkage or drying of the medium is seen.",
+   "at_step": "s8",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "electrically self-calibrated thermopile power meter at the sample plane",
+   "how": "Between tiles, and again after the last tile, the beam is steered onto an absorber in the sample plane and its heating is matched by a known electrical power from the meter's own source. It does not use the scanner's photodiode or its calibration file.",
+   "at_step": "s8",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "tilted-sensor focus camera viewing the section through the scanning objective",
+   "how": "A tilted camera images the tissue at a spread of depths at once, and the position of sharpest tissue detail gives the offset of the section from the focal plane. Its depth scale comes from an etched step target, not from the Z stage zero, and it is read on every tile including the last.",
+   "at_step": "s8",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.25,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "fast photodiode beside the sample plane with an independent counter",
+   "how": "The photodiode picks up excitation light scattered from the slide, and a counter with its own crystal oscillator times how long the light is actually on for each tile. It takes no signal from the controller clock or the trigger line.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.0001,
+   "acted_on": true
+  }
+ ],
+ "kind": "cutting frozen tissue sections and scanning the slides"
+}

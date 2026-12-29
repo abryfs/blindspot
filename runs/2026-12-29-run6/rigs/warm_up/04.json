@@ -1,0 +1,200 @@
+{
+ "name": "Instrumented DNA library preparation deck",
+ "summary": "A liquid handler turns purified genomic DNA into sequencing libraries by enzymatic fragmentation and adapter tagging, bead cleanup, indexing PCR and dilution. A capillary electrophoresis detector then reads library yield and fragment size, so that library quality can be compared between two enzyme formulations. Each critical quantity is checked by a separate instrument that can stop the run.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "the liquid handler's stored pipetting volume calibration (plunger offset table)",
+   "set_at": "s1"
+  },
+  {
+   "id": "r2",
+   "what": "the thermal block controller's built-in temperature sensor calibration"
+  },
+  {
+   "id": "r3",
+   "what": "the internal calibration weight of the deck balance, used only by the balance"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Calibrate the pipetting head with a photometric dye plate, store the offset table, and make a 10 \u00b5L test dispense of water with it",
+   "quantity": "volume actually delivered in the 10 \u00b5L test dispense",
+   "unit": "\u00b5L",
+   "window": 0.5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Load 500 ng of purified genomic DNA into each reaction well with a separate acoustic dispenser",
+   "quantity": "mass of DNA in the well",
+   "unit": "ng",
+   "window": 100,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Add 5 \u00b5L of fragmentation and adapter-tagging enzyme mix to each well with the pipetting head",
+   "quantity": "volume of enzyme mix delivered",
+   "unit": "\u00b5L",
+   "window": 0.5,
+   "follows": [
+    "s1",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Incubate the plate on the thermal block at 37 \u00b0C for a fixed time to fragment and tag the DNA, then stop the reaction",
+   "quantity": "mean liquid temperature in the wells over the incubation",
+   "unit": "\u00b0C",
+   "window": 1.5,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Add 45 \u00b5L of magnetic bead suspension with the pipetting head to select fragments by size, then wash and elute",
+   "quantity": "volume of bead suspension delivered",
+   "unit": "\u00b5L",
+   "window": 2,
+   "follows": [
+    "s1",
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Amplify and index the libraries by PCR on the same thermal block, with annealing at 60 \u00b0C",
+   "quantity": "mean liquid temperature in the wells over the annealing holds",
+   "unit": "\u00b0C",
+   "window": 2,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Dilute each finished library to 4 nM and hold it on the chilled deck until it is loaded",
+   "quantity": "molar concentration of the library in the holding well",
+   "unit": "nM",
+   "window": 0.8,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Load the libraries into the capillary electrophoresis detector and read yield and fragment size from laser-excited fluorescence",
+   "quantity": "mean laser power reaching the capillary over the readout",
+   "unit": "mW",
+   "window": 1,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "deck analytical balance weighing the test dispense",
+   "how": "It weighs the receiving vessel before and after the dispense and converts the mass gain to volume using the density of water. It relies on its own internal calibration weight, not on the dye plate or the pipetting offset table.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "vertical-path ultraviolet absorbance reader",
+   "how": "It passes 260 nm light vertically through the well and gets DNA mass from the absorbance and the known well area, so the liquid volume cancels out. It uses its own lamp and a blank reading of the same well taken before the DNA is added.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 20,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "deck analytical balance weighing the plate around the enzyme addition",
+   "how": "It weighs the plate immediately before and after the addition and divides the mass gain by the separately measured density of the enzyme mix. It relies on its internal calibration weight and takes nothing from the pipetting head.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "fibre-optic phosphor thermometer in a sentinel well during incubation",
+   "how": "A phosphor tip immersed in the liquid is pulsed with light, and its glow decay time gives the temperature, averaged over the full incubation. It has its own factory calibration and electronics, separate from the block's sensor.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "deck analytical balance weighing the plate around the bead addition",
+   "how": "It weighs the plate immediately before and after the beads are added and divides the mass gain by the separately measured density of the mixed suspension. It relies only on its internal calibration weight.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "fine-wire thermocouple in a sentinel PCR well",
+   "how": "A thermocouple immersed in a sealed sentinel well produces a voltage set by the liquid temperature, which is averaged over all annealing holds. Its own meter and cold-junction sensor are separate from the block controller.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.3,
+   "acted_on": true
+  },
+  {
+   "id": "i7",
+   "what": "digital PCR counter sampling the holding well at loading",
+   "how": "An aliquot is drawn from the holding well at the moment of loading and split into thousands of partitions of known volume, and the fraction that amplifies gives the number of library molecules per volume. It uses its own pump and thermal cycler, and the readout is released only if the count is in range.",
+   "at_step": "s8",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i8",
+   "what": "thermopile power meter on a beam pick-off at the capillary",
+   "how": "A fixed beam splitter just before the capillary sends a known fraction of the laser light to a thermopile, which measures the heat it deposits throughout the readout. It has its own calibration and does not use the laser's drive current or internal photodiode.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  }
+ ],
+ "kind": "preparing a DNA sequencing library on a liquid handler"
+}

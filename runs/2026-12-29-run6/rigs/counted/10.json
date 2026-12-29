@@ -1,0 +1,172 @@
+{
+ "name": "Operant Chamber with Automated IV Dosing",
+ "summary": "A rat in an operant chamber presses a lever on a fixed-ratio schedule for food pellets while a syringe pump delivers a drug dose timed to the session. The rig reports the drug's effect as the change in lever-press rate between the baseline and post-dose periods.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "drug stock solution concentration, mixed once from a weighed batch and assumed stable across the day",
+   "set_at": "s1"
+  },
+  {
+   "id": "r2",
+   "what": "syringe pump volumetric calibration (microlitres delivered per motor step), stored in the pump firmware",
+   "set_at": "s3"
+  },
+  {
+   "id": "r3",
+   "what": "the operant control PC clock that timestamps every lever press and triggers the infusion"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Mix the drug stock from the weighed batch and record its concentration on the bottle label",
+   "quantity": "stock concentration",
+   "unit": "mg/mL",
+   "window": 0.4,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s2",
+   "does": "Weigh the rat before the session to scale the dose to body mass",
+   "quantity": "body mass",
+   "unit": "g",
+   "window": 15,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Prime the infusion line and run the pump's calibration dispense into a collection tube",
+   "quantity": "delivered volume per calibration dispense",
+   "unit": "mL",
+   "window": 0.05,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Program the pump with the infusion volume computed from body mass and concentration",
+   "quantity": "programmed infusion volume",
+   "unit": "mL",
+   "window": 0.03,
+   "follows": [
+    "s3",
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Run the pre-dose baseline period and record the lever-press rate",
+   "quantity": "baseline response rate",
+   "unit": "presses/min",
+   "window": 2,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "At the scheduled trigger the pump infuses the dose through the line",
+   "quantity": "delivered drug volume",
+   "unit": "mL",
+   "window": 0.03,
+   "follows": [
+    "s4",
+    "s3",
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Run the post-dose period and record the lever-press rate",
+   "quantity": "post-dose response rate",
+   "unit": "presses/min",
+   "window": 2,
+   "follows": [
+    "r3"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s8",
+   "does": "Compute the drug effect as the drop in press rate from baseline to post-dose",
+   "quantity": "response-rate change",
+   "unit": "presses/min",
+   "window": 3,
+   "follows": [
+    "s5",
+    "s7"
+   ],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "benchtop analytical balance",
+   "how": "A load cell gives the rat's mass against its own stored tare zero; the number is typed into the dosing spreadsheet by hand.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.2,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "graduated collection tube read by eye after the prime dispense",
+   "how": "The operator reads the meniscus against the printed graduations to check the pump's calibration dispense volume; the reading is written in the lab log.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": false
+  },
+  {
+   "id": "i3",
+   "what": "syringe pump front-panel readout",
+   "how": "The pump reports the volume it was told to deliver by counting motor steps through its stored calibration factor; it reports the command, not what actually left the needle.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.01,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "operant control software press counter (baseline)",
+   "how": "The software counts lever microswitch closures and divides by elapsed time taken from the PC clock to give presses per minute.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.5,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "operant control software press counter (post-dose)",
+   "how": "The same software counts microswitch closures over the post-dose window against the same PC clock and reports presses per minute into the session file.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.5,
+   "acted_on": true
+  }
+ ],
+ "kind": "an operant behaviour test with automated dosing"
+}

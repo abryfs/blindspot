@@ -1,0 +1,214 @@
+{
+ "name": "Optogenetic fibre stimulation rig",
+ "summary": "An implanted optical fibre delivers patterned laser light to a brain target while an electrode records the evoked neural response. The run gives the amplitude of the light-evoked response as the measure of effect.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "stored calibration file of the optical power meter / laser controller (maps diode current to mW at a reference wavelength)",
+   "set_at": null
+  },
+  {
+   "id": "r2",
+   "what": "the pulse generator's internal clock used for all pulse timing",
+   "set_at": null
+  },
+  {
+   "id": "r3",
+   "what": "the stereotaxic zero taken at bregma for depth readings",
+   "set_at": "s2"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Bench-test the patch cord plus fibre and measure the light power emitted at the fibre tip",
+   "quantity": "optical power at fibre tip",
+   "unit": "mW",
+   "window": 0.5,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Zero the stereotaxic frame at bregma on the dorsal skull surface",
+   "quantity": "zeroing offset from true bregma",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s3",
+   "does": "Lower the fibre to the target depth and cement it in place",
+   "quantity": "implant depth below zero",
+   "unit": "mm",
+   "window": 0.3,
+   "follows": [
+    "r3",
+    "s2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s4",
+   "does": "Set the laser drive so the commanded tip power matches the protocol",
+   "quantity": "set optical power",
+   "unit": "mW",
+   "window": 0.5,
+   "follows": [
+    "r1",
+    "s1"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s5",
+   "does": "Program the pulse width on the pulse generator",
+   "quantity": "pulse width",
+   "unit": "ms",
+   "window": 1,
+   "follows": [
+    "r2"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s6",
+   "does": "Program the total stimulation train duration",
+   "quantity": "train duration",
+   "unit": "ms",
+   "window": 50,
+   "follows": [
+    "r2",
+    "s5"
+   ],
+   "can_change_later": false
+  },
+  {
+   "id": "s7",
+   "does": "Trigger the train and deliver light through the implanted fibre",
+   "quantity": "actual optical power at tip during stimulation",
+   "unit": "mW",
+   "window": 0.5,
+   "follows": [
+    "r1",
+    "s4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Record the light-evoked response on the implanted electrode",
+   "quantity": "evoked response amplitude",
+   "unit": "mV",
+   "window": 20,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "bench optical power meter with photodiode head",
+   "how": "The fibre tip is held against the sensor head and the meter converts photocurrent to mW using its stored calibration.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i2",
+   "what": "surgical microscope with reticle over bregma",
+   "how": "The operator aligns the fibre tip to bregma by eye through the microscope and marks that position as zero.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.05,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "stereotaxic manipulator depth vernier",
+   "how": "The vernier reports how far the manipulator has been driven down from the zero that was set at bregma.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "commanded",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "laser controller setpoint display",
+   "how": "The controller shows the power it will drive the diode to, computed from drive current via the same stored calibration file.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "commanded",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.2,
+   "acted_on": false
+  },
+  {
+   "id": "i5",
+   "what": "pulse generator pulse-width display",
+   "how": "The generator shows the programmed pulse width counted from its internal clock.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "pulse generator train-duration display",
+   "how": "The generator shows the total train length it will run, timed off the same internal clock.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "in-line fibre photodiode tap",
+   "how": "A splitter samples a fraction of the delivered light and the photodiode converts it to mW using the shared power-meter calibration, logged during the run.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "electrode amplifier and acquisition system",
+   "how": "The amplifier digitises the voltage picked up by the implanted electrode and reports the peak of the evoked waveform.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 2,
+   "acted_on": true
+  }
+ ],
+ "kind": "light stimulation through an implanted optical fibre"
+}

@@ -1,0 +1,237 @@
+{
+ "name": "Droplet cell sorter, two-way sort of stained blood cells",
+ "summary": "A stained suspension of human blood cells is run through a benchtop droplet sorter, and marker-positive cells are deflected into a chilled collection tube. A small part of the sorted tube is then re-run on the same machine. The result is the purity of the sorted fraction compared with the unsorted sample.",
+ "references": [
+  {
+   "id": "r1",
+   "what": "assigned target intensities for the current lot of setup beads, loaded from the lot file"
+  },
+  {
+   "id": "r2",
+   "what": "stored detector voltages and laser delays saved by the morning bead setup",
+   "set_at": "s3"
+  },
+  {
+   "id": "r3",
+   "what": "stored camera image of the stream break-off point, saved when the drop delay was set",
+   "set_at": "s4"
+  },
+  {
+   "id": "r4",
+   "what": "offset of the thermistor in the sample and collection chiller, used for both control and display"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "does": "Pipette fluorescent antibody into the tube of washed cells and incubate in the dark on ice, then wash.",
+   "quantity": "volume of antibody added to the tube, nominally 5 uL",
+   "unit": "uL",
+   "window": 1.5,
+   "follows": [],
+   "can_change_later": false
+  },
+  {
+   "id": "s2",
+   "does": "Pass the stained cells through a strainer cap and resuspend them in sort buffer for loading.",
+   "quantity": "concentration of suspended single cells in the sample tube, nominally 10 million per mL",
+   "unit": "million cells/mL",
+   "window": 4,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s3",
+   "does": "Start the sorter, let the lasers warm up, and run setup beads so the software adjusts detector voltages and laser delays.",
+   "quantity": "detector response to a fixed fluorescence, as a percentage of the intended response",
+   "unit": "% of intended intensity",
+   "window": 15,
+   "follows": [
+    "r1"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s4",
+   "does": "Stabilise the droplet stream and set the drop delay by sorting test beads and adjusting until nearly all land in the side stream.",
+   "quantity": "drop delay error, the difference between the delay in use and the true travel time to break-off",
+   "unit": "drops",
+   "window": 0.3,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s5",
+   "does": "Turn on the chiller for the sample chamber and collection tube holder and let it settle at 4 C.",
+   "quantity": "temperature of the sample and collection holder",
+   "unit": "C",
+   "window": 5,
+   "follows": [
+    "r4"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s6",
+   "does": "Run unstained and single-stained controls, then draw the sort gate just above the negative population.",
+   "quantity": "position of the lower gate edge relative to the correct boundary between negative and positive cells",
+   "unit": "% of intended intensity",
+   "window": 20,
+   "follows": [
+    "s3",
+    "r2"
+   ],
+   "can_change_later": true
+  },
+  {
+   "id": "s7",
+   "does": "Load the stained sample and sort marker-positive cells into the collection tube until the target count is reached.",
+   "quantity": "number of cells actually delivered into the collection tube, nominally 100000",
+   "unit": "cells",
+   "window": 30000,
+   "follows": [],
+   "can_change_later": true
+  },
+  {
+   "id": "s8",
+   "does": "Backflush the sample line, run water, then re-run a small aliquot of the sorted tube through the same gate to read its purity.",
+   "quantity": "unsorted cells left in the sample line, as a share of events counted in the purity re-run",
+   "unit": "% of events",
+   "window": 3,
+   "follows": [],
+   "can_change_later": false
+  }
+ ],
+ "instruments": [
+  {
+   "id": "i1",
+   "what": "volume setting on the hand pipette, copied onto the staining sheet",
+   "how": "The operator writes down the volume dialled on the pipette. Nothing measures the liquid that actually left the tip.",
+   "at_step": "s1",
+   "reads": "s1",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": false
+  },
+  {
+   "id": "i2",
+   "what": "benchtop automated cell counter",
+   "how": "It images a small dye-mixed aliquot in a counting slide and converts the number of cells in a known chamber depth into a concentration. Clumps and pipetting of the aliquot make it scatter.",
+   "at_step": "s2",
+   "reads": "s2",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1.5,
+   "acted_on": true
+  },
+  {
+   "id": "i3",
+   "what": "automated bead setup report in the sorter software",
+   "how": "The sorter's own detectors measure the median bead intensity and compare it with the target in the bead lot file. It gives pass or fail, but a wrong lot file would shift both the setup and the check.",
+   "at_step": "s3",
+   "reads": "s3",
+   "senses": "actual",
+   "measures_from": [
+    "r1"
+   ],
+   "tolerance": 5,
+   "acted_on": true
+  },
+  {
+   "id": "i4",
+   "what": "side stream camera with a red diode laser and optical filter",
+   "how": "Fluorescent test beads in the deflected and centre streams are lit by the diode laser, and the camera compares the brightness of the two spots. The share in the side stream shows how far the delay is from its best value.",
+   "at_step": "s4",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 0.1,
+   "acted_on": true
+  },
+  {
+   "id": "i5",
+   "what": "stream break-off camera with automatic stream monitoring",
+   "how": "A strobed camera images the droplets during the sort and compares the break-off position and gap with the stored image. It stops the sort if they move too far, but it cannot tell whether the original delay was right.",
+   "at_step": "s7",
+   "reads": "s4",
+   "senses": "actual",
+   "measures_from": [
+    "r3"
+   ],
+   "tolerance": 0.25,
+   "acted_on": true
+  },
+  {
+   "id": "i6",
+   "what": "temperature display on the chiller",
+   "how": "It shows the resistance of the chiller's built-in thermistor converted to a temperature. The same thermistor drives the controller, so an offset in it does not show on the display.",
+   "at_step": "s5",
+   "reads": "s5",
+   "senses": "actual",
+   "measures_from": [
+    "r4"
+   ],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i7",
+   "what": "gate coordinates saved in the experiment file",
+   "how": "The software records where the operator drew the gate on the plot. It does not check where the negative cells now fall.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": false
+  },
+  {
+   "id": "i8",
+   "what": "unstained control plot viewed against the gate",
+   "how": "The sorter's detectors record the unstained cells at the stored voltages, and the operator looks at how many fall inside the gate. It relies on the same voltages used to place the gate.",
+   "at_step": "s6",
+   "reads": "s6",
+   "senses": "actual",
+   "measures_from": [
+    "r2"
+   ],
+   "tolerance": 10,
+   "acted_on": true
+  },
+  {
+   "id": "i9",
+   "what": "sorted event counter in the sorter software",
+   "how": "It adds one each time the electronics decide to charge a drop for a wanted cell. It does not detect whether the drop held the cell or landed in the tube.",
+   "at_step": "s7",
+   "reads": "s7",
+   "senses": "commanded",
+   "measures_from": [],
+   "tolerance": 100,
+   "acted_on": false
+  },
+  {
+   "id": "i10",
+   "what": "manual hemocytometer count of the collection tube",
+   "how": "A small aliquot of the sorted tube is counted by eye under a microscope and scaled by the estimated tube volume. Few cells are counted, so the number is rough and is only written in the notebook.",
+   "at_step": "s8",
+   "reads": "s7",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 20000,
+   "acted_on": false
+  },
+  {
+   "id": "i11",
+   "what": "event rate during the water run before the purity check",
+   "how": "The sorter counts scatter pulses above threshold while clean water runs through the sample line. The operator repeats the backflush if cell-like events are still appearing, and compares the rate with that expected for the re-run.",
+   "at_step": "s8",
+   "reads": "s8",
+   "senses": "actual",
+   "measures_from": [],
+   "tolerance": 1,
+   "acted_on": true
+  }
+ ],
+ "kind": "sorting cells on a flow cytometer"
+}
