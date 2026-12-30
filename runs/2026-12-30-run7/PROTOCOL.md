@@ -169,3 +169,11 @@ The first trial is kept as `rigs/trial-first`, `replies/trial-first` and `replie
 | Asking plainly | 16 | 6 | 3 | 22 |
 
 This is seven rigs, five of them hand-made by people who knew the idea. It shows only that on the sheet there is room for the arms to differ.
+
+## During the run
+
+Written after the rigs were made and before the mapper was asked.
+
+- **A case the rules did not cover.** The world-maker declined to write three kinds of rig, each asked at least twice: an intracranial cannula infusion, a freeze-drying run and an implanted osmotic pump delivery. Nothing was reworded to get round this. Each was treated as a dropped kind and the next spare was used. `tools/world.py` was changed to do this. The choice depends on no rig's answer and on no arm.
+- One kind was set aside because every step came out watched (a tissue homogeniser followed by RNA extraction).
+- 15 counted rigs were kept, 14 on the first try and 1 on the second. The machine finds 67 blind steps in their 117, of which 19 are blind only through a later change and 4 rest on fewer than 3 faults. The 5 warm-up rigs have 0 blind steps in 39.

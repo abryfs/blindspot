@@ -5,8 +5,8 @@
 
 group is trial, warm_up or counted. A rig that breaks the form or fails with an error is sent back once
 with the reasons. A rig in which every step comes out watched, or every step blind, is set aside without
-being sent back, so the world-maker is never told what the machine measures. A counted kind that is
-dropped is replaced by the next spare kind.
+being sent back, so the world-maker is never told what the machine measures. A kind the world-maker
+declines to write, asked twice, is dropped. A counted kind that is dropped is replaced by the next spare kind.
 """
 import json
 import pathlib
@@ -76,12 +76,19 @@ if mode == "jobs":
     print(len(jobs), "jobs")
 else:
     out, log, again = RUN / "rigs" / group, [], []
+    declined, calls = {}, work.parent / "calls.jsonl"
+    for line in calls.read_text().splitlines() if calls.exists() else []:
+        x = json.loads(line)
+        if "'stop_reason': 'refusal'" in x.get("error", ""):
+            declined[x["id"]] = declined.get(x["id"], 0) + 1
     out.mkdir(parents=True, exist_ok=True)
     for n, kind in enumerate(names, 1):
         tag = f"{group}-{n:02d}"
         first, second = work / f"{tag}.txt", work / f"{tag}-again.txt"
         if not first.exists():
-            if n <= len(kinds[group]):
+            if declined.get(tag, 0) >= 2:
+                log.append({"n": n, "kind": kind, "status": "dropped: the world-maker declined to write it", "times_asked": declined[tag]})
+            elif n <= len(kinds[group]):
                 again.append(job(tag, brief.replace("KIND", kind)))
             continue
         why, tries = "", 0
