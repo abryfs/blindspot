@@ -129,7 +129,7 @@ def problems(rig):
             return out
         used = fresh(rig)
         good, looks, w_end = run(rig, None, 1.0, used)
-        if any(used[k] != v for k, v in ns.items() if isinstance(v, (list, dict, tuple, str, int, float)) and k != "__builtins__"):
+        if any(repr(used[k]) != repr(v) for k, v in ns.items() if isinstance(v, (list, dict, tuple, str, int, float)) and k != "__builtins__"):
             out.append("the run changed something outside w and d")
         bad, looks0, _ = run(rig, None, 0.0)
         if set(w_end) != set(w):

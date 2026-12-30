@@ -81,6 +81,8 @@ else:
         tag = f"{group}-{n:02d}"
         first, second = work / f"{tag}.txt", work / f"{tag}-again.txt"
         if not first.exists():
+            if n <= len(kinds[group]):
+                again.append(job(tag, brief.replace("KIND", kind)))
             continue
         why, tries = "", 0
         for path in (first, second):

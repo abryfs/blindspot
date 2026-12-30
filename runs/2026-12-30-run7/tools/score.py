@@ -61,6 +61,7 @@ def pooled(rows, name):
     tot = {k: sum(x[k] for x in p) for k in ("catch", "miss", "false_alarm", "right", "later_caught", "thin_caught")}
     tot["lines_missing"] = sum(r["lines_missing"].get(name, 0) for r in rows)
     tot["thin"] = sum(len(r["blind_on_fewer_than_3_faults"]) for r in rows)
+    tot["without_thin"] = {"catch": tot["catch"] - tot["thin_caught"], "miss": tot["miss"] - (tot["thin"] - tot["thin_caught"])}
     mean = {k: sum(x["unseen"][k] for x in p) / len(p) for k in ("as_it_is", "marked", "random", "best")}
     return {**tot, "wrong": tot["miss"] + tot["false_alarm"], "steps": sum(tot[k] for k in ("catch", "miss", "false_alarm", "right")),
             "rigs": len(p), "rigs_better_than_random": sum(x["better_than_random"] for x in p), "mean_unseen": mean,
@@ -88,12 +89,12 @@ def adds(group, rows, a, b):
     fewer, more = sum(x < y for x, y in pairs), sum(x > y for x, y in pairs)
     steps = sum(r["steps"] for r in rows)
     wrong_b = sum(y for _, y in pairs)
-    if wrong_b * 20 <= steps:
-        word = "not answered: the other arm is right on 95% of steps, so there is no room"
-    elif fewer - more >= 6:
+    if fewer - more >= 6:
         word = "adds something"
     elif more - fewer >= 6:
         word = "does worse"
+    elif wrong_b * 20 <= steps:
+        word = "not answered: the other arm is right on 95% of steps, so there is no room"
     else:
         word = "no difference shown"
     if group == "counted" and len(pairs) != 15:
@@ -114,6 +115,10 @@ for group in sys.argv[1:]:
         res["rule"] = rule(res["question2"])
         if res["plain"]:
             res["rule_if_plain_were_judged"] = rule(res["plain"])
+            if res["rule"]["verdict"] == res["rule_if_plain_were_judged"]["verdict"] == "pass":
+                res["reads"] = "the written-out rig does the work, not the question"
+        res["probe_against_question_on_code"] = ("running the rig with faults beats asking" if res["probe"]["wrong"] < res["question2"]["wrong"]
+                                                 else "asking is not beaten by running the rig with faults")
     res["question_against_plain_on_code"] = adds(group, rows, "question2", "plain")
     res["question_against_plain_on_sheet"] = adds(group, rows, "sheet-question2", "sheet-plain")
     res["second_half_on_sheet"] = adds(group, rows, "sheet-question2", "sheet-question1")
@@ -129,6 +134,6 @@ for group in sys.argv[1:]:
         if p:
             print(f"{group:8} {name:16} catch {p['catch']:3} miss {p['miss']:3} false alarm {p['false_alarm']:3} right {p['right']:3} | later {p['later_caught']}/{p['later']}"
                   f" | thin {p['thin_caught']}/{p['thin']} | lines missing {p['lines_missing']} | beats random {p['rigs_better_than_random']}/{p['rigs']} | unseen " + " ".join(f"{k} {v:.3f}" for k, v in p["mean_unseen"].items()))
-    for key in ("rule", "rule_if_plain_were_judged", "question_against_plain_on_code", "question_against_plain_on_sheet", "second_half_on_sheet", "second_half_on_later_only_steps"):
+    for key in ("rule", "rule_if_plain_were_judged", "question_against_plain_on_code", "question_against_plain_on_sheet", "second_half_on_sheet", "second_half_on_later_only_steps", "reads", "probe_against_question_on_code"):
         if res.get(key):
             print(group, key, res[key])

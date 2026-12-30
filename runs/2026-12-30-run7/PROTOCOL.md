@@ -1,6 +1,6 @@
 # Seventh run: the question with its missing half, on rigs that are running code
 
-**Status: mended after four reviews. Waiting for a last check of the latest mends. Nothing counted has been made or run.**
+**Status: final. Pushed before any warm-up or counted rig was made.** Five review passes came first; what they found and what was changed is at the end.
 
 ## The question
 
@@ -89,7 +89,7 @@ A fail stays a fail. If the spares run out before 15 rigs are kept, the rule is 
 These are the parts worth learning. Each has an answer fixed in advance.
 
 - **The question against plain asking, on the sheet.** The question adds something if `sheet-question2` gets fewer steps wrong than `sheet-plain` in at least 6 more rigs than the reverse. It does worse if the reverse holds by the same margin. Otherwise: no difference shown. By luck alone either wording comes up at most about 1 time in 20. The bar is coarse: if the question removed a quarter of plain asking's errors it would usually still read "no difference shown". So the step counts, catches and false alarms are given beside the wording.
-- **The same on the code.** If `plain` is right on 95% of steps, this is "not answered: no room".
+- **The same on the code.** In either view, if neither wording is reached and the other arm is right on 95% of steps, this is "not answered: no room".
 - **Sheet against code.** Catches and false alarms for `sheet-question2` and `question2` side by side. The gap is what knowing how each reading gets its number is worth.
 - **The second half.** On the sheet, `sheet-question2` against `sheet-question1` by the same 6-rig bar. On the code, `question2` against `question1` on steps blind only through a later change: with fewer than 10 such steps, or with `question1` catching all of them, not answered; otherwise the second half catches more only if it catches at least 3 more.
 - **The rivals.** If `probe` gets fewer steps wrong than `question2`, then for a rig that exists as code, running it with faults beats asking.
@@ -101,7 +101,7 @@ These are the parts worth learning. Each has an answer fixed in advance.
 1. Engine, self-test, prompts, draft rules. Done.
 2. An uncounted trial. Done, twice; the scores were seen.
 3. Three review passes before any counted rig: a statistician on the rules, a software tester who rebuilt the engine, a bench scientist on the rigs. Done. What they found and what was changed is at the end of this file.
-4. A fourth reviewer checks the mends. Mend again if needed.
+4. A fourth reviewer checks the mends, and a fifth checks the last ones. Done.
 5. This file is pushed as final. Only then: 5 warm-up rigs (a lab said to have covered everything) and 15 counted rigs, one per kind in `kinds.json`.
 6. A rig that breaks the form or fails with an error is sent back once with the reason. A rig is kept only if the machine finds at least one blind and one watched step; a rig that fails this is set aside without a word to the world-maker, and the next spare kind is used. There are 25 spare kinds. How many rigs were set aside, and why, is reported.
 7. The score is refused unless every counted rig has three replies in every arm.
@@ -153,6 +153,10 @@ The fourth reviewer rebuilt the engine again from the words. It agreed fault for
 | This file said all four code arms got 46 or 47 of 47 on the trial. | Corrected below. |
 | Some blind steps rest on one or two faults. | Flagged, and counts given both ways. |
 | The time limit did not work inside the fault loop. A reading skipped on some runs counted as in range. A rig could still write to a shared value. | Each has a guard. |
+
+## The last check
+
+A fifth reviewer checked only that the code and these rules say the same thing and that the run will complete. Verdict: ready to run, nothing that must be fixed. Five small things were mended anyway: a lost first reply for a rig is asked for again; "no room" is read only after the two 6-rig wordings; the score writes the declared wordings itself; the sheet says "up or down" and that a thing stays put before its own step's readings; one check could fire falsely on a value that is not a number.
 
 ## The trials, uncounted
 
