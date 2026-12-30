@@ -1,8 +1,8 @@
-s1 | BLIND | The concentration and the 260/280 ratio both come from the same spectrophotometer reading, so a false high value could leave too little DNA to show a band, and no later reading measures how much sample DNA there was.
-s2 | WATCHED | The power supply current independently reflects the buffer strength, and the ladder's 1000 bp distance and the dye front would reveal a gel percentage wrong enough to disrupt separation.
-s3 | WATCHED | Dye seen lying in the sample wells checks that they formed and hold liquid, and the dye front and ladder position show that the set gel separates properly.
-s4 | BLIND | The pipette reports its own volume and the blue dye shows only that dye reached the well, so a missing or short load of DNA would look like no cutting.
-s5 | WATCHED | The ruler measurement of the dye front and the ladder band's distance show, independently of the power supply, how far the run actually went.
-s6 | WATCHED | The timer says nothing about whether stain was active, but the saved brightness of the known ladder band would show a failed or weak stain.
-s7 | WATCHED | The known ladder band's saved brightness, supported by the brightest pixel and background readings, would show an imager, filter or exposure setting too poor to detect DNA.
-s8 | BLIND | The distance and brightness readings cover only the ladder lane, so nothing checks that the sample-lane boxes landed on the fragment (for example on a smiling or tilted gel) or that their background correction did not erase it.
+s1 | BLIND | Residue absorbing at 260 nm can make up much of an accepted concentration while little DNA is there, and the 260/280 ratio comes from the same instrument and sample reading, with no separate measure of the DNA.
+s2 | WATCHED | A badly wrong buffer strength shows in the supply current, and a badly wrong agarose amount shows in the dye front and ladder band distances, which do not depend on the balance.
+s3 | WATCHED | A gross well failure would show when dye is looked for in the wells, and gel concentration or volume errors large enough to matter would disturb the level, current or migration readings.
+s4 | WATCHED | Looking for blue dye in the sample wells is independent of the pipette display and would show a sample that was lost or never delivered, although it does not measure partial losses.
+s5 | BLIND | Lane skew or a shifted sample band can put the fragment outside a box set from the ladder, while the dye front and ladder distance can still pass.
+s6 | WATCHED | The ladder is stained in the same gel, so failed or faded staining would show in its brightness and in the image's brightest pixel, independently of the timer.
+s7 | WATCHED | Lamp, filter, focus, exposure, dark level and stray light faults have independent checks in the known ladder brightness and the image's peak and background counts.
+s8 | BLIND | The ladder readings and single background number need not reveal sample boxes slipping off the band or a background tilt between lanes cancelling the treated-minus-uncut difference.

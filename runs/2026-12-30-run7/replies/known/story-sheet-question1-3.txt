@@ -1,0 +1,6 @@
+s1 | BLIND | No reading is taken when bregma is stored, the position display counts from that same zero, and the travel check could only catch an error that pushed the move past the end of travel, so a smaller one that misses the site goes unseen.
+s2 | BLIND | A hand shift moves the stage away from the zero without the controller knowing, and the travel limit would refuse only a shift large enough to carry the move outside 0 to 30 mm.
+s3 | BLIND | A wrong target is assumed correct, because the position display measures distance from that same target and the travel check only shows that it is reachable.
+s4 | BLIND | The position display is the controller's own account of its move, which need not register a slip, and the travel check catches only positions outside the 30 mm range.
+s5 | BLIND | The syringe weighing is a separate check on the dose, but neither it nor the pump display says anything about where the dose went, so a wrong site goes unseen.
+s6 | BLIND | No reading or known positive checks the readout's gain, so a low gain could make a real effect read as none.

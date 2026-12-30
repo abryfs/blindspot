@@ -1,6 +1,6 @@
-s1 | BLIND | The fridge is read only once, so if it warms before the enzyme is taken out at s4, the enzyme could lose activity and no later reading tests it.
-s2 | WATCHED | The gas gauge is read again during the purge at s4, so a change in the line after opening would stop the run if it left the accepted range.
-s3 | BLIND | The lamp monitor is read only at switch-on, and the s6 standard is designated for the reader, so a lamp that fades before the product is read could hide the effect unnoticed.
-s4 | WATCHED | The gas pressure and flow are both read during the purge itself, so a failed purge would show.
-s5 | WATCHED | The separate timer records the reaction time and stops the run if it falls outside 28 to 32 minutes.
-s6 | WATCHED | The reference standard checks the reader at the time the product is read, so a reader that has lost response would show.
+s1 | BLIND | The fridge can warm after its only thermometer reading and spoil the enzyme before s4, and no later reading checks the fridge or the enzyme.
+s2 | WATCHED | A pressure change after opening would show on the gauge when it is read again during the purge, which is when the gas is used.
+s3 | BLIND | The lamp can fail after its switch-on reading and hide the product signal, and I take the s6 standard to check only the reader, since the sheet says the lamp is looked at just once.
+s4 | BLIND | A dead enzyme would give no product, while the gas gauge and flow indicator cannot detect enzyme activity.
+s5 | WATCHED | A wrong reaction time would be measured by the separate timer and stop the run if outside its accepted range.
+s6 | WATCHED | A shift in reader gain would show on the reference standard read at the same time as the product.

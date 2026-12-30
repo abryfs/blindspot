@@ -1,6 +1,6 @@
-s1 | BLIND | A badly stored bregma zero would shift every later position, and no reading checks the zero, so a missed target would read as a null result.
-s2 | BLIND | A hand adjustment during the hold moves the stage away from the controller's zero without any reading, so the needle would later land off target unnoticed.
-s3 | BLIND | A wrong target calculation would still be matched by the controller display, so a miss would read as no effect and nothing would flag it.
-s4 | BLIND | The display only compares against the controller's own count, which cannot see the hand shift, and the 0–30 mm travel check trips only if the shift is large enough to run past the end of travel.
-s5 | BLIND | The pump and syringe-weight readings confirm the dose volume but not where the needle is, so a full dose into the wrong place passes both.
-s6 | BLIND | This step has no reading of its own and the result is read here, so a null from a mistargeted injection cannot be told from a true absence of effect.
+s1 | BLIND | A small zero offset (which can also drift later) shifts the true target while the display, which counts from that zero, still reads on target, and the travel check only catches large errors, so a missed site could read as no effect unnoticed.
+s2 | BLIND | A hand shift during the hold moves the stage away from the controller's zero without the display registering it, and a small shift stays well inside the 0–30 mm travel check, so the needle can miss the site unseen.
+s3 | BLIND | A wrong target calculation is built into the reference the display measures against, so the display reads zero error and nothing flags a mis-aimed injection.
+s4 | WATCHED | A move slip leaves the needle off the target, and the ±0.01 mm position display (with the travel check backing it up) would stop the run.
+s5 | BLIND | The pump and syringe weight readings catch dose errors, but nothing checks the needle's depth or site, so a site offset can miss the tissue without showing in any reading.
+s6 | BLIND | The readout gain can change at any time and no reading checks it, so a real effect could be scaled down to look like none.

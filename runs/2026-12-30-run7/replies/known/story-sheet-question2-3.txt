@@ -1,6 +1,11 @@
-s1 | BLIND | The zero is stored by touch with no reading, and every later position reading counts from that same zero, so a wrong zero would never show.
-s2 | BLIND | A hand adjustment during the hold can move the stage off the stored zero with no reading taken, and the controller keeps counting from the old zero without noticing.
-s3 | BLIND | No reading is taken, and a wrong target would be carried through s4 as a correct move to the wrong place.
-s4 | BLIND | The display counts from the same possibly shifted zero, and the 0–30 mm travel check only fires at the end of travel, so a shift to the wrong place passes both readings.
-s5 | WATCHED | The pump display and the syringe weighed before and after are separate looks that could disagree, so a wrong dose volume would stop the run.
-s6 | BLIND | No reading is taken, so a missed or misplaced injection would read as no effect with nothing to show it.
+s1 | BLIND | No reading is taken of the zero, and the later position display counts from that same zero, so an offset made at touch-off or afterwards stays hidden unless it happens to push the stage past its travel limit.
+
+s2 | BLIND | A hand shift moves the stage away from the controller's zero without the controller's count knowing, and the travel limit would catch only a shift large enough, in the right direction, to cross an end of travel.
+
+s3 | BLIND | Nothing independently checks the calculated target, and the position display measures distance from that same target, so a wrong target still reads as correct.
+
+s4 | BLIND | The position display is the controller's own account of its move and would not register slip, while the travel check only shows that the stage is within its 30 mm range, not that it is over the target.
+
+s5 | BLIND | The syringe weighing is a separate check on the dose, but nothing looks at where the needle actually delivered it, so an off-target site would go unseen.
+
+s6 | BLIND | No reference or control reading checks the readout gain, so a low gain at any time before the result is read could make a real effect look absent.

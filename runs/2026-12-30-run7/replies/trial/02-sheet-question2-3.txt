@@ -1,9 +1,9 @@
-s1 | WATCHED | The spectrophotometer only reports against its own blank, but the control plate count at s8 is a later, separate look that would expose a grossly wrong cell density.
-s2 | BLIND | The timer records duration and the strip tests the working solution, so nothing shows that active disinfectant reached the treated aliquot before the neutraliser did.
-s3 | BLIND | The tube level shows total volume, not the transfer ratio, mixing or carry-over from a reused tip, any of which could distort the treated count unseen.
-s4 | BLIND | The by-eye tip volume and uninoculated plate cannot show that plates were mislabelled or swapped, or that cells were carried between arms during spreading.
-s5 | WATCHED | A glass thermometer checks the incubator independently of its display, and failed growth would also show in the control count.
-s6 | WATCHED | The plate log records the incubation time and the uninoculated plate independently reveals contamination from the media or handling up to the time it is read.
-s7 | WATCHED | A reference plate with a known count and a blank plate test the counter against standards, and the treated image's grey level and diameter later recheck exposure and scale.
-s8 | BLIND | The control result is only the counter's own number, with no separate count or image check, so an undercount that stays within 30 to 300 would shrink the apparent reduction unnoticed.
-s9 | BLIND | Grey level and plate diameter check the image, but nothing checks which plate and dilution were entered or whether debris or bubbles were counted as colonies.
+s1 | WATCHED | Any error in culture density or the blank hits both arms equally and cancels in the log reduction, and the control count range would flag an unusable density.
+s2 | WATCHED | The bench timer checks contact time and the test strip checks the dose actually in solution, and imperfect neutralisation would exaggerate the effect rather than hide it.
+s3 | BLIND | The tube level only checks the diluent volume, so pipette gain or transfer volume errors in the treated series pass unseen and nothing downstream checks the dilution factor.
+s4 | WATCHED | The tip volume is checked by eye, the uninoculated plate catches contamination, and poor agar growth would exaggerate the effect rather than hide it.
+s5 | WATCHED | The display and the separate shelf thermometer cross-check each other, and a temperature drift would hit both arms equally and would show up in the control count or the elapsed-time check.
+s6 | WATCHED | The plate log checks the incubation time, the uninoculated plate checks contamination, and undersized colonies would reduce the treated count and so exaggerate the effect.
+s7 | BLIND | Lamp, scale and stage specks can change after these checks, and specks appearing later add false counts to the treated plates, which the later grey-level check does not detect.
+s8 | BLIND | The control area seen by the software is checked only by a wide count range, so a small undercount of the control shrinks the apparent reduction unseen.
+s9 | BLIND | Bubbles counted as colonies on treated plates are not checked by anything, and the plate diameter found by the software is its own output rather than a separate look at the area it counted.

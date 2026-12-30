@@ -1,8 +1,8 @@
-s1 | BLIND | If the spectrophotometer reads high (for example from contaminating RNA or nucleotides that keep 260/280 in range), too little plasmid is loaded and the released band can vanish, while no later reading measures how much DNA is in the sample lanes.
-s2 | WATCHED | A wrong agarose mass stops the run at the balance, and a badly wrong buffer dilution, assuming the same 1x batch fills the tank, would show in the current or dye-front readings.
-s3 | WATCHED | Gross errors in melting or pouring would show in the flask level, dye retention in the wells, the run readings, or the ladder's position and brightness.
-s4 | BLIND | The pipette display and a yes/no sight of blue dye cannot show a wrong tube, poor mixing or partial loss of sample, any of which can leave the treated lane without its released band.
-s5 | WATCHED | Faults in the electrophoresis show in the voltage, current or dye-front distance, including a run that is too short, too long or reversed.
-s6 | WATCHED | Weak or missing stain would lower the saved ladder band brightness and could also push the brightest pixel below its limit.
-s7 | WATCHED | A wrong exposure or filter would be expected to show in the brightest pixel, the saved background or the saved ladder brightness.
-s8 | BLIND | A box that misses the treated lane's band (for example because the lanes ran unevenly) reads it as absent, and both checks at this step look only at the ladder.
+s1 | WATCHED | A wrong concentration shows on the spectrophotometer, and since only one thing is off at a time, residue inflating A260 is capped by the 260/280 and concentration limits well before the band could vanish.
+s2 | WATCHED | A wrong agarose mass or buffer strength large enough to lose the band would show in the balance reading, the run current, the gel's setting, or the dye and ladder migration distances.
+s3 | WATCHED | Wrong water loss or gel volume shows against the flask marks, and a well too damaged to keep the sample would show no blue dye lying in it.
+s4 | WATCHED | A loading fault severe enough to erase the band would leave no visible dye in the sample wells or show on the pipette display, while smaller losses still leave a detectable band.
+s5 | BLIND | Lane skew can move the sample fragment out of the box set from the ladder position while the voltage, current, dye front and ladder readings still look acceptable.
+s6 | WATCHED | Weak, short or faded staining dims the ladder along with the samples, which shows in the saved ladder brightness or the brightest pixel.
+s7 | WATCHED | Faults in the lamp, filter, focus or exposure dim the ladder or brightest pixel, and dark or stray counts show in the background reading.
+s8 | BLIND | A box that slips off the fragment in the sample lanes can read zero, while the ladder's distance and brightness are taken on the ladder band itself and stay normal.

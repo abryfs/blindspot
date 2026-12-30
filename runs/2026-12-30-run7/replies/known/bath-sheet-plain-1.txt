@@ -1,6 +1,6 @@
-s1 | WATCHED | A separate thermometer reads the bath as it is set, and the run stops if it is outside 36 to 38.
-s2 | WATCHED | The compound mass has a stopping limit, and the test weight independently checks the balance that reports it.
-s3 | WATCHED | Failed dissolution would be visible in the by-eye clarity reading, which counts even though it is only saved.
-s4 | BLIND | No reading is taken during incubation, so the bath could drift after its single reading in s1 and suppress a real effect unnoticed.
-s5 | WATCHED | A separate timer checks when the reaction is stopped, and the run stops if it is outside 28 to 32.
-s6 | WATCHED | A reference standard on the reader would expose a loss of reader response and stop the run.
+s1 | BLIND | The bath is checked only once at set-up and can still drift before or during incubation, which could stop the reaction without any later reading showing it.
+s2 | WATCHED | The test weight exposes a balance offset and the balance display exposes a wrong mass, and both stop the run.
+s3 | BLIND | A by-eye clarity score accepted anywhere from 0.3 to 1.1 can pass a substantially incomplete dissolution, which would weaken or hide a real effect.
+s4 | BLIND | No reading checks whether the sample reacted, so a failed reaction would look the same as no effect.
+s5 | WATCHED | A separate timer measures the duration and stops the run if it falls outside 28 to 32.
+s6 | WATCHED | The reference standard is read on the reader in the same step as the result, so a meaningful gain error would stop the run.

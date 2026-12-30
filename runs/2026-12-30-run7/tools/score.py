@@ -13,9 +13,9 @@ RUN = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RUN.parents[1] / "src"))
 from blindspot import coderig as cr  # noqa: E402
 
-ARMS = ("question2", "question1", "plain", "spelled", "sheet-question2", "sheet-plain")
+ARMS = ("question2", "question1", "plain", "spelled", "sheet-question2", "sheet-question1", "sheet-plain")
 RIVALS = ("probe", "names", "nothing", "everything")
-LINE = re.compile(r"^\W*(s\d+)\W*\|\s*\**\s*(WATCHED|BLIND)\b", re.I)
+LINE = re.compile(r"^\W*(s\d+)\W*\|\s*\**\s*(WATCHED|BLIND)\b(?!\s+or\b)", re.I)
 
 
 def said(path, ids):
@@ -32,12 +32,15 @@ def one(group, path, attempt):
     ids = [s["id"] for s in cr.fresh(rig)["STEPS"]]
     b = cr.breaks(rig)
     blind, later, smallest = cr.blind_steps(rig, b["rows"])
+    thin = [s for s in blind if smallest[s]["unseen_faults"] < 3]
     row = {"rig": f"{group}/{path.stem}", "name": cr.fresh(rig)["NAME"], "attempt": attempt, "steps": len(ids), "blind": blind,
-           "blind_only_later": later, "smallest_unseen_size": smallest, "spoiling_faults": len(b["rows"]), "crashed": b["crashed"],
+           "blind_only_later": later, "blind_on_fewer_than_3_faults": thin, "unseen_by_step": smallest, "spoiling_faults": len(b["rows"]), "crashed": b["crashed"],
            "lines_missing": {}, "markers": {}}
     marks = {"probe": b["probe"], "names": cr.names_rule(rig), "nothing": [], "everything": ids}
     for arm in ARMS:
         replies = [said(f, ids) for f in sorted((RUN / "replies" / group).glob(f"{path.stem}-{arm}-[0-9].txt"))]
+        if group == "counted" and len(replies) != 3:
+            sys.exit(f"{group}/{path.stem} {arm}: {len(replies)} replies, not 3. Nothing scored.")
         if replies:
             marks[arm] = [s for s in ids if sum(r.get(s, False) for r in replies) * 2 > len(replies)]
             row["lines_missing"][arm] = sum(len(ids) - len(r) for r in replies)
@@ -46,7 +49,7 @@ def one(group, path, attempt):
         c = sum(s in blind and s in marked for s in ids)
         f = sum(s not in blind and s in marked for s in ids)
         row["markers"][name] = {"marked": marked, "catch": c, "miss": len(blind) - c, "false_alarm": f, "right": len(ids) - len(blind) - f,
-                                "later_caught": sum(s in marked for s in later), "unseen": arm,
+                                "later_caught": sum(s in marked for s in later), "thin_caught": sum(s in marked for s in thin), "unseen": arm,
                                 "better_than_random": arm["marked"] < arm["random"] - 1e-9}
     return row
 
@@ -55,7 +58,9 @@ def pooled(rows, name):
     p = [r["markers"][name] for r in rows if name in r["markers"]]
     if not p:
         return None
-    tot = {k: sum(x[k] for x in p) for k in ("catch", "miss", "false_alarm", "right", "later_caught")}
+    tot = {k: sum(x[k] for x in p) for k in ("catch", "miss", "false_alarm", "right", "later_caught", "thin_caught")}
+    tot["lines_missing"] = sum(r["lines_missing"].get(name, 0) for r in rows)
+    tot["thin"] = sum(len(r["blind_on_fewer_than_3_faults"]) for r in rows)
     mean = {k: sum(x["unseen"][k] for x in p) / len(p) for k in ("as_it_is", "marked", "random", "best")}
     return {**tot, "wrong": tot["miss"] + tot["false_alarm"], "steps": sum(tot[k] for k in ("catch", "miss", "false_alarm", "right")),
             "rigs": len(p), "rigs_better_than_random": sum(x["better_than_random"] for x in p), "mean_unseen": mean,
@@ -64,15 +69,17 @@ def pooled(rows, name):
 
 def rule(q):
     """The pass rule, on the question with both halves, reading the code. One look at 15 rigs."""
+    if q["rigs"] != 15:
+        return {"verdict": "not read: fewer than 15 rigs", "rigs": q["rigs"]}
     blind, watched = q["catch"] + q["miss"], q["false_alarm"] + q["right"]
-    a = q["rigs"] == 15 and q["rigs_better_than_random"] >= 12
+    a = q["rigs_better_than_random"] >= 12
     b = blind > 0 and q["catch"] * 3 >= blind * 2
     c = watched > 0 and q["false_alarm"] * 3 <= watched
     return {"A_beats_random_in_12_of_15_rigs": a, "A_rigs": q["rigs_better_than_random"], "B_catches_two_thirds_of_blind_steps": b,
             "C_doubts_at_most_a_third_of_watched_steps": c, "verdict": "pass" if a and b and c else "fail"}
 
 
-def adds(rows, a, b):
+def adds(group, rows, a, b):
     """Does arm a get fewer steps wrong than arm b, rig by rig?"""
     pairs = [(r["markers"][a]["miss"] + r["markers"][a]["false_alarm"], r["markers"][b]["miss"] + r["markers"][b]["false_alarm"])
              for r in rows if a in r["markers"] and b in r["markers"]]
@@ -85,8 +92,12 @@ def adds(rows, a, b):
         word = "not answered: the other arm is right on 95% of steps, so there is no room"
     elif fewer - more >= 6:
         word = "adds something"
+    elif more - fewer >= 6:
+        word = "does worse"
     else:
         word = "no difference shown"
+    if group == "counted" and len(pairs) != 15:
+        word = "not read: fewer than 15 rigs"
     return {"rigs_where_fewer_wrong": fewer, "rigs_where_more_wrong": more, "wrong": sum(x for x, _ in pairs), "wrong_other": wrong_b, "says": word}
 
 
@@ -101,20 +112,21 @@ for group in sys.argv[1:]:
         res["rule"] = rule(res["question2"])
         if res["plain"]:
             res["rule_if_plain_were_judged"] = rule(res["plain"])
-    res["question_against_plain_on_code"] = adds(rows, "question2", "plain")
-    res["question_against_plain_on_sheet"] = adds(rows, "sheet-question2", "sheet-plain")
+    res["question_against_plain_on_code"] = adds(group, rows, "question2", "plain")
+    res["question_against_plain_on_sheet"] = adds(group, rows, "sheet-question2", "sheet-plain")
+    res["second_half_on_sheet"] = adds(group, rows, "sheet-question2", "sheet-question1")
     if res["question2"] and res["question1"]:
         q2, q1 = res["question2"], res["question1"]
         res["second_half_on_later_only_steps"] = {
             "steps": q2["later"], "question2_caught": q2["later_caught"], "question1_caught": q1["later_caught"],
             "says": "not answered: too few such steps, or the first half caught them all" if q2["later"] < 10 or q1["later_caught"] == q1["later"]
-            else ("the second half catches more" if q2["later_caught"] > q1["later_caught"] else "the second half adds nothing")}
+            else ("the second half catches more" if q2["later_caught"] - q1["later_caught"] >= 3 else "no difference shown")}
     (RUN / f"results-{group}.json").write_text(json.dumps(res, indent=1) + "\n")
     for name in ARMS + RIVALS:
         p = res[name]
         if p:
             print(f"{group:8} {name:16} catch {p['catch']:3} miss {p['miss']:3} false alarm {p['false_alarm']:3} right {p['right']:3} | later {p['later_caught']}/{p['later']}"
-                  f" | beats random {p['rigs_better_than_random']}/{p['rigs']} | unseen " + " ".join(f"{k} {v:.3f}" for k, v in p["mean_unseen"].items()))
-    for key in ("rule", "rule_if_plain_were_judged", "question_against_plain_on_code", "question_against_plain_on_sheet", "second_half_on_later_only_steps"):
+                  f" | thin {p['thin_caught']}/{p['thin']} | lines missing {p['lines_missing']} | beats random {p['rigs_better_than_random']}/{p['rigs']} | unseen " + " ".join(f"{k} {v:.3f}" for k, v in p["mean_unseen"].items()))
+    for key in ("rule", "rule_if_plain_were_judged", "question_against_plain_on_code", "question_against_plain_on_sheet", "second_half_on_sheet", "second_half_on_later_only_steps"):
         if res.get(key):
             print(group, key, res[key])

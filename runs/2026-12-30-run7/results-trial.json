@@ -10,9 +10,18 @@
     "s9"
    ],
    "blind_only_later": [],
-   "smallest_unseen_size": {
-    "s2": 10,
-    "s9": 79.433
+   "blind_on_fewer_than_3_faults": [
+    "s2"
+   ],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 10,
+     "unseen_faults": 2
+    },
+    "s9": {
+     "smallest_size": 79.433,
+     "unseen_faults": 6
+    }
    },
    "spoiling_faults": 529,
    "crashed": 0,
@@ -22,6 +31,7 @@
     "plain": 0,
     "spelled": 0,
     "sheet-question2": 0,
+    "sheet-question1": 0,
     "sheet-plain": 0
    },
    "markers": {
@@ -36,6 +46,7 @@
      "false_alarm": 1,
      "right": 6,
      "later_caught": 0,
+     "thin_caught": 1,
      "unseen": {
       "checks": 3,
       "as_it_is": 0.015122873345935728,
@@ -55,6 +66,7 @@
      "false_alarm": 1,
      "right": 6,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.015122873345935728,
@@ -71,6 +83,7 @@
      "false_alarm": 0,
      "right": 7,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 0,
       "as_it_is": 0.015122873345935728,
@@ -97,6 +110,7 @@
      "false_alarm": 7,
      "right": 0,
      "later_caught": 0,
+     "thin_caught": 1,
      "unseen": {
       "checks": 9,
       "as_it_is": 0.015122873345935728,
@@ -116,6 +130,7 @@
      "false_alarm": 1,
      "right": 6,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.015122873345935728,
@@ -135,6 +150,7 @@
      "false_alarm": 0,
      "right": 7,
      "later_caught": 0,
+     "thin_caught": 1,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.015122873345935728,
@@ -154,6 +170,7 @@
      "false_alarm": 0,
      "right": 7,
      "later_caught": 0,
+     "thin_caught": 1,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.015122873345935728,
@@ -173,6 +190,7 @@
      "false_alarm": 0,
      "right": 7,
      "later_caught": 0,
+     "thin_caught": 1,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.015122873345935728,
@@ -184,41 +202,64 @@
     },
     "sheet-question2": {
      "marked": [
-      "s2",
       "s3",
-      "s4",
+      "s7",
       "s8",
       "s9"
      ],
-     "catch": 2,
-     "miss": 0,
+     "catch": 1,
+     "miss": 1,
      "false_alarm": 3,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
-      "checks": 5,
+      "checks": 4,
       "as_it_is": 0.015122873345935728,
-      "marked": 0.0,
-      "random": 0.006721277042638102,
+      "marked": 0.003780718336483932,
+      "random": 0.008401596303297627,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 5,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.003780718336483932,
+      "random": 0.010081915563957152,
       "best": 0.0
      },
      "better_than_random": true
     },
     "sheet-plain": {
      "marked": [
-      "s2",
+      "s7",
+      "s8",
       "s9"
      ],
-     "catch": 2,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 7,
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 5,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
-      "checks": 2,
+      "checks": 3,
       "as_it_is": 0.015122873345935728,
-      "marked": 0.0,
-      "random": 0.011762234824616677,
+      "marked": 0.003780718336483932,
+      "random": 0.010081915563957152,
       "best": 0.0
      },
      "better_than_random": true
@@ -237,11 +278,24 @@
     "s8"
    ],
    "blind_only_later": [],
-   "smallest_unseen_size": {
-    "s4": 30.2,
-    "s5": 8.318,
-    "s7": 39.811,
-    "s8": 11.482
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s4": {
+     "smallest_size": 30.2,
+     "unseen_faults": 14
+    },
+    "s5": {
+     "smallest_size": 8.318,
+     "unseen_faults": 138
+    },
+    "s7": {
+     "smallest_size": 39.811,
+     "unseen_faults": 20
+    },
+    "s8": {
+     "smallest_size": 11.482,
+     "unseen_faults": 113
+    }
    },
    "spoiling_faults": 815,
    "crashed": 0,
@@ -251,6 +305,7 @@
     "plain": 0,
     "spelled": 0,
     "sheet-question2": 0,
+    "sheet-question1": 0,
     "sheet-plain": 0
    },
    "markers": {
@@ -264,6 +319,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 2,
       "as_it_is": 0.3496932515337423,
@@ -282,6 +338,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 1,
       "as_it_is": 0.3496932515337423,
@@ -298,6 +355,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 0,
       "as_it_is": 0.3496932515337423,
@@ -323,6 +381,7 @@
      "false_alarm": 4,
      "right": 0,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 8,
       "as_it_is": 0.3496932515337423,
@@ -344,6 +403,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 4,
       "as_it_is": 0.3496932515337423,
@@ -365,6 +425,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 4,
       "as_it_is": 0.3496932515337423,
@@ -386,6 +447,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 4,
       "as_it_is": 0.3496932515337423,
@@ -407,6 +469,7 @@
      "false_alarm": 0,
      "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 4,
       "as_it_is": 0.3496932515337423,
@@ -418,41 +481,63 @@
     },
     "sheet-question2": {
      "marked": [
-      "s1",
       "s4",
+      "s5",
       "s8"
      ],
-     "catch": 2,
-     "miss": 2,
-     "false_alarm": 1,
-     "right": 3,
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 4,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
       "checks": 3,
       "as_it_is": 0.3496932515337423,
-      "marked": 0.19386503067484662,
+      "marked": 0.024539877300613498,
       "random": 0.21855828220858897,
       "best": 0.01717791411042945
      },
      "better_than_random": true
     },
-    "sheet-plain": {
+    "sheet-question1": {
      "marked": [
       "s1",
       "s4",
+      "s5",
       "s8"
      ],
-     "catch": 2,
-     "miss": 2,
+     "catch": 3,
+     "miss": 1,
      "false_alarm": 1,
      "right": 3,
      "later_caught": 0,
+     "thin_caught": 0,
      "unseen": {
-      "checks": 3,
+      "checks": 4,
       "as_it_is": 0.3496932515337423,
-      "marked": 0.19386503067484662,
-      "random": 0.21855828220858897,
-      "best": 0.01717791411042945
+      "marked": 0.024539877300613498,
+      "random": 0.17484662576687118,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s5"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.18036809815950922,
+      "random": 0.30598159509202455,
+      "best": 0.18036809815950922
      },
      "better_than_random": true
     }
@@ -465,6 +550,9 @@
   "false_alarm": 1,
   "right": 10,
   "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 2,
   "steps": 17,
   "rigs": 2,
@@ -483,6 +571,9 @@
   "false_alarm": 0,
   "right": 11,
   "later_caught": 0,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 0,
   "steps": 17,
   "rigs": 2,
@@ -501,6 +592,9 @@
   "false_alarm": 0,
   "right": 11,
   "later_caught": 0,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 0,
   "steps": 17,
   "rigs": 2,
@@ -519,6 +613,9 @@
   "false_alarm": 0,
   "right": 11,
   "later_caught": 0,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 0,
   "steps": 17,
   "rigs": 2,
@@ -534,36 +631,63 @@
  "sheet-question2": {
   "catch": 4,
   "miss": 2,
-  "false_alarm": 4,
-  "right": 7,
+  "false_alarm": 3,
+  "right": 8,
   "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
+  "wrong": 5,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.014160297818548715,
+   "random": 0.1134799392559433,
+   "best": 0.008588957055214725
+  },
+  "later": 0
+ },
+ "sheet-question1": {
+  "catch": 4,
+  "miss": 2,
+  "false_alarm": 3,
+  "right": 8,
+  "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
+  "wrong": 5,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.014160297818548715,
+   "random": 0.09246427066541417,
+   "best": 0.0
+  },
+  "later": 0
+ },
+ "sheet-plain": {
+  "catch": 2,
+  "miss": 4,
+  "false_alarm": 2,
+  "right": 9,
+  "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 6,
   "steps": 17,
   "rigs": 2,
   "rigs_better_than_random": 2,
   "mean_unseen": {
    "as_it_is": 0.182408062439839,
-   "marked": 0.09693251533742331,
-   "random": 0.11263977962561354,
-   "best": 0.008588957055214725
-  },
-  "later": 0
- },
- "sheet-plain": {
-  "catch": 4,
-  "miss": 2,
-  "false_alarm": 1,
-  "right": 10,
-  "later_caught": 0,
-  "wrong": 3,
-  "steps": 17,
-  "rigs": 2,
-  "rigs_better_than_random": 2,
-  "mean_unseen": {
-   "as_it_is": 0.182408062439839,
-   "marked": 0.09693251533742331,
-   "random": 0.11516025851660283,
-   "best": 0.008588957055214725
+   "marked": 0.09207440824799658,
+   "random": 0.15803175532799085,
+   "best": 0.09018404907975461
   },
   "later": 0
  },
@@ -573,6 +697,9 @@
   "false_alarm": 1,
   "right": 10,
   "later_caught": 0,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 3,
   "steps": 17,
   "rigs": 2,
@@ -591,6 +718,9 @@
   "false_alarm": 1,
   "right": 10,
   "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 5,
   "steps": 17,
   "rigs": 2,
@@ -609,6 +739,9 @@
   "false_alarm": 0,
   "right": 11,
   "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 6,
   "steps": 17,
   "rigs": 2,
@@ -627,6 +760,9 @@
   "false_alarm": 11,
   "right": 0,
   "later_caught": 0,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 1,
   "wrong": 11,
   "steps": 17,
   "rigs": 2,
@@ -647,10 +783,17 @@
   "says": "not answered: the other arm is right on 95% of steps, so there is no room"
  },
  "question_against_plain_on_sheet": {
-  "rigs_where_fewer_wrong": 0,
+  "rigs_where_fewer_wrong": 1,
   "rigs_where_more_wrong": 1,
-  "wrong": 6,
-  "wrong_other": 3,
+  "wrong": 5,
+  "wrong_other": 6,
+  "says": "no difference shown"
+ },
+ "second_half_on_sheet": {
+  "rigs_where_fewer_wrong": 1,
+  "rigs_where_more_wrong": 1,
+  "wrong": 5,
+  "wrong_other": 5,
   "says": "no difference shown"
  },
  "second_half_on_later_only_steps": {

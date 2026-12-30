@@ -1,0 +1,6 @@
+s1 | WATCHED | The absorbance reading at s3 independently measures the dilution, so a wrong stock volume that moves it outside 0.8 to 1.2 stops the run.
+s2 | WATCHED | The s3 absorbance looks at the diluted liquid itself, so a dilution error that moves it out of range stops the run.
+s3 | WATCHED | The spectrophotometer measures the liquid independently of the pipetting, and a misreading alone would not change the sample or erase a real effect, though nothing here checks the instrument's zero.
+s4 | BLIND | No reading confirms that the dilution reached the well, and a failed transfer would leave a clear culture that looks the same as no effect.
+s5 | BLIND | The display shares its sensor's offset and so only reports on itself, while the later look by eye cannot tell a temperature failure from no effect.
+s6 | BLIND | The result rests on a single look by eye whose number is only saved, so a missed or misjudged cloudiness would read as no effect with nothing to contradict it.

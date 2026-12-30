@@ -1,9 +1,9 @@
-s1 | WATCHED | A density error large enough to matter should push the control count outside 30 to 300 at s8, although that check is indirect and depends on the planned dilution being used.
-s2 | BLIND | The strip tests only the working solution and there is no known-kill check, so if the disinfectant never reaches the treated aliquot or is neutralised too early, the arm behaves like buffer while every reading passes.
-s3 | BLIND | Carryover on a reused tip or a skipped dilution in the treated arm can raise its count and hide the kill, while each tube that is checked still shows an acceptable level.
-s4 | BLIND | The volume reading cannot show that a treated plate was spread from the wrong tube or a less diluted one than its label says.
-s5 | WATCHED | A serious temperature fault would be caught by the incubator limit or show as poor growth on the control plate, which shares the incubator, at s8.
-s6 | WATCHED | Incubation time and contamination are both checked, and too little growth to count would also put the control plate out of range at s8.
-s7 | WATCHED | The reference dot plate, blank plate and background level test for miscounting, false counts and poor imaging before any sample is read.
-s8 | WATCHED | The control count must fall between 30 and 300, so a grossly low or high control result that could distort the comparison stops the run.
-s9 | BLIND | Background and plate diameter do not show whether bubbles or debris were counted as colonies, or the wrong image or dilution factor was used, any of which can erase the calculated reduction.
+s1 | WATCHED | Culture and viability errors carry into both arms alike, so they largely cancel in the reduction, and a gross shortfall or excess puts the control count outside 30 to 300.
+s2 | WATCHED | A weak dose or short contact that would lose the kill shows on the test strip or timer, while incomplete neutralisation only makes the kill look larger.
+s3 | WATCHED | A shared pipette bias largely cancels between arms, and volume errors large enough to erase a kill would show in the tube level or the control count.
+s4 | WATCHED | Plating volume and agar faults act on both arms or show in the control count, and contamination heavy enough to mask a kill should appear on the uninoculated plate.
+s5 | WATCHED | A wrong temperature shows on the incubator display or the logged glass thermometer, and it acts on the plates of both arms.
+s6 | WATCHED | Short incubation or small colonies are checked by the plate log and control count, and they would not plausibly raise the treated result relative to the control.
+s7 | BLIND | Specks that settle on the stage after the blank and control images can be counted as treated colonies and cancel a modest kill without changing any later reading.
+s8 | BLIND | Seeing only part of the control plate can lower its count enough to hide a modest kill while the count still stays within 30 to 300.
+s9 | BLIND | Bubbles counted as colonies on the treated plate can cancel a modest kill, and neither the grey level nor the plate diameter would reveal them.

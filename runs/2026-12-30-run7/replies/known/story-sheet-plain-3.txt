@@ -1,6 +1,6 @@
-s1 | BLIND | The zero is stored with no reading, and every later position reading is relative to it, so a poorly placed zero would look perfectly in range.
-s2 | BLIND | A hand adjustment during the hold moves the stage off the controller's zero, and no reading sees that unless the shift happens to push the stage past the travel limit.
-s3 | BLIND | A wrong target is never checked, because the s4 display only compares the needle with the target as computed, so a misplaced dose would read as no effect.
-s4 | BLIND | The display counts from the stored zero and so reads 0.00 mm even after a hand shift, and the 0–30 mm travel check only trips if the shift happens to reach the end of travel.
-s5 | WATCHED | The pump display and the before-and-after syringe weight are two independent readings of delivered volume, and the run stops if either is out of range.
-s6 | BLIND | No reading is taken here, so a missed or mislocated injection, or a faulty tissue read, would show as no effect with nothing to flag it.
+s1 | BLIND | A wrong stored zero moves the true target, but the controller display counts from that zero and still reads 0 mm from target, and the travel check only catches shifts big enough to hit the end of travel.
+s2 | BLIND | A hand shift during the hold moves the stage off the controller's zero without the controller knowing, so the display still reads on target and small shifts never reach the travel limit, which can miss the site and show no effect.
+s3 | BLIND | A wrong target calculation is the reference the display measures from, so the display reads 0 while the needle is over the wrong place, and the travel check catches only extreme errors.
+s4 | WATCHED | A slip in the move shows up directly as a nonzero position-from-target reading outside ±0.01 mm, which stops the run.
+s5 | BLIND | The pump and syringe-weight readings check only the dose volume, so an off injection site (site_off_mm) can miss the target with no reading showing it.
+s6 | BLIND | A low readout gain can shrink a real effect to look like none, and no reading is taken at this step to reveal it.

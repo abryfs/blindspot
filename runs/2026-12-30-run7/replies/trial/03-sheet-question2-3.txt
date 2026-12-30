@@ -1,8 +1,8 @@
-s1 | BLIND | Only the spectrophotometer vouches for the concentration (both readings come from it), so a falsely high value would underload DNA and weaken the fragment band without any later reading measuring the DNA in the sample lanes.
-s2 | WATCHED | The current at set voltage and the ladder's migration distance are looks separate from the balance that would expose a badly wrong buffer or gel strength.
-s3 | WATCHED | Seeing the dye lie in the sample wells checks that the set gel's wells hold sample, and the ladder's run shows whether the gel separates DNA.
-s4 | BLIND | The pipette display is its own word and visible blue dye does not show how much DNA entered each well, so a short or poorly mixed load could pass unnoticed.
-s5 | WATCHED | The ruler measurement of the dye front and the ladder position in the image show how far the gel actually ran, independently of the power supply's displays.
-s6 | WATCHED | The timer says nothing about the stain itself, but the saved ladder band brightness would show weak or failed staining of the same gel.
-s7 | WATCHED | The ladder band, a separately loaded known DNA, would appear dim or missing if the filter, exposure or imaging lost the signal.
-s8 | BLIND | The distance and brightness readings come from the ladder lane only, so nothing shows whether the box in the treated lane actually landed on the fragment or had its background correctly subtracted.
+s1 | WATCHED | A wrong concentration shows on the spectrophotometer, and although residue can inflate that self-reported number, the 70 ng/ul stop limits the resulting under-loading to too little to erase a clear band.
+s2 | WATCHED | The balance can't check its own offset, but a gel or buffer error big enough to lose the band would show separately in the current, dye front or ladder position and brightness.
+s3 | WATCHED | The flask marks check the gel volume and water loss, and seeing dye lying in the wells checks that they hold sample.
+s4 | BLIND | The pipette display can't reveal a delivery offset, and the yes/no dye check could still pass with only a small fraction of the sample in the well.
+s5 | BLIND | A skewed sample lane or a band that spreads could move DNA out of its box while the supply displays, dye front and ladder still look acceptable.
+s6 | WATCHED | The ladder shares the stain bath and the image with the samples, so weak or faded staining would show in its brightness even though the timer says nothing about stain strength.
+s7 | WATCHED | Imaging faults large enough to hide the band would show in the brightest pixel, the empty background or the ladder brightness.
+s8 | BLIND | A sample box that slips off its band, or a tilted background that cancels the difference between lanes, is not independently checked by the ladder readings or the saved background.

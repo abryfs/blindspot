@@ -1,6 +1,6 @@
-s1 | BLIND | The only reading is the oven's own display, which shares the sensor's offset, and nothing looks at the temperature again before the result is read.
-s2 | BLIND | The separate thermometer confirms the bath when it is set, but nothing shows that the bath stayed in range afterwards until the result was read.
-s3 | BLIND | The balance display shares the balance's offset and there is no test weight, so a wrong mass could still read as in range.
-s4 | BLIND | No reading is taken, so a wrong or swapped label would go unnoticed because correct labelling is simply assumed.
-s5 | WATCHED | A separate timer measures the reaction time itself and stops the run if it is out of range, and an elapsed duration cannot drift afterwards.
-s6 | WATCHED | A reference standard of known value is checked on the reader when the result is read, so a reader that had lost its response would show.
+s1 | BLIND | The oven is controlled and displayed through the same sensor offset, so the display can read in range while the true temperature is wrong.
+s2 | WATCHED | The separate thermometer does not share the bath sensor's offset, so it could disagree with the display if the bath temperature were off beyond its accepted range.
+s3 | BLIND | The balance display carries the same offset as the weighing and there is no test weight, so a wrong mass can read as correct.
+s4 | BLIND | No reading checks the label, so its correctness is simply assumed.
+s5 | WATCHED | A separate timer measures the reaction time and stops the run if it is out of range.
+s6 | WATCHED | The reference standard is a known value read on the reader as the product is read, so a gain shift present at the result reading would show.

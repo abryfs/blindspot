@@ -1,6 +1,6 @@
-s1 | WATCHED | A wrong pipetted volume of stock would shift the absorbance at s3, which stops the run if it is out of range.
-s2 | WATCHED | A wrong dilution shows directly in the s3 absorbance, which stops the run if it is out of range.
-s3 | WATCHED | Reading the absorbance does not itself change a correctly made dilution, and a false out-of-range value would visibly stop the run rather than pass as no effect.
-s4 | BLIND | A failed or short transfer happens after the absorbance check and would leave a clear culture that looks just like no effect.
-s5 | BLIND | The display shares the sensor's offset, so it can read in range while the wrong temperature stops growth, and the final look cannot tell that from no effect.
-s6 | BLIND | This by-eye look is the result itself, so a cloudy culture misjudged as clear is only saved and nothing else would reveal it.
+s1 | WATCHED | An error in pipette gain or volume changes the dilution's absorbance at s3, which stops the run if it leaves 0.8 to 1.2.
+s2 | WATCHED | A wrong concentration shows directly in the s3 absorbance of that same dilution.
+s3 | WATCHED | A spectrophotometer gain error changes only the recorded absorbance, not the material carried forward, so it cannot erase a real effect.
+s4 | WATCHED | A transfer bad enough to lose the effect would leave too little in the well, which the by-eye cloudiness check at s6 would show as below range.
+s5 | WATCHED | The display can share the sensor's offset and look normal, but a temperature or growth failure that removes the effect shows in the culture's cloudiness by eye.
+s6 | BLIND | Reader gain can drop at any time before the result is read and flatten a real effect, while the by-eye look does not use the reader and so would still pass.

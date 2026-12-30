@@ -1,6 +1,6 @@
 # Seventh run: the question with its missing half, on rigs that are running code
 
-**Status: mended after three reviews. Waiting for a fourth reviewer to check the mends. Nothing counted has been made or run.**
+**Status: mended after four reviews. Waiting for a last check of the latest mends. Nothing counted has been made or run.**
 
 ## The question
 
@@ -16,7 +16,7 @@ The idea: ask of every step **"how do you know that happened, and how do you kno
 
 Three things are asked of it, in this order of how much they would teach.
 
-1. **On a protocol sheet, does the question do better than asking plainly?** A sheet says what is done at each step and which readings are taken. It does not say how any reading gets its number. This is what a lab has, and it is where the question has room to help.
+1. **On a protocol sheet, does the question do better than asking plainly?** A sheet says what is done at each step, what can be off there, and which readings are taken. It does not say how any reading gets its number. This is close to what a lab has, and it is where the question has room to help.
 2. **How much is lost between knowing the mechanism and having only the sheet?**
 3. **With the whole mechanism on the page as code, does the question find the blind steps at all?** This is the floor. The trial says a model reading the code is already near the ceiling, with or without the question, so a pass here is expected and by itself shows only that the setup works.
 
@@ -48,7 +48,7 @@ The engine reproduces answers worked out by hand on five hand-made rigs (`tools/
 Two views of the same rig:
 
 - **Code:** the rig's program with comments removed.
-- **Sheet:** the steps and the readings taken at each, with their accepted ranges, cut from the same program by code. No model writes it.
+- **Sheet:** the steps, what can be off at each (and which of those can still change later), and the readings taken at each with their accepted ranges. It is cut from the same program by code. No model writes it. It does not say how a reading gets its number or what the result depends on.
 
 Every prompt says how to read the view and gives the same plain goal: *a step is BLIND if it could go wrong so that a real effect reads as no effect and nothing in the run would show it.* The arms differ in one paragraph on how to decide.
 
@@ -59,6 +59,7 @@ Every prompt says how to read the view and gives the same plain goal: *a step is
 | `plain` | code | Nothing |
 | `spelled` | code | The machine's exact definition, as a ceiling |
 | `sheet-question2` | sheet | The question with both halves |
+| `sheet-question1` | sheet | The question without the second half |
 | `sheet-plain` | sheet | Nothing |
 
 Each rig goes to each arm three times. A step is marked when two of three replies say BLIND. Replies and reasons are pushed before scoring.
@@ -81,17 +82,19 @@ On 15 counted rigs, for `question2` reading the code. All three must hold. One l
 - **B.** Over all rigs it catches at least two thirds of the blind steps.
 - **C.** Over all rigs it marks at most a third of the steps that are really watched.
 
-A fail stays a fail. If `plain` also passes this rule, the result reads: **the written-out rig does the work, not the question.**
+A fail stays a fail. If the spares run out before 15 rigs are kept, the rule is not read: that is neither a pass nor a fail. If `plain` also passes this rule, the result reads: **the written-out rig does the work, not the question.**
 
 ## Said beforehand
 
 These are the parts worth learning. Each has an answer fixed in advance.
 
-- **The question against plain asking, on the sheet.** The question adds something if `sheet-question2` gets fewer steps wrong than `sheet-plain` in at least 6 more rigs than the reverse. Otherwise: no difference shown. Its false alarms are reported beside this, because in the trial the question doubted more steps on the sheet than plain asking did.
+- **The question against plain asking, on the sheet.** The question adds something if `sheet-question2` gets fewer steps wrong than `sheet-plain` in at least 6 more rigs than the reverse. It does worse if the reverse holds by the same margin. Otherwise: no difference shown. By luck alone either wording comes up at most about 1 time in 20. The bar is coarse: if the question removed a quarter of plain asking's errors it would usually still read "no difference shown". So the step counts, catches and false alarms are given beside the wording.
 - **The same on the code.** If `plain` is right on 95% of steps, this is "not answered: no room".
-- **Sheet against code.** Catches and false alarms for `sheet-question2` and `question2` side by side. The gap is what knowing the mechanism is worth.
-- **The second half.** `question2` against `question1` on steps blind only through a later change. With fewer than 10 such steps, or with `question1` catching all of them: not answered.
+- **Sheet against code.** Catches and false alarms for `sheet-question2` and `question2` side by side. The gap is what knowing how each reading gets its number is worth.
+- **The second half.** On the sheet, `sheet-question2` against `sheet-question1` by the same 6-rig bar. On the code, `question2` against `question1` on steps blind only through a later change: with fewer than 10 such steps, or with `question1` catching all of them, not answered; otherwise the second half catches more only if it catches at least 3 more.
 - **The rivals.** If `probe` gets fewer steps wrong than `question2`, then for a rig that exists as code, running it with faults beats asking.
+- **Thin blind steps.** Some steps are blind on only one or two faults out of a hundred. Counts are also given without blind steps that have fewer than 3 unseen faults. The rule does not change.
+- **By attempt.** Counts are also given for rigs kept on the first try only, since a rig sent back was told that its numbers are knocked off.
 
 ## The order
 
@@ -100,14 +103,17 @@ These are the parts worth learning. Each has an answer fixed in advance.
 3. Three review passes before any counted rig: a statistician on the rules, a software tester who rebuilt the engine, a bench scientist on the rigs. Done. What they found and what was changed is at the end of this file.
 4. A fourth reviewer checks the mends. Mend again if needed.
 5. This file is pushed as final. Only then: 5 warm-up rigs (a lab said to have covered everything) and 15 counted rigs, one per kind in `kinds.json`.
-6. A rig that breaks the form or fails with an error is sent back once with the reason. A rig is kept only if the machine finds at least one blind and one watched step; a rig that fails this is set aside without a word to the world-maker, and the next spare kind is used.
-7. Rigs pushed. Mapper asked. Replies pushed. Score run once.
-8. One more review, of the count only.
+6. A rig that breaks the form or fails with an error is sent back once with the reason. A rig is kept only if the machine finds at least one blind and one watched step; a rig that fails this is set aside without a word to the world-maker, and the next spare kind is used. There are 25 spare kinds. How many rigs were set aside, and why, is reported.
+7. The score is refused unless every counted rig has three replies in every arm.
+8. Rigs pushed. Mapper asked. Replies pushed. Score run once.
+9. One more review, of the count only.
 
 ## What is assumed
 
 - **On the code view, the rig's workings are fully on the page.** No lab has its rig written out like this. The sheet view is closer to what a lab has.
 - **On the sheet view, a reading's name may not say what it senses.** The mapper can then be marked wrong for something it could not know. That is the real situation, and it is why the sheet is not in the rule for the floor.
+- **The sheet lists what can be off at each step.** A lab's own sheet does not. Without the list the mapper was marked wrong for faults the rig has no number for, such as a swapped label.
+- **The results speak only of rigs with at least one blind and one watched step.**
 - **The rigs are a model's idea of a rig.** Nobody checked a number in them against a lab. The world-maker also decides which numbers can change later, which step owns each, and what a typical small error is.
 - **Blind here mostly means big faults.** In the trial nearly every unseen fault was 10 or more times the typical small error, and a large fault can send a number to a value no real rig could reach.
 - **One number is off at a time,** and every spoiling fault counts the same.
@@ -133,4 +139,29 @@ These are the parts worth learning. Each has an answer fixed in advance.
 | The rig shaped like the published run claimed how the travel limit sees a shift. | Its summary now says that part is assumed. |
 | Too few steps blind only through a later change to test the second half. | A floor of 10 such steps, below which it is "not answered". |
 
-The first trial and its replies are kept as `rigs/trial-first`, `replies/trial-first` and `replies/known-first`. The trial was repeated after the mends (`rigs/trial`, `replies/trial`, `replies/known`). On its 47 steps the four code arms got 46 or 47 right; `sheet-question2` got 34 right with 8 false alarms; `sheet-plain` got 38 right with 3.
+## What the fourth review found, and what was changed
+
+The fourth reviewer rebuilt the engine again from the words. It agreed fault for fault on all seven rigs in hand, and a grid of 1,201 sizes gave the same blind steps as the 103. The prompts differ only in the one paragraph. Markers that understand nothing (mark nothing, everything, one step, coin flips, `names`) passed the floor rule 0 times in 3,000 draws; `probe` passes it, which is why the floor shows only that the setup works.
+
+| Found | Changed |
+|---|---|
+| The run might not reach 15 rigs, and the code would then say "fail" for anyone. | 15 more spare kinds. Fewer than 15 rigs reads "not read". |
+| The sheet did not say what can go wrong or what can change later, so the question was marked wrong for asking about them. | The sheet lists what can be off at each step and what can still change later. |
+| If plain asking did better on the sheet, the code said "no difference shown". | The wording runs both ways. |
+| "The second half catches more" needed only one step. | A margin of 3, and a sheet arm without the second half. |
+| Fewer than three replies changed the vote without a word. An echoed line of the reply form counted as WATCHED. | The score is refused without three replies. Missing lines are printed. The echo is no longer read as an answer. |
+| This file said all four code arms got 46 or 47 of 47 on the trial. | Corrected below. |
+| Some blind steps rest on one or two faults. | Flagged, and counts given both ways. |
+| The time limit did not work inside the fault loop. A reading skipped on some runs counted as in range. A rig could still write to a shared value. | Each has a guard. |
+
+## The trials, uncounted
+
+The first trial is kept as `rigs/trial-first`, `replies/trial-first` and `replies/known-first`. It was repeated after the first mends on two new model-written rigs and the five hand-made rigs, 47 steps in all (`rigs/trial`, `replies/trial`, `replies/known`). On the code, `question2` got 45 right and the other three arms 47. The sheet arms were asked again after the sheet was mended; the earlier sheet replies are in `replies/sheet-first`.
+
+| On the sheet, 47 steps | Catch | Miss | False alarm | Right |
+|---|---|---|---|---|
+| The question, both halves | 20 | 2 | 5 | 20 |
+| The question, first half | 18 | 4 | 5 | 20 |
+| Asking plainly | 16 | 6 | 3 | 22 |
+
+This is seven rigs, five of them hand-made by people who knew the idea. It shows only that on the sheet there is room for the arms to differ.

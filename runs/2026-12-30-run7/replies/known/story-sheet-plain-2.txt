@@ -1,6 +1,6 @@
-s1 | BLIND | The zero is stored with no reading, so a tip that was not truly at bregma would shift every later position without anything showing it.
-s2 | BLIND | A hand adjustment during the hold moves the stage off the controller's zero with no reading taken, so nothing records the shift.
-s3 | BLIND | A wrong target calculation has no reading, and the s4 check only compares against that same target, so the error passes unnoticed.
-s4 | BLIND | The display counts from the stored zero and reads 0 at the target even after a hand shift, and a small shift stays well within the 0–30 mm travel check, so a misplaced needle passes both readings.
-s5 | WATCHED | The pump display and the syringe weight are two independent checks on the delivered dose, and either one stops the run if the dose is wrong.
-s6 | BLIND | No reading is taken, so a missed target or a poor tissue read looks the same as a true null effect.
+s1 | BLIND | A wrong stored zero shifts every later position while the controller display still reads 0 from target, and only a very large shift would trip the 30 mm travel check.
+s2 | BLIND | A hand shift during the hold moves the stage away from the controller's zero without the controller counting it, so the display stays in range and the injection lands off-target unnoticed.
+s3 | BLIND | A wrong target calculation is simply what the controller moves to, so the display reads 0 from target and no reading checks the coordinates.
+s4 | WATCHED | A move slip large enough to matter would show on the controller position display, which stops the run beyond ±0.01 mm.
+s5 | BLIND | The needle site offset has no reading that checks it, so the dose can land in the wrong place and a real effect read as none, even though dose errors are caught by the pump and syringe checks.
+s6 | BLIND | A low readout gain can shrink a real effect to nothing, and no reading is taken at this step to reveal it.

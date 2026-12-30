@@ -1,0 +1,6 @@
+s1 | WATCHED | The later absorbance reading is a separate measurement of the dilution, so a pipetting error large enough to push it outside 0.8 to 1.2 stops the run.
+s2 | WATCHED | The absorbance at s3 looks independently at the concentration the dilution produced and stops the run if it is outside the accepted range.
+s3 | WATCHED | A spectrophotometer gain error changes only the gate reading, not the sample or the final look, so by itself it cannot turn a real effect into no effect.
+s4 | BLIND | The absorbance is taken before the transfer, so too little material in the well would just look like a clear culture, with no separate check to tell the two apart.
+s5 | BLIND | The incubator display shares the sensor's offset, so it can read within range while the true temperature is wrong and suppresses growth.
+s6 | BLIND | The look by eye is the result itself, so a low reader gain can make a cloudy culture read as no effect with nothing separate to disagree.

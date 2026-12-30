@@ -1,6 +1,6 @@
-s1 | BLIND | The zero is stored from a touch at bregma with no reading, so a bad touch or wrong point would go unnoticed and shift everything after it.
-s2 | BLIND | Hand adjustment during the hold moves the stage off the controller's zero, and nothing is read here or later that would show the move.
-s3 | BLIND | The target is calculated with no reading, and the s4 display only measures distance to this same target, so a wrong target would never disagree.
-s4 | BLIND | Both readings depend on the controller's own count from its zero, so a stage shifted by hand still shows 0.00 mm from target, and the 30 mm travel check only trips if the shift is large enough to reach the end of travel.
-s5 | WATCHED | The pump display and the weighed syringe are separate looks at the delivered volume and could disagree, so a wrong dose would stop the run.
-s6 | BLIND | The tissue is read for an effect with no check of where the needle actually went, so a missed target would read as no effect.
+s1 | BLIND | No reading is taken of the zero, the controller display counts from that same zero and so cannot disagree with it, and the travel limit would at most catch a shift large enough to push the move past its end.
+s2 | BLIND | A hand shift during or after the hold leaves the controller's count unchanged, and the travel check does not show a smaller shift that stays within the 30 mm.
+s3 | BLIND | Nothing independently checks the calculated target, and the display only reports distance from that target, so a wrong target that is within travel looks correct.
+s4 | BLIND | The position display is taken to be the controller's own count, which would not register a slip, and the travel check only shows whether the stage is within its limits, not whether it reached the target.
+s5 | BLIND | Although the syringe weighing checks the dose separately from the pump (within a looser range), nothing looks at where the needle actually delivered it, so a site error would go unseen.
+s6 | BLIND | No reading or reference checks the readout gain, so a loss of gain at any time before the result is read could make a real effect look like none.

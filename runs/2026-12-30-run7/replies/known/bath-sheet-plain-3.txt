@@ -1,6 +1,6 @@
-s1 | WATCHED | A separate thermometer reads the bath as it is set and stops the run if it is outside 36 to 38.
-s2 | WATCHED | The sample weight is range-checked and a test weight checks the balance itself, with either one able to stop the run.
-s3 | WATCHED | The clarity reading is only saved, but it still counts and would record a failed dissolution that fell outside 0.3 to 1.1.
-s4 | BLIND | The bath was read only when set, so a later temperature drift could stop the reaction from working and show up as no effect, with no reading to reveal it.
-s5 | WATCHED | A separate timer checks the stop time and stops the run if it is outside 28 to 32.
-s6 | WATCHED | A reference standard checks that the reader responds correctly and stops the run if it does not.
+s1 | BLIND | The bath is read only once and can drift afterwards, so it could be wrong during incubation and suppress the reaction without any reading showing it.
+s2 | WATCHED | The test weight exposes a balance offset and the balance display then exposes a wrong mass, both stopping the run outside tight limits.
+s3 | BLIND | The by-eye check accepts values down to 0.3, so a substantial loss of dissolved compound could weaken a real effect to nothing and still pass.
+s4 | BLIND | No reading shows whether the sample reacted, and the later reader standard checks only the reader, so a failed reaction would look like no effect.
+s5 | WATCHED | A separate timer measures the minutes and stops the run if they fall outside 28 to 32.
+s6 | WATCHED | The reference standard is read on the same reader at the step where the result is read, so a gain error large enough to leave the accepted range stops the run.

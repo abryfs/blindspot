@@ -1,6 +1,6 @@
-s1 | WATCHED | The absorbance reading at s3 independently measures the dilution, so a wrong stock volume that moves it outside 0.8 to 1.2 stops the run.
-s2 | WATCHED | The s3 absorbance looks at the diluted liquid itself, so a dilution error that moves it out of range stops the run.
-s3 | WATCHED | The spectrophotometer measures the liquid independently of the pipetting, and a misreading alone would not change the sample or erase a real effect, though nothing here checks the instrument's zero.
-s4 | BLIND | No reading confirms that the dilution reached the well, and a failed transfer would leave a clear culture that looks the same as no effect.
-s5 | BLIND | The display shares its sensor's offset and so only reports on itself, while the later look by eye cannot tell a temperature failure from no effect.
-s6 | BLIND | The result rests on a single look by eye whose number is only saved, so a missed or misjudged cloudiness would read as no effect with nothing to contradict it.
+s1 | WATCHED | The later absorbance reading is a separate look at the dilution, so a pipetting error large enough to hide an effect would fall outside 0.8 to 1.2 and stop the run.
+s2 | WATCHED | The absorbance measures what the dilution actually produced, so a badly wrong concentration would stop the run at s3.
+s3 | WATCHED | A spectrometer gain error changes only this check and not the material carried forward, so on its own it cannot turn a real effect into no effect.
+s4 | WATCHED | A failed or short transfer would leave the culture less cloudy, and the later look by eye, separate from the transfer, would record a value below 0.45.
+s5 | WATCHED | The display shares the incubator sensor's offset, but poor incubation or growth would show in the separate look at the culture as a saved out-of-range value.
+s6 | BLIND | A reader gain that drifts low can make a cloudy culture read as clear, and the low value comes only from that same reader, with nothing separate to show whether the culture or the reading was at fault.

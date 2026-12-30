@@ -1,6 +1,6 @@
-s1 | BLIND | The oven's display shares the sensor's offset, so the oven could be at the wrong temperature while the display still reads within range.
-s2 | WATCHED | A separate thermometer reads the bath independently of the sensor's offset and stops the run if the temperature is outside its range.
-s3 | BLIND | The balance display shares the balance's offset and there is no test weight, so a wrong compound mass could look correct.
-s4 | BLIND | A wrong or swapped label could make a real effect read as none, and no reading is taken to reveal it.
-s5 | WATCHED | A separate timer measures the reaction time and stops the run if it is outside the accepted range.
-s6 | WATCHED | A reference standard on the reader checks the final reading and stops the run if the reader is out of range.
+s1 | BLIND | The oven's display shares the sensor offset (`oven_off_c`), so it can show an accepted temperature while the oven is actually wrong, and nothing else measures the oven.
+s2 | WATCHED | The separate thermometer doesn't share `bath_off_c` and would show a bath error outside the lab's accepted 35 to 39 C, while the display covers ordinary `bath_c` departures.
+s3 | BLIND | The balance display shares `bal_off_mg` and there is no test weight, so the wrong mass can be weighed while the display reads within range.
+s4 | BLIND | No reading checks the label, so a wrong one (such as swapped samples) could hide a real effect without any sign.
+s5 | WATCHED | The separate timer measures the minutes independently and stops the run if they fall outside 28 to 32.
+s6 | WATCHED | The reference standard is read on the same reader in the step where the result is taken, so a gain error would show, assuming the standard and product are read together.

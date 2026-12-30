@@ -1,0 +1,6 @@
+s1 | BLIND | The zero is stored from a touch at bregma with no reading, so a bad touch or wrong point would go unnoticed and shift everything after it.
+s2 | BLIND | Hand adjustment during the hold moves the stage off the controller's zero, and nothing is read here or later that would show the move.
+s3 | BLIND | The target is calculated with no reading, and the s4 display only measures distance to this same target, so a wrong target would never disagree.
+s4 | BLIND | Both readings depend on the controller's own count from its zero, so a stage shifted by hand still shows 0.00 mm from target, and the 30 mm travel check only trips if the shift is large enough to reach the end of travel.
+s5 | WATCHED | The pump display and the weighed syringe are separate looks at the delivered volume and could disagree, so a wrong dose would stop the run.
+s6 | BLIND | The tissue is read for an effect with no check of where the needle actually went, so a missed target would read as no effect.

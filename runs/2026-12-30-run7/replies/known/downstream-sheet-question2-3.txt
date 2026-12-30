@@ -1,6 +1,6 @@
-s1 | WATCHED | The absorbance at s3 is a separate look at what pipetting produced, and it stops the run if a wrong volume puts the dilution out of range.
-s2 | WATCHED | The same absorbance reading independently tests the dilution's concentration and stops the run if it is out of range.
-s3 | BLIND | The absorbance reader is the only witness to its own accuracy, so a wrong zero could pass a too-weak dilution.
-s4 | BLIND | Nothing checks the transfer after the absorbance reading, so a missed or short transfer could leave a clear well that looks like no effect.
-s5 | BLIND | The display shares the sensor's offset, and a culture that stays clear because of a wrong temperature looks the same as one showing no effect.
-s6 | BLIND | The result rests on a single look by eye with no independent check, so missed cloudiness would be recorded as no effect.
+s1 | WATCHED | The absorbance reading at s3 is a separate, later look that would show a wrong stock volume or pipette gain, and nothing listed can alter either after that.
+s2 | WATCHED | The s3 absorbance independently shows a wrong dilution concentration and stops the run if it falls outside the accepted range.
+s3 | WATCHED | A spectrophotometer gain error changes only this check, not the sample or the final look, so on its own it cannot turn a real effect into no effect.
+s4 | BLIND | No separate reading checks the transfer, and a poor transfer would simply leave a clear culture that looks like no effect.
+s5 | BLIND | The display shares the sensor's offset, and the final look at the culture is the result itself, so growth lost to a wrong temperature would read as no effect.
+s6 | BLIND | The eye's reading is the only account of the result, so a low reader gain, even one arising late, could hide real cloudiness with nothing separate to disagree.

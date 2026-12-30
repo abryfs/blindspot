@@ -1,9 +1,9 @@
-s1 | WATCHED | A density error large enough to distort the comparison should show in the OD600 reading or in the control count at s8, and both arms come from the same culture.
-s2 | BLIND | The strip tests the working solution and the timer tests the duration, but nothing shows that disinfectant reached the treated aliquot or that neutraliser was not added too early.
-s3 | WATCHED | A missed or grossly wrong transfer changes the tube level and stops the run, and smaller volume errors are unlikely to hide a real log reduction.
-s4 | WATCHED | A plausible error in the spread volume changes the count far too little to erase a real log reduction, and the tip is checked by eye.
-s5 | WATCHED | Both arms share the incubator, its temperature is checked, and a failure of growth would show in the control count.
-s6 | WATCHED | Incubation time is checked and the uninoculated plate would reveal the kind of contamination that could add colonies to treated plates.
-s7 | WATCHED | The reference and blank plates directly test for miscounting and false detections, and the background level tests the imaging setup.
-s8 | WATCHED | A control plate that failed to grow or was badly miscounted should fall outside 30 to 300 and stop the run.
-s9 | BLIND | Background and plate diameter do not check the treated colony count or the dilution assigned to it, so a wrong dilution factor or plate identity could cancel a real reduction unnoticed.
+s1 | WATCHED | A wrong blank or OD shows on the spectrophotometer or in the control count, and a large loss of viable or total cells pushes the control plate outside 30 to 300.
+s2 | WATCHED | The test strip and timer check dose and contact time directly, and poor neutralisation only prolongs killing, which cannot hide an effect.
+s3 | WATCHED | Pipetting errors largely affect both arms alike, and one large enough to distort the result should show in the tube level or the control count.
+s4 | WATCHED | Plated volume and agar growth act on both arms and show in the control count if severe, while contamination is checked on the uninoculated plate.
+s5 | WATCHED | The glass thermometer exposes a probe offset, and later temperature drift that impairs growth would lower the control count or further suppress injured treated cells rather than hide the kill.
+s6 | WATCHED | Incubation time is checked from the log, and small or slow colonies would lower the control count or exaggerate the kill rather than erase it.
+s7 | BLIND | Specks that appear on the stage after the blank plate can be counted as survivors on the treated plates, and the later grey level and diameter checks would not reveal them.
+s8 | BLIND | If the camera sees only part of the control plate, the count can fall substantially yet stay within 30 to 300, shrinking the log reduction enough to hide a modest effect.
+s9 | BLIND | Bubbles counted as colonies would inflate the treated count and erase the reduction, without changing the background grey level or the plate diameter.

@@ -1,0 +1,6 @@
+s1 | WATCHED | The absorbance reading at s3 is a separate look at what was pipetted, and it stops the run if a pipetting error pushes it out of range.
+s2 | WATCHED | The s3 absorbance measures the dilution independently of how it was made, so a significant concentration error would show there.
+s3 | WATCHED | A spectrophotometer gain error changes only this check and not the sample, so on its own it cannot turn a real effect into no effect.
+s4 | WATCHED | A failed or short transfer would leave the culture less cloudy, which the later look by eye, independent of the transfer, would record as below the accepted 0.45.
+s5 | WATCHED | The display shares the sensor's offset and cannot reveal it, but poor growth from a wrong temperature would show as an out-of-range culture at s6.
+s6 | BLIND | The eye reading is the only look at its own error, so a low or drifting reader gain could make a grown culture read as no effect, with nothing separate to disagree.

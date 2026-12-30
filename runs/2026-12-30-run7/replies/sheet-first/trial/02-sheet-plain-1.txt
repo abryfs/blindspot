@@ -1,0 +1,9 @@
+s1 | WATCHED | A density error large enough to matter should push the control count outside 30 to 300 at s8, although that check is indirect and depends on the planned dilution being used.
+s2 | BLIND | The strip tests only the working solution and there is no known-kill check, so if the disinfectant never reaches the treated aliquot or is neutralised too early, the arm behaves like buffer while every reading passes.
+s3 | BLIND | Carryover on a reused tip or a skipped dilution in the treated arm can raise its count and hide the kill, while each tube that is checked still shows an acceptable level.
+s4 | BLIND | The volume reading cannot show that a treated plate was spread from the wrong tube or a less diluted one than its label says.
+s5 | WATCHED | A serious temperature fault would be caught by the incubator limit or show as poor growth on the control plate, which shares the incubator, at s8.
+s6 | WATCHED | Incubation time and contamination are both checked, and too little growth to count would also put the control plate out of range at s8.
+s7 | WATCHED | The reference dot plate, blank plate and background level test for miscounting, false counts and poor imaging before any sample is read.
+s8 | WATCHED | The control count must fall between 30 and 300, so a grossly low or high control result that could distort the comparison stops the run.
+s9 | BLIND | Background and plate diameter do not show whether bubbles or debris were counted as colonies, or the wrong image or dilution factor was used, any of which can erase the calculated reduction.

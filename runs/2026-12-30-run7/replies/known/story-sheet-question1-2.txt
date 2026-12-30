@@ -1,0 +1,6 @@
+s1 | BLIND | A wrong zero is invisible because the controller display counts from that same zero, and the travel limit would only catch a shift large enough to leave the 0–30 mm range.
+s2 | BLIND | A hand shift moves the stage away from the controller's zero without changing its count, so the display cannot show it and only a very large shift would trip the travel limit.
+s3 | BLIND | A wrong target calculation has no reading, and the later checks measure against that same wrong target.
+s4 | BLIND | The display reports the controller's own count from the same zero, so a slip or earlier offset is not independently checked, and the travel limit only catches extreme cases.
+s5 | BLIND | The dose is checked by two separate looks (pump display and syringe weighing), but a wrong needle site (site_off_mm) has no reading at all.
+s6 | BLIND | The readout gain can be off with no reading taken, so a real effect could be scaled down to look like none.

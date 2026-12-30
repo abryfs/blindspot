@@ -18,7 +18,8 @@ from blindspot import coderig as cr  # noqa: E402
 MODEL, REPLIES = "sonnet", 3
 # view, name of the arm, the paragraph on how to decide
 ARMS = (("code", "question2", "question2"), ("code", "question1", "question1"), ("code", "plain", "plain"),
-        ("code", "spelled", "spelled"), ("sheet", "sheet-question2", "question2"), ("sheet", "sheet-plain", "plain"))
+        ("code", "spelled", "spelled"), ("sheet", "sheet-question2", "question2"), ("sheet", "sheet-question1", "question1"),
+        ("sheet", "sheet-plain", "plain"))
 mode, group, work = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]) / "map"
 work.mkdir(parents=True, exist_ok=True)
 folder = RUN / "known" if group == "known" else RUN / "rigs" / group

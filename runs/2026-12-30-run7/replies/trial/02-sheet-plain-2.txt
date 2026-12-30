@@ -1,9 +1,9 @@
-s1 | WATCHED | A wrong blank or density adjustment that mattered would push the control plate count outside 30 to 300 at s8, and smaller errors affect both arms alike.
-s2 | WATCHED | A weak working solution or a short exposure, the main ways to lose the kill, would be caught by the test strip or the timer.
-s3 | WATCHED | A missed transfer or diluent volume large enough to matter would move the tube level outside 9.5 to 10.5 ml.
-s4 | WATCHED | The tip check catches gross volume errors, and the small differences it allows cannot hide a log-scale reduction.
-s5 | WATCHED | A temperature fault would show on the display, the saved thermometer reading or the control plate's growth.
-s6 | WATCHED | Incubation time is checked against the plate log, and contamination that could add colonies is checked on the uninoculated plate.
-s7 | WATCHED | The reference dot plate, blank plate and background level test for counting, false-positive and exposure faults before any sample is read.
-s8 | WATCHED | A badly low or high control count, which would distort the reduction, falls outside 30 to 300 and stops the run.
-s9 | BLIND | If the software counted debris or bubbles as colonies, reloaded the control image or applied the wrong dilution factor, the reduction could read near zero while background level and plate diameter still passed.
+s1 | WATCHED | Both arms come from the same culture, so a density or viability error largely cancels in the ratio, and a gross one should push the control count outside 30–300.
+s2 | WATCHED | The test strip catches a badly wrong dose and the timer a wrong contact time, while failed neutralisation adds killing and so cannot hide an effect.
+s3 | WATCHED | A shared pipetting bias partly cancels between arms, and the tube level limits volume errors to ones too small to erase a large reduction.
+s4 | WATCHED | Plated volume and agar quality act on both arms, poor growth drops the control below range, and contamination shows on the uninoculated plate.
+s5 | WATCHED | Both arms share the incubator, the glass thermometer records a false probe reading, and a temperature that badly stops growth fails the control count.
+s6 | WATCHED | The plate log catches a short incubation, and colonies too small to count would lower the control count until it fails its range.
+s7 | BLIND | Specks that land on the stage after the blank plate has passed can be counted as colonies on the treated plates, hiding the kill without changing the background grey or plate diameter.
+s8 | WATCHED | Seeing too little of the control plate lowers its count, and a loss large enough to erase a large reduction would take it below 30 and stop the run.
+s9 | BLIND | Bubbles counted as colonies can raise the treated count towards the control's, and neither the background grey nor the plate diameter would reveal them.

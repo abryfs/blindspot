@@ -50,10 +50,14 @@ def verdict(source):
             return "It does not fit the form:\n" + "\n".join("- " + b for b in bad)
         b = cr.breaks(ns)
         blind = cr.blind_steps(ns, b["rows"])[0]
+    except TimeoutError:
+        return "It cannot be used: it runs for too long. Keep every act and check to plain arithmetic with no long loops."
     except Exception as e:
         return f"It cannot be used: {type(e).__name__}: {e}"
     finally:
         signal.alarm(0)
+    if b["looks_changed"]:
+        return "When one number in w is off, some readings are taken on some runs and not on others. Every reading must be taken on every run."
     if b["crashed"]:
         return "When one number in w is off by 1 to 100 times its TYPICAL, up or down, the code sometimes fails with an error. Make it run for any value: guard divisions, roots and logarithms."
     if not b["rows"]:
