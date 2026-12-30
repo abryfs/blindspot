@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blind spots: one question, six tests</title>
+<title>Blind spots: one question, seven tests</title>
 <style>
   :root { --ink:#1c1c1c; --soft:#5a5a5a; --line:#d9d9d9; --paper:#ffffff; --tint:#f4f4f2; --no:#f6dede; --yes:#dcecdc; --idea:#dde7f5; --bar:#3b6ea5; }
   * { box-sizing: border-box; }
@@ -37,7 +37,7 @@
 <main>
 
 <h1>Blind spots</h1>
-<p class="lead">One question from a job posting, one idea for answering it, and six tests of that idea. The idea has not passed a fair test yet. This page says what was tried and what was learned.</p>
+<p class="lead">One question from a job posting, one idea for answering it, and seven tests of that idea. The seventh was a fair test. The idea's question added nothing to asking plainly, and the test showed what does help. This page says what was tried and what was learned.</p>
 
 <h2>The question</h2>
 <p>Exin Therapeutics asks this in a job posting:</p>
@@ -51,7 +51,7 @@
 <p>There are three answers. Something separate looked. The thing itself said so. Nothing said so. A step where nothing separate looked is a <b>blind spot</b>. If the blind spots are known before the run, a flat result afterwards can be judged.</p>
 </div>
 
-<h2>Six tests</h2>
+<h2>Seven tests</h2>
 <div class="scroll">
 <table>
 <tr><th>Test</th><th>What it asked</th><th>What came out</th></tr>
@@ -60,16 +60,17 @@
 <tr><td>3. With or without the list</td><td>Does a model judge studies better with the list of blind spots?</td><td class="no">Did not pass. It doubted nearly everything either way.</td></tr>
 <tr><td>4. One separate look</td><td>Does one specific check against a public list tell a retracted study from a matched one?</td><td class="yes">Passed narrowly. But it is a lookup against known faults, which is not the question above.</td></tr>
 <tr><td>5. A second check on top</td><td>Does a second check add catches?</td><td class="plain">Not a test. It was counted on studies already seen.</td></tr>
-<tr><td><b>6. The question itself, on rigs in code</b></td><td>On 15 small rigs where a machine breaks every step to find which are really unwatched, does the question point to those steps?</td><td class="plain">Failed as run, but the test's own code was at fault. It settles nothing, and it showed where the question is weak.</td></tr>
+<tr><td>6. The question itself, on rigs in code</td><td>On 15 small rigs where a machine breaks every step to find which are really unwatched, does the question point to those steps?</td><td class="plain">Failed as run, but the test's own code was at fault. It settled nothing.</td></tr>
+<tr><td><b>7. The same, mended and reviewed first</b></td><td>On 15 rigs written as small running programs, does the question find the blind steps, and does it beat asking plainly?</td><td class="plain">The setup passed. The question did not beat asking plainly. Knowing how each reading gets its number is what helped.</td></tr>
 </table>
 </div>
-<p class="small">Tests 1 to 3 put the question to written methods from outside. Tests 4 and 5 drifted away from it. Test 6 goes back to the question itself.</p>
+<p class="small">Tests 1 to 3 put the question to written methods from outside. Tests 4 and 5 drifted away from it. Tests 6 and 7 go back to the question itself.</p>
 
-<h2>Test 6: how it works</h2>
+<h2>Test 7: how it works</h2>
 <div class="flow">
-  <div><b>1. World-maker</b>A model writes 15 lab rigs: steps and instruments. It never sees the question.</div>
-  <div><b>2. The machine</b>Plain code breaks every step in turn and records whether any instrument shows it. That is the sealed answer.</div>
-  <div><b>3. Mapper</b>A different model asks the question of every step. Its marks and reasons are saved first.</div>
+  <div><b>1. World-maker</b>A model writes 15 lab rigs, each as a small program that runs. It never sees the question.</div>
+  <div><b>2. The machine</b>Plain code runs each rig with one true number off, at every size and moment. A step is <b>blind</b> if some fault there turns a real effect into a flat result with every reading in range. That is the sealed answer.</div>
+  <div><b>3. Mapper</b>A different model marks each step blind or watched. It reads the rig as <b>code</b>, with the workings on the page, or as a <b>protocol sheet</b>, with the steps and readings only.</div>
   <div><b>4. Score</b>Plain code compares the two. No model judges.</div>
 </div>
 <p>What it has to tell apart:</p>
@@ -80,52 +81,44 @@
 <tr><td>A bad idea, and the run was fine</td><td>A flat result</td><td>Every check is clean. "The idea failed."</td></tr>
 </table>
 </div>
+<p>The mapper is asked in two ways. With the question: <b>"How do you know that happened, and how do you know it stayed that way?"</b> Or plainly, with no question at all.</p>
 
-<h2>Test 6: what came out</h2>
-<p>Take every break that spoils the result. With a good idea, each of those runs comes back flat. If no instrument shows the break, the good idea is written off. This is the share written off:</p>
+<h2>Test 7: with the process and without it</h2>
+<p>Take every fault that spoils the result. With a good idea, each of those runs comes back flat. If no reading shows the fault, the good idea is written off. This is the share written off, when the mapper reads the code:</p>
 <div class="bars">
-  <div class="row"><span>Rigs as they are</span><div class="track"><div class="fill" style="width:51.2%"></div></div><span class="n">51%</span></div>
-  <div class="row"><span>The same number of checks, placed at random</span><div class="track"><div class="fill" style="width:12.4%"></div></div><span class="n">12%</span></div>
-  <div class="row"><span>Checks where the question pointed</span><div class="track"><div class="fill" style="width:2.4%"></div></div><span class="n">2%</span></div>
-  <div class="row"><span>Checks placed as well as possible</span><div class="track"><div class="fill" style="width:0.6%"></div></div><span class="n">1%</span></div>
+  <div class="row"><span>Rigs as they are</span><div class="track"><div class="fill" style="width:31.9%"></div></div><span class="n">32%</span></div>
+  <div class="row"><span>The same number of checks, placed at random</span><div class="track"><div class="fill" style="width:14.3%"></div></div><span class="n">14%</span></div>
+  <div class="row"><span>Checks where the question pointed</span><div class="track"><div class="fill" style="width:1.7%"></div></div><span class="n">2%</span></div>
+  <div class="row"><span>Checks where plain asking pointed</span><div class="track"><div class="fill" style="width:1.3%"></div></div><span class="n">1%</span></div>
 </div>
-<p>Step by step, over 124 steps in 15 rigs:</p>
+<p>Step by step, over 117 steps in 15 rigs, 67 of them blind:</p>
 <div class="scroll">
 <table>
-<tr><th></th><th>The question marked it blind</th><th>The question marked it watched</th></tr>
-<tr><th>The machine says blind</th><td>69 catches</td><td>8 misses</td></tr>
-<tr><th>The machine says watched</th><td>18 false alarms</td><td>29 right</td></tr>
+<tr><th>The mapper reads</th><th>Asked</th><th>Catch</th><th>Miss</th><th>False alarm</th><th>Right</th></tr>
+<tr><td>The rig as code</td><td>With the question</td><td>58</td><td>9</td><td>5</td><td>45</td></tr>
+<tr><td>The rig as code</td><td>Plainly</td><td>60</td><td>7</td><td>7</td><td>43</td></tr>
+<tr><td>A protocol sheet</td><td>With the question</td><td>56</td><td>11</td><td>27</td><td>23</td></tr>
+<tr><td>A protocol sheet</td><td>Plainly</td><td>46</td><td>21</td><td>19</td><td>31</td></tr>
 </table>
 </div>
-<p><b>By the rules written beforehand, that is a fail.</b> Checks where the question pointed had to beat random placing in 12 of the 15 rigs. They did in 11. And it was allowed to doubt at most a third of the steps that were really watched. It doubted 18 of 47.</p>
-
-<h2>Test 6: why that fail settles nothing</h2>
-<p>An independent reviewer was then told to attack the result. It found a mistake in the code that makes the sealed answer. An error in a shared thing, such as a stored zero, was counted once for every path it travels, so some steps were called watched that are not.</p>
-<div class="scroll">
-<table>
-<tr><th>How the code is read</th><th>Catch</th><th>Miss</th><th>False alarm</th><th>Right</th><th>By the same rule</th></tr>
-<tr><td>As it was pushed</td><td>69</td><td>8</td><td>18</td><td>29</td><td class="no">Fail</td></tr>
-<tr><td>With that mistake mended</td><td>73</td><td>8</td><td>14</td><td>29</td><td class="yes">Pass</td></tr>
-<tr><td>And a later change allowed at any moment</td><td>77</td><td>12</td><td>10</td><td>25</td><td class="plain">Not settled</td></tr>
-</table>
-</div>
-<p>The declared result stays a fail. But a fail that turns on a mistake in the test says nothing about the question. This run cannot say whether the question works.</p>
+<p class="small">Catch: a blind step marked. Miss: a blind step not marked. False alarm: a sound step doubted. Right: a sound step left alone.</p>
+<p><b>By the rules written beforehand, the setup passed.</b> Checks where the question pointed beat random placing in 15 of 15 rigs. But asking plainly passed the same rule. The rules said what that would mean: the written-out rig does the work, not the question.</p>
 
 <h2>What was learned</h2>
-<p><b>The question does not ask about time.</b> Twelve steps were blind only because the quantity could change after a good reading was taken. The question caught 4 of them. Asked plainly, the same model caught 11. In most of its misses the mapper wrote "it cannot see later drift" and still answered "watched". "How do you know that happened?" does not ask whether it stayed that way.</p>
-<p><b>Asking plainly does as well as the question.</b> Over all steps, 98 right against 97. That is the second test to find this.</p>
-<p><b>The drop from 51% to 2% is not proof of understanding.</b> A rule that reads no sentence at all gets to 3%: mark a step if it has no instrument, or leans on a shared thing, or can change later and is only read at the time. The rigs were too easy on this count.</p>
-<p><b>A sealed answer made by code is only as good as what the code runs on.</b> Here it ran on labels a model wrote. About one label in ten disagrees with the same model's own sentence, and in those places the mapper was marked wrong for reading the page correctly.</p>
-<p><b>The test has to be attacked before it is run, not after.</b> The mistake was found by review after the score. Next time the review comes first.</p>
+<p><b>The wording of the question is not where the value is.</b> A capable model asked plainly finds the same steps. This is the third test to say so.</p>
+<p><b>What helps is having the workings written down.</b> Reading how each reading gets its number, the mapper doubted 5 of 50 sound steps. Reading a sheet of the same rig, it doubted 27 of 50. The catches hardly moved.</p>
+<p><b>"Nothing separate looked here" is half an answer.</b> In 23 of those 27 false alarms the mapper was right that nothing separate looks at the step. They were wrong only because a reading further on would have caught the fault, or the fault was too small to matter. The other half of the answer is "would anything later show it?", and a sheet cannot say.</p>
+<p><b>On a sheet the question is a trade.</b> It caught 10 more blind steps than asking plainly and doubted 8 more sound ones.</p>
+<p><b>A change after the last reading is the blind spot most often missed.</b> Most misses, for every way of asking, were a number that moved after it was last read. Adding "and how do you know it stayed that way?" made no difference that could be shown.</p>
+<p><b>Attacking the test before running it worked.</b> In test 6 a mistake in the test's own code decided the result. This time five reviewers went first. They found a wrong answer key and a pass rule that could be met by catching a quarter of the blind steps. Both were mended before the run.</p>
 
-<h2>What comes next</h2>
-<p>A new test on fresh rigs, with the question given its missing half: <b>"and how do you know it stayed that way?"</b> The engine is reviewed first. One party does not write both what the mapper reads and what the machine runs on. The rule that reads no sentence runs beside it, and beating that rule is the bar. Only after that, real cases where a step failed silently and was traced later.</p>
-
+<h2>What this does not show</h2>
+<p>It does not start from a flat result. It tests finding blind steps beforehand, and only on rigs a model wrote and nobody checked against a lab. One step of the sealed answer was found wrong after the run; mending it changes no outcome.</p>
 
 <h2>How it was kept honest</h2>
-<p>The rules, the code and the prompts were pushed before any rig was made. The rigs were pushed before the mapper saw one. The mapper's replies were pushed before the score was run. The score was run once. Then an independent reviewer was told to attack the result. What it found is above and in the results file.</p>
-<p>Everything is in the repository: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run6/PROTOCOL.md">the rules</a>, <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run6/RESULTS.md">the results</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29-run6/rigs">the rigs</a> and <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-29-run6/replies">every reply</a>.</p>
-<p class="small">The question is Exin's. Nothing here says anything about any lab's own rigs or results. The rigs in test 6 were written by a model and run in code.</p>
+<p>The rules and the code were reviewed five times and then pushed before any counted rig was made. The rigs were pushed before the mapper saw one. The mapper's replies were pushed before the score was run. The score was run once. An independent reviewer then recounted every number from the replies and got the same.</p>
+<p>Everything is in the repository: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-30-run7/PROTOCOL.md">the rules</a>, <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-30-run7/RESULTS.md">the results</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-30-run7/rigs">the rigs</a> and <a href="https://github.com/abryfs/blindspot/tree/main/runs/2026-12-30-run7/replies">every reply</a>. Test 6 is <a href="https://github.com/abryfs/blindspot/blob/main/runs/2026-12-29-run6/RESULTS.md">here</a>.</p>
+<p class="small">The question is Exin's. Nothing here says anything about any lab's own rigs or results. The rigs in tests 6 and 7 were written by a model and run in code.</p>
 
 </main>
 </body>

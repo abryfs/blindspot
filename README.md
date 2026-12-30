@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and six tests of that idea. It has not passed a fair test yet. This is the record of the attempt and what it taught.
+An idea for telling a failed hypothesis from a broken run, and seven tests of that idea. The seventh was a fair test. It showed the idea's question adds nothing to asking plainly, and it showed what does help. This is the record of the attempt and what it taught.
 
 A result comes back flat. Did the idea fail, or did the run?
 
@@ -15,7 +15,7 @@ A result comes back and someone decides whether to believe it. There are four wa
 
 With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
 
-## The six tests, each against that question
+## The seven tests, each against that question
 
 | Test | What it asked | What came out | Did it pass? |
 |---|---|---|---|
@@ -25,6 +25,7 @@ With no process at all, every result is believed and every broken one is a miss.
 | [4. One blind spot, one separate look](runs/2026-12-29-run4/RESULTS.md) | "These cells are what the label says. How do you know?" A public list is a separate look. On 62 pairs, does checking it tell the retracted study from the other? | The check: 27 catches, 7 false alarms. A plain review: 59 and 53. | Narrowly yes. But the flag follows the cell line and not the result, and it needs a list of known faults. |
 | [5. A second check on top](runs/2026-12-29-run5/RESULTS.md) | Does a second check, built on what the first missed, add catches? | The two together: 45 catches, 10 false alarms. | Not a test. It was counted on studies already seen. |
 | [6. The question itself, on rigs in code](runs/2026-12-29-run6/RESULTS.md) | On 15 small rigs built in code, where a machine breaks every step to find which are really unwatched, does the question point to those steps? | 69 catches, 8 misses, 18 false alarms, 29 right. With checks where it pointed, 2% of good ideas were written off, against 12% for the same number of checks at random and 51% with none. | It failed as run, but a review found a mistake in the test's own code. Mended, the same replies pass. It settles nothing. |
+| [7. The question with its missing half, on rigs that run](runs/2026-12-30-run7/RESULTS.md) | On 15 rigs written as small running programs, does the question find the steps a machine shows to be blind, and does it beat asking plainly? The mapper reads each rig as code and as a protocol sheet. | As code: 58 catches, 9 misses, 5 false alarms with the question; 60, 7 and 7 asking plainly. As a sheet: 56, 11 and 27 with the question; 46, 21 and 19 plainly. | The setup passed. The question did not beat asking plainly. Reviewed five times before the run; recounted after. |
 
 Each process comes down to two numbers: of 100 retracted studies how many it flags, and of 100 matched ones how many. The plain review: 95 and 85. The check in test 4: 44 and 11. When the two numbers are about equal, the process tells nothing.
 
@@ -37,6 +38,11 @@ Each process comes down to two numbers: of 100 retracted studies how many it fla
 - **The question does not ask about time.** In test 6 every miss was a step where a good reading was taken and the quantity could change afterwards. It caught 4 of 12 such steps. "How do you know that happened?" does not ask whether it stayed that way.
 - **Asking plainly does as well as the question.** That was so in test 1 and again in test 6.
 - **A sealed answer made by code is only as good as what the code runs on.** In test 6 it ran on labels a model wrote, and about one in ten disagrees with the same model's own sentence.
+- **Test 7 was run fairly and settles three things.** Its code and rules were attacked by five reviewers before the run, and the count was reproduced by another afterwards.
+  - **The wording of the question is not where the value is.** With a rig's workings written out, a model finds 9 in 10 of the blind steps whether it is given the question or just asked.
+  - **What helps is having the workings written down:** what each reading really senses and what each later reading depends on. Reading the workings, the mapper doubted 5 of 50 sound steps. Reading a protocol sheet of the same rig, 27 of 50.
+  - **"Nothing separate looked here" is half an answer.** Most of those 27 were steps where the mapper was right that nothing looks at the step, and a reading further on would have caught the fault. The other half is "would anything later show it?", and a sheet cannot say.
+- **A change after the last reading is still the hardest blind spot to see.** Adding "and how do you know it stayed that way?" to the question made no difference that could be shown.
 
 ## How the sixth test works
 
@@ -58,7 +64,19 @@ What it has to tell apart:
 | A good idea, but a step broke silently | A flat result | The check shows the slip. "The run failed." |
 | A bad idea, and the run was fine | A flat result | Every check is clean. "The idea failed." |
 
-Next is a new test on fresh rigs, with the question given its missing half, "and how do you know it stayed that way?", and with the test's own code reviewed before the run. Real cases where a step failed silently and was traced later come only after that.
+## How the seventh test works
+
+The same shape, with two changes. The rig is a small program that runs, so the sealed answer comes from running it with one number off and cannot disagree with what the mapper reads. And the mapper reads each rig two ways: as code, with the workings on the page, and as a protocol sheet cut from the same code, with the steps and readings but not how any reading gets its number.
+
+Of the faults that turn a good idea into a flat result, the share that nothing shows:
+
+| | Share that nothing shows |
+|---|---|
+| The rig as it is | 32% |
+| The same number of checks, placed at random | 14% |
+| A check on each step marked from the code | 2% |
+
+Asking plainly reached the same 2%. The test does not start from a flat result. It tests finding the blind steps beforehand, on rigs a model wrote.
 
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
@@ -160,7 +178,7 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the six tests and what the sixth one taught.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the seven tests and what the seventh one taught.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
@@ -174,11 +192,15 @@ The fifth run is in [runs/2026-12-29-run5](runs/2026-12-29-run5). It built a sec
 
 The sixth run is in [runs/2026-12-29-run6](runs/2026-12-29-run6). It is the first built to the plan above: rigs in code, a separate model that writes them, a sealed answer from breaking every step, and scoring by code. It failed as run, and the review found the fault was partly in the test.
 
+The seventh run is in [runs/2026-12-30-run7](runs/2026-12-30-run7). It mended what the sixth got wrong: the rig is a program that runs, so nobody labels it, and five reviewers attacked the rules and the code before a single counted rig was made. The setup passed. The question did not beat asking plainly.
+
 ## What I don't know
 
-Whether the question works at all. The one test built for it was faulty.
+Whether writing the workings down helps on a real rig. In the seventh test it is what cut false alarms from half the sound steps to a tenth, but those rigs were written by a model, and nobody checked them against a lab.
 
-Whether the question with its missing half, "and how do you know it stayed that way?", does better. That is the next test.
+Whether any way of asking can see a change that comes after the last reading. Two tests now say this is the blind spot most often missed.
+
+Whether any of this helps once a flat result is already in hand. Every test here looked for blind steps beforehand.
 
 Whether a check added to a run before it happens lowers the number of broken results that get through. Everything tested here was a model reading a written record. None of it was a change to an experiment.
 
@@ -204,7 +226,8 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the six tests and what was learned
+- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the seven tests and what was learned
+- [runs/2026-12-30-run7/RESULTS.md](runs/2026-12-30-run7/RESULTS.md), the seventh run, the question on rigs that run, read as code and as a protocol sheet
 - [runs/2026-12-29-run6/RESULTS.md](runs/2026-12-29-run6/RESULTS.md), the sixth run, the question itself on rigs in code
 - [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md), the fifth run, a second process stacked on the first
 - [runs/2026-12-29-run4/RESULTS.md](runs/2026-12-29-run4/RESULTS.md), the fourth run, a separate check with no model in it
