@@ -1,0 +1,8 @@
+s1 | BLIND | The densitometer offset is subtracted from the true turbidity in the act, so the look still reads 0.5 while the real suspension is too thin and the effect drops below FLAT.
+s2 | BLIND | A heat-block sensor offset leaves the display at 52 C while the real block sits near 48 C or below, where the unaided cells survive and the rescue effect disappears.
+s3 | BLIND | The only look reads the pipette setting, not the volume actually moved, so a pipette offset changes the dilution factor (raised to the fifth power) and the result drops unseen.
+s4 | BLIND | The actual plated volume is never looked at, and the uninoculated plate only checks for extra counts, so a lower plated volume or weaker contrast can cut the result unseen.
+s5 | WATCHED | A temperature error big enough to shrink the colonies would show on the separate logger or the removal display, and anything within their ranges leaves the result above FLAT.
+s6 | BLIND | Removing the plates many hours early gives small colonies that the counter misses, and no look checks incubation time or colony size.
+s7 | BLIND | A scale error that is too small (mm per pixel) still passes the reference plate and white reference, yet it shrinks the counted area at s8 and cuts the result.
+s8 | BLIND | A plate that sits far off-centre moves colonies outside the counting mask, and no look checks plate position.

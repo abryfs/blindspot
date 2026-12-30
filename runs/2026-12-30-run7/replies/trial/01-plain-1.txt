@@ -1,0 +1,8 @@
+s1 | WATCHED | Every knock large enough to push the result below 0.4 (stripping buffer, too little buffer, weak vacuum, short dispensing) also trips the balance, buffer level, vacuum, stop colour, blank or positive-control looks.
+s2 | BLIND | A large `sample_degraded_frac` destroys the analyte in the treated and untreated samples, so the difference vanishes while the separate positive control, blank, sample level and incubator looks stay normal.
+s3 | WATCHED | Persistent washer faults are caught by the vacuum, residual-volume or blank looks, and a one-off bad `wash1_ul` or `resid1_ul` cannot bring the result below 0.4.
+s4 | WATCHED | Weak, short or wrong-temperature conjugate lowers the positive control below 1.2 before the sample difference falls below 0.4.
+s5 | WATCHED | A poor second wash raises the blank or shows as liquid left in the wells before it can flatten the result.
+s6 | WATCHED | Conjugate carried over in the line raises the blank, and weak or short TMB or an off room temperature takes the positive control out of range before the effect is lost.
+s7 | WATCHED | Timing errors are caught by the bench timer, too little stop solution by the colour look, and damaging temperature changes by the positive control.
+s8 | WATCHED | Reader faults large enough to hide the effect take the lamp self-test, blank or positive control out of range first.

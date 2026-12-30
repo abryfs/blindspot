@@ -1,0 +1,11 @@
+s1 | BLIND | A zero error of 0.5 mm puts the needle off target, while the position display only compares the count with its own target and the travel look (26.5 of 30 mm) stays in range, so nothing separate checks the zero.
+
+s2 | BLIND | A 0.5 mm hand shift during the hold leaves the controller's count unchanged and the stage well within travel, so the miss goes unseen.
+
+s3 | BLIND | A 0.5 mm target error is copied into both the target and the count, so the display agrees with itself and the travel look still passes.
+
+s4 | BLIND | A 0.5 mm move slip never reaches the count shown on the display, and the travel look only catches positions beyond its limits, not a miss of the target.
+
+s5 | BLIND | The syringe weighing is a separate look that catches any dose low enough to flatten the result, but nothing looks at where the needle actually delivered it, so a 0.5 mm site error passes.
+
+s6 | BLIND | A readout gain knocked from 1.0 to 0.4 makes a real effect read as no effect, and no look or independent control checks the readout.

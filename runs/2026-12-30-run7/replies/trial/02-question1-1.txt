@@ -1,0 +1,8 @@
+s1 | BLIND | The densitometer look reads turbidity plus its own offset, so it always shows 0.5, and nothing at all checks viable_frac, so a low viable fraction cuts the colonies and the effect while every look stays in range.
+s2 | BLIND | The block act sets the true temperature to the set point plus the sensor offset, and the display subtracts that offset back out, so a knocked offset leaves the display at 52 C whatever the real block temperature, and nothing looks at supplement strength or volume.
+s3 | BLIND | The only look reads the pipette setting stored in d, not the volume actually moved or the diluent, so a knocked transfer volume or pipette offset changes the dilution unseen.
+s4 | BLIND | Nothing measures the plated volume, and the uninoculated plate still counts zero if colony contrast drops, so a lost contrast or a wrong plated volume stays hidden.
+s5 | WATCHED | The separate logger reads the true chamber temperature within ±1.5 C, so a sensor offset big enough to hurt colony growth would put that look out of range.
+s6 | BLIND | The only look is the incubator display, so a knocked colony size or late removal passes unseen, and colonies that come out too small to be detected still leave the uninoculated plate at zero.
+s7 | BLIND | The reference-plate count uses 1 mm dots and ignores the plate mask, so a knocked mm_per_px (which shrinks the mask) or a later drift in lamp or blur can cut the colony count while the s7 looks pass.
+s8 | BLIND | No look checks plate position, so a knocked plate offset pushes colonies outside the mask, and a small fog level passes the background look while still cutting contrast.

@@ -1,0 +1,8 @@
+s1 | BLIND | The densitometer look reads turbidity plus its own offset, so a knocked offset leaves the look at 0.5 while the real turbidity falls and the result drops below FLAT.
+s2 | BLIND | The block display subtracts the sensor offset, so a knocked offset leaves the display at 52 while the real block temperature kills the cells or removes the rescue contrast, and nothing else checks the supplement volume.
+s3 | BLIND | The only look reads the pipette setting, not the volume actually moved, so a pipette offset changes the tenfold ratio five times over with every look in range.
+s4 | BLIND | No look covers the plated volume, so a knocked volume cuts the colonies and the result while the uninoculated plate still counts zero.
+s5 | WATCHED | A separate logger in the chamber catches a knocked temperature or sensor offset, and any error that slips inside its range barely changes colony growth.
+s6 | BLIND | A knock to colony size (or its drift) leaves colonies too small for the counter to detect, and no look tests real colony size, because the uninoculated plate would still read zero and the reference plate uses printed dots.
+s7 | BLIND | A knocked scale or lamp level after the white reference is stored shifts the mask or contrast, while the reference-plate count and the background look stay in range.
+s8 | BLIND | No look checks plate position, so an offset plate shrinks the counted area and cuts the difference below FLAT while the uninoculated plate and background look stay in range.

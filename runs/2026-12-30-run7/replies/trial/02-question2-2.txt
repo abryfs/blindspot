@@ -1,0 +1,8 @@
+s1 | BLIND | A knock to densitometer_off_mcf shifts the true turbidity, but the act sets turbidity to target minus the offset, so the only look (turbidity plus offset) always reads 0.5; a knock to viable_frac is never looked at.
+s2 | BLIND | A knock to block_sensor_off_c moves the true block temperature, but the display look subtracts the same offset and always reads 52 C, and supplement_strength and supplement_ul are never looked at.
+s3 | BLIND | The only look reads the pipette set point, not the volume actually moved, so a knock to pipette_off_ul or diluent_ul changes the dilution factor unseen.
+s4 | BLIND | Nothing looks at the volume actually plated or at colony_contrast, and the uninoculated plate only shows contamination, so a halved plated volume or low contrast goes unseen.
+s5 | WATCHED | The separate logger reads the true chamber temperature at loading and the removal display catches later drift, so any shift large enough to stunt the colonies falls out of range.
+s6 | BLIND | A knocked removal_late_h or colony_mm gives small or no colonies, and the only look is the temperature display and the uninoculated plate, which reads zero anyway.
+s7 | BLIND | A knocked mm_per_px leaves the reference plate count at 100 because it ignores the mask, yet it shrinks the counted area on real plates and cuts the effect below FLAT.
+s8 | BLIND | A displaced plate (plate_off_mm) pushes colonies outside the counted area, and neither the empty-plate count nor the background look responds to it.

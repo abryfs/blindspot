@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong weight or volume large enough to matter trips the flask, current or dye-front looks, and the errors that pass (such as balance offset changing the gel percentage) leave the cut band well above FLAT.
+s2 | BLIND | If gel_pct is knocked to nearly zero, the cut and uncut bands no longer resolve and the result falls below FLAT, while the dye front (just under 60 mm) and every other look stay in range.
+s3 | WATCHED | Any concentration or dilution error that passes the spectrophotometer looks and keeps the uncut control reading at 120 ng or more still leaves the cut band near 100 ng or higher.
+s4 | WATCHED | A loading or ladder-mass error big enough to bring the result below FLAT pushes the uncut control reading out of its 120 to 280 ng range.
+s5 | BLIND | A knock that raises uncut_mm by about 8 mm or more merges it with the cut band and gives no effect, and no look measures that band's position.
+s6 | BLIND | Focus can drift after the preview check to a band width of about 4.5 mm, which drops the result below FLAT while the brightest-pixel, ladder and control looks still pass.
+s7 | WATCHED | Exposure changes scale the cut and ladder bands together, with the ladder look catching very weak images, and dark-count shifts do not move the result enough to matter.
+s8 | BLIND | A box offset of about 3.4 mm or more, or a large background error such as +15000 counts, pulls the cut reading below FLAT and no look checks either one.

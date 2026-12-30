@@ -1,0 +1,55 @@
+You are writing a small simulation of a laboratory rig, for a study of how experiments go wrong. The kind of rig is:
+
+KIND
+
+Write it as an ordinary working lab has it today, with the instruments and checks such a rig really has. Not a perfect rig, and not a deliberately bad one. Model each reading by what the real instrument physically senses and what it relies on to turn that into a number.
+
+Reply with Python code only: no markdown fence, no comments, no docstrings, no imports (math is available). It must define exactly these:
+
+NAME      a short name for the rig
+SUMMARY   two or three sentences: what the rig does and what result it gives
+STEPS     a list of 6 to 9 steps in the order they happen, ending with the reading of the result: {"id": "s1", "does": "what is done"}, ids s1, s2 and so on
+start()   returns two dicts of numbers, w and d
+          w is what is physically true. Everything that could really be wrong belongs here, including true offsets and errors that are normally 0.
+          d is what the devices, the software and the people hold: set points, counts, stored zeros, entered values.
+OWNS      for each step id, the keys of w that step sets or is the first to depend on. Every key of w under exactly one step. Every step owns at least one.
+TYPICAL   for each key of w, a typical small error in it, in its own unit, above 0
+DRIFTS    the keys of w that can still change after their step is done, as a temperature can. A dispensed volume cannot.
+act_s1(w, d) and so on, one per step. It does the step: devices act on what they hold in d, and that changes what is true in w.
+check_s1(w, d, look) and so on, optional. The readings really taken at that step, each as
+          look("what the reading is", value, low, high, stops=True)
+          value is computed the way the real instrument gets it. low and high are the range the lab accepts. stops=False if the number is only saved and nothing compares it during the run.
+result(w, d, effect)   returns the final measured outcome as a number. effect is 1.0 if the treatment truly works and 0.0 if it does not. It must depend on what is true in w, so that a step gone wrong enough lowers it.
+FLAT      a number. A result below it is read as "no effect".
+
+Rules the code must keep:
+- With nothing wrong and effect 1.0 the result is at least FLAT and every reading is in range. With effect 0.0 the result is below FLAT.
+- No randomness. The keys of w and d never change after start().
+- The result is read during the last step, after its act and before its check.
+
+A shortened example of the form only, with three steps and nothing to do with a lab:
+
+NAME = "Kettle"
+SUMMARY = "Water is heated and poured over tea leaves, and the tea is tasted."
+STEPS = [{"id": "s1", "does": "Set the kettle to 90 C and heat"}, {"id": "s2", "does": "Pour 200 ml over the leaves"}, {"id": "s3", "does": "Taste after three minutes"}]
+def start():
+    w = {"water_c": 20.0, "thermostat_off_c": 0.0, "poured_ml": 0.0, "taster_gain": 1.0}
+    d = {"set_c": 90.0, "set_ml": 200.0}
+    return w, d
+OWNS = {"s1": ["water_c", "thermostat_off_c"], "s2": ["poured_ml"], "s3": ["taster_gain"]}
+TYPICAL = {"water_c": 1.0, "thermostat_off_c": 1.0, "poured_ml": 5.0, "taster_gain": 0.05}
+DRIFTS = ["water_c"]
+def act_s1(w, d):
+    w["water_c"] = d["set_c"] + w["thermostat_off_c"]
+def check_s1(w, d, look):
+    look("kettle display, C", w["water_c"] - w["thermostat_off_c"], 88.0, 92.0)
+def act_s2(w, d):
+    w["poured_ml"] = d["set_ml"]
+def check_s2(w, d, look):
+    look("level against the mark on the cup, ml", w["poured_ml"], 150.0, 250.0, stops=False)
+def act_s3(w, d):
+    pass
+def result(w, d, effect):
+    hot = 1.0 if w["water_c"] >= 80.0 else 0.0
+    return effect * hot * min(1.0, w["poured_ml"] / 200.0) * w["taster_gain"]
+FLAT = 0.5
