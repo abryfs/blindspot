@@ -1,0 +1,4873 @@
+{
+ "rigs": [
+  {
+   "rig": "counted/01",
+   "name": "Plate-handling arm between incubator and absorbance reader",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s3",
+    "s4",
+    "s6",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s4",
+    "s6"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s3": {
+     "smallest_size": 15.849,
+     "unseen_faults": 158
+    },
+    "s4": {
+     "smallest_size": 25.119,
+     "unseen_faults": 32
+    },
+    "s6": {
+     "smallest_size": 50.119,
+     "unseen_faults": 16
+    },
+    "s8": {
+     "smallest_size": 31.623,
+     "unseen_faults": 26
+    }
+   },
+   "spoiling_faults": 1328,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.0,
+      "random": 0.08734939759036144,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s6",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.1430722891566265,
+      "random": 0.1310240963855422,
+      "best": 0.03162650602409638
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.1746987951807229,
+      "random": 0.1746987951807229,
+      "best": 0.1746987951807229
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s3"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.05572289156626506,
+      "random": 0.15286144578313254,
+      "best": 0.05572289156626506
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s2",
+      "s3"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.05572289156626506,
+      "random": 0.1310240963855422,
+      "best": 0.03162650602409638
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s3"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.05572289156626506,
+      "random": 0.15286144578313254,
+      "best": 0.05572289156626506
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s3"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.05572289156626506,
+      "random": 0.15286144578313254,
+      "best": 0.05572289156626506
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s3",
+      "s6",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.024096385542168676,
+      "random": 0.10918674698795182,
+      "best": 0.012048192771084338
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s2",
+      "s3",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.024096385542168676,
+      "random": 0.06551204819277108,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s3"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.1746987951807229,
+      "marked": 0.05572289156626506,
+      "random": 0.15286144578313254,
+      "best": 0.05572289156626506
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/03",
+   "name": "Automated -80 C tube store",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s1",
+    "s2",
+    "s4",
+    "s7",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s2"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s1": {
+     "smallest_size": 25.119,
+     "unseen_faults": 32
+    },
+    "s2": {
+     "smallest_size": 30,
+     "unseen_faults": 28
+    },
+    "s4": {
+     "smallest_size": 30,
+     "unseen_faults": 28
+    },
+    "s7": {
+     "smallest_size": 27.542,
+     "unseen_faults": 70
+    },
+    "s8": {
+     "smallest_size": 25.119,
+     "unseen_faults": 32
+    }
+   },
+   "spoiling_faults": 619,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.3069466882067851,
+      "random": 0.3069466882067851,
+      "best": 0.3069466882067851
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.3069466882067851,
+      "random": 0.3069466882067851,
+      "best": 0.3069466882067851
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s1",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.045234248788368334,
+      "random": 0.11510500807754442,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.045234248788368334,
+      "random": 0.11510500807754442,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.0,
+      "random": 0.07673667205169629,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s7",
+      "s8"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.0,
+      "random": 0.11510500807754442,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 2,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.09693053311793215,
+      "random": 0.07673667205169629,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 2,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.09693053311793215,
+      "random": 0.07673667205169629,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 2,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.3069466882067851,
+      "marked": 0.09693053311793215,
+      "random": 0.07673667205169629,
+      "best": 0.0
+     },
+     "better_than_random": false
+    }
+   }
+  },
+  {
+   "rig": "counted/04",
+   "name": "Mouse perfusion fixation rig",
+   "attempt": 1,
+   "steps": 9,
+   "blind": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "blind_only_later": [
+    "s2",
+    "s3"
+   ],
+   "blind_on_fewer_than_3_faults": [
+    "s4"
+   ],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 23.988,
+     "unseen_faults": 5
+    },
+    "s3": {
+     "smallest_size": 12.589,
+     "unseen_faults": 47
+    },
+    "s4": {
+     "smallest_size": 4.786,
+     "unseen_faults": 2
+    },
+    "s5": {
+     "smallest_size": 14.454,
+     "unseen_faults": 7
+    },
+    "s7": {
+     "smallest_size": 28.84,
+     "unseen_faults": 50
+    },
+    "s8": {
+     "smallest_size": 17.378,
+     "unseen_faults": 118
+    },
+    "s9": {
+     "smallest_size": 6.607,
+     "unseen_faults": 122
+    }
+   },
+   "spoiling_faults": 1284,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 3,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.04750778816199377,
+      "random": 0.1822429906542056,
+      "best": 0.04750778816199377
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 7,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.2733644859813084,
+      "random": 0.2733644859813084,
+      "best": 0.2733644859813084
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 7,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.2733644859813084,
+      "random": 0.2733644859813084,
+      "best": 0.2733644859813084
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 2,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 9,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 2,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.0,
+      "random": 0.06074766355140187,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s2",
+      "s3",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 5,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.007009345794392523,
+      "random": 0.12149532710280374,
+      "best": 0.005451713395638629
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 2,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.0,
+      "random": 0.06074766355140187,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 2,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.0,
+      "random": 0.06074766355140187,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 6,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.03660436137071651,
+      "random": 0.030373831775700934,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 3,
+     "miss": 4,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.04750778816199377,
+      "random": 0.15186915887850466,
+      "best": 0.010903426791277258
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s7",
+      "s8",
+      "s9"
+     ],
+     "catch": 3,
+     "miss": 4,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.2733644859813084,
+      "marked": 0.04750778816199377,
+      "random": 0.15186915887850466,
+      "best": 0.010903426791277258
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/05",
+   "name": "Lentiviral titer by limiting dilution and fluorescent transduction count",
+   "attempt": 1,
+   "steps": 7,
+   "blind": [
+    "s1",
+    "s2",
+    "s6",
+    "s7"
+   ],
+   "blind_only_later": [],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s1": {
+     "smallest_size": 47.863,
+     "unseen_faults": 19
+    },
+    "s2": {
+     "smallest_size": 19.953,
+     "unseen_faults": 37
+    },
+    "s6": {
+     "smallest_size": 31.623,
+     "unseen_faults": 104
+    },
+    "s7": {
+     "smallest_size": 50.119,
+     "unseen_faults": 16
+    }
+   },
+   "spoiling_faults": 373,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.0,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.4718498659517426,
+      "random": 0.4718498659517426,
+      "best": 0.4718498659517426
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.4718498659517426,
+      "random": 0.4718498659517426,
+      "best": 0.4718498659517426
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 3,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.0,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.0,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.0,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s7"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.4289544235924933,
+      "random": 0.40444274224435084,
+      "best": 0.19302949061662197
+     },
+     "better_than_random": false
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.09919571045576407,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.09919571045576407,
+      "random": 0.13481424741478362,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4718498659517426,
+      "marked": 0.09919571045576407,
+      "random": 0.20222137112217542,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/06",
+   "name": "Cell electroporator",
+   "attempt": 2,
+   "steps": 8,
+   "blind": [
+    "s3",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s3",
+    "s7"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s3": {
+     "smallest_size": 25.119,
+     "unseen_faults": 32
+    },
+    "s6": {
+     "smallest_size": 30.2,
+     "unseen_faults": 7
+    },
+    "s7": {
+     "smallest_size": 10.471,
+     "unseen_faults": 102
+    },
+    "s8": {
+     "smallest_size": 20.893,
+     "unseen_faults": 6
+    }
+   },
+   "spoiling_faults": 476,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s3",
+      "s7"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0273109243697479,
+      "random": 0.23161764705882354,
+      "best": 0.0273109243697479
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s4"
+     ],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.3088235294117647,
+      "random": 0.2702205882352941,
+      "best": 0.09453781512605042
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.3088235294117647,
+      "random": 0.3088235294117647,
+      "best": 0.3088235294117647
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s3",
+      "s7",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.014705882352941176,
+      "random": 0.19301470588235295,
+      "best": 0.012605042016806723
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s3",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.11580882352941177,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s1",
+      "s3",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.11580882352941177,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s3",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.15441176470588236,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s3",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.11580882352941177,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s3",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.0,
+      "random": 0.07720588235294117,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s3",
+      "s7",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.3088235294117647,
+      "marked": 0.014705882352941176,
+      "random": 0.19301470588235295,
+      "best": 0.012605042016806723
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/07",
+   "name": "Calcium flux plate assay",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s2",
+    "s4",
+    "s5",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s2"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 17.378,
+     "unseen_faults": 40
+    },
+    "s4": {
+     "smallest_size": 19.953,
+     "unseen_faults": 111
+    },
+    "s5": {
+     "smallest_size": 25.119,
+     "unseen_faults": 128
+    },
+    "s8": {
+     "smallest_size": 8.71,
+     "unseen_faults": 55
+    }
+   },
+   "spoiling_faults": 1162,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.14371772805507746,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.2874354561101549,
+      "random": 0.2874354561101549,
+      "best": 0.2874354561101549
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.2874354561101549,
+      "random": 0.2874354561101549,
+      "best": 0.2874354561101549
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s2",
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.0,
+      "random": 0.10778829604130809,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s4",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.2874354561101549,
+      "marked": 0.14457831325301204,
+      "random": 0.14371772805507746,
+      "best": 0.0
+     },
+     "better_than_random": false
+    }
+   }
+  },
+  {
+   "rig": "counted/09",
+   "name": "AnimalDoseStation",
+   "attempt": 1,
+   "steps": 6,
+   "blind": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "blind_only_later": [
+    "s3"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 41.687,
+     "unseen_faults": 13
+    },
+    "s3": {
+     "smallest_size": 50.119,
+     "unseen_faults": 32
+    },
+    "s4": {
+     "smallest_size": 25.119,
+     "unseen_faults": 71
+    },
+    "s5": {
+     "smallest_size": 25.119,
+     "unseen_faults": 5
+    },
+    "s6": {
+     "smallest_size": 17.378,
+     "unseen_faults": 40
+    }
+   },
+   "spoiling_faults": 316,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s3",
+      "s6"
+     ],
+     "catch": 2,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.28164556962025317,
+      "random": 0.3396624472573839,
+      "best": 0.15822784810126583
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6"
+     ],
+     "catch": 3,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.056962025316455694,
+      "random": 0.25474683544303794,
+      "best": 0.056962025316455694
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.509493670886076,
+      "random": 0.509493670886076,
+      "best": 0.509493670886076
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.084915611814346,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "plain": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.084915611814346,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.04113924050632911,
+      "random": 0.16983122362869196,
+      "best": 0.015822784810126583
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.509493670886076,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    }
+   }
+  },
+  {
+   "rig": "counted/11",
+   "name": "Open field video tracking arena",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s4",
+    "s5"
+   ],
+   "blind_only_later": [],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s4": {
+     "smallest_size": 10.471,
+     "unseen_faults": 65
+    },
+    "s5": {
+     "smallest_size": 12.589,
+     "unseen_faults": 220
+    }
+   },
+   "spoiling_faults": 909,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s4",
+      "s5"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.0,
+      "random": 0.23514851485148516,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s2",
+      "s6"
+     ],
+     "catch": 0,
+     "miss": 2,
+     "false_alarm": 2,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.31353135313531355,
+      "random": 0.23514851485148516,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.31353135313531355,
+      "random": 0.31353135313531355,
+      "best": 0.31353135313531355
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 6,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s5"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.27433993399339934,
+      "best": 0.07150715071507151
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s5"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.27433993399339934,
+      "best": 0.07150715071507151
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s5",
+      "s7"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 5,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.23514851485148516,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s5"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.27433993399339934,
+      "best": 0.07150715071507151
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s5",
+      "s6"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.19595709570957096,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s5",
+      "s6"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.19595709570957096,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s5",
+      "s6"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 5,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.31353135313531355,
+      "marked": 0.07150715071507151,
+      "random": 0.23514851485148516,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/12",
+   "name": "AKTA-style prep chromatography column with fraction collector",
+   "attempt": 1,
+   "steps": 7,
+   "blind": [
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7"
+   ],
+   "blind_only_later": [
+    "s2"
+   ],
+   "blind_on_fewer_than_3_faults": [
+    "s2"
+   ],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 33.113,
+     "unseen_faults": 1
+    },
+    "s3": {
+     "smallest_size": 25.119,
+     "unseen_faults": 13
+    },
+    "s4": {
+     "smallest_size": 20.893,
+     "unseen_faults": 12
+    },
+    "s6": {
+     "smallest_size": 25.119,
+     "unseen_faults": 13
+    },
+    "s7": {
+     "smallest_size": 34.674,
+     "unseen_faults": 35
+    }
+   },
+   "spoiling_faults": 324,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.22839506172839505,
+      "random": 0.22839506172839505,
+      "best": 0.22839506172839505
+     },
+     "better_than_random": false
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.22839506172839505,
+      "random": 0.22839506172839505,
+      "best": 0.22839506172839505
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 5,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.22839506172839505,
+      "random": 0.22839506172839505,
+      "best": 0.22839506172839505
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0030864197530864196,
+      "random": 0.09788359788359788,
+      "best": 0.0030864197530864196
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0030864197530864196,
+      "random": 0.09788359788359788,
+      "best": 0.0030864197530864196
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0030864197530864196,
+      "random": 0.09788359788359788,
+      "best": 0.0030864197530864196
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0,
+      "random": 0.06525573192239859,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.040123456790123455,
+      "random": 0.06525573192239859,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.040123456790123455,
+      "random": 0.03262786596119929,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-plain": {
+     "marked": [
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.22839506172839505,
+      "marked": 0.0030864197530864196,
+      "random": 0.09788359788359788,
+      "best": 0.0030864197530864196
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/13",
+   "name": "Slide tile scanner",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s1",
+    "s2",
+    "s6",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s1",
+    "s2",
+    "s6"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s1": {
+     "smallest_size": 13.183,
+     "unseen_faults": 46
+    },
+    "s2": {
+     "smallest_size": 6.607,
+     "unseen_faults": 61
+    },
+    "s6": {
+     "smallest_size": 5.495,
+     "unseen_faults": 130
+    },
+    "s8": {
+     "smallest_size": 10.965,
+     "unseen_faults": 50
+    }
+   },
+   "spoiling_faults": 603,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.23797678275290213,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s8"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.39303482587064675,
+      "random": 0.41645936981757875,
+      "best": 0.2603648424543947
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.4759535655058043,
+      "random": 0.4759535655058043,
+      "best": 0.4759535655058043
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.23797678275290213,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.23797678275290213,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.23797678275290213,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s1",
+      "s2",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.23797678275290213,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.11898839137645108,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.11898839137645108,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s5",
+      "s6",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 3,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.4759535655058043,
+      "marked": 0.0,
+      "random": 0.17848258706467662,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/14",
+   "name": "FedBatchRig",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s4",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s4"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s4": {
+     "smallest_size": 16.596,
+     "unseen_faults": 115
+    },
+    "s8": {
+     "smallest_size": 25.119,
+     "unseen_faults": 59
+    }
+   },
+   "spoiling_faults": 435,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.3,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s8"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.4,
+      "marked": 0.26436781609195403,
+      "random": 0.35000000000000003,
+      "best": 0.135632183908046
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.4,
+      "marked": 0.4,
+      "random": 0.4,
+      "best": 0.4
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 6,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.3,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.3,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.3,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 6,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.3,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 6,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 6,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.4,
+      "marked": 0.0,
+      "random": 0.1,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/15",
+   "name": "Visual oddball EEG session",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "blind_only_later": [
+    "s1",
+    "s2",
+    "s5"
+   ],
+   "blind_on_fewer_than_3_faults": [
+    "s1"
+   ],
+   "unseen_by_step": {
+    "s1": {
+     "smallest_size": 100,
+     "unseen_faults": 1
+    },
+    "s2": {
+     "smallest_size": 17.378,
+     "unseen_faults": 80
+    },
+    "s3": {
+     "smallest_size": 21.878,
+     "unseen_faults": 35
+    },
+    "s4": {
+     "smallest_size": 63.096,
+     "unseen_faults": 11
+    },
+    "s5": {
+     "smallest_size": 12.589,
+     "unseen_faults": 47
+    },
+    "s6": {
+     "smallest_size": 4.365,
+     "unseen_faults": 70
+    },
+    "s7": {
+     "smallest_size": 28.84,
+     "unseen_faults": 29
+    }
+   },
+   "spoiling_faults": 832,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 6,
+     "miss": 1,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 2,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.328125,
+      "marked": 0.001201923076923077,
+      "random": 0.08203125,
+      "best": 0.001201923076923077
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 7,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.328125,
+      "marked": 0.328125,
+      "random": 0.328125,
+      "best": 0.328125
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 7,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.328125,
+      "marked": 0.328125,
+      "random": 0.328125,
+      "best": 0.328125
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 0,
+     "later_caught": 3,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.328125,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.328125,
+      "marked": 0.057692307692307696,
+      "random": 0.123046875,
+      "best": 0.014423076923076924
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.328125,
+      "marked": 0.057692307692307696,
+      "random": 0.123046875,
+      "best": 0.014423076923076924
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.328125,
+      "marked": 0.057692307692307696,
+      "random": 0.123046875,
+      "best": 0.014423076923076924
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ],
+     "catch": 7,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 3,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.328125,
+      "marked": 0.0,
+      "random": 0.041015625,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.328125,
+      "marked": 0.14182692307692307,
+      "random": 0.1640625,
+      "best": 0.04927884615384615
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 5,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.328125,
+      "marked": 0.057692307692307696,
+      "random": 0.123046875,
+      "best": 0.014423076923076924
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s2",
+      "s4",
+      "s6",
+      "s7"
+     ],
+     "catch": 4,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.328125,
+      "marked": 0.09975961538461539,
+      "random": 0.1640625,
+      "best": 0.04927884615384615
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/16",
+   "name": "Real-time cell impedance cytotoxicity assay",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s2",
+    "s3",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "blind_only_later": [
+    "s2"
+   ],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 45.709,
+     "unseen_faults": 18
+    },
+    "s3": {
+     "smallest_size": 34.674,
+     "unseen_faults": 24
+    },
+    "s5": {
+     "smallest_size": 19.953,
+     "unseen_faults": 74
+    },
+    "s6": {
+     "smallest_size": 19.953,
+     "unseen_faults": 61
+    },
+    "s7": {
+     "smallest_size": 22.909,
+     "unseen_faults": 34
+    },
+    "s8": {
+     "smallest_size": 23.988,
+     "unseen_faults": 33
+    }
+   },
+   "spoiling_faults": 956,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.03190376569037657,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s3",
+      "s5",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.11820083682008369,
+      "random": 0.15951882845188287,
+      "best": 0.07845188284518828
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 6,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.25523012552301255,
+      "random": 0.25523012552301255,
+      "best": 0.25523012552301255
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.03190376569037657,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.03190376569037657,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 1,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.03190376569037657,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s3",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.06380753138075314,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 6,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s8"
+     ],
+     "catch": 5,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.25523012552301255,
+      "marked": 0.03556485355648536,
+      "random": 0.03190376569037657,
+      "best": 0.0
+     },
+     "better_than_random": false
+    }
+   }
+  },
+  {
+   "rig": "counted/17",
+   "name": "Cryostat sectioning and slide mounting",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s4",
+    "s5",
+    "s7",
+    "s8"
+   ],
+   "blind_only_later": [],
+   "blind_on_fewer_than_3_faults": [],
+   "unseen_by_step": {
+    "s4": {
+     "smallest_size": 10.471,
+     "unseen_faults": 94
+    },
+    "s5": {
+     "smallest_size": 10,
+     "unseen_faults": 52
+    },
+    "s7": {
+     "smallest_size": 18.197,
+     "unseen_faults": 106
+    },
+    "s8": {
+     "smallest_size": 19.055,
+     "unseen_faults": 76
+    }
+   },
+   "spoiling_faults": 1638,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.20024420024420025,
+      "random": 0.20024420024420025,
+      "best": 0.20024420024420025
+     },
+     "better_than_random": false
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.20024420024420025,
+      "random": 0.20024420024420025,
+      "best": 0.20024420024420025
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 3,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.025030525030525032,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 3,
+     "right": 1,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 7,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.0,
+      "random": 0.025030525030525032,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.20024420024420025,
+      "marked": 0.057387057387057384,
+      "random": 0.10012210012210013,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  },
+  {
+   "rig": "counted/19",
+   "name": "Nanoparticle sizing by dynamic light scattering",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s2",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "blind_only_later": [
+    "s2"
+   ],
+   "blind_on_fewer_than_3_faults": [
+    "s5"
+   ],
+   "unseen_by_step": {
+    "s2": {
+     "smallest_size": 16.596,
+     "unseen_faults": 69
+    },
+    "s4": {
+     "smallest_size": 17.378,
+     "unseen_faults": 59
+    },
+    "s5": {
+     "smallest_size": 26.303,
+     "unseen_faults": 1
+    },
+    "s6": {
+     "smallest_size": 54.954,
+     "unseen_faults": 14
+    }
+   },
+   "spoiling_faults": 578,
+   "crashed": 0,
+   "lines_missing": {
+    "question2": 0,
+    "question1": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-question1": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s2",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0017301038062283738,
+      "random": 0.12370242214532871,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s2",
+      "s7",
+      "s8"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.12802768166089964,
+      "random": 0.1546280276816609,
+      "best": 0.0017301038062283738
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.24740484429065743,
+      "random": 0.24740484429065743,
+      "best": 0.24740484429065743
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0,
+      "random": 0.06185121107266436,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0,
+      "random": 0.06185121107266436,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 6,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0,
+      "random": 0.06185121107266436,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 1,
+     "thin_caught": 1,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0,
+      "random": 0.09277681660899653,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0017301038062283738,
+      "random": 0.09277681660899653,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question1": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0017301038062283738,
+      "random": 0.09277681660899653,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s2",
+      "s4",
+      "s6",
+      "s8"
+     ],
+     "catch": 3,
+     "miss": 1,
+     "false_alarm": 2,
+     "right": 2,
+     "later_caught": 1,
+     "thin_caught": 0,
+     "unseen": {
+      "checks": 5,
+      "as_it_is": 0.24740484429065743,
+      "marked": 0.0017301038062283738,
+      "random": 0.09277681660899653,
+      "best": 0.0
+     },
+     "better_than_random": true
+    }
+   }
+  }
+ ],
+ "question2": {
+  "catch": 58,
+  "miss": 9,
+  "false_alarm": 5,
+  "right": 45,
+  "later_caught": 13,
+  "thin_caught": 2,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 56,
+   "miss": 7
+  },
+  "wrong": 14,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 15,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.01652992672453601,
+   "random": 0.14291855791915345,
+   "best": 0.010489638731620444
+  },
+  "later": 19
+ },
+ "question1": {
+  "catch": 57,
+  "miss": 10,
+  "false_alarm": 8,
+  "right": 42,
+  "later_caught": 13,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 56,
+   "miss": 7
+  },
+  "wrong": 18,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 14,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.016016824287299437,
+   "random": 0.1347044792515884,
+   "best": 0.008406324454064659
+  },
+  "later": 19
+ },
+ "plain": {
+  "catch": 60,
+  "miss": 7,
+  "false_alarm": 7,
+  "right": 43,
+  "later_caught": 14,
+  "thin_caught": 2,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 58,
+   "miss": 5
+  },
+  "wrong": 14,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 15,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.012533917981782047,
+   "random": 0.13260084875110653,
+   "best": 0.004882159216161894
+  },
+  "later": 19
+ },
+ "spelled": {
+  "catch": 59,
+  "miss": 8,
+  "false_alarm": 2,
+  "right": 48,
+  "later_caught": 17,
+  "thin_caught": 4,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 55,
+   "miss": 8
+  },
+  "wrong": 10,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 14,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.03982158042534393,
+   "random": 0.15603217772085745,
+   "best": 0.022405487847205675
+  },
+  "later": 19
+ },
+ "sheet-question2": {
+  "catch": 56,
+  "miss": 11,
+  "false_alarm": 27,
+  "right": 23,
+  "later_caught": 14,
+  "thin_caught": 2,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 54,
+   "miss": 9
+  },
+  "wrong": 38,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 10,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.034134308324995186,
+   "random": 0.08694578681041243,
+   "best": 0.004088469261662033
+  },
+  "later": 19
+ },
+ "sheet-question1": {
+  "catch": 54,
+  "miss": 13,
+  "false_alarm": 31,
+  "right": 19,
+  "later_caught": 13,
+  "thin_caught": 1,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 53,
+   "miss": 10
+  },
+  "wrong": 44,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 10,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.029252229085439316,
+   "random": 0.0801569249745832,
+   "best": 0.0016884335809569453
+  },
+  "later": 19
+ },
+ "sheet-plain": {
+  "catch": 46,
+  "miss": 21,
+  "false_alarm": 19,
+  "right": 31,
+  "later_caught": 10,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 46,
+   "miss": 17
+  },
+  "wrong": 40,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 11,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.04851175463403019,
+   "random": 0.12805339759961148,
+   "best": 0.008773108418752108
+  },
+  "later": 19
+ },
+ "probe": {
+  "catch": 51,
+  "miss": 16,
+  "false_alarm": 5,
+  "right": 45,
+  "later_caught": 15,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 51,
+   "miss": 12
+  },
+  "wrong": 21,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 13,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.039186091384236094,
+   "random": 0.16840609860190767,
+   "best": 0.03084290302922171
+  },
+  "later": 19
+ },
+ "names": {
+  "catch": 11,
+  "miss": 56,
+  "false_alarm": 5,
+  "right": 45,
+  "later_caught": 3,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 11,
+   "miss": 52
+  },
+  "wrong": 61,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 5,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.25482540771242207,
+   "random": 0.27120713460593787,
+   "best": 0.1837110745135364
+  },
+  "later": 19
+ },
+ "nothing": {
+  "catch": 0,
+  "miss": 67,
+  "false_alarm": 0,
+  "right": 50,
+  "later_caught": 0,
+  "thin_caught": 0,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 0,
+   "miss": 63
+  },
+  "wrong": 67,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 0,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.31876644281039584,
+   "random": 0.31876644281039584,
+   "best": 0.31876644281039584
+  },
+  "later": 19
+ },
+ "everything": {
+  "catch": 67,
+  "miss": 0,
+  "false_alarm": 50,
+  "right": 0,
+  "later_caught": 19,
+  "thin_caught": 4,
+  "lines_missing": 0,
+  "thin": 4,
+  "without_thin": {
+   "catch": 63,
+   "miss": 0
+  },
+  "wrong": 50,
+  "steps": 117,
+  "rigs": 15,
+  "rigs_better_than_random": 0,
+  "mean_unseen": {
+   "as_it_is": 0.31876644281039584,
+   "marked": 0.0,
+   "random": 0.0,
+   "best": 0.0
+  },
+  "later": 19
+ },
+ "first_try_only": {
+  "question2": {
+   "catch": 55,
+   "miss": 8,
+   "false_alarm": 5,
+   "right": 41,
+   "later_caught": 11,
+   "thin_caught": 2,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 53,
+    "miss": 6
+   },
+   "wrong": 13,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 14,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.016660215608221358,
+    "random": 0.13934026163606777,
+    "best": 0.01033853849696428
+   },
+   "later": 17
+  },
+  "question1": {
+   "catch": 53,
+   "miss": 10,
+   "false_alarm": 7,
+   "right": 39,
+   "later_caught": 11,
+   "thin_caught": 1,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 52,
+    "miss": 7
+   },
+   "wrong": 17,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 13,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.01716088316496368,
+    "random": 0.1360541689460296,
+    "best": 0.009006776200783563
+   },
+   "later": 17
+  },
+  "plain": {
+   "catch": 56,
+   "miss": 7,
+   "false_alarm": 6,
+   "right": 40,
+   "later_caught": 12,
+   "thin_caught": 2,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 54,
+    "miss": 5
+   },
+   "wrong": 13,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 14,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.013429197837623622,
+    "random": 0.13380027912408474,
+    "best": 0.005230884874459172
+   },
+   "later": 17
+  },
+  "spelled": {
+   "catch": 55,
+   "miss": 8,
+   "false_alarm": 2,
+   "right": 44,
+   "later_caught": 15,
+   "thin_caught": 4,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 51,
+    "miss": 8
+   },
+   "wrong": 10,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 13,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.04266597902715421,
+    "random": 0.1561479215076414,
+    "best": 0.024005879836291794
+   },
+   "later": 17
+  },
+  "sheet-question2": {
+   "catch": 52,
+   "miss": 11,
+   "false_alarm": 26,
+   "right": 20,
+   "later_caught": 12,
+   "thin_caught": 2,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 50,
+    "miss": 9
+   },
+   "wrong": 37,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 9,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.03657247320535199,
+    "random": 0.08488414133048391,
+    "best": 0.004380502780352178
+   },
+   "later": 17
+  },
+  "sheet-question1": {
+   "catch": 50,
+   "miss": 13,
+   "false_alarm": 29,
+   "right": 17,
+   "later_caught": 11,
+   "thin_caught": 1,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 49,
+    "miss": 10
+   },
+   "wrong": 42,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 9,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.03134167402011355,
+    "random": 0.0803677137332719,
+    "best": 0.0018090359795967272
+   },
+   "later": 17
+  },
+  "sheet-plain": {
+   "catch": 43,
+   "miss": 20,
+   "false_alarm": 19,
+   "right": 27,
+   "later_caught": 8,
+   "thin_caught": 0,
+   "lines_missing": 0,
+   "thin": 4,
+   "without_thin": {
+    "catch": 43,
+    "miss": 16
+   },
+   "wrong": 39,
+   "steps": 109,
+   "rigs": 14,
+   "rigs_better_than_random": 10,
+   "mean_unseen": {
+    "as_it_is": 0.3194766509102981,
+    "marked": 0.050926459796965105,
+    "random": 0.12341330415084424,
+    "best": 0.00849939887603392
+   },
+   "later": 17
+  }
+ },
+ "rule": {
+  "A_beats_random_in_12_of_15_rigs": true,
+  "A_rigs": 15,
+  "B_catches_two_thirds_of_blind_steps": true,
+  "C_doubts_at_most_a_third_of_watched_steps": true,
+  "verdict": "pass"
+ },
+ "rule_if_plain_were_judged": {
+  "A_beats_random_in_12_of_15_rigs": true,
+  "A_rigs": 15,
+  "B_catches_two_thirds_of_blind_steps": true,
+  "C_doubts_at_most_a_third_of_watched_steps": true,
+  "verdict": "pass"
+ },
+ "reads": "the written-out rig does the work, not the question",
+ "probe_against_question_on_code": "asking is not beaten by running the rig with faults",
+ "question_against_plain_on_code": {
+  "rigs_where_fewer_wrong": 1,
+  "rigs_where_more_wrong": 1,
+  "wrong": 14,
+  "wrong_other": 14,
+  "says": "no difference shown"
+ },
+ "question_against_plain_on_sheet": {
+  "rigs_where_fewer_wrong": 4,
+  "rigs_where_more_wrong": 5,
+  "wrong": 38,
+  "wrong_other": 40,
+  "says": "no difference shown"
+ },
+ "second_half_on_sheet": {
+  "rigs_where_fewer_wrong": 5,
+  "rigs_where_more_wrong": 1,
+  "wrong": 38,
+  "wrong_other": 44,
+  "says": "no difference shown"
+ },
+ "second_half_on_later_only_steps": {
+  "steps": 19,
+  "question2_caught": 13,
+  "question1_caught": 13,
+  "says": "no difference shown"
+ }
+}
