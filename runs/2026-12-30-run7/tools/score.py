@@ -108,6 +108,8 @@ for group in sys.argv[1:]:
     res = {"rigs": rows}
     for name in ARMS + RIVALS:
         res[name] = pooled(rows, name)
+    first = [r for r in rows if r["attempt"] == 1]
+    res["first_try_only"] = {name: pooled(first, name) for name in ARMS} if first and len(first) < len(rows) else None
     if group == "counted" and res["question2"]:
         res["rule"] = rule(res["question2"])
         if res["plain"]:
