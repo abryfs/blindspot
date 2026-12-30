@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reading subtracts the block offset, so it reports the set point and cannot see a block that is truly far off, and the aliquot can then stay frozen and read as no effect.
+s2 | BLIND | The pipette weighing covers only the transferred volume, while the true stock particle concentration, which this step owns, has no separate look and could be far too low.
+s3 | WATCHED | The filled-tube volume check is a separate look that would flag any diluent error large enough to change the dilution meaningfully.
+s4 | WATCHED | The counter reading is cross-checked by the imager's independent nuclei count, so a seeding or gain error big enough to hide an effect would show up as disagreement.
+s5 | WATCHED | The vector volume added is measured separately against a range, and any error large enough to lose the effect would fall outside it.
+s6 | BLIND | The incubator probe subtracts the incubator offset, so it reports the set point and cannot reveal a true temperature far from 37 C that kills transduction.
+s7 | BLIND | The nuclei count tests only imager gain, not the camera dark offset, so a large negative offset could drive positives to zero and read as no effect unnoticed.

@@ -1,0 +1,8 @@
+s1 | BLIND | The scanner only counts 40 codes and nothing independently checks that each code is linked to the right sample, so swapped links can erase the group difference.
+s2 | WATCHED | The independent monitoring probe looks at store temperature separately from the controller, so a wrong controller probe that leaves the store badly warm would show.
+s3 | WATCHED | Bench time is only assumed, but even at its worst it cannot flatten the result, while the airlock log, light beam, seat switch and later code match cover the other faults.
+s4 | BLIND | Both temperature looks read the general store temperature and neither reads the rack's shelf, so a warm shelf could degrade the samples for 90 days unseen.
+s5 | BLIND | The chamber display relies on the same probe that controls it, so a badly warm chamber reads -20 C and, with a longer pick still inside the 30-minute limit, can destroy the marker.
+s6 | WATCHED | The door sensor sees only the hatch time and the walk is assumed, but even the worst delays here are too short to flatten the result.
+s7 | BLIND | The bath display repeats its own probe and mixing is simply assumed, so an overheated bath would melt all the ice and damage the marker without any look showing it.
+s8 | BLIND | The blank, standard and control never test how much sample went into the sample wells, so a short volume can shrink the group difference while all three pass.

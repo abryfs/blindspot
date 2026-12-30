@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong concentration or counting-chamber depth leaves the actual cell number off, and the s8 viable-events count would show it.
+s2 | WATCHED | The conductivity meter reads the buffer directly and stops the run if it is outside 12 to 18 mS/cm.
+s3 | BLIND | The sample temperature can drift after its reading, and a warm sample would lower transfection with nothing later checking it. The gap is caught by the caliper reading.
+s4 | WATCHED | A wrong voltage or capacitance shows up in the s5 peak voltage and time constant readings, which stop the run.
+s5 | WATCHED | The peak voltage and time constant readings are taken directly on the delivered pulse and stop the run if they are out of range.
+s6 | WATCHED | A wrong transferred fraction scales the cell number, and the s8 viable-events reading would show a large error.
+s7 | BLIND | The incubator temperature can drift after its display reading, and a moderate drift could cut expression without any later check showing it.
+s8 | BLIND | A wrong cytometer gain can push true positives below the gate so they read as negative, and the only reading, viable events, does not check gain.

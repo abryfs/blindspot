@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide checks the lamp only at the start and the centre tile checks it only once, so a lamp that fails after that tile's look (lamp_rel can drift) can flatten the result with nothing showing it.
+s2 | BLIND | Stain that fades after the centre-tile brightness look can pull the result below 65, and no later look measures marker signal.
+s3 | WATCHED | The image-shift, camera-angle and nuclear-density looks expose any pixel size, angle or stage scale error large enough to flatten the result, including pixel and stage errors that cancel in the shift test.
+s4 | WATCHED | The corner mark is compared with the crosshair on the image itself, so a home offset large enough to move the counting region off the tissue shows.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong marker channel offset, but the separate marker brightness look on the centre tile falls out of range before the defocus can flatten the result.
+s6 | BLIND | Stage readback and file count say nothing about focus, so z drift that sets in after the centre-tile look can blur the marker signal unseen.
+s7 | WATCHED | Even the worst seam error removes at most 19% of the cells, which is not enough on its own to take a real effect below 65.
+s8 | BLIND | Nothing independently checks how many labelled cells the segmentation detects, so a large loss of detection reads as no effect.

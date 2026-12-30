@@ -1,0 +1,8 @@
+s1 | WATCHED | The switch-to-index travel check catches a shifted home switch, and a later frame offset would show up in the jaw-width and following-error checks at s4 and s7, and it cannot make a real effect read as none.
+s2 | BLIND | The display reads the same control probe that sets the temperature, so a probe offset or a later drift in the true temperature is never separately checked and could change growth unnoticed.
+s3 | BLIND | The cuvette photometer checks only the culture density, so a wrong stock, dose, or compound pipetting that leaves the compound ineffective is never checked.
+s4 | WATCHED | Jaw width confirms the plate is held, following error confirms placement, and the untreated-control OD limit would catch a large liquid loss, while a loss from treated wells would only exaggerate the effect.
+s5 | BLIND | The tachometer reads the motor and not the plate shaking, and the incubation time is only a saved scheduler number, so a long delay that lets treated wells catch up or poor shaker coupling could shrink the effect while untreated OD stays within its limits.
+s6 | BLIND | Dark and air counts were checked once and can drift afterward, and stray light, which compresses OD, has no reading, so the difference can shrink silently.
+s7 | WATCHED | Jaw width and following error check the handoff, and a seating error would distort all wells and cannot make treated and untreated read the same.
+s8 | BLIND | A carriage offset or clipped beam can read the wrong wells or compress OD, and the untreated-control limit can still pass while the blank check is only saved.

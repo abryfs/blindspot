@@ -1,0 +1,8 @@
+s1 | BLIND | Swapped code-to-sample links (link_swap_frac) could mix treated with control and erase the difference, while the scanner only confirms that 40 codes decode, not which sample each tube holds.
+s2 | WATCHED | The controller and the independent monitor look separately at the store temperature, and the highest temperature logged during the hold would show a later warming.
+s3 | BLIND | Time on the bench before loading (bench_min) could degrade the marker, and no reading covers it because the airlock log times only the airlock.
+s4 | BLIND | A warm shelf (shelf_off_c) could degrade the tubes while the controller and independent probe, which do not measure that shelf, still read in range.
+s5 | BLIND | If the picking chamber probe reads wrong (pick_probe_off_c), the chamber can be warm while its display, fed by that probe, shows an accepted value.
+s6 | BLIND | The door sensor times only the open hatch, so a long walk to the bench (walk_min) would leave no trace.
+s7 | BLIND | Poor mixing (mixed_frac) is never checked, and the bath display and ice check would not show it.
+s8 | WATCHED | The blank, top standard and known control sample test the reader, standards and loading against expected values, so an error large enough to hide the effect should stop the run.

@@ -1,0 +1,8 @@
+s1 | BLIND | The light meter reading cannot expose its own gain error, and the lux, camera height and tilt can all drift after the step with nothing rechecking them, so a scale error that shrinks the effect would go unseen.
+s2 | BLIND | The scale and the arena-width check both come from the same ruler clicks, so a wrong ruler length or a lifted ruler shifts both together and they cannot disagree.
+s3 | WATCHED | Later glare or outline drift is caught by the s6 grey and wall-gap checks and by the s8 percentage of samples where an animal was found.
+s4 | WATCHED | The 20 g check weight is a separate look at balance offset, and the mouse weight reading shows body weight.
+s5 | BLIND | The injection volume is only saved and is worked out from the label, so a wrong stock concentration, dose, vial mix-up, leak or syringe error is never checked independently.
+s6 | BLIND | The grey and wall-gap checks cannot see odor residue or handling stress, which could blunt the drug response without any reading showing it.
+s7 | BLIND | Nothing independently checks the drug group's exploratory drive or jitter, so a changed response could erase the effect while the frame count and vehicle path still look fine.
+s8 | WATCHED | Coat reflectance problems show up in the percentage of samples where an animal was found, and the vehicle mean distance gives a plausibility check on the output.

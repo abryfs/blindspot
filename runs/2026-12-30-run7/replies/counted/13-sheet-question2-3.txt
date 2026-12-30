@@ -1,0 +1,8 @@
+s1 | BLIND | Lamp output and dark offset can drift after their checks, and the only later brightness reading is a wide-range, saved-only value from the centre tile, which cannot reveal a dark shift, a moderate dimming or any change after that tile.
+s2 | BLIND | The marker stain can be weak or fade enough to lose dim positive cells while the centre-tile level stays within its broad range, and nothing checks fading after that tile.
+s3 | WATCHED | The image shift over a commanded move compares the camera with the stage, so an error in pixel size, camera angle or stage scale has an independent way to show up.
+s4 | WATCHED | The camera's view of a physical mark on the slide checks the home position independently of the homing mechanism, and that offset is fixed once homed.
+s5 | BLIND | Both focus readings come from the nuclear stain and plane fit, so a wrong stored marker-channel offset could blur the positive cells while both pass.
+s6 | BLIND | Focus can drift after autofocus, especially after the centre tile, and no reading directly checks marker focus across the rest of the scan.
+s7 | BLIND | Both seam readings are the stitcher's own report of its matching, with no separate check that tiles were placed correctly.
+s8 | BLIND | The all-nuclei count shares the segmentation and does not look at the marker channel, so lost marker detections or marker-positive debris could hide a real rise unnoticed.

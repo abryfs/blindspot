@@ -1,0 +1,8 @@
+s1 | BLIND | The cell counter's reading depends on the chamber depth, so a depth error makes the real concentration wrong while the count still looks on target, and nothing separate checks it.
+s2 | WATCHED | A conductivity meter separately measures the buffer, and a large error would fall outside 12–18 and stop the run.
+s3 | BLIND | The ice-bath thermometer was read once and the sample temperature can still drift afterward, so the later change goes unseen.
+s4 | WATCHED | The peak voltage and time constant readings at s5 reflect the voltage and capacitance settings, so a large error would stop the run.
+s5 | WATCHED | The peak voltage and time constant are measured on the delivered pulse and gated, so a large error would stop the run.
+s6 | BLIND | No reading is taken here, and the saved, wide-range viable-events count at s8 would not reveal a loss in the transfer.
+s7 | BLIND | Only the incubator's own display is read and the temperature can still change later, so nothing separate confirms it stayed correct.
+s8 | BLIND | The saved viable-events count does not check cytometer gain, so a gain error could hide or distort the percentage-positive result.

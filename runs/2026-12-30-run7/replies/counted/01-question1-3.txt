@@ -1,0 +1,8 @@
+s1 | WATCHED | The index-pulse travel check is a separate look at the homing offset, and any large arm misalignment later shows in the following-error and jaw-width looks and in the control OD.
+s2 | WATCHED | The display reads the same probe that sets the temperature, so it cannot disagree, but any temperature error that kills the effect also lowers the untreated-well growth, which the control OD range check would flag.
+s3 | BLIND | The only look is the culture OD, and nothing checks the compound volume, stock concentration or dose, so a weak dose gives "no effect" while control, blank and culture all look normal.
+s4 | WATCHED | The jaw-width encoder and the servo following error are separate looks, and a dropped or spilled plate would collapse the control OD.
+s5 | WATCHED | The tachometer sees only the motor, not the plate, but poor shaker coupling or wrong temperature or time cuts growth enough for the control OD check to catch it, and the scheduler timestamps also look at the time.
+s6 | WATCHED | The stored references are range-checked, and later drift in lamp or dark counts shows in the blank OD and control OD looks, while lamp offsets cancel in the difference.
+s7 | WATCHED | The jaw width and nest following-error looks catch a failed grip or gross misplacement, and milder spill or beam clipping lowers the control OD below its range.
+s8 | WATCHED | A clipped beam or a mis-seated plate flattens the untreated-well reading, which the control OD range check catches.

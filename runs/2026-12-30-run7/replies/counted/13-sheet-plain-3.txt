@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can dim after the reference slide is read, losing dim marker cells while the centre-tile brightness stays inside its very wide 1000 to 6000 range.
+s2 | BLIND | Weak staining can push marker cells below detection, no reading is taken here, and a moderate loss would still pass the later wide brightness range.
+s3 | WATCHED | An error in pixel size, stage scale or camera angle large enough to matter shows directly in the image-shift readings, which stop the run.
+s4 | WATCHED | The corner mark distance measures the homing offset itself and stops the run if the scan origin is materially displaced.
+s5 | BLIND | A wrong marker channel offset blurs only the marker image, which the nuclear-stain focus readings cannot see and the broad marker brightness range can miss.
+s6 | BLIND | Focus can drift after autofocus and blur marker cells out of the count while stage step, file count and overlap matching still pass and brightness stays in range.
+s7 | WATCHED | A stitching error large enough to lose or duplicate many cells should show as poor overlap correlation or abnormal tile displacement.
+s8 | BLIND | Reduced marker detection sensitivity lowers the labelled-cell count, while the only reading counts all nuclei and says nothing about marker detection.

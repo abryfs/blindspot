@@ -1,0 +1,8 @@
+s1 | WATCHED | Cell number is exposed by the counter looks and by the s2 microscope confluence look, so any count error large enough to cut the signal would be flagged.
+s2 | BLIND | The temperature and CO2 displays show the set point rather than the true value, and monolayer can drift after the confluence look, which cuts the compound response while the ionomycin control and signal test stay normal.
+s3 | WATCHED | Loading time is looked at directly, and a low dye concentration or low dye activity shows up in the s6 signal test and in the ionomycin control.
+s4 | BLIND | Only the source volume is checked, so a wrong stock concentration, transfer volume, diluent volume or lost compound in solution leaves little or no compound, while the vehicle and ionomycin controls still read normal.
+s5 | BLIND | The stage display shows the set point rather than the true temperature, and a real stage offset or drift suppresses the receptor response without affecting any control.
+s6 | WATCHED | The signal test covers the baseline, and any later drift in dye light, LED, camera bias, background or resting calcium disturbs the vehicle or ionomycin control looks in s8.
+s7 | WATCHED | Poor sealing, a wrong volume or a wrong tip height weakens the ionomycin control far sooner than the saturating compound dose, so the control look flags it, and the encoder-offset case ends up in that same control look.
+s8 | BLIND | Receptor_frac can drift down so the compound effect disappears, while the ionomycin control bypasses the receptor and still reads normal.

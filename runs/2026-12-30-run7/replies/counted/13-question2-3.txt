@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide and the centre-tile brightness show the lamp only when they are read, so under the rig's drift rule a lamp that fades after the s6 look can erase the labelled cells with nothing looking again.
+s2 | BLIND | The stain can still fade after the s6 centre-tile brightness look, and the later nuclear count does not respond to marker stain, so a late loss reads as no effect.
+s3 | WATCHED | A matched pixel-size and stage-scale error can fool the calibration, stage readback and stitcher, but any error large enough to push the result below 65 also drops the nuclear density in s8 out of range.
+s4 | WATCHED | The corner-mark image shows any home offset large enough to move the counting region off the tissue.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong marker channel offset, but the marker brightness in s6 goes out of range before that defocus can pull the result below 65.
+s6 | BLIND | Focus can drift in z after the centre-tile brightness look, blurring away the labelled cells while the stage readback, file count and nuclear density stay in range.
+s7 | WATCHED | Even the worst stitching error removes at most 19% of the measured cells, which is not enough on its own to make a real effect read below 65.
+s8 | BLIND | A segmentation that misses marker-positive cells changes the result directly, while the only s8 look counts all nuclei and never tests marker detection.

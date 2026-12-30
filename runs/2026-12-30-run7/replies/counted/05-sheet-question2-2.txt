@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the heated block rather than the aliquot, and the aliquot temperature can still change later, so a thaw-damaged vector would go unseen.
+s2 | WATCHED | The gravimetric pipette check is a separate, tight look at the transferred volume, and a wrong volume would show in the saved number.
+s3 | WATCHED | The filled tube volume is measured directly within a tight range, so a diluent error would show, and a transfer error would show in the s2 weighing.
+s4 | BLIND | The automated counter is the only measure of the seeded cells, and a gain error within the wide 70000–130000 range would pass and feed straight into the back-calculation.
+s5 | WATCHED | The vector volume added is read directly within a tight range, so a wrong volume would show in the saved number.
+s6 | BLIND | A single probe reading taken at one moment cannot show later drift of incubator temperature, and the incubator's own offset error is not checked by anything separate.
+s7 | BLIND | The imaged nuclei count shares the imager's gain and dark offset with the positive count, and its wide range lets a biased count pass without anything separate checking it.

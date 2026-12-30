@@ -1,0 +1,8 @@
+s1 | WATCHED | The Tris mass and water volume are fixed once the step is done and checked independently, and any error large enough to pull the result below 0.5 would fall far outside those ranges.
+s2 | WATCHED | A bath or thermostat error, including later drift, is exposed by the reference thermometer and fixed-point looks at this step and again up to after the reading.
+s3 | WATCHED | A wrong standard is caught at calibration, and electrode offset or slope faults are caught by the independent cell looks at s3, after the titration and after the reading.
+s4 | WATCHED | The acid strength and delivered volume are each measured independently and do not change after the step.
+s5 | WATCHED | A pH far enough from 7.4 to flatten the result fails the second-electrode look, either at this step or after the reading if it drifts later.
+s6 | WATCHED | The pipetted volumes are weighed, and enzyme activity and substrate strength are measured both here and again after the reading.
+s7 | WATCHED | A wrong incubation time large enough to matter is caught by the independent camera and radio clock.
+s8 | WATCHED | The photometer gain, zero and light path are checked right after the reading and do not drift, so a fault that flattens the result would show.

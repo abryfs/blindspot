@@ -1,0 +1,8 @@
+s1 | WATCHED | A bad calibration offset or slope shifts the true pH, and the later optical density look at s7 reads cell mass independently of the electrode, so a growth loss would show there.
+s2 | WATCHED | The level sensor looks at the true volume, and the initial glucose cannot push the result to "no effect" because the fed glucose keeps total glucose above the saturation level.
+s3 | WATCHED | The seed count is checked against a range, and contamination or a wrong inoculum would lower the optical density read at s7.
+s4 | BLIND | The temperature and dissolved-oxygen checks read through the same RTD offset and oxygen probe gain that the act used, so they cannot disagree, and broth temperature and dissolved oxygen can drift after the optical density look at s7.
+s5 | WATCHED | The pH check uses the same electrode and calibration as the act, but the true pH does not drift afterward, so a wrong pH would show as low cell mass in the s7 optical density.
+s6 | WATCHED | The totalizer check only reads the set target, but the fed glucose does not drift and a pump shortfall would show as low optical density at s7.
+s7 | WATCHED | The optical density path and blank errors do not enter the titre result, so this step cannot turn a real effect into "no effect".
+s8 | BLIND | The assay gain and blank are assumed from the standard curve with no separate look, and a low gain would read a real titre as below FLAT with nothing in the run to show it.

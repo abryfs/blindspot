@@ -1,0 +1,8 @@
+s1 | WATCHED | The display, shelf thermometer and resistor plate checks cover temperature and analyzer errors, and any CO2 error large enough to blunt the kill would also crash cell growth and fail the pre-addition cell index look in s4.
+s2 | BLIND | The treated-well contact resistance can drift upward after the background sweep, raising the treated wells' final signal and masking the kill, and no look is taken on the treated wells at the end.
+s3 | BLIND | A large resistant_frac removes the drug effect, and neither the live count nor the viability look reflects it.
+s4 | BLIND | The treated-well cell count can drift upward after the normalisation sweep and mask the kill, and only the vehicle wells get a final look.
+s5 | BLIND | The stock's true active concentration (or the working dilution) can be far lower than labelled, while the only look is on the dialled pipette volume.
+s6 | BLIND | A large misplaced_frac, or a dose that drifts down after addition, cuts the kill, and the sweep-ratio looks only see cell loss, not dose.
+s7 | BLIND | The true kill fraction can be far smaller than expected with no look on the treated wells, and the display and vehicle-well checks do not reveal it.
+s8 | BLIND | Dead cells left on the electrodes keep the treated signal up and hide the effect, and no look tests for it.

@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter looks at concentration, and the flow cytometer's viable-event count, which scales with cell concentration, is a second look that shares nothing with it.
+s2 | WATCHED | The conductivity meter reads the true buffer conductivity, and the pulse time constant look at s5 would also expose a wrong conductivity.
+s3 | BLIND | Sample temperature drifts after the one thermometer look at s3, and nothing looks again before the result is read, so warming would go unseen (the gap is separately checked by the caliper).
+s4 | WATCHED | The voltage and capacitance offsets show up in the s5 peak voltage and time constant looks, which read the true delivered values.
+s5 | WATCHED | Both the true peak voltage and the true time constant are compared with ranges, and the gap is separately checked by the caliper.
+s6 | WATCHED | Recovery fraction multiplies directly into the cytometer's viable-event count, so a poor transfer would show up there.
+s7 | BLIND | Incubator temperature can drift after the single display look at s7, and nothing looks again before the result is read.
+s8 | WATCHED | Cytometer gain scales the viable-event look as it does the result, so a gain that would cut the signal would also show as a low count.

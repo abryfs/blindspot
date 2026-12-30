@@ -1,0 +1,8 @@
+s1 | BLIND | If the cell temperature sensor drifts after the bare measurement, the controller keeps the display at 25 C while the coated sample really runs warmer and reads smaller, and the display is only that same sensor reporting on itself.
+s2 | BLIND | The scattering angle can shift after the latex check has passed, for instance between the bare and coated runs, shrinking the coated diameter with nothing independent looking at the angle again.
+s3 | WATCHED | Salt, dust or viscosity errors act through the shared buffer, and an error large enough to hide the growth (such as salt clumping the bare gold) should show in the bare diameter, polydispersity or count rate.
+s4 | BLIND | Inactive or too little polymer, or too short a reaction, can leave the particles uncoated, and nothing checks the coating independently of the final size (the timer records only time).
+s5 | WATCHED | Spin losses show in the absorbance, and bare clumping large enough to cancel the growth should push the saved bare diameter or its polydispersity out of range.
+s6 | BLIND | Bare particles carried into or swapped into the coated cuvette pull its diameter down to the control's, while liquid height and the other readings still look normal.
+s7 | WATCHED | A cold bare sample or bubbles big enough to hide the growth would inflate the bare diameter beyond its accepted range, which is recorded even though it does not stop the run.
+s8 | BLIND | A coated sample loaded warm and not equilibrated reads too small, while the temperature display reports the block rather than the liquid and no other reading checks its size.

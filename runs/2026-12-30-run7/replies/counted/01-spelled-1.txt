@@ -1,0 +1,8 @@
+s1 | WATCHED | A shift in the home switch is caught by the encoder look, and a later arm-frame error big enough to ruin the reading either drops the control OD below 0.4 or trips a servo look, because the effect is still about 0.33 or more whenever the control look passes.
+s2 | WATCHED | A hidden probe offset keeps the display at 37 C, but any temperature error large enough to cut the effect below 0.3 also cuts growth, so the control OD falls below 0.4.
+s3 | BLIND | Knocking stock_mm or compound_pipette_gain down to zero removes the dose and the effect, while the only look (seed OD) and the untreated control wells are unaffected.
+s4 | BLIND | liquid_left can drift down after all the looks and shorten the path length, which shrinks the effect below 0.3 without changing any look.
+s5 | WATCHED | A low shaker coupling or a shortened incubation cuts growth, so the control OD drops below 0.4, and in the range where it passes the effect is still above 0.3.
+s6 | BLIND | lamp_counts can drift to near zero after the stored references and the s8 act, so both readings collapse to the same value, the effect goes to zero, and no look sees it.
+s7 | WATCHED | A nest or seat error that clips the beam enough to hurt the effect also drops the control OD below 0.4 or trips the servo look, and the effect stays at about 0.32 or more where the looks pass.
+s8 | WATCHED | A carriage offset clips the beam, but the control look fails before the effect falls below 0.3, and beam_clipped is recomputed in the act.

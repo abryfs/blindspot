@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong slope shows in the slope look, and an offset that drifts before the s5 pH act shifts the true pH, which cuts growth and shows as low OD at s7.
+s2 | WATCHED | The level-sensor look catches a volume error, and a glucose error cannot cut growth because the fed glucose alone still saturates the glucose term.
+s3 | WATCHED | A low seed count fails the seed look, and contamination that kills growth lowers the OD read at s7.
+s4 | BLIND | The temperature look reads the RTD and so cancels its offset, and the true broth temperature and dissolved oxygen can drift after the OD read at s7, which would silence the titre with no look showing it.
+s5 | WATCHED | A true pH error large enough to suppress growth would show in the electrode pH look and in low OD.
+s6 | WATCHED | The totalizer look reads the target rather than the true pump delivery, but a pump error that cuts the feed lowers growth and shows as low OD at s7.
+s7 | WATCHED | Its path and blank errors affect only the OD reading and never the titre, so they cannot make a real effect read as none.
+s8 | BLIND | A low assay gain can push the measured titre below FLAT, and there is no look after this step to reveal it.

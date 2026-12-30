@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reading is cell_conc × chamber_depth / set depth, so a low true concentration can be hidden by a depth error that cancels it, and the low density then shrinks the effect unseen.
+s2 | WATCHED | The conductivity meter reads the true buffer value directly, and any error large enough to cut the time constant below 5 ms would also fail the s5 time-constant look.
+s3 | BLIND | The sample temperature is checked at the ice bath but can drift upward afterward, and nothing later re-reads it even though a warm sample cuts the effect.
+s4 | WATCHED | A bad voltage offset shows in the s5 peak-voltage look and a bad capacitance offset shows in the s5 time-constant look, so both are caught.
+s5 | WATCHED | Delivered voltage and time constant are looked at directly against their ranges, so errors large enough to matter fall outside them.
+s6 | BLIND | The step has no check, and a recovery fraction of about 0.2–0.4 still passes the viable-events look (which is also scaled by cytometer gain) while cutting the true effect by a large factor.
+s7 | BLIND | The incubator display is checked at the end of the step, but the true temperature can drift away from 37 C afterward and nothing later shows it.
+s8 | BLIND | A low cytometer gain, around 0.25, still passes the wide viable-events look but scales the read result down enough to look like no effect.

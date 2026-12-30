@@ -1,0 +1,8 @@
+s1 | WATCHED | Any knock to the lighting, camera height, tilt or focus either trips a look (lux, grey level, found percent) or shrinks the vehicle distance below its 25 m floor, and keeping that distance up keeps the effect above FLAT.
+s2 | WATCHED | A scale error large enough to halve the effect pushes the px-per-cm and arena-width looks out of range.
+s3 | WATCHED | Glare or outline shift big enough to cut the effect meaningfully drops the animal-found percentage below 95, and the smaller errors the looks allow barely change the effect.
+s4 | WATCHED | A balance error shows on the check-weight look, and a true body-weight change is cancelled because the dose is worked from the same weight.
+s5 | BLIND | A vial mix-up fraction near 0.5 cancels the drug-versus-vehicle difference, and no look measures the mix-up (the vehicle-distance look is computed without it).
+s6 | WATCHED | Residue or stress that cuts the effect below FLAT also drops the vehicle-group distance below its 25 m look.
+s7 | WATCHED | A change in path length, dropped frames or jitter that cuts the effect to FLAT also pushes the frame count or the vehicle-distance look out of range.
+s8 | WATCHED | A coat-reflectance error large enough to hide the effect makes the animal-found percentage fall below 95, and smaller ones barely change the effect.

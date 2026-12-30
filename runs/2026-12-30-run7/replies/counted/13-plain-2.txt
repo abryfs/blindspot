@@ -1,0 +1,8 @@
+s1 | WATCHED | A bad lamp, dark level or flat field at warm-up trips its own looks or is corrected for, and later lamp or dark drift large enough to flatten the result pushes the marker level at s6 out of range.
+s2 | BLIND | A slide that slips about 3.1 mm after the corner check, with staining at about 0.45 of normal, keeps the s6 marker level and s8 nuclei count just in range while a real effect reads about 61, below 65.
+s3 | WATCHED | Pixel size and stage scale can be wrong together and pass s3, but an error large enough to flatten the result drops the s8 nuclei count below its range.
+s4 | WATCHED | A home offset large enough to move the counting region off the tissue puts the corner mark far outside its range.
+s5 | WATCHED | A channel offset error alone that dims the marker images enough to flatten the result also drops the s6 marker level below its range.
+s6 | BLIND | Focus can drift after the centre-tile brightness look, blurring the marker signal to nothing, and no later look depends on it.
+s7 | WATCHED | Even the worst seam error removes only 19% of the cells, which is not enough on its own to take a real effect below 65.
+s8 | BLIND | Segmentation can miss most labelled cells while the only s8 look, a count of all nuclei, does not depend on the detection rate.

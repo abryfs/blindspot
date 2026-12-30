@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide checks the lamp only before the scan, and in this program a lamp that dims after the tile brightness look still lowers the result with nothing looking again.
+s2 | BLIND | The stain can fade after the centre-tile brightness look in s6, and no later look would show it before the result is read.
+s3 | WATCHED | The image-shift, angle, stitching and separate nuclear-density looks together catch any calibration error large enough to pull a real effect below 65, including pixel and stage errors that cancel in the s3 check.
+s4 | WATCHED | The corner mark is viewed directly, so an origin error large enough to move the counting region off the tissue falls outside the ±300 µm range.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong marker offset, but the separate marker brightness look in s6 flags any focus error large enough to hide the effect.
+s6 | BLIND | Focus can drift in z after the centre-tile brightness look, blurring the result's inputs with no later look to show it.
+s7 | WATCHED | Even the worst seam error removes only 19% of cells, which leaves a real effect at about 79 and so cannot by itself make it read as none.
+s8 | BLIND | The labelled-cell detection rate is assumed, and the all-nuclei count does not depend on it, so poor marker segmentation would read as no effect unnoticed.

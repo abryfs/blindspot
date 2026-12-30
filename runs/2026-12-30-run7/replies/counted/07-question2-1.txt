@@ -1,0 +1,8 @@
+s1 | WATCHED | The microscope confluence look in s2 and the signal test in s6 are separate looks that would catch too few or too many cells, even though the counter's bias is shared with its own reading.
+s2 | BLIND | The incubator displays read the setpoint plus the same offset, and monolayer can drift after the microscope look and after the s6 signal test, while the ionomycin control does not depend on monolayer health.
+s3 | WATCHED | A wrong dye concentration, load time or dye activity would show in the s6 signal test and in the s8 ionomycin control, and dye_active drift after s6 is irrelevant because the result uses the measured dye_light.
+s4 | BLIND | Only the source volume is surveyed, and no look touches stock concentration, the transferred nanoliters, the diluent volume or compound coming out of solution, and the vehicle and ionomycin wells do not depend on the compound.
+s5 | BLIND | The stage display is read off the same offset as the true temperature error, and the stage can drift afterwards, with no look at the compound-specific temperature effect; the source shift that lowers the added volume is also unlooked.
+s6 | WATCHED | The signal test and dark frame are checked again in s8, where the vehicle wells (dF/F0 near zero) and the ionomycin control would expose drift in dye light, background, LED, camera bias or resting calcium.
+s7 | BLIND | The encoder height look shares the tip offset with the true height, and a mid-range tip height error cuts the compound dose while the saturating ionomycin control still reads in range.
+s8 | BLIND | Receptor fraction drifts and only the compound response uses it, so the ionomycin control bypasses the receptor and a loss of receptor response would read as no effect with every look in range.

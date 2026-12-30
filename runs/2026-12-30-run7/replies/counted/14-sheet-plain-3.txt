@@ -1,0 +1,8 @@
+s1 | BLIND | The slope reading is checked, but the electrode offset (ph_asym_true) can be wrong or drift later, and the electrode's own pH readings cannot reveal that.
+s2 | BLIND | The level sensor reading catches a wrong volume, but a wrong initial glucose has no reading of its own and could change the outcome unnoticed.
+s3 | WATCHED | The seed viable count is read and stops the run if off, and contamination would also show up in the later OD reading.
+s4 | BLIND | The RTD offset corrupts the very temperature reading used to check it, and broth temperature and DO can change after the readings are taken.
+s5 | WATCHED | The pH reading with a stop limit catches a wrong broth pH, since the electrode itself is not the fault at this step.
+s6 | BLIND | The totalizer reflects the pump's own count, so a pump error or wrong fed glucose is not revealed, and the saved number is not checked against anything.
+s7 | WATCHED | The OD reading has a stop limit, and OD path or blank errors do not feed into the titre result.
+s8 | BLIND | Assay gain and blank errors act directly on the result, and no reading is taken at this step to expose them.

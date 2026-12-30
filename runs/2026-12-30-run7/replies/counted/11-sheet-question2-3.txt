@@ -1,0 +1,8 @@
+s1 | BLIND | The lux meter's own gain error and later drift in floor lux, camera height, tilt or focus are checked only by that same meter and by one-time readings taken before the later change, so a lighting or optics shift that masks the drug effect could go unseen.
+s2 | WATCHED | The on-screen arena width is checked against the arena's known 50 cm, which is a separate reference, and any scale error large enough to matter falls outside the accepted px/cm range.
+s3 | WATCHED | Later glare or outline shift would show up in the s6 outline-gap and floor-grey checks and in the s8 percentage of samples where an animal was found.
+s4 | WATCHED | A separate 20 g check weight validates the balance and the mouse weight is range-checked, so weight errors stay small.
+s5 | BLIND | Stock concentration, vial mix-up, leakage and the dose actually delivered are never measured (the written volume is only saved), so a mouse that effectively got no drug would go unnoticed.
+s6 | BLIND | Handling stress is not measured anywhere and could suppress activity and mask the drug effect while the vehicle mean distance still falls in range.
+s7 | WATCHED | The frame count catches dropped frames, and jitter or abnormal exploration that distorts distance would push the vehicle mean distance outside its range.
+s8 | WATCHED | Coat reflectance problems would lower the percentage of samples where an animal was found, and the vehicle mean distance gives a further plausibility check.

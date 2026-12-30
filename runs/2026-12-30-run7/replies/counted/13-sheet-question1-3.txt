@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp and dark level are checked only here and can drift afterwards, and the later marker brightness range (1000 to 6000, only saved) is too wide to reveal a moderate dimming that loses labelled cells.
+s2 | BLIND | No reading is taken here, and weak or fading stain or haze can hide labelled cells while the marker brightness stays in range and the nuclear readings need not change.
+s3 | WATCHED | The image shift over a commanded move compares camera with stage, so a sizeable single error in pixel size, camera angle or stage scale would disagree and stop the run.
+s4 | WATCHED | The physical corner mark on the slide is an independent check on where the stage's homing says the origin is.
+s5 | BLIND | The focus readings use only the nuclear stain, so the stored marker channel offset is assumed and a wrong value can blur away labelled cells unnoticed.
+s6 | BLIND | Focus can drift during or after the scan with no later focus reading, and the step readback and file count say nothing about whether the tiles stayed sharp.
+s7 | BLIND | The overlap correlation and tile displacement are the stitcher's own report of its work, so a seam error that duplicates or drops cells has no separate check.
+s8 | BLIND | The nuclear density does not test marker detection sensitivity or debris, so missed labelled cells could erase a real rise without any reading showing it.

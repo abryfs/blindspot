@@ -1,0 +1,8 @@
+s1 | WATCHED | The home-switch shift shows on the encoder travel look, and any later frame drift large enough to matter shows on the arm servo following-error looks in s4 and s7.
+s2 | WATCHED | The display shares the control probe so the temperature look is circular, but a temperature error big enough to cut growth lowers the untreated OD, which the separate reader look at s8 catches.
+s3 | BLIND | Only the seed culture OD is looked at, so a wrong compound volume, stock strength or pipette gain can leave the dose near zero while the untreated OD still looks fine.
+s4 | WATCHED | The jaw-width encoder and the servo following error are separate looks that catch a missed grip or a bad shelf position, and the remaining liquid loss is too small to flatten the effect.
+s5 | WATCHED | The scheduler timestamps check the time, and a plate that is not shaking properly, which only the motor tachometer reports, shows up as a low untreated OD at s8.
+s6 | WATCHED | Both stored references have range looks, and reference or lamp errors cancel in the untreated-minus-treated difference.
+s7 | WATCHED | The jaw width and the lowering following error catch a lost plate or a bad placement, and any seating error that clips the beam enough to matter drops the untreated OD out of range.
+s8 | WATCHED | The blank and untreated control looks are separate measurements of the reader's own output and catch carriage or beam clipping errors that would flatten the effect.

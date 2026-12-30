@@ -1,0 +1,8 @@
+s1 | WATCHED | The encoder's switch-to-index travel is a separate look at the home offset, and the later servo following-error checks at the shelf and nest would show a frame error large enough to matter.
+s2 | BLIND | The display reads back the same probe and offset the controller used, so a real temperature error cannot disagree with it.
+s3 | BLIND | The only look is on culture OD, and nothing checks the compound volume or stock strength, so an under-dose gives no effect while the control wells still look normal.
+s4 | WATCHED | The jaw encoder senses whether the plate is actually held, and the servo following error shows a shelf misalignment large enough to spill liquid.
+s5 | BLIND | The tachometer reads the motor and not the plate, and the temperature display shares the s2 probe, so poor aeration or temperature can cut growth without any check disagreeing.
+s6 | WATCHED | The blank-well and control-well readings at s8 are a separate look at the stored references, so a stale or biased dark or reference count would show there.
+s7 | WATCHED | The jaw encoder and the following-error look in the nest are separate looks, and any seat error that clips the beam shows up as a low control OD at s8.
+s8 | WATCHED | A clipped beam or carriage offset lowers the control-well OD, which the control check catches, and the blank look is a separate reading.

@@ -1,0 +1,8 @@
+s1 | WATCHED | A cell counter looks at the concentration separately from the act, and a concentration error large enough to hide an effect would fall outside its 3–8 range.
+s2 | WATCHED | A separate conductivity meter checks the buffer, and any conductivity error big enough to cut the time constant also shows in the s5 time-constant look.
+s3 | BLIND | The sample temperature is checked only when the step is done, but it drifts afterward and nothing looks again before the pulse or the read.
+s4 | WATCHED | Offsets in voltage or capacitance big enough to kill the effect push the s5 peak voltage or time constant outside their ranges.
+s5 | WATCHED | Peak voltage and time constant are both looked at against ranges narrow enough that out-of-range values would show before they could erase the effect.
+s6 | BLIND | The transfer fraction is only assumed, and the only look at it is the s8 viable-event count, which mixes it with gain and concentration and still passes at about 20% recovery.
+s7 | BLIND | The incubator is checked once at set-up, but its temperature drifts afterward and nothing looks again.
+s8 | BLIND | The cytometer gain scales the result directly and is not independently calibrated, and the only look is the viable-event count, which shares that gain and so cannot disagree with it.

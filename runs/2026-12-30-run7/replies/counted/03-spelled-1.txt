@@ -1,0 +1,8 @@
+s1 | BLIND | A mix-up in linking codes to samples (link_swap_frac above about 0.25) pulls the group difference below FLAT, and no look ever tests the links.
+s2 | BLIND | store_c drifts, so warming it (for example to -20 C) after the last store look in s4 degrades the samples in the result with every look still in range.
+s3 | WATCHED | The largest bench delay still leaves a result of about 7, and load or seating errors big enough to matter fall outside their looks.
+s4 | BLIND | shelf_off_c can warm the tubes' shelf enough to destroy the marker, while the controller and monitor read only store_c.
+s5 | WATCHED | Pick time, robot position and tube count are limited by their looks, and even the worst unseen chamber temperature error costs too little marker to bring the result below FLAT.
+s6 | WATCHED | A long hatch wait is seen by the door sensor, and even the longest unseen walk loses too little marker to flatten the result.
+s7 | BLIND | A bath probe reading far too low makes the bath very hot (up to 72 C) while its display still shows 22 C and the ice check passes.
+s8 | BLIND | A sample well volume far below 50 µl shrinks the measured difference below FLAT, while the blank, standard and control looks do not depend on it.

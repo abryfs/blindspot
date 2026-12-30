@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can dim after the s6 brightness look and before the result is read at s8, pushing marker cells below threshold with no later look at light level.
+s2 | BLIND | The stain can fade after the s6 marker-level look, which lowers the count, and neither the s7 nor the s8 looks depend on stain strength.
+s3 | WATCHED | A pixel size and stage scale that are wrong together can pass the s3 calibration, but an error large enough to hide the effect pushes the s8 nuclear density out of range, and a large camera angle error fails the s3 angle look.
+s4 | WATCHED | A home offset large enough to move the counting region off enough tissue to hide the effect is far outside the ±300 um corner-mark look.
+s5 | WATCHED | A marker focus offset or focus error large enough to hide the effect shows in the s6 marker level or the s5 contrast score.
+s6 | BLIND | Focus can drift in z after the s6 marker-level look, defocusing the marker signal in the result with no later look that depends on focus.
+s7 | WATCHED | Even the worst seam error removes only 19% of cells, which leaves a real effect above the 65 cutoff.
+s8 | BLIND | A large drop in detection efficiency lowers the labelled-cell count to near debris level, while the all-nuclei look does not depend on it.

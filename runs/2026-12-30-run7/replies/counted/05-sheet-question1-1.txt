@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the heating block, not the aliquot, so aliquot_c (which can also change later) and the vector's real thaw condition are assumed.
+s2 | WATCHED | A separate gravimetric weighing checks the transferred volume, and stock concentration is the quantity being measured, not a fault to detect.
+s3 | WATCHED | The filled tube volume is a physical measurement that would show a diluent volume error.
+s4 | BLIND | The recorded cell count comes from the same counter whose gain can be off, so seeding errors and gain errors share one look and nothing separate checks them.
+s5 | BLIND | The vector volume added is the dispenser's own record of what it delivered, with no separate check that the volume actually reached the wells.
+s6 | BLIND | The probe reads the incubator at one moment, but incubator_c can change later and the actual well temperature is not independently observed.
+s7 | BLIND | The nuclei count comes from the same imager, with the same gain and dark offset, that produces the positive count, so the two readings share one zero and one gain and could not disagree.

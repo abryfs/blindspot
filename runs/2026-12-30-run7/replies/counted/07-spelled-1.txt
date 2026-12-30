@@ -1,0 +1,8 @@
+s1 | WATCHED | Any knock to cell number or counting mainly rescales the dye signal, which hardly changes dF/F0, and a large enough change to flatten the result would fail the counter, confluence or signal-test looks.
+s2 | BLIND | Monolayer health can drift down after the confluence and signal-test looks, which cuts the compound response, and no later look reads monolayer.
+s3 | WATCHED | Less dye or loading mostly scales the signal, and enough reduction to flatten the result would fail the loading-time, signal-test or ionomycin looks.
+s4 | BLIND | A wrong stock concentration or transfer volume lowers the compound dose, and only the source-volume look is taken, so the ionomycin control, which does not use the compound, still reads normal.
+s5 | BLIND | A stage temperature offset is hidden by the display, which subtracts it, and it can cut the response while no other look uses stage temperature.
+s6 | WATCHED | The optical numbers also shape the ionomycin and vehicle looks, so any knock that drops the compound response below FLAT pushes the vehicle, ionomycin or signal-test look out of range.
+s7 | BLIND | A tip-height offset hidden by the encoder display can leave the compound mixing at about 1.6 percent while the saturating ionomycin response still reads at least 1.5 dF/F0.
+s8 | BLIND | Receptor fraction can drift down after the looks and shrink the compound response, and none of the s8 looks use it.

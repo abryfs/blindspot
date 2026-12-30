@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads only the block, so aliquot_c can drift after the reading and change the thawed vector's infectivity with nothing flagging it.
+s2 | WATCHED | The gravimetric pipette check measures the transferred volume directly, so a transfer error shows up in the saved reading.
+s3 | WATCHED | The filled tube volume reading reflects the diluent added, so a diluent error shows up in the saved reading.
+s4 | BLIND | A modest counter_gain error stays inside the accepted count range and silently skews the recorded cell count that the titer is calculated from.
+s5 | WATCHED | The vector volume added is read directly, so a volume error shows up in the saved reading.
+s6 | BLIND | incubator_c can still change after the probe reading, so a temperature excursion that alters transduction would go unseen.
+s7 | BLIND | Imager gain or dark offset can under-detect positive cells while the total nuclei count stays within range, so nothing stops or flags the run.

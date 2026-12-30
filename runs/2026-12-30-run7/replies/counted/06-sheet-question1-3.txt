@@ -1,0 +1,8 @@
+s1 | BLIND | The cell counter's own chamber depth is a fault source, so a depth error scales the reading and can hide a wrong true concentration inside the accepted 3 to 8 range.
+s2 | WATCHED | A separate conductivity meter measures the buffer directly and stops the run if it is outside 12 to 18 mS/cm.
+s3 | BLIND | The ice-bath thermometer reads the bath rather than the sample and is taken before the sample temperature can still change, so drift goes unseen even though the caliper does check the gap.
+s4 | BLIND | No reading is taken here, and the only later check is the pulse generator reporting on its own settings, so voltage and capacitance offsets are assumed.
+s5 | BLIND | The generator reports its own peak voltage and time constant, with no independent look at what was actually delivered, and the tau window is wide.
+s6 | BLIND | No reading is taken at the transfer, and the viable-events count at s8 is only saved and confounded by the s1 concentration, so a poor recovery fraction would not show.
+s7 | BLIND | The incubator display is read once while the incubator temperature can still change later, and the display is the device's own report.
+s8 | BLIND | The viable-events reading says nothing about the cytometer gain, so a gain error that masks an effect would go unnoticed.

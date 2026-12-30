@@ -1,0 +1,8 @@
+s1 | WATCHED | A pH offset or slope error shifts the true pH at s5, which lowers growth, and the later OD look at s7 is separate from the electrode and would flag a drop large enough to hide the effect.
+s2 | WATCHED | The level sensor reads the true working volume, and any glucose shortfall that matters would show as low cell density in the OD look.
+s3 | WATCHED | The seed count look reads the true viable count per ml, and contamination that wipes out growth would show in the OD look.
+s4 | BLIND | The temperature and DO looks are computed from the same RTD offset and DO gain they check, so they cannot disagree, and broth temperature and DO can drift after the OD look and before the result is read.
+s5 | WATCHED | The pH look shares the electrode and calibration that set the pH, but the true pH is fixed after this step, so a pH error large enough to hide the effect would lower growth and be flagged by the OD look.
+s6 | WATCHED | The totalizer only repeats the commanded feed, but a pump under-delivery large enough to hide the effect would lower cell density and be flagged by the OD look.
+s7 | WATCHED | The OD path and blank do not enter the product result, so an error here cannot hide an effect and can only cause a false alarm.
+s8 | BLIND | The assay gain and blank are assumed to match the stored standard curve, nothing checks them, and a gain error scales the titre straight to a no-effect reading.

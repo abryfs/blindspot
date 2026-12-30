@@ -1,0 +1,8 @@
+s1 | WATCHED | A temperature or CO2 error big enough to cut the kill either shows on the s7 displays or the shelf thermometer, or it wrecks the cell growth that the s4 and s8 looks check, and gain or offset errors cannot lower inhibition enough without pushing the s4 index out of range.
+s2 | WATCHED | Errors in medium volume, conductivity, electrode area, contact resistance or plate lag either fail the background-impedance look or the s4 cell-index look, or leave the treated-to-vehicle ratio, and so the inhibition, nearly unchanged.
+s3 | BLIND | A large shift in resistant_frac leaves most cells unaffected by the compound, and no look touches resistant_frac or the kill, so the effect reads as none.
+s4 | WATCHED | Errors in attach_frac, doubling_h or the cell counts act on treated and vehicle wells alike or push the cell-index looks out of range, and no in-range error can bring the inhibition below FLAT.
+s5 | BLIND | The pipette-volume look reads the set value rather than the true stock concentration or the volume actually taken, so a low stock_active_mM, working_uM or stock_taken_ul can cut the dose to nothing unseen.
+s6 | BLIND | A drop in dose_uM or a rise in misplaced_frac removes the dose, and the s6 ratio look only compares cell index before and after addition, so a missing dose goes unseen.
+s7 | BLIND | The kill_frac set in this step can be knocked toward zero, and no look in the run measures the treated wells' response after the addition, since the displays and the vehicle-well looks stay in range.
+s8 | BLIND | A large dead_left_on_frac makes dead cells still count toward the signal, which erases the measured inhibition, and no look checks it.

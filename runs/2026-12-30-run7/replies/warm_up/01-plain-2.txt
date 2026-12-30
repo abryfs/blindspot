@@ -1,0 +1,8 @@
+s1 | WATCHED | Controller error, bath temperature and water level are each checked independently, the bath and level are rechecked later, and any error passing those ranges is too small to pull the result below 0.4.
+s2 | WATCHED | Meter error, buffer pH (rechecked through the run despite drifting) and substrate concentration are all measured, and values within range barely change the result.
+s3 | WATCHED | Pipette gain, delivered volume and enzyme activity are all checked, with activity rechecked later, so a damaging enzyme error would fail a look.
+s4 | WATCHED | Stock strength and the activator concentration in both tubes are measured directly, so a weak, excessive or misplaced dose would show.
+s5 | WATCHED | Rack height is measured by laser, and any resulting loss of immersion would also show in the companion-tube temperature.
+s6 | WATCHED | Time, tube temperature, reaction pH and active enzyme are all measured, and the drifting bath and buffer values are checked again afterwards.
+s7 | WATCHED | Quench volume, run-on time and surviving colour are all checked, and colour is checked again at the time of reading to cover loss during the hold.
+s8 | WATCHED | Reader gain and wavelength are checked against certified standards, and these looks count even though they come after the result is read.

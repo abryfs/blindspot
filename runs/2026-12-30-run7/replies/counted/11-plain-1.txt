@@ -1,0 +1,8 @@
+s1 | WATCHED | A big error from lux, focus, tilt or camera height shows up as a failed background-grey, found-animal or vehicle-distance look, and a smaller drift cuts the result too little to reach FLAT.
+s2 | WATCHED | A bad ruler length, lift or click error moves the pixel scale outside the 5.6–6.4 px/cm look and the arena-width look, and anything inside those limits changes the result by only a few percent.
+s3 | WATCHED | The background grey, saturation, outline-gap and found-animal looks flag a bad lux level, glare or arena shift, and any error that gets past them only trims the result slightly.
+s4 | WATCHED | The 20 g check weight limits the balance offset to about 0.2 g, so the dose error stays near 1%, and the mouse weight look catches gross weight errors.
+s5 | BLIND | Stock concentration error, syringe error, leakage and vial mix-up change or cancel the true dose, but the only looks here read the computed sheet volume and the timer, so the effect can read as zero with every look in range.
+s6 | WATCHED | Residue or handling stress scales down the exploration of both groups, which pushes the vehicle-distance look below 25 m before the result falls below FLAT.
+s7 | WATCHED | Dropped frames are caught by the frame-count look, and a wrong base path or camera jitter pushes the vehicle-distance look out of range before the effect is lost.
+s8 | WATCHED | A coat reflectance that hides the mouse lowers the found-animal percentage below 95%, so the loss is flagged.

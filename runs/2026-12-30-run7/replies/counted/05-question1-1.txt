@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads the aliquot temperature minus the block offset, so it shows the set point and cannot see a real offset or drift that leaves the vector too cold or too warm.
+s2 | BLIND | The gravimetric check covers the volume drawn, but nothing measures the stock particle concentration, so a weak stock is assumed good and could read as no effect.
+s3 | WATCHED | The filled-tube volume check looks at the real transferred and diluent volumes, and any error outside ±5 µl would show.
+s4 | WATCHED | The counter reading is checked, and the imager's nuclei count of the true seeded cells is a separate look that would disagree if the seeding or counter gain were wrong.
+s5 | WATCHED | The vector volume check reads the true volume added, and any error beyond ±10 µl would show.
+s6 | BLIND | The incubator probe subtracts the offset, so it shows the set point and cannot see a real offset or drift, and a temperature far from 37 C would kill transduction unseen.
+s7 | BLIND | The nuclei count checks the imager gain, but nothing checks the camera dark offset, and a negative offset can drive the positive count to zero so a real effect reads as none.

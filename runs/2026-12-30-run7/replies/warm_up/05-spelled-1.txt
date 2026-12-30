@@ -1,0 +1,8 @@
+s1 | WATCHED | Tris mass, balance error and water volume are each looked at directly, and any value still inside those ranges leaves the result far above FLAT.
+s2 | WATCHED | A thermostat error before heating or a later bath drift large enough to matter (about 5 C) is caught by the reference thermometer, at the latest after the reading.
+s3 | WATCHED | A wrong standard is caught at calibration and a drifting probe offset or slope is caught by the reference cells after calibration, titration or reading, while in-range errors barely move the pH.
+s4 | WATCHED | Acid strength and delivered volume are both checked independently, and values inside those ranges keep the pH close to 7.4.
+s5 | WATCHED | A pH knock after settling persists and is seen by the second electrode, either at this step or after the reading.
+s6 | WATCHED | Both volumes, enzyme activity and substrate strength are measured here, and later drift in activity or substrate is measured again after the reading.
+s7 | WATCHED | The camera and radio clock catch any incubation time outside 9.6 to 10.4 minutes, and times inside that range hardly change the result.
+s8 | WATCHED | Photometer gain, zero and light path are each checked against references, with ranges too narrow to pull a real effect below FLAT.

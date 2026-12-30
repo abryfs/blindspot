@@ -1,0 +1,7 @@
+s1 | BLIND | The oven display is the oven reporting on itself and column temperature can drift after it is read, while the wide backpressure range is too coarse to be relied on to show that drift.
+s2 | BLIND | Autozero makes the baseline read near zero by construction, lamp energy is checked only before the lamp can drift, and nothing independently checks the flow cell path length.
+s3 | BLIND | The load figure is the autosampler's own report, so sample lost on the way to the column head can leave it unchanged.
+s4 | BLIND | Retention is observed, but an error in the analyte's absorptivity affects both UV and bench absorbance while the mass calculation still assumes the nominal value, and no independent standard checks it.
+s5 | BLIND | A shift in where the collector cuts can leave every tube at the expected volume while part of the peak falls outside the collected tubes.
+s6 | WATCHED | The pooled volume is a look at the liquid actually recovered, separate from the pooling action, so lost liquid can show as a shortfall, although small losses may stay within the accepted range.
+s7 | BLIND | The bench absorbance is the spectrophotometer's own word, with no standard or second instrument to expose a wrong gain, cuvette offset or path length.

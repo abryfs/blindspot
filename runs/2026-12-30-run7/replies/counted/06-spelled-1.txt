@@ -1,0 +1,8 @@
+s1 | WATCHED | A cell_conc low enough to push the density factor below FLAT (under 2) reads under 3 on the cell counter, and a depth knock changes only the reading, not the true result.
+s2 | WATCHED | Conductivity high enough to cut the time constant below the level that matters (about 95 mS) would fail the 12–18 mS look and the 5 ms time-constant look.
+s3 | BLIND | sample_temp_c drifts after the ice-bath look, and a knock to above about 28 C drives the temperature factor below FLAT with no later look on it.
+s4 | WATCHED | Any voltage offset or capacitance offset large enough to cut the effect below FLAT puts the delivered peak voltage or the time constant out of range at s5.
+s5 | WATCHED | delivered_v and tau_ms are looked at directly, and any value passing both looks leaves the membrane and time-constant factors at full.
+s6 | BLIND | A recovery_frac of about 0.3 drops the result below FLAT while the viable-events look (about 1.5 million/mL) stays in its 1–20 range.
+s7 | BLIND | incubator_temp_c drifts after the incubator-display look, so a drift of more than 3 C cuts the incubation factor below FLAT unseen.
+s8 | BLIND | A cyto_gain of about 0.3 drops the result below FLAT while the viable-events look (about 1.5 million/mL) stays within 1–20.

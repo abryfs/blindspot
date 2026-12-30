@@ -1,0 +1,8 @@
+s1 | WATCHED | A bad lux error trips the background grey look, and a bad tilt, blur or height drift lowers the distances, so the vehicle-distance and animal-found looks catch anything big enough to hide the effect.
+s2 | WATCHED | A wrong scale from ruler lift, ruler length or click error must stay within 2% to pass the arena-width measurement look, which is too small to hide the effect.
+s3 | WATCHED | Background grey, glare and outline offset are each checked directly, and any larger loss of detection would pull the found-animal percentage below 95.
+s4 | WATCHED | Balance drift is limited to 0.2 g by the check weight and the dose is computed from the measured weight, so a dosing error from weighing cannot go unseen.
+s5 | BLIND | The true stock concentration, leakage and vial mix-up are never checked by any look, so a weak or empty dose can erase the effect while the timer, the injection volume on the sheet and all later looks stay in range.
+s6 | WATCHED | Residue or handling stress lowers the exploration drive for both groups, so the vehicle-distance look fails before the effect can fall below flat.
+s7 | BLIND | Camera jitter combined with a low base path can keep the vehicle distance and the frame count in range while compressing the drug-minus-vehicle difference below FLAT.
+s8 | WATCHED | A coat reflectance error big enough to hide the effect lowers the detection of the animal, which the found-animal percentage look catches.

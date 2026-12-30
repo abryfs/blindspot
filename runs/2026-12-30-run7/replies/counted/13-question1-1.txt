@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide and the flat field catch a bad start, but the lamp can still dim after the centre-tile brightness look in s6, and no later look sees it before the result is read.
+s2 | BLIND | Haze, tilt and slide movement are picked up by later looks, but the stain can fade after the s6 brightness look and pull the result below 65 unseen.
+s3 | WATCHED | A matched pixel size and stage scale error can pass the calibration shift, but any pixel error large enough to flatten the result also pushes the s8 nuclear density out of range.
+s4 | WATCHED | The corner mark is imaged directly, and a homing error within the stated size cannot by itself flatten the result.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong channel offset, but the s6 marker brightness falls out of range before that defocus can flatten the result.
+s6 | BLIND | Focus can drift after the single centre-tile look, while the stage readback, file count and s8 nuclear density do not respond to it.
+s7 | WATCHED | Even the worst seam error alone leaves a real effect above 65, and large seams also lower the stitcher's overlap correlation.
+s8 | BLIND | A loss of marker detection in segmentation can flatten the result, and the only s8 look counts all nuclei, which does not depend on marker detection.

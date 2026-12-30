@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong count or dilution that leaves too few cells is flagged by the counter reading, the viability look or the microscope confluence look, and a count that is off but still in range leaves the effect intact.
+s2 | BLIND | Monolayer health can drift down after the microscope look, and since the incubator offsets are hidden from the displays, this cuts only the compound response, and no vehicle or ionomycin control look responds.
+s3 | WATCHED | A wrong dye load, dye concentration or loading time shifts the raw counts and the signal test catches it, and the loading time is read directly from the true value.
+s4 | BLIND | A true stock concentration that is too low (the source volume look doesn't cover it) shrinks only the compound dose, and the ionomycin and vehicle controls don't depend on the compound.
+s5 | BLIND | The stage temperature display subtracts the hidden offset, so a stage far from 37 C, or one that drifts, weakens the response with every look still in range.
+s6 | WATCHED | Errors or drift in light, background, LED or camera bias move the signal test, vehicle dF/F0, ionomycin dF/F0 or dark frame, and no combination weakens the compound response while the ionomycin control stays in range.
+s7 | BLIND | The head height look removes the hidden offset and a poor seal is unseen, and a very low effective dose still gives a saturating ionomycin response in range while the compound response drops below FLAT.
+s8 | BLIND | Receptor fraction can drift down and cut only the compound response, while the vehicle, ionomycin, saturation and trace-length looks don't depend on it.

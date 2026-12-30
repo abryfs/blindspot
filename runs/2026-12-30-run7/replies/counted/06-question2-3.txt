@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the true concentration against a 3-8 range, so a low count would be caught.
+s2 | WATCHED | The conductivity meter reads the true buffer conductivity against 12-18 mS/cm, and the buffer does not drift afterward.
+s3 | BLIND | The sample temperature drifts after loading, and the only temperature look is the ice-bath thermometer taken at load time, so a warmed sample would go unseen (the caliper does cover the gap).
+s4 | WATCHED | The voltage and capacitance offsets show up in the delivered peak voltage and time constant, which step s5 checks against ranges.
+s5 | WATCHED | The peak voltage and time constant looks read the true delivered values, and neither drifts after the pulse.
+s6 | WATCHED | A low transfer fraction would lower the viable-event count at the cytometer, which has its own range check.
+s7 | BLIND | The incubator temperature drifts after the one display check at step start, and nothing looks at it again before the result is read.
+s8 | BLIND | The cytometer gain scales both the result and the viable-events look, so a gain that is too low can leave that look in range while the result reads as no effect, and nothing separate checks the gain.

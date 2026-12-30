@@ -1,0 +1,8 @@
+s1 | WATCHED | The stored calibration comes from the true slope and offset, and any shift in the offset that matters changes the true pH set in s5, which lowers cell density and pushes the s7 OD below its range.
+s2 | WATCHED | A wrong volume or glucose load is seen directly by the level-sensor look and by the s3 seed-density look, and a large one lowers the s7 OD.
+s3 | WATCHED | Seed count and contamination errors that are large enough to erase the effect pull the s7 OD out of range.
+s4 | BLIND | Its temperature and DO looks are circular, so they cannot show an offset or gain error, and broth temperature and DO can drift after the s7 look and kill growth with no later look to show it.
+s5 | WATCHED | A true pH error large enough to erase the effect lowers cell density, and the s7 OD look catches that even though the pH electrode look itself would still pass.
+s6 | WATCHED | The pump totalizer look uses the target rather than the true amount, but a bad pump error cuts the glucose available and the s7 OD falls out of range.
+s7 | WATCHED | Its path and blank errors only distort its own OD reading and do not change the titre, so it cannot turn a real effect into "no effect".
+s8 | BLIND | The assay has no look, and a gain or blank error can shrink or push the measured titre below FLAT without any check in the run showing it.

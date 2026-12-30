@@ -1,0 +1,8 @@
+s1 | WATCHED | A bad home offset would show in its own encoder look, and any frame error large enough to hurt shows in the s4 and s7 servo-error looks and the s8 control look.
+s2 | WATCHED | The display looks only echo the set point (the probe offset cancels), but an incubator that is off-temperature can only slow growth, and the s8 control OD look catches that.
+s3 | BLIND | A wrong stock concentration or compound pipette gain can drop the dose to near zero, which kills the effect, and the only s3 look checks seed OD, which doesn't involve dose, while a normal-growing untreated control hides it.
+s4 | WATCHED | A failed grip shows in the jaw-width look and a bad shelf miss shows in the servo-error look, and any liquid loss that matters shrinks the control OD, which is looked at in s8.
+s5 | WATCHED | Time and motor speed are looked at, and weak plate coupling or too little growth lowers the control OD, so the s8 control look catches it.
+s6 | WATCHED | Bad dark, reference, lamp or stray values distort the blank and control ODs, which the s6 and s8 looks check, and any shift in readings that is big enough to hide the effect would trip them.
+s7 | WATCHED | A failed pick shows in the jaw-width look, a bad placement shows in the servo-error look, and a seating error large enough to clip the beam or lose liquid drops the control OD below its range.
+s8 | WATCHED | Beam clipping or carriage offset large enough to compress the effect pushes the control OD out of range or the blank OD out of its range.

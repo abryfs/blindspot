@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide checks the lamp only at the start and the centre-tile marker level checks it again at the scan, so a large fade after that scan would pull the result below 65 with no later look.
+s2 | BLIND | The stain can fade after the centre-tile marker look in s6, and nothing checks it again before the result is read.
+s3 | WATCHED | The image-shift, camera-angle and nuclear-density looks together flag any calibration error here large enough to pull a real effect below 65, including pixel size and stage scale errors that cancel in the shift test.
+s4 | WATCHED | The corner-mark look flags an origin error beyond 300 µm, well before the counting region loses enough tissue to matter.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong marker channel offset, but the marker brightness look in s6 flags that defocus before it is large enough to hide the effect.
+s6 | BLIND | Focus can drift after the single centre-tile brightness look, blurring the marker enough to read as no effect while the stage readback and file count stay normal.
+s7 | WATCHED | Even the worst stitching error removes at most 19% of the cells, which by itself cannot take a real effect below 65.
+s8 | BLIND | A large loss of marker detection in segmentation would cut the count, but the only s8 look counts all nuclei and does not depend on it.

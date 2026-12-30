@@ -1,0 +1,8 @@
+s1 | WATCHED | Any home or frame error large enough to matter would show up as a wrong jaw width or following error at the later arm steps, and the home-to-index travel is checked directly.
+s2 | WATCHED | A wrong temperature that mattered would stop growth, and the untreated-well OD gate at s8 would catch that even though the probe and display share one sensor.
+s3 | BLIND | A wrong dose, stock, pipetting gain or well volume leaves the compound weak, and the only reading here is culture OD in the cuvette, which never measures the compound.
+s4 | WATCHED | A missed grip, a drop or a misplaced shelf entry would show in the jaw width and following error, and lost liquid would not hide an effect.
+s5 | WATCHED | Poor shaking or wrong timing would show as low untreated growth failing the 0.4–1 gate at s8, and the timestamps and tachometer give extra looks.
+s6 | BLIND | Stray light and later drift in the lamp or dark counts are never checked afterwards, and the blank wells use the same references, so they cannot disagree.
+s7 | WATCHED | Mis-seating would show as a following-error or jaw-width fault, or as a failed untreated or blank reading at s8.
+s8 | BLIND | The treated wells have no reading or limit, so clipping or carriage offset could make them read like untreated wells while the untreated and blank readings still look fine.

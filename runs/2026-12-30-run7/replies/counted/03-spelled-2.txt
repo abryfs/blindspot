@@ -1,0 +1,8 @@
+s1 | BLIND | A `link_swap_frac` above 0.25 pulls the group difference below 5 ng/ml, and no look checks which sample each code is linked to.
+s2 | BLIND | `store_c` can drift up to room temperature after the last store reading at the end of s4, and the result then applies that temperature to the whole 90-day hold, destroying the marker unseen.
+s3 | WATCHED | Harmful load times and rack seating errors trip their looks, and even the largest unchecked bench delay (about 500 extra minutes) leaves the result above 5 ng/ml.
+s4 | BLIND | `shelf_off_c` can warm the tubes' shelf by 100 °C or more for the hold while every store reading stays normal, because no look includes it.
+s5 | WATCHED | Harmful robot or tube-count errors trip their looks, and picking-chamber temperature or time errors that pass unseen cause too little loss to flatten the result.
+s6 | WATCHED | A long hatch wait is caught by the door sensor, and even the longest unchecked walk costs only a small part of the marker.
+s7 | BLIND | A bath probe reading far too low makes the bath very hot (for example 72 °C) while the display shows 22 °C and no ice remains, so the marker is destroyed unseen.
+s8 | BLIND | A `sample_well_ul` below 25 µl more than halves the measured difference, while the blank, standard and control looks do not depend on it.

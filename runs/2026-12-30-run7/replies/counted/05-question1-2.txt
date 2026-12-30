@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reading subtracts the block offset, so it only echoes the set point and cannot see a true thaw temperature that is far off or drifts afterward.
+s2 | WATCHED | A separate gravimetric pipette check on the true transferred volume would catch a transfer error large enough to matter.
+s3 | WATCHED | The filled-tube volume look, together with the gravimetric check on the transfer, would catch a diluent error large enough to distort the dilution.
+s4 | WATCHED | The counter reading is range-checked, and the imager's nuclei count is a separate look at the same true seeded cell number.
+s5 | WATCHED | The vector volume look is on the true added volume, so it would catch a large volume error.
+s6 | BLIND | The incubator probe reading subtracts the incubator offset, so it echoes the set point and cannot see an offset or later drift that wipes out the temperature factor.
+s7 | BLIND | The nuclei-count look only tests imager gain, so a negative camera dark offset can push positives to zero without any look noticing.

@@ -1,0 +1,8 @@
+s1 | WATCHED | Any knock to lux, tilt, height or focus either trips its own look (meter, level, scale, blur) or a later one (background grey, live-vs-background grey, animal-found percent, vehicle distance), and the changes that stay in range cut the result by at most about 25%.
+s2 | WATCHED | A bad ruler click, lift or length changes the pixel scale, but the scale look (5.6–6.4 px/cm) holds the result within about 6% of right.
+s3 | WATCHED | Glare or an outline shift big enough to hide the mouse is caught by the glare, background grey, outline-gap and animal-found looks, and any change that stays in range costs under 5%.
+s4 | WATCHED | A balance offset small enough to pass the check weight changes the dose by about 1%, and a wrong body weight is used for both the dose and the weight read, so the dose in mg/kg stays right.
+s5 | BLIND | A knocked vial_mixup_frac of about 0.5 swaps drug and vehicle animals so the group difference cancels to near zero, and no look (volume, timer, frames, found percent, vehicle distance) shows it.
+s6 | WATCHED | Residue or handling stress that cuts activity enough to push the result below FLAT also drops the vehicle distance under 25 m, which the final look catches.
+s7 | WATCHED | Base path, dropped frames and jitter are limited by the frame count and vehicle distance looks, so any that stay in range leave the result well above FLAT, and explore_drive is overwritten by the act.
+s8 | WATCHED | Any coat reflectance that lowers detection enough to matter drops the animal-found percent below 95, and in-range values leave the result essentially unchanged.

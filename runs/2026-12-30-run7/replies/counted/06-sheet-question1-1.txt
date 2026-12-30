@@ -1,0 +1,8 @@
+s1 | BLIND | The cell counter uses the same chamber depth that can be off, so the count can read in range while the true concentration is wrong.
+s2 | WATCHED | The conductivity meter measures the buffer directly and stops the run if it is outside 12 to 18 mS/cm.
+s3 | BLIND | The ice-bath thermometer reads the bath rather than the sample, and the sample temperature can still change after the reading.
+s4 | WATCHED | A wrong voltage or capacitance setting would show up in the peak voltage and time constant readings at s5, which stop the run if out of range.
+s5 | WATCHED | The peak voltage and time constant readings measure the delivered pulse and stop the run if outside their accepted ranges.
+s6 | BLIND | The recovery fraction has no reading, and the wide, saved-only viable-events count at s8 would not reveal a transfer loss.
+s7 | BLIND | The incubator display is read once and can still drift afterward, with nothing separate checking the actual temperature.
+s8 | BLIND | The cytometer gain can be off and the viable-events reading does not depend on it, so a distorted percent-positive would go unnoticed.

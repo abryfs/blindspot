@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can fade after the s6 brightness look and before the result is read, pushing the result below FLAT with no later look that depends on lamp brightness.
+s2 | BLIND | The stain can fade after the s6 marker-level look, which erases the labelled cells, and no later look depends on stain.
+s3 | WATCHED | Any error in pixel size, camera angle or stage scale large enough to matter trips the s3 looks, and errors that stay within range cannot bring a real effect below FLAT.
+s4 | WATCHED | The corner-mark look limits the home offset to about 300 um, which is too small to move the counting region off the tissue.
+s5 | WATCHED | A focus error large enough to flatten the result trips either the s5 autofocus score (direct focus error) or the s6 marker level (wrong channel offset).
+s6 | BLIND | Focus can drift in z after the s6 marker-level look, blurring the marker signal below threshold with no later look that depends on focus.
+s7 | WATCHED | Even the worst seam error removes only 19% of the cells, which leaves a real effect above FLAT.
+s8 | BLIND | A large drop in detection efficiency lowers the cell count below FLAT, and no look in the run depends on it.

@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads the heater, not the aliquot, and aliquot_c can still drift later, so a degraded vector would go unnoticed.
+s2 | WATCHED | The gravimetric check reads the transferred mass directly, so a transfer error shows up, and the stock concentration is the quantity being measured, not a fault.
+s3 | WATCHED | The filled tube volume is the transfer plus the diluent, so a diluent error shifts the volume reading and would show.
+s4 | WATCHED | The counter reading is compared against a tight range and stops the run, so a seeding error or a counter gain error would show as an out-of-range count.
+s5 | WATCHED | The vector volume added is read directly and checked against its range, so a volume error would show.
+s6 | BLIND | The incubator probe is read at this step, but incubator_c can still change afterwards, so a later temperature excursion that changes transduction would not be seen.
+s7 | BLIND | The imaged nuclei count only checks the total nuclei, so a low imager gain or a dark offset error can hide or fake positive cells while the nuclei count stays in range.

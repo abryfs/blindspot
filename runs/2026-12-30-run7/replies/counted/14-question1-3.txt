@@ -1,0 +1,8 @@
+s1 | WATCHED | The slope look is weak and the offset is never checked, but any pH error large enough to kill the effect would pull the cell-mass optical density at s7 out of range.
+s2 | WATCHED | Level sensor checks the volume, and the glucose total is far above the saturation point, so an error there cannot cause no effect.
+s3 | WATCHED | The seed count look covers seed size, and contamination large enough to kill the effect would drop the optical density at s7 below range.
+s4 | BLIND | The temperature and DO looks read through the same RTD offset and DO gain that set them, and both temperature and DO can drift after the s7 optical density look, so a lost effect could go unseen.
+s5 | WATCHED | The electrode look is circular, but pH is fixed once set and does not drift, so a large pH error would show up as low optical density at s7.
+s6 | WATCHED | The totalizer only echoes the target, but a pump error large enough to starve the culture would drop the optical density at s7 below range.
+s7 | WATCHED | It only reads the cell mass and cannot itself turn a real effect into no effect.
+s8 | BLIND | The assay gain and blank have no standard, blank or other independent check, so a bad gain would read a real titre as below FLAT with nothing to show it.

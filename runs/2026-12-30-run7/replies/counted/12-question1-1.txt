@@ -1,0 +1,7 @@
+s1 | WATCHED | The oven display only echoes the set point, but the observed retention time and collected volumes respond to the true temperature and flow, and a flow error large enough to halve the result puts the tube volume out of range.
+s2 | WATCHED | The autozero checks itself and the lamp can drift afterwards, but a lamp or flow-cell fault bad enough to hide the peak would show in the later chromatogram peak height, and a detector offset does not affect the result.
+s3 | BLIND | The autosampler only reports the set load, so a short injection of about 1 to 2 mg reads as no effect while the peak height and pooled absorbance stay in range.
+s4 | BLIND | A true extinction coefficient well below the assumed 20 lowers the reported mass by more than half, yet the wide peak-height and pooled-absorbance ranges still pass and nothing measures the coefficient independently.
+s5 | WATCHED | The collected fraction volume is looked at directly, and a timing or volume error large enough to halve the result falls outside its range.
+s6 | BLIND | The pooled volume is calculated from tube count and tube volume and cannot see material lost in pooling, and a loss of 60% still gives an in-range absorbance.
+s7 | BLIND | The spectrophotometer's gain, cuvette offset and path length are taken on trust, so an error that more than halves the reading can still fall within 5 to 100 mAU.

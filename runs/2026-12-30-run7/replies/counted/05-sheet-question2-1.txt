@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the block, not the aliquot, and the aliquot temperature can change after the reading, so nothing separate checks what the vector actually experienced.
+s2 | WATCHED | The gravimetric pipette check is a separate look at the transferred volume, and it would catch a large transfer error.
+s3 | WATCHED | Measuring the filled tube volume is a separate look at the diluent and dilution volume.
+s4 | WATCHED | The imaged nuclei count at the end comes from a different instrument and would disagree with a badly gained counter or wrong seeding.
+s5 | WATCHED | The recorded vector volume added is a separate look at the volume delivered, with an accepted range that would flag a large error.
+s6 | BLIND | The incubator probe only reflects the incubator's own reading at one moment, so a later temperature change or a probe offset would go unseen.
+s7 | BLIND | The nuclei count does not check the fluorescent-positive threshold, so imager gain or dark offset errors can shift the positive count and the titer without any reading flagging it.

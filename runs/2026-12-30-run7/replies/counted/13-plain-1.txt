@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can dim after the s6 centre-tile brightness look, which lowers the marker signal enough to read as no effect, and no later look depends on lamp brightness.
+s2 | BLIND | The stain can fade after the s6 brightness look (or the slide can shift after the corner check while staining is weak but still in range), losing enough cells to read flat with every look passing.
+s3 | WATCHED | Calibration errors large enough to flatten the result push the nuclear density or the pixel size, angle or stitching looks out of range, even when pixel size and stage scale err together.
+s4 | WATCHED | A homing error large enough to move the counting region off tissue puts the corner mark far outside its 300 um range.
+s5 | WATCHED | A wrong channel offset large enough to blur away the effect drops the marker brightness in the s6 centre tile below 1000 counts.
+s6 | BLIND | Focus can drift after the centre-tile look, blurring the marker images enough to read as no effect, and the stitching and nuclear density looks do not respond to it.
+s7 | WATCHED | Even the worst stitching error removes at most 19% of the cells, which leaves a real effect above the flat limit.
+s8 | BLIND | A marker detection sensitivity that is far too low removes labelled cells, and no look measures it (the nuclear density look does not depend on it).

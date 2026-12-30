@@ -1,0 +1,8 @@
+s1 | BLIND | The buffer slope check does not test the offset or see any drift after calibration, and later pH readings come from the same electrode.
+s2 | BLIND | The level sensor checks the volume, but nothing measures the initial glucose, so a wrong charge is simply assumed correct.
+s3 | BLIND | The seed count checks viable cells, but no reading specifically looks for contamination, and the later optical density cannot tell contaminant cells from the culture.
+s4 | BLIND | The temperature and dissolved-oxygen readings are taken to come from the control loops' own sensors, so a sensor offset, gain error or later drift can hide behind an in-range value.
+s5 | BLIND | The same electrode that guides base addition reports the pH, so its error would not show in the reading.
+s6 | BLIND | The totalizer is the pump's own account of what it delivered, so a pump calibration error or a wrong amount of glucose fed would go unseen.
+s7 | BLIND | A wrong path length or blank shifts the optical density itself, and no separate measurement of cell mass could disagree with it.
+s8 | BLIND | No reading checks the assay gain or blank, so an error that flattens or offsets the titre could hide a real effect.

@@ -1,0 +1,8 @@
+s1 | BLIND | The offset (ph_asym_true) is never read, only the slope is checked, and either value can drift later, so the pH control loop can hold the electrode reading at set point while the true pH is off.
+s2 | BLIND | The level sensor would reveal a volume error, but init_glucose_g has no reading at all, so a wrong starting glucose would change growth and titre unseen.
+s3 | BLIND | The seed viable count checks seed_viable, but contamination has no reading and could consume glucose and add to the OD while lowering product.
+s4 | BLIND | An RTD offset makes the temperature reading itself wrong, so the reading looks in range while the true temperature is off, and broth_c and do_true can also change after the readings.
+s5 | WATCHED | A wrong true pH shows up in the electrode pH reading, which stops the run if it is out of range.
+s6 | BLIND | The totalizer counts what the pump reports, so a pump_err calibration error can leave the delivered glucose different from the recorded total, and the reading is only saved.
+s7 | WATCHED | The faults here (path length and blank) only distort the OD reading itself and do not change the culture or the titre.
+s8 | BLIND | Assay gain and blank errors scale or shift the final titre directly, and no reading checks them.

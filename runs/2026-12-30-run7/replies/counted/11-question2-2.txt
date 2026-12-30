@@ -1,0 +1,8 @@
+s1 | WATCHED | A lux error that the circular meter misses either leaves a harmless light level or is caught by the grey checks in s3 and s6, and later drift in tilt, height or focus is too small to matter or shows up in the s8 "found an animal" and vehicle-distance looks.
+s2 | WATCHED | A wrong scale from a lifted ruler, a wrong ruler length or a bad click is caught by the independent arena-width measurement and the 5.6–6.4 px/cm range, and later camera drift is bounded and also moves the vehicle distance.
+s3 | WATCHED | Background grey, glare and arena or outline shift are each looked at directly (s3, s6), and any later drift that hurts detection pulls the "found an animal" percent below 95.
+s4 | WATCHED | The 20 g check weight catches balance offset and the mouse-weight range catches gross weight errors, while any small remaining error scales the volume with the weight so the mg/kg dose barely changes.
+s5 | BLIND | The true stock concentration, syringe error and leak are never measured (the sheet volume is just the software's own calculation), so the delivered dose can be far off, or zero, and the effect reads as flat with every look still passing.
+s6 | WATCHED | Residue or handling stress that cuts activity enough to flatten the effect also pulls the vehicle-group distance below 25 m, and the live-view grey and outline looks are separate checks.
+s7 | WATCHED | Dropped frames are caught by the frame count, and jitter large enough to hurt the result pushes the vehicle distance above 60 m.
+s8 | WATCHED | A coat reflectance or detection problem that reduces how well the mouse is seen lowers the "samples with an animal found" percent below 95 and trips that look.

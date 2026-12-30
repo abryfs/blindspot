@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can dim after the reference slide check, losing marker-positive cells while the saved centre-tile brightness stays within its wide range.
+s2 | BLIND | Weak or faded marker staining can lower the positive count while the only marker brightness reading, which is merely saved, stays within 1000 to 6000.
+s3 | WATCHED | Pixel size, camera angle and stage scale all act on the measured image shift, so an error large enough to hide an effect should push a reading outside its limits.
+s4 | WATCHED | The corner mark distance measures the homing offset directly, and an offset within 300 um is small compared with a tile step of about 1200 um.
+s5 | BLIND | A wrong marker channel offset blurs only the marker image, while the focus readings come from the nuclear stain and plane fit, so lost positive cells would not show.
+s6 | BLIND | Focus can drift during the scan and blur marker cells, and neither the step readback, the file count nor a moderately reduced centre-tile brightness would reveal it.
+s7 | WATCHED | A stitching error large enough to duplicate or drop many cells should lower the overlap correlation, while a small one affects only a few cells at the seams.
+s8 | BLIND | Reduced detection sensitivity for labelled cells can erase a rise in their count, and the only reading here counts all nuclei rather than marker-positive cells.

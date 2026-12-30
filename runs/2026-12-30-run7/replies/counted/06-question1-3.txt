@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reading multiplies true concentration by the true chamber depth, so a depth error can cancel a concentration error, and the 3–8 range lets through a shortfall big enough to push the effect below FLAT.
+s2 | WATCHED | A separate conductivity meter looks at the buffer, and anything inside its 12–18 range still gives a time constant above 5 ms, so the buffer cannot hide an effect.
+s3 | BLIND | The sample temperature drifts after the ice-bath look and nothing looks again before the pulse or the readout, so a warmed sample goes unseen (the gap itself is covered by the caliper look).
+s4 | WATCHED | The voltage and capacitance offsets show up in the peak-voltage and time-constant looks at s5, which would catch any offset large enough to matter.
+s5 | WATCHED | The delivered voltage and time constant are looked at directly with ranges tight enough to catch any error large enough to kill the effect.
+s6 | BLIND | Nothing looks at the transfer, and the only downstream view is the viable-events look, which mixes recovery with gain and concentration and has a lenient lower bound.
+s7 | BLIND | The incubator temperature can drift after the display check at s7, and nothing looks at it again before the readout.
+s8 | BLIND | The cytometer gain has no independent reference, and its only look, viable events, includes the gain itself, so a low gain passes the range while shrinking the result.

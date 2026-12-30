@@ -1,0 +1,8 @@
+s1 | BLIND | A swap in the code-to-sample links (`link_swap_frac` of 0.25 or more) pulls the difference to 5 ng/ml or below, and no look checks which sample each code belongs to.
+s2 | BLIND | `store_c` can drift far warm after the last store looks at s4, and the result then applies that temperature to the whole hold and destroys the marker unseen.
+s3 | WATCHED | Even the largest bench delay costs too little marker to hide the effect, and a rack mis-seated enough to cause wrong picks opens the seated switch.
+s4 | BLIND | A large rise in `shelf_off_c` warms the tubes enough to destroy the marker, while the controller and independent probe looks never include the shelf offset.
+s5 | WATCHED | Robot errors and wrong tube counts that matter are caught by their looks, and picking-chamber temperature or time errors, even unseen ones, lose too little marker to flatten the result.
+s6 | WATCHED | Even the longest hatch wait or walk warms the tubes too briefly to bring the result below 5 ng/ml.
+s7 | BLIND | Poor mixing (`mixed_frac` near 0) cuts the measured difference to about 4 ng/ml, and no look checks mixing.
+s8 | BLIND | A sample well volume below 25 µl brings the difference under 5 ng/ml, while the blank, standard and control looks do not depend on it.

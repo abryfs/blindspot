@@ -1,0 +1,7 @@
+s1 | WATCHED | The oven display is only the oven's own word, but a temperature or flow fault big enough to hide the effect would move the separately observed retention, backpressure or collected volume out of range.
+s2 | WATCHED | A lamp or flow-cell fault large enough to lose the peak drops the chromatogram peak height below its limit, and an offset left after autozero does not enter the reported mass.
+s3 | BLIND | The autosampler only repeats the set load, so about 1 mg injected instead of 5 mg reads as no effect while peak height and pooled absorbance stay in range.
+s4 | BLIND | Retention and peak height are observed, but nothing independently checks the analyte's true absorptivity, which can fall far enough to halve the result while both absorbance looks still pass.
+s5 | WATCHED | A tube-volume error large enough to halve the result puts the collected and pooled volumes out of range.
+s6 | BLIND | The pooled volume does not show how much analyte was lost, and a 60% loss still leaves the pooled absorbance within its broad range.
+s7 | BLIND | The spectrophotometer's reading is its own only witness, so a low gain, negative cuvette offset or short path can halve the result while the absorbance stays in range.

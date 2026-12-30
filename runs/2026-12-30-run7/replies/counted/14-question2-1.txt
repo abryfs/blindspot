@@ -1,0 +1,8 @@
+s1 | BLIND | Only the stored slope is looked at, while the offset is never checked and the electrode's true offset drifts after calibration, so nothing would show a wrong pH reference.
+s2 | WATCHED | The level sensor looks at the true volume, and initial-glucose errors are saturated by the feed so they cannot hide an effect.
+s3 | WATCHED | Seed viable count per ml is looked at directly, and any contamination that cuts growth would show as low OD in s7.
+s4 | BLIND | Both the temperature and DO looks read through the same RTD and DO sensor offset and gain that set the values, so they always read on target while the true values can be off and drift.
+s5 | BLIND | The pH look uses the same electrode and calibration that set the pH, so it always reads the set point whatever the true pH is.
+s6 | BLIND | The totalizer look reports the target setpoint rather than what the pump delivered, so a pump error goes unseen, and the wide OD range would pass a roughly 50% growth loss.
+s7 | WATCHED | OD feeds nothing into the titre result, so it cannot hide an effect and only serves as a look on growth.
+s8 | BLIND | The assay gain and blank are assumed from the stored standard gain with no separate look, so a low gain could make a real titre read as flat.

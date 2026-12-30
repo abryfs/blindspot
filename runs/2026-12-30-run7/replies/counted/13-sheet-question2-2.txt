@@ -1,0 +1,8 @@
+s1 | BLIND | The dark frame and reference slide only vouch for the lamp and camera at warm-up, and a later drift has only the loose, saved-only, centre-tile marker level to reveal it, which can stay in range while dim positive cells are lost.
+s2 | BLIND | Nothing looks at the slide when it is clipped in, and a shift after the corner check but before scanning, or stain fading after the centre tile is imaged, can move or erase positive cells without any reading showing it.
+s3 | WATCHED | Comparing the actual image shift with a commanded move would expose a single wrong pixel size, stage scale or camera angle, and none of these can change later.
+s4 | WATCHED | The camera looks at a physical mark on the slide, which can disagree with the stage's home position, and the home offset cannot change afterwards.
+s5 | BLIND | The tilt and contrast readings use only the nuclear stain, so the stored marker offset is assumed and could blur marker cells while the saved marker level stays within its wide range.
+s6 | BLIND | Step size and file count are checked, but focus can drift during the scan, and the only marker reading is one saved level from the centre tile, which cannot show blur in tiles imaged later.
+s7 | BLIND | Both the overlap correlation and the tile displacement are the stitcher's own account of its work, so a plausible but wrong match that loses or duplicates cells has no separate check.
+s8 | BLIND | The all-nuclei density does not test marker-positive detection or tell debris from labelled cells, so missed positives or false ones could flatten a real difference unnoticed.

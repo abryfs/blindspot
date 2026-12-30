@@ -1,0 +1,8 @@
+s1 | WATCHED | Any knock to the count, viability or cells per well that cuts the signal enough to matter fails the cell counter, viability or confluence look, and smaller cell losses leave the result near 1.9.
+s2 | BLIND | Monolayer can drift to about zero after the confluence look, which kills the compound response while no later look uses monolayer.
+s3 | WATCHED | Reducing dye or loading time enough to hurt the result fails the signal test or timer look, and anything milder leaves the result well above FLAT.
+s4 | BLIND | comp_in_solution can drift to zero (or stock_mm can be knocked low) so no compound reaches the cells, while the ionomycin and vehicle looks never involve the compound plate.
+s5 | BLIND | Stage temperature can drift far from 37 C after its display look, which collapses the compound response while the ionomycin and vehicle looks do not depend on stage temperature.
+s6 | WATCHED | Drifts in calcium, dye light, background, LED or camera bias that are large enough to cut the result also push the signal test or the vehicle look out of range, or leave the result above FLAT.
+s7 | BLIND | A hidden tip offset (or weak seal) can cut the compound dose to near zero while the ionomycin control still reads above 1.5 and the encoder look shows the set height.
+s8 | BLIND | receptor_frac can drift to zero, wiping out the compound response while the vehicle and ionomycin control looks do not use it.

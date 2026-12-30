@@ -1,0 +1,8 @@
+s1 | BLIND | A drift in the electrode offset (ph_asym_true) is not seen by the slope reading, and the later pH reading uses the same electrode, so it would hide the error.
+s2 | BLIND | The level sensor checks the volume, but nothing measures init_glucose_g, so a wrong starting glucose would go unnoticed.
+s3 | BLIND | The viable count would not reveal contamination (contam), which could change growth and titre with nothing in the run showing it.
+s4 | BLIND | The RTD offset (rtd_off_c) and the DO gain (do_gain) distort the same temperature and DO readings used to check them, so the readings look normal while the true values are off.
+s5 | WATCHED | The pH reading measures ph_true directly and stops the run if it falls outside 6.5–7.1.
+s6 | BLIND | The totalizer reading is only saved, and a pump calibration error (pump_err) makes the real glucose fed differ from the totalizer figure without any sign.
+s7 | BLIND | The OD reading uses the same faulty path length and blank (od_path_cm, od_blank_a), and the wide 4–12 range lets a scaled error pass.
+s8 | BLIND | No reading is taken at the result step, so errors in assay_gain or assay_blank go undetected.

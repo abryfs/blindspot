@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp can dim after the s6 brightness look and before the result is read, so marker cells drop below threshold and no later look depends on the lamp.
+s2 | BLIND | The stain can fade after the s6 brightness look, which lowers the count below FLAT without changing any later look, including the nuclei count.
+s3 | WATCHED | Any error in pixel size, camera angle or stage scale that passes the s3 looks is too small to pull the result below FLAT.
+s4 | WATCHED | A home offset large enough to lose much tissue puts the corner mark far outside its ±300 µm range.
+s5 | WATCHED | A channel offset error bad enough to read as no effect pushes the s6 marker level below 1000 counts, and the act overwrites any earlier knock to the focus error.
+s6 | BLIND | Focus can drift in z after the s6 brightness look, blurring the marker signal below threshold with no later look that depends on it.
+s7 | WATCHED | The stitching act overwrites any earlier knock to the seam error, and seam error can remove at most 19% of the cells, which is not enough to go below FLAT.
+s8 | BLIND | A large drop in detection efficiency lowers the labelled-cell count to near the debris level, and no look depends on it.

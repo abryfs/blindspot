@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads the block, not the aliquot, and aliquot_c can drift later, so a degraded vector would only show up as a lower titer with nothing to flag it.
+s2 | WATCHED | The gravimetric pipette check weighs the transferred volume separately, and the stock concentration is the quantity the final titer reading measures.
+s3 | WATCHED | The filled tube volume is a separate measurement of the dilution result, so a diluent error would show in it.
+s4 | BLIND | The counter's own gain error scales both its reading and the recorded cell count used in the back-calculation, and the wide accepted range hides small errors.
+s5 | BLIND | The vector volume added is the dispenser's own report, so an off delivered volume within range would go unseen.
+s6 | BLIND | The probe is read once at this step, so a later incubator_c change or an offset in the probe itself would not be caught.
+s7 | BLIND | The nuclei count and the positive count come from the same imager, so gain or dark-offset error shifts both and nothing separate checks them.

@@ -1,0 +1,8 @@
+s1 | WATCHED | The homing look compares the switch-to-index travel with a range, and later arm drift shows up in the following-error looks at s4 and s7, the jaw-width look at s7, and the control OD look.
+s2 | WATCHED | The display shares the probe so it cannot show a probe offset, but any temperature error large enough to flatten the effect also cuts untreated growth below the control OD look's 0.4 limit.
+s3 | BLIND | The only look is on the culture's starting OD, so a wrong stock concentration or compound pipette gain can leave the dose too low, which reads as no effect while the control OD stays normal.
+s4 | WATCHED | The jaw-width look catches a failed grip, the servo following-error look catches a shelf miss, and liquid loss lowers the control OD, which that look checks.
+s5 | WATCHED | The time and incubator-display looks cover the clock and temperature drift, and weak plate shaking from slip in the coupling (which the motor tachometer cannot see) lowers growth, which the control OD look catches.
+s6 | WATCHED | The dark and reference counts have their own range looks, and lamp or dark drift or a stray-light change shows up in the blank OD look or cancels out of the untreated-minus-treated difference.
+s7 | WATCHED | The jaw-width and following-error looks catch a failed grip or a bad placement, and any seating error that clips the beam or loses liquid lowers the control OD, which that look checks.
+s8 | WATCHED | A beam clipped by carriage offset or seating error lowers the untreated control OD, and the control look and the blank look would show it.

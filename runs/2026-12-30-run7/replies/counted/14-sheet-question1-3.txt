@@ -1,0 +1,8 @@
+s1 | BLIND | The slope reading cannot show an offset (asymmetry) error or later drift, so the electrode vouches for itself and the pH could be wrong unseen.
+s2 | BLIND | A separate level sensor checks the volume, but nothing checks the initial glucose, which can be off and go unnoticed.
+s3 | BLIND | The viable count is a separate check on the seed, but nothing looks for contamination, so a contaminated culture would read as normal.
+s4 | BLIND | Temperature is read through the same RTD that can carry the offset, and the DO reading comes from the probe whose gain or later drift can be off, so each device vouches for itself.
+s5 | BLIND | The broth pH is read with the same electrode whose offset and drift were set in s1, so it shares that error and could not disagree.
+s6 | BLIND | The totalizer counts the pump's own output, so a pump error shifts the real feed while the count looks right.
+s7 | BLIND | The OD reading comes from the same path length and blank that can be off, with no separate check.
+s8 | BLIND | The titre is read through the assay gain and blank with no reading or independent check at this step, so an error goes unseen.

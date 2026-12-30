@@ -1,0 +1,8 @@
+s1 | BLIND | The lamp or camera dark level can drift after its check, and the only later signal reading (saved, 1000 to 6000 counts) is wide enough for a dimming that loses labelled cells to stay in range.
+s2 | BLIND | Weak or faded marker stain lowers the labelled count, nothing is read at this step, and the wide marker brightness range later would not expose a moderate loss.
+s3 | WATCHED | Errors in pixel size, camera angle or stage scale large enough to matter show in the image-shift readings, which stop the run, leaving only a few percent of area error.
+s4 | WATCHED | The corner mark distance measures the home offset directly and stops the run before the counting region can be badly misplaced.
+s5 | BLIND | A wrong marker channel offset defocuses only the marker images, while the tilt and contrast readings come from the nuclear stain and so would still pass.
+s6 | BLIND | Focus can drift during the scan and dim or blur marker cells without affecting stage step or file count, and the saved brightness and nuclei readings are too loose to reliably show it.
+s7 | WATCHED | A stitching error large enough to lose or duplicate many cells should lower the overlap correlation and stop the run, while small seam errors touch only narrow overlap strips.
+s8 | BLIND | A drop in marker detection sensitivity lowers the labelled count, and the only reading counts all nuclei, is merely saved and does not test marker detection.

@@ -1,0 +1,8 @@
+s1 | WATCHED | The calibration slope is checked directly, and any asymmetry drift before the s5 pH step would cut cell density, which the s7 OD look would show.
+s2 | WATCHED | A volume error is caught by the level-sensor look, and glucose and volume errors cannot push glucose below the saturating level.
+s3 | WATCHED | A seed count error is caught by the seed-density look, and contamination that would cut growth would drag the s7 OD out of range.
+s4 | BLIND | The temperature and DO looks cancel the sensor offset and gain error, and broth temperature and DO can drift after the s7 OD reading, so titre can fall to nothing with every look in range.
+s5 | WATCHED | The pH look is computed from the true pH, so a pH error large enough to cut growth falls outside its range, and the s7 OD look would show it as well.
+s6 | WATCHED | The totalizer look only reads the set target, but a pump error that cuts glucose would drag the s7 OD out of range.
+s7 | WATCHED | The OD reading does not alter the culture or the titre, so an error here can only trip its own look and cannot hide a real effect.
+s8 | BLIND | The assay gain or blank error can push the reading below FLAT, and this step has no look to catch it.

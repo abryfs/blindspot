@@ -1,0 +1,7 @@
+s1 | WATCHED | Even if the thaw is ruined, the camera dark offset (20) keeps the positives at 20 or more, so the titer stays near 2e6, above FLAT, and no knock here makes a real effect read as none.
+s2 | WATCHED | A transfer or stock knock either leaves the dark-offset floor of about 2e6 in place or, if large, pushes the pipette and tube-volume looks out of range, so it never gives a silent drop below FLAT.
+s3 | WATCHED | A diluent error can only change the dilution modestly within the looks' range, and even a total loss of infection leaves the titer at the dark-offset floor of about 2e6, above FLAT.
+s4 | WATCHED | A seeded-cell or counter-gain knock large enough to matter pushes the automated count or imaged nuclei count out of range, and a knock that stays in range leaves the titer near or above 2e6.
+s5 | WATCHED | A vector-volume error cannot bring the titer below FLAT because the dark-offset floor of about 2e6 remains, and a large error would also fail the volume look.
+s6 | WATCHED | Even a large incubator drift only reduces infection to zero, which leaves the dark-offset floor of about 2e6, above FLAT.
+s7 | BLIND | A large negative knock to camera_dark_offset (about -1000 or more) cancels the real positives and gives a titer far below FLAT, while the only look in this step checks nuclei count times imager gain and never sees the offset.

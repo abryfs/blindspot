@@ -1,0 +1,8 @@
+s1 | WATCHED | Cell number and health are checked by the counter, by the microscope confluence look at s2, and by the ionomycin control response at s8.
+s2 | BLIND | The incubator temperature and CO2 are only read from the incubator's own displays, which can be offset or drift later, and nothing tests receptor responsiveness (ionomycin bypasses the receptor), so a degraded response goes unseen.
+s3 | WATCHED | Poor or degraded dye loading would show in the s6 signal test and in the ionomycin and raw-count readings at s8, and the load time is read on a separate timer.
+s4 | BLIND | Only the source well volume is surveyed, so a wrong or degraded compound concentration reads as no effect and no control or reading checks the compound.
+s5 | BLIND | Stage temperature is only the stage's own display, which can be offset or drift later, and a stage temperature error could suppress the receptor response without affecting the ionomycin control.
+s6 | WATCHED | Later optical drift or background changes would shrink the ionomycin control dF/F0 and push the vehicle and raw-count readings out of range at s8, and these share the same optics as the compound wells.
+s7 | BLIND | The encoder height is the pipettor's own report, and a reduced or leaking compound addition would still let the ionomycin control pass while the compound effect vanishes.
+s8 | BLIND | Nothing separate tests the receptor, since ionomycin bypasses it, so loss of receptor response after the earlier checks reads as no effect, even though the trace length does catch a short recording.

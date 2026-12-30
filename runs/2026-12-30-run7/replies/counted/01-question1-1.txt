@@ -1,0 +1,8 @@
+s1 | WATCHED | The encoder travel from home switch to index pulse is a separate look that shows any switch shift above 0.5 mm, and later servo following-error looks catch drift in the arm frame.
+s2 | BLIND | The display reads the same control probe that set the temperature, so a probe offset leaves the real incubator cold with the display still at 37 C, and growth slows with nothing separate showing it.
+s3 | BLIND | Only the seed OD is checked, by a separate photometer; the pipette gains, stock concentration and resulting dose are never measured, and a low dose would leave the untreated control wells reading normally.
+s4 | WATCHED | The jaw-width encoder and the servo following error check the grip and shelf alignment, and any lost liquid would lower the control OD and fail that look.
+s5 | WATCHED | The tachometer reads only the motor, but poor shaker coupling, wrong temperature or wrong time would change growth enough to take the control OD out of range.
+s6 | WATCHED | A bad dark or reference count, stray light or lamp drift would appear in the blank and control OD looks in s8, and a plain offset cancels in the untreated-minus-treated difference anyway.
+s7 | WATCHED | The jaw-width encoder and the nest servo following error look at the pick and place, and a poor seat would also lower the control OD.
+s8 | WATCHED | A clipped beam or carriage misalignment lowers the control OD below its range, and the blank look would also show it.

@@ -1,0 +1,8 @@
+s1 | WATCHED | The switch-to-index travel is checked against the separate encoder index pulse, and any arm offset big enough to matter would show up as a grip or following-error fault or a failed control OD.
+s2 | BLIND | The display and the end-of-run check both come from the same control probe, so a probe offset leaves the real temperature wrong with nothing separate to disagree.
+s3 | BLIND | The cuvette photometer checks only the culture density, so a wrong stock, dose or compound pipetting gain would weaken the compound's effect unseen.
+s4 | WATCHED | Jaw width from the encoder confirms the plate is held and the following error catches shelf misplacement, and any liquid loss would not hide an effect and would show in the control OD.
+s5 | WATCHED | The untreated control OD is a separate look at actual growth, so a failed shaker coupling or wrong incubation time that stops growth would stop the run.
+s6 | BLIND | The empty-carriage counts cannot show stray light, and the lamp and dark counts can drift after the check, so compressed OD readings that hide the effect would go unseen.
+s7 | BLIND | Nest shift and seating offset can change after the jaw and following-error readings, and a misseated plate could make the reader sample the wrong wells without any check tripping.
+s8 | WATCHED | The blank and untreated control readings are taken in the same read, so a carriage offset or clipped beam would push the control OD out of range and stop the run.

@@ -1,0 +1,7 @@
+s1 | BLIND | The block-probe look subtracts the block offset, so it always reads the set point, and an offset of tens of degrees below 37 C leaves the vector frozen and unable to transduce without any look showing it.
+s2 | BLIND | The pipette look covers only the transferred volume, while the stock particle concentration has no look, so a stock far weaker than assumed would give no effect unseen.
+s3 | WATCHED | A diluent error large enough to cut the signal 100-fold would push the tube-volume look far outside 95-105, and smaller errors cannot hide an effect.
+s4 | WATCHED | A cell-count error large enough to matter would show on the automated count look, and smaller errors barely change the positive count, which depends mostly on particles added.
+s5 | WATCHED | A vector volume error large enough to hide an effect would fall outside the 90-110 ul look, and errors within that range are too small.
+s6 | BLIND | The incubator probe look subtracts the incubator offset, so it always reads the set point, and an offset of several degrees can sharply cut transduction without any look showing it.
+s7 | BLIND | The imaged nuclei look ignores the camera dark offset, so a large negative offset can drive the positive count to zero and read a real effect as no effect without any look showing it.

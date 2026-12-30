@@ -1,0 +1,8 @@
+s1 | BLIND | The cell counter uses the same chamber depth that can be off, so a depth error corrupts the count and the in-range reading hides it; small concentration errors also pass the 3 to 8 window.
+s2 | WATCHED | The conductivity meter measures the buffer directly, and the buffer does not change after this step, so an error would show as an out-of-range stop.
+s3 | BLIND | The ice-bath thermometer reads the bath rather than the sample and is taken before the sample temperature can still drift, and the gap caliper is only saved and never stops the run.
+s4 | BLIND | No reading is taken here, and the generator's own peak-voltage and time-constant readings pass small voltage and capacitance errors within their wide windows.
+s5 | BLIND | Peak voltage and time constant come from the pulse generator itself, with no separate measurement of what the cells actually received.
+s6 | BLIND | Nothing is read at this step, and the later viable-events number is a saved, wide-window reading mixed with other causes, so a modest transfer loss would not stand out.
+s7 | BLIND | The incubator display is the unit reporting its own temperature, and the real temperature can still drift after that reading.
+s8 | BLIND | Cytometer gain can be off with no separate check, and the viable-events reading does not depend on gain, so it would not reveal the error in the percent-positive result.

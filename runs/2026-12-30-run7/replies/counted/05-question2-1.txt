@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the aliquot temperature minus the block's own offset, so it always shows the set point, and the aliquot can also drift after the check, so a cold or damaged thaw would go unseen.
+s2 | BLIND | The pipette check covers only the transferred volume, while the stock particle concentration (which can be off by 5e8 or more) is never measured and could erase the effect unnoticed.
+s3 | WATCHED | The filled-tube volume check looks at true volumes and, together with the s2 check, would catch any dilution error large enough to matter, and nothing drifts afterward.
+s4 | WATCHED | The counter reading is checked against a range and the imager's nuclei count in s7 gives a separate look at the true seeded cells, so a large seeding or gain error would show.
+s5 | WATCHED | The check reads the true vector volume added, and any error big enough to erase the effect would fall outside the 90–110 range.
+s6 | BLIND | The probe subtracts the incubator's own offset so it always reads the set point, and the incubator can drift afterward, so a temperature that wipes out transduction would not show.
+s7 | BLIND | The imaged nuclei count checks only the imager gain, while the camera dark offset is never looked at and a negative offset could push positives to zero without any look flagging it.

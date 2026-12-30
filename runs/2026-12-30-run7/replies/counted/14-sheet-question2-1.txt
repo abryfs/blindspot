@@ -1,0 +1,8 @@
+s1 | BLIND | The slope is checked against two buffers, but nothing checks the stored offset afterwards, so a later asymmetry drift would shift the controlled pH unseen.
+s2 | BLIND | The level sensor looks at volume, but nothing measures the initial glucose, which was simply assumed.
+s3 | BLIND | The viable count checks the seed, but no reading looks for contamination.
+s4 | BLIND | The temperature and DO numbers presumably come from the same probes that drive the loops, so a probe offset or gain error would still read on target.
+s5 | BLIND | The pH is confirmed only by the electrode that controls the base addition, so it cannot disagree with its own error.
+s6 | BLIND | The totalizer is the pump's own account of what it delivered, and nothing independently measures the feed or the glucose in it.
+s7 | WATCHED | A path or blank error here, though not independently checked, only distorts the optical density and does not feed into the product titre, so it cannot by itself erase a real effect.
+s8 | BLIND | No reading checks the assay gain or blank, so a flattened or offset titre would be accepted as the result.

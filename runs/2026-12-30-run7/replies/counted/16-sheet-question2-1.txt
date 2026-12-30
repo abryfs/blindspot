@@ -1,0 +1,8 @@
+s1 | BLIND | Incubator temperature and CO2 can drift later, the CO2 sensor offset and the display share one sensor, and the shelf thermometer was only read at s1, so nothing separate checks them afterward.
+s2 | BLIND | Contact resistance in the treated and control wells can change after the background sweep, and no later reading is separate from the background reading.
+s3 | BLIND | The fraction of resistant cells is never measured, and it can shrink a real effect with nothing in the readings showing it.
+s4 | BLIND | The cell counts in the treated and control wells can change after the pre-addition sweep, and nothing re-checks them.
+s5 | BLIND | The stock activity and working concentration can change later, and the only reading is the pipette dial, which is the thing itself saying so.
+s6 | BLIND | The dose can change later, and the sweep-ratio readings do not test concentration or misplaced wells.
+s7 | BLIND | Evaporation and humidity can change later, and only the temperature and CO2 displays are read, so well volume and concentration go unchecked.
+s8 | BLIND | Dead cells left on the electrodes can keep the treated impedance up and hide the effect, and only vehicle wells are read.

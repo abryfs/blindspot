@@ -1,0 +1,7 @@
+s1 | WATCHED | A flow error big enough to halve the result (tube volume above 2 mL) falls outside the collected and pooled volume ranges, and a temperature shift big enough to lose the peak moves retention out of range, even though the oven display only echoes the set point.
+s2 | WATCHED | A lamp or flow-cell fault weak enough to hide the peak drops the chromatogram peak height below 5 mAU, while the detector offset does not enter the result.
+s3 | BLIND | The autosampler only repeats the set load, so an injection of about 1–2 mg instead of 5 mg reads as no effect while peak height and pooled absorbance stay in range.
+s4 | BLIND | A low true extinction coefficient (for example 5 instead of 20) reads as no effect while peak height, retention and pooled absorbance all pass, because the software's stored value is simply assumed.
+s5 | WATCHED | A fraction offset large enough to halve the result puts the collected fraction volume well outside 0.8–1.2 mL.
+s6 | BLIND | The pooled volume is calculated from flow, timing and tube count and cannot see analyte lost in pooling, so a loss of about 70% passes every look.
+s7 | BLIND | A low spectrophotometer gain or a moderate negative cuvette offset can cut the reading to about 10 mAU, which is within range, and no independent reading or standard checks it.

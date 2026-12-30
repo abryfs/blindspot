@@ -1,0 +1,8 @@
+s1 | WATCHED | The counter reads its own biased count, but the microscope confluence look in s2 and the s6 signal test and ionomycin control in s8 separately show too few cells.
+s2 | BLIND | The temperature and CO2 displays subtract their own offsets, and the microscope look comes before the monolayer can drift, so a lost monolayer would not show in the ionomycin control, which does not depend on it.
+s3 | WATCHED | Dye loading comes from the set values, but dye activity drift or poor loading would show in the s6 signal test and the s8 ionomycin control, both of which depend on dye light.
+s4 | BLIND | The source-volume survey does not check the stock concentration, the diluent volume or compound precipitation, and the ionomycin control never uses the compound plate.
+s5 | BLIND | The stage display subtracts the stage's own offset and the stage can drift, and no other look responds to stage temperature, since the dye and ionomycin readings do not depend on it.
+s6 | WATCHED | The signal test and the ionomycin control against the recorded baseline would show errors in resting calcium, LED output, camera bias or dye light.
+s7 | BLIND | The encoder height is read from the same value as the offset, and the ionomycin control saturates, so a short, leaky or misaligned addition could still pass.
+s8 | BLIND | The trace-length look is on a value the step sets itself, and receptor responsiveness can drift while the ionomycin control bypasses the receptor, so no look can reveal a loss of response.

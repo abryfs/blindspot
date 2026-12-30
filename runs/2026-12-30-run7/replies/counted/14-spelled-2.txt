@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong electrode offset or slope makes the true pH miss its set point, and that lowers the optical density below 4 at s7 (a cell-mass look).
+s2 | WATCHED | A wrong volume or starting glucose cannot cut the titre below flat, because the fed glucose still gives full glucose supply and the result does not use volume.
+s3 | WATCHED | A seed count low enough to kill the effect fails the seed-density look, and contamination heavy enough to do it drops the optical density below its range at s7.
+s4 | BLIND | Broth temperature or dissolved oxygen can drift after the s7 optical density look has passed and wipe out growth, and the s4 looks stay in range (an RTD offset is also hidden by the temperature look).
+s5 | WATCHED | A pH knock big enough to kill the effect shows up in the s5 pH look and lowers the optical density at s7.
+s6 | WATCHED | The pump totalizer look reads only the set target and cannot see a short feed, but a feed too small to kill the effect lowers the optical density below its range at s7.
+s7 | WATCHED | The optical path and blank only affect the optical density reading, not the true titre, so no knock here can hide a real effect.
+s8 | BLIND | A low assay gain or negative blank drives the measured titre below FLAT, and no look follows s8 to catch it.

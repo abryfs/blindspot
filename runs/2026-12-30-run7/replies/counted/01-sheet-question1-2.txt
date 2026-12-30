@@ -1,0 +1,8 @@
+s1 | WATCHED | A gross home-switch shift would show in the switch-to-index travel, and a frame offset that mattered would show as a gripper-width or following-error fault at the s4 and s7 placements.
+s2 | WATCHED | A bad probe or drifting temperature that kills growth would push the untreated control OD below 0.4 and stop the run, and a milder shift only shrinks the difference rather than erasing it.
+s3 | BLIND | Only the culture density is checked, so a wrong stock, dose or compound pipetting leaves treated wells uninhibited and nothing in the run shows it.
+s4 | WATCHED | The jaw-width encoder and servo following error are separate looks at whether the plate was held and placed, and lost liquid would show in the blank and control readings.
+s5 | WATCHED | Incubator display, motor tachometer and scheduler time each look at something, and slow growth from poor shaker coupling or wrong timing would show in the untreated control OD.
+s6 | BLIND | The empty-carriage counts do not measure stray light, and dark counts can change after the check, so a compressed OD scale that squashes the difference goes unseen.
+s7 | BLIND | The seat offset can change after the jaw-width and following-error readings, so a misseated plate that reads the wrong wells could still give plausible control values.
+s8 | BLIND | The blank and control readings come from the same reader, carriage and beam as the result, so clipping or a carriage offset that compresses the difference could still pass.

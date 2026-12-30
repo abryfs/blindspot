@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the heating block, not the aliquot, so aliquot temperature drifting later, or a modest block offset inside 30-40 C, would go unseen.
+s2 | WATCHED | A gravimetric weighing is a separate look at the transferred volume, and the stock concentration is the quantity the final titer reports.
+s3 | WATCHED | Measuring the filled tube volume is a separate check on the diluent and total volume, and it is recorded even though it does not stop the run.
+s4 | BLIND | The automated counter produces the cell count and also carries the gain error, so a miscount of the seeded cells would pass the 70000-130000 check.
+s5 | BLIND | The "vector volume added" reading is the dispenser's own account of what it delivered, so a volume or offset error would show nothing.
+s6 | BLIND | The incubator's own probe is the only temperature check, it shares any offset with the incubator, and it cannot see changes after the reading.
+s7 | BLIND | The nuclei count comes from the same imager whose gain and dark offset set the positive count, so a gain error shifts both and the reading cannot disagree.

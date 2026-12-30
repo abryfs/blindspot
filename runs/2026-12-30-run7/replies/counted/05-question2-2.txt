@@ -1,0 +1,7 @@
+s1 | BLIND | The probe check subtracts the block offset, so it only echoes the set point, and the aliquot temperature can drift after the check, so a cold or mis-thawed vector would go unseen.
+s2 | BLIND | The gravimetric check covers the transferred volume, but the stock particle concentration, which this step owns, is not looked at by anything, so a weak stock would read as no effect with no flag.
+s3 | WATCHED | The filled-tube volume check is a separate look at the total volume and would catch any diluent error large enough to ruin the dilution.
+s4 | WATCHED | The counter reading is range-checked and the imager nuclei count at s7 gives a separate look at the seeded cells, so a large seeding or gain error would show.
+s5 | WATCHED | The vector volume added is checked directly against a range and cannot drift after the step.
+s6 | BLIND | The incubator probe check subtracts the incubator offset, so it only echoes the set point, and the incubator temperature can drift afterward, so a wrong true temperature would go unseen.
+s7 | BLIND | The nuclei count check covers only the imager gain, so a negative camera dark offset could wipe out the positive count with nothing looking at it.

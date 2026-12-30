@@ -1,0 +1,8 @@
+s1 | WATCHED | Any knock to the cell count or cells per well that still passes the counter and confluence looks leaves enough cells that the dF/F stays near 1.9, well above FLAT.
+s2 | BLIND | The monolayer value can drift down after the confluence look and the s6 act, which cuts the compound response below FLAT while no look uses it again.
+s3 | WATCHED | Dye amount, activity or load time can only fall as far as the signal test and timer allow, which leaves the result near 1.8, above FLAT.
+s4 | BLIND | A knock to the transferred volume, stock or diluent can remove most of the compound dose, and no look reads compound concentration.
+s5 | BLIND | A knock to the stage offset moves the true temperature far from 37 C while the display look subtracts the offset and reads in range, and this kills the response.
+s6 | WATCHED | Knocks to baseline light, background, LED, camera or resting calcium that pass the signal, vehicle and ionomycin looks leave the result at about 1.2 or more, above FLAT.
+s7 | BLIND | A tip height offset of about 9 mm leaves the encoder look in range, cuts mixing so the compound dose is tiny, and still lets the ionomycin look pass at about 1.58 with the result near 0.68.
+s8 | BLIND | A drop in receptor_frac cuts the compound response below FLAT and no look reads receptor activity.

@@ -1,0 +1,8 @@
+s1 | WATCHED | A drop in cell concentration low enough to push the density factor below FLAT (below 2 million/mL) would read below 3 on the cell counter, and a knock to chamber depth does not change the result at all.
+s2 | WATCHED | A conductivity error big enough to cut the time constant below FLAT's equivalent would fall outside the 12–18 mS/cm look and the 5 ms time-constant look, while smaller errors leave the time-constant factor at 1.
+s3 | BLIND | Sample temperature is a drifting number, so it can climb above about 28 C after the ice-bath look is passed, which drops the temperature factor below FLAT and nothing else looks at it.
+s4 | WATCHED | Any voltage or capacitance error large enough to hurt the effect would push the peak voltage or the time constant outside their ranges, and errors that stay in range leave the effect above FLAT.
+s5 | WATCHED | Delivered voltage and time constant are both looked at directly, and any value inside those ranges still gives full membrane and time-constant factors.
+s6 | BLIND | Recovery fraction can fall to about 0.3, which puts the result below FLAT, while the viable-events look (about 1.5 million/mL) stays inside 1–20.
+s7 | BLIND | Incubator temperature is a drifting number, so it can wander more than 3 C from 37 after the incubator display look is passed and push the incubation factor below FLAT.
+s8 | BLIND | Cytometer gain can drop to about 0.3, which puts the result below FLAT, while the viable-events look (about 1.5 million/mL) stays in range.

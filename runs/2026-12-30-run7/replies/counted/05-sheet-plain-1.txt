@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads the heater, not the aliquot, and aliquot_c can drift later, so lost infectivity would lower the titer with nothing flagging it.
+s2 | WATCHED | A wrong transferred volume shows directly in the gravimetric mass reading, and stock concentration is the quantity being measured, not a hidden fault.
+s3 | WATCHED | A wrong diluent volume changes the filled tube volume, which is recorded against its 95–105 range.
+s4 | BLIND | The counter is the only measure of cell number, so counter_gain skews the recorded count used in the back-calculation while the reading still looks plausible.
+s5 | WATCHED | A wrong vector volume added shows directly in the recorded volume reading.
+s6 | BLIND | The probe reading is taken at this step, but incubator_c can drift afterward and lower transduction without any reading showing it.
+s7 | BLIND | Imager gain or dark offset can shift the positive-cell detection while the nuclei count stays within range, so the titer is wrong with no alert.

@@ -1,0 +1,7 @@
+s1 | BLIND | The oven display is the oven reporting on itself, and backpressure is only a broad, indirect check taken before the column temperature can still drift, so a shift in temperature or flow could pass unseen.
+s2 | BLIND | The baseline is read after the autozero has removed any offset, nothing checks path length, and the lamp energy reading cannot speak for lamp changes later in the run.
+s3 | BLIND | The load figure is the autosampler's own report, and the wide, later peak-height limits would not reliably reveal a smaller load or a partial loss.
+s4 | BLIND | Peak height and retention come from the same detector trace with broad limits, and nothing independently checks peak width or the analyte's extinction coefficient.
+s5 | WATCHED | The collected volume, taken here to be measured from the tube rather than calculated by the collector, can disagree with the intended cut.
+s6 | WATCHED | The pooled volume is a separate look at the liquid actually recovered, so it can reveal loss during pooling, although small losses may stay within its accepted range.
+s7 | BLIND | The absorbance is the spectrophotometer's only account of itself, so an error in its gain, cuvette offset or path length passes straight into the reported mass.

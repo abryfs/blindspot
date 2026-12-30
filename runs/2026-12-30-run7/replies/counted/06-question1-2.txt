@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reading is concentration times chamber depth, so a depth error can mask a low true count, and the 3–8 range still passes a concentration well under target.
+s2 | WATCHED | The conductivity meter looks at the buffer directly, and any conductivity error big enough to drop the time constant below 5 ms is also caught at the pulse.
+s3 | BLIND | Sample temperature drifts after the one ice-bath thermometer look, and that thermometer reads the bath rather than the sample, so later warming goes unseen even though the caliper does check the gap.
+s4 | WATCHED | The set-point offsets are checked at the pulse by peak voltage and time constant, and an offset large enough to kill the effect falls outside those ranges.
+s5 | WATCHED | Peak voltage and time constant are looked at against ranges that catch any error large enough to push the field or time constant to a no-effect value, and the caliper checks the gap separately.
+s6 | BLIND | Nothing separate looks at the transfer, and the only trace is the viable-event count, which passes at one fifth of the intended recovery and shares the cytometer gain.
+s7 | BLIND | The incubator display is the device reporting on itself, and the temperature can drift off 37 C after that look.
+s8 | BLIND | The viable-event look runs through the same cytometer gain as the result, so a gain that is too low shrinks the signal while the count stays in range.

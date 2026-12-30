@@ -1,0 +1,8 @@
+s1 | BLIND | The dark frame and reference slide are only good when taken, so a later rise in camera offset or change in lamp output has no tight independent check, and the wide, saved-only bright-cell level could miss it.
+s2 | BLIND | Nothing is read at clipping, and a weak or fading stain, or a slide that slips after the corner-mark check, can lose marker cells or move the counted tissue while later readings stay in range.
+s3 | WATCHED | The image shift over a commanded move is an outside comparison that would expose a meaningful error in pixel size, stage scale or camera angle, all of which stay fixed afterwards.
+s4 | WATCHED | The physical corner mark is viewed independently of the homing, so a large origin error would stop the run, and the offset does not change later.
+s5 | BLIND | The tilt and contrast readings come from nuclear-stain focusing, so a wrong stored marker-channel offset is simply assumed and could blur marker cells out of the count.
+s6 | BLIND | Focus can drift after autofocus, and the only image brightness check is a saved, wide-range value from the centre tile, while stage readback and file count cannot see blur.
+s7 | BLIND | The correlation and displacement figures are the stitcher's own report, and averages can look acceptable while bad seams lose or duplicate cells.
+s8 | BLIND | The all-nuclei count does not test marker detection or tell debris from labelled cells, so missed positives or debris could flatten a real difference unnoticed.

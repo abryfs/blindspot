@@ -1,0 +1,8 @@
+s1 | WATCHED | A real temperature or CO2 error large enough to cut the drug effect below FLAT also stunts cell growth, which trips the cell-index looks in s4 and s8. An analyzer gain or offset error that passes the resistor-plate look barely changes the percent inhibition.
+s2 | BLIND | contact_treated_ohm can drift upward after the s6 look, which raises the treated final cell index and hides the kill, while no later look reads treated wells.
+s3 | BLIND | A large resistant_frac cuts the kill to nothing, and no look in the run reads it.
+s4 | BLIND | cells_treated can be knocked up after the s6 look, which makes the treated wells read as healthy, and no later look reads treated wells.
+s5 | BLIND | working_uM can drift low after s5, which cuts the dose and the kill, while the only look in s5 reads the dialled volume (a device value, not the true working concentration).
+s6 | BLIND | dose_uM can drift down to near zero, which removes the kill, and no look reads true dose or treated-well cell index after the s6 sweep.
+s7 | WATCHED | Humidity or evaporation errors raise concentration and hurt both arms, which trips the final vehicle-well looks, and they cannot lower the kill, while kill_frac itself is set inside the act.
+s8 | BLIND | dead_left_on_frac can be knocked to 1, which makes dead cells count as live and erases the inhibition, while the s8 looks read only the vehicle wells.

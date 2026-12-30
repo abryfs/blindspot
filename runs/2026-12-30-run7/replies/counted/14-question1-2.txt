@@ -1,0 +1,8 @@
+s1 | WATCHED | The stored slope is the electrode reporting on itself, but a bad calibration or offset that drives the pH far enough to flatten the result would also drag the OD at s7 below range, and that OD sample shares nothing with the electrode.
+s2 | WATCHED | The level sensor looks at volume, and the initial glucose is covered by the large glucose margin, so a fault here cannot flatten the result unseen.
+s3 | WATCHED | The seed count is checked, and a contamination loss large enough to flatten the result would pull the independent OD at s7 well below range.
+s4 | BLIND | The temperature check reads through the same RTD whose offset set the true temperature, and broth temperature and DO can drift after this step and after the OD look, so a real shift would go unseen.
+s5 | WATCHED | The pH check uses the same electrode and calibration that set the pH, so it always agrees with itself, but a large pH error would collapse the OD at s7, which is a separate look.
+s6 | WATCHED | The totalizer check only echoes the set point, but a large shortfall in fed glucose would collapse growth and show as low OD at s7.
+s7 | WATCHED | The OD step does not feed into the result, so its own errors cannot turn a real effect into "no effect".
+s8 | BLIND | The assay gain and blank act only on the final reading, and nothing separate looks at them, so a low gain would read a real effect as flat with no look to show it.

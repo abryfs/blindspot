@@ -1,0 +1,8 @@
+s1 | BLIND | The CO2 display shares its sensor offset with the true CO2 level and nothing separate measures CO2, so a wrong CO2 level that blunts the kill would still read in range.
+s2 | BLIND | The contact resistance of the treated wells can drift after the background check and the final treated cell index is never looked at, so the drift could mask killing.
+s3 | BLIND | A resistant fraction of cells blunts the drug effect and no look in the run measures it.
+s4 | WATCHED | The pre-addition cell index of each group is read separately from the impedance and checked against a range, so poor attachment or growth shows up.
+s5 | BLIND | The pipette dial check only sees the set volume, and a degraded stock giving a low working concentration is never measured.
+s6 | BLIND | The sweep-ratio check catches detachment but not misplaced doses, a wrong added volume or a wrong dose, so these could cut the effect unseen.
+s7 | BLIND | The temperature and CO2 displays share the sensor offsets, and the dose, evaporation and kill in the treated wells are never looked at.
+s8 | BLIND | Dead cells left on the electrodes keep the treated signal up, and only the vehicle wells are looked at in the final step.

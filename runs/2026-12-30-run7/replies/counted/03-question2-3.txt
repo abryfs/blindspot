@@ -1,0 +1,8 @@
+s1 | BLIND | The scanner only confirms that 40 codes decode, and nothing independently checks which sample each code is linked to, so swapped links can shrink or reverse the group difference unseen.
+s2 | WATCHED | The independent monitoring probe could disagree with the store controller, so a warm store would show unless both probes were badly wrong in a compensating way.
+s3 | WATCHED | Airlock time and rack seating are checked, and although bench time is never looked at, even its largest error cannot by itself pull a real effect below FLAT.
+s4 | BLIND | Both temperature looks read the store air and neither senses the shelf offset, so a warm shelf could degrade the samples for 90 days while every log looked normal.
+s5 | BLIND | The picking chamber display shares the offset of the probe that controls it, so a very warm chamber combined with a slow pick still inside the 30-minute limit could destroy the marker unseen.
+s6 | WATCHED | The door sensor covers the hatch time, and although the walk is not timed, even its largest error cannot by itself pull a real effect below FLAT.
+s7 | BLIND | Mixing is simply assumed, and unmixed thawed tubes could cut the measured difference below FLAT with no look to show it.
+s8 | BLIND | The blank, standard and control looks do not measure the volume loaded into the sample wells, so badly under-filled sample wells would flatten the result unseen.

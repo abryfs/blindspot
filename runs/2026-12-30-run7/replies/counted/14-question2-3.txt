@@ -1,0 +1,8 @@
+s1 | WATCHED | The stored slope is looked at, and an electrode offset that drifts is baked into the true pH, which the later OD look catches if growth falls by more than half.
+s2 | WATCHED | The level sensor looks at the real volume, and the 170 g of glucose sits well above the 120 g saturation point. Any large loss would also show in OD.
+s3 | WATCHED | The seed count is looked at directly, and contamination does not drift and shows up as low OD.
+s4 | BLIND | The temperature and DO looks read back through the same RTD offset and DO gain the controller used, so they cannot disagree. Broth temperature and DO can then drift after the OD read at s7 with nothing looking again.
+s5 | WATCHED | The pH look shares the electrode calibration, but true pH does not drift after being set and the separate OD look reflects any real pH error.
+s6 | WATCHED | The totalizer look only reads the set point, but the fed glucose does not drift and a large pump error would drop OD out of range.
+s7 | WATCHED | The OD path and blank errors affect only the OD reading and not the titre result, so they cannot turn a real effect into no effect.
+s8 | BLIND | The assay gain and blank act directly on the result, and nothing looks at them, so a low gain would hide a real effect.

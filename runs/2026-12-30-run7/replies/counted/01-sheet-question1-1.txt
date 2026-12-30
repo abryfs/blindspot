@@ -1,0 +1,8 @@
+s1 | WATCHED | The encoder travel from switch to index shows a shifted home switch, and an arm frame offset would show up later as a jaw-width or following-error stop or as an out-of-range control OD.
+s2 | BLIND | The display comes from the same control probe that sets the temperature, so a probe offset reads as correct and could stunt growth in both groups and shrink the difference.
+s3 | BLIND | The cuvette photometer checks only the culture density, and nothing checks the compound dose or pipetting, so a missing or weak dose would read as no effect.
+s4 | BLIND | Jaw width and following error check the grip and arm motion but not liquid lost from the wells, which could lower the untreated OD while staying inside the wide control range.
+s5 | BLIND | The tachometer reads the motor rather than the shaker coupling, and the timestamps come from the scheduler itself, so poor shaking, short incubation or low growth can shrink the difference while the control OD still passes.
+s6 | BLIND | Stray light is not measured by the dark or air counts, and the lamp and dark levels can still change after the check, so compressed OD readings would go unnoticed.
+s7 | WATCHED | Jaw width and following error while lowering into the nest are independent arm checks that would stop the run on a bad grip or a misaligned seat, and the control OD gives a further check.
+s8 | BLIND | Only the untreated wells have a stopping check, so a carriage offset or clipped beam affecting the treated wells would shrink the difference unnoticed.

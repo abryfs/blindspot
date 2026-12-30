@@ -1,0 +1,8 @@
+s1 | WATCHED | Any temperature or CO2 knock big enough to blunt the kill shows on the incubator displays or shelf thermometer, or pushes the cell-index looks out of range, and analyzer gain or offset errors largely cancel in the normalised ratio.
+s2 | BLIND | contact_treated_ohm can drift up by about 50 ohm after the s6 look, which lifts the treated wells' final index enough to read inhibition below 30 while no later look sees treated-well impedance.
+s3 | BLIND | A larger resistant_frac, say 0.7 (about 35 times its typical error), cuts the kill to roughly 0.3, and no look touches it.
+s4 | WATCHED | Errors in attach, doubling time or cell number are caught by the pre-addition and final vehicle cell-index looks, and they cannot offset a roughly 96 percent kill in the treated wells.
+s5 | BLIND | stock_taken_ul or working_uM can be knocked down so the dose is near zero, and the only look checks the dialled volume, not the true stock taken or working concentration.
+s6 | BLIND | misplaced_frac can be knocked to 1, which gives the treated wells no dose, and no look checks where the compound went.
+s7 | BLIND | kill_frac can be knocked down to 0 after the act, and no look covers the treated wells' final state, since the s7 looks are only the incubator displays and the s8 look is on the vehicle wells.
+s8 | BLIND | dead_left_on_frac can be knocked to 1, which makes dead cells still count as signal and gives zero inhibition, with no look on it.

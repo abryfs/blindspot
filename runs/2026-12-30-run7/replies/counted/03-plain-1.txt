@@ -1,0 +1,8 @@
+s1 | BLIND | If a quarter or more of the sample links are swapped (`link_swap_frac`), the group difference falls below 5, and the decode count, plunger travel and liquid level checks all still pass.
+s2 | BLIND | This takes two matching faults: if the control probe and the independent monitor both read about 60 °C low, the store sits near -20 °C for 90 days while both show about -80 °C.
+s3 | WATCHED | A bad rack seating shows up in the seating switch or picked-code count and a slow airlock load shows in its log, while even the largest unlogged bench delay leaves the result near 7.
+s4 | BLIND | A warm shelf (`shelf_off_c` of +60 °C or more) degrades the samples, but the controller and monitor only report the store temperature, not the shelf temperature.
+s5 | BLIND | A picking-chamber probe reading about 100 °C low lets the chamber run near +80 °C while showing -20 °C, and a 30-minute pick, still within its log range, then destroys enough marker to read as no effect.
+s6 | WATCHED | A long hatch wait is caught by the door sensor, and even the longest unlogged walk loses too little marker to bring the result below 5.
+s7 | BLIND | Tubes left unmixed (`mixed_frac` near 0) give only 40% of the true difference, and neither the bath display nor the ice check looks at mixing.
+s8 | BLIND | A short or missed sample dispense (`sample_well_ul` below about 25 µl) shrinks the difference, while the blank, standard and control wells still read normally.

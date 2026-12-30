@@ -1,0 +1,7 @@
+s1 | BLIND | The probe reads the heated block rather than the aliquot, and aliquot_c can still change later, so vector heat loss that lowers the titer would go unseen.
+s2 | WATCHED | The gravimetric pipette check is a separate look at the transferred volume, and stock concentration is the quantity being measured, not an error.
+s3 | WATCHED | The filled tube volume is a separate check on the diluent volume and total dilution, and the transfer is already checked at s2.
+s4 | BLIND | The same automated counter supplies both the check reading and the recorded cell count, so a counter_gain error or a wrong seeded number passes if it stays within the wide window.
+s5 | WATCHED | The vector volume added is a direct measurement of the dispensed volume, so a volume error would show against its window.
+s6 | BLIND | A single probe reading at incubation cannot show incubator_c changing later, and incubator_off_c is not independently verified.
+s7 | BLIND | The imaged nuclei count comes from the same imager, so imager_gain or camera_dark_offset shifts the positive count without any separate look that could disagree.

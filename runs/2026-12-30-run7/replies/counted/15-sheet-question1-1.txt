@@ -1,0 +1,8 @@
+s1 | BLIND | Amplifier noise can rise after the shorted-input test, and a moderate rise would pass the wide live-trace and baseline-noise limits while inflating the standard error enough to hide the effect.
+s2 | BLIND | Both head readings rely on the same tape, so a tape offset can mask a misplaced cap, and the cap can also slip off Pz after it was measured.
+s3 | BLIND | Both impedances come from one possibly miscalibrated meter and bridging can make them look better, while the alpha range is too broad to reveal a weakened or noisier P300 signal.
+s4 | BLIND | The photodiode checks picture timing but not whether trigger codes match the pictures shown, so partly shuffled codes can dilute the difference while the code count and timing look acceptable.
+s5 | WATCHED | A poor grasp of the task or missed button presses would show in the targets answered during the block, a behavioural record separate from the EEG, although that number is only saved.
+s6 | BLIND | A moderate rise in background activity or line noise can stay within the trace-spread and baseline-noise limits yet enlarge the standard error enough to make a real P300 read as null.
+s7 | BLIND | An overly high high-pass cutoff can remove much of the P300 while the epoch counts, which the pipeline reports about itself, remain in range.
+s8 | WATCHED | A P300 arriving unusually early or late would show in the peak latency measured on the averaged wave, assuming the fixed window matches the accepted 300 to 500 ms range.

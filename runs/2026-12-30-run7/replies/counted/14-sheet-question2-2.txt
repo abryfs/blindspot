@@ -1,0 +1,8 @@
+s1 | BLIND | The buffers independently check the slope, but no range is set on the offset, and the asymmetry can drift after calibration while later pH readings come from that same electrode.
+s2 | BLIND | The level sensor looks at volume, but nothing measures the initial glucose, so a wrong charge is simply assumed correct.
+s3 | BLIND | The seed count can catch poor viability, but it does not test for contamination, and no other reading specifically identifies it.
+s4 | BLIND | Temperature and dissolved oxygen are presumably reported by the control loops' own probes, so an offset, gain error or later drift could still read in range.
+s5 | BLIND | The broth pH is read by the same electrode used to control it, so an electrode error would move the true pH without showing in the reading.
+s6 | BLIND | The totalizer is the pump's own account of what it delivered, and nothing independently weighs or measures the glucose fed.
+s7 | BLIND | The optical density comes from the same path length and blank that could be wrong, and a broad acceptance range is no independent check.
+s8 | BLIND | No reading or independent check of the assay's gain or blank is recorded, so a flattened or offset titre could hide a real effect.

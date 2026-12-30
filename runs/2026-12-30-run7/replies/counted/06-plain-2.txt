@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reading is conc × true depth / set depth, so a depth error can cancel a low true concentration, and the downstream viable-events look (1 to 20) still passes with concentrations down to 0.2 of target.
+s2 | WATCHED | The conductivity look reads the true value, and any conductivity low enough to cut tau below 5 ms would fail the 12 to 18 look or the tau look.
+s3 | BLIND | Sample temperature drifts after the step's only look, so later warming can zero the temperature factor with no look afterward showing it.
+s4 | WATCHED | Voltage offset shows in the peak-voltage look and capacitance offset shows in the tau look at s5, and in-range deviations do not wipe out the effect.
+s5 | WATCHED | The peak-voltage and time-constant looks read the true delivered voltage and tau directly, so out-of-range values are caught.
+s6 | BLIND | Recovery fraction has no look of its own, and the s8 viable-events look still passes at recovery as low as about 0.2, which could push the result below FLAT.
+s7 | BLIND | Incubator temperature drifts after the one look at step time, so later drift beyond 5 C off 37 C zeroes the factor unseen.
+s8 | BLIND | A low cytometer gain scales the result down directly, and the viable-events look (1 to 20) still passes with gain as low as about 0.2.

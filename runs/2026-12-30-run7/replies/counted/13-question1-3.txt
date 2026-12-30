@@ -1,0 +1,8 @@
+s1 | BLIND | The reference slide and the s6 centre-tile brightness see the lamp only when they are taken, so a lamp that fades after s6 lowers the counts in the result with no later look to show it.
+s2 | BLIND | The stain can fade after the s6 brightness look, and a slide that creeps after the corner-mark look can combine with weaker stain to read flat while every look stays in range.
+s3 | WATCHED | A matching pixel-size and stage-scale error can fool the image-shift check, but the separate nuclear density look leaves its range before that error alone can read flat.
+s4 | WATCHED | The corner mark is looked at directly, and a home offset too small to trip that look cannot push the counting region far enough off the tissue to read flat.
+s5 | WATCHED | The nuclear autofocus score cannot see a wrong marker-channel offset, but the s6 marker brightness leaves its range before that defocus can read flat.
+s6 | BLIND | Focus can drift after the single centre-tile brightness look, blurring the marker signal while the stage readback and tile count still pass.
+s7 | WATCHED | Overlap correlation flags large stitching errors, and the seam penalty on its own is too small to turn a real effect into a flat result.
+s8 | BLIND | Nothing independently checks marker detection, so a segmenter that misses labelled cells reads as no effect while the all-nuclei density still looks normal.

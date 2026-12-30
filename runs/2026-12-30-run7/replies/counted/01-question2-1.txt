@@ -1,0 +1,8 @@
+s1 | WATCHED | A separate index-pulse encoder look checks the homing, and any later arm offset shows in the servo following errors and the control OD check.
+s2 | WATCHED | The display shares the control probe, so it cannot disagree, but a temperature error large enough to kill the effect also drops the untreated control OD below its range.
+s3 | BLIND | Nothing separate checks the compound volume, stock concentration or pipette gain, so a low or zero dose leaves the control OD and blank normal while the effect reads as none.
+s4 | WATCHED | A failed grip or lost liquid shows in the jaw encoder width, the servo following error and the control OD.
+s5 | WATCHED | Poor shaker coupling, wrong temperature or wrong time lowers growth and the control OD check catches it, with the scheduler time look as well.
+s6 | WATCHED | The dark and reference counts are checked, and later lamp or dark drift or stray light shows in the blank and control OD looks.
+s7 | WATCHED | Misplacement shows in the servo following error, and a clipped beam or lost liquid drops the control OD out of range.
+s8 | WATCHED | The blank and untreated control OD looks are taken on the same reading and catch beam clipping, lamp drift and path loss.

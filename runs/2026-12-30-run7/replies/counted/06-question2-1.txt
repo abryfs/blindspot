@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter looks at concentration and the cytometer's viable-events look, which does not use the chamber depth, would also show a low count.
+s2 | WATCHED | The conductivity meter reads the true buffer conductivity, which does not drift, and the time-constant look at s5 would also show a wrong value.
+s3 | BLIND | The sample warms after the ice-bath reading was taken and nothing looks at the sample temperature again before the result is read.
+s4 | WATCHED | The voltage and capacitance offsets show up in the delivered peak voltage and the time constant, both of which are checked in s5.
+s5 | WATCHED | Peak voltage and time constant are looked at against ranges and the gap is separately checked with calipers, and none of these values change afterward.
+s6 | WATCHED | A low transfer fraction would lower the viable-events count on the cytometer, which has its own range check.
+s7 | BLIND | The incubator display was read once and the incubator temperature can drift afterward, with no later look.
+s8 | BLIND | The cytometer gain is not checked separately, so a low gain scales both the viable look and the result together and still reads as normal.

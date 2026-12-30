@@ -1,0 +1,8 @@
+s1 | WATCHED | Only a knock to cell_conc lowers the result, and it also drops the cell counter reading below 3, while a knock to chamber_depth_um does not change the result.
+s2 | WATCHED | The largest possible upward knock to buffer_cond_mS still leaves tau near 2.9 ms (tau_factor about 0.58), and any knock large enough to hurt the result also fails the 12–18 mS/cm conductivity look.
+s3 | BLIND | sample_temp_c drifts after the s3 thermometer look, so a drift above about 28 C pushes temp_factor below 0.4 while every look stays in range.
+s4 | WATCHED | A voltage offset that stays inside the 270–330 V peak-voltage look leaves the field strong enough, and a capacitance offset big enough to cut tau below 2 ms fails the 5–40 ms time-constant look.
+s5 | WATCHED | A knock to delivered_v within 270–330 V leaves membrane at about 0.79 or above, and a knock to tau_ms big enough to cut tau_factor below 0.4 puts tau below 5 ms and fails its look.
+s6 | BLIND | A recovery_frac knocked down to about 0.3–0.39 cuts the result below 0.4 while the viable-events look stays in range at about 1.5–2.
+s7 | BLIND | incubator_temp_c drifts after the s7 display look, so a deviation of more than 3 C from 37 C drops incub_factor below 0.4 while every look stays in range.
+s8 | BLIND | A cyto_gain knocked down to about 0.3–0.39 cuts the result below 0.4 while the viable-events look stays in range at about 1.5–2.

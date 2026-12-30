@@ -1,0 +1,8 @@
+s1 | BLIND | The dark frame and reference slide check the camera and lamp only at the start, so the lamp can dim afterwards and lose marker-positive cells, while the wide, saved-only brightness level later need not reveal it.
+s2 | BLIND | No reading looks at stain strength or haze when the slide goes in, and a weak stain can hide positive cells while the marker brightness stays within its broad, saved-only range.
+s3 | WATCHED | The image shift over a commanded move compares camera with stage, so a meaningful error in pixel size, stage scale or camera angle would push a run-stopping reading out of range.
+s4 | WATCHED | The camera looks at a physical mark on the slide, which is independent of the home position and stops the run if the scan origin is badly off.
+s5 | BLIND | Focus is checked on the nuclear stain, but the stored marker channel offset is simply assumed, so marker cells can be blurred and missed while the nuclear readings pass.
+s6 | BLIND | Focus can drift during the scan, and neither the stage readback nor the file count looks at sharpness, while the centre-tile marker level is only saved and has a broad range.
+s7 | BLIND | The correlation and displacement figures come from the stitcher judging its own matches, so a wrong match that loses or duplicates cells at seams has no independent check.
+s8 | BLIND | Nothing independently checks marker detection or debris, and the saved-only nuclear count comes from the mosaic's own analysis and need not move when marker cells are missed or debris masks a difference.

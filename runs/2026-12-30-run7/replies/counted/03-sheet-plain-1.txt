@@ -1,0 +1,8 @@
+s1 | BLIND | A swap in linking codes to samples (link_swap_frac) can mix treated with control until the difference vanishes, while the scanner only counts decodable codes and the volume and level checks never test which sample is in which tube.
+s2 | WATCHED | A wrong controller probe or store temperature large enough to harm plasma would show on the independent probe or later temperature log, and an error in the monitor alone does not touch the samples.
+s3 | BLIND | A long wait on the bench before loading (bench_min) can degrade the marker, but the airlock log times only the airlock and no other reading sees that wait.
+s4 | BLIND | A warm shelf (shelf_off_c) can degrade the tubes for 90 days while the controller and independent probe, which are not shown to sense that shelf, stay in range.
+s5 | BLIND | If the picking chamber probe reads wrong (pick_probe_off_c), the chamber can be warm enough to thaw and degrade the tubes while its display stays in range and nothing else measures temperature there.
+s6 | BLIND | A long carry to the bench (walk_min) can leave the tubes warm for hours, and the door sensor times only the rack's stay in the open hatch.
+s7 | BLIND | If the bath probe reads wrong (bath_probe_off_c), the bath can be hot enough to destroy the marker while the display reads normal and the ice check still passes.
+s8 | WATCHED | Errors in well volume, standard, gain or dark offset large enough to hide a difference would push the blank, top standard or control sample outside its range.

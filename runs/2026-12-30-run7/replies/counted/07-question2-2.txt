@@ -1,0 +1,8 @@
+s1 | WATCHED | The counter look is on the same instrument as the bias, but the microscope confluence look in s2 and the s6 signal test are separate looks at the cell number and would disagree if it were wrong.
+s2 | BLIND | The incubator displays subtract the hidden offsets and so only echo the set points, and the microscope look comes before the monolayer can drift, so later loss of cell health would go unseen.
+s3 | WATCHED | The bench timer is a separate look at load time, and the s6 signal test and the s8 ionomycin control would both fall out of range if dye amount or activity were wrong.
+s4 | BLIND | Nothing looks at stock concentration, diluent volume, the transferred volume or compound staying in solution, and the vehicle and ionomycin controls do not test the compound.
+s5 | BLIND | The stage display subtracts its own offset and so just echoes the set point, and no other look depends on stage temperature, which can also drift.
+s6 | WATCHED | The signal test and the dark frame look at the baseline, and the s8 vehicle and ionomycin controls look again at the end against the stored baseline, so later drift in LED, camera, calcium or dye light would show.
+s7 | BLIND | The encoder reading subtracts the tip offset and so just echoes the set point, and the ionomycin control saturates, so a partly short dispense or a tip height off by a few mm still passes while cutting the compound dose.
+s8 | BLIND | The ionomycin control bypasses the receptor, so a drop in receptor_frac before the result is read would produce no effect with every look still in range.

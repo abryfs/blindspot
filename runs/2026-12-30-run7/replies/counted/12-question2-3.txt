@@ -1,0 +1,7 @@
+s1 | WATCHED | The oven display only echoes the set point, but harmful flow errors show in collected volume, and temperature errors within range either leave the peak fully collected or push retention outside its window.
+s2 | BLIND | The lamp is checked at s2 and indirectly by peak height at s4, but it can still dim afterwards, lowering the result below 0.5 while pooled absorbance stays in range.
+s3 | BLIND | The autosampler only reports the set load, so a short injection (for example 1.5 mg instead of 5 mg) still passes the peak height and pooled absorbance looks while reading as no effect.
+s4 | BLIND | A true extinction coefficient far below the stored value (for example 5 instead of 20) under-reports the mass, yet retention, peak height and pooled absorbance all stay in range.
+s5 | WATCHED | A collector error large enough to dilute the pool below the threshold puts the separately measured fraction volume out of range.
+s6 | BLIND | Analyte lost during pooling (for example 70%) is not revealed by the pooled volume, which tracks tube volume and count rather than analyte, and the absorbance stays in range.
+s7 | BLIND | A low bench gain, negative cuvette offset or short path can cut the reading below half while it remains above the 5 mAU limit, with no independent second reading.

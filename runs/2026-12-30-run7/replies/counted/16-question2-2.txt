@@ -1,0 +1,8 @@
+s1 | BLIND | The CO2 display shares the sensor whose offset sets the true CO2, so a miscalibrated sensor reads as correct, and the analyzer gain and offset can drift after the one-time resistor test.
+s2 | BLIND | The background look happens once, and treated-well contact resistance can drift upward afterwards, which raises the treated signal and hides a real kill, while the final look covers only vehicle wells.
+s3 | BLIND | Nothing looks at the resistant fraction of the cells, which silently lowers the kill, and the wide counter range lets a counter gain error through.
+s4 | WATCHED | The cell index looks before addition are a separate impedance measurement of attachment and growth in each group, and a later change in the cells would show in the s6 ratio looks.
+s5 | BLIND | The pipette look reads only the dialled setting, so a degraded stock or a wrong volume actually taken, giving a low working concentration, goes unseen.
+s6 | BLIND | The ratio looks catch detachment, but nothing detects compound going into the wrong wells or the dose drifting afterward.
+s7 | BLIND | The temperature and CO2 displays are the same sensors already used, and no look is taken on treated wells, so a weak kill from low dose, climate or evaporation goes unseen.
+s8 | BLIND | Nothing looks at dead cells staying attached and still giving impedance signal, which inflates the treated index and hides inhibition.

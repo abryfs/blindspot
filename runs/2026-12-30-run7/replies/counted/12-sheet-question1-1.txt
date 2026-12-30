@@ -1,0 +1,7 @@
+s1 | BLIND | The oven display is the oven reporting on itself, so a sensor offset or a later temperature drift could go unseen, and backpressure (a broad check mainly on flow) does not independently confirm column temperature.
+s2 | BLIND | The baseline is read against the zero that autozero has just set, lamp energy is checked only before later drift can occur, and nothing independently checks the flow cell path length.
+s3 | BLIND | The load figure is the autosampler's own report, so sample lost on the way to the column can still appear as a full injection, and the wide peak height range would not reliably expose it.
+s4 | BLIND | Peak height and retention both come from the same UV detector, and a low true extinction coefficient would weaken both the chromatogram and the bench reading while possibly staying within range.
+s5 | WATCHED | The collected fraction volume, taken here as a measurement of the liquid in the tube rather than the collector's timing setting, could disagree with what the collector intended.
+s6 | WATCHED | The pooled volume is a direct look at the combined liquid, so a substantial pooling loss would show as a shortfall.
+s7 | BLIND | The bench absorbance is the result itself, and no independent standard or second instrument checks its gain, cuvette offset or path length.

@@ -1,0 +1,8 @@
+s1 | BLIND | The dark frame and reference slide are checked only at the start, so the lamp can dim or the dark level shift afterwards, and the wide, saved-only marker level could miss a loss of dim positive cells.
+s2 | BLIND | Nothing checks stain strength or glass haze directly, and the stain can fade later while the marker level stays inside its broad range and the nuclear readings say nothing about the marker.
+s3 | WATCHED | Comparing the actual image shift with a commanded move tests pixel size, stage scale and camera angle against each other, and the run stops on any material disagreement.
+s4 | WATCHED | The camera looks at a physical mark on the slide, which is independent of the stage's homing and would show a wrong scan origin.
+s5 | BLIND | The focus checks use only the nuclear stain, so a wrong stored marker offset could dim positive cells while both stopping readings still pass.
+s6 | BLIND | Focus can drift after autofocus, and the stage readback and file count cannot see it, while the saved marker level covers one tile with a range too wide to expose a moderate loss.
+s7 | BLIND | Both the overlap correlation and the tile displacement come from the stitcher judging its own matches, so bad seams that lose or duplicate cells need not show.
+s8 | BLIND | No separate look checks marker detection, and the saved all-nuclei density has a broad range and does not measure which cells were called marker-positive.

@@ -1,0 +1,8 @@
+s1 | BLIND | The counter reading is cell_conc times chamber depth over the set depth, so a low true concentration and an oversized chamber depth can cancel and read in range while the density factor cuts the effect.
+s2 | WATCHED | The conductivity meter reads the true buffer conductivity directly, and the pulse time-constant look in s5 would also show a wrong value.
+s3 | BLIND | Sample temperature can drift upward after the ice-bath look and nothing later checks it, so a warm sample could cut the effect unseen.
+s4 | WATCHED | Both the voltage offset and the capacitance offset show up in the s5 peak-voltage and time-constant looks.
+s5 | WATCHED | Delivered voltage and time constant are looked at directly with fairly tight ranges, and the gap that sets the field is checked by the s3 caliper.
+s6 | BLIND | There is no look at the transfer, and the s8 viable-events count only catches large losses, so a recovery of 0.2 to 0.4 passes (or is masked by a high gain) while the effect falls below FLAT.
+s7 | BLIND | The incubator temperature can drift after the display look and nothing afterward checks it, so a drift of 3 C or more would cut the effect unseen.
+s8 | BLIND | The viable-events look multiplies gain with recovery and concentration, so a low gain such as 0.25 still reads in range while it scales the true result down.

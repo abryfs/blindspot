@@ -1,0 +1,8 @@
+s1 | BLIND | Amplifier gain can drift to near zero or negative after the calibration and the later live-trace looks, flattening the result, while the final noise look has no lower limit and so passes.
+s2 | BLIND | The cap can slide many centimetres after the Cz tape measurement, shrinking the P300 at Pz, and nothing looks at its position again.
+s3 | BLIND | Gel bridging can weaken the Pz contrast while the alpha amplitude still passes (or can spread after that one look), and no later look tests for bridging.
+s4 | BLIND | The photodiode checks only timing, so shuffled trigger codes can erase the target-standard difference while every code count and delay looks normal.
+s5 | BLIND | Practice and block response rates look at task grasp only up to the recording, so under the rig's drift rule a later fall in `task_grasp` lowers the result unseen.
+s6 | BLIND | The participant's true P300 can be much smaller than typical yet still real, and no look measures it independently of the result.
+s7 | BLIND | The high-pass actually applied can be far above its set value and remove most of the P300, and neither the epoch counts nor any later look reveals it.
+s8 | WATCHED | A peak latency far enough from the fixed window to flatten the result falls outside the 300–500 ms range of the latency look, which flags it even though it does not stop the run.

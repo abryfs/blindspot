@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reading shows a wrong concentration and stops the run, and a depth error also shows up in that same reading.
+s2 | WATCHED | The conductivity meter measures the buffer directly and stops the run if it is out of range.
+s3 | BLIND | The sample temperature can drift after its reading at this step and no later reading checks it, so a warm sample that kills the effect would go unseen.
+s4 | WATCHED | A wrong voltage or capacitance setting appears in the peak voltage and time constant readings at s5.
+s5 | WATCHED | The peak voltage and time constant readings are taken at this step and stop the run if they are out of range.
+s6 | WATCHED | A wrong recovery fraction changes the viable event count read at s8, which is saved and would show it.
+s7 | BLIND | The incubator temperature can drift after its display reading and nothing later checks it, so poor expression would go unseen.
+s8 | BLIND | Cytometer gain can shift the positive-gating without changing the viable event count, so a real effect could read as none with nothing showing it.

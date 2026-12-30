@@ -1,0 +1,8 @@
+s1 | BLIND | The slope reading comes from the same calibration, so it can't see an offset error or later drift, and the pH electrode is then the only pH check.
+s2 | BLIND | Initial glucose is never read anywhere, and the volume check is only saved and can't stop the run.
+s3 | BLIND | Contamination is never checked, and the viable count only covers the seed cell number.
+s4 | BLIND | The RTD that reads temperature carries its own offset, and later drift in broth temperature or DO is read through those same sensors.
+s5 | BLIND | The pH reading is made with the same electrode and calibration whose error it would need to reveal.
+s6 | BLIND | The totalizer is the pump's own count, so it can't show pump error or the actual glucose delivered.
+s7 | WATCHED | Path and blank errors only change the OD readout and never reach the titre, and a gross error would fall outside 4–12 and stop the run.
+s8 | BLIND | No reading is taken, so assay gain and blank errors go unchecked in the final result.

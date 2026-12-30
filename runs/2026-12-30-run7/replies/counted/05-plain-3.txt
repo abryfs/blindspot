@@ -1,0 +1,7 @@
+s1 | BLIND | The probe look subtracts the block offset, so it always reads the set 37 C. A large offset can leave the aliquot cold and cut the thaw factor enough to read as no effect while the look passes.
+s2 | BLIND | The stock particle concentration is never looked at, so a large error (even negative) can wipe out the effect while the pipette check passes.
+s3 | WATCHED | A diluent error big enough to cut the dilution by 100× pushes the filled-tube volume well outside 95–105 ul, and the look counts.
+s4 | WATCHED | Seeding and counter errors that stay within the count look change the titer by only a few-fold at most, and larger ones are caught by the stopping look.
+s5 | WATCHED | A vector volume error large enough to hide the effect falls outside 90–110 ul, and the look counts; errors within range change the titer by only about 10%.
+s6 | BLIND | The incubator look subtracts the offset, so it always reads the set value. A large offset or drift sends the temperature factor to nearly zero without any look showing it.
+s7 | BLIND | A large negative camera dark offset can clip the positive count to zero, and the nuclei-count look only tests the imager gain, so it doesn't see this.

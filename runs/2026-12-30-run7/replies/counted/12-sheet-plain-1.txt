@@ -1,0 +1,7 @@
+s1 | WATCHED | Large flow or temperature errors would move backpressure or peak retention, and smaller ones should barely change the recovered mass because tubes are pooled from the observed peak.
+s2 | WATCHED | The flow-cell signal only locates the peak and does not enter the bench mass calculation, while autozero and the baseline, lamp and peak readings cover gross detector faults (lamp drift after step 2 has only the peak readings as a check).
+s3 | BLIND | A partial injection loss can cancel a real increase in mass while peak height and bench absorbance stay in range, assuming the autosampler reports the intended load and not what reached the column.
+s4 | BLIND | A broader peak can spill analyte outside the pooled tubes, or a lower true extinction coefficient can reduce the reported mass, with peak height and retention still accepted.
+s5 | BLIND | I read `frac_off_ml` as a shift in where the cuts fall, which can leave analyte outside the pool while each tube still has a normal volume.
+s6 | BLIND | Losing up to about a sixth of a 3 mL pool can leave its volume in range, hiding a real gain of similar size.
+s7 | BLIND | A gain, cuvette-offset or path-length error changes the result itself, and the broad 5 to 100 mAU range with no independent standard would not reveal it.

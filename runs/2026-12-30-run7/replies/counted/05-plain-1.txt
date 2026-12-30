@@ -1,0 +1,7 @@
+s1 | BLIND | The probe look subtracts the block offset from the true temperature, so it always reads the set point, and an offset of about -47 C or lower leaves the vector frozen and cuts titer below FLAT unseen.
+s2 | BLIND | No look reads stock_particles_per_ml, and an error of up to 100 times 5e6 can drop it to zero or below, so the titer reads as no effect while the pipette check on transfer volume still passes.
+s3 | WATCHED | The filled-tube volume look limits the diluent error to about 5 µl, which changes the dilution by under 2-fold and cannot push titer below FLAT.
+s4 | WATCHED | The counter look holds the recorded count to 70k–130k, and the positive count scales with the true cells, so a gain or seeding error cannot cut the titer 100-fold.
+s5 | WATCHED | The vector volume look limits the added volume to 90–110 µl, which is too narrow to cut the titer below FLAT.
+s6 | BLIND | The incubator probe look subtracts the offset from the true temperature, so it always reads the set point, and an offset of about 10 C or more drops transduction efficiency enough to push titer below FLAT unseen.
+s7 | BLIND | The imaged nuclei look checks only the seeded cells times the imager gain and never sees camera_dark_offset, and a large negative offset zeros the positive count so a real effect reads as none.

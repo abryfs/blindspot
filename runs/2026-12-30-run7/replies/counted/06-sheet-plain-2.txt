@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong cell concentration stops the run at the counter, and a miscalibrated chamber depth would also show up as an abnormal viable-event count at s8.
+s2 | WATCHED | The conductivity meter reads the buffer directly and stops the run if it is outside 12–18 mS/cm.
+s3 | WATCHED | The gap is measured and saved, and the temperature is checked, and any later cell damage from drift would show in the s8 viable-event count.
+s4 | WATCHED | Errors in set voltage or capacitance appear in the s5 peak voltage and time constant readings, which stop the run.
+s5 | WATCHED | Peak voltage and time constant are read directly, so delivered-pulse errors stop the run.
+s6 | WATCHED | The recovery fraction changes the cell number, not the percent-positive, and a large error would show in the s8 viable-event count.
+s7 | BLIND | The incubator temperature can drift after its display is checked, suppressing expression so positives read as negative, and no later reading would show it.
+s8 | BLIND | A cytometer gain set too low pushes truly positive cells below the gate, and the viable-event count is insensitive to gain, so nothing flags it.

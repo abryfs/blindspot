@@ -1,0 +1,7 @@
+s1 | WATCHED | A flow error big enough to halve the result also puts the fraction and pooled volumes out of range, and an oven offset or later temperature drift cannot push the result below FLAT without moving retention out of its window.
+s2 | WATCHED | Autozero cancels the detector offset, and any lamp or path-length loss severe enough to weaken detection puts the peak height below 5 mAU.
+s3 | BLIND | If only about 1.5 mg actually reaches the column, the autosampler still reports the 5 mg set point, the peak and pooled absorbance stay in range, and the result reads about 0.3.
+s4 | BLIND | A low true extinction coefficient (for example 5 instead of 20) keeps the peak height, retention and pooled absorbance in range while the result reads 0.25.
+s5 | WATCHED | A fraction offset large enough to dilute the pool below FLAT puts both the fraction volume and pooled volume looks out of range.
+s6 | BLIND | Losing 70% of the pool leaves the calculated volumes unchanged and the absorbance at about 10 mAU, inside its range, while the result reads 0.3.
+s7 | BLIND | A low read gain (for example 0.3) or a negative cuvette offset can bring the absorbance to about 10 mAU, which passes its look but reads as no effect.

@@ -1,0 +1,8 @@
+s1 | WATCHED | A warm enough bath hidden by the shared probe offset ruins the sections, but the by-eye look at section wholeness in s4 goes out of range before the loss can flatten the result.
+s2 | WATCHED | Temperature errors or drift, even those hidden by sensor offsets, affect the result only through section integrity, which s4 judges directly by eye.
+s3 | WATCHED | A missed target region fails the trim-section look and blade or plate faults fail the s4 wholeness look, while values still in range keep the result at or above 1.5.
+s4 | BLIND | A large negative feed error cuts very thin sections and flattens the result, while the thickness look only repeats the set value of 10 um.
+s5 | BLIND | Treated and control slides can be swapped or mixed up and erase the difference, while the label count and fold looks stay in range.
+s6 | WATCHED | Drying and fixing times are checked against the clock, and wet acetone severe enough to flatten the result washes off enough tissue to fail the s7 look.
+s7 | BLIND | An inactive primary antibody removes the specific stain, and no look (including the no-primary control) measures antibody activity.
+s8 | BLIND | A badly focused image flattens the result, while the reference-slide and no-primary looks do not respond to focus.

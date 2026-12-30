@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reading subtracts the block offset, so it only echoes the set point and cannot see an aliquot that is actually too cold or hot, and the aliquot temperature can also drift after the check.
+s2 | WATCHED | The gravimetric pipette check is a separate look that would catch any transfer error large enough to matter.
+s3 | WATCHED | The filled tube volume check is a separate look that would catch a diluent error large enough to weaken the dilution seriously.
+s4 | WATCHED | The counter check would catch a bad gain or seeding error, and the imager's nuclei count at s7 is an independent look at the same true cell number.
+s5 | WATCHED | The vector volume check is a separate look that would catch any volume error large enough to matter.
+s6 | BLIND | The incubator probe reading subtracts the incubator offset, so it only echoes the set point and cannot see a true temperature that is off or has drifted away from 37 C.
+s7 | BLIND | The nuclei count check looks only at imager gain, so a negative camera dark offset could subtract away the positives and make a real effect read as none without any look noticing.

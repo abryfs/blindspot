@@ -1,0 +1,8 @@
+s1 | WATCHED | A counter bias that hides a real cell shortfall would also lower the cells per well, and the microscope confluence look and the s6 signal test would show that.
+s2 | BLIND | The confluence look is taken at s2, and monolayer can drift afterwards, which would cut the compound response, while the ionomycin and vehicle controls never depend on monolayer.
+s3 | WATCHED | Dye amount, activity and loading time act only through dye_light, which the loading timer, the signal test and the control wells check, and the largest dye loss that still passes leaves the effect well above FLAT.
+s4 | BLIND | Stock concentration, transferred volume, diluent and compound in solution set the compound dose, and no look reads them (only the source volume is surveyed), while the ionomycin controls do not use the compound plate.
+s5 | BLIND | The stage display subtracts the offset so it always reads the set point, and no other look sees the true stage temperature, which can cut the compound response.
+s6 | WATCHED | A bad baseline, resting calcium, background, LED level or camera bias at s6 would push the signal test, the vehicle wells or the ionomycin controls out of range, and the same checks catch these values drifting later.
+s7 | BLIND | The head-height display subtracts the offset so a true height that is too high is hidden, and the poor mixing it causes cuts the compound dose while the saturating ionomycin controls still read in range.
+s8 | BLIND | receptor_frac can fall or drift and cut the compound response, but no look reads it, and the ionomycin and vehicle controls bypass the receptor.

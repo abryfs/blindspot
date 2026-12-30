@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the concentration separately and stops the run if it is outside 3–8, so a large cell_conc error is caught, and a chamber_depth_um error only makes a false reading, not a hidden real effect.
+s2 | WATCHED | A separate conductivity meter measures the buffer directly and stops the run outside 12–18 mS/cm.
+s3 | BLIND | sample_temp_c can still change after the one ice-bath reading, which also measures the bath rather than the sample, so later warming goes unseen.
+s4 | WATCHED | Errors in set voltage or capacitance show up in the s5 peak voltage and time constant readings, which stop the run if out of range.
+s5 | BLIND | The generator's own peak voltage and time constant readings are the only check on delivered_v and tau_ms, so a real delivery error can go unseen.
+s6 | WATCHED | A large loss in recovery_frac would show as low viable events at s8, which is a separate instrument and its reading is saved.
+s7 | BLIND | The incubator display is the incubator's own report, and incubator_temp_c can still change later without any separate check.
+s8 | BLIND | Nothing separate checks cyto_gain, and the viable-events count does not reflect gain, so a gain error can distort the percent-positive result unseen.

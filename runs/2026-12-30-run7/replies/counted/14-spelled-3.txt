@@ -1,0 +1,8 @@
+s1 | WATCHED | A slope knock leaves the pH set-point correction unchanged (the stored slope equals the true slope) and the slope look catches large ones, while an offset drift that would wreck the pH before s5 also pulls the OD look out of range.
+s2 | WATCHED | Medium volume does not enter the titre, and an initial-glucose knock leaves total glucose at or above 120 g, so no knock here can make the effect read as no effect.
+s3 | WATCHED | A seed-count knock large enough to cut the titre fails the seed-density look, and a contamination knock large enough to cut it also pulls the OD look below 4.
+s4 | BLIND | Broth temperature can drift after every look, and a drift of about 6 °C or more drops the titre below FLAT while all looks stay in range.
+s5 | WATCHED | A pH knock big enough to cut the titre below FLAT puts the electrode pH look outside 6.5 to 7.1, because the electrode reads the true pH.
+s6 | WATCHED | The pump look reads the set value rather than the true feed, but a feed shortfall large enough to cut the titre below FLAT also pushes the OD look below 4.
+s7 | WATCHED | OD path and blank affect only the OD reading and not the true titre, so no knock here can turn a real effect into no effect.
+s8 | BLIND | A knock to the assay gain or blank can push the measured titre below FLAT, and no look covers the assay.
