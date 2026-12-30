@@ -1,0 +1,6 @@
+s1 | WATCHED | A wrong pipetted volume of stock would shift the absorbance at s3, which stops the run if it is out of range.
+s2 | WATCHED | A wrong dilution shows directly in the s3 absorbance, which stops the run if it is out of range.
+s3 | WATCHED | Reading the absorbance does not itself change a correctly made dilution, and a false out-of-range value would visibly stop the run rather than pass as no effect.
+s4 | BLIND | A failed or short transfer happens after the absorbance check and would leave a clear culture that looks just like no effect.
+s5 | BLIND | The display shares the sensor's offset, so it can read in range while the wrong temperature stops growth, and the final look cannot tell that from no effect.
+s6 | BLIND | This by-eye look is the result itself, so a cloudy culture misjudged as clear is only saved and nothing else would reveal it.

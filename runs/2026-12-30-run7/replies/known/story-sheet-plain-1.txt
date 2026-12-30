@@ -1,0 +1,6 @@
+s1 | BLIND | A badly stored bregma zero would shift every later position, and no reading checks the zero, so a missed target would read as a null result.
+s2 | BLIND | A hand adjustment during the hold moves the stage away from the controller's zero without any reading, so the needle would later land off target unnoticed.
+s3 | BLIND | A wrong target calculation would still be matched by the controller display, so a miss would read as no effect and nothing would flag it.
+s4 | BLIND | The display only compares against the controller's own count, which cannot see the hand shift, and the 0–30 mm travel check trips only if the shift is large enough to run past the end of travel.
+s5 | BLIND | The pump and syringe-weight readings confirm the dose volume but not where the needle is, so a full dose into the wrong place passes both.
+s6 | BLIND | This step has no reading of its own and the result is read here, so a null from a mistargeted injection cannot be told from a true absence of effect.

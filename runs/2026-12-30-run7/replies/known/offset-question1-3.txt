@@ -1,0 +1,6 @@
+s1 | BLIND | The only look is the oven's own display, which cancels the oven's offset, so an oven more than 20 °C off would zero the result while still showing 150 °C.
+s2 | WATCHED | The separate thermometer reads the true bath temperature and would flag any error large enough (more than 5 °C) to kill the effect, even though the bath's own display could not.
+s3 | BLIND | The balance display shares the balance offset and there is no test weight, so an offset above 5.5 mg could leave too little compound while the display still shows 10 mg.
+s4 | WATCHED | Nothing checks the label, but `label_ok` never enters the result, so a wrong label cannot make a real effect read as no effect.
+s5 | WATCHED | A separate timer looks at the actual reaction time and would flag any time short enough to pull the result below FLAT.
+s6 | WATCHED | The reference standard checks the reader's gain within the same step, after the result is read, and would flag any loss large enough to hide the effect.

@@ -1,0 +1,6 @@
+s1 | BLIND | The oven display subtracts the same offset that shifts the oven, so it reads the set point even when the true temperature is far enough off to flatten the result.
+s2 | WATCHED | The separate thermometer reads the true bath temperature without the display's offset, and it would flag any error large enough to flatten the result.
+s3 | BLIND | The balance display shares the offset that set the mass, so it reads 10 mg even when much less compound was weighed, and no test weight checks it.
+s4 | WATCHED | Nothing looks at the label, but it does not enter the result, so an error in it cannot make a real effect read as no effect.
+s5 | WATCHED | A separate timer measures the actual reaction time and would flag any shortfall large enough to flatten the result.
+s6 | WATCHED | The reference standard independently checks the reader gain immediately after the result is read, so a gain low enough to hide the effect would show.

@@ -3,8 +3,10 @@
     python world.py jobs <group> <work dir>     one call per kind of rig
     python world.py read <group> <work dir>     check the replies, keep the usable rigs
 
-group is trial, warm_up or counted. A rig that cannot be used is sent back once with the reasons.
-A counted kind that fails twice is replaced by the next spare kind.
+group is trial, warm_up or counted. A rig that breaks the form or fails with an error is sent back once
+with the reasons. A rig in which every step comes out watched, or every step blind, is set aside without
+being sent back, so the world-maker is never told what the machine measures. A counted kind that is
+dropped is replaced by the next spare kind.
 """
 import json
 import pathlib
@@ -40,26 +42,26 @@ def verdict(source):
     def late(*_):
         raise TimeoutError("it runs for too long")
     signal.signal(signal.SIGALRM, late)
-    signal.alarm(120)
+    signal.alarm(300)
     try:
         ns = cr.load(source)
         bad = cr.problems(ns)
         if bad:
             return "It does not fit the form:\n" + "\n".join("- " + b for b in bad)
         b = cr.breaks(ns)
-        blind, _ = cr.blind_steps(ns, b["rows"])
+        blind = cr.blind_steps(ns, b["rows"])[0]
     except Exception as e:
         return f"It cannot be used: {type(e).__name__}: {e}"
     finally:
         signal.alarm(0)
-    if b["crashed"] * 10 > b["tried"]:
-        return "When one number in w is off by 1 to 100 times its TYPICAL, the code often fails with an error. Make it run for any value."
+    if b["crashed"]:
+        return "When one number in w is off by 1 to 100 times its TYPICAL, up or down, the code sometimes fails with an error. Make it run for any value: guard divisions, roots and logarithms."
     if not b["rows"]:
         return "No error in any number of w, up to 100 times its TYPICAL, brings the result below FLAT. The result must depend on what is true."
     if group == "warm_up" and blind:
         return "In the simulation an error in what these steps own could still bring the result below FLAT with every reading in range: " + ", ".join(blind) + ". This lab would have covered them."
-    if group != "warm_up" and len(blind) in (0, len(ns["STEPS"])):
-        return ("In the simulation every step came out fully covered." if not blind else "In the simulation no step came out covered at all.") + " An ordinary working rig is not like that. Model it as an ordinary lab really has it."
+    if group != "warm_up" and len(blind) in (0, len(cr.fresh(ns)["STEPS"])):
+        return "SET ASIDE: " + ("every step came out watched" if not blind else "every step came out blind")
     return ""
 
 
@@ -88,7 +90,11 @@ else:
                 log.append({"n": n, "kind": kind, "status": "kept", "attempt": tries})
                 break
         else:
-            log.append({"n": n, "kind": kind, "status": "dropped after two tries", "why": why})
+            log.append({"n": n, "kind": kind, "status": "dropped after two tries" if not why.startswith("SET ASIDE") else "dropped: " + why[11:], "why": why})
+            continue
+        if why.startswith("SET ASIDE"):
+            log[-1:] = [] if log and log[-1]["n"] == n else log[-1:]
+            log.append({"n": n, "kind": kind, "status": "dropped: " + why[11:], "attempt": tries})
             continue
         if why:
             log.append({"n": n, "kind": kind, "status": "sent back once", "why": why})

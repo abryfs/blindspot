@@ -1,0 +1,6 @@
+s1 | BLIND | A zero offset of more than 0.3 mm and under 4 mm (for example +1 mm) before the needle is lowered puts the dose off target, while the controller display still reads zero error and the stage stays within its 30 mm of travel.
+s2 | BLIND | A hand shift of +1 mm during the hold makes the result flat, but it puts the stage at only 27 mm, and the travel limit would catch it only above 4 mm (or below −26 mm).
+s3 | BLIND | A target error of 1 mm is copied into the commanded count, so the display agrees with the wrong target, the stage stays in range and the needle misses the site.
+s4 | BLIND | A move slip of 1 mm misses the site, but the controller display compares only count with target and the stage position of 27 mm is still within travel.
+s5 | BLIND | The syringe weighing catches any dose low enough to flatten the result, but no look measures the injection site, so a site offset over 0.3 mm goes unseen.
+s6 | BLIND | A readout gain knocked below 0.5 makes a real effect read as no effect, and no look in the run checks the gain.

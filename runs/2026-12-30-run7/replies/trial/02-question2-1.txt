@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer look reads turbidity plus offset, which always equals the target, so a knocked offset (or an unlooked viable_frac) can cut the true cell count by half or more with every look in range.
-s2 | BLIND | The block display reads block_c minus the sensor offset, so a knocked sensor offset or an unlooked supplement strength or volume can wreck heat injury or rescue while the display still reads 52 C.
-s3 | BLIND | The only look is on the pipette setting, not on the volume actually delivered, so a knocked pipette offset or diluent volume shifts the five-step dilution unseen.
-s4 | BLIND | Nothing looks at the volume actually plated, and the uninoculated plate cannot reveal a reduced plated volume or lowered colony contrast.
-s5 | WATCHED | The separate in-chamber logger reads the true chamber temperature and the removal display re-checks it, so a temperature knock large enough to stunt colonies would be caught.
-s6 | BLIND | No look checks incubation time or colony size, so early removal (a knocked removal_late_h) or a colony-growth drift can shrink colonies below detection while the temperature looks stay in range.
-s7 | BLIND | A lens blur or lamp drift after the reference check lowers colony contrast, and neither the empty-plate count nor the background look would flag it.
-s8 | BLIND | A plate offset beyond the mask radius loses colonies from the count, and no look in the run checks plate position.
+s1 | WATCHED | The display shares the blank's zero, but a wrong or less viable culture shows up in the separate control plate count, and a shift in density scales both arms alike.
+s2 | WATCHED | The bench timer and test strip check contact time and dose apart from the settings, and a failed neutraliser would only increase the apparent kill.
+s3 | WATCHED | The tube-level look is coarse, but a dilution error large enough to erase the effect pushes the control plate count out of its 30–300 range.
+s4 | WATCHED | The uninoculated plate shows contamination, and the control count exposes a large loss in plated volume or agar growth, which otherwise affects both arms alike.
+s5 | WATCHED | The display shares the incubator probe, but the glass thermometer is independent, and later temperature drift acts on both arms and shows in the control count if severe.
+s6 | WATCHED | A short incubation gives small colonies on both arms, which the plate log records and the control count would reveal if they became too small to count.
+s7 | BLIND | Specks can settle on the stage after the blank plate and control image, inflating only the treated count until the software switches dilution and reads no effect, and the later looks check only brightness and scale.
+s8 | WATCHED | Losing enough of the control plate image to erase the effect drops the saved count below 30.
+s9 | BLIND | Bubbles on the treated plates can be counted as colonies and flatten the reduction, while the background and plate-diameter looks cannot detect them.

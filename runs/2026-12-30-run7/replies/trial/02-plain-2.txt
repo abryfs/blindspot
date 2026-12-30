@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer offset is subtracted from the true turbidity in the act and added back in the look, so the look always reads 0.5 while a large offset leaves almost no cells.
-s2 | BLIND | A knocked block sensor offset moves the true block temperature to 56 C or above, killing or halving the cells, while the display look subtracts the offset and still reads 52 C.
-s3 | BLIND | A knocked pipette offset changes the true transfer volume, which is raised to the fifth power across the dilutions, but the only look reads the set value (100 ul) and never the true volume.
-s4 | BLIND | A knock to the true plated volume, or to colony contrast, can cut the effect, and no look reads either; the uninoculated plate only reads 0 or low counts, which stay in range.
-s5 | WATCHED | The separate logger at loading and the display at removal together confine the true chamber temperature to within about 2.5 C of 37 C, which leaves colonies large enough to count.
-s6 | BLIND | A drift that shrinks the true colony size makes the colonies undetectable, and the only looks that could notice, the blank plate and the reference plate, stay in range.
-s7 | BLIND | A knocked image scale (mm per pixel) shrinks the counted plate area through the mask, cutting the result well below FLAT, while the dot count on the reference plate still reads 100.
-s8 | BLIND | A plate position drift pushes the plate partly outside the mask and loses colonies, and no look reads plate position (the blank plate still counts 0).
+s1 | WATCHED | A wrong culture density or viability scales both arms alike, and any change large enough to distort the result pushes the control count outside 30 to 300.
+s2 | BLIND | A half-strength disinfectant at 50 mg/l passes the test strip and the timer, yet the log reduction reads just under 1.
+s3 | WATCHED | A dilution error large enough to pull the result below 1 also shows in the tube level or the control count.
+s4 | WATCHED | Plated volume and agar growth affect both arms alike, while heavy contamination shows on the uninoculated plate and a large loss of growth shows in the control count.
+s5 | WATCHED | Even if the temperature drifts after the thermometer reading, smaller colonies affect both arms alike, and a severe loss drops the control count below 30.
+s6 | WATCHED | A change in incubation time or colony size affects both arms alike, so it cannot hide the effect without the control count going out of range.
+s7 | WATCHED | Even with lamp, scale or speck drift after calibration, a control count still in range and at most 100 specks leave the result above 1.
+s8 | WATCHED | Losing enough of the control plate to hide the effect would drop its count below 30.
+s9 | BLIND | Many bubbles can push the low-dilution plate over 300, so the software reads the bubbles on the high-dilution plate as survivors and no look detects them.

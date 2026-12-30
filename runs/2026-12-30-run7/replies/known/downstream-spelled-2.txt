@@ -1,0 +1,6 @@
+s1 | WATCHED | A pipette error low enough to flatten the result (below 0.45) also puts the absorbance at s3 below 0.8.
+s2 | WATCHED | A concentration low enough to flatten the result is read directly by the absorbance look at s3, which falls out of range.
+s3 | WATCHED | The spectrometer gain only affects the absorbance reading and never enters the result, so it cannot hide a real effect.
+s4 | BLIND | A transfer fraction or in-well amount knocked below 0.45 flattens the result, and no look at or after the transfer depends on either.
+s5 | WATCHED | The incubator display cancels its own offset and shows nothing wrong, but any failure of growth that flattens the result also fails the by-eye culture look at s6.
+s6 | BLIND | The reader gain can drift below 0.45 before the result is read, flattening it while no look depends on the reader.

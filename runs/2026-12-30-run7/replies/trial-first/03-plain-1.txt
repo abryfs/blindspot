@@ -1,0 +1,8 @@
+s1 | WATCHED | Balance, volume and buffer-strength errors large enough to matter show up in the flask or current looks, and those that pass (including a hidden balance offset changing the gel percentage) still leave the result well above FLAT.
+s2 | BLIND | If gel_pct is knocked to about 0, the cut and uncut bands run together and the result is 0, while the dye front (about 59.9 mm) and every other look stay in range.
+s3 | WATCHED | A DNA amount error that could pull the result below 60 ng also pulls the uncut control reading below its 120 ng limit, even when RNA contamination passes both spectrophotometer looks.
+s4 | WATCHED | Loading and ladder-mass errors big enough to flatten the result push the control reading or the ladder signal out of range.
+s5 | BLIND | If uncut_mm is knocked up by about 9 mm to meet cut_mm, the bands are unresolved and the result is 0, and no look reads either position.
+s6 | BLIND | Focus can drift by about 5 mm after the live-preview look, which drops the result below 60 ng while the brightness, ladder and control looks still pass.
+s7 | WATCHED | Exposure and dark-count knocks either scale the cut and ladder bands alike or barely change them, so they cannot flatten the result without tripping a signal look.
+s8 | BLIND | A box offset of several millimetres misses the cut band and takes the result towards 0, and no look depends on box_off_mm.

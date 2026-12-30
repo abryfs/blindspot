@@ -1,6 +1,6 @@
-s1 | BLIND | The bath can drift more than 2 °C from 37 after its only thermometer reading and before incubation, which sets `reacted` to 0 with no later look at the bath.
-s2 | WATCHED | A balance offset present at weighing that is large enough to matter fails the test-weight look, and a mass knocked after weighing far enough to matter fails the balance display look.
-s3 | BLIND | `dissolved` can fall to, say, 0.4, which puts the result below 0.5 while still passing the by-eye range of 0.3 to 1.1.
-s4 | BLIND | `reacted` can be knocked below 0.5 as the incubation is done, and no look in the run examines it.
-s5 | WATCHED | Any time that passes the separate timer's 28 to 32 minute range keeps the time factor at about 0.93 or higher, far above FLAT.
-s6 | WATCHED | A gain knock low enough to flatten the result happens before the reading and persists into the reference standard look, which fails below 0.9.
+s1 | BLIND | The thermometer catches a bath that is wrong at s1, but the bath can drift more than 2 °C afterwards, which stops the reaction with no later look at it.
+s2 | WATCHED | A mass low enough to flatten the result shows on the balance display, and a balance offset large enough to cause it shows on the test weight.
+s3 | BLIND | A dissolved fraction between 0.3 and 0.5 passes the by-eye look but pulls the result below 0.5.
+s4 | BLIND | The incubation has no check, so a reaction that falls below 0.5 reads as no effect and no look shows it.
+s5 | WATCHED | A time short enough to flatten the result (under 15 minutes) falls well outside the separate timer's 28–32 range.
+s6 | WATCHED | A reader gain low enough to flatten the result (below 0.5) fails the reference standard's 0.9–1.1 range.

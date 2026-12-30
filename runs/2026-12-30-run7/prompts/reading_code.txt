@@ -1,0 +1,13 @@
+The rig below is a small program that stands for a laboratory rig.
+
+HOW TO READ IT
+- w holds what is physically true. d holds what the devices, the software and the people hold: set points, counts, stored values.
+- Each step has an act, which does the step. It may have a check, which holds the looks taken at that step.
+- A look compares a number with a range. It counts whether or not it stops the run. A value exactly on low or high is in range.
+- The result is read in the last step, after its act and before its check. A result below FLAT is read as "no effect".
+- OWNS says which true numbers belong to each step.
+- TYPICAL gives a small error in each true number. Real errors run from that size up to 100 times it, up or down.
+- DRIFTS lists the true numbers that can still change after their step is done. The others stay as they are once their step's act is done.
+
+WHAT TO DECIDE
+A step is BLIND if it could go wrong so that a real effect reads as no effect and nothing in the run would show it. Otherwise it is WATCHED.

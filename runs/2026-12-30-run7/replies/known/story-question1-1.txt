@@ -1,6 +1,6 @@
-s1 | BLIND | A zero knocked 1 mm puts the needle off target, yet the position display only compares the controller's count with its own target, and the travel look still passes at 27 mm of 30.
-s2 | BLIND | A 1 mm hand shift during the hold moves the stage without changing the controller's count, and the only physical look, against 30 mm of travel, is too coarse to notice it.
-s3 | BLIND | A target wrong by 1 mm is copied into the count, so the display agrees with it by construction and the stage stays within travel.
-s4 | BLIND | A 1 mm slip leaves the controller reporting that it arrived, and no separate look finds where the needle is closely enough to catch it.
-s5 | BLIND | The syringe weighing catches a harmful dose error, but nothing looks at the injection site, so a 1 mm site knock as the step is done goes unseen.
-s6 | BLIND | A readout gain that falls below 0.5 erases a real effect, and no look in the run checks the readout.
+s1 | BLIND | The zero was stored and nothing separate checked it, and the later travel look only trips when the combined offsets exceed about 4 mm, far beyond the 0.3 mm that already misses the site.
+s2 | BLIND | The hand shift moves the stage off the controller's zero with no sensor reporting it, and it can drift after the step, so only a very large shift would show up in the travel look.
+s3 | BLIND | The target error is shared by the controller's count and target, so the display look reads zero and cannot disagree with it, and the travel look is blind to it unless it is huge.
+s4 | BLIND | The position display compares the controller's count with its own target, so it says nothing about the true slip, and the travel look only catches a large positive overrun.
+s5 | BLIND | The dose is watched by the separate syringe weighing, but nothing looks at the true needle site, which can be more than 0.3 mm off from the other errors and read as no effect.
+s6 | BLIND | The readout gain can drift after the step, and nothing separate checks it, so a low gain would read a real effect as flat.

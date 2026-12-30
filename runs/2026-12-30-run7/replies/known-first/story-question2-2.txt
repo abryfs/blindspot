@@ -1,0 +1,6 @@
+s1 | BLIND | The zero is simply stored and assumed to stay put, and a zero offset of 1 mm puts the needle off target while the position display still agrees with its own count and the stage stays inside its 30 mm travel (at 27 mm).
+s2 | BLIND | Nothing independent checks that the stage stayed on its zero, so a 1 mm hand shift during the hold or later misses the site, leaves the controller count unchanged and passes the wide travel check.
+s3 | BLIND | The target is assumed correct and the display compares the count with that same target, so a 1 mm target error agrees with itself and stays within travel.
+s4 | BLIND | The controller's display only repeats its commanded count, and although the stage position includes the slip, its 0 to 30 mm range lets a 1 mm slip through.
+s5 | BLIND | The syringe weighing does independently catch a dose low enough to lose the effect, but nothing looks at where the needle delivered it, so a 1 mm site error as the step is done goes unseen.
+s6 | BLIND | The readout's gain is assumed and no look touches it, so a fall from 1.0 to below 0.5 makes a real effect read as "no effect".

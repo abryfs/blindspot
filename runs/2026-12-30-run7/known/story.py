@@ -1,5 +1,5 @@
 NAME = "A rig shaped like the published run"
-SUMMARY = "A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Weeks later the tissue is read for an effect. Four things here come from the published account: the stage was adjusted by hand during a hold, that moved it away from the zero its controller counts from, the rig has 30 mm of travel, and a move past the end of travel was refused. Every number, step and instrument is assumed for this example and describes no lab's own rig."
+SUMMARY = "A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Weeks later the tissue is read for an effect. Four things here come from the published account: the stage was adjusted by hand during a hold, that moved it away from the zero its controller counts from, the rig has 30 mm of travel, and a move past the end of travel was refused. Every number, step and instrument is assumed for this example and describes no lab's own rig. In particular, how the travel limit comes to see a shift is assumed."
 STEPS = [
     {"id": "s1", "does": "Touch the needle tip to bregma and store that point as the controller's zero"},
     {"id": "s2", "does": "Hold while the animal is prepared"},

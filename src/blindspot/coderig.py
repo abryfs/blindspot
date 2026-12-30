@@ -12,40 +12,59 @@ import itertools
 import math
 import tokenize
 
-SIZES = (1, 3, 10, 30, 100)  # how far off, in multiples of the rig's typical small error
+# How far off, in multiples of the rig's typical small error: 103 sizes from 1 to 100, about 5% apart.
+SIZES = tuple(sorted({1, 3, 10, 30, 100} | {round(10 ** (i / 50), 3) for i in range(101)}))
 ALLOWED = {f.__name__: f for f in (abs, min, max, round, len, range, sum, float, int, bool, dict, list, tuple,
                                    sorted, any, all, zip, enumerate, isinstance, str)}
+ATTRS = {n for n in dir(math) if not n.startswith("_")} | {"append", "get", "items", "keys", "values", "copy"}
+BANNED = (ast.Import, ast.ImportFrom, ast.Global, ast.Nonlocal, ast.Yield, ast.YieldFrom, ast.Await,
+          ast.AsyncFunctionDef, ast.ClassDef, ast.Try, ast.With, ast.Match)
 
 
 def shown(source):
-    """The source as the mapper sees it: the same code with comments removed."""
+    """The source as the mapper sees it in the code view: the same code with comments removed."""
     out = [t for t in tokenize.generate_tokens(io.StringIO(source).readline) if t.type != tokenize.COMMENT]
     lines = tokenize.untokenize(out).splitlines()
     return "\n".join(line.rstrip() for line in lines if line.strip()) + "\n"
 
 
 def load(source):
+    """Check the source uses only plain arithmetic, and compile it. Nothing is kept between runs."""
     for node in ast.walk(ast.parse(source)):
-        if isinstance(node, (ast.Import, ast.ImportFrom)):
-            raise ValueError("imports are not allowed")
-        if isinstance(node, ast.Attribute) and node.attr.startswith("_"):
-            raise ValueError("names starting with an underscore are not allowed")
+        if isinstance(node, BANNED):
+            raise ValueError(f"{type(node).__name__} is not allowed")
+        if isinstance(node, ast.Attribute) and node.attr not in ATTRS:
+            raise ValueError(f".{node.attr} is not allowed")
+        if isinstance(node, ast.Name) and node.id.startswith("__"):
+            raise ValueError(f"{node.id} is not allowed")
+    rig = {"source": source, "code": compile(source, "rig", "exec")}
+    fresh(rig)
+    return rig
+
+
+def fresh(rig):
     ns = {"__builtins__": dict(ALLOWED), "math": math}
-    exec(compile(source, "rig", "exec"), ns)
+    exec(rig["code"], ns)
     return ns
 
 
-def run(ns, fault=None, effect=1.0):
-    """One run. fault is (name in w, moment, amount). Moment 0 is before the first step,
-    2k-1 is between step k's act and its check, 2k is after step k's check. The result is read
-    in the last step, after its act and before its check, so a look in the last check is taken
-    at the time of reading."""
+def run(rig, fault=None, effect=1.0):
+    """One run, from a fresh copy of the rig. fault is (name in w, moment, amount).
+
+    Moment 0 is before the first step. Moment 2k-1 is after step k's act and before its looks.
+    Moment 2k is after step k's looks. The result is read in the last step, after its act and
+    before its looks. A look counts whether or not it would stop the run: the run always goes on.
+    A value exactly on low or high is in range.
+    """
+    ns = fresh(rig)
     w, d = ns["start"]()
     w, d = dict(w), dict(d)
     looks, at = [], [None]
 
     def look(name, value, low, high, stops=True):
         value = float(value)
+        if value != value:
+            raise ValueError("a look is not a number")
         looks.append({"step": at[0], "name": str(name), "value": value, "low": low, "high": high,
                       "stops": bool(stops), "ok": bool(low <= value <= high)})
 
@@ -60,9 +79,15 @@ def run(ns, fault=None, effect=1.0):
         ns["act_" + s["id"]](w, d)
         knock(2 * k - 1)
         if k == last:
-            res = float(ns["result"](w, d, effect))
+            cw, cd = dict(w), dict(d)
+            res = float(ns["result"](cw, cd, effect))
+            if cw != w or cd != d:
+                raise ValueError("result() changes w or d")
         if "check_" + s["id"] in ns:
-            ns["check_" + s["id"]](w, d, look)
+            cw, cd = dict(w), dict(d)
+            ns["check_" + s["id"]](cw, cd, look)
+            if cw != w or cd != d:
+                raise ValueError(f"check_{s['id']} changes w or d; a check only looks")
         if k < last:
             knock(2 * k)
     if res != res:
@@ -70,9 +95,9 @@ def run(ns, fault=None, effect=1.0):
     return res, looks, w
 
 
-def problems(ns):
+def problems(rig):
     """What is wrong with a rig. An empty list means it can be used."""
-    out = []
+    ns, out = fresh(rig), []
     for key in ("NAME", "SUMMARY", "STEPS", "start", "OWNS", "TYPICAL", "DRIFTS", "result", "FLAT"):
         if key not in ns:
             out.append(f"{key} is missing")
@@ -89,8 +114,7 @@ def problems(ns):
         return out
     try:
         w, d = ns["start"]()
-        numbers = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in list(w.values()) + list(d.values()))
-        if not numbers:
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in list(w.values()) + list(d.values())):
             out.append("every value in w and d must be a number")
         owned = [v for s in ids for v in ns["OWNS"].get(s, [])]
         if sorted(owned) != sorted(w) or set(ns["OWNS"]) - set(ids):
@@ -103,12 +127,11 @@ def problems(ns):
             out.append("DRIFTS must hold only keys of w")
         if out:
             return out
-        good, looks, w_end = run(ns, None, 1.0)
-        bad, looks0, _ = run(ns, None, 0.0)
-        again = run(ns, None, 1.0)
+        good, looks, w_end = run(rig, None, 1.0)
+        bad, looks0, _ = run(rig, None, 0.0)
         if set(w_end) != set(w):
             out.append("the keys of w changed during the run")
-        if (good, looks) != again[:2]:
+        if (good, looks) != run(rig, None, 1.0)[:2]:
             out.append("two runs with nothing wrong gave different numbers")
         if not good >= ns["FLAT"]:
             out.append(f"with nothing wrong and effect 1.0 the result is {good:g}, below FLAT")
@@ -124,66 +147,103 @@ def problems(ns):
     return out
 
 
-def breaks(ns):
-    """Every knock that makes a real effect read as no effect, and whether any look showed it.
+def breaks(rig):
+    """Every fault that makes a real effect read as no effect, and whether any look shows it.
 
-    A number in DRIFTS can be knocked at any moment up to the reading of the result. Any other
-    number can be knocked only up to the end of its own step's act: once done, it stays as it is."""
+    A fault is one number in w, off in one direction by one size. A number in DRIFTS is tried at every
+    moment up to the reading of the result. Any other number is tried at every moment up to the end of
+    its own step's act, which is before that step's looks: once done, it stays as it is. A fault counts
+    once however many moments it is tried at. It spoils if it spoils at some moment. It is unseen if at
+    some moment it spoils with every look in range.
+
+    'probe' is the rival that runs the same faults but reads no range and no FLAT: a step is marked
+    if some fault to a number it owns changes the result while no look's value changes at all.
+    """
+    ns = fresh(rig)
     w0, _ = ns["start"]()
     owner = {v: s for s, vs in ns["OWNS"].items() for v in vs}
     place = {s["id"]: k for k, s in enumerate(ns["STEPS"], 1)}
-    rows, crashed, tried = [], 0, 0
+    clean_res, clean_looks, _ = run(rig)
+    clean_values = [x["value"] for x in clean_looks]
+    rows, crashed, tried, probe = [], 0, 0, set()
     for v in w0:
         end = 2 * len(ns["STEPS"]) - 1 if v in ns["DRIFTS"] else 2 * place[owner[v]] - 1
-        for moment in range(end + 1):
-            for m in SIZES:
-                for sign in (1, -1):
+        for m in SIZES:
+            for sign in (1, -1):
+                spoils, unseen_from = False, None
+                for moment in range(end + 1):
                     tried += 1
                     try:
-                        res, looks, _ = run(ns, (v, moment, sign * m * ns["TYPICAL"][v]))
+                        res, looks, _ = run(rig, (v, moment, sign * m * ns["TYPICAL"][v]))
                     except Exception:
                         crashed += 1
                         continue
+                    if res != clean_res and [x["value"] for x in looks] == clean_values:
+                        probe.add(owner[v])
                     if res < ns["FLAT"]:
-                        rows.append({"var": v, "step": owner[v], "moment": moment, "times": sign * m,
-                                     "seen": any(not x["ok"] for x in looks)})
-    return {"rows": rows, "tried": tried, "crashed": crashed}
+                        spoils = True
+                        if unseen_from is None and all(x["ok"] for x in looks):
+                            unseen_from = moment
+                if spoils:
+                    rows.append({"var": v, "step": owner[v], "times": sign * m, "seen": unseen_from is None, "unseen_from": unseen_from})
+    return {"rows": rows, "tried": tried, "crashed": crashed, "probe": [s["id"] for s in ns["STEPS"] if s["id"] in probe]}
 
 
-def blind_steps(ns, rows):
-    """The sealed answer. A step is blind if a knock to something it owns spoils the result unseen.
-    'later' holds the blind steps where that only happens after the step's own looks are taken."""
-    ids = [s["id"] for s in ns["STEPS"]]
-    blind, later = [], []
+def blind_steps(rig, rows):
+    """The sealed answer. A step is blind if a fault to something it owns spoils the result unseen.
+
+    Returns the blind steps, those blind only through a change after the step's own looks ('later'),
+    and for each blind step the smallest size, in multiples of the typical error, that goes unseen."""
+    ids = [s["id"] for s in fresh(rig)["STEPS"]]
+    blind, later, smallest = [], [], {}
     for k, s in enumerate(ids, 1):
-        unseen = [r["moment"] for r in rows if r["step"] == s and not r["seen"]]
+        unseen = [r for r in rows if r["step"] == s and not r["seen"]]
         if unseen:
             blind.append(s)
-            if min(unseen) >= 2 * k:
+            smallest[s] = min(abs(r["times"]) for r in unseen)
+            if min(r["unseen_from"] for r in unseen) >= 2 * k:
                 later.append(s)
-    return blind, later
+    return blind, later, smallest
 
 
 def unseen_share(rows, checked=()):
-    """Of the spoiling knocks, the share nothing shows. An added check on a step shows every knock to what it owns."""
+    """Of the spoiling faults, the share nothing shows. An added check on a step shows every fault to what it owns."""
     return sum(not r["seen"] and r["step"] not in checked for r in rows) / len(rows) if rows else 0.0
 
 
-def arms(ns, rows, marked):
-    ids = [s["id"] for s in ns["STEPS"]]
+def arms(rig, rows, marked):
+    ids = [s["id"] for s in fresh(rig)["STEPS"]]
     marked = [s for s in ids if s in set(marked)]
     every = [unseen_share(rows, c) for c in itertools.combinations(ids, len(marked))]
     return {"checks": len(marked), "as_it_is": unseen_share(rows), "marked": unseen_share(rows, marked),
             "random": sum(every) / len(every), "best": min(every)}
 
 
-def mechanical(source, ns):
-    """The rival that understands nothing: a step is marked blind unless some check reads one of its true numbers by name."""
-    read = set()
-    for node in ast.walk(ast.parse(source)):
-        if isinstance(node, ast.FunctionDef) and node.name.startswith("check_"):
+def names_rule(rig):
+    """The rival that reads names only: a step is marked unless some check reads one of its true numbers by name."""
+    ns, read = fresh(rig), set()
+    for node in ast.walk(ast.parse(rig["source"])):
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("check_") and node.args.args:
+            first = node.args.args[0].arg
             for sub in ast.walk(node):
-                if isinstance(sub, ast.Subscript) and isinstance(sub.value, ast.Name) and sub.value.id == "w" \
+                if isinstance(sub, ast.Subscript) and isinstance(sub.value, ast.Name) and sub.value.id == first \
                         and isinstance(sub.slice, ast.Constant):
                     read.add(sub.slice.value)
     return [s["id"] for s in ns["STEPS"] if not read & set(ns["OWNS"][s["id"]])]
+
+
+def sheet(rig):
+    """The rig as a protocol sheet, cut from the same file by code: the steps, and the readings taken at
+    each with the range the lab accepts. No mechanism, no true numbers, nothing a model wrote for it."""
+    ns = fresh(rig)
+    _, looks, _ = run(rig)
+    lines = [f"RIG: {ns['NAME']}", ns["SUMMARY"].strip(), "", "STEPS, IN ORDER"]
+    for s in ns["STEPS"]:
+        lines.append(f"{s['id']}. {s['does'].strip()}")
+        mine = [x for x in looks if x["step"] == s["id"]]
+        for x in mine:
+            lines.append(f"   Reading: {x['name']}. Accepted from {x['low']:g} to {x['high']:g}. "
+                         + ("The run stops if it is outside." if x["stops"] else "The number is only saved."))
+        if not mine:
+            lines.append("   No reading is taken at this step.")
+    return "\n".join(lines) + "\n"

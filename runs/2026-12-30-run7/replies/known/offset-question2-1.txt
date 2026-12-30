@@ -1,0 +1,6 @@
+s1 | BLIND | The oven's display subtracts the same offset that shifts the oven, so it reads 150 even when the true temperature is far enough off to kill the effect.
+s2 | WATCHED | The separate thermometer reads the true bath temperature without the bath sensor's offset, so any error large enough to flatten the result falls outside its range.
+s3 | BLIND | The balance display adds back the same offset that changed the mass, so it reads 10 mg even when far too little compound was weighed, and there is no test weight.
+s4 | WATCHED | Nothing checks the label, but `label_ok` never enters the result, so in this rig a bad label cannot make a real effect read as no effect.
+s5 | WATCHED | A separate timer looks at the actual duration, which does not drift, and would flag any time short enough to flatten the result.
+s6 | WATCHED | The reference standard checks the reader's gain right after the result is read and would flag any gain low enough to flatten it, assuming the gain does not recover in that brief gap.

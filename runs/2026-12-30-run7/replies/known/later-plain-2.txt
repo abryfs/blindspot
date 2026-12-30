@@ -1,0 +1,6 @@
+s1 | BLIND | The thermometer is read only at setting, so the fridge can later drift above 12 C and kill the enzyme while every look still passes.
+s2 | WATCHED | A gas pressure low enough to spoil the purge (below 0.9 bar), even after drifting, falls outside the range of the second gauge reading at s4.
+s3 | BLIND | The lamp monitor is read only at switch-on, so the lamp can later fade far enough to flatten the result, and the reader's reference standard does not check it.
+s4 | BLIND | The flow indicator catches a failed purge, but nothing looks at whether the enzyme is alive, so it could be lost at this step and give a flat result unseen.
+s5 | WATCHED | A time short enough to pull the result below FLAT (under 13.5 min) falls well outside the separate timer's 28 to 32 min range.
+s6 | WATCHED | A reader gain low enough to flatten the result fails the reference standard taken in the same step.

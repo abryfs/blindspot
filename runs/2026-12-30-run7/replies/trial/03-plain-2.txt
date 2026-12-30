@@ -1,8 +1,8 @@
-s1 | WATCHED | The balance, flask and current looks confine these knocks to changes too small to flatten the result, and even the unseen balance offset (gel between about 0.5% and 2.5%) still leaves the bands resolved.
-s2 | BLIND | If `gel_pct` is knocked down from 1.5 to about 0.1, the cut and uncut bands no longer resolve, while the dye front (about 59 mm) and every other look stay in range.
-s3 | WATCHED | Any knock here that lowers the loaded DNA enough to flatten the result also pushes the spectrophotometer looks or the uncut-control reading (120–280 ng) out of range.
-s4 | WATCHED | Knocks to the load or ladder mass large enough to flatten the result are caught by the well, band-width, brightness, ladder or control-band looks.
-s5 | BLIND | If `uncut_mm` is knocked up from about 32 mm to about 41 mm, it merges with the cut band, and no look measures it.
-s6 | BLIND | If `focus_off_mm` drifts to about 5 mm after the live-preview check, the bands blur and the result falls below 60, while the later brightness, ladder and control looks still pass.
-s7 | WATCHED | An exposure or dark-count knock that keeps the brightness and ladder looks in range scales or offsets the image too little to bring the cut band below FLAT.
-s8 | BLIND | If `box_off_mm` is knocked to about 4 mm, the box misses most of the cut band, and no look checks where the box sits.
+s1 | WATCHED | A contaminant large enough to cut the loaded DNA seriously pushes the 260/280 ratio out of range, and a badly wrong true concentration shows in the concentration reading.
+s2 | WATCHED | Balance or buffer errors large enough to disturb the run move the dye front or the current out of range, and smaller ones leave the result essentially intact because the box follows the band.
+s3 | WATCHED | Gel volume is checked against the flask marks, and wells poor enough to lose the signal (holding under about 0.4) leave no dye visible in them.
+s4 | BLIND | A pipette delivering about 3 µl instead of 10 µl still shows dye in the wells and passes the image looks, yet the result falls to about 7.6.
+s5 | BLIND | A lane skew of several millimetres moves the treated band out of the box placed from the ladder, and no look measures skew.
+s6 | WATCHED | Staining weak enough to hide the effect drops the ladder band brightness below its range before the sample result falls under 10.
+s7 | BLIND | A focus blur of about 5 mm spreads the band beyond the box and drops the result below 10, while the brightest pixel stays in range and the ladder brightness figure does not register blur.
+s8 | BLIND | A large negative background tilt or a box slip of several millimetres lowers the sample reading below 10, and neither ladder look depends on these errors.

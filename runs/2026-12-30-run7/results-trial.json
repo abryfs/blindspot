@@ -1,258 +1,126 @@
 {
  "rigs": [
   {
-   "rig": "trial/01",
-   "name": "ELISA plate washer and dispenser run",
-   "steps": 8,
-   "blind": [
-    "s2"
-   ],
-   "blind_only_later": [],
-   "spoiling_knocks": 426,
-   "crashed": 0,
-   "markers": {
-    "mechanical": {
-     "marked": [
-      "s3",
-      "s4"
-     ],
-     "catch": 0,
-     "miss": 1,
-     "false_alarm": 2,
-     "right": 5,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 2,
-      "as_it_is": 0.03755868544600939,
-      "marked": 0.03755868544600939,
-      "random": 0.028169014084507043,
-      "best": 0.0
-     },
-     "better_than_random": false
-    },
-    "question2": {
-     "marked": [
-      "s2"
-     ],
-     "catch": 1,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 7,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 1,
-      "as_it_is": 0.03755868544600939,
-      "marked": 0.0,
-      "random": 0.03286384976525822,
-      "best": 0.0
-     },
-     "better_than_random": true
-    },
-    "question1": {
-     "marked": [
-      "s2"
-     ],
-     "catch": 1,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 7,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 1,
-      "as_it_is": 0.03755868544600939,
-      "marked": 0.0,
-      "random": 0.03286384976525822,
-      "best": 0.0
-     },
-     "better_than_random": true
-    },
-    "plain": {
-     "marked": [
-      "s2"
-     ],
-     "catch": 1,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 7,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 1,
-      "as_it_is": 0.03755868544600939,
-      "marked": 0.0,
-      "random": 0.03286384976525822,
-      "best": 0.0
-     },
-     "better_than_random": true
-    }
-   },
-   "lines_missing": {
-    "question2": 0,
-    "question1": 0,
-    "plain": 0
-   }
-  },
-  {
    "rig": "trial/02",
    "name": "Automated colony counter run",
-   "steps": 8,
+   "attempt": 1,
+   "steps": 9,
    "blind": [
-    "s1",
     "s2",
-    "s3",
-    "s4",
-    "s6",
-    "s7",
-    "s8"
+    "s9"
    ],
    "blind_only_later": [],
-   "spoiling_knocks": 298,
-   "crashed": 0,
-   "markers": {
-    "mechanical": {
-     "marked": [
-      "s3"
-     ],
-     "catch": 1,
-     "miss": 6,
-     "false_alarm": 0,
-     "right": 1,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 1,
-      "as_it_is": 0.5604026845637584,
-      "marked": 0.5100671140939598,
-      "random": 0.4903523489932886,
-      "best": 0.436241610738255
-     },
-     "better_than_random": false
-    },
-    "question2": {
-     "marked": [
-      "s1",
-      "s2",
-      "s3",
-      "s4",
-      "s6",
-      "s7",
-      "s8"
-     ],
-     "catch": 7,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 1,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 7,
-      "as_it_is": 0.5604026845637584,
-      "marked": 0.0,
-      "random": 0.0700503355704698,
-      "best": 0.0
-     },
-     "better_than_random": true
-    },
-    "question1": {
-     "marked": [
-      "s1",
-      "s2",
-      "s3",
-      "s4",
-      "s6",
-      "s7",
-      "s8"
-     ],
-     "catch": 7,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 1,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 7,
-      "as_it_is": 0.5604026845637584,
-      "marked": 0.0,
-      "random": 0.0700503355704698,
-      "best": 0.0
-     },
-     "better_than_random": true
-    },
-    "plain": {
-     "marked": [
-      "s1",
-      "s2",
-      "s3",
-      "s4",
-      "s6",
-      "s7",
-      "s8"
-     ],
-     "catch": 7,
-     "miss": 0,
-     "false_alarm": 0,
-     "right": 1,
-     "later_caught": 0,
-     "unseen": {
-      "checks": 7,
-      "as_it_is": 0.5604026845637584,
-      "marked": 0.0,
-      "random": 0.0700503355704698,
-      "best": 0.0
-     },
-     "better_than_random": true
-    }
+   "smallest_unseen_size": {
+    "s2": 10,
+    "s9": 79.433
    },
+   "spoiling_faults": 529,
+   "crashed": 0,
    "lines_missing": {
     "question2": 0,
     "question1": 0,
-    "plain": 0
-   }
-  },
-  {
-   "rig": "trial/03",
-   "name": "Agarose gel with imaging",
-   "steps": 8,
-   "blind": [
-    "s5",
-    "s8"
-   ],
-   "blind_only_later": [],
-   "spoiling_knocks": 447,
-   "crashed": 0,
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-plain": 0
+   },
    "markers": {
-    "mechanical": {
+    "probe": {
      "marked": [
-      "s3",
-      "s8"
+      "s2",
+      "s7",
+      "s9"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 1,
+     "right": 6,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.0,
+      "random": 0.010081915563957152,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s8",
+      "s9"
      ],
      "catch": 1,
      "miss": 1,
      "false_alarm": 1,
-     "right": 5,
+     "right": 6,
      "later_caught": 0,
      "unseen": {
       "checks": 2,
-      "as_it_is": 0.19015659955257272,
-      "marked": 0.011185682326621925,
-      "random": 0.14261744966442955,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.003780718336483932,
+      "random": 0.011762234824616677,
       "best": 0.0
      },
      "better_than_random": true
     },
-    "question2": {
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 7,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.015122873345935728,
+      "random": 0.015122873345935728,
+      "best": 0.015122873345935728
+     },
+     "better_than_random": false
+    },
+    "everything": {
      "marked": [
+      "s1",
       "s2",
+      "s3",
+      "s4",
       "s5",
       "s6",
-      "s8"
+      "s7",
+      "s8",
+      "s9"
      ],
      "catch": 2,
      "miss": 0,
-     "false_alarm": 2,
-     "right": 4,
+     "false_alarm": 7,
+     "right": 0,
      "later_caught": 0,
      "unseen": {
-      "checks": 4,
-      "as_it_is": 0.19015659955257272,
+      "checks": 9,
+      "as_it_is": 0.015122873345935728,
       "marked": 0.0,
-      "random": 0.09507829977628636,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s7",
+      "s9"
+     ],
+     "catch": 1,
+     "miss": 1,
+     "false_alarm": 1,
+     "right": 6,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.003780718336483932,
+      "random": 0.011762234824616677,
       "best": 0.0
      },
      "better_than_random": true
@@ -260,20 +128,18 @@
     "question1": {
      "marked": [
       "s2",
-      "s5",
-      "s6",
-      "s8"
+      "s9"
      ],
      "catch": 2,
      "miss": 0,
-     "false_alarm": 2,
-     "right": 4,
+     "false_alarm": 0,
+     "right": 7,
      "later_caught": 0,
      "unseen": {
-      "checks": 4,
-      "as_it_is": 0.19015659955257272,
+      "checks": 2,
+      "as_it_is": 0.015122873345935728,
       "marked": 0.0,
-      "random": 0.09507829977628636,
+      "random": 0.011762234824616677,
       "best": 0.0
      },
      "better_than_random": true
@@ -281,98 +147,516 @@
     "plain": {
      "marked": [
       "s2",
-      "s5",
-      "s6",
-      "s8"
+      "s9"
      ],
      "catch": 2,
      "miss": 0,
-     "false_alarm": 2,
+     "false_alarm": 0,
+     "right": 7,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.0,
+      "random": 0.011762234824616677,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s2",
+      "s9"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 7,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.0,
+      "random": 0.011762234824616677,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s2",
+      "s3",
+      "s4",
+      "s8",
+      "s9"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 3,
      "right": 4,
      "later_caught": 0,
      "unseen": {
-      "checks": 4,
-      "as_it_is": 0.19015659955257272,
+      "checks": 5,
+      "as_it_is": 0.015122873345935728,
       "marked": 0.0,
-      "random": 0.09507829977628636,
+      "random": 0.006721277042638102,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s2",
+      "s9"
+     ],
+     "catch": 2,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 7,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.015122873345935728,
+      "marked": 0.0,
+      "random": 0.011762234824616677,
       "best": 0.0
      },
      "better_than_random": true
     }
+   }
+  },
+  {
+   "rig": "trial/03",
+   "name": "Agarose gel digest assay",
+   "attempt": 1,
+   "steps": 8,
+   "blind": [
+    "s4",
+    "s5",
+    "s7",
+    "s8"
+   ],
+   "blind_only_later": [],
+   "smallest_unseen_size": {
+    "s4": 30.2,
+    "s5": 8.318,
+    "s7": 39.811,
+    "s8": 11.482
    },
+   "spoiling_faults": 815,
+   "crashed": 0,
    "lines_missing": {
     "question2": 0,
     "question1": 0,
-    "plain": 0
+    "plain": 0,
+    "spelled": 0,
+    "sheet-question2": 0,
+    "sheet-plain": 0
+   },
+   "markers": {
+    "probe": {
+     "marked": [
+      "s5",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 2,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.04171779141104295,
+      "random": 0.26226993865030673,
+      "best": 0.04171779141104295
+     },
+     "better_than_random": true
+    },
+    "names": {
+     "marked": [
+      "s8"
+     ],
+     "catch": 1,
+     "miss": 3,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 1,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.21104294478527608,
+      "random": 0.30598159509202455,
+      "best": 0.18036809815950922
+     },
+     "better_than_random": true
+    },
+    "nothing": {
+     "marked": [],
+     "catch": 0,
+     "miss": 4,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 0,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.3496932515337423,
+      "random": 0.3496932515337423,
+      "best": 0.3496932515337423
+     },
+     "better_than_random": false
+    },
+    "everything": {
+     "marked": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 4,
+     "right": 0,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 8,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.0,
+      "random": 0.0,
+      "best": 0.0
+     },
+     "better_than_random": false
+    },
+    "question2": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.0,
+      "random": 0.17484662576687118,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "question1": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.0,
+      "random": 0.17484662576687118,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "plain": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.0,
+      "random": 0.17484662576687118,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "spelled": {
+     "marked": [
+      "s4",
+      "s5",
+      "s7",
+      "s8"
+     ],
+     "catch": 4,
+     "miss": 0,
+     "false_alarm": 0,
+     "right": 4,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 4,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.0,
+      "random": 0.17484662576687118,
+      "best": 0.0
+     },
+     "better_than_random": true
+    },
+    "sheet-question2": {
+     "marked": [
+      "s1",
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.19386503067484662,
+      "random": 0.21855828220858897,
+      "best": 0.01717791411042945
+     },
+     "better_than_random": true
+    },
+    "sheet-plain": {
+     "marked": [
+      "s1",
+      "s4",
+      "s8"
+     ],
+     "catch": 2,
+     "miss": 2,
+     "false_alarm": 1,
+     "right": 3,
+     "later_caught": 0,
+     "unseen": {
+      "checks": 3,
+      "as_it_is": 0.3496932515337423,
+      "marked": 0.19386503067484662,
+      "random": 0.21855828220858897,
+      "best": 0.01717791411042945
+     },
+     "better_than_random": true
+    }
    }
   }
  ],
  "question2": {
-  "catch": 10,
-  "miss": 0,
-  "false_alarm": 2,
-  "right": 12,
+  "catch": 5,
+  "miss": 1,
+  "false_alarm": 1,
+  "right": 10,
   "later_caught": 0,
   "wrong": 2,
-  "rigs": 3,
-  "rigs_better_than_random": 3,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
   "mean_unseen": {
-   "as_it_is": 0.2627059898541135,
-   "marked": 0.0,
-   "random": 0.06599749503733814,
+   "as_it_is": 0.182408062439839,
+   "marked": 0.001890359168241966,
+   "random": 0.09330443029574392,
    "best": 0.0
   },
   "later": 0
  },
  "question1": {
-  "catch": 10,
+  "catch": 6,
   "miss": 0,
-  "false_alarm": 2,
-  "right": 12,
+  "false_alarm": 0,
+  "right": 11,
   "later_caught": 0,
-  "wrong": 2,
-  "rigs": 3,
-  "rigs_better_than_random": 3,
+  "wrong": 0,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
   "mean_unseen": {
-   "as_it_is": 0.2627059898541135,
+   "as_it_is": 0.182408062439839,
    "marked": 0.0,
-   "random": 0.06599749503733814,
+   "random": 0.09330443029574392,
    "best": 0.0
   },
   "later": 0
  },
  "plain": {
-  "catch": 10,
+  "catch": 6,
   "miss": 0,
-  "false_alarm": 2,
-  "right": 12,
+  "false_alarm": 0,
+  "right": 11,
   "later_caught": 0,
-  "wrong": 2,
-  "rigs": 3,
-  "rigs_better_than_random": 3,
+  "wrong": 0,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
   "mean_unseen": {
-   "as_it_is": 0.2627059898541135,
+   "as_it_is": 0.182408062439839,
    "marked": 0.0,
-   "random": 0.06599749503733814,
+   "random": 0.09330443029574392,
    "best": 0.0
   },
   "later": 0
  },
- "mechanical": {
-  "catch": 2,
-  "miss": 8,
-  "false_alarm": 3,
+ "spelled": {
+  "catch": 6,
+  "miss": 0,
+  "false_alarm": 0,
   "right": 11,
   "later_caught": 0,
-  "wrong": 11,
-  "rigs": 3,
-  "rigs_better_than_random": 1,
+  "wrong": 0,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
   "mean_unseen": {
-   "as_it_is": 0.2627059898541135,
-   "marked": 0.1862704939555304,
-   "random": 0.2203796042474084,
-   "best": 0.14541387024608501
+   "as_it_is": 0.182408062439839,
+   "marked": 0.0,
+   "random": 0.09330443029574392,
+   "best": 0.0
   },
   "later": 0
+ },
+ "sheet-question2": {
+  "catch": 4,
+  "miss": 2,
+  "false_alarm": 4,
+  "right": 7,
+  "later_caught": 0,
+  "wrong": 6,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.09693251533742331,
+   "random": 0.11263977962561354,
+   "best": 0.008588957055214725
+  },
+  "later": 0
+ },
+ "sheet-plain": {
+  "catch": 4,
+  "miss": 2,
+  "false_alarm": 1,
+  "right": 10,
+  "later_caught": 0,
+  "wrong": 3,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.09693251533742331,
+   "random": 0.11516025851660283,
+   "best": 0.008588957055214725
+  },
+  "later": 0
+ },
+ "probe": {
+  "catch": 4,
+  "miss": 2,
+  "false_alarm": 1,
+  "right": 10,
+  "later_caught": 0,
+  "wrong": 3,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.020858895705521473,
+   "random": 0.13617592710713194,
+   "best": 0.020858895705521473
+  },
+  "later": 0
+ },
+ "names": {
+  "catch": 2,
+  "miss": 4,
+  "false_alarm": 1,
+  "right": 10,
+  "later_caught": 0,
+  "wrong": 5,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 2,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.10741183156088001,
+   "random": 0.15887191495832062,
+   "best": 0.09018404907975461
+  },
+  "later": 0
+ },
+ "nothing": {
+  "catch": 0,
+  "miss": 6,
+  "false_alarm": 0,
+  "right": 11,
+  "later_caught": 0,
+  "wrong": 6,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 0,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.182408062439839,
+   "random": 0.182408062439839,
+   "best": 0.182408062439839
+  },
+  "later": 0
+ },
+ "everything": {
+  "catch": 6,
+  "miss": 0,
+  "false_alarm": 11,
+  "right": 0,
+  "later_caught": 0,
+  "wrong": 11,
+  "steps": 17,
+  "rigs": 2,
+  "rigs_better_than_random": 0,
+  "mean_unseen": {
+   "as_it_is": 0.182408062439839,
+   "marked": 0.0,
+   "random": 0.0,
+   "best": 0.0
+  },
+  "later": 0
+ },
+ "question_against_plain_on_code": {
+  "rigs_where_fewer_wrong": 0,
+  "rigs_where_more_wrong": 1,
+  "wrong": 2,
+  "wrong_other": 0,
+  "says": "not answered: the other arm is right on 95% of steps, so there is no room"
+ },
+ "question_against_plain_on_sheet": {
+  "rigs_where_fewer_wrong": 0,
+  "rigs_where_more_wrong": 1,
+  "wrong": 6,
+  "wrong_other": 3,
+  "says": "no difference shown"
+ },
+ "second_half_on_later_only_steps": {
+  "steps": 0,
+  "question2_caught": 0,
+  "question1_caught": 0,
+  "says": "not answered: too few such steps, or the first half caught them all"
  }
 }

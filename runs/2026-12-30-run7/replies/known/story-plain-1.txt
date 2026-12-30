@@ -1,6 +1,6 @@
-s1 | BLIND | A zero offset of 1 mm puts the needle more than 0.3 mm off target, yet the controller display still reads zero error and the stage, at about 27 mm, is within its 30 mm travel.
-s2 | BLIND | A 1 mm hand shift during the hold misses the site in the same way, and the travel look would only catch a shift that pushed the stage past an end (above about +4 mm here).
-s3 | BLIND | A 1 mm target error misses the site, while the display compares the count with that same wrong target and the stage stays within travel.
-s4 | BLIND | A 1 mm move slip misses the site but does not change the controller's count, and the stage position stays within travel.
-s5 | BLIND | A knock to `site_off_mm` as the injection is done makes the result zero and no look reads the site, although a dose low enough to flatten the effect (below 150 nl) would be caught by weighing the syringe.
-s6 | BLIND | A readout gain knocked below 0.5 flattens a real effect, and no look anywhere checks the readout.
+s1 | BLIND | A zero offset over 0.3 mm puts the needle off target, but the position display only compares counts, and the travel check misses any positive offset below about 4 mm and any negative offset in the stated range.
+s2 | BLIND | A hand shift of, say, 1 mm during the hold moves the injection off target while the controller count is unchanged and the stage stays within its 30 mm of travel.
+s3 | BLIND | A target error of 1 mm is copied into the count, so the display still reads zero difference and the travel check (about 27 mm) passes.
+s4 | BLIND | A move slip of 1 mm is invisible to the controller display and too small to push the stage past the 30 mm limit.
+s5 | BLIND | The pump display and weighing cover the dose (weighing catches a dose low enough to hide the effect), but no look measures where the needle actually went, so a site error over 0.3 mm from lowering it would pass unseen.
+s6 | BLIND | A readout gain below 0.5 turns a real effect into "no effect", and no look at any step tests the readout.

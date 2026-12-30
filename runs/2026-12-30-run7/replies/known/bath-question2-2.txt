@@ -1,6 +1,6 @@
-s1 | BLIND | The separate thermometer looks only once, so the bath can drift more than 2 °C after that look and before incubation, which stops the reaction while every look stays in range.
-s2 | WATCHED | A zero offset large enough to matter fails the test weight, and a mass changed after weighing shows on the balance display.
-s3 | BLIND | The look by eye accepts anything from 0.3 upward, so a dissolved fraction between 0.3 and 0.5 passes while the result falls below FLAT.
-s4 | BLIND | Nothing looks at whether the sample reacted, so a loss as the incubation is done is simply assumed not to have happened.
-s5 | WATCHED | The separate timer fails any time below 28 minutes, and the result only falls below FLAT under 15 minutes.
-s6 | WATCHED | The reference standard is checked after the result is read, so any drift that pushed the gain below 0.5 before the reading is still there and falls outside the range.
+s1 | BLIND | The separate thermometer reads the bath only once, so a later drift of more than 2 °C would stop the reaction at s4 without any look showing it.
+s2 | WATCHED | The test weight checks the balance's zero independently, and with that bounded the display would show a mass far enough off to flatten the result.
+s3 | BLIND | The by-eye look accepts anything from 0.3 dissolved, so a value such as 0.4 passes it yet pulls the result below FLAT.
+s4 | BLIND | Nothing looks at whether the sample reacted, so a failed incubation is simply assumed to have worked.
+s5 | WATCHED | A separate timer checks the duration, which does not drift, and any time short enough to flatten the result falls outside its range.
+s6 | WATCHED | A reference standard checks the reader in the same step as the reading, and any gain low enough to flatten the result would fail it.

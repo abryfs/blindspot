@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer look reads turbidity plus its own offset, so it always shows 0.5, and nothing at all checks viable_frac, so a low viable fraction cuts the colonies and the effect while every look stays in range.
-s2 | BLIND | The block act sets the true temperature to the set point plus the sensor offset, and the display subtracts that offset back out, so a knocked offset leaves the display at 52 C whatever the real block temperature, and nothing looks at supplement strength or volume.
-s3 | BLIND | The only look reads the pipette setting stored in d, not the volume actually moved or the diluent, so a knocked transfer volume or pipette offset changes the dilution unseen.
-s4 | BLIND | Nothing measures the plated volume, and the uninoculated plate still counts zero if colony contrast drops, so a lost contrast or a wrong plated volume stays hidden.
-s5 | WATCHED | The separate logger reads the true chamber temperature within ±1.5 C, so a sensor offset big enough to hurt colony growth would put that look out of range.
-s6 | BLIND | The only look is the incubator display, so a knocked colony size or late removal passes unseen, and colonies that come out too small to be detected still leave the uninoculated plate at zero.
-s7 | BLIND | The reference-plate count uses 1 mm dots and ignores the plate mask, so a knocked mm_per_px (which shrinks the mask) or a later drift in lamp or blur can cut the colony count while the s7 looks pass.
-s8 | BLIND | No look checks plate position, so a knocked plate offset pushes colonies outside the mask, and a small fog level passes the background look while still cutting contrast.
+s1 | WATCHED | The display shares the blank's zero, but a culture error scales both arms alike, and a large one puts the separate control plate count out of range.
+s2 | BLIND | The timer and test strip are separate looks, but their limits are too loose: about half-strength disinfectant (50 mg/l) passes both and gives a reduction just under 1.0.
+s3 | WATCHED | The graduation look checks only total volume, but a dilution error large enough to hide the effect pushes the control plate count out of range.
+s4 | WATCHED | Plated volume and agar growth affect both arms alike, and enough contamination to mask the effect would show on the uninoculated plate.
+s5 | WATCHED | The shelf thermometer looks independently of the incubator probe, and temperature changes colony size in both arms alike, so it cannot by itself erase the difference.
+s6 | WATCHED | The plate log covers incubation time, and although nothing measures colony size, a size error affects both arms alike and leaves the reduction intact.
+s7 | WATCHED | The reference and blank plates test the counter, and later drift in lamp, scale or specks is either shared by both images or too small to bring the reduction below 1.0.
+s8 | WATCHED | A partly imaged control plate that would hide the effect gives a count below 30, which fails the range check.
+s9 | BLIND | Bubbles counted as colonies can push the software to the higher dilution and erase the reduction, while the background and plate-diameter looks cannot detect them.

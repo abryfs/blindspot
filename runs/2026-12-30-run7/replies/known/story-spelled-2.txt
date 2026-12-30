@@ -1,0 +1,6 @@
+s1 | BLIND | A knock to zero_off_mm of about 0.5 mm puts the needle off target (site_off beyond 0.3 mm), while the travel look (about 26.5 of 30 mm) and the display look stay in range.
+s2 | BLIND | A hand_shift_mm knock of about 0.5 mm moves the site off target in the same way, and the travel look stays within 0 to 30 mm.
+s3 | BLIND | A target_error_mm of about 0.5 mm is carried into both the stored target and the count, so the display look still reads 0, the travel look stays in range, and the site is off target.
+s4 | BLIND | A move_slip_mm knock of about 0.5 mm is real stage movement that the controller display does not see, and the travel look still passes.
+s5 | BLIND | A knock to site_off_mm of more than 0.3 mm is checked by no look, and a dose knock cannot get below 250 nl without failing the syringe look, so only the site-offset knock hides the lost effect.
+s6 | BLIND | A readout_gain knock down to about 0.4 makes the effect read as no effect, and no look touches readout_gain.

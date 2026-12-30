@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer offset is subtracted from the true turbidity in the act, so the look still reads 0.5 while the real suspension is too thin and the effect drops below FLAT.
-s2 | BLIND | A heat-block sensor offset leaves the display at 52 C while the real block sits near 48 C or below, where the unaided cells survive and the rescue effect disappears.
-s3 | BLIND | The only look reads the pipette setting, not the volume actually moved, so a pipette offset changes the dilution factor (raised to the fifth power) and the result drops unseen.
-s4 | BLIND | The actual plated volume is never looked at, and the uninoculated plate only checks for extra counts, so a lower plated volume or weaker contrast can cut the result unseen.
-s5 | WATCHED | A temperature error big enough to shrink the colonies would show on the separate logger or the removal display, and anything within their ranges leaves the result above FLAT.
-s6 | BLIND | Removing the plates many hours early gives small colonies that the counter misses, and no look checks incubation time or colony size.
-s7 | BLIND | A scale error that is too small (mm per pixel) still passes the reference plate and white reference, yet it shrinks the counted area at s8 and cuts the result.
-s8 | BLIND | A plate that sits far off-centre moves colonies outside the counting mask, and no look checks plate position.
+s1 | WATCHED | Errors in blanking, viability or cell density scale both arms alike, and any change large enough to distort the plate counts takes the control outside 30 to 300.
+s2 | BLIND | A weak disinfectant solution of about 50 mg/l passes the test strip and timer, yet the real kill of about 1 log can read just below 1.0.
+s3 | WATCHED | A dilution or pipetting error large enough to pull the result below 1.0 would first fail the tube-level look or put the control count outside 30 to 300.
+s4 | WATCHED | Plated volume and agar growth affect both arms alike, while heavy contamination shows on the uninoculated plate and poor growth shows in the control count.
+s5 | WATCHED | Temperature error or later drift changes colony growth in both arms together, and a change severe enough to matter leaves the control below 30 colonies.
+s6 | WATCHED | Wrong timing or colony size affects both arms similarly, and severe undergrowth or crowding drops the control count below 30.
+s7 | WATCHED | Lamp and scale faults are caught by the reference, blank or later image looks, and even 100 specks appearing after calibration leave the result above 1.0.
+s8 | WATCHED | Losing enough of the control plate image to bring the result below 1.0 would leave fewer than 30 colonies counted.
+s9 | BLIND | Around 200 bubbles on the treated plates push the count over 300, so the software reads the higher dilution, where the bubbles pass as survivors and erase the reduction without failing any look.

@@ -1,0 +1,6 @@
+s1 | BLIND | The fridge is read only once, so if it warms before the enzyme is taken out at s4, the enzyme could lose activity and no later reading tests it.
+s2 | WATCHED | The gas gauge is read again during the purge at s4, so a change in the line after opening would stop the run if it left the accepted range.
+s3 | BLIND | The lamp monitor is read only at switch-on, and the s6 standard is designated for the reader, so a lamp that fades before the product is read could hide the effect unnoticed.
+s4 | WATCHED | The gas pressure and flow are both read during the purge itself, so a failed purge would show.
+s5 | WATCHED | The separate timer records the reaction time and stops the run if it falls outside 28 to 32 minutes.
+s6 | WATCHED | The reference standard checks the reader at the time the product is read, so a reader that has lost response would show.

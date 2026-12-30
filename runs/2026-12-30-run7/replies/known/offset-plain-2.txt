@@ -1,0 +1,6 @@
+s1 | BLIND | A large oven sensor offset (over 20 C) moves the real temperature enough to zero the result, while the display subtracts the same offset and still reads 150.
+s2 | WATCHED | Any bath error large enough to zero the result (over 5 C) puts the separate thermometer outside 35 to 39.
+s3 | BLIND | A balance offset above 5.5 mg leaves too little compound to reach FLAT, while the balance display adds the same offset back and still reads 10.
+s4 | WATCHED | The label value does not enter the result, so an error here cannot make a real effect read as no effect.
+s5 | WATCHED | A time short enough to pull the result below FLAT (under 13.5 min) is far outside the separate timer's 28 to 32 range.
+s6 | WATCHED | A reader gain low enough to hide the effect (below 0.45) fails the reference standard check, and there is no later step during which it could drift unseen.

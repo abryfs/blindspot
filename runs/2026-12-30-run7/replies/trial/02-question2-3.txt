@@ -1,8 +1,9 @@
-s1 | BLIND | A knocked densitometer offset makes the act set the true turbidity to target minus the offset while the look (turbidity plus offset) still reads 0.5, and viable_frac has no look at all, so the count can fall below FLAT unseen.
-s2 | BLIND | The block display is computed as block_c minus the sensor offset, so an offset knock moves the true temperature (killing cells or removing the rescue effect) while the display stays at 52, and supplement strength and volume have no separate look.
-s3 | BLIND | The only look reads the pipette's set value, not the volume actually moved, so a pipette offset or wrong diluent volume changes the tenfold factor, raised to the fifth power, without any look noticing.
-s4 | BLIND | A knocked colony contrast stops colonies being detected, but the uninoculated-plate look also reads low and stays in range, and plated volume has no independent look.
-s5 | WATCHED | The separate logger in the chamber catches any sensor offset or temperature error large enough to matter, and the removal display, which follows the true temperature when the offset is unchanged, catches later drift.
-s6 | BLIND | Removal time has no look, so removing the plates far too early (or colonies shrinking by drift) leaves colonies too small to detect while every temperature look and the empty-plate look stay in range.
-s7 | BLIND | A knocked mm_per_px (or a later lamp drift) passes the reference-plate and white-reference looks, yet it shrinks the effective mask or contrast so the real count falls below FLAT with all looks in range.
-s8 | BLIND | A plate placed off-centre pushes colonies outside the masked area, and no look checks plate position, while the empty-plate and background looks stay in range.
+s1 | WATCHED | The OD display only echoes the spectrophotometer's own blank, but a culture far enough off to matter pushes the separately grown and counted control plate outside 30–300, and smaller shifts cancel between the two arms.
+s2 | WATCHED | A test strip and a bench timer independently catch a grossly weak dose or short contact, and failed neutralisation only adds kill, so it cannot hide an effect.
+s3 | WATCHED | The tube-level look is coarse, but a dilution or pipette error large enough to erase a clear effect drives the control count out of range.
+s4 | WATCHED | The uninoculated plate shows contamination, and plated volume or agar growth errors hit both arms alike, with gross losses showing in the control count.
+s5 | WATCHED | Even if the temperature drifts after the thermometer reading, both arms' colonies change together, so the ratio largely holds and a severe loss of growth fails the control count.
+s6 | WATCHED | The plate log records the incubation time, and colonies too small to count would affect both arms and show as a low control count.
+s7 | BLIND | Specks can settle on the stage after the blank plate has passed and inflate the treated count, hiding a modest real effect, and the later grey-level and plate-diameter looks cannot see them.
+s8 | BLIND | Only the control count itself vouches for how much of the plate was imaged, and a partial image can stay within 30–300 while lowering the log reduction enough to hide a modest effect.
+s9 | BLIND | Nothing looks for bubbles on the treated plates, which can be counted as colonies and erase the reduction while the grey level and plate diameter still pass.

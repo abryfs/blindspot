@@ -1,11 +1,6 @@
-s1 | BLIND | The controller only reports counts from its own zero, so a zero 1 mm off puts the needle off target while the display reads 0 and the stage, at 27 mm, stays within travel.
-
-s2 | BLIND | It is assumed nothing moved during the hold, and a 1 mm hand shift misses the target without changing the count, while the travel look only objects to much larger upward shifts (over 4 mm here) or enormous downward ones.
-
-s3 | BLIND | The display compares the count with the same worked-out target, so a 1 mm error in that target agrees with itself and stays within travel.
-
-s4 | BLIND | The position display is the controller's own count and cannot see slip, and a 1 mm slip is well inside the 30 mm travel limit.
-
-s5 | BLIND | The syringe weighing does catch a harmful dose shortfall, but nothing looks at where the needle actually delivered it, so a site knocked 1 mm off as the step is done passes every look.
-
-s6 | BLIND | The tissue reading is taken on trust with no control or second reading, so a gain that falls below 0.5 turns a real effect into "no effect" unnoticed.
+s1 | BLIND | The zero is only the controller's own stored count, and the 30 mm travel look refuses only a gross positive offset (over about 4 mm), so a smaller miss beyond 0.3 mm would put the dose off target unnoticed.
+s2 | BLIND | It is assumed the stage stayed put during the hold, the controller's count cannot see a hand shift, and the travel limit lets most shifts large enough to miss the target pass.
+s3 | BLIND | Nothing independently checks the calculated target, and the position display compares the count with that same target, so a wrong coordinate agrees with itself.
+s4 | BLIND | The position display is the controller reporting its own count, which cannot reveal slip, and the travel look catches only a very large positive one.
+s5 | BLIND | The syringe weighing independently watches the dose (the pump display only repeats the set point), but nothing looks at where the needle actually delivered it.
+s6 | BLIND | No look checks the readout against a known positive, so a low or drifted gain would turn a real effect into "no effect".

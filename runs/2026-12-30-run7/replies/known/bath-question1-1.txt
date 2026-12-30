@@ -1,6 +1,6 @@
-s1 | BLIND | The separate thermometer looks only once, so the bath can drift more than 2 °C afterwards and stop the reaction while every look stays in range.
-s2 | WATCHED | A mass loss big enough to flatten the result shows on the balance display, and a balance offset big enough to do it fails the test weight.
-s3 | BLIND | The check by eye accepts values down to 0.3, so a dissolved fraction between 0.3 and 0.5 passes while the result falls below FLAT.
-s4 | BLIND | Nothing looks at whether the sample reacted, so a knock to `reacted` as the incubation is done goes unseen.
-s5 | WATCHED | A time short enough to flatten the result (under 15 minutes) falls outside the separate timer's 28 to 32 range.
-s6 | WATCHED | The reference standard is checked after the result is read, so a gain low enough to flatten the result is still there and falls outside 0.9 to 1.1.
+s1 | BLIND | The separate thermometer looks only once, and the bath can drift more than 2 °C before incubation without any later look to show it.
+s2 | WATCHED | The balance display only repeats the set mass when the zero is off, but the known test weight can expose that offset and the display would show an independent weighing shortfall.
+s3 | BLIND | The look by eye accepts anything from 0.3 dissolved, so partial dissolution can pull a real effect below 0.5 and still pass.
+s4 | BLIND | Nothing looks at the reaction or the bath during incubation, so it is simply assumed to have happened.
+s5 | WATCHED | A separate timer checks the minutes and would show a stop early enough to hide an effect.
+s6 | WATCHED | A reference standard checks the reader gain just after the reading, so a gain low enough to hide an effect would show.

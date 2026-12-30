@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer look reads turbidity plus its own offset, so a knocked offset leaves the look at 0.5 while the real turbidity falls and the result drops below FLAT.
-s2 | BLIND | The block display subtracts the sensor offset, so a knocked offset leaves the display at 52 while the real block temperature kills the cells or removes the rescue contrast, and nothing else checks the supplement volume.
-s3 | BLIND | The only look reads the pipette setting, not the volume actually moved, so a pipette offset changes the tenfold ratio five times over with every look in range.
-s4 | BLIND | No look covers the plated volume, so a knocked volume cuts the colonies and the result while the uninoculated plate still counts zero.
-s5 | WATCHED | A separate logger in the chamber catches a knocked temperature or sensor offset, and any error that slips inside its range barely changes colony growth.
-s6 | BLIND | A knock to colony size (or its drift) leaves colonies too small for the counter to detect, and no look tests real colony size, because the uninoculated plate would still read zero and the reference plate uses printed dots.
-s7 | BLIND | A knocked scale or lamp level after the white reference is stored shifts the mask or contrast, while the reference-plate count and the background look stay in range.
-s8 | BLIND | No look checks plate position, so an offset plate shrinks the counted area and cuts the difference below FLAT while the uninoculated plate and background look stay in range.
+s1 | WATCHED | The spectrophotometer display only repeats its own blank, but the separately grown control plate count leaves 30–300 before a culture error can flatten the result.
+s2 | WATCHED | The bench timer and the test strip look at contact time and dose and flag losses large enough to erase the effect (apart from a razor-thin corner with both at their lower limits), while poor neutralisation only adds kill.
+s3 | WATCHED | The tube-level look is coarse, but a transfer or diluent error compounds over five dilutions and pushes the control count out of range long before the result goes flat.
+s4 | WATCHED | Plated volume and agar growth affect both arms and show in the control count, and contamination shows on the uninoculated plate.
+s5 | WATCHED | The incubator display only repeats its own probe, but the glass thermometer and the control colony count can each disagree with it, and temperature affects both arms alike.
+s6 | WATCHED | A serious growth failure leaves the control count out of range, the plate log records short incubation, and colony size affects both arms alike.
+s7 | WATCHED | The reference and blank plates test the setup, later lamp or scale drift shows in the treated image's grey level and plate diameter, and later specks within the stated error size are too few to flatten the result.
+s8 | WATCHED | Losing enough of the control plate's area to flatten the result would drop its count below 30.
+s9 | BLIND | Many bubbles can push the readable treated plate over 300, so the software reads bubbles on the higher dilution as survivors and reports no effect, while the grey-level and diameter looks cannot see bubbles.

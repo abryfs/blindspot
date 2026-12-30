@@ -1,6 +1,6 @@
-s1 | BLIND | The zero is only what the controller stored and its display counts from that same zero, so a 1 mm error misses the site while the travel look reads 27 mm of 30 and passes (it trips only above about 4 mm on the high side).
-s2 | BLIND | It is assumed the stage stayed put during the hold, and a 1 mm hand shift leaves the controller count unchanged, misses the site and stays within the 30 mm travel.
-s3 | BLIND | The display compares the count with the very target that was worked out, so a 1 mm target error agrees with itself, misses the site and passes the travel look.
-s4 | BLIND | The position display only repeats the commanded count, and a 1 mm slip misses the site while the travel look still passes.
-s5 | BLIND | The syringe weighing separately catches a dose low enough to lose the effect, but nothing looks at where the needle actually delivered it, so a 1 mm site error introduced as the step is done goes unseen.
-s6 | BLIND | No look checks the readout, so a gain that drifts below 0.5 before the result is read turns a real effect into "no effect".
+s1 | BLIND | The zero offset can drift after s1, and the only look that could see it is the travel check at s4, which passes any combined shift up to about 4 mm, far more than the 0.3 mm that makes a miss.
+s2 | BLIND | Hand shift during the hold moves the stage away from the controller's zero, and the controller's own counts cannot show it, so only a shift over about 4 mm trips the travel check.
+s3 | BLIND | The target error is built into d["target_mm"], so the display comparing count to target shares that error and cannot disagree, and the travel check passes anything under about 4 mm.
+s4 | BLIND | The display compares count with target, both software values, so real stage slip is never seen except by the coarse travel check, which passes slips under about 4 mm.
+s5 | BLIND | Nothing measures the true needle site, which is the sum of all the offsets, and the dose looks (the pump display reads the set value, the weighing has a ±50 nl band) cannot catch a site error beyond 0.3 mm.
+s6 | BLIND | The readout gain can drift after its act and nothing checks it, so a real effect can be scaled down below FLAT unnoticed.

@@ -1,8 +1,8 @@
-s1 | WATCHED | A wrong weight or volume large enough to matter trips the flask, current or dye-front looks, and the errors that pass (such as balance offset changing the gel percentage) leave the cut band well above FLAT.
-s2 | BLIND | If gel_pct is knocked to nearly zero, the cut and uncut bands no longer resolve and the result falls below FLAT, while the dye front (just under 60 mm) and every other look stay in range.
-s3 | WATCHED | Any concentration or dilution error that passes the spectrophotometer looks and keeps the uncut control reading at 120 ng or more still leaves the cut band near 100 ng or higher.
-s4 | WATCHED | A loading or ladder-mass error big enough to bring the result below FLAT pushes the uncut control reading out of its 120 to 280 ng range.
-s5 | BLIND | A knock that raises uncut_mm by about 8 mm or more merges it with the cut band and gives no effect, and no look measures that band's position.
-s6 | BLIND | Focus can drift after the preview check to a band width of about 4.5 mm, which drops the result below FLAT while the brightest-pixel, ladder and control looks still pass.
-s7 | WATCHED | Exposure changes scale the cut and ladder bands together, with the ladder look catching very weak images, and dark-count shifts do not move the result enough to matter.
-s8 | BLIND | A box offset of about 3.4 mm or more, or a large background error such as +15000 counts, pulls the cut reading below FLAT and no look checks either one.
+s1 | WATCHED | A concentration error large enough to underload the gel needs contaminant absorbance that pushes the 260/280 ratio out of range, and a plainly low or high reading fails the concentration range.
+s2 | WATCHED | The balance display hides a weighing offset and the stock strength is never read directly, but errors large enough to matter show in the dye-front distance or the current, and smaller ones leave the result above FLAT.
+s3 | WATCHED | Wells that hold too little to pull the result below FLAT also show no dye in the check at s4, and large volume errors fail the flask-mark reading.
+s4 | BLIND | A pipette delivering about 3 µl instead of 10 µl still shows 10 µl on its dial, leaves visible dye and gives a bright enough image, yet the result falls to about 7.6.
+s5 | BLIND | A lane skew of several millimetres moves the sample band out of the box placed from the ladder, and no look compares the two lanes.
+s6 | WATCHED | Stain binding weak enough to pull the result below FLAT also drops the ladder band brightness below its range.
+s7 | BLIND | A focus blur of about 4.5 mm spreads the band beyond the box and merges it with its surroundings, reading below FLAT while the brightest pixel, background and ladder looks stay in range.
+s8 | BLIND | A box slip of several millimetres or a strongly negative background tilt lowers the result, and neither enters any look.

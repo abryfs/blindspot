@@ -1,0 +1,6 @@
+s1 | BLIND | A knock of 0.35 to 4 mm to zero_off_mm moves the needle more than 0.3 mm off site, so the effect reads as none, while the travel look (26 + offset ≤ 30) and every other look stay in range.
+s2 | BLIND | A hand shift of 0.35 to 4 mm puts the needle off site, and no look sees it because the stage position stays inside 30 mm and the controller count still matches its own target.
+s3 | BLIND | A target error of 0.35 to 4 mm is copied into the controller's target and count, so the display look reads zero and the travel look stays in range, yet the injection lands off site.
+s4 | BLIND | A move slip of 0.35 to 4 mm leaves the controller display at zero difference and the travel look in range, but the needle ends up off site.
+s5 | BLIND | A knock to site_off_mm of more than 0.3 mm is not looked at by any check, because the pump display and syringe weight only watch dose, so the effect is lost unseen.
+s6 | BLIND | A readout_gain knock down to below 0.5 makes a real effect read as none, and no look in the run measures the gain.

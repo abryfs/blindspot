@@ -1,231 +1,231 @@
-NAME = "Agarose gel with imaging"
-SUMMARY = "DNA from a treated sample is run on a 1.5% agarose gel beside a ladder and an untreated control, then photographed on a blue-light or UV imager. If the treatment works, a 1000 bp fragment is cut into two 500 bp halves that run as one faster band. The result is the amount of DNA in that cut band, in ng, estimated by densitometry against a ladder band of known mass."
+NAME = "Agarose gel digest assay"
+SUMMARY = "Plasmid DNA treated with a cutting enzyme is run beside an uncut control on a 1 percent agarose gel, stained and photographed in a gel imager. The result is the background-corrected brightness of the released 1000 bp fragment, treated lane minus uncut lane, in thousands of counts times mm. A clear band means the enzyme cut the plasmid."
 STEPS = [
-    {"id": "s1", "does": "Weigh agarose, boil it in 1x TAE and top the flask back up to the mark"},
-    {"id": "s2", "does": "Add the DNA stain, pour the gel with a comb and pull the comb once it has set"},
-    {"id": "s3", "does": "Read the DNA concentration on the spectrophotometer and dilute the samples into loading dye"},
-    {"id": "s4", "does": "Load the ladder, the untreated control and the treated sample into the wells"},
+    {"id": "s1", "does": "Measure the DNA concentration of the samples on the microvolume spectrophotometer"},
+    {"id": "s2", "does": "Dilute the TAE buffer stock to 1x and weigh the agarose"},
+    {"id": "s3", "does": "Melt the agarose in buffer, pour the gel, let it set and pull the comb"},
+    {"id": "s4", "does": "Mix samples with loading dye and pipette 500 ng into each well, with a ladder alongside"},
     {"id": "s5", "does": "Run the gel at 100 V for 60 minutes"},
-    {"id": "s6", "does": "Place the gel in the imager, switch on the lamp and focus on the live preview"},
-    {"id": "s7", "does": "Take the exposure and save the image"},
-    {"id": "s8", "does": "Draw boxes on the bands, subtract background and read the cut band against the ladder"},
+    {"id": "s6", "does": "Stain the gel in diluted fluorescent DNA stain for 30 minutes"},
+    {"id": "s7", "does": "Photograph the gel in the imager through the emission filter"},
+    {"id": "s8", "does": "Place boxes at the 1000 bp ladder position and read the band brightness in both lanes"}
 ]
 
 def start():
     w = {
+        "dna_ng_ul": 50.0,
+        "residue_a260": 0.0,
         "balance_off_g": 0.0,
         "agarose_g": 0.0,
-        "boil_loss_ml": 0.0,
-        "buffer_ml": 0.0,
-        "tae_x": 1.0,
-        "gel_pct": 0.0,
-        "stain_strength": 1.0,
-        "stain_x": 0.0,
+        "stock_x": 50.0,
+        "buffer_x": 0.0,
+        "water_lost_ml": 2.0,
+        "gel_ml": 0.0,
         "well_hold": 1.0,
-        "stock_ng_ul": 100.0,
-        "rna_ng_ul": 0.0,
-        "spec_off_a": 0.0,
-        "pipette_gain": 1.0,
-        "mix_ng_ul": 0.0,
-        "load_gain": 1.0,
-        "loaded_ng": 0.0,
-        "ladder_ng": 0.0,
-        "psu_off_v": 0.0,
-        "lead_drop_v": 0.0,
-        "gel_v": 0.0,
-        "room_c": 22.0,
+        "pipette_off_ul": 0.0,
+        "loaded_ul": 0.0,
+        "sample_sunk": 1.0,
+        "supply_off_v": 0.0,
+        "lead_ohm": 5.0,
         "buffer_c": 22.0,
         "run_min": 0.0,
-        "dye_mm": 0.0,
-        "uncut_mm": 0.0,
-        "cut_mm": 0.0,
-        "band_mm": 1.0,
+        "band_mm": 0.0,
+        "band_sigma_mm": 0.8,
+        "lane_skew_mm": 0.0,
+        "stain_stock_x": 10000.0,
+        "stain_x": 0.0,
+        "stain_min": 0.0,
+        "stain_bound": 0.0,
         "lamp_rel": 1.0,
-        "lamp_even": 1.0,
         "filter_pass": 1.0,
-        "focus_off_mm": 0.0,
-        "exp_s": 0.0,
-        "dark_counts": 200.0,
-        "box_off_mm": 0.0,
-        "bg_diff_counts": 0.0,
+        "focus_blur_mm": 0.2,
+        "exposure_s": 0.0,
+        "camera_dark": 300.0,
+        "stray_counts": 0.0,
+        "box_slip_mm": 0.0,
+        "background_tilt": 0.0
     }
     d = {
-        "agarose_set_g": 1.5,
-        "buffer_set_ml": 100.0,
-        "stain_ul": 10.0,
-        "target_ng_ul": 10.0,
-        "mix_ul": 40.0,
-        "a260": 0.0,
-        "a280": 0.0,
-        "read_ng_ul": 0.0,
-        "dna_ul": 0.0,
-        "load_ul": 20.0,
-        "ladder_band_ng": 100.0,
+        "conc_read": 0.0,
+        "target_ng": 500.0,
+        "dial_ul": 0.0,
+        "set_agarose_g": 1.0,
+        "stock_ml": 20.0,
+        "buffer_total_ml": 1000.0,
+        "set_gel_ml": 100.0,
         "set_v": 100.0,
-        "timer_min": 60.0,
-        "electrode_gap_cm": 20.0,
-        "gel_len_mm": 90.0,
-        "exposure_s": 2.0,
-        "dark_stored": 200.0,
-        "full_scale": 65535.0,
-        "box_half_mm": 3.0,
-        "detect_counts": 300.0,
+        "set_run_min": 60.0,
+        "stain_ul": 10.0,
+        "stain_bath_ul": 100000.0,
+        "set_stain_min": 30.0,
+        "set_exposure_s": 1.0,
+        "box_mm": 0.0,
+        "box_half_mm": 3.0
     }
     return w, d
 
 OWNS = {
-    "s1": ["balance_off_g", "agarose_g", "boil_loss_ml", "buffer_ml", "tae_x"],
-    "s2": ["gel_pct", "stain_strength", "stain_x", "well_hold"],
-    "s3": ["stock_ng_ul", "rna_ng_ul", "spec_off_a", "pipette_gain", "mix_ng_ul"],
-    "s4": ["load_gain", "loaded_ng", "ladder_ng"],
-    "s5": ["psu_off_v", "lead_drop_v", "gel_v", "room_c", "buffer_c", "run_min", "dye_mm", "uncut_mm", "cut_mm", "band_mm"],
-    "s6": ["lamp_rel", "lamp_even", "filter_pass", "focus_off_mm"],
-    "s7": ["exp_s", "dark_counts"],
-    "s8": ["box_off_mm", "bg_diff_counts"],
+    "s1": ["dna_ng_ul", "residue_a260"],
+    "s2": ["balance_off_g", "agarose_g", "stock_x", "buffer_x"],
+    "s3": ["water_lost_ml", "gel_ml", "well_hold"],
+    "s4": ["pipette_off_ul", "loaded_ul", "sample_sunk"],
+    "s5": ["supply_off_v", "lead_ohm", "buffer_c", "run_min", "band_mm", "band_sigma_mm", "lane_skew_mm"],
+    "s6": ["stain_stock_x", "stain_x", "stain_min", "stain_bound"],
+    "s7": ["lamp_rel", "filter_pass", "focus_blur_mm", "exposure_s", "camera_dark", "stray_counts"],
+    "s8": ["box_slip_mm", "background_tilt"]
 }
 
 TYPICAL = {
+    "dna_ng_ul": 2.0,
+    "residue_a260": 0.03,
     "balance_off_g": 0.01,
-    "agarose_g": 0.02,
-    "boil_loss_ml": 2.0,
-    "buffer_ml": 2.0,
-    "tae_x": 0.05,
-    "gel_pct": 0.03,
-    "stain_strength": 0.1,
-    "stain_x": 0.1,
+    "agarose_g": 0.01,
+    "stock_x": 1.0,
+    "buffer_x": 0.03,
+    "water_lost_ml": 1.0,
+    "gel_ml": 1.5,
     "well_hold": 0.03,
-    "stock_ng_ul": 5.0,
-    "rna_ng_ul": 5.0,
-    "spec_off_a": 0.02,
-    "pipette_gain": 0.03,
-    "mix_ng_ul": 0.4,
-    "load_gain": 0.04,
-    "loaded_ng": 8.0,
-    "ladder_ng": 5.0,
-    "psu_off_v": 1.0,
-    "lead_drop_v": 1.0,
-    "gel_v": 1.0,
-    "room_c": 1.5,
-    "buffer_c": 2.0,
+    "pipette_off_ul": 0.2,
+    "loaded_ul": 0.2,
+    "sample_sunk": 0.03,
+    "supply_off_v": 1.0,
+    "lead_ohm": 5.0,
+    "buffer_c": 1.5,
     "run_min": 1.0,
-    "dye_mm": 1.0,
-    "uncut_mm": 0.5,
-    "cut_mm": 0.5,
-    "band_mm": 0.1,
+    "band_mm": 1.0,
+    "band_sigma_mm": 0.1,
+    "lane_skew_mm": 0.4,
+    "stain_stock_x": 500.0,
+    "stain_x": 0.05,
+    "stain_min": 2.0,
+    "stain_bound": 0.03,
     "lamp_rel": 0.05,
-    "lamp_even": 0.05,
     "filter_pass": 0.03,
-    "focus_off_mm": 0.2,
-    "exp_s": 0.02,
-    "dark_counts": 20.0,
-    "box_off_mm": 0.3,
-    "bg_diff_counts": 150.0,
+    "focus_blur_mm": 0.1,
+    "exposure_s": 0.01,
+    "camera_dark": 20.0,
+    "stray_counts": 50.0,
+    "box_slip_mm": 0.3,
+    "background_tilt": 50.0
 }
 
-DRIFTS = ["balance_off_g", "tae_x", "stain_x", "spec_off_a", "psu_off_v", "lead_drop_v", "room_c", "buffer_c", "band_mm", "lamp_rel", "lamp_even", "focus_off_mm", "dark_counts"]
+DRIFTS = ["buffer_x", "buffer_c", "band_sigma_mm", "stain_bound"]
 
 def act_s1(w, d):
-    w["agarose_g"] = max(0.0, d["agarose_set_g"] - w["balance_off_g"])
-    w["buffer_ml"] = max(1.0, d["buffer_set_ml"] - w["boil_loss_ml"])
+    d["conc_read"] = 50.0 * (w["dna_ng_ul"] / 50.0 + w["residue_a260"])
 
 def check_s1(w, d, look):
-    look("balance display, g", w["agarose_g"] + w["balance_off_g"], 1.45, 1.55)
-    look("flask level against the graduation after topping up, ml", w["buffer_ml"], 90.0, 110.0)
+    a260 = w["dna_ng_ul"] / 50.0 + w["residue_a260"]
+    a280 = w["dna_ng_ul"] / 50.0 / 1.85 + 1.2 * w["residue_a260"]
+    ratio = a260 / a280 if a280 > 0.001 else 0.0
+    look("spectrophotometer DNA concentration, ng/ul", 50.0 * a260, 35.0, 70.0)
+    look("spectrophotometer 260/280 ratio", ratio, 1.7, 2.0)
 
 def act_s2(w, d):
-    volume = max(1.0, w["buffer_ml"])
-    w["gel_pct"] = 100.0 * w["agarose_g"] / volume
-    w["stain_x"] = d["stain_ul"] * w["stain_strength"] * 10.0 / volume
+    w["agarose_g"] = max(0.0, d["set_agarose_g"] - w["balance_off_g"])
+    w["buffer_x"] = max(0.0, w["stock_x"] * d["stock_ml"] / d["buffer_total_ml"])
+
+def check_s2(w, d, look):
+    look("balance display, g agarose", w["agarose_g"] + w["balance_off_g"], 0.97, 1.03)
 
 def act_s3(w, d):
-    d["a260"] = w["stock_ng_ul"] / 50.0 + w["rna_ng_ul"] / 40.0 + w["spec_off_a"]
-    d["a280"] = w["stock_ng_ul"] / 50.0 / 1.8 + w["rna_ng_ul"] / 40.0 / 2.1 + w["spec_off_a"]
-    d["read_ng_ul"] = d["a260"] * 50.0
-    d["dna_ul"] = min(35.0, d["target_ng_ul"] * d["mix_ul"] / max(1.0, d["read_ng_ul"]))
-    w["mix_ng_ul"] = max(0.0, w["stock_ng_ul"] * d["dna_ul"] * w["pipette_gain"] / d["mix_ul"])
+    w["gel_ml"] = max(0.0, d["set_gel_ml"] - w["water_lost_ml"])
 
 def check_s3(w, d, look):
-    look("spectrophotometer DNA concentration, ng/ul", d["read_ng_ul"], 30.0, 300.0)
-    look("spectrophotometer A260/A280 ratio", d["a260"] / max(0.001, d["a280"]), 1.7, 2.0)
+    look("molten gel level against the flask marks, ml", w["gel_ml"], 85.0, 110.0)
 
 def act_s4(w, d):
-    w["loaded_ng"] = max(0.0, w["mix_ng_ul"] * d["load_ul"] * w["load_gain"] * w["well_hold"])
-    w["ladder_ng"] = d["ladder_band_ng"]
+    wanted = d["target_ng"] / max(d["conc_read"], 1.0)
+    d["dial_ul"] = min(20.0, max(1.0, wanted))
+    w["loaded_ul"] = max(0.0, d["dial_ul"] + w["pipette_off_ul"])
 
 def check_s4(w, d, look):
-    look("dyed sample sitting in the well, judged by eye, ul", d["load_ul"] * w["load_gain"] * w["well_hold"], 13.0, 24.0)
+    look("volume shown on the pipette, ul", d["dial_ul"], 5.0, 15.0)
+    seen = 1.0 if w["sample_sunk"] * w["well_hold"] > 0.4 and w["loaded_ul"] > 2.0 else 0.0
+    look("blue dye seen lying in the sample wells, 1 yes 0 no", seen, 1.0, 1.0)
 
 def act_s5(w, d):
-    w["gel_v"] = max(0.0, d["set_v"] + w["psu_off_v"] - w["lead_drop_v"])
-    w["run_min"] = d["timer_min"]
-    salt = max(0.0, w["tae_x"])
-    w["buffer_c"] = w["room_c"] + 5.0 * (w["gel_v"] / 100.0) ** 2 * salt
-    field = w["gel_v"] / d["electrode_gap_cm"]
-    warm = max(0.1, 1.0 + 0.02 * (w["buffer_c"] - 25.0))
-    carry = 1.05 * salt / (salt + 0.05)
-    free_mm = 10.0 * 3.2e-4 * field * w["run_min"] * 60.0 * warm * carry
-    w["dye_mm"] = free_mm * 10.0 ** (-0.08 * w["gel_pct"])
-    w["uncut_mm"] = free_mm * 10.0 ** (-0.18 * w["gel_pct"])
-    w["cut_mm"] = free_mm * 10.0 ** (-0.11 * w["gel_pct"])
-    w["band_mm"] = 1.0 + 0.1 * max(0.0, w["buffer_c"] - 40.0) + max(0.0, w["loaded_ng"] - 400.0) / 200.0
+    w["run_min"] = d["set_run_min"]
+    volts = d["set_v"] + w["supply_off_v"]
+    siemens = max(1e-9, w["buffer_x"] * max(0.1, 1.0 + 0.02 * (w["buffer_c"] - 25.0)) / 1250.0)
+    tank_ohm = 1.0 / siemens
+    lead = max(0.0, w["lead_ohm"])
+    amps = volts / (tank_ohm + lead)
+    gel_volts = amps * tank_ohm
+    watts = abs(amps * gel_volts)
+    w["buffer_c"] = min(100.0, w["buffer_c"] + watts)
+    pct = 100.0 * w["agarose_g"] / max(1.0, w["gel_ml"])
+    pct = min(20.0, max(0.0, pct))
+    warm = max(0.1, 1.0 + 0.02 * (w["buffer_c"] - 30.0))
+    minutes = max(0.0, w["run_min"])
+    w["band_mm"] = 45.0 * gel_volts / 100.0 * minutes / 60.0 * math.exp(-0.6 * (pct - 1.0)) * warm
+    smear = 0.5 * max(0.0, w["buffer_c"] - 60.0)
+    if pct < 0.4:
+        smear = smear + 5.0
+    w["band_sigma_mm"] = max(0.1, w["band_sigma_mm"]) + 0.2 * minutes / 60.0 + smear
 
 def check_s5(w, d, look):
-    look("power supply voltage display, V", w["gel_v"] + w["lead_drop_v"] - w["psu_off_v"], 98.0, 102.0)
-    amps = 80.0 * w["gel_v"] / 100.0 * w["tae_x"] * (1.0 + 0.02 * (w["buffer_c"] - 25.0))
-    look("power supply current display, mA", amps, 50.0, 130.0)
-    look("dye front distance from the wells by ruler, mm", w["dye_mm"], 32.0, 60.0)
+    volts = d["set_v"] + w["supply_off_v"]
+    siemens = max(1e-9, w["buffer_x"] * max(0.1, 1.0 + 0.02 * (w["buffer_c"] - 25.0)) / 1250.0)
+    amps = volts / (1.0 / siemens + max(0.0, w["lead_ohm"]))
+    look("power supply voltage display, V", volts - w["supply_off_v"], 98.0, 102.0)
+    look("power supply current display, mA", 1000.0 * amps, 60.0, 120.0)
+    look("blue dye front from the wells by ruler, mm", 1.5 * w["band_mm"], 50.0, 85.0)
 
 def act_s6(w, d):
-    pass
+    w["stain_x"] = max(0.0, w["stain_stock_x"] * d["stain_ul"] / d["stain_bath_ul"])
+    w["stain_min"] = d["set_stain_min"]
+    minutes = max(0.0, w["stain_min"])
+    w["stain_bound"] = (1.0 - math.exp(-min(50.0, minutes / 12.0))) * w["stain_x"] / (w["stain_x"] + 0.3)
+    w["band_sigma_mm"] = w["band_sigma_mm"] + 0.004 * minutes
 
 def check_s6(w, d, look):
-    look("width of a ladder band on the live preview, mm", math.sqrt(w["band_mm"] ** 2 + w["focus_off_mm"] ** 2), 0.5, 2.0)
+    look("bench timer at the end of staining, min", w["stain_min"], 25.0, 40.0)
 
 def act_s7(w, d):
-    w["exp_s"] = d["exposure_s"]
+    w["exposure_s"] = d["set_exposure_s"]
 
 def check_s7(w, d, look):
-    stain = max(0.0, w["stain_x"])
-    light = max(0.0, w["lamp_rel"] * w["filter_pass"] * w["exp_s"])
-    gain = 60.0 * light * 1.5 * stain / (stain + 0.5)
-    width = max(0.1, math.sqrt(w["band_mm"] ** 2 + w["focus_off_mm"] ** 2))
-    glow = 1000.0 * light * stain
-    brightest = max(gain * w["ladder_ng"], gain * w["loaded_ng"] * w["lamp_even"]) / width
-    raw = min(d["full_scale"], brightest + glow + w["dark_counts"])
-    look("brightest pixel reported by the imaging software, counts", raw - d["dark_stored"], 4000.0, 60000.0)
-    look("exposure time saved with the image, s", d["exposure_s"], 0.5, 10.0, stops=False)
+    light = max(0.0, w["lamp_rel"]) * max(0.0, w["filter_pass"]) * max(0.0, w["exposure_s"])
+    sigma = max(0.1, w["band_sigma_mm"])
+    blur = w["focus_blur_mm"]
+    width = math.sqrt(sigma * sigma + blur * blur)
+    ng = max(0.0, w["dna_ng_ul"]) * max(0.0, w["loaded_ul"]) * max(0.0, w["well_hold"]) * max(0.0, w["sample_sunk"])
+    on_gel = 1.0 if 3.0 < w["band_mm"] < 95.0 else 0.0
+    base = w["camera_dark"] + w["stray_counts"] + 1500.0 * max(0.0, w["stain_x"]) * light
+    peak = 115.0 * ng * on_gel * max(0.0, w["stain_bound"]) * light / width
+    look("brightest pixel in the image, counts", min(65535.0, max(0.0, base + peak)), 8000.0, 65000.0)
+    look("empty gel background in the image, counts", min(65535.0, max(0.0, base)), 500.0, 6000.0, stops=False)
 
 def act_s8(w, d):
-    pass
+    d["box_mm"] = w["band_mm"]
 
 def check_s8(w, d, look):
-    stain = max(0.0, w["stain_x"])
-    light = max(0.0, w["lamp_rel"] * w["filter_pass"] * w["exp_s"])
-    gain = 60.0 * light * 1.5 * stain / (stain + 0.5)
-    width = max(0.1, math.sqrt(w["band_mm"] ** 2 + w["focus_off_mm"] ** 2))
-    room = max(0.0, d["full_scale"] - w["dark_counts"] - 1000.0 * light * stain)
-    ladder = min(room, gain * w["ladder_ng"] / width)
-    control = min(room, gain * w["loaded_ng"] * w["lamp_even"] / width)
-    look("ladder reference band above local background, counts", ladder, 2000.0, 60000.0)
-    look("uncut control band read against the ladder, ng", d["ladder_band_ng"] * control / max(1.0, ladder), 120.0, 280.0, stops=False)
+    light = max(0.0, w["lamp_rel"]) * max(0.0, w["filter_pass"]) * max(0.0, w["exposure_s"])
+    on_gel = 1.0 if 3.0 < w["band_mm"] < 95.0 else 0.0
+    ladder = 60.0 * 115.0 * max(0.0, w["stain_bound"]) * light * on_gel * 2.507 / 1000.0
+    look("ladder 1000 bp band distance in the image, mm", d["box_mm"], 35.0, 58.0)
+    look("ladder 1000 bp band brightness, thousand counts mm", ladder, 6.0, 25.0, stops=False)
 
 def result(w, d, effect):
-    stain = max(0.0, w["stain_x"])
-    light = max(0.0, w["lamp_rel"] * w["filter_pass"] * w["exp_s"])
-    gain = 60.0 * light * 1.5 * stain / (stain + 0.5)
-    width = max(0.1, math.sqrt(w["band_mm"] ** 2 + w["focus_off_mm"] ** 2))
-    room = max(0.0, d["full_scale"] - w["dark_counts"] - 1000.0 * light * stain)
-    ladder = min(room, gain * w["ladder_ng"] / width)
-    cut_ng = w["loaded_ng"] * (0.03 + 0.8 * effect)
-    cut = min(room, gain * cut_ng * w["lamp_even"] / width) - w["bg_diff_counts"]
-    if ladder < d["detect_counts"] or cut < d["detect_counts"]:
-        return 0.0
-    if w["cut_mm"] > d["gel_len_mm"]:
-        return 0.0
-    resolution = (w["cut_mm"] - w["uncut_mm"]) / (4.0 * width)
-    resolved = min(1.0, max(0.0, (resolution - 0.3) / 0.3))
-    scale = math.sqrt(2.0) * width
-    inside = 0.5 * (math.erf((d["box_half_mm"] - w["box_off_mm"]) / scale) + math.erf((d["box_half_mm"] + w["box_off_mm"]) / scale))
-    return d["ladder_band_ng"] * cut / ladder * resolved * inside
+    light = max(0.0, w["lamp_rel"]) * max(0.0, w["filter_pass"]) * max(0.0, w["exposure_s"])
+    sigma = max(0.1, w["band_sigma_mm"])
+    blur = w["focus_blur_mm"]
+    width = math.sqrt(sigma * sigma + blur * blur)
+    ng = max(0.0, w["dna_ng_ul"]) * max(0.0, w["loaded_ul"]) * max(0.0, w["well_hold"]) * max(0.0, w["sample_sunk"])
+    fragment_ng = 0.25 * ng * effect
+    on_gel = 1.0 if 3.0 < w["band_mm"] < 95.0 else 0.0
+    base = w["camera_dark"] + w["stray_counts"] + 1500.0 * max(0.0, w["stain_x"]) * light
+    headroom = min(65535.0, max(0.0, 65535.0 - base))
+    peak = 115.0 * fragment_ng * on_gel * max(0.0, w["stain_bound"]) * light / width
+    peak = min(peak, headroom)
+    gap = 0.45 * w["band_mm"] / (4.0 * width)
+    resolved = 1.0 - math.exp(-min(50.0, gap * gap))
+    off = w["band_mm"] + w["lane_skew_mm"] - (d["box_mm"] + w["box_slip_mm"])
+    half = d["box_half_mm"]
+    spread = width * math.sqrt(2.0)
+    caught = 0.5 * (math.erf((half - off) / spread) + math.erf((half + off) / spread))
+    band = peak * width * 2.507 * caught * resolved
+    return (band + w["background_tilt"] * 2.0 * half) / 1000.0
 
-FLAT = 60.0
+FLAT = 10.0

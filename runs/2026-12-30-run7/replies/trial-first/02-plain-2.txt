@@ -1,0 +1,8 @@
+s1 | BLIND | The densitometer offset is subtracted from the true turbidity in the act and added back in the look, so the look always reads 0.5 while a large offset leaves almost no cells.
+s2 | BLIND | A knocked block sensor offset moves the true block temperature to 56 C or above, killing or halving the cells, while the display look subtracts the offset and still reads 52 C.
+s3 | BLIND | A knocked pipette offset changes the true transfer volume, which is raised to the fifth power across the dilutions, but the only look reads the set value (100 ul) and never the true volume.
+s4 | BLIND | A knock to the true plated volume, or to colony contrast, can cut the effect, and no look reads either; the uninoculated plate only reads 0 or low counts, which stay in range.
+s5 | WATCHED | The separate logger at loading and the display at removal together confine the true chamber temperature to within about 2.5 C of 37 C, which leaves colonies large enough to count.
+s6 | BLIND | A drift that shrinks the true colony size makes the colonies undetectable, and the only looks that could notice, the blank plate and the reference plate, stay in range.
+s7 | BLIND | A knocked image scale (mm per pixel) shrinks the counted plate area through the mask, cutting the result well below FLAT, while the dot count on the reference plate still reads 100.
+s8 | BLIND | A plate position drift pushes the plate partly outside the mask and loses colonies, and no look reads plate position (the blank plate still counts 0).

@@ -1,0 +1,6 @@
+s1 | BLIND | The fridge is checked only at s1, so it can warm above 12 C afterwards, killing the enzyme at s4 with no later look at the temperature.
+s2 | WATCHED | Any gas pressure low enough to stop the purge (below 0.9 bar) before s4 is also outside the range of the second gauge reading at s4.
+s3 | BLIND | The lamp is checked only at switch-on, so it can dim below 0.45 before the product is read, and the reference standard checks only the reader.
+s4 | BLIND | The enzyme can be dead after the s4 act while the gas gauge and flow indicator stay in range, because no look measures whether it is alive.
+s5 | WATCHED | A reaction time short enough to pull the result below FLAT (under 13.5 minutes) falls outside the separate timer's 28 to 32 minute range.
+s6 | WATCHED | A reader gain low enough to hide the effect (below 0.45) persists to the reference standard look, which falls outside 0.9 to 1.1.

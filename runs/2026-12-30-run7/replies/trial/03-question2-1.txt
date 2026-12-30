@@ -1,8 +1,8 @@
-s1 | WATCHED | The balance display cannot see its own zero error, but even the largest such error leaves the bands resolved, and harmful knocks to the weighed mass, volume or buffer strength fall outside the balance, flask or current looks.
-s2 | BLIND | Nothing measures the gel percentage, and if it falls to near zero the cut and uncut bands merge while the dye front (just under 60 mm) and every other look stay in range.
-s3 | WATCHED | The spectrophotometer can be fooled by RNA or a bad zero, but any resulting under-loading big enough to flatten the result also pushes the control band, read later against the ladder, below its range.
-s4 | WATCHED | A wrong loaded or ladder mass large enough to flatten the result moves the control-to-ladder reading out of range, even where the by-eye look at the well cannot see it.
-s5 | BLIND | No look measures where the cut band ended up, so a shift in its position onto the uncut band erases the result while the voltage, current and dye-front looks still pass.
-s6 | BLIND | The focus was judged on the live preview and can drift afterwards, blurring the two bands together while the ladder stays just bright enough and the control-to-ladder ratio is unchanged.
-s7 | WATCHED | Knocks to exposure time or dark level either leave the band ratio essentially unchanged or dim the image enough for the brightness looks to catch them.
-s8 | BLIND | The box position and background subtraction are simply assumed, and no look would notice a misplaced box or an oversized background taking the cut band's signal away.
+s1 | WATCHED | The 260/280 ratio comes from the same spectrophotometer, so it is not independent, but in this model it flags any residue big enough to matter, and a truly dilute sample trips the concentration or pipette-volume range.
+s2 | WATCHED | The balance display only repeats its own zero, but the ruler measurement of the dye front and the current reading would expose an agarose or buffer error large enough to hide the band.
+s3 | WATCHED | The flask marks check the gel volume, and the dye seen in the wells rejects well retention of 0.4 or less, while anything above that still reads just over 10 if the rest of the run is nominal.
+s4 | BLIND | A pipette delivering about 3 µl while showing 10 µl still leaves visible dye and a bright enough image, yet drops the result below 10.
+s5 | BLIND | A skew between the sample and ladder lanes moves the fragment out of the box, and the voltage, current, dye-front and ladder looks never check where the sample band actually lies.
+s6 | WATCHED | The timer only covers staining time, but the ladder brightness in the image would fall out of range if weak stain or later fading were enough to hide the band.
+s7 | BLIND | Poor focus spreads the bands until the result falls below 10, while the brightest pixel and background stay in range and the modelled ladder brightness does not respond to blur.
+s8 | BLIND | A slipped box or a tilted background changes the reading directly, and no look checks either one, since the ladder distance is just the intended box position.

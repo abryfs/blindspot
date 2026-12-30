@@ -1,0 +1,6 @@
+s1 | BLIND | The bath can drift after the thermometer reading and before incubation (for example to 45 °C), which makes `reacted` 0 while no later look checks the bath.
+s2 | WATCHED | A balance offset large enough to matter fails the test weight, and any mass that passes the display check (at least 9.8 mg with a good balance) keeps the result well above FLAT.
+s3 | BLIND | If `dissolved` falls to 0.4, it passes the by-eye look (0.3 to 1.1) but puts the result below 0.5.
+s4 | BLIND | `reacted` can be knocked below 0.5 as the incubation is done, and no look ever checks it.
+s5 | WATCHED | The separate timer only passes 28 to 32 minutes, and even 28 minutes leaves the result at about 0.93.
+s6 | WATCHED | A gain drift before the reading persists to the reference standard check, which only passes 0.9 to 1.1, too high to pull the result below FLAT.

@@ -1,0 +1,6 @@
+s1 | BLIND | A large oven sensor offset (over 20 C) spoils the result, but it cancels out of the oven's own display, which still reads 150, and no other look measures the oven.
+s2 | WATCHED | The separate thermometer reads the true bath temperature, so any error large enough to spoil the result falls outside 35–39 C, even though the bath's own display hides the offset.
+s3 | BLIND | A balance offset above about 5.5 mg leaves too little compound to reach FLAT, while the balance display still reads 10 mg and there is no test weight.
+s4 | WATCHED | Nothing checks the label, but `label_ok` does not enter the result, so a bad label cannot make a real effect read as no effect.
+s5 | WATCHED | The separate timer reads the true minutes, so a time short enough to flatten the result is far below 28 min.
+s6 | WATCHED | A reader gain low enough to flatten the result is outside 0.9–1.1 at the reference-standard look, which follows the reading within the same step, so later drift does not affect the recorded result.

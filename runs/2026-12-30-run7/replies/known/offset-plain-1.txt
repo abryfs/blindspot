@@ -1,0 +1,6 @@
+s1 | BLIND | An oven offset beyond 20 C ruins the result, but the oven's display subtracts that same offset and still reads 150.
+s2 | WATCHED | The separate thermometer reads the true bath temperature and flags any error over 2 C, while only an error over 5 C ruins the result.
+s3 | BLIND | A balance offset above 5.5 mg drops the result below 0.45, but the display adds the offset back and still reads 10 mg.
+s4 | WATCHED | The label does not enter the result, so a wrong label cannot make a real effect read as none.
+s5 | WATCHED | A time short enough to flatten the result (under 13.5 min) is far outside the separate timer's 28 to 32 min range.
+s6 | WATCHED | A gain low enough to flatten the result fails the reference standard check just after the reading, assuming a drifted gain does not recover in between.

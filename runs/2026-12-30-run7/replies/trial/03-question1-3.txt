@@ -1,8 +1,8 @@
-s1 | WATCHED | A wrong agarose mass, flask volume or buffer strength is either caught by the balance, flask or current looks, or stays too small to flatten the result (a balance zero error fools the balance display but still leaves a gel that separates the bands).
-s2 | BLIND | Nothing looks at the set gel's percentage, so if it falls to near zero the cut and uncut bands run together while the dye front stays just inside its range.
-s3 | WATCHED | Errors large enough to flatten the result are caught by the spectrophotometer looks or by reading the control band against the ladder.
-s4 | WATCHED | A short load or a wrong ladder mass that would pull the result below FLAT also puts the control-band reading out of range.
-s5 | BLIND | No look measures where the uncut and cut bands actually are, so the uncut band can sit on top of the cut one while voltage, current and dye front all read normally.
-s6 | BLIND | Focus is checked only on the live preview, so a later drift of about 4.5 to 5.5 mm can flatten the result while the later brightness and control-band looks still pass.
-s7 | WATCHED | A damaging exposure error shows in the image or band brightness, and a dark-count drift is too small to flatten the result.
-s8 | BLIND | No look checks the background subtraction, so a large background difference can remove most of the cut band's signal while the ladder and control readings stay in range.
+s1 | WATCHED | The 260/280 ratio limits how much contaminant can inflate the concentration, and the concentration and pipette-volume ranges catch large errors in DNA amount, so what gets through cannot push the result below FLAT.
+s2 | WATCHED | The balance display only repeats its own zero, but the current, dye-front ruler and ladder position would show a buffer or agarose error large enough to matter, and errors inside those ranges leave the band readable.
+s3 | WATCHED | Blue dye seen in the wells flags a well holding 0.4 or less (just enough to keep the result above FLAT), and a badly wrong gel volume moves the dye front or ladder out of range.
+s4 | BLIND | A pipette delivering about 3 µl while showing 10 µl still leaves visible dye and a bright enough image, yet the result falls to about 8.
+s5 | BLIND | A lane skew of about 4 mm moves the sample band out of the box placed from the ladder, and the voltage, current, ruler and ladder looks do not register it.
+s6 | WATCHED | Staining weak enough to flatten the result also drops the ladder brightness below its range, which the timer alone could not show.
+s7 | BLIND | A focus blur of about 5 mm spreads the band beyond the box and into its neighbour, while the brightest pixel stays in range and the ladder brightness and background looks do not change.
+s8 | BLIND | A slipped box or a strongly negative background tilt changes the sample reading after every relevant measurement, and the ladder looks use neither error.

@@ -1,0 +1,6 @@
+s1 | BLIND | The only look is the oven's own display, which cancels the offset that set the temperature, so an oven far enough off to kill the effect still reads 150 C.
+s2 | WATCHED | The bath display shares the offset, but the separate thermometer reads the true temperature and would be out of range for any error large enough to remove the effect.
+s3 | BLIND | The balance display adds back the same offset used in weighing and there is no test weight, so a badly short mass still reads 10 mg.
+s4 | WATCHED | Nothing checks the label, so it is only assumed correct, but it does not enter the result and so cannot make a real effect read as none.
+s5 | WATCHED | A separate timer measures the elapsed time and would flag any run short enough to pull the result below FLAT.
+s6 | WATCHED | The reference standard checks the reader gain independently, and although it is checked after the result is read, a large gain loss would still show in the run.

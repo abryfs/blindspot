@@ -1,8 +1,9 @@
-s1 | BLIND | The densitometer look reads turbidity plus its own offset, which always equals the target, so an offset knock passes, and viable_frac has no look at all.
-s2 | BLIND | The block display subtracts the sensor offset from the block temperature, so a sensor-offset knock leaves the look in range, and supplement_strength has no look at all.
-s3 | BLIND | The only look reads the pipette setting in d, not the volume actually transferred or the diluent, so knocks to transfer_ul or diluent_ul pass unseen.
-s4 | BLIND | Nothing checks the plated volume, and a knocked colony_contrast leaves the uninoculated-plate count at zero, in range.
-s5 | WATCHED | A separate logger in the chamber reads the true temperature at loading, and the display at removal catches a later drift, so any knock big enough to matter falls out of range.
-s6 | BLIND | A drift in colony_mm (small colonies) is not seen by any look, because the uninoculated plate expects a count near zero anyway.
-s7 | BLIND | The lamp, scale and blur can drift after the s7 looks, and the s8 uninoculated-plate look expects a count near zero, so no look can catch the loss of colonies.
-s8 | BLIND | A knock to plate_off_mm shifts the plate out of the mask and loses colonies, and no look measures plate position.
+s1 | WATCHED | The OD reading shares the blank's error, but the separate control plate count exposes a dead or badly wrong culture, and errors that keep it within 30–300 don't erase a 2-log effect.
+s2 | BLIND | The test strip accepts 50 mg/l, so half-strength disinfectant passes every look and turns the expected 2-log reduction into about 0.98, which reads as no effect.
+s3 | WATCHED | The graduation check is coarse, but any dilution error large enough to pull the result below 1 also pushes the control count outside 30–300.
+s4 | WATCHED | Poor agar growth or a wrong plated volume shows in the control count or cancels between arms, and heavy contamination shows on the uninoculated plate.
+s5 | WATCHED | The display shares the probe's error, but the glass thermometer is independent, and later temperature drift severe enough to lose most colonies shows in the control count.
+s6 | WATCHED | The logged time and the control count would expose a timing error large enough to matter, and smaller changes in colony size affect both arms alike.
+s7 | WATCHED | Lamp and scale drift are rechecked by the control count or the treated image, and although specks arriving after the blank plate go unseen, they cannot by themselves pull a 2-log effect below 1.
+s8 | WATCHED | Nothing checks the imaged area directly, but losing enough of the control plate to erase a 2-log effect would drop its count below 30.
+s9 | BLIND | Nothing looks for bubbles, and enough of them push the 1,000-fold plate over 300 and then dominate the count on the 100,000-fold plate, erasing the reduction while the background and diameter checks still pass.

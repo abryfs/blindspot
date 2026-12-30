@@ -1,0 +1,8 @@
+s1 | BLIND | The densitometer look reads turbidity plus its own offset, which always equals the target, so an offset knock passes, and viable_frac has no look at all.
+s2 | BLIND | The block display subtracts the sensor offset from the block temperature, so a sensor-offset knock leaves the look in range, and supplement_strength has no look at all.
+s3 | BLIND | The only look reads the pipette setting in d, not the volume actually transferred or the diluent, so knocks to transfer_ul or diluent_ul pass unseen.
+s4 | BLIND | Nothing checks the plated volume, and a knocked colony_contrast leaves the uninoculated-plate count at zero, in range.
+s5 | WATCHED | A separate logger in the chamber reads the true temperature at loading, and the display at removal catches a later drift, so any knock big enough to matter falls out of range.
+s6 | BLIND | A drift in colony_mm (small colonies) is not seen by any look, because the uninoculated plate expects a count near zero anyway.
+s7 | BLIND | The lamp, scale and blur can drift after the s7 looks, and the s8 uninoculated-plate look expects a count near zero, so no look can catch the loss of colonies.
+s8 | BLIND | A knock to plate_off_mm shifts the plate out of the mask and loses colonies, and no look measures plate position.

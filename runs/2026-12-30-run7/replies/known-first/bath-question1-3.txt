@@ -1,0 +1,6 @@
+s1 | BLIND | The bath is read only once, so if it drifts more than 2 °C after that reading and before incubation, the reaction fails and nothing looks again.
+s2 | WATCHED | The test weight catches any knock to the balance zero, and the display catches a mass low enough to flatten the result.
+s3 | BLIND | The by-eye look accepts anything from 0.3, so a dissolved fraction between 0.3 and 0.5 passes while the result falls below FLAT.
+s4 | BLIND | Nothing checks that the reaction happened, so a knock to `reacted` as the incubation is done goes unseen.
+s5 | WATCHED | The separate timer rejects anything under 28 minutes, well above the 15 minutes or less needed to flatten the result.
+s6 | WATCHED | The reference standard is checked just after the result is read, and any gain low enough to flatten the result falls outside its 0.9 to 1.1 range.

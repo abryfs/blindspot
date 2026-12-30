@@ -1,0 +1,8 @@
+s1 | BLIND | A knocked densitometer offset leaves the display reading 0.5 McFarland while the true turbidity is far lower (a knocked viable_frac is also unlooked), so the effect falls below FLAT with every look in range.
+s2 | BLIND | A knocked supplement_strength is not looked at and cuts the rescue dose, so the effect falls below FLAT while the block display still reads 52 C.
+s3 | BLIND | The only look reads the pipette setting in d, so a knocked pipette_off_ul shifts the true transfer and the five-fold dilution (about 20 ul off is enough) without being seen.
+s4 | BLIND | Nothing looks at plated_ul, and a knocked value gives far fewer colonies, while the uninoculated plate still reads zero.
+s5 | WATCHED | A temperature shift large enough to shrink the colonies below detection (about 6 C) shows on the display or logger, and a sensor offset small enough to pass both looks (within about 1.5 C) barely changes growth.
+s6 | BLIND | A knock to colony_mm (a drift) after the act makes the colonies too small to detect, and the only look at s6 reads the incubator display, which does not see it, so the uninoculated plate still counts zero.
+s7 | BLIND | A knocked mm_per_px of about 0.03 or less passes the white reference and the dot-plate count, but it shrinks the mask so the plate is only partly counted.
+s8 | BLIND | A drift in plate_off_mm moves the plate out of the masked area and cuts the count, and no look checks plate position.

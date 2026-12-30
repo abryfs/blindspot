@@ -1,6 +1,6 @@
-s1 | BLIND | The zero is simply stored and assumed to stay put, and a zero offset of 1 mm puts the needle off target while the position display still agrees with its own count and the stage stays inside its 30 mm travel (at 27 mm).
-s2 | BLIND | Nothing independent checks that the stage stayed on its zero, so a 1 mm hand shift during the hold or later misses the site, leaves the controller count unchanged and passes the wide travel check.
-s3 | BLIND | The target is assumed correct and the display compares the count with that same target, so a 1 mm target error agrees with itself and stays within travel.
-s4 | BLIND | The controller's display only repeats its commanded count, and although the stage position includes the slip, its 0 to 30 mm range lets a 1 mm slip through.
-s5 | BLIND | The syringe weighing does independently catch a dose low enough to lose the effect, but nothing looks at where the needle delivered it, so a 1 mm site error as the step is done goes unseen.
-s6 | BLIND | The readout's gain is assumed and no look touches it, so a fall from 1.0 to below 0.5 makes a real effect read as "no effect".
+s1 | BLIND | The stored zero is only the controller's own say-so, and the travel limit, though separate, trips only for a large positive offset (about 4 mm with no other errors), so a smaller or negative error that puts the dose more than 0.3 mm off target goes unseen.
+s2 | BLIND | The stage is assumed to stay put during the hold, because the controller's count does not register a hand shift and the travel limit misses negative shifts and positive ones under about 4 mm, far above the 0.3 mm that matters.
+s3 | BLIND | The position display compares the count with the very target that was worked out, so a wrong target agrees with itself, and the travel limit catches only a large positive error.
+s4 | BLIND | The display reports the controller's own count, which cannot see slip, and the travel limit misses negative slip and positive slip under about 4 mm.
+s5 | BLIND | The syringe weighing is a separate look at the dose, but nothing looks at where the needle actually delivered it, so a site error from lowering the needle would read as no effect.
+s6 | BLIND | The readout's gain is assumed, with no known-positive sample or other independent reference to show that a low or drifted gain flattened a real effect.

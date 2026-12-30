@@ -1,0 +1,6 @@
+s1 | BLIND | The oven's display subtracts the same offset that shifts the true temperature, so it shows 150 °C even when a large offset puts the oven far enough out to flatten the result.
+s2 | WATCHED | The separate thermometer reads the bath's true temperature without the sensor offset, and its 35–39 °C range flags any error large enough to lose the effect (more than 5 °C).
+s3 | BLIND | The balance display adds back its own offset and there is no test weight, so it shows 10 mg even when the true mass is low enough to read as no effect.
+s4 | WATCHED | Nothing checks the label, but `label_ok` never enters the result, so a wrong label cannot make a real effect read as no effect.
+s5 | WATCHED | A separate timer looks at the true duration, which does not drift, and would flag any run short enough to lose the effect.
+s6 | WATCHED | The reference standard checks the reader's true gain immediately after the result is read, within the same step, so a gain low enough to flatten the result would show, and later drift cannot alter a reading already taken.
