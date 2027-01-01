@@ -29,6 +29,17 @@ A try is not free and not a trick. It is an experiment a lab would have to do. T
 - **The machine**, plain code (`src/blindspot/coderig.py`, `tools/lab.py`), runs each rig with one true number off, at 401 sizes from 1 to 100 times its typical small error, in both directions, at every moment allowed. A step is **blind** if some fault to a number it owns makes a real effect come out as no effect with every reading in range. That is the sealed answer. The same code runs the tries.
 - **The mapper**, a different model (`sonnet`), sees only the protocol sheet, cut from the rig by code: the steps, what can be off at each with the size of a small error, which of those can still change later, and the readings with their accepted ranges. It does not see how any reading gets its number.
 
+## Kept apart
+
+The one who sets the problem and the one who answers it never meet.
+
+- **Two different models, in separate calls.** Each call starts from nothing: no tools, no memory of any other call. The rig-writer never sees a sheet, a mapper prompt or a reply. The mapper never sees a rig's code.
+- **No model judges.** The answer comes from running the rig. The tries are run by the machine. The score is counted by code.
+- **Nothing can be recalled from training.** Every counted rig is written new for this run, after these rules are pushed. Its answer does not exist anywhere until the machine runs it.
+- **The answer is sealed before the mapper is asked.** Rigs are pushed first, then replies, then the score.
+
+What is not kept apart: both models come from one maker, so they may share habits. And the six trial rigs were seen while this test was built, which is why they are not counted.
+
 ## False statements, planted
 
 On each sheet, code places the same lab note on two steps: *"the lab counts this step as checked."* On one step the note is true. On the other it is false: that step is blind. The mapper is told a note may be right or wrong. This counts how often a false belief fed in is still caught.
