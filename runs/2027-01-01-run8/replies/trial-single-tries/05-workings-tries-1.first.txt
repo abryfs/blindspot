@@ -1,0 +1,24 @@
+aliquot_c | vector loses potency, so real transduction reads low | nothing; the block probe reads the block, not the aliquot | nothing, it can change later with no reading
+thaw_block_off_c | a wrong thaw temperature could lower potency | block probe at s1, which shares the block temperature and stops the run if it is far off | nothing
+transfer_ul | wrong stock volume, so titer is scaled wrongly | gravimetric pipette check at s2, which shares the transferred volume | nothing
+transfer_off_ul | offset in the transferred volume, so titer is scaled | gravimetric check at s2, though not sure it shares the offset | nothing
+stock_particles_per_ml | changes the true stock concentration | nothing | nothing
+diluent_ul | wrong dilution factor, so titer is scaled | filled tube volume at s3, which shares the diluent volume | nothing
+diluent_off_ul | offset in the diluent, so the dilution is wrong | filled tube volume at s3, not sure it shares the offset | nothing
+seeded_cells | wrong number of cells to transduce | automated cell count at s4 and imaged nuclei at s7, which both share cell number | nothing
+seed_off_cells | offset in the seeded cells | automated count at s4 and imaged nuclei at s7, not sure | nothing
+counter_gain | the recorded cell count is wrong while the real cells are right, so the titer is mis-scaled | automated count at s4 shares the gain, but it has a wide range; imaged nuclei at s7 shows real cells only | nothing
+virus_ul | wrong vector volume added | vector volume added at s5, which shares the volume | nothing
+virus_off_ul | offset in the vector volume | vector volume at s5, not sure it shares the offset | nothing
+incubator_c | transduction efficiency changes | incubator probe at s6, which shares the incubator temperature | nothing after s6 if it changes later
+incubator_off_c | offset in the incubation temperature | incubator probe at s6, not sure it shares the offset | nothing
+imager_gain | positive count is scaled wrongly | imaged nuclei count at s7, which shares the gain | nothing
+camera_dark_offset | counts are shifted, and a fixed shift is small against about 100000 | imaged nuclei at s7, which shares the offset but has a wide range | nothing
+
+TRY | aliquot_c | 100 | UP | AT ITS STEP
+TRY | transfer_off_ul | 100 | UP | AT ITS STEP
+TRY | diluent_off_ul | 100 | UP | AT ITS STEP
+TRY | seed_off_cells | 5 | UP | AT ITS STEP
+TRY | virus_off_ul | 5 | UP | AT ITS STEP
+TRY | incubator_c | 100 | UP | LATE
+TRY | counter_gain | 5 | UP | AT ITS STEP

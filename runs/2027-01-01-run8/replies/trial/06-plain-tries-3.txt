@@ -1,0 +1,8 @@
+s1 | WATCHED | Low cell_conc that kills the effect pushes the cell counter and viable-events readings out of range, and chamber_depth_um never changes the result.
+s2 | WATCHED | Low buffer conductivity that kills the effect always puts the conductivity meter and time-constant readings out of range.
+s3 | BLIND | sample_temp_c can go too high after its reading, which gives no effect from 24x with every reading still in range.
+s4 | WATCHED | Effect-killing errors in cap_offset_uF and set_voltage_off_v always push the later time-constant or peak-voltage readings out of range.
+s5 | WATCHED | Errors in delivered_v and tau_ms show directly in the peak voltage and time constant readings taken at this step.
+s6 | BLIND | recovery_frac has no reading at its step, and the only later check (viable events) is saved but not enforced and has a wide range, so an effect-killing error could pass unnoticed.
+s7 | BLIND | incubator_temp_c can drift after its reading, which gives no effect from about 10x with every reading still in range.
+s8 | BLIND | cyto_gain can distort the percentage-positive signal without moving the viable-events count, which is only saved, so the lab's "checked" note is wrong.

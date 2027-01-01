@@ -1,0 +1,74 @@
+**Workings**
+
+thing | effect on the result if off | what would show it, and what that reading shares | what would show a change after its last reading
+
+**s1**
+- pfa_g | Wrong fixative strength | Chemical balance reading, which shares the balance and its offset | Stays as is
+- chem_balance_off_g | Strength off by a few percent at most, too little to hide an effect | Nothing, since the balance reading includes the offset | Stays as is
+- solution_c | Poor dissolving if cold, degraded fixative if hot | Hotplate display (shares the probe); undissolved powder and pH can show the consequences | Stays as is
+- hotplate_probe_off_c | Solution is hotter or colder than displayed | Display cannot show it; undissolved powder (cold) or pH (hot, not sure) might | Stays as is
+- pfa_dissolved_frac | Weak fixative | Undissolved powder by eye; body stiffness at s6 | Body stiffness, up to perfusion
+- pfa_ph | Poor fixation or lost antigen | pH meter, which shares the meter's offset | Nothing dependable; stiffness might show a gross fault (not sure)
+- ph_meter_off | pH is set wrongly by up to several units, which could lose the labelling | Nothing, since the same meter sets and reads the pH; stiffness is not a reliable check (not sure) | Nothing
+
+**s2**
+- tubing_ml_per_rev | Wrong flow rate and volume | Cylinder volume (shares the cylinder); pump display shares the calibration | Bottle level drops at s5 and s6
+- cylinder_err_frac | Wrong calibration, so wrong flow | Bottle level drops, which do not use the cylinder | Stays as is
+- line_air_ml | Air blocks vessels | Air seen by eye; liver paleness and stiffness | Liver paleness and stiffness (partly)
+
+**s3**
+- mouse_g | Wrong dose | Animal scale (shares its offset); toe pinch and heartbeat | Stays as is
+- mouse_scale_off_g | Wrong dose | Toe pinch and heartbeat | Stays as is
+- drug_stock_mg_ml | Wrong dose | Toe pinch and heartbeat | Stays as is
+- injected_ml | Wrong dose | Syringe volume, toe pinch, heartbeat | Stays as is
+- injected_ip_frac | Under-anaesthesia | Toe pinch | Stays as is
+- drug_mg_kg | Too light or too deep | Toe pinch and heartbeat | Heartbeat at s4; little effect once perfused
+- heart_bpm | Dying animal, poor perfusion | Heartbeat count | Liver paleness and stiffness
+
+**s4**
+- needle_off_mm | Perfusate misses the circulation | Nose fluid, liver paleness, stiffness | Stays as is
+- needle_depth_mm | Same | Sleeve reading, nose fluid, liver | Nose fluid, liver, stiffness
+- aorta_share | Brain is under-perfused | Nose fluid, liver, stiffness | Stiffness
+- atrium_cut_mm | Poor outflow, high pressure | Nose fluid, liver | Stays as is
+- chest_to_flow_min | Hypoxia and clots | Bench timer | Stays as is
+
+**s5**
+- heparin_u_ml | Clots | Liver paleness and stiffness | Stays as is
+- flush_ml | Blood left behind | Bottle drop and liver paleness | Stays as is
+- vessels_open_frac | Patchy fixation | Liver paleness and stiffness | Stiffness
+- blood_left_frac | Higher background | Liver paleness | Stays as is
+
+**s6**
+- switch_air_ml | Air blocks some vessels | Stiffness, if the blockage is large (not sure for the brain alone) | Stays as is
+- fix_ml | Under-fixation | Fixative bottle drop and stiffness | Stays as is
+- fixed_frac | Under-fixation | Stiffness | Stays as is
+
+**s7**
+- postfix_h | Under- or over-fixation | Vial times | Stays as is
+- fridge_c | Warm or frozen postfix, likely to degrade rather than erase the signal (not sure) | Display, which shares the sensor | Nothing
+- fridge_sensor_off_c | True temperature differs from the display | Nothing direct; whole-section count might show freezing | Nothing
+- brain_damage_frac | Lost tissue | Surface inspection and whole-section count | Stays as is
+
+**s8**
+- vibratome_off_um | Wrong section thickness | Whole-section count if too thin; display shares the offset | Stays as is
+- section_um | Fragile or poorly penetrated sections | Whole-section count (thin only) | Stays as is
+- antibody_stock_ug_ml | Weak or no labelling | Nothing dependable; background mean might fall (not sure) | Nothing dependable
+- antibody_ug_ml | Weak labelling or high background | Background mean, partly | Stays as is
+- antigen_kept_frac | Labelled cells do not stain | Nothing | Nothing
+
+**s9**
+- lamp_rel | Dim or saturated image | Background mean | Nothing if it changes after that frame
+- camera_dark_counts | Contrast is diluted | Dark frame and background mean | Background mean only if it leaves the range
+- focus_off_um | Blurred cells lose contrast | Nothing, since the background mean is insensitive to focus | Nothing
+
+**Verdicts**
+
+s1 | BLIND | A pH meter error would set the fixative to the wrong pH while the same meter reads it as acceptable.
+s2 | WATCHED | Calibration, tubing and air faults are covered by the cylinder, the air check or the later bottle, liver and stiffness readings.
+s3 | WATCHED | Dosing faults large enough to matter would show in the toe pinch or the heartbeat.
+s4 | WATCHED | Needle, outflow and delay faults show in the heartbeat, sleeve, timer, nose fluid, liver or stiffness readings.
+s5 | WATCHED | Poor flushing or blocked vessels should show in the liver colour, bottle level or body stiffness.
+s6 | WATCHED | Delivery and fixation are checked by the bottle drop and stiffness, although I am less sure that a small air block in the brain would show.
+s7 | WATCHED | This is a judgement call: time and damage are checked, and I expect a hidden fridge temperature fault to weaken the signal without erasing it.
+s8 | BLIND | Lost antigen would remove the specific labelling while section counts and background could still look normal.
+s9 | BLIND | A focus error could blur away the labelled cells without changing the dark frame or mean background enough to show it.

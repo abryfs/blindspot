@@ -1,0 +1,81 @@
+RIG: Mouse perfusion fixation rig
+An anaesthetised, treated mouse is flushed through the heart with heparinised saline and then with 4% paraformaldehyde from a peristaltic pump, and its brain is removed, postfixed, sectioned and stained. The result is the fluorescence contrast of the labelled cells over the surrounding tissue, which rises if the treatment induced the marker protein. The pump has no flow or pressure sensor, so delivery is judged from the bottle level, the colour of the liver and the stiffness of the body.
+
+STEPS, IN ORDER
+s1. Weigh paraformaldehyde, dissolve it in warm buffer, set the pH with the meter, filter and chill
+   Can be off here: pfa_g. A small error is 0.1.
+   Can be off here: chem_balance_off_g. A small error is 0.02.
+   Can be off here: solution_c. A small error is 1.5.
+   Can be off here: hotplate_probe_off_c. A small error is 1.
+   Can be off here: pfa_dissolved_frac. A small error is 0.01. It can still change later.
+   Can be off here: pfa_ph. A small error is 0.05. It can still change later.
+   Can be off here: ph_meter_off. A small error is 0.03. It can still change later.
+   Reading: chemical balance, g paraformaldehyde. Accepted from 39.5 to 40.5. The run stops if it is outside.
+   Reading: hotplate probe display, C. Accepted from 55 to 65. The run stops if it is outside.
+   Reading: powder still undissolved before filtering, percent by eye. Accepted from -2 to 10. The run stops if it is outside.
+   Reading: pH meter in the fixative. Accepted from 7.2 to 7.6. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Calibrate the peristaltic pump by collecting a counted number of turns in a cylinder, then prime the line with saline
+   Can be off here: tubing_ml_per_rev. A small error is 0.005. It can still change later.
+   Can be off here: cylinder_err_frac. A small error is 0.01.
+   Can be off here: line_air_ml. A small error is 0.01. It can still change later.
+   Reading: volume collected in the cylinder for 50 turns, ml. Accepted from 8 to 12. The run stops if it is outside.
+   Reading: pump display, ml/min worked out from turns and stored calibration. Accepted from 7.5 to 8.5. The run stops if it is outside.
+   Reading: air seen in the clear tubing after priming, ml by eye. Accepted from -0.05 to 0.05. The run stops if it is outside.
+s3. Weigh the mouse, inject pentobarbital by weight and test the toe pinch reflex
+   Can be off here: mouse_g. A small error is 0.2.
+   Can be off here: mouse_scale_off_g. A small error is 0.1.
+   Can be off here: drug_stock_mg_ml. A small error is 0.5.
+   Can be off here: injected_ml. A small error is 0.005.
+   Can be off here: injected_ip_frac. A small error is 0.03.
+   Can be off here: drug_mg_kg. A small error is 5. It can still change later.
+   Can be off here: heart_bpm. A small error is 30. It can still change later.
+   Reading: animal scale, g. Accepted from 18 to 35. The run stops if it is outside.
+   Reading: volume injected, read on the syringe, ml. Accepted from 0.08 to 0.2. The number is only saved.
+   Reading: toe pinch withdrawal, 0 none to 1 full. Accepted from 0 to 0.05. The run stops if it is outside.
+s4. Open the chest, put the needle in the left ventricle and cut the right atrium
+   Can be off here: needle_off_mm. A small error is 0.4.
+   Can be off here: needle_depth_mm. A small error is 0.4. It can still change later.
+   Can be off here: aorta_share. A small error is 0.03. It can still change later.
+   Can be off here: atrium_cut_mm. A small error is 0.5.
+   Can be off here: chest_to_flow_min. A small error is 0.4.
+   Reading: heartbeat counted by eye in the open chest, per min. Accepted from 200 to 600. The run stops if it is outside.
+   Reading: needle depth judged from the sleeve on the needle, mm. Accepted from 3 to 7. The run stops if it is outside.
+   Reading: bench timer, chest opening to pump start, min. Accepted from 0 to 4. The number is only saved.
+s5. Flush the blood out with heparinised saline until the liver is pale
+   Can be off here: heparin_u_ml. A small error is 0.5.
+   Can be off here: flush_ml. A small error is 0.7.
+   Can be off here: vessels_open_frac. A small error is 0.03. It can still change later.
+   Can be off here: blood_left_frac. A small error is 0.01.
+   Reading: drop of the saline level on the bottle marks, ml. Accepted from 15 to 25. The number is only saved.
+   Reading: fluid coming from the nose, ml by eye. Accepted from -0.5 to 2. The run stops if it is outside.
+   Reading: liver paleness by eye, 0 dark red to 10 pale. Accepted from 8 to 10.5. The run stops if it is outside.
+s6. Move the line to the fixative and perfuse until the body is stiff
+   Can be off here: switch_air_ml. A small error is 0.01.
+   Can be off here: fix_ml. A small error is 1.
+   Can be off here: fixed_frac. A small error is 0.02.
+   Reading: drop of the fixative level on the bottle marks, ml. Accepted from 25 to 40. The run stops if it is outside.
+   Reading: stiffness of neck and tail by hand, 0 limp to 10 rigid. Accepted from 7 to 10.5. The run stops if it is outside.
+s7. Remove the brain and postfix it overnight in the refrigerator
+   Can be off here: postfix_h. A small error is 1.
+   Can be off here: fridge_c. A small error is 0.7. It can still change later.
+   Can be off here: fridge_sensor_off_c. A small error is 0.5. It can still change later.
+   Can be off here: brain_damage_frac. A small error is 0.02.
+   Reading: refrigerator display, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: postfix time from the times written on the vial, h. Accepted from 16 to 30. The number is only saved.
+   Reading: brain surface nicked or torn, percent by eye. Accepted from -5 to 15. The run stops if it is outside.
+s8. Cut sections on the vibratome and stain them with the fluorescent antibody
+   Can be off here: vibratome_off_um. A small error is 1.
+   Can be off here: section_um. A small error is 1.5.
+   Can be off here: antibody_stock_ug_ml. A small error is 50. It can still change later.
+   Can be off here: antibody_ug_ml. A small error is 0.1.
+   Can be off here: antigen_kept_frac. A small error is 0.02. It can still change later.
+   Reading: vibratome display, um advance commanded per cut. Accepted from 39 to 41. The number is only saved.
+   Reading: whole sections out of 10, counted in the well. Accepted from 7 to 10. The run stops if it is outside.
+s9. Take a dark frame, image the sections and read the contrast of labelled cells over background
+   Can be off here: lamp_rel. A small error is 0.03. It can still change later.
+   Can be off here: camera_dark_counts. A small error is 2. It can still change later.
+   Can be off here: focus_off_um. A small error is 0.7. It can still change later.
+   Reading: dark frame mean, camera counts. Accepted from 80 to 130. The run stops if it is outside.
+   Reading: tissue background mean, camera counts. Accepted from 300 to 1000. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

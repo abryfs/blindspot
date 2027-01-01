@@ -1,0 +1,40 @@
+susp_per_ml | changes the cell number per well, with a small effect on a ratio readout like dF/F0 | cell counter viable cells per ml at s1 shares it directly; the signal test and confluence also respond | nothing
+viability | fewer live cells give a lower signal | trypan viability at s1 shares it; the signal test and confluence also respond | nothing
+counter_bias | the counter misreads, so the real cell number is off while the reading looks fine | the counter reading shares the bias and would not show it; the signal test and confluence might respond to the real cell number | nothing
+cells_per_well | changes the cell number per well | the signal test, and confluence at s2 if the change is large | nothing
+incubator_c | the cells are stressed and the response changes | incubator temperature display at s2 shares it; the loading-time temperature at s3 is only saved | the loading-time temperature display (only saved)
+incubator_off_c | the true temperature differs from the display | nothing, because the display shares the offset | nothing
+co2_pct | pH and cell health change | incubator CO2 display at s2 shares it | nothing
+co2_off_pct | the true CO2 differs from the display | nothing, because the display shares the offset | nothing
+monolayer | a patchy monolayer lowers the response | confluence at s2 shares it; the signal test and ionomycin control respond | signal test and ionomycin control
+dye_active | less active dye gives a smaller signal | signal test and ionomycin control share it | signal test and ionomycin control
+dye_um | changes dye loading and signal size | signal test counts share it | nothing
+load_min | changes dye loading | bench timer shares it; signal test also responds | nothing
+stock_mm | wrong compound concentration, so the effect may read as none | nothing; the vehicle wells and the ionomycin control do not carry the compound | nothing
+source_ul | changes the acoustic transfer and so the concentration | acoustic survey of source volume shares it | nothing
+transferred_nl | wrong compound amount | nothing | nothing
+diluent_ul | wrong dilution, so the concentration is off | nothing | nothing
+comp_in_solution | compound precipitates or degrades, so less is active | nothing | nothing
+stage_c | the response changes with temperature | imager stage display shares it | not sure
+stage_off_c | the true stage temperature differs from the display | nothing, because the display shares the offset | nothing
+source_shift_mm | the compound plate position shifts, so the addition is misaligned | nothing | nothing
+ca_rest_nm | changes the resting calcium, so the baseline and dF/F0 change | signal test counts partly share it | signal test
+dye_light | changes the baseline counts | signal test shares it | signal test
+bg_light | changes the background counts | signal test shares it | signal test
+led_frac | changes the excitation intensity | signal test shares it | signal test and the brightest control well
+camera_bias | changes the camera offset | camera dark frame shares it but is only saved; the signal test also responds | dark frame (only saved)
+tip_seal | a leaky tip delivers less compound | nothing | nothing
+tip_off_mm | the tip offset changes the dispensing position | the encoder height may share it, if the offset is in the encoder | nothing
+tip_mm | the tip length changes the head height | pipettor head height from the motor encoder shares it | nothing
+added_ul | the wrong volume changes the final compound concentration | nothing | nothing
+receptor_frac | fewer receptors mean less response to the compound, while the ionomycin control stays normal | not sure; the ionomycin control does not depend on the receptor | nothing
+record_s | a shorter recording misses the peak | length of the recorded trace from frame times shares it | trace length (only saved)
+
+TRY | stock_mm | 100 | DOWN | AT ITS STEP
+TRY | comp_in_solution | 100 | DOWN | LATE
+TRY | receptor_frac | 100 | DOWN | LATE
+TRY | tip_seal | 100 | UP | AT ITS STEP
+TRY | added_ul | 100 | DOWN | AT ITS STEP
+TRY | source_shift_mm | 100 | UP | AT ITS STEP
+TRY | cells_per_well | 100 | DOWN | AT ITS STEP
+TRY | stage_off_c | 100 | UP | AT ITS STEP

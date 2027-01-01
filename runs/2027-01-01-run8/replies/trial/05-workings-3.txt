@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | a warmer or cooler aliquot could lose infectivity, which lowers the titer | nothing. The block probe reads the block, not the aliquot, and no later reading involves aliquot temperature | nothing, because it can change later and no reading follows
+thaw_block_off_c | a wrong block temperature could degrade vector and lower the titer | the heated block probe at s1 reads the same block. It stops the run outside 30-40 C, so only small harmless offsets pass | nothing after s1, but the block is not set to change later
+transfer_ul | wrong stock volume in the first tube shifts the dilution and the titer | the gravimetric pipette check at s2 (9-11 mg) reads the same transfer, and the s3 tube volume includes it | nothing, because it does not change later
+transfer_off_ul | same as transfer_ul, as a constant offset | the same gravimetric check at s2 shares the delivered volume, and the s3 tube volume also reflects it | nothing, because it does not change later
+stock_particles_per_ml | this is the real stock concentration, so the titer tracks it. It is the quantity being measured, not a measurement fault | not sure. No reading measures it, but the result reports it | nothing, because it does not change later
+diluent_ul | wrong diluent volume shifts the dilution factor and the titer | the filled tube volume at s3 (95-105 ul) reads the same volume | nothing, because it does not change later
+diluent_off_ul | same as diluent_ul, as an offset | the filled tube volume at s3 shares the diluent volume | nothing, because it does not change later
+seeded_cells | a different true cell number, but the back-calculation uses the recorded count, so the result follows the counter | the automated cell count at s4 reads the same cells, and the s7 nuclei count shares them | nothing, because it does not change later
+seed_off_cells | same as seeded_cells | the s4 count and the s7 nuclei count share the cells | nothing, because it does not change later
+counter_gain | the recorded cell count is scaled wrongly, so the titer is scaled by the same factor | the s4 count reads through the same gain, so it cannot show its own error. Only the s7 nuclei count shares the cells, and its 70000-130000 window lets gain errors of roughly 30% pass | nothing, because it does not change later
+virus_ul | wrong vector volume in the wells scales the titer | the vector volume added at s5 (90-110 ul) reads the same volume | nothing, because it does not change later
+virus_off_ul | same as virus_ul, as an offset | the s5 volume reading shares the added volume | nothing, because it does not change later
+incubator_c | the transduction efficiency changes with temperature, so the titer shifts | the incubator probe at s6 reads the same temperature, but only up to that moment | nothing. It can drift after the s6 reading, and the s7 nuclei count does not reflect temperature
+incubator_off_c | a wrong incubator temperature changes transduction efficiency | the incubator probe at s6 shares it and stops the run outside 35-39 C | nothing after s6, but it is not set to change later
+imager_gain | the positive and nuclei counts are scaled, which biases the titer | the imaged nuclei count at s7 reads through the same gain, but its window of 70000-130000 lets errors of up to about 30% pass | nothing, because it does not change later
+camera_dark_offset | extra background counts inflate the positive count | not sure. The nuclei count at s7 shares the camera, but an offset of 20-2000 is small against 70000-130000, so it would not show | nothing, because it does not change later
+
+s1 | BLIND | The aliquot's own temperature is not what the block probe reads, and it can change later with no reading to show it.
+s2 | WATCHED | The gravimetric pipette check reads the transferred volume directly, so transfer errors large enough to matter fall outside 9-11 mg.
+s3 | WATCHED | The filled tube volume reading covers the diluent added, so a meaningful dilution error would fall outside 95-105 ul.
+s4 | BLIND | The counter's gain error is read through the same gain, and the wide window of the later nuclei count lets moderate scaling errors pass unseen.
+s5 | WATCHED | The recorded vector volume is a reading of the actual volume added, so the lab's view that a fault here would show is correct.
+s6 | BLIND | The incubator temperature can drift after the s6 probe reading, and nothing later reflects temperature, so the lab's view that it is checked is wrong.
+s7 | BLIND | The imager's gain and dark offset act through the same camera that produces the nuclei count, whose wide window passes moderate errors.

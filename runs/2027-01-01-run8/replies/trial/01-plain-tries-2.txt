@@ -1,0 +1,8 @@
+s1 | WATCHED | Homing and arm-frame offsets only move the arm, which cannot erase the growth difference, and the encoder travel reading would catch a gross homing error.
+s2 | BLIND | A probe offset makes the true temperature wrong while the display, which reads from that same probe, still shows 37 C, so growth can stop in both sets of wells with every reading in range.
+s3 | BLIND | Low dose, stock concentration or compound pipette gain each give no effect from about 15 times their small error up to 100 times, with every reading still in range.
+s4 | WATCHED | Grip, shelf and plate-holding faults do not change growth, and the jaw width and servo following error readings would catch them.
+s5 | WATCHED | Low doublings or low shaker coupling give no effect only when the untreated control OD falls out of range, and the time and incubated-hours faults still show the effect.
+s6 | WATCHED | Stray light has no effect at any size, and lamp and dark count errors shift both sets of wells alike and are caught by the reference count readings.
+s7 | WATCHED | Nest and seat offsets only affect positioning, which the jaw width and following error readings would catch, and they do not erase the effect.
+s8 | BLIND | A clipped beam at high error sizes gives no effect with the blank and control readings still in range, so nothing stops the run.

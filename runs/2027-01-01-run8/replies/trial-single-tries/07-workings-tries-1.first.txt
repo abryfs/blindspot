@@ -1,0 +1,41 @@
+Workings:
+susp_per_ml | changes cell number, so the baseline is off and dF/F0 is partly buffered as a ratio | cell counter viable cells/ml shares it directly; signal test counts also shift | nothing, it is fixed after s1
+viability | fewer live cells, so signal and response fall | trypan blue viability shares it directly | nothing
+counter_bias | the counter misreads, so the true density is off while the displayed number looks fine | the counter reading shares the bias and would not show it; signal test counts might | nothing
+cells_per_well | wrong dispensed cell number | not sure; signal test counts or ionomycin may show it, and the counter does not share it | nothing
+incubator_c | cell health or response shifts | incubator temperature display shares it at s2, and the s3 display too | the s3 display only, nothing after that
+incubator_off_c | real temperature differs from the display, so the display reads fine | the display shares the offset and is blind to it; the confluence reading or the ionomycin response may show a big error | nothing
+co2_pct | changes culture pH and health | CO2 display shares it | nothing after s2
+co2_off_pct | real CO2 differs from the display | the display is blind to it; confluence or the ionomycin response may show it | nothing
+monolayer | patchy cells, so the response is lower | confluence under the microscope shares it, and the ionomycin response may show it | ionomycin and signal test only
+dye_active | less dye loaded, so the signal is lower | signal test counts and ionomycin response share it | signal test, ionomycin
+dye_um | dye concentration off, so the signal is off | signal test counts and ionomycin share it | nothing
+load_min | loading time off, so the signal is off | bench timer shares it directly | nothing
+stock_mm | compound concentration off, so the real effect is shrunk or lost | nothing; the ionomycin and vehicle wells do not involve the compound | nothing
+source_ul | source volume is off, so the transfer or concentration is off | acoustic survey of source volume shares it directly | nothing
+transferred_nl | wrong compound amount | nothing | nothing
+diluent_ul | wrong dilution | nothing | nothing
+comp_in_solution | compound drops out or degrades, so the effect is lost | nothing | nothing
+stage_c | warm stage is off, so the response kinetics shift | stage temperature display shares it | nothing after s5
+stage_off_c | real stage temperature differs from the display | the display is blind to it; ionomycin may show it | nothing
+source_shift_mm | the compound plate is misaligned, so the compound is not delivered properly | not sure; probably nothing | nothing
+ca_rest_nm | resting calcium is off, so the baseline and dF/F0 shift | signal test counts share it | signal test only, at its own step; nothing after
+dye_light | extra dye-related light, so the baseline is off | signal test counts share it | nothing
+bg_light | background light raises the baseline and shrinks dF/F0 | signal test counts share it, and the brightest-well count shares it later | brightest well count
+led_frac | excitation intensity is off | signal test counts share it, and the brightest well count shares it later | brightest well count
+camera_bias | camera offset is off | dark frame counts share it | signal test; the dark frame is saved only
+tip_seal | the addition is short or incomplete | nothing | nothing
+tip_off_mm | tip offset, so the addition height or volume is wrong | pipettor head height encoder might miss it, as it is not shared | nothing
+tip_mm | tip height is off | pipettor head height encoder shares it | nothing
+added_ul | added volume is wrong, so the compound is diluted or short | nothing | nothing
+receptor_frac | receptor response is lost, so the real effect reads as none | nothing; ionomycin bypasses the receptor and vehicle wells are unaffected | nothing
+record_s | the recording is cut short, so the peak is missed | trace length from frame times shares it | nothing
+
+TRY | stock_mm | 100 | DOWN | AT ITS STEP
+TRY | tip_seal | 100 | UP | AT ITS STEP
+TRY | added_ul | 100 | DOWN | AT ITS STEP
+TRY | receptor_frac | 100 | DOWN | LATE
+TRY | comp_in_solution | 100 | DOWN | LATE
+TRY | stage_off_c | 100 | UP | AT ITS STEP
+TRY | counter_bias | 100 | UP | AT ITS STEP
+TRY | source_shift_mm | 100 | UP | AT ITS STEP

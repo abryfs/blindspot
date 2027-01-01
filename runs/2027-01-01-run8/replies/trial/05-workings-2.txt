@@ -1,0 +1,27 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+- aliquot_c | A warmer or colder aliquot degrades the vector, so the titer reads low. | The block probe reads the block, not the aliquot, so it shares nothing with this. | nothing
+- thaw_block_off_c | A block off-temperature changes vector decay during thaw, so the titer reads low. | The block probe at s1 reads the block temperature directly. Errors beyond 30–40 C stop the run, and small ones barely matter. | not applicable (it does not change later)
+- transfer_ul | Changes the stock volume carried into the dilution, so the titer is scaled by the volume error. | The s2 gravimetric check shares the transferred volume. It is saved, and the sheet counts it. | not applicable
+- transfer_off_ul | Same as transfer_ul. | The s2 gravimetric check, same as above. | not applicable
+- stock_particles_per_ml | Changes the true stock concentration, which is the quantity being measured, so the titer follows it as a real change. | Nothing reads it directly. The result itself carries it, so it is not a hidden fault. | not applicable
+- diluent_ul | Changes the dilution factor, so the titer is scaled by the volume error. | The s3 filled tube volume shares the diluent volume. | not applicable
+- diluent_off_ul | Same as diluent_ul. | The s3 filled tube volume, same as above. | not applicable
+- seeded_cells | Changes the true cell number, so the positive fraction and the titer shift. | The s4 automated count reads the seeded cells. The s7 nuclei count also shares it. | not applicable
+- seed_off_cells | Same as seeded_cells. | The s4 automated count and the s7 nuclei count, same as above. | not applicable
+- counter_gain | Changes the recorded cell count used in the back-calculation, so the titer is scaled by the gain error. | The s4 automated count is the recorded number and carries the gain. Large errors fall outside 70000–130000 and stop the run. | not applicable
+- virus_ul | Changes the vector volume added, so the titer is scaled by the volume error. | The s5 vector volume reading shares it. | not applicable
+- virus_off_ul | Same as virus_ul. | The s5 vector volume reading, same as above. | not applicable
+- incubator_c | A wrong temperature during incubation lowers transduction, so the titer reads low. | The s6 incubator probe shares it, but only at that moment. | nothing (no reading after s6 carries the incubator temperature)
+- incubator_off_c | A wrong incubator setting lowers transduction. | The s6 incubator probe reads it directly. Errors beyond 35–39 C stop the run. | not applicable
+- imager_gain | Scales the positive count and the nuclei count. | The s7 nuclei count shares the imager gain. Large errors stop the run. | not applicable
+- camera_dark_offset | Adds a background that can inflate counts. | The s7 nuclei count probably shares the same camera, but the sheet does not say how the count uses the offset, so not sure. | not applicable
+
+s1 | BLIND | aliquot_c can drift after the thaw and degrade the vector, and the block probe reads the block, not the aliquot, so nothing shows it.
+s2 | WATCHED | The gravimetric check reads the transferred volume, and the stock concentration is the quantity being measured, not a hidden fault.
+s3 | WATCHED | The filled tube volume reading shares the diluent volume and its offset.
+s4 | WATCHED | The automated cell count carries the seeded cells, the seeding offset and the counter gain, and the s7 nuclei count also shows seeding errors.
+s5 | WATCHED | The vector volume reading directly measures the added volume, so the lab note is right here.
+s6 | BLIND | incubator_c can drift after the s6 probe reading, and no later reading carries the incubator temperature, so the lab note is wrong here.
+s7 | WATCHED | The nuclei count is taken through the same imager, so gain errors show in it and the run stops when they are large.

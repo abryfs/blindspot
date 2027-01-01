@@ -1,0 +1,8 @@
+s1 | WATCHED | Homing and arm-frame offsets only move the arm, and any misplacement would show in the jaw-width and servo-following-error readings, so they cannot hide a lost effect.
+s2 | WATCHED | A wrong probe offset or incubator temperature that kills the effect pushes the untreated control OD out of range, which stops the run.
+s3 | BLIND | A dose that is too low removes the effect from about 15.5 times its small error with every reading still in range.
+s4 | BLIND | If liquid_left goes too low after the readings at this step, the effect is lost from about 24.5 times its small error with every reading still in range.
+s5 | WATCHED | Every fault here that removes the effect (shaker coupling, doublings, incubation time) pushes the untreated control OD out of range and stops the run.
+s6 | BLIND | If lamp_counts drifts too low after the self-check, the effect is lost from about 50 times its small error with every reading still in range, despite the lab's belief that it is checked.
+s7 | WATCHED | Nest shift and seating offsets would show in the jaw-width and servo-following-error readings and have no route to erasing the effect unnoticed.
+s8 | BLIND | A clipped beam that is too high removes the effect from about 30.5 times its small error with every reading still in range.

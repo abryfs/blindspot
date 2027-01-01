@@ -1,0 +1,36 @@
+RIG: Cell electroporator
+Cultured cells are resuspended in a conductive buffer, loaded into a gapped cuvette, and given a capacitive-discharge high-voltage pulse to permeabilize their membranes and load a plasmid. After recovery the transfected fraction is read on a flow cytometer as a percentage-positive signal.
+
+STEPS, IN ORDER
+s1. Count cells and resuspend to the target concentration
+   Can be off here: cell_conc. A small error is 0.2.
+   Can be off here: chamber_depth_um. A small error is 2.
+   Reading: cell counter concentration, million/mL. Accepted from 3 to 8. The run stops if it is outside.
+s2. Prepare the electroporation buffer to the target conductivity
+   Can be off here: buffer_cond_mS. A small error is 0.5.
+   Reading: conductivity meter, mS/cm. Accepted from 12 to 18. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Chill the sample on ice and load it into the cuvette
+   Can be off here: sample_temp_c. A small error is 1. It can still change later.
+   Can be off here: cuvette_gap_cm. A small error is 0.002.
+   Reading: ice-bath thermometer, C. Accepted from 0 to 10. The run stops if it is outside.
+   Reading: caliper cuvette gap, cm. Accepted from 0.18 to 0.22. The number is only saved.
+s4. Set the pulse generator voltage and capacitance
+   Can be off here: cap_offset_uF. A small error is 10.
+   Can be off here: set_voltage_off_v. A small error is 5.
+   No reading is taken at this step.
+s5. Deliver the pulse and record peak voltage and time constant
+   Can be off here: delivered_v. A small error is 5.
+   Can be off here: tau_ms. A small error is 0.5.
+   Reading: pulse generator peak voltage, V. Accepted from 270 to 330. The run stops if it is outside.
+   Reading: pulse generator time constant, ms. Accepted from 5 to 40. The run stops if it is outside.
+s6. Transfer the pulsed cells into recovery medium
+   Can be off here: recovery_frac. A small error is 0.02.
+   No reading is taken at this step.
+s7. Incubate the plate at 37 C
+   Can be off here: incubator_temp_c. A small error is 0.3. It can still change later.
+   Reading: incubator display, C. Accepted from 36 to 38. The run stops if it is outside.
+s8. Read the transfected fraction on the flow cytometer
+   Can be off here: cyto_gain. A small error is 0.03.
+   Reading: flow cytometer viable events, million/mL. Accepted from 1 to 20. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

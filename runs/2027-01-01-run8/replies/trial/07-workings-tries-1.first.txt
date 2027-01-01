@@ -1,0 +1,40 @@
+susp_per_ml | Wrong seeding density. Too few cells weakens or loses the signal; too many overcrowds the wells. | Cell counter viable cells/ml (s1) reads it, sharing the counter and sample. Confluence (s2) and signal test (s6) also respond. | Fixed after s1.
+viability | Fewer live, responsive cells, so a smaller response. | Trypan blue viability (s1), sharing the counter. Confluence (s2) and ionomycin (s8) are independent checks. | Fixed after s1.
+counter_bias | The count is wrong, so the seeded density is wrong in the opposite direction. | The counter reading shares the bias and would not show it. Confluence (s2) and signal test (s6) would show large errors. | Fixed after s1.
+cells_per_well | Too few or too many cells dispensed, which changes the signal. | No s1 reading, since the count precedes dispensing. Confluence (s2), signal test (s6) and ionomycin (s8). | Fixed after s1.
+incubator_c | Cells are stressed or grow differently. | Temperature display (s2, and saved at s3) if the display is an independent sensor (not sure). Confluence. | A change after s3 would show only through the cells, e.g. ionomycin (not sure).
+incubator_off_c | True temperature differs from the displayed one, stressing the cells. | The display shares the offset and shows nothing. Confluence and ionomycin show severe damage only. | Fixed.
+co2_pct | pH shifts and affects cell health. | CO2 display (s2) and confluence. | Nothing after s2, except possibly ionomycin (not sure).
+co2_off_pct | True CO2 differs from the displayed one. | The display shares the offset. Confluence shows severe cases. | Fixed.
+monolayer | Cells lift or are patchy, weakening the signal. | Confluence (s2), signal test (s6), ionomycin (s8). | Signal test and ionomycin, for large losses.
+dye_active | Less active dye, so lower fluorescence and a worse signal-to-background ratio. | Signal test (s6) and ionomycin (s8), which share the dye. | Ionomycin, if the loss is large.
+dye_um | Under- or over-loading, which changes brightness or buffers calcium. | Signal test, ionomycin, brightest well. | Fixed.
+load_min | Under- or over-loading. | Bench timer (s3) if it times the actual interval (not sure). Signal test. | Fixed.
+stock_mm | Wrong compound concentration. Too low could lose the effect. | Nothing; ionomycin does not use this stock. | Fixed.
+source_ul | Wrong source volume, which may affect acoustic transfer. | Acoustic survey (s4), which measures it directly. | Fixed.
+transferred_nl | Wrong compound dose, possibly none. | Nothing; the source survey does not measure the transferred volume (not sure whether it is taken before or after transfer). | Fixed.
+diluent_ul | Wrong compound dilution. | Nothing. | Fixed.
+comp_in_solution | Compound precipitates or is lost, so the response is weak or absent. | Nothing. | Nothing.
+stage_c | Wrong assay temperature alters the response. | Stage display (s5), possibly sharing the sensor. Ionomycin. | Ionomycin, probably weakly (not sure).
+stage_off_c | True temperature differs from the displayed one. | The display shares the offset. Ionomycin only for severe cases (not sure). | Fixed.
+source_shift_mm | Compound plate is misplaced, so tips may miss liquid or crash. | Nothing at s5. Ionomycin if its wells are affected too. | Fixed.
+ca_rest_nm | High resting calcium raises baseline and shrinks dF/F0. | Signal test, ionomycin. | Ionomycin window and vehicle wells (not sure).
+dye_light | Dye brightness changes relative to background. | Signal test, brightest well, ionomycin. | Ionomycin and brightest well, for large changes.
+bg_light | Extra background raises F0 and compresses dF/F0. | Signal test, ionomycin. Dark frame only if the light is present with the LED off (not sure). | Ionomycin.
+led_frac | Excitation power changes the counts; dF/F0 is largely unaffected unless signal is very low or saturated. | Signal test, brightest well. | Brightest well and ionomycin.
+camera_bias | A count offset changes F0 and dF/F0. | Dark frame (s6), which measures the offset and is only saved. | Ionomycin and brightest well, for large changes.
+tip_seal | Leaking tips deliver less compound. | Nothing from the encoder. Ionomycin if the leak affects its tips and is large. | Fixed.
+tip_off_mm | True tip height differs from the encoder value, so delivery is poor or cells are disturbed. | The encoder shares the offset. Ionomycin, vehicle wells. | Fixed.
+tip_mm | Wrong tip height, affecting delivery, mixing or the monolayer. | Encoder height (s7). Ionomycin. | Fixed.
+added_ul | Wrong volume added, so wrong dose. | Nothing from the encoder. Ionomycin for gross failure. | Fixed.
+receptor_frac | Fewer functional receptors, so a weak or absent compound response. | Nothing; ionomycin bypasses the receptor. | Nothing.
+record_s | A short recording may miss the peak. | Trace length from frame times (s8), saved only; it measures the duration directly. | Same reading.
+
+TRY | cells_per_well
+TRY | incubator_off_c
+TRY | dye_active
+TRY | stage_off_c
+TRY | source_shift_mm
+TRY | ca_rest_nm
+TRY | tip_mm
+TRY | added_ul

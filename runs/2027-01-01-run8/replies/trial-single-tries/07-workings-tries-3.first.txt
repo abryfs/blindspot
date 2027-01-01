@@ -1,0 +1,42 @@
+**Workings**
+
+susp_per_ml | A wrong true density is counted and diluted out, so it has little effect unless the count is far off | s1 counter density, which measures this suspension itself; s2 confluence (independent, by eye) | nothing needed, since it is fixed once dispensed
+viability | Fewer living, responsive cells, so a weaker response | s1 trypan viability, from the same counter; s2 confluence and s8 ionomycin, both independent | nothing needed (fixed)
+counter_bias | Wrong number of cells dispensed | not the s1 density, which shares the bias; s2 confluence and s6 signal test are independent | nothing needed (fixed)
+cells_per_well | Too few cells gives a weak signal; too many may blunt the response | s2 confluence (saturates at 100, so may miss an excess); s6 signal test; s8 brightest well | nothing needed (fixed)
+incubator_c | Stressed cells and altered dye loading | s2 display and s3 saved display, probably from the incubator's own sensor; s2 confluence | s3 display during loading; after that the plate is out of the incubator
+incubator_off_c | True temperature differs while the display looks normal | not the display, which shares the offset; s2 confluence and s8 ionomycin only if the damage is severe | nothing needed (fixed)
+co2_pct | pH stress on the cells | s2 CO2 display, probably from the incubator's own sensor; s2 confluence | not sure; s8 ionomycin if severe
+co2_off_pct | True CO2 differs while the display looks normal | not the display; s2 confluence if severe | nothing needed (fixed)
+monolayer | Cells lost, so a weaker signal and response | s2 confluence; s6 signal test | s8 ionomycin or brightest well, not sure
+dye_active | Weak dye signal, so dF/F0 is diluted by background | s6 signal test; s8 ionomycin | s8 ionomycin, not sure
+dye_um | Under- or over-loading | s6 signal test; s8 ionomycin | nothing needed (fixed)
+load_min | Under- or over-loading | s3 bench timer; s6 signal test | nothing needed (fixed)
+stock_mm | Wrong compound dose; a low dose reads as no effect | nothing | nothing needed (fixed)
+source_ul | Poor or failed acoustic transfer | s4 acoustic survey, which measures this volume | nothing needed (fixed)
+transferred_nl | Wrong compound dose | nothing, since the survey is of source volume | nothing needed (fixed)
+diluent_ul | Wrong compound dose | nothing | nothing needed (fixed)
+comp_in_solution | Compound precipitates, lowering the dose | nothing | nothing
+stage_c | Cells respond differently at the wrong temperature | s5 stage display, probably from the stage's own sensor; s8 ionomycin, not sure | not sure
+stage_off_c | True temperature differs while the display looks normal | not the display; s8 ionomycin, not sure | nothing needed (fixed)
+source_shift_mm | Tips may miss or under-aspirate the compound | s8 ionomycin if its source wells are equally affected, not sure | nothing needed (fixed)
+ca_rest_nm | High resting calcium shrinks dF/F0 | s6 signal test; s8 ionomycin | s8 ionomycin, not sure
+dye_light | Changes the signal relative to background | s6 signal test | s8 ionomycin or brightest well, not sure
+bg_light | Raises F0 and shrinks dF/F0 | s6 signal test; s8 ionomycin | s8 ionomycin
+led_frac | Changes excitation and signal level | s6 signal test | s8 ionomycin or brightest well, not sure
+camera_bias | Offset added to F0 changes dF/F0 | s6 dark frame, which shares the camera; s6 signal test | s8 ionomycin if large
+tip_seal | Less compound delivered | nothing at the encoder; s8 ionomycin, not sure | nothing needed (fixed)
+tip_off_mm | Tips at the wrong true height, affecting delivery or disturbing cells | not the encoder, which shares the offset; s8 ionomycin, not sure | nothing needed (fixed)
+tip_mm | Wrong tip height | s7 encoder; s8 ionomycin | nothing needed (fixed)
+added_ul | Wrong compound dose | s8 ionomycin, not sure | nothing needed (fixed)
+receptor_frac | Fewer receptors, so the compound response is lost | nothing, since ionomycin bypasses the receptor | nothing
+record_s | A short trace can miss the peak | s8 trace length from frame times; s8 ionomycin | nothing needed (read at the last step)
+
+TRY | tip_seal | 30 | DOWN | AT ITS STEP
+TRY | added_ul | 20 | DOWN | AT ITS STEP
+TRY | source_shift_mm | 10 | UP | AT ITS STEP
+TRY | tip_off_mm | 10 | UP | AT ITS STEP
+TRY | stage_off_c | 30 | DOWN | AT ITS STEP
+TRY | stage_c | 30 | DOWN | LATE
+TRY | monolayer | 12 | DOWN | LATE
+TRY | ca_rest_nm | 50 | UP | LATE

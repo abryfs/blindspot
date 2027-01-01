@@ -1,0 +1,63 @@
+RIG: Automated -80 C tube store
+Plasma from treated and control groups is put in 2D-barcoded tubes, held for 90 days in an automated -80 C store, then picked by barcode, thawed and measured by plate immunoassay. The result is the mean marker level in the treated tubes minus that in the control tubes, in ng/ml.
+
+STEPS, IN ORDER
+s1. Dispense 0.5 ml of plasma into each of 40 barcoded tubes, cap them, scan the rack and link each code to its sample
+   Can be off here: dispenser_off_ml. A small error is 0.01.
+   Can be off here: fill_ml. A small error is 0.01.
+   Can be off here: cap_gap_mm. A small error is 0.05.
+   Can be off here: link_swap_frac. A small error is 0.01.
+   Reading: dispensed volume from plunger travel, ml. Accepted from 0.48 to 0.52. The number is only saved.
+   Reading: tube codes decoded by the rack scanner. Accepted from 40 to 40. The run stops if it is outside.
+   Reading: liquid level judged by eye against a filled example tube, ml. Accepted from 0.35 to 0.65. The run stops if it is outside.
+s2. Confirm the store is holding its -80 C set point before loading
+   Can be off here: store_probe_off_c. A small error is 1.
+   Can be off here: monitor_off_c. A small error is 1. It can still change later.
+   Can be off here: store_c. A small error is 2. It can still change later.
+   Reading: store controller display, C. Accepted from -85 to -75. The run stops if it is outside.
+   Reading: independent monitoring probe, C. Accepted from -90 to -65. The run stops if it is outside.
+s3. Carry the rack to the store and load it through the airlock onto its shelf
+   Can be off here: bench_min. A small error is 5.
+   Can be off here: load_min. A small error is 1.
+   Can be off here: rack_seat_off_mm. A small error is 0.5.
+   Reading: airlock time from software log, min. Accepted from 0 to 10. The run stops if it is outside.
+   Reading: cap height over the rack at the light beam, mm. Accepted from -1 to 2. The run stops if it is outside.
+   Reading: rack seated switch, 1 is closed. Accepted from 1 to 1. The run stops if it is outside.
+s4. Hold the tubes in the store for 90 days with temperature logging
+   Can be off here: hold_days. A small error is 1.
+   Can be off here: warm_hours. A small error is 0.5.
+   Can be off here: shelf_off_c. A small error is 2. It can still change later.
+   Reading: store controller display at end of hold, C. Accepted from -85 to -75. The run stops if it is outside.
+   Reading: highest logged temperature on the independent probe, C. Accepted from -90 to -65. The run stops if it is outside.
+   Reading: days in store from the inventory record. Accepted from 80 to 100. The number is only saved.
+s5. Have the robot pick the 40 requested tubes into an output rack in the -20 C picking chamber, scanning each code
+   Can be off here: pick_probe_off_c. A small error is 1.
+   Can be off here: pick_chamber_c. A small error is 2. It can still change later.
+   Can be off here: pick_min. A small error is 2.
+   Can be off here: robot_off_mm. A small error is 0.3.
+   Can be off here: right_tubes. A small error is 0.5.
+   Reading: picking chamber display, C. Accepted from -25 to -15. The run stops if it is outside.
+   Reading: robot position error at the home flag, mm. Accepted from -1.5 to 1.5. The run stops if it is outside.
+   Reading: picked tube codes that match the pick list. Accepted from 39.5 to 40.5. The run stops if it is outside.
+   Reading: pick job time from software log, min. Accepted from 0 to 30. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Deliver the output rack through the hatch and carry it to the bench
+   Can be off here: hatch_min. A small error is 0.5.
+   Can be off here: walk_min. A small error is 1.
+   Reading: time rack stood in the open hatch from door sensor, min. Accepted from 0 to 5. The run stops if it is outside.
+s7. Thaw the tubes in a 22 C water bath for 15 minutes and mix them
+   Can be off here: bath_probe_off_c. A small error is 0.5.
+   Can be off here: bath_c. A small error is 0.5. It can still change later.
+   Can be off here: thaw_min. A small error is 1.
+   Can be off here: mixed_frac. A small error is 0.03.
+   Reading: water bath display, C. Accepted from 20 to 24. The run stops if it is outside.
+   Reading: ice left in the tubes judged by eye, fraction. Accepted from 0 to 0.1. The run stops if it is outside.
+s8. Load samples, standard, blank and control onto the assay plate, read it and calculate the group difference
+   Can be off here: sample_well_ul. A small error is 1.
+   Can be off here: standard_rel. A small error is 0.03.
+   Can be off here: reader_gain. A small error is 0.02. It can still change later.
+   Can be off here: reader_dark_od. A small error is 0.005. It can still change later.
+   Reading: blank well absorbance. Accepted from 0 to 0.15. The run stops if it is outside.
+   Reading: top standard absorbance. Accepted from 1.4 to 2.8. The run stops if it is outside.
+   Reading: control sample on the plate, ng/ml. Accepted from 12 to 18. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

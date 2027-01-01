@@ -1,0 +1,61 @@
+RIG: Calcium flux plate assay
+Cells in a 384-well plate are loaded with the calcium dye Fluo-4 and read in a fluorescence plate imager while an onboard pipettor adds the compound. The result is the peak rise in fluorescence over baseline (dF/F0) in compound wells minus the same figure in vehicle wells.
+
+STEPS, IN ORDER
+s1. Count the cell suspension, dilute it to the target density and dispense 25 ul per well
+   Can be off here: susp_per_ml. A small error is 200000.
+   Can be off here: viability. A small error is 0.02.
+   Can be off here: counter_bias. A small error is 0.08.
+   Can be off here: cells_per_well. A small error is 1500.
+   Reading: cell counter, viable cells per ml. Accepted from 800000 to 5e+06. The run stops if it is outside.
+   Reading: cell counter trypan blue viability, percent. Accepted from 85 to 100. The run stops if it is outside.
+s2. Incubate the plate overnight at 37 C and 5 percent CO2, then look at the cells under the microscope
+   Can be off here: incubator_c. A small error is 0.3. It can still change later.
+   Can be off here: incubator_off_c. A small error is 0.3.
+   Can be off here: co2_pct. A small error is 0.2. It can still change later.
+   Can be off here: co2_off_pct. A small error is 0.3.
+   Can be off here: monolayer. A small error is 0.05. It can still change later.
+   Reading: incubator temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: confluence judged under the microscope, percent. Accepted from 70 to 100. The run stops if it is outside.
+s3. Add 25 ul of no-wash Fluo-4 AM loading solution and return the plate to the incubator for 60 minutes
+   Can be off here: dye_active. A small error is 0.05. It can still change later.
+   Can be off here: dye_um. A small error is 0.2.
+   Can be off here: load_min. A small error is 5.
+   Reading: dye loading time on the bench timer, min. Accepted from 45 to 75. The run stops if it is outside.
+   Reading: incubator temperature display during loading, C. Accepted from 36.5 to 37.5. The number is only saved.
+s4. Transfer compound stock acoustically into buffer to make the five-fold compound plate
+   Can be off here: stock_mm. A small error is 0.5.
+   Can be off here: source_ul. A small error is 3.
+   Can be off here: transferred_nl. A small error is 2.5.
+   Can be off here: diluent_ul. A small error is 3.
+   Can be off here: comp_in_solution. A small error is 0.05. It can still change later.
+   Reading: acoustic survey of source well volume, ul. Accepted from 15 to 65. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Place the cell plate and compound plate in the imager and warm the stage to 37 C
+   Can be off here: stage_c. A small error is 0.5. It can still change later.
+   Can be off here: stage_off_c. A small error is 0.5.
+   Can be off here: source_shift_mm. A small error is 0.2.
+   Reading: imager stage temperature display, C. Accepted from 36 to 38. The run stops if it is outside.
+s6. Take a dark frame, run the signal test and record the baseline fluorescence
+   Can be off here: ca_rest_nm. A small error is 10. It can still change later.
+   Can be off here: dye_light. A small error is 5000. It can still change later.
+   Can be off here: bg_light. A small error is 300. It can still change later.
+   Can be off here: led_frac. A small error is 0.02. It can still change later.
+   Can be off here: camera_bias. A small error is 5. It can still change later.
+   Reading: signal test, mean raw counts per well. Accepted from 5000 to 15000. The run stops if it is outside.
+   Reading: camera dark frame, counts. Accepted from 50 to 200. The number is only saved.
+s7. Add 12.5 ul from the compound plate to every well with the onboard pipettor head
+   Can be off here: tip_seal. A small error is 0.03.
+   Can be off here: tip_off_mm. A small error is 0.3.
+   Can be off here: tip_mm. A small error is 0.2.
+   Can be off here: added_ul. A small error is 0.5.
+   Reading: pipettor head height from the motor encoder, mm. Accepted from 3.5 to 4.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Record the fluorescence for two minutes and calculate the peak dF/F0 against vehicle wells
+   Can be off here: receptor_frac. A small error is 0.1. It can still change later.
+   Can be off here: record_s. A small error is 1.
+   Reading: vehicle wells, dF/F0. Accepted from -0.2 to 0.2. The run stops if it is outside.
+   Reading: ionomycin control wells, peak dF/F0. Accepted from 1.5 to 4. The run stops if it is outside.
+   Reading: brightest control well, raw counts. Accepted from 0 to 60000. The run stops if it is outside.
+   Reading: length of the recorded trace from frame times, s. Accepted from 100 to 140. The number is only saved.

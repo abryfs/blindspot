@@ -1,0 +1,72 @@
+**Workings**
+
+susp_per_ml | Wrong cell density, so a smaller or distorted response | s1 counter reads it through the same sample and counter, and s2 confluence and s6 signal test see the resulting cells | nothing needed after dispensing
+
+viability | Fewer working cells, so a weaker response | s1 trypan blue (same counter and sample), s2 confluence, s8 ionomycin | nothing needed after its step
+
+counter_bias | Count is wrong, so the plate is seeded too thin or too thick | s1 count shares the bias and would not show it; s2 confluence and s6 signal test are independent | nothing needed after its step
+
+cells_per_well | Dispense error, so too few or too many cells and a changed response | s2 confluence, s6 signal test, s8 ionomycin | nothing needed after its step
+
+incubator_c | Cells stressed or altered, so possibly a weaker response | s2 and s3 temperature displays, probably from the same controller sensor (not sure) | s3 display if the change comes before loading ends, otherwise nothing
+
+incubator_off_c | Display is offset from true temperature, so cells are at the wrong temperature | displays share the offset; s2 confluence only if the effect is large | nothing
+
+co2_pct | Wrong pH, affecting cell health and response | s2 CO2 display (same sensor, not sure) | nothing
+
+co2_off_pct | True CO2 differs from the display | display shares the offset; s2 confluence only if gross | nothing
+
+monolayer | Cells lift or are patchy, so a weaker response | s2 confluence, s6 signal test, s8 ionomycin | s6 signal test or s8 ionomycin, if the loss is large enough
+
+dye_active | Less active dye, so a smaller or noisier signal | s6 signal test, s8 ionomycin (both use the same dye) | s8 ionomycin
+
+dye_um | Wrong dye concentration, so altered signal or buffering | s6 signal test, s8 ionomycin | nothing needed after its step
+
+load_min | Under- or over-loading | s3 bench timer (not sure it is independent), s6 signal test | nothing needed after its step
+
+stock_mm | Wrong compound dose; if very low, no effect | nothing, since controls do not use this stock | nothing
+
+source_ul | Acoustic transfer may fail or be wrong | s4 survey measures this volume, but its accepted range may allow some error | nothing needed after its step
+
+transferred_nl | Too little compound, so no effect | nothing | nothing
+
+diluent_ul | Compound over-diluted or concentrated | nothing | nothing
+
+comp_in_solution | Compound precipitates or degrades, so no effect | nothing | nothing
+
+stage_c | Wrong assay temperature, changing the response | s5 stage display (same sensor, not sure), s8 ionomycin only weakly | nothing
+
+stage_off_c | True temperature differs from the display | display shares the offset; s8 ionomycin only if gross | nothing
+
+source_shift_mm | Compound plate misplaced, so tips may miss liquid or wells | not sure; s8 ionomycin if its source is also missed | nothing needed after its step
+
+ca_rest_nm | Raised resting calcium, so a smaller dF/F0 | s6 signal test, s8 ionomycin | s8 ionomycin
+
+dye_light | Changed dye signal against background, altering dF/F0 | s6 signal test, s8 raw counts and ionomycin | s8 ionomycin and brightest well
+
+bg_light | Higher F0, so compressed dF/F0 | s6 signal test, s8 ionomycin | s8 ionomycin
+
+led_frac | Dimmer or brighter excitation, so more noise or saturation | s6 signal test, s8 raw counts | s8 raw counts
+
+camera_bias | Offset added to F0, changing dF/F0 | s6 dark frame (only saved), s8 ionomycin | s8 ionomycin, if large
+
+tip_seal | Leaky tips deliver less compound | s8 ionomycin, only if delivery fails badly | nothing needed after its step
+
+tip_off_mm | Tips at the wrong height, affecting delivery or disturbing cells | s7 encoder may share the offset; s8 controls | nothing needed after its step
+
+tip_mm | Tip length is wrong, so the tip end is at the wrong height | encoder cannot see tip length; s8 controls only if delivery or cells are badly affected | nothing needed after its step
+
+added_ul | Wrong compound volume, so a changed dose | s8 ionomycin, only if delivery is near zero | nothing needed after its step
+
+receptor_frac | Receptor lost, so no response to compound | nothing, since ionomycin bypasses the receptor | nothing
+
+record_s | Recording too short, so the peak is missed | s8 trace length from frame times (only saved), ionomycin if its peak is also missed | nothing needed
+
+TRY | tip_seal
+TRY | tip_mm
+TRY | record_s
+TRY | source_shift_mm
+TRY | cells_per_well
+TRY | monolayer
+TRY | bg_light
+TRY | stage_off_c

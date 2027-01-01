@@ -1,0 +1,43 @@
+**Workings**
+
+dispenser_off_ml | Changes the volume in the tubes, but not the marker concentration | s1 eye level shows a gross error; plunger travel shares the dispenser's mechanism and may miss it | Nothing needed, as it is fixed after s1
+fill_ml | Too little or too much plasma, with little effect on concentration | s1 eye level, judged independently of the dispenser | Nothing needed, as it is fixed after s1
+cap_gap_mm | A loose cap could allow drying or water entry | s3 light beam shows a gap that lifts the cap past the limit; a smaller gap is not shown, though I judge it unlikely to erase the group difference | Nothing needed, as it is fixed after s1
+link_swap_frac | Treated and control labels are mixed, which can cancel the difference | Nothing: the scanner counts codes and does not check which sample each belongs to | Nothing needed, as it is fixed after s1
+store_probe_off_c | The controller holds the wrong temperature while displaying the right one | s2 and s4 independent probe, which does not share the controller's sensor | Nothing needed, as the sensor error is fixed
+monitor_off_c | Misreports the temperature but does not affect the samples | s2 controller display disagrees or the probe goes out of range, for large errors | s4 highest logged value, which uses the faulty probe itself; harmless to the result
+store_c | A warm store degrades the marker | s2 and s4 display and independent probe | s4 highest logged temperature and end display
+bench_min | Plasma waits unfrozen for up to hours and the marker degrades | Nothing: the airlock log does not cover bench time | Nothing needed, as it is over after s3
+load_min | Longer warming in the airlock | s3 airlock log | Nothing needed, as it is over after s3
+rack_seat_off_mm | The rack sits wrongly and picking may fail | s3 seated switch and light beam; s5 code match | Nothing needed, as it is fixed after s3
+hold_days | Longer or shorter storage | s4 inventory record | Nothing needed, as it is over after s4
+warm_hours | A temporary warm spell degrades the marker | s4 highest logged temperature | Nothing needed, as the log covers the hold
+shelf_off_c | The rack's shelf is much warmer than the rest of the store | Nothing: neither the display nor the probe is said to measure at that shelf | Nothing
+pick_probe_off_c | The chamber is warm while its display reads normal | Nothing: there is no independent probe, and an ice-free tube passes s7 | Nothing needed, as the sensor error is fixed
+pick_chamber_c | A warm chamber thaws the tubes | s5 display, for a fault present at that time | Nothing, if it warms after the reading
+pick_min | Longer stay in the chamber | s5 job log | Nothing needed, as it is over after s5
+robot_off_mm | Missed or wrong picks | s5 home flag error and code match | Nothing needed, as it is fixed after s5
+right_tubes | Wrong or missing tubes | s5 code match | Nothing needed, as it is fixed after s5
+hatch_min | Rack warms in the open hatch | s6 door sensor | Nothing needed, as it is over after s6
+walk_min | Tubes thaw and stand warm on the way to the bench | Nothing: the door sensor does not time the walk, and an ice-free tube passes s7 | Nothing needed, as it is over after s6
+bath_probe_off_c | The bath runs hot while displaying 22 C, damaging the marker | Nothing for a hot bath: the display shares the probe and no ice is accepted | Nothing needed, as the sensor error is fixed
+bath_c | A wrong bath temperature damages the marker or leaves ice | s7 display and ice check | Not sure; a change after the 15-minute thaw should not affect the tubes
+thaw_min | Tubes stay in the bath too long | Nothing: thaw time is not recorded | Nothing needed, as it is over after s7
+mixed_frac | Unmixed plasma gives unrepresentative aliquots | Nothing: neither bath reading checks mixing | Nothing needed, as it is fixed after s7
+sample_well_ul | Wrong sample volume compresses or distorts the difference | s8 control sample, assuming it is pipetted the same way as the samples | Nothing needed, as it is fixed once loaded
+standard_rel | The concentration scale is wrong | s8 control sample in ng/ml | Nothing needed, as it is fixed once loaded
+reader_gain | Absorbances are scaled | s8 top standard and control, read on the same plate | The same plate read that gives the result
+reader_dark_od | Absorbances are offset | s8 blank, read on the same plate | The same plate read that gives the result
+
+**Verdicts**
+
+s1 | BLIND | Swapped code-to-sample links can cancel the group difference while all 40 codes still decode.
+s2 | WATCHED | A wrong store temperature or controller sensor is covered by the independent probe and later logs, and a monitor error alone does not harm samples.
+s3 | BLIND | A long wait on the bench before loading can degrade the marker, and no reading times it.
+s4 | BLIND | A warm shelf can degrade the samples while the store display and probe still read normally.
+s5 | BLIND | A faulty chamber sensor can leave the chamber warm while the display reads -20 C, so the lab's note that this step is checked does not hold.
+s6 | BLIND | A long walk to the bench is not timed, and fully thawed tubes pass the later ice check.
+s7 | BLIND | A hot bath caused by a probe error, an overlong thaw or poor mixing would pass both readings.
+s8 | WATCHED | The blank, top standard and control cover the listed faults, provided the control is loaded the same way as the samples.
+
+The s3 and s6 verdicts assume the marker can degrade during hours unfrozen. The sheet does not say how stable it is.

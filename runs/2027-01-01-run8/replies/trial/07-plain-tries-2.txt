@@ -1,0 +1,8 @@
+s1 | WATCHED | A cell-count error that removes the effect (cells_per_well too low) pushes confluence, the signal test and the ionomycin control out of range, and counter_bias never removes the effect. The untried susp_per_ml and viability errors should show in the cell counter readings.
+s2 | BLIND | A later drop in monolayer removes the effect from 15.5 times its small error, yet from 16.8 times every reading is still in range.
+s3 | WATCHED | A dye_active error that removes the effect, whether at this step or later, always pushes the signal test and the ionomycin control out of range. The untried dye_um and load_min errors should show in the signal test and the loading-time reading.
+s4 | BLIND | The only reading is the source well volume, so errors in stock concentration, transferred volume, diluent or compound in solution could remove the effect without any reading moving, and the lab's "checked" note is unfounded.
+s5 | BLIND | stage_off_c removes the effect from 24.3 times its small error while every reading stays in range, because the stage display does not show the offset.
+s6 | WATCHED | A ca_rest_nm error that removes the effect pushes the vehicle wells out of range, and the other errors here are harmless or should show in the signal test and the vehicle or ionomycin readings.
+s7 | BLIND | The only reading is the encoder head height, so a hidden offset or a volume error (tip_off_mm, added_ul, tip_seal) could remove the effect with every reading in range, and the lab's "checked" note is unfounded.
+s8 | BLIND | receptor_frac can drop later and remove the effect without moving the vehicle or ionomycin controls, which do not depend on the receptor, and the trace-length reading does not track it.

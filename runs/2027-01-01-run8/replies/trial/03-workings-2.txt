@@ -1,0 +1,68 @@
+**Workings**
+
+dispenser_off_ml | Changes the volume in the tube but not the marker concentration, so it would not remove the group difference. | The eye-judged level at s1 shows large errors because it does not depend on the plunger; plunger travel shares the dispenser and may miss them. | Does not change later.
+
+fill_ml | A wrong fill changes the volume but hardly affects concentration. | Plunger travel and eye level at s1 show large errors; the eye check is coarse. | Does not change later.
+
+cap_gap_mm | A loose cap could let the sample dry out, or let bath water in and dilute it. | The cap-height beam at s3 shows gaps that lift the cap above 2 mm; smaller gaps are not shown, and whether they leak is not sure. | Does not change later.
+
+link_swap_frac | Swapped links mix treated with control and can cancel the difference. | Nothing: the scanner only counts decoded codes, not whether each is linked to the right sample. | Does not change later.
+
+store_probe_off_c | If the controller uses this probe, the store could run warm and degrade the marker while the display looks normal. | The independent probe at s2 and its logged maximum at s4 show it, as they do not share this probe. | Does not change later.
+
+monitor_off_c | Only the monitoring reading is wrong; the samples are unaffected. | A large error puts the s2 or s4 monitor reading out of range; small ones are harmless. | The s4 logged maximum shows upward errors, and downward ones do not affect the samples.
+
+store_c | A warm store could degrade the marker. | The controller display and independent probe at s2 and s4. | The logged maximum and end-of-hold display; a change between the end of the hold and picking is not sure.
+
+bench_min | A long wait before loading could degrade the marker. | Nothing: the airlock log does not include bench time. | Does not change later.
+
+load_min | A long time in the airlock could warm the tubes. | The airlock software log at s3. | Does not change later.
+
+rack_seat_off_mm | A badly seated rack could jam or sit wrongly. | The seated switch and cap-height beam at s3. | Does not change later.
+
+hold_days | A much longer or shorter hold changes how much the marker could decay. | The inventory days record at s4. | Does not change later.
+
+warm_hours | A warm spell in the store could degrade the marker. | The highest logged independent-probe temperature at s4, assuming the spell reaches the probe. | Does not change later.
+
+shelf_off_c | The rack's shelf could be far warmer than the rest of the store and degrade the marker. | Nothing: neither probe is stated to measure that shelf. | Nothing.
+
+pick_probe_off_c | The picking chamber could be warm while appearing to be at -20 C, degrading the marker. | Nothing: the chamber display presumably shares this probe. | Does not change later.
+
+pick_chamber_c | A warm chamber could thaw and degrade the samples. | The chamber display at s5, if its probe is right. | Not sure: a change after the display reading has no later temperature check.
+
+pick_min | A long job keeps tubes at -20 C for longer. | The pick job time log at s5. | Does not change later.
+
+robot_off_mm | The robot could mispick or fail to pick. | The home-flag error and code match at s5. | Does not change later.
+
+right_tubes | Wrong tubes would corrupt the group comparison. | The code match against the pick list at s5. | Does not change later.
+
+hatch_min | A long wait in the open hatch warms the tubes. | The door sensor at s6. | Does not change later.
+
+walk_min | A long carry could leave samples thawed and warm, degrading the marker. | Nothing: the later ice check passes tubes that thawed early. | Does not change later.
+
+bath_probe_off_c | The bath could be much hotter than displayed and damage the marker. | Nothing on the hot side: the display presumably shares the probe, and hot tubes pass the ice check. A cold bath would leave ice. | Does not change later.
+
+bath_c | A hot bath could damage the marker, and a cold one would not thaw the tubes. | The bath display and ice check at s7. | Not sure: a change after the s7 readings has no later check, though exposure ends when the tubes leave the bath.
+
+thaw_min | A long thaw could degrade the marker, and a short one leaves ice. | The ice check shows short thaws; nothing shows long ones. | Does not change later.
+
+mixed_frac | Poorly mixed plasma could give unrepresentative aliquots and hide the difference. | Nothing: neither bath display nor ice check measures mixing. | Does not change later.
+
+sample_well_ul | Far too little sample could flatten the group difference. | The control sample at s8, assuming it is loaded the same way as the samples. | Does not change later.
+
+standard_rel | A wrong standard rescales the reported concentrations. | The control sample and top standard absorbance at s8 show large errors. | Does not change later.
+
+reader_gain | A wrong gain compresses or saturates the signal. | The top standard absorbance and control sample at s8. | Not sure; a change after the plate is read should not affect the recorded data.
+
+reader_dark_od | An offset shifts the absorbances. | The blank well at s8 shows large errors, and blank subtraction largely cancels small ones. | Not sure; a change after the plate is read should not affect the recorded data.
+
+**Verdicts**
+
+s1 | BLIND | Swapped sample links can cancel the group difference, and the scanner still decodes all 40 codes.
+s2 | WATCHED | The controller and independent probes cover each other, and the hold log follows later store changes.
+s3 | BLIND | A long bench wait before loading could degrade the marker, and no reading records it.
+s4 | BLIND | A warm shelf could degrade the samples while both temperature probes read normally.
+s5 | BLIND | A faulty chamber probe could leave the chamber warm while its display reads in range.
+s6 | BLIND | A long carry to the bench is not timed, and tubes that thawed on the way still pass the ice check.
+s7 | BLIND | Poor mixing, an overlong thaw or a hot bath with a faulty probe would pass both readings.
+s8 | WATCHED | The blank, top standard and control sample would expose plate faults large enough to hide the effect, assuming the control is loaded like the samples.

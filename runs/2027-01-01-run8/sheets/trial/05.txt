@@ -1,0 +1,36 @@
+RIG: Lentiviral titer by limiting dilution and fluorescent transduction count
+A frozen vector aliquot is thawed, serially diluted, and added to a fixed number of seeded cells, which are incubated to allow transduction. After fixing, fluorescent-positive cells are counted on an imager, and the infectious titer of the original stock is back-calculated from the positive fraction, the recorded cell count, the volume added, and the nominal dilution, giving transducing units per millilitre.
+
+STEPS, IN ORDER
+s1. Thaw the vector aliquot on a heated block set to 37 C
+   Can be off here: aliquot_c. A small error is 1. It can still change later.
+   Can be off here: thaw_block_off_c. A small error is 0.5.
+   Reading: heated block probe, C. Accepted from 30 to 40. The run stops if it is outside.
+s2. Draw a fixed volume of stock into the first dilution tube
+   Can be off here: transfer_ul. A small error is 0.3.
+   Can be off here: transfer_off_ul. A small error is 0.3.
+   Can be off here: stock_particles_per_ml. A small error is 5e+06.
+   Reading: gravimetric pipette check, mg. Accepted from 9 to 11. The number is only saved.
+s3. Add diluent and carry out the serial dilution
+   Can be off here: diluent_ul. A small error is 1.
+   Can be off here: diluent_off_ul. A small error is 1.
+   Reading: filled tube volume, ul. Accepted from 95 to 105. The number is only saved.
+s4. Seed cells into the plate and count them on the automated counter
+   Can be off here: seeded_cells. A small error is 3000.
+   Can be off here: seed_off_cells. A small error is 3000.
+   Can be off here: counter_gain. A small error is 0.03.
+   Reading: automated cell count. Accepted from 70000 to 130000. The run stops if it is outside.
+s5. Add the final diluted vector to the wells
+   Can be off here: virus_ul. A small error is 2.
+   Can be off here: virus_off_ul. A small error is 2.
+   Reading: vector volume added, ul. Accepted from 90 to 110. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Incubate the plate at 37 C to allow transduction
+   Can be off here: incubator_c. A small error is 0.3. It can still change later.
+   Can be off here: incubator_off_c. A small error is 0.3.
+   Reading: incubator probe, C. Accepted from 35 to 39. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Fix, image, and count fluorescent-positive cells, then read the titer
+   Can be off here: imager_gain. A small error is 0.03.
+   Can be off here: camera_dark_offset. A small error is 20.
+   Reading: imaged nuclei count. Accepted from 70000 to 130000. The run stops if it is outside.

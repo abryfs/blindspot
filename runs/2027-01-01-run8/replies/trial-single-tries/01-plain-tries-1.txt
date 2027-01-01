@@ -1,0 +1,8 @@
+s1 | WATCHED | Arm position offsets at homing are checked by the encoder travel reading, and they do not change the growth difference without tripping a later reading.
+s2 | WATCHED | A temperature error shifts growth in both wells, so the control OD check catches it, and the difference would not vanish.
+s3 | BLIND | Lowering dose_um by 100 times erased the effect while no reading moved or went out of range.
+s4 | WATCHED | A failed or lost grip trips the jaw width or following error readings, and the liquid_left try still showed the effect.
+s5 | WATCHED | Growth faults, such as doublings, push the untreated control OD out of range and stop the run, and the delay try still showed the effect.
+s6 | BLIND | Lowering lamp_counts late erased the effect with no reading changing, because the stored references are checked before the drift.
+s7 | WATCHED | Plate placement faults are covered by the jaw width and following error readings, and they would also shift the control OD.
+s8 | BLIND | Beam clipping erased the effect with no reading out of range or moved.

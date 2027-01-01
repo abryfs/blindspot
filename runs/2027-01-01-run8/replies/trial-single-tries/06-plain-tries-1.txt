@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong concentration, or a chamber depth that makes the counter misread, pushes the cell counter reading out of its 3 to 8 range (chamber depth up 100 times read 15), which stops the run.
+s2 | WATCHED | A conductivity fault moves the conductivity meter and the time constant (4 times up moved both), and a large one leaves the 12 to 18 range.
+s3 | BLIND | Sample temperature can drift late, after the ice-bath reading, and 100 times up produced no effect with every reading in range. The cuvette gap fault also gave no effect, and its out-of-range caliper reading is only saved.
+s4 | WATCHED | Voltage and capacitance faults show up in the step 5 peak voltage and time constant readings, which were out of range in the tries and stop the run.
+s5 | WATCHED | The pulse generator's own peak voltage and time constant readings track these faults and stop the run when they leave range.
+s6 | WATCHED | A recovery fraction fault pushed the flow cytometer viable events out of range (read -5), and a reading counts even when it is only saved.
+s7 | BLIND | Incubator temperature can change after the display is read, and 100 times up gave no effect with no reading out of range.
+s8 | BLIND | A gain fault changes the percentage-positive result without affecting viable events, so no reading shows it, whatever the lab note says.

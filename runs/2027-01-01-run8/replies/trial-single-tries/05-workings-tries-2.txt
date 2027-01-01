@@ -1,0 +1,7 @@
+s1 | WATCHED | The block probe read 137 C when the aliquot was pushed up and stopped the run, and that try still showed the effect.
+s2 | BLIND | stock_particles_per_ml changes the real stock concentration and no reading shares it, so a real loss of effect would go unseen.
+s3 | WATCHED | The filled tube volume is saved and shares the diluent volume, and the similar hidden volume offset at s2 did not remove the effect.
+s4 | WATCHED | The automated count stops the run when the seeding or gain error is large, and the hidden seeding offset did not remove the effect.
+s5 | WATCHED | The vector volume reading is saved and shares the volume, and the hidden volume offset did not remove the effect.
+s6 | BLIND | A late incubator_c shift turned the result into no effect while no reading moved, because the probe reads only at its own step.
+s7 | WATCHED | The nuclei count shares the imager gain and stops the run, and the dark offset at 100 times its small error did not remove the effect.

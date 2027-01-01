@@ -1,0 +1,8 @@
+s1 | BLIND | A wrong counting-chamber depth skews the counter's reading, so the true cell concentration can be off while the reading still sits inside 3 to 8.
+s2 | WATCHED | The conductivity meter reads the actual buffer value, so any error large enough to matter falls outside 12 to 18 and stops the run.
+s3 | BLIND | The sample temperature can still change after the ice-bath reading at this step, and nothing later would show it.
+s4 | WATCHED | A wrong voltage or capacitance setting shows up in the peak voltage and time constant readings at s5.
+s5 | WATCHED | The generator's peak voltage and time constant readings track what was actually delivered, and out-of-range values stop the run.
+s6 | WATCHED | A wrong transferred fraction changes the viable events concentration, which is recorded at s8 and would show the error.
+s7 | BLIND | The incubator temperature can still change after the display reading, so a later drift goes unseen.
+s8 | BLIND | A wrong cytometer gain shifts the percent-positive result without changing the viable events count, so the reading would not show it.

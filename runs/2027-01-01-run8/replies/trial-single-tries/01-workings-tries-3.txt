@@ -1,0 +1,8 @@
+s1 | WATCHED | Home-switch and arm-frame offsets only shift the plate position, they cannot hide an effect, and any placement error would show in the s1 travel reading and the following-error readings.
+s2 | WATCHED | A probe offset moved both temperature displays out of range (read 67 C in the try), and a late change in incubator_c still showed the effect.
+s3 | BLIND | A low dose from compound_pipette_gain or dose_um could remove the effect, and none of the readings share those things (the cuvette reading only covers the culture), and the stock_mm try showed no change.
+s4 | WATCHED | Grip and placement errors show in the jaw width and following error readings, and a late liquid_left change still showed the effect.
+s5 | WATCHED | The tachometer and the control OD catch the speed, time and growth faults, and a poorly coupled shaker (shaker_coupling) still showed the effect.
+s6 | WATCHED | The shuttered and empty-carriage counts catch the lamp and dark reference faults, and raising stray light 100 times still showed the effect with the blank and control ODs moving.
+s7 | WATCHED | Nest and seating offsets are placement errors that show in the jaw width and following-error readings and do not hide the effect.
+s8 | BLIND | A clipped beam made the result read as no effect while no reading moved or went out of range.

@@ -1,0 +1,38 @@
+**Workings**
+
+home_switch_shift_mm | arm zero point moves, so plate placement is off; this cannot by itself cancel the compound effect | s1 travel from switch to index pulse (shares the switch); later the s4 and s7 following errors and jaw widths | nothing
+arm_frame_off_mm | arm positions are shifted, so placement is off and the effect is not cancelled | s4 and s7 following error and jaw width (they share the arm frame) | the s7 following error and jaw width
+incubator_c | growth changes in both sets, and the effect is not cancelled | s2 and s5 display (from the probe), and untreated OD at s8 | the s5 display and untreated OD
+probe_off_c | the display reads 37 while the real temperature is off, so growth falls | the display shares the probe and would not show it; untreated OD at s8 would (low growth stops the run) | untreated OD
+culture_start_od | starting density is off, so growth and final OD shift | s3 cuvette OD (same quantity), untreated OD | untreated OD
+stock_mm | real dose is too low, so the effect shrinks or vanishes | nothing: the s3 reading is culture only and untreated OD has no compound | nothing
+culture_pipette_gain | wrong culture volume, so starting OD is off | s3 cuvette OD (partly), untreated OD | untreated OD
+compound_pipette_gain | compound volume is wrong, so the dose is too low and the effect is lost | nothing: no reading sees compound amount | nothing
+well_ul | well volume changes path length and scales both ODs | untreated and blank OD (saved) | untreated OD
+dose_um | dose is too low, so the effect is lost | nothing | nothing
+shelf_shift_mm | plate sits off on the shelf | s4 following error entering the shelf, jaw width | s7 following error and jaw width
+gripper_n_per_a | grip force is off, so the plate slips | s4 jaw width, s7 jaw width | s7 jaw width
+pad_friction | plate slips | s4 and s7 jaw width and following error | s7 readings
+plate_held | plate is dropped or tilted | s4 jaw width and following error | s7 readings
+liquid_left | some liquid is lost, so both ODs are scaled | s4 following error (weak), untreated OD | untreated OD
+retrieval_delay_h | plate stays longer and grows more | s5 time in incubator (saved), untreated OD | untreated OD
+incubated_h | growth time is off, so growth changes | s5 time in incubator (saved), untreated OD | untreated OD
+shaker_motor_rpm | shaking speed is off, so growth falls | s5 tachometer | untreated OD
+shaker_coupling | the plate is shaken less than the motor speed suggests, so growth falls | the tachometer does not share it; untreated OD does (low growth stops the run) | untreated OD
+doublings | growth is off | untreated OD (low stops the run) | untreated OD
+lamp_counts | lamp level is off; OD shifts equally in all wells and cancels in the difference | s6 empty-carriage counts; blank and untreated OD | untreated OD
+dark_counts | dark offset is off; OD shifts similarly for all wells | s6 shutter counts; untreated and blank OD | untreated OD
+stray_fraction | OD is compressed at high values, but the effect stays | untreated OD and blank OD | untreated OD
+nest_shift_mm | plate sits off in the nest, so the wrong wells or well edges are read | s7 following error lowering into the nest, jaw width; untreated OD | untreated OD
+seat_off_mm | plate is seated high or tilted | s7 following error (shares the nest) | untreated OD
+carriage_off_mm | read position is off the wells | untreated OD (stops the run), blank OD (saved) | untreated OD
+beam_clipped | light is clipped, so OD rises or compresses | untreated and blank OD | untreated OD
+
+s1 | WATCHED | A home or frame offset only misplaces the arm, which the travel reading and later following-error and jaw-width readings would show, and it cannot cancel the compound effect.
+s2 | WATCHED | A wrong real temperature (including the probe offset the display cannot show) would reduce growth, which the untreated-well OD limit would catch.
+s3 | BLIND | A low stock, compound pipetting or dose error makes the compound ineffective, and the only s3 reading is culture OD with no compound in it, while untreated OD is unaffected.
+s4 | WATCHED | Grip, placement and slip faults show in the jaw width and following error, and spill or loss only scales the ODs.
+s5 | WATCHED | Faults in time, shaking or growth, including coupling the tachometer cannot see, would lower untreated OD, which stops the run.
+s6 | WATCHED | Lamp, dark and stray errors shift ODs roughly equally or compress them without erasing the effect, and the reference counts and untreated OD show large faults.
+s7 | WATCHED | Nest or seating offsets would show in the following error and jaw width, and a mislocated read would show in the untreated OD.
+s8 | WATCHED | Carriage offset or beam clipping would distort the untreated and blank OD, and the untreated OD limit stops the run.

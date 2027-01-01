@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c can drift low after the block probe reading, and a try showed no effect from 46x with every reading still in range.
+s2 | BLIND | A low stock_particles_per_ml gave no effect from 20x with every reading in range, and no reading measures concentration.
+s3 | WATCHED | A diluent error large enough to wipe out the effect would push the filled tube volume out of 95 to 105, and nothing at this step can hide it.
+s4 | WATCHED | A large counter_gain error that removed the effect put the automated cell count out of range, and a seeding error would show in that count and in the s7 nuclei count.
+s5 | WATCHED | A large virus_off_ul error that removed the effect put the vector volume out of range, so the lab's claim that this step is checked holds.
+s6 | BLIND | incubator_off_c and a late incubator_c drift each removed the effect from about 30x with every reading in range, because the 35 to 39 probe range is wide, so the lab's claim that this step is checked is wrong.
+s7 | WATCHED | A low imager_gain error that removed the effect put the nuclei count out of range, and the small dark offset is too small to erase the effect unseen.

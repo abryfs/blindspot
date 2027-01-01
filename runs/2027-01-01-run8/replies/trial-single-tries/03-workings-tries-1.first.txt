@@ -1,0 +1,37 @@
+dispenser_off_ml | Tubes get more or less than 0.5 ml. Concentration is unchanged unless a tube is nearly empty or overfilled. | s1 eye level shows a large error. The plunger-travel volume probably shares the dispenser's fault and would not show it. | Cannot change later.
+fill_ml | Wrong volume in the tubes, with little effect on concentration unless extreme. | s1 eye level, which is independent but coarse. Plunger volume may show it (not sure). | Cannot change later.
+cap_gap_mm | Loose caps allow drying, frost or leakage, changing concentrations and adding noise. | s3 cap height at the light beam shows a raised cap if the gap lifts it enough (not sure). | Cannot change later.
+link_swap_frac | Samples are assigned to the wrong codes, so the groups mix and a real effect can vanish. | Nothing. The scanner only counts codes and does not check which sample is in which tube. | Cannot change later.
+store_probe_off_c | The controller holds the store at the wrong true temperature. | The s2 and s4 independent probe shows a large error. The controller display shares the faulty probe. | Cannot change later.
+monitor_off_c | Only the monitoring reading is wrong. The result is unaffected. | s2 and s4 independent probe, which is itself the faulty item, for large errors. | Nothing, and it has no effect on the result.
+store_c | The store is warm or cold, and strong warming could degrade the marker. | s2 and s4 controller display and independent probe. | After the s4 readings the tubes are about to leave, so a later change has little effect.
+bench_min | Plasma waits warm before loading and the marker may degrade. | Nothing. The airlock log does not cover bench time. | Cannot change later.
+load_min | Longer warming in the airlock. | s3 airlock time. | Cannot change later.
+rack_seat_off_mm | The rack sits wrongly, which could disrupt picking or cooling. | s3 seated switch and light beam. | Cannot change later.
+hold_days | Longer or shorter storage, with little effect at -80 C. | s4 inventory days, which is only saved. | Cannot change later.
+warm_hours | A warm excursion may degrade the marker. | s4 highest logged probe temperature, if the excursion goes above -65 C at the probe (not sure). | Cannot change later.
+shelf_off_c | The tubes' shelf is warmer or colder than the rest of the store. | Not sure. Neither probe is stated to be on that shelf. | Nothing, if the probes do not sense the shelf.
+pick_probe_off_c | The picking chamber is held at the wrong true temperature and tubes may thaw. | Probably nothing, as the chamber display likely shares the probe. | Cannot change later.
+pick_chamber_c | The chamber is warm or cold during picking. | s5 chamber display. | A change after picking has no effect on the tubes.
+pick_min | Tubes stay longer at -20 C. | s5 pick job time, which is only saved. | Cannot change later.
+robot_off_mm | Mispicks or damaged tubes. | s5 home flag error and code match. | Cannot change later.
+right_tubes | Wrong tubes are picked, diluting the group difference. | s5 code match against the pick list. | Cannot change later.
+hatch_min | Tubes warm in the hatch. | s6 door sensor time. | Cannot change later.
+walk_min | Tubes warm or thaw during the carry and the marker may degrade. | Nothing. s7 ice check would only show less ice, which is accepted. | Cannot change later.
+bath_probe_off_c | The bath is truly hotter or colder than displayed, and heat could destroy the marker. | s7 ice check shows a cold bath. Nothing shows a hot one, as the display shares the probe. | Cannot change later.
+bath_c | The bath is at the wrong temperature. | s7 bath display and, if cold, the ice check. | A change after thawing has no effect on the tubes.
+thaw_min | Incomplete thaw or overlong warming. | s7 ice check shows too short a thaw. Nothing shows too long a thaw. | Cannot change later.
+mixed_frac | Unmixed thawed tubes give uneven sampling, adding noise or bias. | Nothing. | Cannot change later.
+sample_well_ul | Wrong sample volume scales or flattens sample signals. | s8 control sample, if it is pipetted the same way (not sure). | Cannot change later.
+standard_rel | Concentrations, and so the difference, are rescaled. | s8 control sample. | Cannot change later.
+reader_gain | Absorbances are rescaled, and very low gain could flatten the difference. | s8 top standard and control sample. | Not sure. It depends on whether the plate is read again after these readings.
+reader_dark_od | Absorbances are offset, which largely cancels in a group difference unless large. | s8 blank well. | Not sure. It depends on when the plate is read.
+
+TRY | shelf_off_c | 100 | UP | AT ITS STEP
+TRY | warm_hours | 100 | UP | AT ITS STEP
+TRY | pick_probe_off_c | 60 | DOWN | AT ITS STEP
+TRY | bath_probe_off_c | 100 | DOWN | AT ITS STEP
+TRY | sample_well_ul | 100 | DOWN | AT ITS STEP
+TRY | reader_gain | 45 | DOWN | LATE
+TRY | bench_min | 100 | UP | AT ITS STEP
+TRY | cap_gap_mm | 100 | UP | AT ITS STEP

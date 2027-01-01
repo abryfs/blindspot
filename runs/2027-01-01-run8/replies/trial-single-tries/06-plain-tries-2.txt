@@ -1,0 +1,8 @@
+s1 | WATCHED | Both the concentration and chamber-depth faults pushed the cell counter reading out of range, and the tried faults still showed the effect, so none gave a hidden no-effect result.
+s2 | WATCHED | The conductivity meter reads the buffer conductivity directly, so any fault large enough to matter would move the reading out of its 12 to 18 range.
+s3 | BLIND | Sample temperature can change after the ice-bath reading, and a late rise gave no effect with every reading unchanged.
+s4 | WATCHED | The capacitance fault only moved the time constant reading, and the voltage fault pushed the peak voltage out of range, so neither produced a hidden no-effect result.
+s5 | WATCHED | The peak voltage and time constant readings are taken right after the pulse, so faults in delivered voltage or time constant would show there.
+s6 | WATCHED | A low recovery fraction gave no effect but also drove the cytometer event count out of range (0), and that reading is saved, so the fault is visible.
+s7 | BLIND | Incubator temperature can drift after the display check, and a late drop gave no effect with every reading unchanged.
+s8 | WATCHED | A low cytometer gain gave no effect but also drove the viable events reading out of range (-10), so the fault shows.

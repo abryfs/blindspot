@@ -1,0 +1,22 @@
+workings:
+cell_conc | wrong density changes the number of cells pulsed and so the percentage positive | cell counter at s1 shares it, but only a large error leaves 3–8 and stops the run | nothing (it does not change later)
+chamber_depth_um | the counter misreads the density while the real cells are unchanged, so the true effect is probably small | cell counter at s1 shares it, but it only shows once the reading leaves 3–8 | nothing
+buffer_cond_mS | wrong conductivity changes the pulse decay and the cell load, so the effect could shrink | conductivity meter at s2 shares it, but only a large error leaves 12–18; tau at s5 may also show it | nothing
+sample_temp_c | warm or cold cells change membrane permeabilization and uptake | ice-bath thermometer at s3 shares it, but only until s3 ends | nothing after s3 (not sure)
+cuvette_gap_cm | wrong gap changes field strength (V/gap), which could erase the effect | caliper gap at s3 shares it but is only saved, so it does not stop the run | nothing (it does not change later)
+cap_offset_uF | wrong capacitance changes pulse energy and time constant | tau at s5 shares it through RC, but only if it leaves 5–40; no reading at s4 | nothing (it does not change later)
+set_voltage_off_v | wrong set voltage changes the field | peak voltage at s5 shares it, but only if it leaves 270–330 | nothing (it does not change later)
+delivered_v | wrong delivered voltage changes the field | peak voltage at s5 shares it, but only if it leaves 270–330 | nothing (it does not change later)
+tau_ms | wrong pulse duration changes uptake and viability | tau at s5 shares it, but only if it leaves 5–40 | nothing (it does not change later)
+recovery_frac | wrong transfer fraction changes the recovered cells, possibly only their number | nothing (no reading at s6; viable events at s8 may be loosely related) | nothing
+incubator_temp_c | wrong temperature changes expression and recovery | incubator display at s7 shares it, but only if it leaves 36–38 | nothing after s7's reading (not sure)
+cyto_gain | wrong gain shifts the positive gate and the percentage | not sure; viable events at s8 is a count and may not share gain | nothing
+
+TRY | recovery_frac | 100 | DOWN | AT ITS STEP
+TRY | cyto_gain | 100 | DOWN | AT ITS STEP
+TRY | cuvette_gap_cm | 50 | UP | AT ITS STEP
+TRY | cap_offset_uF | 20 | DOWN | AT ITS STEP
+TRY | sample_temp_c | 100 | UP | LATE
+TRY | incubator_temp_c | 100 | UP | LATE
+TRY | chamber_depth_um | 50 | UP | AT ITS STEP
+TRY | buffer_cond_mS | 3 | UP | AT ITS STEP

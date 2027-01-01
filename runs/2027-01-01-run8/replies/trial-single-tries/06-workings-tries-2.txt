@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reading moves with both cell_conc and chamber_depth, and larger errors push it out of the 3 to 8 range and stop the run.
+s2 | WATCHED | The conductivity meter reads the buffer conductivity directly and the s5 time constant moved with it, so a fault shows.
+s3 | BLIND | sample_temp_c can change after the ice-bath reading and nothing later reads it, so a late shift that removes the effect goes unseen, even though the gap fault is caught by the caliper and the time constant.
+s4 | WATCHED | Capacitance faults move the s5 time constant and voltage faults move the s5 peak voltage, and both readings share those quantities.
+s5 | WATCHED | The peak voltage and time constant readings directly read delivered_v and tau_ms, and out-of-range values stop the run.
+s6 | WATCHED | A large recovery_frac error removed the effect but drove the viable events reading to 0, out of range, so it shows.
+s7 | BLIND | A late drop in incubator temperature removed the effect while no reading moved, because the display is read before the change.
+s8 | WATCHED | A large cyto_gain error that removed the effect also pushed the viable events reading out of range, so it shows.

@@ -1,0 +1,36 @@
+home_switch_shift_mm | arm positions shift by the same amount, which probably misplaces the plate but does not change the growth difference directly | the s1 travel reading from switch to index, which shares the switch, and the s4 and s7 following-error readings | nothing
+arm_frame_off_mm | arm frame offset, a plate placement error with little direct effect on OD | not sure (possibly following error at s4 or s7, jaw width) | not sure
+incubator_c | true temperature differs, so growth changes or stops and the difference shrinks | the s2 display and the s5 end display, which share the control probe | the s5 end display
+probe_off_c | the display reads right but the true temperature is off, so growth changes or stops and the effect can vanish | nothing, because the s2 and s5 displays use the same probe | nothing
+culture_start_od | the starting density is off, so the final ODs shift | the s3 cuvette photometer reading, which shares the diluted culture, and the s8 control OD | the s8 control OD
+stock_mm | the compound concentration is off, so the dose is too low and the effect is lost | nothing | nothing
+culture_pipette_gain | the culture volume in the wells is off, so the final OD scale shifts | the s8 control OD, possibly the s3 cuvette reading | the s8 control OD
+compound_pipette_gain | the compound amount is off, so the dose is too low and the effect is lost | nothing | nothing
+well_ul | the well volume and path length are off, so OD scales | the s8 control OD and blank | the s8 control OD
+dose_um | the dose is off, so the effect is lost if it is too low | nothing | nothing
+shelf_shift_mm | the plate sits off position on the shelf, a placement error | the s4 following error, which shares the position | the s7 jaw width and following error
+gripper_n_per_a | the grip force is off, so the plate may slip or the jaw width reads off | the s4 jaw width, which shares the gripper | the s7 jaw width
+pad_friction | the plate may slip, a placement error | the s4 and s7 jaw width and following error | the s7 jaw width
+plate_held | the plate is held badly or at a wrong width | the s4 jaw width, which shares the grip | the s7 jaw width
+liquid_left | liquid is spilled or lost, so OD is lower in the wells | not sure (the s8 control and blank ODs) | the s8 control OD
+retrieval_delay_h | the plate stays longer, so growth is higher in both sets and the difference changes | the s5 time reading, which is only saved | the s5 time reading
+incubated_h | the incubation time is off, so growth and the difference shift | the s5 time reading, which is only saved, and the s8 control OD | the s5 time reading
+shaker_motor_rpm | the shake speed is off, so aeration and growth change | the s5 tachometer, which shares the motor | the s5 tachometer
+shaker_coupling | the motor speed is right but the plate shakes less, so growth is poor and the difference shrinks | nothing, because the tachometer reads the motor, not the plate | nothing
+doublings | the growth rate is off, so the control OD and the difference change | the s8 control OD | the s8 control OD
+lamp_counts | the lamp reference is off, so OD is mis-scaled | the s6 empty-carriage counts, which share the lamp | nothing
+dark_counts | the dark reference is off, so OD is biased | the s6 shuttered counts, which share the dark level | nothing
+stray_fraction | stray light compresses high OD, so the difference shrinks | nothing, because the s6 references do not include stray light | nothing
+nest_shift_mm | the plate sits off position in the nest | the s7 following error and jaw width | not sure
+seat_off_mm | the plate is seated off position | the s7 following error, which shares the position | the s7 following error
+carriage_off_mm | the carriage position is off, so the beam misses the wells | not sure (the s8 control OD and blank) | the s8 control OD
+beam_clipped | the beam is clipped, so OD reads biased | the s8 blank, which is only saved, and the s8 control OD | the s8 control OD
+
+TRY | stock_mm | 100 | DOWN | AT ITS STEP
+TRY | shaker_coupling | 100 | DOWN | AT ITS STEP
+TRY | probe_off_c | 100 | UP | AT ITS STEP
+TRY | stray_fraction | 100 | UP | AT ITS STEP
+TRY | beam_clipped | 100 | UP | AT ITS STEP
+TRY | incubator_c | 100 | DOWN | LATE
+TRY | culture_pipette_gain | 100 | DOWN | AT ITS STEP
+TRY | liquid_left | 100 | UP | LATE

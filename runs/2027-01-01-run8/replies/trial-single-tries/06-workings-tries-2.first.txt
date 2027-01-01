@@ -1,0 +1,21 @@
+cell_conc | changes the cells per pulse and so the transfected fraction | the s1 counter concentration shows it, sharing the quantity itself; the viable events reading at s8 may also move | nothing
+chamber_depth_um | the counter misreads the concentration, so the true concentration drifts while the reading looks fine | the s1 counter reading shares this chamber and so the fault; the viable events reading at s8 might show it | nothing
+buffer_cond_mS | shifts the current and time constant, and so the delivered pulse and the effect | the s2 conductivity meter reads it directly, and the s5 time constant shares the conductivity | nothing
+sample_temp_c | changes membrane permeability and the pulse response | the s3 ice-bath thermometer reads it | nothing, it can change after s3
+cuvette_gap_cm | changes the field strength (V/gap) and so the effect | the s3 caliper gap reads it directly but is only saved; the s5 peak voltage does not share the gap | nothing
+cap_offset_uF | changes the capacitance, so the pulse energy and the time constant | the s5 time constant shares the capacitance | nothing
+set_voltage_off_v | changes the pulse voltage and the field | the s5 peak voltage shares the voltage | nothing
+delivered_v | changes the field delivered | the s5 peak voltage reads it | nothing
+tau_ms | changes the pulse duration and the effect | the s5 time constant reads it | nothing
+recovery_frac | changes the fraction of cells carried into recovery, which may change viability and the readout | not sure, the s8 viable events may show it | nothing
+incubator_temp_c | changes expression and recovery | the s7 incubator display reads it | nothing, it can change after s7
+cyto_gain | scales the positive-gate percentage and can hide or fake an effect | not sure, the viable events count may not share the gain | nothing
+
+TRY | cyto_gain | 100 | DOWN | AT ITS STEP
+TRY | cuvette_gap_cm | 20 | UP | AT ITS STEP
+TRY | recovery_frac | 50 | DOWN | AT ITS STEP
+TRY | chamber_depth_um | 30 | UP | AT ITS STEP
+TRY | cell_conc | 10 | DOWN | AT ITS STEP
+TRY | buffer_cond_mS | 5 | UP | AT ITS STEP
+TRY | incubator_temp_c | 30 | DOWN | LATE
+TRY | sample_temp_c | 20 | UP | LATE

@@ -1,0 +1,37 @@
+Workings:
+home_switch_shift_mm | home point moves, so positions are off and the plate may be handled slightly wrongly; a small effect on the difference | s1 encoder travel to index, shares the home switch; only a large shift leaves 3.5–4.5 | nothing
+arm_frame_off_mm | arm positions shift, so the plate is placed or seated slightly off; small effect on the result | not sure; the s4 and s7 following-error and jaw-width readings may catch a large shift | not sure
+incubator_c | wrong growth temperature gives less growth and a smaller difference | s2 and s5 display, but it comes from the control probe, not the true temperature | s5 end-of-incubation display, only through the probe
+probe_off_c | the display reads 37 while the true temperature is off, so growth changes and the difference shrinks | nothing, because the display comes from this same probe | nothing
+culture_start_od | wrong starting density gives wrong growth and a wrong difference | s3 photometer OD, which measures the culture itself; later the s8 control OD | nothing
+stock_mm | wrong compound concentration gives a weaker dose and a smaller difference | nothing | nothing
+culture_pipette_gain | wrong culture volume changes density in the wells | s8 control OD only, and the s3 photometer does not share it | nothing
+compound_pipette_gain | wrong compound volume gives a weaker dose and a smaller difference | nothing | nothing
+well_ul | wrong volume changes path length and dilution, so OD is off | s8 blank and control OD | s8 blank and control OD
+dose_um | too low a dose means no inhibition, so the result reads as no effect | nothing | nothing
+shelf_shift_mm | plate is off position on the shelf | s4 following error entering the shelf | s7 following error and jaw width
+gripper_n_per_a | wrong grip force | s4 jaw width | s7 jaw width
+pad_friction | plate slips or is held differently | s4 jaw width and following error | s7 jaw width
+plate_held | plate is held badly or tilted | s4 jaw width | s7 jaw width
+liquid_left | liquid is lost or spilled, so OD is off | s8 control and blank OD | s8 control and blank OD
+retrieval_delay_h | longer incubation gives more growth | s5 time in incubator, saved only | the same reading
+incubated_h | wrong incubation time | s5 time reading, saved only | the same reading
+shaker_motor_rpm | shaking speed is off | s5 tachometer, which shares the motor | s5 tachometer
+shaker_coupling | the motor speed reads fine but the plate shakes differently, so growth changes | nothing, because the tachometer is on the motor; s8 control OD only | nothing
+doublings | wrong growth amount | s8 control OD, which shares growth | s8 control OD
+lamp_counts | wrong reference light level | s6 air counts share the lamp | s8 control OD only
+dark_counts | dark offset, so OD is biased | s6 dark counts share it | s8 readings only
+stray_fraction | stray light compresses OD at high OD, so the difference shrinks | nothing; the s6 counts do not show it | nothing
+nest_shift_mm | plate is seated off position in the nest | s7 following error | s8 readings
+seat_off_mm | plate is not fully seated | s7 following error and jaw width | s8 readings
+carriage_off_mm | wells are misaligned with the beam | s8 blank and control OD, partly | s8 blank and control OD
+beam_clipped | beam is partly blocked, so OD is off | s8 blank and control OD, partly | s8 blank and control OD
+
+TRY | dose_um
+TRY | stock_mm
+TRY | compound_pipette_gain
+TRY | stray_fraction
+TRY | probe_off_c
+TRY | shaker_coupling
+TRY | incubator_c
+TRY | beam_clipped

@@ -1,0 +1,22 @@
+Workings:
+cell_conc | too few or too many cells per pulse shifts the transfected fraction, so a real effect can shrink or vanish | cell counter concentration at s1 shares the quantity directly, but only a large error leaves 3 to 8; the cytometer viable events at s8 partly share it | nothing, it cannot change later
+chamber_depth_um | the counter converts count to concentration using depth, so the true concentration is wrong while the reading looks plausible | cell counter concentration shares the depth, so it is skewed with it and cannot expose it; cytometer viable events at s8 might show a big one | nothing, it cannot change later
+buffer_cond_mS | changes the current, heating and time constant, which shifts delivery | conductivity meter at s2 reads it directly; pulse time constant at s5 shares it through the resistance | nothing, it cannot change later
+sample_temp_c | a warmer or colder sample changes membrane permeability and uptake | ice-bath thermometer at s3 reads it directly | nothing after s3 if it drifts later
+cuvette_gap_cm | field strength is voltage divided by gap, so a wrong gap changes the effective field while the set voltage looks fine | caliper gap at s3 shares the gap, but it is only saved and never stops the run; the peak voltage reading does not share it | nothing, it cannot change later
+cap_offset_uF | changes capacitance, so pulse energy and time constant shift | pulse time constant at s5 shares capacitance | nothing, it cannot change later
+set_voltage_off_v | shifts the delivered field | pulse generator peak voltage at s5 shares the voltage | nothing, it cannot change later
+delivered_v | the actual pulse voltage is off | pulse generator peak voltage at s5 reads it directly | nothing, it cannot change later
+tau_ms | the pulse duration is off, so uptake changes | pulse generator time constant at s5 reads it directly | nothing, it cannot change later
+recovery_frac | the fraction of cells moved into recovery changes, so the cells that survive and express change | not sure; cytometer viable events at s8 may share it, but it is only saved | nothing, it cannot change later
+incubator_temp_c | changes expression and recovery | incubator display at s7 reads it directly | nothing after s7 if it drifts later
+cyto_gain | scales the positive signal and the threshold, so the percentage positive shifts | not sure; viable events at s8 is a count and may not share the gain, and it is only saved | nothing, it cannot change later
+
+TRY | chamber_depth_um | 30 | UP | AT ITS STEP
+TRY | cuvette_gap_cm | 30 | UP | AT ITS STEP
+TRY | recovery_frac | 50 | DOWN | AT ITS STEP
+TRY | cyto_gain | 50 | DOWN | AT ITS STEP
+TRY | cap_offset_uF | 10 | DOWN | AT ITS STEP
+TRY | sample_temp_c | 10 | UP | LATE
+TRY | incubator_temp_c | 20 | DOWN | LATE
+TRY | buffer_cond_mS | 4 | UP | AT ITS STEP

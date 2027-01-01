@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter shares both cell_conc and chamber_depth_um, and a large chamber-depth error left 3–8 while the effect survived, so errors big enough to matter are caught.
+s2 | WATCHED | The conductivity meter and the pulse time constant both moved with buffer_cond_mS, and the effect survived a moderate error, so a fault large enough to hurt would show.
+s3 | BLIND | sample_temp_c can change after its only reading, and a late 100x rise erased the effect while no reading moved or left range.
+s4 | WATCHED | Capacitance error moved the time constant, and a voltage error would show in the s5 peak-voltage reading, so neither can erase the effect unseen.
+s5 | WATCHED | Peak voltage and time constant are read at this step and share delivered_v and tau_ms directly.
+s6 | WATCHED | A large recovery_frac error erased the effect but pushed viable events far out of range (-5), so the s8 reading shows it.
+s7 | BLIND | incubator_temp_c can change after its display reading, and a late 100x rise erased the effect while no reading moved.
+s8 | WATCHED | A large cyto_gain error erased the effect and pushed viable events far out of range (-10), so the reading shows it.

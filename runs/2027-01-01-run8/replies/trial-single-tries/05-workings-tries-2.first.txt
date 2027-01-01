@@ -1,0 +1,24 @@
+aliquot_c | colder or warmer aliquot would lower the titer and read as less or no effect | the block probe reads the block, not the aliquot, so it shares nothing with it; not sure | nothing
+thaw_block_off_c | a hot or cold block would damage the vector and lower the titer | the block probe at s1 reads the block itself and stops the run outside 30-40 | nothing
+transfer_ul | the wrong stock volume shifts the dilution and the back-calculated titer | the gravimetric pipette check at s2 shares the transferred volume, but it is only saved | nothing
+transfer_off_ul | a hidden volume offset shifts the titer | not sure whether the gravimetric check sees the offset | nothing
+stock_particles_per_ml | changes the real stock concentration, so the positive fraction changes | nothing | nothing
+diluent_ul | the wrong diluent volume shifts the dilution factor | the filled tube volume at s3 shares the diluent volume, but it is only saved | nothing
+diluent_off_ul | a hidden diluent offset shifts the dilution factor | not sure | nothing
+seeded_cells | the wrong cell number changes the positive fraction | the automated count at s4 and the imaged nuclei count at s7 share the cell number | nothing
+seed_off_cells | a hidden seeding offset makes the recorded count wrong | not sure; the counter may not see it, though the nuclei count at s7 shares the true cell number | nothing
+counter_gain | the recorded cell count is wrong, so the titer is wrong | the automated count at s4 shares the gain, and it stops the run only if it goes out of range | nothing
+virus_ul | the wrong vector volume changes the positive fraction | the vector volume reading at s5 shares it, but it is only saved | nothing
+virus_off_ul | a hidden volume offset makes the true volume differ from the recorded one | not sure whether the s5 reading sees it | nothing
+incubator_c | a wrong temperature lowers transduction | the incubator probe at s6 shares it, but it reads only at that step and cannot see later changes | nothing
+incubator_off_c | a hidden temperature offset changes transduction | not sure whether the probe sees the offset | nothing
+imager_gain | the count of positive cells is scaled | the imaged nuclei count at s7 shares the gain | the nuclei count at s7 only if the gain changed before that reading
+camera_dark_offset | an added background count shifts the positive count | the nuclei count at s7 may share it, but 2000 is small against 100000 | nothing
+
+TRY | aliquot_c | 100 | UP | AT ITS STEP
+TRY | transfer_off_ul | 100 | DOWN | AT ITS STEP
+TRY | seed_off_cells | 20 | UP | AT ITS STEP
+TRY | virus_off_ul | 40 | DOWN | AT ITS STEP
+TRY | incubator_c | 100 | UP | LATE
+TRY | incubator_off_c | 100 | UP | AT ITS STEP
+TRY | camera_dark_offset | 100 | UP | AT ITS STEP

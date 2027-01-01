@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c can change after the block probe is read, and the probe reads the block rather than the aliquot, so a late potency loss would show in no reading.
+s2 | BLIND | transfer_off_ul moved no reading even at 100 times its small error, and stock_particles_per_ml has no reading at all, so a large downward error could wipe out the effect unseen.
+s3 | WATCHED | the filled tube volume catches diluent_ul, and diluent_off_ul at 100 times its small error still left the effect in place.
+s4 | WATCHED | the automated count and the imaged nuclei count catch the cell-number errors, and counter_gain only mis-scales the recorded count, so the effect still shows.
+s5 | BLIND | virus_off_ul does not move the vector volume reading, so a large downward offset could remove the vector and the effect with nothing showing, despite the lab note.
+s6 | BLIND | incubator_c changed late gave no effect with every reading in range, because the incubator probe is read before the change, and the lab note is wrong.
+s7 | WATCHED | the imaged nuclei count shares both imager_gain and camera_dark_offset and stops the run when it is out of range.
