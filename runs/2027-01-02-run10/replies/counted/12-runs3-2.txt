@@ -1,0 +1,9 @@
+CHECK | cyl_o2_pct | s2 | 2.5 | any | a low cylinder value read flat and passed every reading
+CHECK | mask_leak_frac | s8 | any | 2.5 | a leak after the s5 test hides the effect unseen
+CHECK | port_room_air_frac | s8 | any | 2.5 | room air at the port read flat with no reading tripped
+CHECK | turbine_spit_loss_frac | s7 | any | 2.5 | read flat and passed every reading
+CHECK | line_water_block_frac | s8 | any | 2 | strongly reverses the result with no reading tripped
+CHECK | stray_breath_frac | s9 | 2.5 | any | lost stray breaths read flat and passed unseen
+CHECK | baseline_record_err_mlkgmin | s9 | any | 2 | a high baseline on file directly cancels the gain
+CHECK | rail_support_frac | s7 | any | 3 | holding the rail lowers the result with no reading tripped
+CHECK | turbine_pulses_per_l | s8 | 2.5 | any | a turbine drop after calibration would under-read volume unseen

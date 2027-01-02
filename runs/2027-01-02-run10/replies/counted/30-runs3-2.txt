@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 5 | mixes lanes, flattens ratio, no reading sees it
+CHECK | ref_comigrant_ng | s8 | any | 8 | inflates treated reference below the reading limit
+CHECK | bubble_frac | s6 | any | 5 | clearly lowered result with every reading in range
+CHECK | residual_image_counts | s6 | any | 18 | ghost counts compress the ratio unseen
+CHECK | ring_smear_counts | s7 | any | 30 | added counts lower the result unseen
+CHECK | camera_nonlin | s6 | 22 | 22 | large nonlinearity could compress band ratios
+CHECK | vibration_mm | s6 | any | 20 | untested blur could mix signal into background
+CHECK | sensor_therm_off_c | s6 | 30 | 30 | true sensor warming hidden from temperature readings

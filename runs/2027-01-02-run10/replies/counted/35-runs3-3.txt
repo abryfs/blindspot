@@ -1,0 +1,8 @@
+CHECK | sample_ul | s5 | 4 | any | less sample directly lowers conversion and no reading sees it
+CHECK | std_ul | s5 | any | 5.5 | extra standard lowers conversion unseen
+CHECK | std_flask_ml | s1 | 45 | any | a concentrated standard lowers conversion unseen
+CHECK | plate_tilt_mm | s6 | 7 | 7 | tilt clearly lowered the result with all readings in range
+CHECK | sample_off_mm | s5 | 13 | 13 | a large shift could take the sample lane off the scan track while the standard reads fine
+CHECK | stage_off_mm | s8 | 25 | 25 | large scan offsets were untested and could miss peaks
+CHECK | residual_solvent_frac | s8 | any | 30 | a very wet plate may mask the product peak
+CHECK | stray_frac | s8 | any | 100 | heavy stray light could compress the peaks

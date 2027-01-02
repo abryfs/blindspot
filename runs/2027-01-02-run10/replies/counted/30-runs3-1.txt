@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 6 | a partial lane mix-up flattens the ratio and no reading sees it
+CHECK | bubble_frac | s6 | any | 8 | large bubble lowers the result silently; checked at imaging
+CHECK | residual_image_counts | s6 | any | 30 | ghost signal dilutes the fold change with all readings in range
+CHECK | ring_smear_counts | s7 | any | 35 | smear under the bands lowers the result unnoticed
+CHECK | camera_nonlin | s6 | 25 | 25 | 15 was harmless; larger errors may compress bands
+CHECK | ref_comigrant_ng | s8 | any | 20 | moderate co-migrating DNA can pass the reference ratio limit
+CHECK | sensor_therm_off_c | s6 | any | 30 | a warm sensor can hide behind a normal temperature reading
+CHECK | ladder_ng | s5 | 10 | any | a faint ladder changes the exposure and lowers the result

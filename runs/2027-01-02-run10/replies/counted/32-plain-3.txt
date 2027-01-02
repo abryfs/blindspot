@@ -1,0 +1,8 @@
+CHECK | entry_err_c | s7 | 7 | any | Screen range allows a large low entry that depresses the corrected pO2
+CHECK | venous_frac | s4 | any | 3 | Venous admixture lowers pO2 and no reading sees it
+CHECK | chamber_c | s8 | 6 | any | A cold chamber hidden by thermistor error lowers pO2
+CHECK | preheat_tau_s | s8 | any | 6 | Slow sample warming reads low with no direct reading
+CHECK | read_s | s8 | 9 | any | An early read catches the sample before it is warm
+CHECK | body_probe_err_c | s4 | 4.5 | any | A low probe value gets entered and lowers the corrected result
+CHECK | electrode_tau_s | s8 | any | 12 | A sluggish electrode after calibration may not reach the sample value
+CHECK | syringe_c | s6 | any | 8 | A warm syringe speeds oxygen consumption during transport

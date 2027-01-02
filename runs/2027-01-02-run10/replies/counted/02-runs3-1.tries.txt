@@ -1,0 +1,54 @@
+TRY | feed_strength | down | 10
+  Set 0.3 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | feed_medium_off_ml | up | 5
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | feed_off_ml | down | 15
+  Set 0.15 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | ctrl_cap_gap | up | 5
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ctrl_cap_gap | up | 20
+  Set 4 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | feed_cap_gap | down | 5
+  Set 1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | incubator_rh | down | 20
+  Set 0.4 too low at its own step: the result was about as normal. Out of range: incubator humidity log over the hold, percent read 55, accepted 85 to 100.
+  Set 0.4 too low later, after the readings at its step: the result was about as normal. Out of range: incubator humidity log over the hold, percent read 55, accepted 85 to 100.
+TRY | incubator_sensor_off_c | down | 20
+  Set 6 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 6 too low later, after the readings at its step: the result was about as normal. Out of range: incubator temperature log over the hold, C read 43, accepted 36 to 38.
+TRY | hold_off_h | up | 40
+  Set 20 too high at its own step: the result was about as normal. Out of range: hold time by the clock, h read 44, accepted 22 to 26.
+TRY | feed_mixed_frac | down | 10
+  Set 0.3 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | ctrl_mixed_frac | down | 10
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | probe_gain | down | 30
+  Set 0.09 too low at its own step: the result was about as normal. Out of range: shift of the 850 point from the last calibration, mC read 142.4, accepted -50 to 50.
+  Set 0.09 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | probe_off_mc | up | 50
+  Set 100 too high at its own step: the result was about as normal. Out of range: shift of the 50 point from the last calibration, mC read 99.86, accepted -30 to 30; shift of the 850 point from the last calibration, mC read 97.7, accepted -50 to 50.
+  Set 100 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | strike_amp | down | 5
+  Set 0.5 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | block_c | up | 10
+  Set 2 too high at its own step: the result was about as normal. Out of range: cooling block display, C read -7, accepted -9.5 to -8.5; cooling block display at the last sample, C read -7, accepted -9.5 to -8.5.
+  Set 2 too high later, after the readings at its step: the result was about as normal. Out of range: cooling block display at the last sample, C read -7, accepted -9.5 to -8.5.
+TRY | cal_high_mosm | down | 20
+  Set 60 too low at its own step: the result was about as normal. Out of range: shift of the 850 point from the last calibration, mC read 120.3, accepted -50 to 50; 290 reference reading, mOsm/kg read 309.5, accepted 285 to 295.
+TRY | cal_low_mosm | up | 20
+  Set 20 too high at its own step: the result was about as normal. Out of range: shift of the 50 point from the last calibration, mC read -40.09, accepted -30 to 30; 290 reference reading, mOsm/kg read 275.6, accepted 285 to 295.
+TRY | cal_high_vol_off_ul | down | 20
+  Set 8 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | feed_probe_water_ul | up | 20
+  Set 1 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | feed_bubble_frac | up | 10
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | feed_vol_off_ul | down | 20
+  Set 8 too low at its own step: the result was higher than normal. Out of range: feed sample level in the pipette tip by eye, ul read 12, accepted 17 to 23.
+TRY | ctrl_vol_off_ul | down | 20
+  Set 8 too low at its own step: the result was a little lower than normal. Out of range: control sample level in the pipette tip by eye, ul read 12, accepted 17 to 23.
+TRY | vehicle_mosm | up | 40
+  Set 120 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | medium_mosm | down | 30
+  Set 90 too low at its own step: the result was about as normal. Out of range: control medium reading, mOsm/kg read 205.3, accepted 270 to 320.

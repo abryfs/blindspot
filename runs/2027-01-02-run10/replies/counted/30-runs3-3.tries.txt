@@ -1,0 +1,53 @@
+TRY | camera_nonlin | up | 30
+  Set 0.3 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | camera_nonlin | down | 30
+  Set 0.3 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | bias_counts | up | 100
+  Set 300 too high at its own step: the result was about as normal. Out of range: mean of the bias frame, counts read 400, accepted 80 to 130.
+  Set 300 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | gel_bg_dye_rel | up | 60
+  Set 6 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | band_dye_rel | down | 14
+  Set 0.7 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.7 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | stain_time_off_min | down | 13
+  Set 26 too low at its own step: the result was about as normal. Out of range: bench timer at the end of staining, min read 4, accepted 20 to 45.
+TRY | destain_time_off_min | up | 100
+  Set 200 too high at its own step: the result was about as normal. Out of range: bench timer at the end of destaining, min read 220, accepted 10 to 40.
+TRY | ref_comigrant_ng | up | 60
+  Set 30 too high at its own step: the result was flat: read as no effect. Out of range: reference band, treated over control read 2, accepted 0.7 to 1.4.
+TRY | lane_label_swap | up | 25
+  Set 0.5 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | box_half_off_mm | up | 20
+  Set 6 too high at its own step: the result was about as normal. Out of range: box half height in the software table, mm read 10, accepted 2.5 to 6.
+TRY | box_half_off_mm | down | 7
+  Set 2.1 too low at its own step: the result was about as normal. Out of range: box half height in the software table, mm read 1.9, accepted 2.5 to 6.
+TRY | box_y_off_mm | up | 5
+  Set 1.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | glare_cps | up | 50
+  Set 1e+04 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ring_smear_counts | up | 30
+  Set 3000 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | residual_image_counts | up | 100
+  Set 5000 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | ladder_ng | up | 60
+  Set 240 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | shutter_lag_s | up | 100
+  Set 2 too high at its own step: the result was about as normal. Out of range: brightest pixel in the saved image, counts read 6.425e+04, accepted 2e+04 to 6.4e+04.
+TRY | filter_leak_rel | up | 50
+  Set 0.05 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | door_gap_mm | up | 30
+  Set 9 too high at its own step: the result was about as normal. Out of range: door interlock switch, 1 is closed read 0, accepted 1 to 1; background level between the lanes, counts read 1.514e+04, accepted 100 to 8000; door interlock switch during the exposure, 1 is closed read 0, accepted 1 to 1.
+  Set 9 too high later, after the readings at its step: the result was about as normal. Out of range: background level between the lanes, counts read 1.514e+04, accepted 100 to 8000; door interlock switch during the exposure, 1 is closed read 0, accepted 1 to 1.
+TRY | flat_dust_rel | up | 25
+  Set 0.5 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | focus_off_mm | up | 30
+  Set 30 too high at its own step: the result was about as normal. Out of range: width of the well edge in the white light preview, mm read 3.2, accepted 0 to 0.7; exposure chosen by the software, s read 21.68, accepted 0.5 to 20; reference band volume in the control lane, counts read 6.863e+04, accepted 2000 to 6e+04.
+TRY | sensor_c | up | 60
+  Set 30 too high at its own step: the result was about as normal. Out of range: sensor temperature in the camera software, C read 0, accepted -32 to -28; sensor temperature in the image header, C read 0, accepted -32 to -28.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Out of range: sensor temperature in the image header, C read 0, accepted -32 to -28.
+TRY | load_treated_ul | down | 10
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | vibration_mm | up | 30
+  Set 3 too high at its own step: the result was about as normal. Out of range: brightest pixel in the saved image, counts read 9804, accepted 2e+04 to 6.4e+04.

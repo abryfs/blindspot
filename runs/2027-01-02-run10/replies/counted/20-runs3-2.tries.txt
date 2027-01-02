@@ -1,0 +1,56 @@
+TRY | room_c | up | 8
+  Set 5.6 too high at its own step: the result was a little lower than normal. Out of range: room wall display, C read 27.6, accepted 19 to 25; room wall display at the end of the session, C read 27.6, accepted 19 to 25.
+  Set 5.6 too high later, after the readings at its step: the result was a little lower than normal. Out of range: room wall display at the end of the session, C read 27.6, accepted 19 to 25.
+TRY | room_probe_off_c | up | 15
+  Set 6 too high at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 6 too high later, after the readings at its step: the result was about as normal. Out of range: room wall display at the end of the session, C read 28, accepted 19 to 25.
+TRY | noise_db | up | 10
+  Set 40 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | acclim_min | down | 10
+  Set 50 too low at its own step: the result was a little lower than normal. Out of range: settling time in the session log, min read 10, accepted 30 to 120.
+TRY | balance_off_g | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | rod_moist_frac | up | 8
+  Set 0.24 too high at its own step: the result was a little lower than normal. Out of range: dampness of the rod to a gloved finger, 0 dry to 1 wet read 0.2757, accepted 0 to 0.25.
+  Set 0.24 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | odour_frac | up | 10
+  Set 0.5 too high at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | rod_wear_frac | up | 10
+  Set 0.4 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | tilt_deg | up | 15
+  Set 6 too high at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 6 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | belt_slip_frac | up | 15
+  Set 0.15 too high at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.15 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | motor_max_rpm | down | 12
+  Set 48 too low at its own step: the result was higher than normal. Out of range: speed display with the empty rod at top speed, rpm read 32, accepted 38 to 42; top speed in the exported speed trace, rpm read 32, accepted 38 to 42.
+  Set 48 too low later, after the readings at its step: the result was higher than normal. Out of range: top speed in the exported speed trace, rpm read 32, accepted 38 to 42.
+TRY | train_s | down | 12
+  Set 180 too low at its own step: the result was about as normal. Out of range: mean training time on the lane timers, s read 180, accepted 270 to 450.
+TRY | train_rest_min | down | 8
+  Set 8 too low at its own step: the result was about as normal. Out of range: rest between training trials in the log, min read 2, accepted 5 to 30.
+TRY | stock_mg_ml | down | 16
+  Set 0.48 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | leak_frac | up | 12
+  Set 0.36 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | syringe_swap_frac | up | 20
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | wait_min | up | 30
+  Set 60 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: time since injection on the bench timer, min read 90, accepted 25 to 40.
+TRY | hold_s | up | 20
+  Set 80 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | trip_delay_s | up | 50
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | missed_fall_frac | up | 15
+  Set 0.15 too high at its own step: the result was a little lower than normal. Out of range: share of fallen mice whose lane timer was seen still running read 0.15, accepted 0 to 0.1.
+TRY | false_trip_frac | up | 20
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | cling_frac | up | 5
+  Set 0.15 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | lane_mix_frac | up | 25
+  Set 0.25 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | blank_as_zero_frac | up | 15
+  Set 0.15 too high at its own step: the result was a little lower than normal. Out of range: share of expected latency cells filled in the sheet read 0.85, accepted 0.95 to 1.

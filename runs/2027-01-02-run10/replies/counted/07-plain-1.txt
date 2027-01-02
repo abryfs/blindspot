@@ -1,0 +1,8 @@
+CHECK | compound_stock_mm | s4 | 3 | any | a weak stock hides the effect and no reading sees it
+CHECK | dosing_mix_um | s4 | 3 | any | an under-strength mix hides the effect and no reading sees it
+CHECK | misplaced_fraction | s4 | 0 | 3 | compound put in the wrong wells hides the effect
+CHECK | treated_seed_ratio | s2 | any | 3 | over-seeded treated wells hide loss
+CHECK | vehicle_dmso_pct | s4 | any | 4 | toxic vehicle lowers the control and hides the effect
+CHECK | vehicle_bubble_loss | s7 | 0 | 3 | bubbles lower the vehicle signal and shrink the apparent loss
+CHECK | contaminant_cells_eq | s8 | 0 | 3 | contamination adds signal, and the cloudiness reading is too coarse to catch it
+CHECK | exposure_h | s5 | 3 | any | a short exposure hides the effect

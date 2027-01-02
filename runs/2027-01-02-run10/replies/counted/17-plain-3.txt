@@ -1,0 +1,8 @@
+CHECK | stain_err | s1 | 3 | 3 | Directly skews the normalised ratio and passes the wide stain range
+CHECK | flat_err | s8 | 3.5 | 3.5 | Uneven imaging biases treated against control with no reading to show it
+CHECK | bubble_frac | s8 | any | 6 | Bubbles over bands distort the ratio unseen
+CHECK | overlap_frac | s4 | any | 7 | Overlapped membrane misses primary antibody, checked after overnight rotation
+CHECK | blocked_frac | s1 | 6 | any | Poor blocking raises background and flattens the difference
+CHECK | ab2_ng_ml | s5 | 10 | 20 | Excess secondary depletes substrate and compresses bands, very low loses signal
+CHECK | ecl_active | s8 | 8 | any | Weak substrate loses signal that the count range may still accept
+CHECK | ab1_active | s4 | 9 | any | Degraded primary weakens the specific signal relative to background

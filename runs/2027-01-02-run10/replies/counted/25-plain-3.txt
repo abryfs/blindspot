@@ -1,0 +1,9 @@
+CHECK | retrieval_ph | s4 | 7 | 10 | no reading covers retrieval buffer pH, and a wrong pH weakens antigen recovery
+CHECK | pad_c | s4 | 5 | 5 | a pad sensor offset hides the true retrieval temperature from the thermistor and log
+CHECK | retrieval_evaporated | s4 | any | 7 | a section drying during retrieval is otherwise unseen
+CHECK | wax_left | s4 | any | 7 | residual wax blocks staining and may affect sample and control unevenly
+CHECK | ab_stock_ug_ml | s2 | 4 | 30 | a weak antibody stock can pass the volume and expiry readings
+CHECK | ab_activity | s5 | 5 | any | degraded antibody can leave the positive control still in range
+CHECK | residual_buffer_ul | s5 | any | 7 | leftover buffer dilutes the primary antibody without changing the dispensed volume
+CHECK | ab_spread | s6 | 6 | any | poor coverage of the section during incubation is not read anywhere
+CHECK | section_um | s1 | 4 | 15 | thin sections lower the optical density and can flatten a real difference

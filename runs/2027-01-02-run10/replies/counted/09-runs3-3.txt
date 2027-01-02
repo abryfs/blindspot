@@ -1,0 +1,9 @@
+CHECK | phmeter_off | s2 | 13 | 13 | buffer pH error is invisible to the meter reading
+CHECK | inhibitor_frac | s2 | 8 | any | missing inhibitor loses activity with no reading
+CHECK | standard_err | s7 | 8 | any | low standards lower the result unseen
+CHECK | dilution_err | s8 | 9 | any | under-loading protein lowers activity, no reading
+CHECK | well_ul | s8 | 7 | any | short well volume lowers rate unseen
+CHECK | substrate_frac | s8 | 20 | any | severe substrate shortage would flatten the rate
+CHECK | baseline_drift_a_min | s9 | 14 | any | negative drift subtracts from the measured rate
+CHECK | extract_c | s8 | any | 12 | warm extract while waiting degrades enzyme unread
+CHECK | lysate_c | s6 | any | 12 | warming after the infrared reading goes unseen

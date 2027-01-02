@@ -1,0 +1,8 @@
+CHECK | carry_c_in_t_frac | s8 | any | 15 | control carried into treated lane directly dilutes the effect
+CHECK | intact_t_frac | s8 | 7 | any | degradation of treated sample lowers the result, even late
+CHECK | baseline_err_counts | s8 | 14 | 45 | low baseline error compresses the ratio; huge errors distort it
+CHECK | hrp_frac | s8 | 16 | any | near-total loss of secondary signal would read flat
+CHECK | lum_activity_frac | s8 | 16 | any | dead substrate leaves only background
+CHECK | exposure_off_s | s8 | 100 | 300 | extreme exposure loses the signal or saturates it
+CHECK | ab1_ugml | s3 | 17 | any | very little primary antibody leaves no target signal
+CHECK | ccd_gain | s8 | 35 | any | very low camera gain buries the target in background

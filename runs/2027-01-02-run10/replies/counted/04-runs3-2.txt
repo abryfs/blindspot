@@ -1,0 +1,8 @@
+CHECK | intact_t_frac | s8 | 4 | any | 0.45 loss read flat with no reading out; s8 also catches later degradation
+CHECK | carry_c_in_t_frac | s3 | any | 22 | carryover dilutes the effect and no reading sees it
+CHECK | baseline_err_counts | s8 | 16 | any | a low baseline compresses the fold change
+CHECK | samp_t_mgml | s2 | any | 28 | overloading the treated sample lowered the result unseen
+CHECK | exposure_off_s | s8 | any | 80 | very long exposure may saturate the target peak
+CHECK | lum_activity_frac | s8 | 18 | any | nearly dead substrate would lose the target signal
+CHECK | hrp_frac | s8 | 18 | any | nearly dead HRP would lose the target signal
+CHECK | ab1_ugml | s3 | 17 | any | almost no primary antibody would leave no target signal

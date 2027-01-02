@@ -1,0 +1,9 @@
+CHECK | treated_lysate_ul | s3 | 3 | any | less treated lysate directly lowers the treated result
+CHECK | control_lysate_ul | s3 | any | 3 | extra untreated lysate shrinks the difference
+CHECK | treated_buffer_ul | s3 | any | 3.5 | over-dilution of treated sample hides an increase
+CHECK | control_buffer_ul | s3 | 3.5 | any | under-dilution of untreated sample raises its reading
+CHECK | treated_ul | s5 | 3 | any | short treated aliquot lowers its colour
+CHECK | control_ul | s5 | any | 3 | large untreated aliquot raises its colour
+CHECK | control_cuvette_haze_a | s9 | any | 3 | haze on the untreated cuvette masks the difference
+CHECK | bsa_stock_mg_ml | s2 | any | 8 | a strong stock steepens the curve and compresses sample differences
+CHECK | dtt_mm | s3 | any | 10 | reducing agent adds background colour that can swamp or saturate the samples

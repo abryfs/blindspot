@@ -1,0 +1,66 @@
+TRY | dose_pct | down | 20
+  Set 0.2 too low at its own step: the result was a little lower than normal. Out of range: additive by balance, percent of the liquid read 0.8, accepted 0.97 to 1.03.
+TRY | dissolved_frac | down | 10
+  Set 0.2 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | torque_gain | down | 20
+  Set 0.1 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 180, accepted 190 to 210.
+  Set 0.1 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | residual_torque_unm | down | 100
+  Set 10 too low at its own step: the result was about as normal. Out of range: torque in free rotation without a sample, uN.m read -10, accepted -1 to 1.
+  Set 10 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | cone_radius_mm | up | 20
+  Set 0.4 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | cone_angle_deg | up | 20
+  Set 0.1 too high at its own step: the result was a little lower than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 181.8, accepted 190 to 210.
+TRY | cone_trunc_mm | up | 30
+  Set 0.03 too high at its own step: the result was higher than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 223, accepted 190 to 210.
+TRY | plate_c | up | 40
+  Set 2 too high at its own step: the result was a little lower than normal. Out of range: Peltier plate temperature display, C read 27, accepted 24.9 to 25.1; viscosity of the standard oil, certificate 200 mPa.s read 179.2, accepted 190 to 210; plate temperature display during the oil run, C read 27, accepted 24.9 to 25.1; plate temperature display at the start of the rest, C read 27, accepted 24.9 to 25.1; plate temperature display through the rest and the run, C read 27, accepted 24.9 to 25.1.
+  Set 2 too high later, after the readings at its step: the result was a little lower than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 179.2, accepted 190 to 210; plate temperature display during the oil run, C read 27, accepted 24.9 to 25.1; plate temperature display at the start of the rest, C read 27, accepted 24.9 to 25.1; plate temperature display through the rest and the run, C read 27, accepted 24.9 to 25.1.
+TRY | pt100_off_c | down | 30
+  Set 3 too low at its own step: the result was higher than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 235.9, accepted 190 to 210.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Out of range: plate temperature display during the oil run, C read 28, accepted 24.9 to 25.1; plate temperature display at the start of the rest, C read 28, accepted 24.9 to 25.1; plate temperature display through the rest and the run, C read 28, accepted 24.9 to 25.1.
+TRY | coolant_lpm | down | 10
+  Set 0.5 too low at its own step: the result was flat: read as no effect. Out of range: coolant flow indicator, l/min read 0.1, accepted 0.4 to 1.5; viscosity of the standard oil, certificate 200 mPa.s read 66.57, accepted 190 to 210; plate temperature display during the oil run, C read 45, accepted 24.9 to 25.1; plate temperature display at the start of the rest, C read 45, accepted 24.9 to 25.1; plate temperature display through the rest and the run, C read 45, accepted 24.9 to 25.1.
+  Set 0.5 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 66.57, accepted 190 to 210; plate temperature display during the oil run, C read 45, accepted 24.9 to 25.1; plate temperature display at the start of the rest, C read 45, accepted 24.9 to 25.1; plate temperature display through the rest and the run, C read 45, accepted 24.9 to 25.1.
+TRY | zero_debris_mm | up | 15
+  Set 0.03 too high at its own step: the result was a little lower than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 181.3, accepted 190 to 210.
+TRY | lift_gain | down | 20
+  Set 0.1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | solvent_left_ml | up | 30
+  Set 0.09 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | sample_ml | down | 10
+  Set 0.2 too low at its own step: the result was flat: read as no effect. Out of range: gap filled to the rim, judged by eye as a fraction read 0.7878, accepted 0.95 to 1; gap still filled to the rim after the run, by eye read 0.7878, accepted 0.95 to 1.
+TRY | bubble_frac | up | 20
+  Set 0.1 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: bubbles seen in the loaded sample, fraction read 0.1, accepted 0 to 0.029.
+  Set 0.1 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | sample_load_c | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | gap_mm | up | 20
+  Set 0.02 too high at its own step: the result was a little lower than normal. Out of range: gap display, mm read 0.12, accepted 0.098 to 0.102.
+  Set 0.02 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | rim_fill_frac | down | 15
+  Set 0.15 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: gap filled to the rim, judged by eye as a fraction read 0.85, accepted 0.95 to 1; gap still filled to the rim after the run, by eye read 0.85, accepted 0.95 to 1.
+  Set 0.15 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: gap still filled to the rim after the run, by eye read 0.85, accepted 0.95 to 1.
+TRY | overhang_mm | up | 20
+  Set 2 too high at its own step: the result was higher than normal. Out of range: sample standing out past the rim, by eye, mm read 2, accepted 0 to 0.7.
+  Set 2 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | hold_s | down | 30
+  Set 150 too low at its own step: the result was a little lower than normal. Out of range: rest time in the run log, s read 30, accepted 170 to 200.
+TRY | hood_off_c | up | 40
+  Set 4 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | trap_open_frac | up | 12
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: solvent trap seating, by eye, fraction open read 0.6, accepted 0 to 0.3.
+  Set 0.6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | motor_rad_s | up | 100
+  Set 0.2 too high at its own step: the result was about as normal. Out of range: shear rate from the speed encoder, 1/s read 111.5, accepted 99 to 101.
+TRY | slip_frac | up | 20
+  Set 0.2 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | point_s | down | 25
+  Set 25 too low at its own step: the result was a little lower than normal. Out of range: measuring point duration in the run log, s read 5, accepted 25 to 35.
+TRY | air_bar | down | 30
+  Set 3 too low at its own step: the result was higher than normal. Out of range: air supply gauge, bar read 2, accepted 4.5 to 6; torque in free rotation without a sample, uN.m read 600, accepted -1 to 1; viscosity of the standard oil, certificate 200 mPa.s read 383.3, accepted 190 to 210; air supply pressure switch, bar read 2, accepted 4.5 to 6.
+  Set 3 too low later, after the readings at its step: the result was higher than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 383.3, accepted 190 to 210; air supply pressure switch, bar read 2, accepted 4.5 to 6.
+TRY | encoder_gain | up | 100
+  Set 0.1 too high at its own step: the result was higher than normal. Out of range: viscosity of the standard oil, certificate 200 mPa.s read 220, accepted 190 to 210.

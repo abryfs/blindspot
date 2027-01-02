@@ -1,0 +1,6 @@
+CHECK | illumination_lux | s5 | 10 | 10 | light can drift after the s1 lux reading, and nothing else rechecks it
+CHECK | center_zone_line_offset_cm | s4 | 5 | 5 | a misdrawn central zone distorts the result and no reading sees it
+CHECK | reflection_artifact | s4 | any | 8 | the tracker can follow a glare spot instead of the mouse
+CHECK | center_sample_loss | s6 | any | 20 | lost central samples directly erase central time
+CHECK | software_scale_gain | s6 | 20 | 30 | a wrong analysis gain can shrink or distort the effect unseen
+CHECK | report_rounding | s6 | 12 | 12 | coarse or shifted reporting can mask a difference in seconds

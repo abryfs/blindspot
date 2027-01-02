@@ -1,0 +1,8 @@
+CHECK | stain_pct | s7 | 7 | any | weak dye flattens the difference, with no reading on it
+CHECK | stain_ph | s7 | 8 | 7 | true pH, since a faulty meter can hide it
+CHECK | wash_min | s7 | any | 22 | long rinsing strips the dye unnoticed
+CHECK | dewax_min | s7 | 9 | any | leftover wax blocks staining
+CHECK | section_um | s5 | 3.5 | 20 | true thickness, since the microtome only shows its setting
+CHECK | region_on_glass_frac | s8 | any | 11 | bare glass in the region dilutes the difference
+CHECK | stray_frac | s8 | any | 16 | stray light compresses optical density
+CHECK | bath_c | s6 | any | 14 | an overheated bath can damage collagen while a faulty sensor reads normal

@@ -1,0 +1,7 @@
+CHECK | treated_carryover_frac | s4 | any | 22 | raw water left in the softened sample directly erases the difference
+CHECK | treated_flask_residue_mg | s4 | any | 50 | hardness left in the flask inflates the softened result
+CHECK | treated_copper_mg_l | s4 | any | 20 | copper can block the indicator and push the softened endpoint late
+CHECK | treated_overshoot_ml | s8 | any | 80 | a large late endpoint, from any cause, raises softened hardness
+CHECK | treated_ph | s8 | 9 | any | pH can drift after the meter reading and spoil the endpoint
+CHECK | dye_active_frac | s8 | 12 | any | dye that degrades later gives no clear blue endpoint
+CHECK | bench_lux | s8 | 5 | any | dim light at the last titration hides the colour change

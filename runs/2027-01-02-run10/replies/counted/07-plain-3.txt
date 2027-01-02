@@ -1,0 +1,8 @@
+CHECK | compound_stock_mm | s4 | 3 | any | weak stock gives a low dose and hides the effect
+CHECK | dosing_mix_um | s4 | 3 | any | a dilute mix gives a low dose and hides the effect
+CHECK | dosed_ul | s4 | 3 | any | a short compound volume gives a low dose
+CHECK | misplaced_fraction | s4 | any | 3 | compound put in the wrong wells hides the effect
+CHECK | treated_seed_ratio | s2 | any | 3 | extra cells in treated wells dilute the loss
+CHECK | exposure_h | s5 | 3 | any | a short exposure lets less effect develop
+CHECK | contaminant_cells_eq | s6 | any | 4 | bacteria add ATP signal in treated wells and mask the loss
+CHECK | vehicle_bubble_loss | s7 | any | 3 | bubbles cut the vehicle signal and shrink the apparent loss

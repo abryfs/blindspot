@@ -1,0 +1,9 @@
+CHECK | pellet_medium_frac | s1 | any | 4 | extra medium means fewer cells, and nothing reads it
+CHECK | dtt_mm | s2 | any | 10 | reducing agent inflates BCA signal and can mask differences, unread
+CHECK | buffer_ul | s2 | any | 12 | extra buffer dilutes the lysate yet passes the level reading
+CHECK | bead_diam_mm | s3 | 6 | 7 | wrong bead size weakens lysis but weighs the same
+CHECK | belt_slip_frac | s5 | any | 6 | motor tachometer cannot see the tube shaking slower
+CHECK | mill_tacho_gain | s5 | any | 10 | a wrong tachometer shows correct speed while the mill runs slow
+CHECK | sample_ul | s7 | 7 | any | a short sample passes the by-eye tip reading
+CHECK | diluent_ul | s7 | any | 12 | over-dilution lowers the result within the saved level range
+CHECK | std_strength_frac | s7 | any | 5 | a strong standard lowers calculated protein while staying in range

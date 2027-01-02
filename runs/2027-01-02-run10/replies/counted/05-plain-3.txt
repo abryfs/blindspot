@@ -1,0 +1,8 @@
+CHECK | swap_frac | s1 | any | 5 | mix-ups shrink the difference and no reading sees them
+CHECK | bench_h | s1 | any | 12 | warm time before the logger starts goes unrecorded
+CHECK | unpack_h | s6 | any | 25 | warm time after the logger stops goes unrecorded
+CHECK | treated_ul | s7 | 6 | any | under-pipetted treated samples shrink the difference
+CHECK | control_ul | s7 | any | 6 | over-pipetted controls shrink the difference
+CHECK | bubble_od | s8 | any | 7 | bubbles distort sample absorbance without tripping plate controls
+CHECK | tube_contact | s6 | any | 6 | tubes against ice packs can freeze unseen by the logger
+CHECK | payload_c | s6 | 9 | 7 | direct arrival temperature of the tubes, independent of the logger

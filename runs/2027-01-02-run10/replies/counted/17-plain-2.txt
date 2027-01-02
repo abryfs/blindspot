@@ -1,0 +1,8 @@
+CHECK | stain_err | s1 | 3 | 3 | goes straight into the ratio's denominator, and the stain range is wide
+CHECK | flat_err | s8 | 4 | 4 | uneven imaging shifts treated against control, and no reading sees it
+CHECK | blocked_frac | s1 | 6 | any | poor blocking raises background and flattens band differences
+CHECK | overlap_frac | s4 | any | 8 | overlapped membrane misses primary, checked after the overnight turn
+CHECK | bubble_frac | s8 | any | 7 | bubbles over bands can mask a real difference
+CHECK | ab2_ng_ml | s5 | 10 | 25 | too much HRP exhausts substrate, and too little loses the signal
+CHECK | ecl_active | s8 | 8 | any | weak substrate runs out on strong bands and compresses the ratio
+CHECK | ab1_active | s4 | 10 | any | badly degraded primary leaves the bands too weak to show a difference

@@ -1,0 +1,6 @@
+CHECK | treated_ul | s7 | 2.5 | any | 10 low read as flat with no reading tripped
+CHECK | control_ul | s7 | any | 3 | high control volume shrinks the difference unseen
+CHECK | swap_frac | s1 | any | 5 | swapped tubes dilute the difference and no reading sees it
+CHECK | unpack_h | s6 | any | 100 | long wait after logger stops is unrecorded
+CHECK | bench_h | s1 | any | 50 | long bench time degrades the peptide unseen
+CHECK | rcv_fridge_off_c | s6 | any | 30 | wrong display can hide a warm receiving fridge

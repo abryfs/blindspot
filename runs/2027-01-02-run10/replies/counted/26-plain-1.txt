@@ -1,0 +1,6 @@
+CHECK | mix_frac | s6 | 3.5 | any | Poor mixing shrinks the measured oxygen fall, and no reading shows it
+CHECK | slope_fit_gain | s6 | 4 | 4 | Scales the result directly and has no reading
+CHECK | report_scale | s6 | 8 | 8 | Scales the reported MO2 directly and has no reading
+CHECK | meas_o2_offset_mgL | s6 | 4 | 4 | Can distort the measured oxygen fall without any reading showing it
+CHECK | leak_rate_mgL_per_min | s6 | any | 4 | A leak starting after the blank is not subtracted and masks uptake
+CHECK | optode_span_drift | s6 | 4 | 4 | Drift after the calibration and start readings rescales the slope unseen

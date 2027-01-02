@@ -1,0 +1,9 @@
+CHECK | enzyme_activity | s5 | 9 | any | weak enzyme gives no product, and no reading sees it
+CHECK | inhibition | s3 | any | 10 | inhibitor blocks amplification unseen
+CHECK | mg_mm | s2 | 12 | 15 | too little or too much magnesium stalls LAMP
+CHECK | tube_gap_c | s6 | any | 10 | poor contact leaves tube cold while block displays look normal
+CHECK | primer_um | s2 | 13 | 30 | wrong primer level suppresses yield
+CHECK | dntp_mm | s2 | 14 | 20 | low dNTP limits product, high dNTP ties up magnesium
+CHECK | product_ul | s7 | 6 | any | short transfer into dye reads as low DNA
+CHECK | enzyme_u | s2 | 15 | 110 | a missed or badly underdosed enzyme addition hides the effect
+CHECK | lamp_gain | s9 | 25 | any | lamp drop after calibration lowers the sample reading

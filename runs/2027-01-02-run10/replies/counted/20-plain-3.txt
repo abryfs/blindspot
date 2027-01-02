@@ -1,0 +1,8 @@
+CHECK | stock_mg_ml | s5 | 9 | 20 | No reading sees a wrong solution strength
+CHECK | syringe_gain | s5 | 12 | 25 | The syringe scale cannot reveal its own delivery error
+CHECK | leak_frac | s5 | any | 9 | Leaked dose is invisible to the volume reading
+CHECK | syringe_swap_frac | s5 | any | 12 | Swapped syringes mix the groups and shrink the difference
+CHECK | belt_slip_frac | s8 | any | 14 | A slipping rod turns slower than displayed, and slip can start late
+CHECK | false_trip_frac | s8 | any | 18 | False stops dilute the latencies and nothing reads them
+CHECK | lane_mix_frac | s8 | any | 12 | Mixed-up lanes blur the groups at export
+CHECK | rod_wear_frac | s2 | any | 10 | A worn rod changes grip and has no reading

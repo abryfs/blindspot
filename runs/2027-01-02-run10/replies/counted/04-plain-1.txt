@@ -1,0 +1,8 @@
+CHECK | intact_t_frac | s8 | 4 | any | degraded treated lysate lowers target and can still change late
+CHECK | carry_c_in_t_frac | s3 | any | 18 | control carried into treated pulls fold change toward one
+CHECK | baseline_err_counts | s8 | any | 4 | added baseline area dilutes the ratio toward one
+CHECK | stray_counts | s8 | any | 30 | stray light offsets both target signals and flattens the ratio
+CHECK | exposure_off_s | s8 | 40 | 40 | long exposure saturates, very short one loses signal in background
+CHECK | ab1_ugml | s3 | 9 | any | limiting primary antibody compresses the stronger signal
+CHECK | samp_t_mgml | s2 | 12 | 15 | overloaded or very dilute treated sample distorts the target response
+CHECK | unbound_frac | s7 | any | 12 | leftover antibody raises background and masks the difference

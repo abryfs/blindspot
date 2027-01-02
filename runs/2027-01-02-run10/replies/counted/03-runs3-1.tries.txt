@@ -1,0 +1,53 @@
+TRY | stock_mm | down | 20
+  Set 10 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | p20_gain | down | 30
+  Set 0.6 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | stock_ul | down | 20
+  Set 8 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | vehicle_ul | up | 20
+  Set 8 too high at its own step: it cannot go that far. Nothing was run.
+TRY | broth_strength | up | 20
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: vehicle wells raw OD600 at the last reading read 1.882, accepted 0.8 to 1.8.
+TRY | contaminant_frac | up | 20
+  Set 0.02 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | inoculum_od | up | 20
+  Set 0.04 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.04 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | overnight_od | down | 20
+  Set 8 too low at its own step: it cannot go that far. Nothing was run.
+  Set 8 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | cuvette_culture_ul | up | 20
+  Set 40 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | compound_mix_ul | down | 20
+  Set 40 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | seed_compound_ul | up | 20
+  Set 40 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | plate_swap_frac | up | 20
+  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | chamber_c | up | 20
+  Set 6 too high at its own step: the result was about as normal. Out of range: reader chamber temperature display, C read 43, accepted 36.5 to 37.5; reader temperature log over the run, C read 43, accepted 36.5 to 37.5.
+  Set 6 too high later, after the readings at its step: the result was about as normal. Out of range: reader temperature log over the run, C read 43, accepted 36.5 to 37.5.
+TRY | shake_cpm | down | 30
+  Set 300 too low at its own step: it cannot go that far. Nothing was run.
+  Set 300 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | lid_fog_od | up | 30
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | stray_frac | up | 30
+  Set 0.015 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | evap_ul | up | 30
+  Set 150 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | run_hours | down | 20
+  Set 5 too low at its own step: the result was higher than normal. Out of range: readings in the run file read 21, accepted 41 to 41; vehicle wells raw OD600 at the last reading read 0.7462, accepted 0.8 to 1.8.
+TRY | blank_cells_od | up | 30
+  Set 0.0003 too high at its own step: the result was higher than normal. Out of range: mean raw OD600 of the assigned blanks at the last reading read 1.327, accepted 0.05 to 0.15.
+TRY | blank_map_frac | up | 20
+  Set 0.2 too high at its own step: the result was higher than normal. Out of range: mean raw OD600 of the assigned blanks at the last reading read 0.3394, accepted 0.05 to 0.15.
+TRY | fit_low_od | up | 20
+  Set 0.1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | fit_high_od | down | 20
+  Set 0.4 too low at its own step: it cannot go that far. Nothing was run.
+TRY | control_misref_frac | up | 20
+  Set 0.4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | treated_misref_frac | up | 20
+  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.

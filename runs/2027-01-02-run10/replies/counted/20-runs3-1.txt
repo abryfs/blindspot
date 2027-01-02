@@ -1,0 +1,8 @@
+CHECK | stock_mg_ml | s5 | 5 | any | low stock weakens the dose, and the syringe volume reading cannot see it
+CHECK | leak_frac | s5 | any | 5 | leaked dose cuts the effect, and no reading sees it
+CHECK | syringe_swap_frac | s5 | any | 5 | swapped drug and vehicle doses cut the effect, and no reading sees it
+CHECK | noise_db | s7 | any | 5 | loud noise lowers the result, and it can change later with no reading on it
+CHECK | cling_frac | s7 | any | 5 | clinging mice distort the latencies, and the clinging reading is only saved
+CHECK | lane_mix_frac | s8 | any | 5 | mixed-up lanes cut the effect, and no reading sees it
+CHECK | rod_wear_frac | s2 | any | 6 | a worn rod lowers the result, and the dampness reading does not see it
+CHECK | tilt_deg | s7 | 8 | 8 | a tilted rod lowers the result, it can change later, and no reading sees it

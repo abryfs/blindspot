@@ -1,0 +1,6 @@
+CHECK | center_zone_line_offset_cm | s4 | 6 | 6 | No reading sees a misdrawn central zone
+CHECK | reflection_artifact | s5 | any | 8 | Reflections can capture the tracker unseen during recording
+CHECK | center_sample_loss | s6 | any | 20 | Lost centre samples directly shrink the effect, with no reading
+CHECK | software_scale_gain | s6 | 20 | 30 | Analysis scaling error has no reading
+CHECK | illumination_lux | s5 | 10 | 15 | Light can drift after the s1 lux reading and change behaviour
+CHECK | tracking_jitter_cm | s6 | any | 7 | Jitter can rise after the s5 idle reading

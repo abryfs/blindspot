@@ -1,0 +1,8 @@
+CHECK | compound_stock_mm | s4 | 4 | any | a weak stock hides the effect, and no reading catches it
+CHECK | dosing_mix_um | s4 | 5 | any | a weak dosing mix hides the effect, and no reading catches it
+CHECK | treated_seed_ratio | s2 | any | 3 | extra cells in the treated wells hide the effect, and no reading catches it
+CHECK | misplaced_fraction | s4 | any | 3 | misplaced dosing lowers the effect, and no reading catches it
+CHECK | vehicle_dmso_pct | s4 | any | 4 | high vehicle DMSO lowers the effect, and no reading catches it
+CHECK | contaminant_cells_eq | s8 | any | 3 | contamination lowers the effect and can appear after the readings
+CHECK | vehicle_bubble_loss | s7 | any | 3 | bubbles in the vehicle wells lower the effect, and no reading catches it
+CHECK | exposure_h | s5 | 12 | any | a much shorter exposure hides the effect

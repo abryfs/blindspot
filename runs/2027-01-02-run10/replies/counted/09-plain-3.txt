@@ -1,0 +1,9 @@
+CHECK | buffer_ph | s2 | 10 | 10 | meter offset can hide a wrong true pH
+CHECK | lysate_c | s5 | any | 9 | IR offset can hide heating during milling
+CHECK | extract_c | s8 | any | 12 | warming on the wait can destroy activity unseen
+CHECK | tissue_c | s2 | any | 10 | thawing before lysis degrades enzyme, no reading
+CHECK | inhibitor_frac | s2 | 10 | any | missing inhibitor allows proteolysis, no reading
+CHECK | substrate_frac | s8 | 11 | 40 | low substrate lowers the rate, no reading
+CHECK | baseline_drift_a_min | s9 | 24 | 24 | background slope masks or distorts the enzyme rate
+CHECK | dilution_err | s8 | 13 | 18 | wrong protein load distorts specific activity
+CHECK | well_ul | s8 | 13 | 20 | wrong extract volume changes the rate, no reading

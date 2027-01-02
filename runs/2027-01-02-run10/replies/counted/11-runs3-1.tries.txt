@@ -1,0 +1,52 @@
+TRY | label_swap_frac | up | 10
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | db_position_wrong_frac | up | 15
+  Set 0.3 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: codes not on the list, scanner alarms read 5, accepted 0 to 0.
+TRY | wrong_position_frac | up | 8
+  Set 0.24 too high at its own step: the result was a little lower than normal. Out of range: codes not on the list, scanner alarms read 4, accepted 0 to 0.
+TRY | wrong_box_frac | up | 15
+  Set 0.3 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: box label match, fraction of listed tubes read 0.7, accepted 0.99 to 1; codes not on the list, scanner alarms read 5, accepted 0 to 0.
+TRY | well_swap_frac | up | 10
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | prior_thaws | up | 5
+  Set 5 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | past_warm_h | up | 30
+  Set 30 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: warm hours in the stored freezer log, h read 30, accepted 0 to 2.
+TRY | past_warm_h | up | 100
+  Set 100 too high at its own step: the result was flat: read as no effect. Out of range: warm hours in the stored freezer log, h read 100, accepted 0 to 2.
+TRY | freezer_c | up | 30
+  Set 60 too high at its own step: the result was about as normal. Out of range: freezer door display, C read -20, accepted -86 to -70; independent monitoring probe, C read -20, accepted -88 to -68.
+  Set 60 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | mix_frac | down | 10
+  Set 0.5 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | sample_ul | down | 8
+  Set 8 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | reagent_ul | down | 20
+  Set 40 too low at its own step: the result was about as normal. Out of range: standard well absorbance, OD read 0.65, accepted 0.7 to 1.5.
+TRY | plate_c | down | 10
+  Set 10 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 10 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | plate_c | up | 15
+  Set 15 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | standard_strength_frac | down | 8
+  Set 0.32 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | reader_gain | down | 12
+  Set 0.24 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | background_od | up | 8
+  Set 0.08 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | side_od | up | 30
+  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | bath_c | up | 20
+  Set 20 too high at its own step: the result was about as normal. Out of range: thermometer in the wet ice, C read 22, accepted -1 to 6.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | thaw_min | up | 100
+  Set 300 too high at its own step: the result was about as normal. Out of range: bench timer at the end of the thaw, min read 345, accepted 35 to 60.
+TRY | pick_min | up | 60
+  Set 120 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | carry_min | up | 60
+  Set 60 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | develop_min | down | 10
+  Set 10 too low at its own step: the result was about as normal. Out of range: timer at the end of development, min read 20, accepted 27 to 33.
+TRY | scanner_light_frac | down | 10
+  Set 0.5 too low at its own step: the result was about as normal. Every reading was in range.

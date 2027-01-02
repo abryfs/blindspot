@@ -1,0 +1,9 @@
+CHECK | dntp_mm | s1 | 9 | 70 | low dNTP clearly cut the result; a big excess would tie up magnesium
+CHECK | mg_mm | s1 | 16 | 30 | mild errors were harmless, but large ones either way would stall the reaction
+CHECK | primer_um | s1 | 18 | 90 | 12 low was harmless; a near absence of primer would give a flat result
+CHECK | enzyme_u | s1 | 18 | any | only a severe shortage of enzyme should hide an effect
+CHECK | enzyme_activity | s6 | 14 | any | dead enzyme shows in no reading, and it can fail during the run
+CHECK | inhibition | s3 | any | 13 | inhibition lowers the yield and no reading sees it
+CHECK | tube_gap_c | s6 | any | 17 | a poorly seated tube runs cold while the block displays look normal
+CHECK | product_ul | s7 | 5 | any | a short transfer lowers the result directly and shows in no reading
+CHECK | lamp_gain | s9 | 22 | any | a lamp drop after calibration would flatten the result unseen

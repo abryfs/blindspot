@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 5 | Mixed-up lanes pull fold change toward one, and no reading sees it
+CHECK | ref_comigrant_ng | s8 | any | 12 | A hidden band under the reference distorts normalisation before the reference reading trips
+CHECK | residual_image_counts | s6 | any | 12 | Ghost signal adds to bands and compresses the ratio
+CHECK | flat_dust_rel | s7 | any | 7 | Dust in the stored flat field can boost one band unnoticed
+CHECK | ring_smear_counts | s7 | any | 12 | Smear counts under the bands dilute the fold change
+CHECK | camera_nonlin | s6 | 15 | 15 | A nonlinear response compresses band ratios, and no reading tests it
+CHECK | bubble_frac | s6 | any | 5 | A bubble can distort a single band, and it can appear after gel placement
+CHECK | lint_ng | s6 | any | 10 | Fluorescent lint inside a box adds false signal to a band

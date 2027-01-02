@@ -1,0 +1,8 @@
+CHECK | treated_carryover_frac | s4 | any | 20 | raw water in the softened sample hides removal directly
+CHECK | treated_overshoot_ml | s8 | any | 60 | late or lost endpoint inflates softened hardness, whatever the cause
+CHECK | stopcock_weep_ml_min | s8 | any | 40 | leak during the last titration inflates softened titre
+CHECK | treated_copper_mg_l | s4 | any | 8 | copper blocks the indicator and spoils the softened endpoint
+CHECK | treated_ph | s8 | 10 | 14 | pH can drift after the meter reading and upset the endpoint
+CHECK | raw_ph | s7 | 10 | 14 | later pH drift can make raw hardness read low
+CHECK | raw_rinse_water_frac | s4 | any | 22 | diluted raw sample shrinks the difference yet may stay in range
+CHECK | raw_overshoot_ml | s7 | 70 | any | early raw endpoint lowers raw hardness and the apparent removal

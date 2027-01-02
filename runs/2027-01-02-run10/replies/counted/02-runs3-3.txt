@@ -1,0 +1,8 @@
+CHECK | feed_strength | s1 | 8 | any | a weak feed hides the effect and no reading sees it
+CHECK | feed_off_ml | s1 | 11 | any | a short feed dose lowers the result unnoticed
+CHECK | feed_mixed_frac | s3 | 8 | any | a poorly mixed feed tube reads low unnoticed
+CHECK | probe_gain | s8 | 9 | any | a late gain drop passes calibration and reference
+CHECK | probe_off_mc | s8 | any | 9 | a late offset shift between samples can flatten the result
+CHECK | feed_probe_water_ul | s8 | any | 11 | water on the probe dilutes the feed sample
+CHECK | vehicle_mosm | s1 | any | 60 | a concentrated vehicle raises the control within its accepted range
+CHECK | ctrl_cap_gap | s2 | any | 35 | a loose control cap concentrates the control and masks the difference

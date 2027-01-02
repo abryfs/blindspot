@@ -1,0 +1,8 @@
+CHECK | feed_off_ml | s1 | 11 | any | a short or missed feed addition still passes the level reading
+CHECK | feed_strength | s1 | 7 | any | a weak feed lot hides the effect and no reading sees it
+CHECK | vehicle_mosm | s1 | any | 30 | a concentrated vehicle raises the control and shrinks the difference
+CHECK | ctrl_cap_gap | s2 | any | 10 | a loose control cap concentrates the control by evaporation
+CHECK | feed_mixed_frac | s3 | 8 | any | poor mixing can leave the feed out of the sampled portion
+CHECK | feed_probe_water_ul | s8 | any | 12 | water left on the probe dilutes the supplemented sample
+CHECK | probe_off_mc | s8 | 8 | 8 | offset drift after calibration can shift either sample and mask the difference
+CHECK | probe_gain | s8 | 8 | 8 | gain drift after calibration or the reference check can distort the difference

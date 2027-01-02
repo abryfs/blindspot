@@ -1,0 +1,8 @@
+CHECK | trt_dose_frac | s6 | 5 | any | a weak dose hides the effect and no reading sees it
+CHECK | sam_gain | s7 | any | 2 | drift after the second match lowers the treated rate
+CHECK | ref_gain | s7 | 2 | any | drift after the second match lowers the treated rate
+CHECK | sam_off_ppm | s7 | any | 3 | a late sample cell offset hides uptake
+CHECK | ref_off_ppm | s7 | 3 | any | a late reference cell offset hides uptake
+CHECK | trt_clamp_leak_umol | s7 | any | 6 | room air leaking in dilutes the treated drawdown
+CHECK | par_umol | s7 | 8 | any | low true light can be masked by light sensor error
+CHECK | trt_cut_frac | s8 | any | 3 | an oversized cut piece lowers the treated rate

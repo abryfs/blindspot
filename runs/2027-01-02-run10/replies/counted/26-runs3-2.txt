@@ -1,0 +1,6 @@
+CHECK | meas_o2_offset_mgL | s6 | any | 4 | a 20-error offset read flat with no reading tripped
+CHECK | leak_rate_mgL_per_min | s6 | any | 4 | a late leak went flat unseen, so check at the last step
+CHECK | optode_span_drift | s6 | 6 | 4 | late drift escapes the calibration reading
+CHECK | mix_frac | s6 | 5 | any | poor mixing lowers the result with no reading tripped
+CHECK | slope_fit_gain | s6 | 6 | any | untested, and a low gain shrinks the result unseen
+CHECK | report_scale | s6 | 10 | any | untested, and a low scale shrinks the result unseen

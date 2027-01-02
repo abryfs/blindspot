@@ -1,0 +1,9 @@
+CHECK | baseline_record_err_mlkgmin | s9 | any | 2 | a high baseline directly hides the gain and no reading catches it
+CHECK | mask_leak_frac | s7 | any | 2.5 | lost expired air lowers VO2, and the leak can start after the fit check
+CHECK | turbine_pulses_per_l | s7 | 2.5 | any | under-reading turbine after calibration lowers volume unnoticed
+CHECK | port_room_air_frac | s7 | any | 3 | room air in the sample dilutes the gas differences and lowers VO2
+CHECK | turbine_spit_loss_frac | s7 | any | 2.5 | lost volume lowers VO2 and peak ventilation is only saved
+CHECK | sample_flow_ml_min | s7 | 6 | 15 | a flow change after the delay measurement misaligns gas and volume, and this also sees line blockage
+CHECK | cyl_o2_pct | s2 | 4 | any | a cylinder below its certificate lowers VO2 and re-reads still look right
+CHECK | early_stop_min | s7 | any | 1.8 | stopping early lowers the peak while ramp readings can stay in range
+CHECK | stray_breath_frac | s9 | 2.5 | any | a downward error in the peak average has no reading to catch it

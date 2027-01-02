@@ -1,0 +1,58 @@
+TRY | swap_frac | up | 10
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | bench_h | up | 40
+  Set 10 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | treated_ml | up | 30
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: volume against the marks on the treated tubes, ml read 0.8, accepted 0.4 to 0.6; volume against the marks on received tubes, ml read 0.8, accepted 0.4 to 0.6.
+TRY | control_ml | down | 20
+  Set 0.2 too low at its own step: the result was about as normal. Out of range: volume against the marks on the control tubes, ml read 0.3, accepted 0.4 to 0.6.
+TRY | fridge_c | up | 30
+  Set 15 too high at its own step: the result was a little lower than normal. Out of range: lab fridge display, C read 20, accepted 2 to 8; logger display after settling in the fridge, C read 20, accepted 2 to 8; lab fridge display when the tubes are taken out, C read 20, accepted 2 to 8; highest temperature in the logger file, C read 20, accepted 2 to 8.
+  Set 15 too high later, after the readings at its step: the result was a little lower than normal. Out of range: logger display after settling in the fridge, C read 20, accepted 2 to 8; lab fridge display when the tubes are taken out, C read 20, accepted 2 to 8; highest temperature in the logger file, C read 20, accepted 2 to 8.
+TRY | fridge_off_c | up | 20
+  Set 10 too high at its own step: the result was about as normal. Out of range: logger display after settling in the fridge, C read 15, accepted 2 to 8; highest temperature in the logger file, C read 15, accepted 2 to 8.
+TRY | ambient_c | up | 10
+  Set 30 too high at its own step: the result was a little lower than normal. Out of range: highest temperature in the logger file, C read 25.11, accepted 2 to 8.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Out of range: highest temperature in the logger file, C read 13.43, accepted 2 to 8.
+TRY | wall_ua_w_k | up | 30
+  Set 0.9 too high at its own step: the result was about as normal. Out of range: highest temperature in the logger file, C read 17.95, accepted 2 to 8.
+  Set 0.9 too high later, after the readings at its step: the result was about as normal. Out of range: highest temperature in the logger file, C read 11.62, accepted 2 to 8.
+TRY | leak_frac | up | 15
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: volume against the marks on received tubes, ml read 0.35, accepted 0.4 to 0.6.
+  Set 0.3 too high later, after the readings at its step: the result was about as normal. Out of range: volume against the marks on received tubes, ml read 0.35, accepted 0.4 to 0.6.
+TRY | lid_gap_frac | up | 30
+  Set 0.3 too high at its own step: the result was a little lower than normal. Out of range: highest temperature in the logger file, C read 20.55, accepted 2 to 8.
+  Set 0.3 too high later, after the readings at its step: the result was a little lower than normal. Out of range: highest temperature in the logger file, C read 20.55, accepted 2 to 8.
+TRY | delay_h | up | 20
+  Set 40 too high at its own step: the result was a little lower than normal. Out of range: highest temperature in the logger file, C read 16.72, accepted 2 to 8; hours of data in the logger file, h read 70, accepted 28 to 40.
+TRY | unpack_h | up | 100
+  Set 10 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | rcv_fridge_c | up | 30
+  Set 15 too high at its own step: the result was a little lower than normal. Out of range: receiving fridge display, C read 20, accepted 2 to 8; receiving fridge display when the tubes are taken out, C read 20, accepted 2 to 8.
+  Set 15 too high later, after the readings at its step: the result was a little lower than normal. Out of range: receiving fridge display when the tubes are taken out, C read 20, accepted 2 to 8.
+TRY | rcv_fridge_off_c | up | 30
+  Set 15 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | treated_ul | down | 15
+  Set 15 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | control_ul | up | 15
+  Set 15 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | pip_off_ul | down | 40
+  Set 20 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | std_strength | up | 10
+  Set 0.4 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: kit control, pg/ml read 71.43, accepted 80 to 120.
+TRY | reader_gain | down | 30
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | reader_zero_od | up | 40
+  Set 0.2 too high at its own step: the result was about as normal. Out of range: blank wells, OD read 0.25, accepted 0 to 0.15.
+TRY | plate_c | up | 20
+  Set 10 too high at its own step: the result was about as normal. Out of range: plate incubator display, C read 35, accepted 23 to 27; plate incubator display at the end of incubation, C read 35, accepted 23 to 27.
+  Set 10 too high later, after the readings at its step: the result was about as normal. Out of range: plate incubator display at the end of incubation, C read 35, accepted 23 to 27.
+TRY | tube_contact | up | 16
+  Set 0.8 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.8 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | frozen_frac | down | 20
+  Set 0.6 too low at its own step: the result was about as normal. Out of range: highest temperature in the logger file, C read 11.68, accepted 2 to 8.
+  Set 0.6 too low later, after the readings at its step: the result was about as normal. Out of range: highest temperature in the logger file, C read 11.68, accepted 2 to 8.
+TRY | logger_off_c | up | 10
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.

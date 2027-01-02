@@ -1,0 +1,9 @@
+CHECK | mask_leak_frac | s7 | any | 2.5 | leak was flat at 5 with no reading tripped
+CHECK | port_room_air_frac | s7 | any | 3.5 | room air leak was flat at 10, unseen by readings
+CHECK | turbine_spit_loss_frac | s7 | any | 2.5 | flat at 6 with every reading in range
+CHECK | line_water_block_frac | s7 | any | 2.5 | large fault at 10, no reading catches it
+CHECK | stray_breath_frac | s9 | 2.5 | any | low side was flat at 6, unseen
+CHECK | baseline_record_err_mlkgmin | s9 | any | 2.5 | high recorded baseline directly cancels the gain
+CHECK | sample_flow_ml_min | s7 | 5 | any | late flow drop reverses the result unseen
+CHECK | cyl_o2_pct | s2 | 4 | any | wrong cylinder value passes both re-reads
+CHECK | turbine_pulses_per_l | s7 | 2.5 | any | late turbine drift has no later reading

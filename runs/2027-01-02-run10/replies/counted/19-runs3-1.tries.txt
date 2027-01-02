@@ -1,0 +1,38 @@
+TRY | illumination_lux | up | 30
+  Set 60 too high at its own step: the result was flat: read as no effect. Out of range: lux meter at the arena floor, lux read 100, accepted 30 to 50; track completeness from the tracking log, fraction read 0.002994, accepted 0.8 to 1; percent of session with a valid track, fraction read 0.002994, accepted 0.8 to 1.
+  Set 60 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: track completeness from the tracking log, fraction read 0.002994, accepted 0.8 to 1; percent of session with a valid track, fraction read 0.002994, accepted 0.8 to 1.
+TRY | lamp_offset_lux | up | 15
+  Set 15 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: lux meter at the arena floor, lux read 55, accepted 30 to 50; track completeness from the tracking log, fraction read 0.6628, accepted 0.8 to 1; percent of session with a valid track, fraction read 0.6628, accepted 0.8 to 1.
+TRY | floor_contrast | down | 10
+  Set 0.3 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: track completeness from the tracking log, fraction read 0.65, accepted 0.8 to 1; percent of session with a valid track, fraction read 0.65, accepted 0.8 to 1.
+TRY | cm_per_pixel_true | up | 8
+  Set 0.016 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | cm_per_pixel_true | down | 8
+  Set 0.016 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | lens_distortion_k | up | 10
+  Set 0.1 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | lens_distortion_k | down | 10
+  Set 0.1 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | ref_object_cm | up | 4
+  Set 0.8 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | session_duration_true_s | down | 100
+  Set 100 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | frame_rate_true_fps | down | 20
+  Set 4 too low at its own step: the result was a little lower than normal. Out of range: camera reported frame rate, fps read 21, accepted 24 to 26.
+TRY | arena_side_cm_true | up | 6
+  Set 1.8 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | center_zone_line_offset_cm | up | 8
+  Set 4 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | center_zone_line_offset_cm | down | 8
+  Set 4 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | reflection_artifact | up | 10
+  Set 0.2 too high at its own step: the result was a little lower than normal. Out of range: track completeness from the tracking log, fraction read 0.76, accepted 0.8 to 1; percent of session with a valid track, fraction read 0.76, accepted 0.8 to 1.
+TRY | detection_fraction_true | down | 10
+  Set 0.2 too low at its own step: the result was about as normal. Out of range: track completeness from the tracking log, fraction read 0.75, accepted 0.8 to 1.
+TRY | tracking_jitter_cm | up | 15
+  Set 3 too high at its own step: the result was about as normal. Out of range: idle centroid jitter on an empty frame, cm read 3, accepted 0 to 1.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | software_scale_gain | up | 10
+  Set 0.1 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | center_sample_loss | up | 30
+  Set 0.3 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.

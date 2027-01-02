@@ -1,0 +1,6 @@
+CHECK | overlap_frac | s8 | any | 5 | large overlap reversed the result with no reading tripped
+CHECK | bubble_frac | s8 | any | 12 | bubbles lower the ratio unseen and can arise late
+CHECK | stain_err | s1 | any | 3.5 | high stain error lowers the normalised ratio unseen
+CHECK | flat_err | s8 | 5 | any | upward error raised the ratio, so downward should hide the effect
+CHECK | blocked_frac | s1 | 30 | any | very poor blocking may bury the bands in background
+CHECK | tween_pct | s4 | 6 | any | excess raised the ratio, so too little may lower it

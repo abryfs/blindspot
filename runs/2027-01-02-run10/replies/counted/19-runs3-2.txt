@@ -1,0 +1,6 @@
+CHECK | center_zone_line_offset_cm | s6 | 5 | 16 | Inward zone shift cuts effect without any reading; huge outward shift saturates it
+CHECK | center_sample_loss | s6 | any | 24 | Silently removes centre time; no reading sees it
+CHECK | software_scale_gain | s6 | 20 | 50 | Large scale errors distort centre time unnoticed
+CHECK | lens_distortion_k | s6 | 12 | 45 | Untested negative distortion and extreme positive values pass the readings
+CHECK | tracking_jitter_cm | s6 | any | 35 | Jitter arising after the idle reading is otherwise unseen
+CHECK | report_rounding | s6 | 35 | any | Large downward offset can flatten the result unseen

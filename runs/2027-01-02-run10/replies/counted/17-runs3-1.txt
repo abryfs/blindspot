@@ -1,0 +1,7 @@
+CHECK | overlap_frac | s8 | any | 4 | flat at 0.3 with every reading in range; checked late to catch later changes
+CHECK | bubble_frac | s8 | any | 7 | clearly lower at 0.2, and larger bubbles could read flat unseen
+CHECK | flat_err | s8 | 6 | any | uneven field lowers the ratio and no reading shows it
+CHECK | stain_err | s1 | any | 3.5 | high stain ratio shrinks the result while staying within the stain reading
+CHECK | ecl_ml | s8 | 12 | any | can fall after pipetting, leaving lanes poorly covered
+CHECK | blocked_frac | s1 | 25 | any | severe under-blocking could bury the bands in background
+CHECK | tween_pct | s4 | any | 50 | very strong detergent could strip signal without tripping a reading

@@ -1,0 +1,8 @@
+CHECK | syringe_swap_frac | s5 | any | 4 | drug and vehicle swapped, no reading sees it
+CHECK | timer_gain | s3 | 4 | 4 | timer scale shrinks the difference, no reading sees it
+CHECK | lane_mix_frac | s8 | any | 4 | mixed lanes blur groups, not read
+CHECK | stock_mg_ml | s5 | 6 | 6 | weak drug stock, volume reading can't see it
+CHECK | leak_frac | s5 | any | 4 | leaked dose, volume read on syringe only
+CHECK | cling_frac | s8 | any | 4 | clinging mice give ceiling latencies, saved reading is loose
+CHECK | motor_max_rpm | s8 | 5 | any | motor can't reach top speed, can change after s3
+CHECK | shaft_end_rpm | s8 | 5 | 5 | ramp end speed off, can change later

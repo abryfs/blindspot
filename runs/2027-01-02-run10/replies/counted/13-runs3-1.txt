@@ -1,0 +1,8 @@
+CHECK | rung_slip | s8 | 6 | 6 | a wrong rung call gives a flat result with all readings in range
+CHECK | box_off_mm | s8 | 3.5 | 3.5 | a shifted box loses the band and no reading sees it
+CHECK | sample_ul | s4 | 7 | any | underloading lowers the result unseen
+CHECK | well_spill_frac | s8 | any | 6 | spilled sample loses product, and a spill can happen late
+CHECK | ladder_ul | s4 | any | 8 | excess ladder makes the sample estimate read low
+CHECK | bg_resid_counts | s8 | 8 | any | over-subtracted background can erase a faint sample band
+CHECK | box_half_mm | s8 | any | 8 | a very wide box takes in background and neighbouring bands
+CHECK | ladder_ng_per_ul | s4 | any | 25 | a much too concentrated ladder lowers the estimate

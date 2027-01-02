@@ -1,0 +1,8 @@
+CHECK | sample_ul | s4 | 7 | any | Less sample loaded lowers the result, and the depth reading is too coarse to see it
+CHECK | ladder_ul | s4 | any | 7 | Extra ladder brightens the reference rung and shrinks the estimated ng
+CHECK | ladder_ng_per_ul | s4 | any | 6 | A ladder stronger than labelled makes the product read low
+CHECK | well_spill_frac | s7 | any | 4.5 | Spilled sample lowers the band, and no reading shows it
+CHECK | box_off_mm | s8 | 3.5 | 3.5 | A misplaced box misses part of the band
+CHECK | rung_slip | s8 | 6 | 6 | A miscalled rung gives the wrong position and reference mass
+CHECK | bg_resid_counts | s8 | 8 | 10 | Leftover or over-subtracted background distorts the band-to-rung ratio
+CHECK | gel_turn_deg | s7 | 7 | 7 | A skewed gel puts the sample band out of level with the ladder rung

@@ -1,0 +1,6 @@
+CHECK | chamber_c | s8 | 8 | any | a cold chamber lowers the result; also catches thermistor error, late drift and poor warming
+CHECK | venous_frac | s4 | any | 6 | venous blood lowers pO2 and no reading shows it
+CHECK | entry_err_c | s7 | 12 | any | a low entered temperature lowers the corrected pO2 unseen
+CHECK | preheat_tau_s | s8 | any | 9 | slow sample warming lowers the result unseen
+CHECK | read_s | s8 | 13 | any | reading too early lowers the result unseen
+CHECK | amp_shift_pa | s8 | 22 | any | a negative amplifier shift lowers the result and can slip past drift

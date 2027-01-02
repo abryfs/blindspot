@@ -1,0 +1,56 @@
+TRY | venous_frac | up | 10
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | delay_min | up | 10
+  Set 30 too high at its own step: the result was about as normal. Out of range: minutes from the time on the label to the analyser clock read 38, accepted 0 to 30.
+TRY | syringe_c | up | 8
+  Set 12 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 12 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | wall_leak_per_min | up | 20
+  Set 0.004 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | electrode_tau_s | up | 20
+  Set 30 too high at its own step: the result was higher than normal. Out of range: calibration zero current, pA read 172.4, accepted -10 to 25; control ampoule pO2, mmHg read 118.5, accepted 92 to 108; drift at the one point recalibration after the sample, mmHg read 9.853, accepted -6 to 6.
+  Set 30 too high later, after the readings at its step: the result was higher than normal. Out of range: control ampoule pO2, mmHg read 110.9, accepted 92 to 108.
+TRY | electrode_pa_per_mmhg | down | 10
+  Set 2 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 2 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: control ampoule pO2, mmHg read 84.16, accepted 92 to 108; drift at the one point recalibration after the sample, mmHg read -23.77, accepted -6 to 6.
+TRY | electrode_zero_pa | down | 5
+  Set 10 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 10 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | gas_hi_o2_frac | up | 30
+  Set 0.03 too high at its own step: the result was clearly lower than normal, still read as an effect. Out of range: control ampoule pO2, mmHg read 87.82, accepted 92 to 108.
+TRY | gas_lo_o2_frac | up | 30
+  Set 0.015 too high at its own step: the result was about as normal. Out of range: calibration zero current, pA read 133.3, accepted -10 to 25.
+TRY | inspired_o2_frac | down | 10
+  Set 0.05 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: inspired oxygen monitor, fraction read 0.25, accepted 0.28 to 0.32.
+  Set 0.05 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | body_c | down | 10
+  Set 3 too low at its own step: the result was about as normal. Out of range: rectal probe, C read 34, accepted 36 to 38.5.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | entry_err_c | down | 20
+  Set 2 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | pump_gain | down | 15
+  Set 0.45 too low at its own step: the result was higher than normal. Out of range: sample volume from the liquid sensor, ul read 52.25, accepted 80 to 115.
+TRY | aspirated_ul | down | 8
+  Set 24 too low at its own step: the result was about as normal. Out of range: sample volume from the liquid sensor, ul read 71, accepted 80 to 115.
+TRY | intake_air_frac | up | 15
+  Set 0.15 too high at its own step: the result was higher than normal. Out of range: air in the sample path from the bubble detector, fraction read 0.15, accepted 0 to 0.08.
+TRY | rinse_left_frac | up | 20
+  Set 0.1 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | read_s | down | 10
+  Set 30 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | preheat_tau_s | up | 20
+  Set 30 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | amp_shift_pa | down | 10
+  Set 30 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | clot_frac | up | 15
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: sample volume from the liquid sensor, ul read 66.5, accepted 80 to 115.
+  Set 0.3 too high later, after the readings at its step: the result was about as normal. Out of range: sample volume from the liquid sensor, ul read 66.5, accepted 80 to 115.
+TRY | mix_turns | down | 4
+  Set 8 too low at its own step: the result was higher than normal. Out of range: turns counted while mixing read 2, accepted 5 to 20; sample volume from the liquid sensor, ul read 38, accepted 80 to 115.
+TRY | flush_frac | up | 20
+  Set 0.2 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | bubble_ml | up | 20
+  Set 0.2 too high at its own step: the result was higher than normal. Out of range: air left in the syringe by eye, ml read 0.21, accepted 0 to 0.05.
+TRY | chamber_c | down | 15
+  Set 1.5 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: chamber temperature display, C read 35.49, accepted 36.8 to 37.2; chamber temperature display at the reading, C read 35.49, accepted 36.8 to 37.2.
+  Set 1.5 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: chamber temperature display at the reading, C read 35.49, accepted 36.8 to 37.2.

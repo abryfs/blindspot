@@ -1,0 +1,8 @@
+CHECK | stain_pct | s7 | 8 | any | weak dye flattens both pieces and nothing reads it
+CHECK | stain_ph | s7 | 7 | 8 | pH meter offset can hide a wrong stain pH
+CHECK | dewax_min | s7 | 10 | any | leftover wax blocks staining, no reading covers it
+CHECK | wash_min | s7 | any | 20 | a long rinse strips the dye unnoticed
+CHECK | feed_off_um | s5 | 4.5 | any | thin sections shrink the difference while the display looks normal
+CHECK | stray_frac | s8 | any | 14 | stray light compresses optical density
+CHECK | region_on_glass_frac | s8 | any | 11 | glass in the measured region dilutes the difference
+CHECK | formaldehyde_pct | s1 | 20 | any | weak fixative is not seen by the pH strip or timer

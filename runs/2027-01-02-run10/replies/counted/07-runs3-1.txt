@@ -1,0 +1,8 @@
+CHECK | dosing_mix_um | s4 | 7 | any | a weak or missing dose hides the effect with all readings in range
+CHECK | misplaced_fraction | s4 | any | 8 | mixed-up wells dilute the difference and no reading shows it
+CHECK | treated_seed_ratio | s2 | any | 5 | extra cells in treated wells offset the killing
+CHECK | vehicle_bubble_loss | s8 | any | 8 | lost vehicle signal shrinks the apparent loss
+CHECK | plate_c | s8 | any | 7 | a cold plate raised the result, so a warm one likely lowers it
+CHECK | exposure_h | s5 | 20 | any | a very short exposure gives the compound no time to act
+CHECK | vehicle_dmso_pct | s4 | any | 40 | toxic vehicle would lower the control and mask the effect
+CHECK | contaminant_cells_eq | s8 | any | 70 | large bacterial ATP background can mask a modest effect

@@ -1,0 +1,7 @@
+CHECK | swap_frac | s1 | any | 5 | swapped tubes shrink the difference and no reading sees it
+CHECK | bench_h | s1 | any | 10 | warming before the logger starts degrades the peptide unseen
+CHECK | unpack_h | s6 | any | 20 | bench time after logger stops is unrecorded
+CHECK | treated_ul | s7 | 5 | 5 | treated pipetting error biases the difference, standards and control miss it
+CHECK | control_ul | s7 | 5 | 5 | control pipetting error biases the difference, standards and control miss it
+CHECK | bubble_od | s8 | any | 5 | bubble distorts sample wells without tripping blanks or kit control
+CHECK | tube_contact | s6 | any | 6 | tubes against ice packs can be damaged while logger reads normal

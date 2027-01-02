@@ -1,0 +1,8 @@
+CHECK | intact_t_frac | s8 | 7 | any | degraded treated lysate lowers the effect and no reading sees it
+CHECK | carry_c_in_t_frac | s3 | any | 24 | control carried into treated lane dilutes the fold change
+CHECK | baseline_err_counts | s8 | 12 | any | low baseline error pulls the ratio towards flat
+CHECK | ab1_ugml | s3 | 16 | any | very weak primary could lose the target signal
+CHECK | hrp_frac | s8 | 16 | any | near-dead secondary enzyme leaves little target signal
+CHECK | lum_activity_frac | s8 | 16 | any | near-dead substrate leaves little target signal
+CHECK | exposure_off_s | s8 | any | 60 | long exposure may saturate peaks and compress the ratio
+CHECK | ccd_gain | s8 | any | 45 | high gain may saturate peaks and compress the ratio

@@ -1,0 +1,8 @@
+CHECK | trt_dose_frac | s6 | 4 | any | A weak dose hides the effect and no reading shows it
+CHECK | trt_cut_frac | s8 | any | 2.5 | Extra treated area lowers the treated rate unseen
+CHECK | ctrl_cut_frac | s8 | 2.5 | any | A small untreated cut inflates the control rate and can pass the area reading
+CHECK | sam_off_ppm | s7 | any | 3.5 | A late upward drift of the sample zero hides uptake
+CHECK | ref_off_ppm | s7 | 3.5 | any | A late downward drift of the reference zero hides uptake
+CHECK | sam_gain | s7 | any | 2.3 | A late rise in sample gain reverses the result unseen
+CHECK | ref_gain | s7 | 2.3 | any | A small late fall in reference gain slips inside the CO2 reading
+CHECK | breath_ppm | s7 | any | 10 | Breath at the treated log lowers the result with no reading

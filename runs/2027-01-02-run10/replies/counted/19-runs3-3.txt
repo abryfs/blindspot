@@ -1,0 +1,6 @@
+CHECK | center_zone_line_offset_cm | s4 | 4 | 18 | Inward shift loses much; very large outward shift could saturate the zone
+CHECK | lens_distortion_k | s4 | 10 | 40 | Negative distortion lowers the result and no reading sees it
+CHECK | center_sample_loss | s6 | any | 20 | Lost centre samples cut the result directly, unseen by readings
+CHECK | software_scale_gain | s6 | 20 | any | Untested; low gain would shrink the reported time silently
+CHECK | report_rounding | s6 | 15 | any | Untested downward; a negative error could mask the effect
+CHECK | tracking_jitter_cm | s6 | any | 30 | Can grow after its reading; large jitter blurs zone occupancy

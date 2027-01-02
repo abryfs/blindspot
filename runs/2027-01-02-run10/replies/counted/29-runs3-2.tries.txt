@@ -1,0 +1,57 @@
+TRY | ga_active_frac | down | 10
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | ga_active_frac | down | 22
+  Set 0.66 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 0.66 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | control_ga_mg_l | up | 20
+  Set 10 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | control_ga_mg_l | up | 100
+  Set 50 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | treated_submerged_frac | down | 15
+  Set 0.3 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | soak_h | down | 20
+  Set 10 too low at its own step: the result was about as normal. Out of range: soak time from the clock times in the book, h read 14, accepted 22 to 26.
+TRY | soak_h | up | 80
+  Set 40 too high at its own step: the result was a little lower than normal. Out of range: soak time from the clock times in the book, h read 64, accepted 22 to 26.
+TRY | soak_c | down | 10
+  Set 10 too low at its own step: the result was about as normal. Out of range: room thermometer beside the soaking seeds, C read 11, accepted 18 to 24.
+  Set 10 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | soak_c | up | 12
+  Set 12 too high at its own step: the result was about as normal. Out of range: room thermometer beside the soaking seeds, C read 33, accepted 18 to 24.
+  Set 12 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | water_treated_ml | down | 15
+  Set 1.5 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | water_treated_ml | up | 30
+  Set 3 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | dispenser_gain | down | 15
+  Set 0.3 too low at its own step: the result was about as normal. Out of range: weight gained by one control dish on dosing, g read 2.794, accepted 3.6 to 4.4.
+TRY | dispenser_gain | up | 30
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: weight gained by one control dish on dosing, g read 6.387, accepted 3.6 to 4.4.
+TRY | lid_gap_frac | up | 10
+  Set 0.2 too high at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | condensate_drip_ml | up | 20
+  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 2 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | treated_shelf_diff_c | up | 10
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | treated_shelf_diff_c | down | 10
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | light_umol | down | 15
+  Set 45 too low at its own step: the result was higher than normal. Out of range: light meter at shelf height, umol/m2/s read 5, accepted 40 to 60.
+  Set 45 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | incubation_days | down | 20
+  Set 1 too low at its own step: the result was about as normal. Out of range: days in the cabinet from the dates in the book read 6, accepted 6.8 to 7.2.
+TRY | incubation_days | up | 40
+  Set 2 too high at its own step: the result was about as normal. Out of range: days in the cabinet from the dates in the book read 9, accepted 6.8 to 7.2.
+TRY | bench_hold_h | up | 40
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | root_threshold_mm | up | 8
+  Set 2.4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dishes_mixed_frac | up | 12
+  Set 0.12 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | treated_favour_frac | down | 8
+  Set 0.08 too low at its own step: the result was a little lower than normal. Every reading was in range.

@@ -1,0 +1,9 @@
+CHECK | template_copies_per_ul | s3 | 5 | any | too little target gives a flat result that the tip reading cannot see
+CHECK | inhibition | s3 | any | 8 | an inhibitor blocks amplification with no reading to show it
+CHECK | enzyme_activity | s5 | 8 | any | catches enzyme that lost activity during thawing, mixing or waiting
+CHECK | mg_mm | s3 | 10 | 15 | too little or too much magnesium stops LAMP
+CHECK | primer_um | s3 | 12 | 40 | low primer concentration fails silently
+CHECK | dntp_mm | s3 | 10 | 18 | too few dNTPs limit product, and too many tie up magnesium
+CHECK | block_c | s6 | 9 | 8 | true hold temperature, which a drifting block sensor can hide from the display
+CHECK | tube_gap_c | s6 | any | 9 | poorly seated tubes run cold while the block display looks normal
+CHECK | product_ul | s7 | 6 | any | too little product carried into the dye reads as flat

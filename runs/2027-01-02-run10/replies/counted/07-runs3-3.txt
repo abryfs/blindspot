@@ -1,0 +1,8 @@
+CHECK | treated_seed_ratio | s2 | any | 3 | more cells seeded in treated wells hides the effect
+CHECK | misplaced_fraction | s4 | any | 4 | misplaced dosing lowers the effect and no reading sees it
+CHECK | vehicle_dmso_pct | s4 | any | 6 | extra DMSO in the vehicle lowers the effect and no reading sees it
+CHECK | contaminant_cells_eq | s8 | any | 10 | contamination adds signal and lowers the effect, and it can change late
+CHECK | vehicle_bubble_loss | s7 | any | 4 | bubbles in the vehicle wells lower the vehicle signal and shrink the effect
+CHECK | counter_bias | s1 | 4 | 4 | a wrong count skews the seeding density
+CHECK | plate_c | s6 | 6 | 6 | plate temperature shifts the signal and no reading sees it
+CHECK | exposure_h | s5 | 6 | any | a short exposure lets the treatment act too little

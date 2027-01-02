@@ -1,0 +1,7 @@
+CHECK | treated_dil_frac | s3 | 3 | any | A weak treated dilution lowers treated concentration and hides a rise
+CHECK | control_dil_frac | s3 | any | 3 | A strong control dilution raises control and cancels the difference
+CHECK | treated_well_ul | s4 | 2.5 | any | Underfilled treated wells hide the effect and pass the eye readings
+CHECK | control_well_ul | s4 | any | 2.5 | Overfilled control wells mask the difference
+CHECK | treated_homog | s3 | 3.5 | any | Poorly mixed treated lysate loses protein with no reading to show it
+CHECK | cross_frac | s4 | any | 8 | Carryover between wells pulls treated and control together
+CHECK | lysate_detergent_pct | s3 | any | 10 | Excess detergent interferes with the dye and can compress the difference

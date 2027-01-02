@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 5 | mixed-up lanes flatten or reverse the fold change and no reading sees it
+CHECK | ref_comigrant_ng | s8 | any | 10 | extra DNA under the reference lowers the ratio but can stay within 0.7 to 1.4
+CHECK | lint_ng | s6 | any | 10 | a fluorescent speck on a band distorts its volume
+CHECK | flat_dust_rel | s7 | any | 6 | dust in the stored flat field alters one band locally
+CHECK | box_half_off_mm | s7 | 6 | 9 | wrong box size clips bands or takes in neighbours, and the height is only saved
+CHECK | camera_nonlin | s6 | 15 | 15 | a nonlinear response compresses band ratios unseen
+CHECK | vibration_mm | s6 | any | 20 | heavy blur mixes neighbouring bands and lanes
+CHECK | bubble_frac | s6 | any | 5 | a bubble under a band changes its illumination and can appear after placement

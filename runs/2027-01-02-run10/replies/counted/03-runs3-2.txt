@@ -1,0 +1,8 @@
+CHECK | contaminant_frac | s1 | any | 3 | contamination of 0.03 made the result flat, and the reading range doesn't catch it
+CHECK | stock_mm | s2 | 4 | any | a low stock concentration weakens the effect, and larger sizes would make it flat
+CHECK | p20_gain | s2 | 4 | any | a low pipette gain dilutes the compound and can hide the effect
+CHECK | stock_ul | s2 | 12 | any | a much smaller stock volume removes the compound and can hide the effect
+CHECK | plate_swap_frac | s4 | any | 3 | swapped wells made the result flat, and no reading catches it
+CHECK | compound_mix_ul | s4 | 8 | any | less compound broth in the wells lowers the dose and can hide the effect
+CHECK | fit_low_od | s7 | any | 3.5 | a high fit start made the result flat, and no reading catches it
+CHECK | treated_misref_frac | s8 | any | 3 | a mis-referenced treated curve made the result flat, and no reading catches it

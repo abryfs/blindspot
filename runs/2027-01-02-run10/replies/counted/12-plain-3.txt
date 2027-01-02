@@ -1,0 +1,9 @@
+CHECK | baseline_record_err_mlkgmin | s9 | any | 1.8 | a high recorded baseline cancels the gain and no reading rejects it
+CHECK | early_stop_min | s7 | any | 2 | stopping short lowers the peak yet can pass the duration, RER and heart rate limits
+CHECK | mask_leak_frac | s7 | any | 2.5 | leaks during hard running lose volume, and the resting leak test misses them
+CHECK | port_room_air_frac | s7 | any | 3.5 | room air in the sample lowers measured uptake with no direct reading
+CHECK | turbine_pulses_per_l | s7 | 2 | any | turbine drift after calibration under-reads volume
+CHECK | turbine_spit_loss_frac | s7 | any | 2 | saliva on the turbine loses volume, and ventilation is only saved
+CHECK | cyl_o2_pct | s2 | 4 | any | a wrongly certified gas still passes the re-reads and lowers uptake
+CHECK | stray_breath_frac | s9 | 2 | any | an averaging error lowers the result and nothing else reads it
+CHECK | o2_cell_gain | s8 | any | 2 | drift within the post-test cylinder limits can still hide much of the effect

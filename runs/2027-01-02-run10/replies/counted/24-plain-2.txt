@@ -1,0 +1,9 @@
+CHECK | block_c | s6 | 9 | 7 | catches sensor drift after the probe reading that the display hides
+CHECK | tube_gap_c | s6 | any | 9 | poor tube seating leaves the reaction cold and is never read
+CHECK | enzyme_activity | s6 | 8 | any | dead or degraded enzyme gives a flat result
+CHECK | mg_mm | s1 | 8 | 10 | wrong magnesium stalls amplification unseen
+CHECK | inhibition | s3 | any | 8 | inhibitor from the template suppresses product
+CHECK | product_ul | s7 | 5 | any | short transfer to the dye lowers the result unseen
+CHECK | dntp_mm | s1 | 7 | 22 | too little limits yield, too much ties up magnesium
+CHECK | template_copies_per_ul | s3 | 6 | any | degraded or missing template looks like no effect
+CHECK | primer_um | s1 | 12 | 40 | primer shortfall or large excess weakens amplification

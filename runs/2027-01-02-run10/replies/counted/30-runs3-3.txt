@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 5 | Gave a flat result with no reading out of range
+CHECK | ref_comigrant_ng | s8 | any | 8 | Moderate amounts can pass the reference ratio limit yet hide effect
+CHECK | bubble_frac | s6 | any | 4 | Untried; can dim one band at imaging, no reading sees it
+CHECK | lint_ng | s6 | any | 8 | Untried; extra fluorescence on a band could mask a change
+CHECK | ring_smear_counts | s7 | any | 25 | Already lowered result at 30, larger likely flat
+CHECK | camera_nonlin | s2 | any | 26 | Large positive nonlinearity compresses the ratio unseen
+CHECK | residual_image_counts | s6 | any | 40 | Large residual clearly lowers result with all readings in range
+CHECK | box_y_off_mm | s7 | 6 | 6 | Backstop for misplaced boxes beyond the profile reading

@@ -1,0 +1,9 @@
+CHECK | section_um | s1 | 3.5 | 12 | thin sections lose signal and no reading measures thickness
+CHECK | pad_c | s4 | 5 | 8 | a biased pad sensor can hide under-retrieval from the thermistor and log
+CHECK | retrieval_ph | s4 | 8 | 12 | no reading looks at retrieval buffer pH
+CHECK | hold_clock_error_min | s4 | 30 | any | a short retrieval hold weakens staining
+CHECK | ab_stock_ug_ml | s5 | 5 | 30 | a wrong antibody concentration can pass the wide positive control range
+CHECK | ab_activity | s6 | 6 | any | degraded antibody is not measured by any reading
+CHECK | ab_on_slide_ul | s6 | 10 | any | foam, probe faults or losses can leave too little antibody on the slide
+CHECK | residual_buffer_ul | s6 | any | 8 | leftover buffer dilutes the antibody unseen
+CHECK | ab_spread | s6 | 6 | any | poor coverage of the sample may not show on the positive control

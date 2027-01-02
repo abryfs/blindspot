@@ -1,0 +1,53 @@
+TRY | load_ratio | up | 10
+  Set 0.5 too high at its own step: the result was a little lower than normal. Out of range: total protein stain, treated over control lanes read 1.5, accepted 0.7 to 1.4.
+TRY | load_ratio | down | 10
+  Set 0.5 too low at its own step: the result was higher than normal. Out of range: total protein stain, treated over control lanes read 0.5, accepted 0.7 to 1.4.
+TRY | stain_err | up | 6
+  Set 0.24 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | blocked_frac | down | 15
+  Set 0.15 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | milk_g | down | 30
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: balance reading for milk powder, g read 1, accepted 2.3 to 2.7.
+TRY | milk_g | up | 60
+  Set 3 too high at its own step: the result was about as normal. Out of range: balance reading for milk powder, g read 5.5, accepted 2.3 to 2.7.
+TRY | ab1_ng_ml | up | 100
+  Set 4000 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ab1_ng_ml | down | 15
+  Set 600 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ab1_active | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | overlap_frac | up | 15
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | tween_pct | up | 40
+  Set 0.4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | wash1_short_ml | up | 15
+  Set 15 too high at its own step: the result was about as normal. Out of range: wash volume against the tube graduations, ml read 5, accepted 15 to 30.
+TRY | ab2_ng_ml | up | 50
+  Set 350 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ab2_ng_ml | down | 10
+  Set 70 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | hrp_active | down | 12
+  Set 0.6 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | peroxide_frac | down | 15
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ecl_active | down | 12
+  Set 0.6 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | ecl_short_ml | down | 30
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: ECL volume by the pipette graduations, ml read 3.5, accepted 1.5 to 3.
+TRY | bubble_frac | up | 20
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | wait_extra_min | up | 60
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_cps | up | 100
+  Set 50 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | flat_err | down | 10
+  Set 0.2 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | camera_gain | up | 25
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | secondary_extra_min | up | 60
+  Set 180 too high at its own step: the result was about as normal. Out of range: bench timer at end of secondary, min read 240, accepted 45 to 90.

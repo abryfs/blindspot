@@ -1,0 +1,8 @@
+CHECK | solvent_left_ml | s6 | any | 6 | leftover solvent flattens the result and no reading sees it
+CHECK | slip_frac | s9 | any | 7 | slip flattens the result and no reading sees it
+CHECK | torque_gain | s9 | 12 | any | drift after the oil run goes unread
+CHECK | bubble_frac | s9 | any | 9 | bubbles forming after loading go unread
+CHECK | gap_mm | s9 | any | 15 | gap opening after the display reading goes unread
+CHECK | hood_off_c | s9 | any | 20 | a warm hood lowers viscosity and no reading sees it
+CHECK | dissolved_frac | s6 | 7 | any | partial dissolution passes the by-eye reading
+CHECK | encoder_gain | s9 | any | 60 | a large speed error lowers torque while the shear rate reads normal

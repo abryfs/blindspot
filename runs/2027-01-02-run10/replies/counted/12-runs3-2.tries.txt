@@ -1,0 +1,68 @@
+TRY | cyl_o2_pct | up | 10
+  Set 0.2 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | cyl_o2_pct | down | 10
+  Set 0.2 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | cyl_co2_pct | up | 20
+  Set 0.4 too high at its own step: the result was higher than normal. Out of range: peak respiratory exchange ratio read 1.04, accepted 1.05 to 1.35.
+TRY | o2_cell_gain | up | 10
+  Set 0.03 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.03 too high later, after the readings at its step: the result was below a result with no treatment: read as the opposite of the effect. Out of range: warm-up respiratory exchange ratio read 1.023, accepted 0.75 to 1; peak respiratory exchange ratio read 1.387, accepted 1.05 to 1.35; cylinder O2 after the test, percent read 16.48, accepted 15.85 to 16.15.
+TRY | o2_cell_zero_pct | up | 10
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: cylinder O2 after the test, percent read 16.21, accepted 15.85 to 16.15.
+TRY | co2_cell_gain | down | 15
+  Set 0.075 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.075 too low later, after the readings at its step: the result was higher than normal. Out of range: peak respiratory exchange ratio read 1.038, accepted 1.05 to 1.35; cylinder CO2 after the test, percent read 4.623, accepted 4.85 to 5.15.
+TRY | co2_cell_zero_pct | up | 15
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was a little lower than normal. Out of range: cylinder CO2 after the test, percent read 5.308, accepted 4.85 to 5.15.
+TRY | turbine_pulses_per_l | up | 8
+  Set 8 too high at its own step: the result was about as normal. Out of range: turbine calibration factor, pulses per litre read 108, accepted 95 to 105.
+  Set 8 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | syringe_l | down | 10
+  Set 0.15 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | syringe_stroke_frac | down | 8
+  Set 0.04 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | mask_leak_frac | up | 8
+  Set 0.08 too high at its own step: the result was flat: read as no effect. Out of range: air felt escaping with mask outlet blocked, 0 no 1 yes read 1, accepted 0 to 0.
+  Set 0.08 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | port_room_air_frac | up | 10
+  Set 0.05 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.05 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | dryer_extra_h2o_frac | up | 10
+  Set 0.01 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.01 too high later, after the readings at its step: the result was higher than normal. Out of range: cylinder O2 after the test, percent read 15.84, accepted 15.85 to 16.15.
+TRY | sample_flow_ml_min | down | 30
+  Set 60 too low at its own step: the result was about as normal. Out of range: sample line delay, s read 2.143, accepted 1.2 to 1.8.
+  Set 60 too low later, after the readings at its step: the result was below a result with no treatment: read as the opposite of the effect. Every reading was in range.
+TRY | barometer_off_mmhg | down | 20
+  Set 20 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | pb_mmhg | down | 12
+  Set 24 too low at its own step: the result was about as normal. Out of range: barometric pressure entered, mmHg read 728, accepted 730 to 780.
+  Set 24 too low later, after the readings at its step: the result was higher than normal. Out of range: cylinder O2 re-read after calibration, percent read 15.48, accepted 15.95 to 16.05; cylinder CO2 re-read after calibration, percent read 4.838, accepted 4.95 to 5.05; warm-up oxygen uptake, ml/kg/min read 46.13, accepted 33 to 44; warm-up respiratory exchange ratio read 0.7348, accepted 0.75 to 1; peak respiratory exchange ratio read 0.9319, accepted 1.05 to 1.35; cylinder O2 after the test, percent read 15.48, accepted 15.85 to 16.15; cylinder CO2 after the test, percent read 4.838, accepted 4.85 to 5.15.
+TRY | analyser_block_c | up | 5
+  Set 1.5 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1.5 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | room_co2_pct | up | 20
+  Set 0.6 too high at its own step: the result was higher than normal. Out of range: O2 calibration gain factor read 1.168, accepted 0.9 to 1.15; CO2 calibration gain factor read 1.167, accepted 0.9 to 1.15.
+  Set 0.6 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | rail_support_frac | up | 10
+  Set 0.1 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | belt_speed_err_frac | down | 8
+  Set 0.08 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | grade_err_pct | down | 10
+  Set 2 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 2 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | early_stop_min | up | 3
+  Set 1.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | hours_since_hard_exercise | down | 6
+  Set 36 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: hours since hard exercise, as reported read 12, accepted 24 to 336.
+TRY | mass_entry_slip_kg | up | 40
+  Set 4 too high at its own step: the result was flat: read as no effect. Out of range: body mass entered, against first visit, kg read 74, accepted 67 to 73.
+TRY | line_water_block_frac | up | 10
+  Set 0.1 too high at its own step: the result was below a result with no treatment: read as the opposite of the effect. Every reading was in range.
+TRY | turbine_spit_loss_frac | up | 10
+  Set 0.1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | stray_breath_frac | down | 8
+  Set 0.08 too low at its own step: the result was flat: read as no effect. Every reading was in range.

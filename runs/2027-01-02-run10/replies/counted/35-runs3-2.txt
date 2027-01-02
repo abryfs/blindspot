@@ -1,0 +1,7 @@
+CHECK | sample_ul | s5 | 3.5 | any | low sample volume lowers conversion and no reading sees it
+CHECK | std_ul | s5 | any | 4 | extra standard lowers conversion while its area can stay in range
+CHECK | std_flask_ml | s1 | 35 | any | small flask volume concentrates the standard and lowers the result
+CHECK | plate_tilt_mm | s6 | 10 | 10 | large tilt drifts lanes off the scan track unnoticed
+CHECK | sample_off_mm | s5 | 13 | 13 | misplaced sample spot can be missed while the standard reads fine
+CHECK | scan_x_off_mm | s8 | 10 | 10 | scan track off the lanes can lose sample signal
+CHECK | std_mass_mg | s1 | any | 3.5 | backstop against an overweighed standard lowering conversion

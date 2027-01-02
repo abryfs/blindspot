@@ -1,0 +1,60 @@
+TRY | loose_fibre_mg | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | blank_water_mg | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | filter_fibre_mg | down | 30
+  Set 60 too low at its own step: the result was about as normal. Out of range: blank filter tare on the balance, mg read 60.49, accepted 100 to 140.
+TRY | balance_zero_mg | down | 30
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: balance display with empty pan, mg read -1.5, accepted -0.2 to 0.2; balance display with 200 mg check weight, mg read 198.5, accepted 199.5 to 200.5; balance display with empty pan before the final weighing, mg read -1.5, accepted -0.2 to 0.2; balance display with 200 mg check weight before the final weighing, mg read 198.5, accepted 199.5 to 200.5.
+  Set 1.5 too low later, after the readings at its step: the result was about as normal. Out of range: balance display with empty pan before the final weighing, mg read -1.5, accepted -0.2 to 0.2; balance display with 200 mg check weight before the final weighing, mg read 198.5, accepted 199.5 to 200.5.
+TRY | balance_span | down | 20
+  Set 0.01 too low at its own step: the result was about as normal. Out of range: balance display with 200 mg check weight, mg read 198, accepted 199.5 to 200.5; balance display with 200 mg check weight before the final weighing, mg read 198, accepted 199.5 to 200.5.
+  Set 0.01 too low later, after the readings at its step: the result was about as normal. Out of range: balance display with 200 mg check weight before the final weighing, mg read 198, accepted 199.5 to 200.5.
+TRY | tare_static_mg | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | seat_gap_frac | up | 20
+  Set 0.2 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | suspension_ratio | down | 8
+  Set 0.4 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | aliquot_ml | down | 30
+  Set 30 too low at its own step: the result was about as normal. Out of range: meniscus against the cylinder graduations, ml read 220, accepted 247 to 253; filtrate level against the flask graduations, ml read 220, accepted 235 to 265.
+TRY | cylinder_off_ml | up | 20
+  Set 20 too high at its own step: the result was about as normal. Out of range: filtrate level against the flask graduations, ml read 270, accepted 235 to 265.
+TRY | passed_ml | down | 30
+  Set 60 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: filtrate level against the flask graduations, ml read 190, accepted 235 to 265.
+TRY | wall_loss_frac | up | 20
+  Set 0.2 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | clog_frac | up | 8
+  Set 0.8 too high at its own step: the result was flat: read as no effect. Out of range: filtrate level against the flask graduations, ml read 65, accepted 235 to 265.
+TRY | rinse_ml | up | 30
+  Set 90 too high at its own step: the result was about as normal. Out of range: rinse water used, read from the small cylinder, ml read 120, accepted 20 to 40.
+TRY | salt_hold_mg | down | 4
+  Set 4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | wet_water_mg | up | 10
+  Set 500 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | oven_c | up | 50
+  Set 50 too high at its own step: the result was about as normal. Out of range: oven display at loading, C read 154, accepted 101 to 107; oven display at unloading, C read 154, accepted 101 to 107; thermometer standing in the oven, written in the oven log, C read 154, accepted 101 to 107.
+  Set 50 too high later, after the readings at its step: the result was about as normal. Out of range: oven display at unloading, C read 154, accepted 101 to 107; thermometer standing in the oven, written in the oven log, C read 154, accepted 101 to 107.
+TRY | oven_c | down | 20
+  Set 20 too low at its own step: the result was about as normal. Out of range: oven display at loading, C read 84, accepted 101 to 107; oven display at unloading, C read 84, accepted 101 to 107; thermometer standing in the oven, written in the oven log, C read 84, accepted 101 to 107.
+  Set 20 too low later, after the readings at its step: the result was about as normal. Out of range: oven display at unloading, C read 84, accepted 101 to 107; thermometer standing in the oven, written in the oven log, C read 84, accepted 101 to 107.
+TRY | dry_min | down | 15
+  Set 45 too low at its own step: the result was higher than normal. Out of range: oven timer at unloading, min read 15, accepted 50 to 90.
+TRY | cool_min | down | 8
+  Set 40 too low at its own step: the result was about as normal. Out of range: time in the desiccator from the bench timer, min read 5, accepted 30 to 90; change of the balance display over 30 s with the filter on the pan, mg read 0.4389, accepted -0.3 to 0.3.
+TRY | handling_loss_mg | up | 20
+  Set 4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | final_static_mg | down | 30
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | filter_c | up | 30
+  Set 30 too high at its own step: the result was about as normal. Out of range: change of the balance display over 30 s with the filter on the pan, mg read 0.303, accepted -0.3 to 0.3.
+TRY | final_open_min | up | 60
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | vacuum_kpa | down | 20
+  Set 40 too low at its own step: the result was a little lower than normal. Out of range: vacuum gauge on the manifold, kPa below ambient read 25, accepted 50 to 75; vacuum gauge during filtration, kPa below ambient read 25, accepted 50 to 75; filtrate level against the flask graduations, ml read 225, accepted 235 to 265.
+  Set 40 too low later, after the readings at its step: the result was a little lower than normal. Out of range: vacuum gauge during filtration, kPa below ambient read 25, accepted 50 to 75; filtrate level against the flask graduations, ml read 225, accepted 235 to 265.
+TRY | leak_kpa | up | 20
+  Set 40 too high at its own step: the result was a little lower than normal. Out of range: vacuum gauge on the manifold, kPa below ambient read 25, accepted 50 to 75; vacuum gauge during filtration, kPa below ambient read 25, accepted 50 to 75; filtrate level against the flask graduations, ml read 225, accepted 235 to 265.
+TRY | room_rh | up | 10
+  Set 50 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 50 too high later, after the readings at its step: the result was about as normal. Every reading was in range.

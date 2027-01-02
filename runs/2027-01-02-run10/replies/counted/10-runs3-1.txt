@@ -1,0 +1,8 @@
+CHECK | treated_carryover_frac | s4 | any | 22 | raw carryover cuts the result directly and no reading sees it
+CHECK | treated_copper_mg_l | s4 | any | 24 | copper blocks the endpoint and passes every reading
+CHECK | stopcock_weep_ml_min | s8 | any | 40 | a late weep inflates the softened titre unseen
+CHECK | treated_flask_residue_mg | s4 | any | 70 | large residue adds hardness to the softened flask only
+CHECK | treated_overshoot_ml | s8 | any | 70 | a large overshoot on the softened water is never read
+CHECK | bench_lux | s8 | 5 | any | near darkness at the last titration hides the endpoint
+CHECK | treated_indicator_mg | s6 | 3.4 | 45 | almost no dye or far too much spoils the softened endpoint
+CHECK | dye_active_frac | s8 | 18.5 | any | dead dye after the raw titration leaves no endpoint

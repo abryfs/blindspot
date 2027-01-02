@@ -1,0 +1,8 @@
+CHECK | trt_clamp_leak_umol | s7 | any | 11 | flat at large leak, no reading shows it
+CHECK | sam_off_ppm | s7 | any | 3 | late sample offset hides effect unseen
+CHECK | ref_off_ppm | s7 | 3 | any | late reference drop mostly passes readings
+CHECK | trt_dose_frac | s6 | 5 | any | weak dose hides effect, no reading
+CHECK | trt_cut_frac | s8 | any | 2.5 | oversized cut piece lowers treated rate
+CHECK | ctrl_cut_frac | s8 | 2.5 | any | undersized cut piece raises untreated rate
+CHECK | room_co2_ppm | s7 | any | 12 | high room CO2 leaks in unseen
+CHECK | breath_ppm | s7 | any | 8 | breath flattens result with readings normal

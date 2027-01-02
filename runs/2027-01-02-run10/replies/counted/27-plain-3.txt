@@ -1,0 +1,8 @@
+CHECK | trt_dose_frac | s6 | 4 | any | weak dose hides effect and no reading sees it
+CHECK | trt_clamp_leak_umol | s7 | any | 14 | leak at treated clamp lowers apparent uptake
+CHECK | bump_leak_umol | s7 | any | 16 | leak from a bump at treated log is unseen
+CHECK | sam_off_ppm | s7 | 4 | 4 | sample zero drift after matching shifts the difference
+CHECK | ref_off_ppm | s7 | 4 | 4 | reference zero drift after matching shifts the difference
+CHECK | sam_gain | s7 | 2.5 | 2.5 | sample span drift after matching shifts the difference
+CHECK | flow_meter_gain | s7 | 7 | 10 | flow meter error scales rate while reading looks normal
+CHECK | breath_ppm | s7 | any | 12 | breath entering through gasket masks uptake

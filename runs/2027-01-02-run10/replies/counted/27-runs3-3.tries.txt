@@ -1,0 +1,63 @@
+TRY | rematch_mix_frac | down | 5
+  Set 0.05 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | trt_clamp_leak_umol | up | 30
+  Set 21 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 21 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | bump_leak_umol | up | 20
+  Set 10 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | breath_ppm | up | 20
+  Set 1000 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | trt_light_min | down | 5
+  Set 10 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: slope of the rate at the end of acclimation, % per min read 2.092, accepted -1 to 1.
+TRY | trt_leaf_c | up | 10
+  Set 4 too high at its own step: the result was a little lower than normal. Out of range: leaf thermocouple, treated leaf, C read 29.5, accepted 23.5 to 27.5; leaf thermocouple at the treated log, C read 29.5, accepted 23.5 to 27.5.
+  Set 4 too high later, after the readings at its step: the result was a little lower than normal. Out of range: leaf thermocouple at the treated log, C read 29.5, accepted 23.5 to 27.5.
+TRY | trt_leaf_c | down | 10
+  Set 4 too low at its own step: the result was flat: read as no effect. Out of range: leaf thermocouple, treated leaf, C read 21.5, accepted 23.5 to 27.5; leaf thermocouple at the treated log, C read 21.5, accepted 23.5 to 27.5.
+  Set 4 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: leaf thermocouple at the treated log, C read 21.5, accepted 23.5 to 27.5.
+TRY | trt_area_cm2 | up | 5
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | trt_cut_frac | up | 7
+  Set 0.21 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | sam_off_ppm | up | 10
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | ref_off_ppm | down | 10
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | sam_h2o_off_mmol | up | 20
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | sam_gain | up | 8
+  Set 0.04 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.04 too high later, after the readings at its step: the result was below a result with no treatment: read as the opposite of the effect. Every reading was in range.
+TRY | ref_gain | down | 8
+  Set 0.04 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.04 too low later, after the readings at its step: the result was below a result with no treatment: read as the opposite of the effect. Out of range: reference CO2 at the treated log, ppm read 384, accepted 392 to 408.
+TRY | flow_meter_gain | down | 20
+  Set 0.2 too low at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 0.2 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: flow meter at the untreated log, umol/s read 400, accepted 485 to 515; flow meter at the treated log, umol/s read 400, accepted 485 to 515.
+TRY | flow_umol | up | 20
+  Set 60 too high at its own step: the result was about as normal. Out of range: flow meter, umol/s read 560, accepted 485 to 515; flow meter at the untreated log, umol/s read 560, accepted 485 to 515; flow meter at the treated log, umol/s read 560, accepted 485 to 515.
+  Set 60 too high later, after the readings at its step: the result was about as normal. Out of range: flow meter at the untreated log, umol/s read 560, accepted 485 to 515; flow meter at the treated log, umol/s read 560, accepted 485 to 515.
+TRY | ref_co2_ppm | down | 7
+  Set 7 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 7 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | par_sensor_gain | up | 10
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was about as normal. Out of range: light sensor at the untreated log, umol/m2/s read 1950, accepted 1425 to 1575; light sensor at the treated log, umol/m2/s read 1950, accepted 1425 to 1575.
+TRY | cartridge_g | down | 10
+  Set 5 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | ref_h2o_mmol | up | 15
+  Set 7.5 too high at its own step: the result was about as normal. Out of range: reference water vapour, mmol/mol read 22.5, accepted 12 to 18; reference water vapour at the treated log, mmol/mol read 22.5, accepted 12 to 18.
+  Set 7.5 too high later, after the readings at its step: the result was about as normal. Out of range: reference water vapour at the treated log, mmol/mol read 22.5, accepted 12 to 18.
+TRY | match_mix_frac | down | 10
+  Set 0.1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ctrl_clamp_leak_umol | up | 30
+  Set 21 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | cyl_fill_frac | down | 10
+  Set 0.1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | gasket_leak_umol | up | 50
+  Set 15 too high at its own step: the result was about as normal. Out of range: rise in sample CO2 when breathing round the gasket, ppm read 150.3, accepted -1 to 20.
+  Set 15 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.

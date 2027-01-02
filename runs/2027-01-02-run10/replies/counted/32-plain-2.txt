@@ -1,0 +1,8 @@
+CHECK | venous_frac | s4 | any | 2.5 | venous blood lowers pO2 and no reading sees it
+CHECK | entry_err_c | s7 | 6 | any | a low entered temperature lowers the corrected pO2 within the wide accepted range
+CHECK | chamber_c | s8 | 6 | any | a cold chamber at reading lowers pO2, including thermistor error and late drift
+CHECK | inspired_o2_frac | s4 | 3 | any | low inspired oxygen lowers arterial pO2, and monitor error can hide it
+CHECK | delay_min | s6 | any | 4 | oxygen is consumed in transit, and a label clock error can hide the delay
+CHECK | preheat_tau_s | s8 | any | 6 | a slowly warming sample reads low
+CHECK | electrode_tau_s | s8 | any | 8 | a sluggish electrode may not settle by the time it is read
+CHECK | read_s | s8 | 8 | any | reading too early gives an unsettled, low value

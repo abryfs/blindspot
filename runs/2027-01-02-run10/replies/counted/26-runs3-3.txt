@@ -1,0 +1,6 @@
+CHECK | mix_frac | s6 | 13 | any | poor mixing lowers the result and no reading shows it
+CHECK | optode_span_drift | s6 | 20 | any | drift after calibration passes the air-saturation reading
+CHECK | leak_rate_mgL_per_min | s6 | any | 16 | a leak starting after the blank hides oxygen uptake
+CHECK | meas_o2_offset_mgL | s6 | any | 14 | a positive offset lowers the result without tripping readings
+CHECK | slope_fit_gain | s6 | 22 | any | a low fit gain scales down the result unseen
+CHECK | report_scale | s6 | 45 | any | a low report scale shrinks the result unseen

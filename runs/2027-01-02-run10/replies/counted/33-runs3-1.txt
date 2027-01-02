@@ -1,0 +1,8 @@
+CHECK | drug_conc_um | s6 | 3 | any | low drug dose hides the effect
+CHECK | infusion_pump_offset_frac | s6 | 3 | any | pump under-delivery hides the effect
+CHECK | stock_conc_offset_um | s6 | 3 | any | weak stock hides the effect
+CHECK | reoxy_frac | s7 | 3 | any | poor reoxygenation hides the effect
+CHECK | amp_gain | s8 | 3 | any | low recorder gain shrinks the result
+CHECK | balloon_seat_frac | s4 | 3 | any | poorly seated balloon gives a flat result
+CHECK | heart_temp_c | s8 | 3 | 3 | heart heating after the s5 reading hides the effect
+CHECK | buffer_temp_c | s8 | 3 | 3 | late buffer heating is missed by the s1 reading

@@ -1,0 +1,8 @@
+CHECK | amp_gain | s8 | 4 | 4 | a low gain scales the result down with no reading to catch it
+CHECK | adc_zero_mmHg | s8 | 4 | 4 | a zero shift lowers the result and no reading sees it
+CHECK | drug_conc_um | s6 | 4 | 4 | too little drug hides the effect and no reading is taken at this step
+CHECK | infusion_pump_offset_frac | s6 | 4 | 4 | a pump error lowers the delivered dose unseen
+CHECK | stock_conc_offset_um | s6 | 4 | 4 | a stock error lowers the dose unseen
+CHECK | reoxy_frac | s7 | 4 | any | poor reoxygenation lowers recovery and no reading sees it
+CHECK | balloon_seat_frac | s4 | 4 | any | a poorly seated balloon lowers the pressure and the syringe reading misses it
+CHECK | heart_temp_c | s8 | 4 | 4 | the heart can drift hot or cold after the s5 reading, and buffer temperature faults also show here

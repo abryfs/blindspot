@@ -1,0 +1,6 @@
+CHECK | center_zone_line_offset_cm | s4 | 5 | 30 | a downward shift clearly lowers center time
+CHECK | center_sample_loss | s6 | any | 22 | large loss hides effect, no reading sees it
+CHECK | lens_distortion_k | s2 | 15 | 40 | strong negative distortion lowers result unseen
+CHECK | software_scale_gain | s6 | 18 | 40 | large gain errors distort result unseen
+CHECK | tracking_jitter_cm | s6 | any | 25 | late large jitter escapes the idle reading
+CHECK | report_rounding | s6 | 12 | 15 | coarse or shifted reporting could mask effect

@@ -1,0 +1,8 @@
+CHECK | venous_frac | s4 | any | 2.5 | venous admixture sharply lowers pO2 and no reading sees it
+CHECK | entry_err_c | s7 | 4 | any | a low entered temperature lowers the corrected pO2 within the wide accepted range
+CHECK | chamber_c | s8 | 5 | any | a thermistor fault can leave a cold chamber behind a normal display
+CHECK | inspired_o2_frac | s4 | 2.5 | any | a monitor error can hide low inspired oxygen, which lowers arterial pO2
+CHECK | body_probe_err_c | s4 | 3.5 | any | a low probe reading makes the temperature correction understate pO2
+CHECK | preheat_tau_s | s8 | any | 5 | slow sample warming leaves it cold and reading low
+CHECK | read_s | s8 | 8 | any | an early reading catches the sample before it has warmed and settled
+CHECK | delay_min | s6 | any | 5 | a label clock error can hide a long delay with oxygen consumption

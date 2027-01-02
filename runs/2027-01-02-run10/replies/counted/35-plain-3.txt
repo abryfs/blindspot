@@ -1,0 +1,7 @@
+CHECK | sample_ul | s5 | 4 | any | a low sample volume lowers conversion and no reading measures it
+CHECK | std_ul | s5 | any | 5 | extra standard lowers the ratio while its area can stay in range
+CHECK | std_flask_ml | s1 | 40 | any | a small flask concentrates the standard and nothing reads the volume
+CHECK | sample_off_mm | s5 | 5 | 5 | a misplaced sample lane can be missed by the scan while the standard looks normal
+CHECK | scan_x_off_mm | s8 | 7 | 7 | an off-track scan can lose part of the product peak
+CHECK | plate_tilt_mm | s6 | 12 | 12 | a skewed front can shift the sample peak unlike the standard
+CHECK | spot_solvent_ul | s8 | any | 20 | leftover spotting solvent can distort the sample spot unseen

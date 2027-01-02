@@ -1,0 +1,9 @@
+CHECK | treated_lysate_ul | s3 | 5 | 5 | shifts only the treated sample; no reading sees modest errors
+CHECK | control_lysate_ul | s3 | 5 | 5 | shifts only the untreated sample and can cancel the effect
+CHECK | treated_ul | s5 | 5 | 5 | assay volume error biases the treated sample unseen
+CHECK | control_ul | s5 | 5 | 5 | assay volume error biases the untreated sample unseen
+CHECK | treated_cuvette_haze_a | s9 | any | 6 | haze falsely raises the treated absorbance
+CHECK | control_cuvette_haze_a | s9 | any | 6 | haze falsely raises the untreated absorbance
+CHECK | treated_buffer_ul | s3 | 8 | 8 | dilution error that the by-eye level mostly misses
+CHECK | control_buffer_ul | s3 | 8 | 8 | dilution error that the by-eye level mostly misses
+CHECK | dtt_mm | s3 | any | 20 | reducing agent adds colour that the BSA standards cannot correct

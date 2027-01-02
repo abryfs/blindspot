@@ -1,0 +1,8 @@
+CHECK | label_swap_frac | s1 | any | 4 | swaps mix the groups and no reading sees them
+CHECK | prior_thaws | s1 | any | 3 | repeated thaws degrade the marker unseen
+CHECK | well_swap_frac | s6 | any | 4 | plate swaps dilute the group difference unseen
+CHECK | mix_frac | s6 | 5 | any | unmixed thawed plasma blurs the difference and has no reading
+CHECK | side_od | s8 | any | 6 | extra absorbance is missed by the blank and standard wells
+CHECK | carry_min | s3 | any | 20 | a long warm carry can damage samples unrecorded
+CHECK | bath_c | s6 | 6 | 10 | the wet ice can drift after its only thermometer reading
+CHECK | standard_strength_frac | s8 | 8 | 7 | a wrong standard can distort the ng/ml scale while its OD stays in range

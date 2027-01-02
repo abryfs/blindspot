@@ -1,0 +1,8 @@
+CHECK | feed_off_ml | s1 | 10 | any | too little feed still passes the tube level reading
+CHECK | feed_strength | s1 | 7 | any | a weak feed shrinks the effect and no reading sees it
+CHECK | vehicle_mosm | s1 | any | 30 | a concentrated vehicle raises the control and masks the difference
+CHECK | ctrl_cap_gap | s2 | any | 15 | extra evaporation from the control raises its osmolality
+CHECK | feed_mixed_frac | s3 | 7 | any | a poorly mixed feed tube can give a sample low in feed
+CHECK | feed_probe_water_ul | s8 | any | 7 | water left on the probe dilutes the supplemented sample
+CHECK | probe_off_mc | s8 | 5 | 5 | offset drift after the control reading is otherwise unseen
+CHECK | probe_gain | s8 | 6 | any | gain loss after the reference check lowers the feed reading

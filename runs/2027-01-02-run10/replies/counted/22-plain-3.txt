@@ -1,0 +1,8 @@
+CHECK | dewax_min | s7 | 8 | any | leftover wax blocks stain, and nothing reads it
+CHECK | stain_pct | s7 | 10 | any | weak dye flattens the difference, and nothing reads it
+CHECK | wash_min | s7 | any | 20 | a long rinse strips dye unseen
+CHECK | stain_ph | s7 | 8 | 7 | a pH meter offset can hide a wrong stain pH
+CHECK | feed_off_um | s5 | 4 | any | thin sections shrink the difference while the display looks normal
+CHECK | stray_frac | s8 | any | 11 | stray light compresses optical density differences
+CHECK | region_on_glass_frac | s8 | any | 10 | glass in the measured region dilutes the difference
+CHECK | last_ethanol_pct | s2 | 14 | any | water carried over spoils processing, and nothing reads it

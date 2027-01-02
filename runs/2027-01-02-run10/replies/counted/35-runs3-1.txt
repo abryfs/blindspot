@@ -1,0 +1,5 @@
+CHECK | sample_ul | s5 | 3.5 | any | Less sample lowers conversion directly, and no reading sees it
+CHECK | std_ul | s5 | any | 4 | Extra standard lowers apparent conversion and can stay within the area range
+CHECK | std_flask_ml | s1 | 30 | any | A small flask concentrates the standard, with no direct reading
+CHECK | sample_off_mm | s5 | 11 | 11 | A misplaced sample lane can be missed while the standard reads normally
+CHECK | plate_tilt_mm | s6 | 11 | 11 | Tilt already lowered the result with every reading in range

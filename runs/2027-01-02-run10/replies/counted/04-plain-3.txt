@@ -1,0 +1,8 @@
+CHECK | intact_t_frac | s8 | 4 | any | Degraded treated target hides an effect and no reading sees it
+CHECK | intact_c_frac | s8 | 4 | any | Degraded control target masks a change, so check after all decay
+CHECK | carry_c_in_t_frac | s3 | any | 20 | Control carried into treated pulls the ratio toward one
+CHECK | baseline_err_counts | s8 | 5 | 5 | Software baseline error distorts both peak areas unseen
+CHECK | exposure_off_s | s8 | 60 | 40 | Saturation or very faint signal can flatten the ratio
+CHECK | hrp_frac | s8 | 14 | any | A dead conjugate leaves target signal near noise while loading control looks fine
+CHECK | lum_activity_frac | s8 | 14 | any | Spent substrate loses target signal without affecting the fluorescent loading control
+CHECK | ab1_ugml | s3 | 14 | any | Very dilute primary antibody leaves target signal too weak to resolve

@@ -1,0 +1,8 @@
+CHECK | drug_conc_um | s6 | 4 | 4 | the real dose may be too low or too high, and no reading shows it
+CHECK | ischemia_min | s7 | 4 | 4 | the ischemia time changes the size of the effect, and no reading shows it
+CHECK | timer_offset_min | s7 | 4 | 4 | a timer error shifts the true ischemia time unseen
+CHECK | reoxy_frac | s7 | 4 | any | poor reoxygenation on reperfusion suppresses recovery
+CHECK | amp_gain | s8 | 4 | 4 | the recorder gain scales the result directly and is unread
+CHECK | transducer_gain | s2 | 4 | 4 | the pressure scale is wrong and the read-back does not show it
+CHECK | cannula_leak_frac | s3 | any | 4 | a leak lowers perfusion and the gauge may miss it
+CHECK | perfusion_pressure_mmHg | s8 | 4 | 4 | it can drift after the s3 gauge reading

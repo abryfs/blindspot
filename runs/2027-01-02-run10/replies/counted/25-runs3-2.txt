@@ -1,0 +1,9 @@
+CHECK | residual_buffer_ul | s5 | any | 8 | dilutes the antibody and no reading sees it
+CHECK | ab_stock_ug_ml | s2 | 6 | any | wrong stock concentration passes all readings
+CHECK | ab_activity | s6 | 9 | any | degraded antibody, checked after incubation to catch late loss
+CHECK | ab_spread | s6 | 9 | any | poor coverage of the sample may spare the control
+CHECK | wax_left | s3 | any | 10 | also picks up weak dewaxing
+CHECK | pad_c | s4 | 6 | 8 | a sensor offset hides the true retrieval temperature
+CHECK | section_um | s1 | 4 | any | thin sections, including from microtome error
+CHECK | tissue_held | s9 | 9 | any | tissue can be lost after the only visual reading
+CHECK | retrieval_ph | s4 | 12 | 20 | wrong retrieval buffer weakens the stain

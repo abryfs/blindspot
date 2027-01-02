@@ -1,0 +1,8 @@
+CHECK | drug_conc_um | s6 | 3 | 3 | low drug dose gave a flat result with every reading in range
+CHECK | stock_conc_offset_um | s6 | 3 | 3 | stock error lowers the dose and gave a flat result with every reading in range
+CHECK | infusion_pump_offset_frac | s6 | 3 | 3 | pump error cuts the dose and hides the effect with every reading in range
+CHECK | reoxy_frac | s7 | 10 | any | poor reoxygenation lowers recovery with no reading to show it
+CHECK | balloon_seat_frac | s4 | 10 | any | a poorly seated balloon lowers the pressure with every reading in range
+CHECK | amp_gain | s8 | 10 | any | low amplifier gain scales the result down with no reading to show it
+CHECK | ischemia_min | s7 | any | 8 | longer ischemia than set lowers recovery
+CHECK | timer_offset_min | s7 | any | 8 | a timer error adds ischemia time and lowers recovery

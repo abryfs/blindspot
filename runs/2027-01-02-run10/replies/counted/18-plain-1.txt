@@ -1,0 +1,7 @@
+CHECK | treated_dil_frac | s3 | 3.5 | any | over-diluted treated lysate lowers the difference
+CHECK | control_dil_frac | s3 | any | 3.5 | under-diluted control raises control and hides the effect
+CHECK | treated_well_ul | s4 | 2.5 | any | short treated volume reads as less protein
+CHECK | control_well_ul | s4 | any | 2.5 | excess control volume cancels the difference
+CHECK | treated_homog | s3 | 3.5 | any | poorly suspended treated lysate loses protein
+CHECK | cross_frac | s4 | any | 8 | carryover between wells pulls treated and control together
+CHECK | std_top_ug_ml | s2 | any | 14 | standards stronger than labelled shrink the computed difference

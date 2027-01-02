@@ -1,0 +1,9 @@
+CHECK | inhibitor_frac | s2 | 3 | any | protease inhibitor shortfall lowers activity and no reading sees it
+CHECK | phmeter_off | s2 | 3 | 3 | meter offset hides a true pH error and lowers activity
+CHECK | bead_mg | s3 | 5 | any | too few beads gives poor lysis and lower activity
+CHECK | clamp_loose_mm | s3 | any | 10 | a loose clamp lowers shaking and activity, unseen by readings
+CHECK | wait_extra_min | s6 | any | 12 | extra waiting loses activity and no reading sees it
+CHECK | bca_pipette_err | s7 | 6 | 6 | BCA pipetting error skews protein and loading, in range
+CHECK | bubble_a562 | s7 | any | 4 | bubbles raise the absorbance and distort the protein value
+CHECK | dilution_err | s8 | 4 | 4 | a dilution error changes the protein loaded and lowers the result
+CHECK | well_ul | s8 | 4 | any | a low well volume lowers the signal and no reading sees it

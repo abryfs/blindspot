@@ -1,0 +1,8 @@
+CHECK | stain_err | s1 | 3 | 3 | a wrong stain ratio can cancel a real effect directly
+CHECK | flat_err | s8 | 4.5 | 4.5 | uneven imaging skews the band ratio and no reading sees it
+CHECK | bubble_frac | s8 | any | 6 | bubbles can mask bands, checked after the last chance to form
+CHECK | overlap_frac | s4 | any | 8 | overlapped membrane misses antibody, unseen by any reading
+CHECK | ab1_ng_ml | s2 | 15 | 25 | wrong primary concentration weakens or saturates the bands
+CHECK | ab2_ng_ml | s5 | 10 | 15 | excess or scarce secondary distorts band proportionality
+CHECK | blocked_frac | s1 | 8 | any | poor blocking raises background and dilutes the contrast
+CHECK | ab1_active | s4 | 10 | any | degraded primary can leave bands too weak to show a difference

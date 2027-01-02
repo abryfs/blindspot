@@ -1,0 +1,9 @@
+CHECK | baseline_record_err_mlkgmin | s9 | any | 1.8 | an inflated pre-training value hides the gain and no range catches it
+CHECK | early_stop_min | s7 | any | 2 | stopping early lowers the peak while duration, RER and heart rate can stay in range
+CHECK | mask_leak_frac | s7 | any | 2.5 | leaked breath lowers measured uptake and can start after the leak test
+CHECK | port_room_air_frac | s7 | any | 4 | room air drawn into the sample dilutes expired gas and lowers uptake
+CHECK | turbine_spit_loss_frac | s7 | any | 2.5 | lost volume lowers uptake, and ventilation is only saved
+CHECK | turbine_pulses_per_l | s7 | 3.5 | any | a turbine drifting after calibration under-reads volume
+CHECK | cyl_o2_pct | s2 | 4 | any | a wrong cylinder value passes its own re-read and lowers uptake
+CHECK | stray_breath_frac | s9 | 2.5 | any | averaging error can lower the peak with no reading to show it
+CHECK | line_water_block_frac | s7 | any | 2.5 | water in the sample line distorts gas readings during the ramp unseen

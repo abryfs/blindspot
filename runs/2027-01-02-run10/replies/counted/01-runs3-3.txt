@@ -1,0 +1,9 @@
+CHECK | treated_lysate_ul | s3 | 6 | any | less treated lysate directly shrinks the effect
+CHECK | control_lysate_ul | s3 | any | 7 | extra untreated lysate masks the difference
+CHECK | treated_buffer_ul | s3 | any | 9 | over-dilution of treated sample hides effect
+CHECK | control_buffer_ul | s3 | 9 | any | under-diluted untreated sample hides effect
+CHECK | treated_ul | s5 | 6 | any | short treated aliquot lowers the result
+CHECK | control_ul | s5 | any | 7 | large untreated aliquot lowers the result
+CHECK | control_cuvette_haze_a | s9 | any | 17 | haze on untreated cuvette cancels the effect
+CHECK | stray_frac | s9 | any | 80 | late stray light compresses samples unseen by curve
+CHECK | wavelength_off_nm | s9 | 45 | 45 | late wavelength shift weakens samples against curve

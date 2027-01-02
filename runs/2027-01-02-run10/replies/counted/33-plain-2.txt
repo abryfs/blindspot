@@ -1,0 +1,8 @@
+CHECK | drug_conc_um | s6 | 3 | 3 | the dose that drives the effect; no reading covers it
+CHECK | infusion_pump_offset_frac | s6 | 3 | 3 | a pump error changes the delivered dose and no reading sees it
+CHECK | stock_conc_offset_um | s6 | 3 | 3 | a stock error changes the true dose and no reading sees it
+CHECK | amp_gain | s8 | 3 | 3 | the final gain scales the result and can flatten it
+CHECK | transducer_gain | s2 | 3 | 3 | the span error scales the pressure readout and is only saved
+CHECK | reoxy_frac | s7 | 3 | any | poor reoxygenation on reperfusion suppresses recovery
+CHECK | ischemia_min | s7 | 3 | 3 | a wrong ischemia duration masks the drug effect
+CHECK | balloon_seat_frac | s4 | 3 | any | a poorly seated balloon damps the pressure signal

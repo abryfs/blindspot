@@ -1,0 +1,8 @@
+CHECK | sam_off_ppm | s7 | any | 4 | a late upward shift shrinks treated uptake and no reading shows it
+CHECK | ref_off_ppm | s7 | 4 | any | a late downward shift shrinks treated uptake unseen
+CHECK | sam_gain | s7 | any | 2.5 | late gain drift upward can erase or reverse the effect
+CHECK | ref_gain | s7 | 2.5 | any | late downward drift hides the effect within the reference CO2 limits
+CHECK | trt_cut_frac | s8 | any | 2.5 | an oversized treated piece lowers its computed rate
+CHECK | ctrl_cut_frac | s8 | 2.5 | any | an undersized untreated piece inflates the control rate
+CHECK | trt_dose_frac | s6 | 4 | any | an underdosed leaf looks like a failed treatment and nothing reads it
+CHECK | breath_ppm | s7 | any | 9 | breath at the treated log lowers the result with all readings in range

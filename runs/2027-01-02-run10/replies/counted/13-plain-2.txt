@@ -1,0 +1,8 @@
+CHECK | well_spill_frac | s5 | any | 4 | spilled sample lowers the estimate, and the depth reading only catches large losses
+CHECK | sample_ul | s4 | 7 | any | under-loading hides product, including through pipette offset
+CHECK | ladder_ul | s4 | any | 7 | extra ladder brightens the reference rung and lowers the estimate
+CHECK | ladder_ng_per_ul | s4 | any | 6 | a concentrated ladder makes the sample read low
+CHECK | rung_slip | s8 | 5 | 5 | a miscalled rung puts the box and reference in the wrong place
+CHECK | box_off_mm | s8 | 3.5 | 3.5 | a misplaced box misses part of the sample band
+CHECK | bg_resid_counts | s8 | 10 | 10 | wrong background subtraction distorts the band ratio
+CHECK | gel_turn_deg | s7 | 5 | 5 | a skewed gel shifts the sample band out of line with the rung

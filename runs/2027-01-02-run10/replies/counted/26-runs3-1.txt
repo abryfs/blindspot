@@ -1,0 +1,6 @@
+CHECK | leak_rate_mgL_per_min | s6 | any | 10 | a later leak cuts the fall and no reading sees it
+CHECK | optode_span_drift | s6 | 12 | any | drift after the starting reading flattens the slope unseen
+CHECK | mix_frac | s5 | 8 | any | poor mixing lowers the result and no reading sees it
+CHECK | slope_fit_gain | s6 | 12 | any | a low fit gain scales the result down unseen
+CHECK | meas_o2_offset_mgL | s6 | any | 8 | a large upward offset hides the oxygen fall unseen
+CHECK | report_scale | s6 | 25 | any | a low report scale shrinks the result unseen

@@ -1,0 +1,6 @@
+CHECK | slope_fit_gain | s6 | 7 | any | a low fit gain shrinks MO2 and no reading shows it
+CHECK | report_scale | s6 | 12 | any | a low scale shrinks the reported result unseen
+CHECK | leak_rate_mgL_per_min | s6 | any | 6 | a leak starting after the blank masks oxygen uptake
+CHECK | mix_frac | s5 | 4 | any | poor mixing hides part of the oxygen fall
+CHECK | optode_span_drift | s6 | 7 | any | span can drift low after the calibration and start readings
+CHECK | water_temp_c | s6 | 4 | any | cold water lowers metabolism, even if a thermistor offset hides it

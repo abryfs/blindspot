@@ -1,0 +1,9 @@
+CHECK | solvent_left_ml | s6 | any | 15 | leftover solvent dilutes the sample and no reading sees it
+CHECK | slip_frac | s9 | any | 10 | wall slip lowers viscosity and nothing else reads it
+CHECK | dissolved_frac | s6 | 9 | any | eye judgement is too crude to catch undissolved additive
+CHECK | plate_c | s9 | any | 40 | a probe offset or late drift heats the sample while the display looks normal
+CHECK | gap_mm | s9 | any | 8 | a true gap larger than displayed lowers the reading
+CHECK | torque_gain | s9 | 12 | any | torque gain can drift low after the oil check
+CHECK | residual_torque_unm | s9 | 150 | any | a negative torque offset arising after the free-rotation check hides thickening
+CHECK | hood_off_c | s9 | any | 30 | a warm hood heats the sample and the plate display does not show it
+CHECK | bubble_frac | s9 | any | 16 | bubbles can appear after loading and lower the viscosity

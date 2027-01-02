@@ -1,0 +1,8 @@
+CHECK | lamp_t_frac | s8 | 3 | 3 | Treated-only illumination change shifts the difference directly and no reading isolates it
+CHECK | lamp_v_frac | s8 | 3 | 3 | Vehicle-only illumination change can cancel a real effect
+CHECK | section_t_um | s4 | 2.5 | 2.5 | Actual treated thickness scales signal, and the feed display cannot see it
+CHECK | section_v_um | s4 | 2.5 | 2.5 | Actual vehicle thickness scales signal and can mask the difference
+CHECK | swapped_frac | s5 | any | 5 | Mixed-up slides dilute the effect and nothing else detects it
+CHECK | antibody_ug_ml | s6 | 8 | 30 | The label calculation misses real dilution errors that lose signal or raise background
+CHECK | mountant_glow_counts | s7 | any | 40 | Added background compresses the percent difference without being read
+CHECK | stray_light_counts | s8 | any | 50 | Added light during imaging is missed by the dark frame and compresses the difference

@@ -1,0 +1,9 @@
+CHECK | lysate_c | s7 | any | 20 | heat flattens the result, unseen by readings, and can start late
+CHECK | pellet_medium_frac | s1 | any | 6 | wet medium lowers real cell mass with no reading to show it
+CHECK | dtt_mm | s2 | any | 5 | DTT inflates the BCA signal and can swamp the effect
+CHECK | clamp_play_mm | s5 | any | 12 | play can develop after the tug test and weaken milling
+CHECK | belt_slip_frac | s5 | any | 13 | tachometer on the motor cannot see belt slip
+CHECK | mill_tacho_gain | s5 | 25 | 22 | a miscalibrated tachometer hides the wrong bead speed
+CHECK | bead_diam_mm | s3 | 8 | 14 | wrong bead size passes the weight reading
+CHECK | well_smudge_abs | s9 | any | 20 | smudges add absorbance that can mask the difference
+CHECK | well_fill_frac | s7 | 13 | 20 | wrong well volume is not read directly

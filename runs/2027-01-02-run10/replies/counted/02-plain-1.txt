@@ -1,0 +1,8 @@
+CHECK | feed_strength | s1 | 7 | any | weak feed directly shrinks the difference and no reading sees it
+CHECK | feed_off_ml | s1 | 10 | any | short feed volume still passes the tube level reading
+CHECK | vehicle_mosm | s1 | any | 30 | concentrated vehicle raises the control and masks the rise
+CHECK | ctrl_cap_gap | s2 | any | 10 | a loose control cap lets evaporation raise the control
+CHECK | feed_mixed_frac | s3 | 7 | any | a poorly mixed feed tube can give a sample low in feed
+CHECK | feed_probe_water_ul | s8 | any | 12 | water left on the probe dilutes the supplemented sample
+CHECK | feed_bubble_frac | s8 | any | 6 | a bubble can distort the supplemented sample's reading
+CHECK | probe_off_mc | s8 | 8 | 8 | probe drift after the control read shifts only the feed result

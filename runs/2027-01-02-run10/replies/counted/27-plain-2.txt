@@ -1,0 +1,8 @@
+CHECK | trt_dose_frac | s6 | 4 | any | a weak dose directly hides the effect, and no reading sees it
+CHECK | sam_gain | s7 | any | 2.5 | upward drift after the last match lowers the treated rate
+CHECK | ref_gain | s7 | 2.5 | any | downward drift after the last match lowers the treated rate
+CHECK | sam_off_ppm | s7 | any | 3.5 | a late positive sample offset shrinks the treated CO2 difference
+CHECK | ref_off_ppm | s7 | 3.5 | any | a late negative reference offset shrinks the treated CO2 difference
+CHECK | trt_clamp_leak_umol | s7 | any | 9 | room air leaking into the treated clamp lowers its uptake
+CHECK | breath_ppm | s7 | any | 8 | breath entering through the gasket raises sample CO2 at the treated log
+CHECK | bump_leak_umol | s7 | any | 10 | a bumped clamp leaks at the treated log with no reading to show it

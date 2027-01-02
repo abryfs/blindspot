@@ -1,0 +1,53 @@
+TRY | carry_c_in_t_frac | up | 30
+  Set 0.3 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | stray_counts | up | 40
+  Set 2000 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | exposure_off_s | up | 60
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | exposure_off_s | down | 40
+  Set 2 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_err_counts | up | 20
+  Set 1.6e+04 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | baseline_err_counts | down | 20
+  Set 1.6e+04 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | ab1_ugml | down | 12
+  Set 12 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | norm_ab_ugml | down | 12
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | norm_ab_ugml | up | 40
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | samp_t_mgml | up | 40
+  Set 0.8 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | samp_c_mgml | down | 20
+  Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | intact_t_frac | down | 15
+  Set 0.45 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.45 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | intact_c_frac | down | 15
+  Set 0.45 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.45 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | hrp_frac | down | 16
+  Set 0.8 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.8 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | lum_activity_frac | down | 16
+  Set 0.8 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.8 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | unbound_frac | up | 30
+  Set 0.15 too high at its own step: the result was about as normal. Out of range: chemiluminescence baseline level, counts read 3400, accepted 0 to 3000.
+TRY | matrix_left_frac | up | 30
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | uv_lamp_frac | down | 10
+  Set 0.5 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | sep_min | down | 60
+  Set 6 too low at its own step: the result was about as normal. Out of range: fluorescent standards position in the separation movie, relative to expected read 0.76, accepted 0.8 to 1.2.
+TRY | mm_dtt_mM | down | 15
+  Set 150 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | block_short_c | up | 30
+  Set 15 too high at its own step: the result was about as normal. Out of range: heat block display, C read 80, accepted 93 to 97.
+TRY | wash_buf_ul | down | 14
+  Set 140 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ccd_gain | up | 50
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | draw_t_nl | down | 15
+  Set 15 too low at its own step: the result was about as normal. Every reading was in range.

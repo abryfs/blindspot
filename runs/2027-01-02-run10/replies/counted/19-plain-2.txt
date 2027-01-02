@@ -1,0 +1,6 @@
+CHECK | center_sample_loss | s6 | any | 18 | directly removes centre time, and no reading sees it
+CHECK | center_zone_line_offset_cm | s6 | 5 | 5 | a misdrawn zone blurs centre against periphery, unseen by the arena ruler
+CHECK | illumination_lux | s6 | 15 | 25 | light can drift after the s1 meter reading and suppress centre exploration
+CHECK | reflection_artifact | s5 | any | 7 | tracker may follow reflections instead of the mouse
+CHECK | tracking_jitter_cm | s6 | any | 8 | jitter can start after the s5 idle reading and blur zone crossings
+CHECK | report_rounding | s6 | 8 | 8 | coarse rounding or offset in the reported seconds can mask a difference

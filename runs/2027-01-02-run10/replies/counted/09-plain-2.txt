@@ -1,0 +1,9 @@
+CHECK | lysate_c | s5 | any | 6 | catches overheating from milling, mount, chamber or overrun
+CHECK | extract_c | s8 | any | 8 | extract warming while waiting can destroy activity
+CHECK | inhibitor_frac | s2 | 6 | any | missing inhibitor lets proteases degrade the enzyme
+CHECK | buffer_ph | s2 | 6 | 6 | true pH, since a biased meter still reads in range
+CHECK | substrate_frac | s8 | 7 | any | low substrate caps the rate and has no reading
+CHECK | baseline_drift_a_min | s9 | 8 | 8 | background slope distorts the rate unseen
+CHECK | dilution_err | s8 | 9 | 9 | wrong protein load skews specific activity with no reading
+CHECK | well_ul | s8 | 9 | 9 | wrong loaded volume changes the enzyme amount unseen
+CHECK | tissue_c | s3 | any | 10 | thawed tissue loses activity before extraction

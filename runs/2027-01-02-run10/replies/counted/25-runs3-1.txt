@@ -1,0 +1,9 @@
+CHECK | section_um | s1 | 4 | any | thin sections lose signal and no reading sees it
+CHECK | wax_left | s3 | any | 9 | leftover wax, also catches weak dewaxing
+CHECK | pad_sensor_off_c | s4 | 12 | 5 | a false high sensor under-heats retrieval unseen
+CHECK | residual_buffer_ul | s5 | any | 8 | extra buffer dilutes the antibody unseen
+CHECK | ab_on_slide_ul | s5 | 13 | any | short dispense from foam or probe faults
+CHECK | ab_activity | s5 | 7 | any | degraded antibody passes every reading
+CHECK | ab_stock_ug_ml | s2 | 6 | any | weak antibody stock is otherwise unseen
+CHECK | ab_spread | s5 | 8 | any | poor coverage of the section goes unseen
+CHECK | tissue_held | s8 | 8 | any | tissue lost after the s2 look is otherwise unseen

@@ -1,0 +1,8 @@
+CHECK | rung_slip | s8 | 7 | 7 | A slip of one rung read flat with every reading in range
+CHECK | box_off_mm | s8 | 4 | 4 | A misplaced box read flat and no reading noticed
+CHECK | ladder_ul | s4 | any | 7 | Extra ladder lowers the estimate unseen
+CHECK | ladder_ng_per_ul | s4 | any | 6 | A stronger ladder than labelled lowers the estimate unseen
+CHECK | sample_ul | s4 | 8 | any | Short sample loading lowers the result unseen
+CHECK | well_spill_frac | s8 | any | 5 | Spill loses product, including after the depth reading
+CHECK | bg_resid_counts | s8 | 7 | any | Over-subtracted background is likely to pull the result down
+CHECK | box_half_mm | s8 | any | 6 | A wide box may take in neighbouring ladder rungs

@@ -1,0 +1,55 @@
+TRY | load_ratio | down | 6
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | stain_err | up | 8
+  Set 0.32 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | blocked_frac | down | 15
+  Set 0.15 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | milk_g | down | 30
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: balance reading for milk powder, g read 1, accepted 2.3 to 2.7.
+TRY | ab1_ng_ml | up | 25
+  Set 1000 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ab1_ng_ml | down | 15
+  Set 600 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ab1_active | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | overlap_frac | up | 15
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | leak_ml_h | up | 50
+  Set 0.5 too high at its own step: the result was about as normal. Out of range: primary left in the tube by the graduations, ml read 2, accepted 8 to 11.5.
+  Set 0.5 too high later, after the readings at its step: the result was about as normal. Out of range: primary left in the tube by the graduations, ml read 2, accepted 8 to 11.5.
+TRY | rotor_rpm | down | 20
+  Set 10 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: turns of the rotator counted over one minute read 2, accepted 9 to 15; rotator turns counted over one minute at take-off read 2, accepted 9 to 15; rotator turns counted over one minute read 2, accepted 9 to 15.
+  Set 10 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: rotator turns counted over one minute at take-off read 2, accepted 9 to 15; rotator turns counted over one minute read 2, accepted 9 to 15.
+TRY | tween_pct | up | 30
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | tween_pct | down | 10
+  Set 0.1 too low at its own step: the result was about as normal. Out of range: empty membrane patch raw counts read 2.074e+04, accepted 150 to 5000.
+TRY | ab2_ng_ml | up | 30
+  Set 210 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ab2_ng_ml | down | 10
+  Set 70 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | hrp_active | down | 12
+  Set 0.6 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | peroxide_frac | down | 15
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ecl_active | down | 12
+  Set 0.6 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | ecl_short_ml | down | 30
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: ECL volume by the pipette graduations, ml read 3.5, accepted 1.5 to 3.
+TRY | bubble_frac | up | 20
+  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | wait_extra_min | up | 60
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_cps | up | 100
+  Set 50 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | camera_gain | up | 20
+  Set 0.4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | flat_err | down | 12
+  Set 0.24 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | secondary_extra_min | up | 50
+  Set 150 too high at its own step: the result was about as normal. Out of range: bench timer at end of secondary, min read 210, accepted 45 to 90.

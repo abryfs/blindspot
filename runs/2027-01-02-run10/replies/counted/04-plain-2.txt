@@ -1,0 +1,8 @@
+CHECK | carry_c_in_t_frac | s3 | any | 12 | control carried into the treated well dilutes the difference, and no reading sees it
+CHECK | baseline_err_counts | s8 | 7 | 7 | a wrong baseline offsets both peak areas and can pull the ratio toward 1
+CHECK | intact_t_frac | s8 | 7 | any | degraded treated lysate can cancel a real increase, so check it late
+CHECK | intact_c_frac | s8 | 7 | any | degraded control lysate can cancel a real decrease, so check it late
+CHECK | lum_activity_frac | s8 | 11 | any | weak substrate can lose the target signal, which the loading control cannot show
+CHECK | hrp_frac | s8 | 11 | any | lost HRP activity weakens only the chemiluminescent target signal
+CHECK | ab1_ugml | s3 | 12 | any | too little primary antibody can limit the target signal and compress differences
+CHECK | ccd_gain | s8 | any | 20 | high gain can clip strong target peaks and flatten the fold change

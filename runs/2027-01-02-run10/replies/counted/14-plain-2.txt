@@ -1,0 +1,9 @@
+CHECK | residual_torque_unm | s9 | 100 | any | Zero drift after s1 lowers torque unseen
+CHECK | torque_gain | s9 | 10 | any | Gain can drift after the oil run
+CHECK | plate_c | s9 | any | 50 | Sensor offset hides a warm plate from the display
+CHECK | gap_mm | s9 | any | 15 | A wider true gap after trimming lowers the reading
+CHECK | solvent_left_ml | s6 | any | 8 | Leftover solvent dilutes the sample
+CHECK | dissolved_frac | s9 | 9 | any | Undissolved additive weakens the effect, and eye judgement is coarse
+CHECK | slip_frac | s9 | any | 7 | Wall slip lowers viscosity and nothing reads it
+CHECK | bubble_frac | s9 | any | 10 | Bubbles can appear after loading
+CHECK | hood_off_c | s9 | any | 50 | A warm hood heats the sample without moving the plate display

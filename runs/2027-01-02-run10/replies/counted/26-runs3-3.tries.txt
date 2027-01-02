@@ -1,0 +1,40 @@
+TRY | water_temp_c | down | 3
+  Set 0.9 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.9 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | temp_offset_c | up | 10
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | salinity_ppt | up | 50
+  Set 10 too high at its own step: the result was about as normal. Out of range: refractometer salinity, ppt read 10, accepted 0 to 5.
+TRY | optode_cal_zero_frac | up | 10
+  Set 0.05 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | optode_cal_air_frac | up | 10
+  Set 0.1 too high at its own step: it cannot go that far. Nothing was run.
+TRY | optode_span_drift | down | 10
+  Set 0.1 too low at its own step: the result was a little lower than normal. Out of range: optode air-saturation reading, % read 90, accepted 98 to 102.
+  Set 0.1 too low later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | baro_kpa | down | 20
+  Set 6 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | background_rate_mgL_per_min | up | 5
+  Set 0.015 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.015 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | leak_rate_mgL_per_min | up | 10
+  Set 0.02 too high at its own step: the result was about as normal. Out of range: blank background fall, mg/L/min read -0.015, accepted 0 to 0.05.
+  Set 0.02 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | blank_start_frac | down | 10
+  Set 0.1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | fish_volume_ml | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | flush_start_frac | down | 8
+  Set 0.08 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | mix_frac | down | 10
+  Set 0.2 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | reseal_spike_mgL | up | 10
+  Set 0.5 too high at its own step: the result was about as normal. Out of range: starting oxygen, % read 105.9, accepted 90 to 105.
+TRY | meas_duration_offset_min | up | 10
+  Set 2 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | meas_o2_offset_mgL | up | 10
+  Set 0.5 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | chamber_volume_ml | down | 20
+  Set 40 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | fish_mass_g | up | 100
+  Set 5 too high at its own step: the result was a little lower than normal. Every reading was in range.

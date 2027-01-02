@@ -1,0 +1,7 @@
+CHECK | swap_frac | s1 | any | 5 | Swapped tubes shrink the difference and no reading sees it
+CHECK | bench_h | s1 | any | 12 | Long bench time degrades the peptide before any temperature record
+CHECK | unpack_h | s6 | any | 30 | Warm wait after the logger stops is otherwise unrecorded
+CHECK | tube_contact | s6 | any | 6 | Tube temperature can differ from what the logger records
+CHECK | treated_ul | s7 | 5 | any | Under-pipetted treated samples hide a rise
+CHECK | control_ul | s7 | any | 5 | Over-pipetted control samples hide a rise
+CHECK | bubble_od | s8 | any | 8 | Bubbles distort sample wells without tripping blanks or controls

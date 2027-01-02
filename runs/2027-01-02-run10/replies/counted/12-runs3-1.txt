@@ -1,0 +1,9 @@
+CHECK | port_room_air_frac | s7 | any | 2.5 | flat at 12 errors and no reading sees it
+CHECK | mask_leak_frac | s7 | any | 2.5 | a leak after fitting goes unseen
+CHECK | turbine_spit_loss_frac | s7 | any | 2.5 | lost volume hides the effect with no reading
+CHECK | baseline_record_err_mlkgmin | s9 | any | 1.5 | a high baseline directly cancels the gain
+CHECK | cyl_o2_pct | s2 | 2.5 | any | a low cylinder value passes calibration and reads flat
+CHECK | rail_support_frac | s7 | any | 2.5 | holding the rail lowers uptake unseen
+CHECK | line_water_block_frac | s7 | any | 2.5 | a blocked line wrecks the result with readings in range
+CHECK | sample_flow_ml_min | s7 | 4 | any | a late flow drop is invisible to the delay reading
+CHECK | turbine_pulses_per_l | s7 | 2.5 | any | a drop after calibration under-reads volume

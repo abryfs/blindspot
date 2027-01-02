@@ -1,0 +1,8 @@
+CHECK | stock_mm | s2 | 3 | any | a weak stock means too little compound reaches the wells, which hides the effect
+CHECK | p20_gain | s2 | 3 | any | an under-delivering small pipette gives too little compound
+CHECK | stock_ul | s2 | 3 | any | too little stock volume dilutes the compound
+CHECK | contaminant_frac | s1 | any | 5 | contamination can grow in both arms and mask the compound's effect
+CHECK | plate_swap_frac | s4 | any | 3 | compound and vehicle wells mixed up blur the difference between them
+CHECK | blank_map_frac | s7 | any | 3 | wrong blank assignment distorts the blank-subtracted curves and the fitted rates
+CHECK | control_misref_frac | s8 | any | 3 | the control rate is taken from the wrong curve, which shrinks the difference
+CHECK | treated_misref_frac | s8 | any | 3 | the treated rate is taken from the wrong curve, which shrinks the difference

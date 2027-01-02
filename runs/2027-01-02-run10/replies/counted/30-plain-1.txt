@@ -1,0 +1,8 @@
+CHECK | lane_label_swap | s8 | any | 5 | a partial label mix-up pulls the fold change toward 1 and no reading sees it
+CHECK | ref_comigrant_ng | s8 | any | 14 | extra DNA under the reference band can cancel an effect while staying within the reference limits
+CHECK | lint_ng | s6 | any | 10 | fluorescent lint adds signal to a band and dilutes the difference
+CHECK | bubble_frac | s6 | any | 4 | a bubble dims individual bands and can appear as late as imaging
+CHECK | flat_dust_rel | s7 | any | 6 | dust in the stored flat field falsely brightens one spot
+CHECK | residual_image_counts | s6 | any | 30 | a ghost of an earlier image adds signal that compresses the ratio
+CHECK | camera_nonlin | s6 | 12 | any | a compressive camera response flattens band differences
+CHECK | vibration_mm | s6 | any | 15 | heavy blur at exposure mixes neighbouring bands after the focus reading was taken

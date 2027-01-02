@@ -1,0 +1,7 @@
+CHECK | treated_dil_frac | s3 | 4 | 4 | a wrong treated dilution shifts the difference and no reading sees it
+CHECK | control_dil_frac | s3 | 4 | 4 | a wrong control dilution can cancel the effect unnoticed
+CHECK | treated_homog | s3 | 4 | any | unmixed treated lysate delivers less protein
+CHECK | treated_well_ul | s4 | 3.5 | 3.5 | treated loading volume directly biases the result
+CHECK | control_well_ul | s4 | 3.5 | 3.5 | control loading volume directly biases the result
+CHECK | cross_frac | s4 | any | 8 | carryover between wells pulls treated and control together
+CHECK | treated_bubble_frac | s7 | any | 4 | bubbles distort treated absorbance, and can appear up to the read

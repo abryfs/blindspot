@@ -1,0 +1,8 @@
+CHECK | treated_carryover_frac | s4 | any | 20 | Raw water in the softened sample directly hides removal
+CHECK | treated_ph | s8 | 6 | 6 | pH or buffer can drift after the s5 meter reading
+CHECK | dye_active_frac | s8 | 8 | any | Dye can decay after the raw titration, spoiling the softened endpoint
+CHECK | bench_lux | s8 | 4 | any | Dim light late in the run causes overshoot of the softened endpoint
+CHECK | treated_indicator_mg | s8 | 3 | 20 | A badly dosed indicator obscures the softened endpoint, which has no reading
+CHECK | treated_copper_mg_l | s4 | any | 25 | Copper blocks the indicator and inflates the softened titre
+CHECK | treated_overshoot_ml | s8 | any | 70 | A gross overshoot inflates softened hardness with nothing else to catch it
+CHECK | treated_flask_residue_mg | s4 | any | 85 | A large calcium residue adds false hardness to the softened flask

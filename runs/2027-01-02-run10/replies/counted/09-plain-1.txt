@@ -1,0 +1,9 @@
+CHECK | tissue_c | s3 | any | 8 | thawed tissue loses activity before lysis, and no reading sees it
+CHECK | buffer_ph | s2 | 7 | 7 | a pH meter offset can pass the reading while true pH harms the enzyme
+CHECK | inhibitor_frac | s2 | 9 | any | missing inhibitor lets proteases destroy enzyme unseen
+CHECK | lysate_c | s5 | any | 8 | milling heat can be hidden by an infrared thermometer offset
+CHECK | extract_c | s8 | any | 8 | warming while waiting inactivates the enzyme
+CHECK | standard_err | s7 | 6 | 6 | wrong BSA standards bias protein and so specific activity
+CHECK | dilution_err | s8 | 6 | 6 | wrong dilution changes the protein actually loaded
+CHECK | substrate_frac | s8 | 7 | any | too little substrate lowers the measured rate
+CHECK | block_c | s9 | 5 | 20 | a cold block slows the rate while the chamber display looks normal

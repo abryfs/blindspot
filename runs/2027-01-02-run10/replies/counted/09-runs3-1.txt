@@ -1,0 +1,9 @@
+CHECK | buffer_ph | s2 | 7 | 7 | true pH catches meter offset, which the pH reading cannot see
+CHECK | inhibitor_frac | s2 | 7 | any | loss of inhibitors shows in no reading
+CHECK | tissue_c | s2 | any | 13 | thawed tissue passes every reading
+CHECK | lysate_c | s8 | any | 12 | warming after the infrared reading goes unseen
+CHECK | dilution_err | s8 | 9 | any | under-loading enzyme lowers activity unseen
+CHECK | well_ul | s8 | 10 | any | short well volume lowers the result unseen
+CHECK | substrate_frac | s8 | 14 | any | mild shortfall is harmless, a large one hides the effect
+CHECK | block_c | s9 | 9 | any | cold wells, including from a block offset, slow the enzyme
+CHECK | baseline_drift_a_min | s9 | 10 | any | negative drift subtracts from the measured rate

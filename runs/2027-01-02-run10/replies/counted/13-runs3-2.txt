@@ -1,0 +1,8 @@
+CHECK | box_off_mm | s8 | 4 | 4 | a 2.1 mm offset already read flat
+CHECK | rung_slip | s8 | 6 | 6 | calling the wrong rung read flat
+CHECK | well_spill_frac | s7 | any | 5 | spilled sample lowers the result and no reading shows it
+CHECK | sample_ul | s4 | 7 | any | under-loading loses signal unseen
+CHECK | ladder_ul | s4 | any | 7 | extra ladder makes the sample read low
+CHECK | ladder_ng_per_ul | s4 | any | 6 | a strong ladder stock makes the sample read low
+CHECK | bg_resid_counts | s8 | 8 | any | over-subtracted background should lower the result
+CHECK | focus_blur_mm | s7 | any | 30 | heavy blur may wash out the band

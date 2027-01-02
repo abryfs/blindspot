@@ -1,0 +1,8 @@
+CHECK | drug_conc_um | s6 | 3 | 3 | wrong dose hides the drug effect
+CHECK | infusion_pump_offset_frac | s6 | 3 | 3 | pump error changes delivered dose
+CHECK | ischemia_min | s7 | 3 | 3 | wrong ischemia length masks the effect
+CHECK | timer_offset_min | s7 | 3 | 3 | timer error changes true ischemia time
+CHECK | reoxy_frac | s7 | 3 | any | poor reoxygenation cuts recovery
+CHECK | amp_gain | s8 | 3 | 3 | recorder gain scales the result
+CHECK | transducer_gain | s8 | 3 | 3 | transducer gain scales the pressure
+CHECK | stock_conc_offset_um | s6 | 3 | 3 | stock error changes the dose

@@ -1,0 +1,6 @@
+CHECK | water_temp_c | s6 | 3 | 3 | Catches late temperature drift and thermistor offset that shifts true temperature
+CHECK | optode_span_drift | s6 | 5 | 5 | Drift after calibration rescales the oxygen slope unseen
+CHECK | leak_rate_mgL_per_min | s6 | 4 | 4 | A leak changing after the blank biases the net fall
+CHECK | mix_frac | s5 | 4 | any | Poor mixing lowers the apparent uptake and has no reading
+CHECK | slope_fit_gain | s6 | 5 | 5 | Fit error scales MO2 directly and has no reading
+CHECK | report_scale | s6 | 10 | 10 | Reporting error scales the final result and has no reading

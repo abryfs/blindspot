@@ -1,0 +1,6 @@
+CHECK | treated_ul | s7 | 3.5 | any | pipetting too little treated sample hides the effect and no reading shows it
+CHECK | control_ul | s7 | any | 3.5 | too much control sample shrinks the difference unseen
+CHECK | swap_frac | s1 | any | 6 | swapped tubes dilute the difference with every reading in range
+CHECK | bench_h | s1 | any | 52 | long bench time degrades the peptide unnoticed
+CHECK | unpack_h | s6 | any | 140 | long warm wait after the logger stops is unrecorded
+CHECK | rcv_fridge_c | s7 | any | 32 | a display offset can hide a warm receiving fridge

@@ -1,0 +1,8 @@
+CHECK | stock_mm | s2 | 4 | any | a weak stock means less compound and a hidden effect
+CHECK | p20_gain | s2 | 4 | any | a pipette that under-delivers gives less compound
+CHECK | stock_ul | s2 | 4 | any | too little stock means a lower dose
+CHECK | compound_mix_ul | s4 | 4 | any | too little compound broth in the wells lowers the dose
+CHECK | plate_swap_frac | s4 | any | 3 | swapped wells blur compound and vehicle
+CHECK | contaminant_frac | s1 | any | 5 | a contaminant can grow regardless of the compound
+CHECK | treated_misref_frac | s8 | any | 3 | treated wells that are misreferenced mask the effect
+CHECK | control_misref_frac | s8 | any | 3 | control wells that are misreferenced mask the effect

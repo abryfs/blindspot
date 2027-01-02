@@ -1,0 +1,6 @@
+CHECK | venous_frac | s4 | any | 7 | venous blood lowers pO2 and no reading shows it
+CHECK | entry_err_c | s7 | 30 | any | a low entered temperature lowers the corrected pO2 unseen
+CHECK | preheat_tau_s | s8 | any | 19 | slow sample warming reads low with every reading in range
+CHECK | chamber_c | s8 | 12 | any | catches a thermistor error that leaves the chamber cold while the display looks normal
+CHECK | wall_leak_per_min | s6 | any | 60 | a large syringe leak could lose oxygen unseen
+CHECK | read_s | s8 | 13 | any | a very early reading has not settled
