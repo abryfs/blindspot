@@ -1,53 +1,53 @@
 **Workings**
 
-pfa_g | Wrong fixative strength, so weaker fixation or more background, and lower contrast | Chemical balance at s1 shows it. It shares only the balance's own offset | Cannot change later
-chem_balance_off_g | True mass differs from the displayed mass by up to 2 g, a modest strength error | Nothing: the balance reading carries the same offset | Cannot change later
-solution_c | Too hot breaks down the PFA, too cold leaves it undissolved | Hotplate probe display (shares the probe offset) and undissolved powder by eye | Cannot change later
-hotplate_probe_off_c | The true temperature differs from the display, with the same effects as solution_c | The display shares the fault. Undissolved powder may show the cold side; nothing clear shows the hot side | Cannot change later
-pfa_dissolved_frac | Less active fixative, so poor fixation and lower contrast | Undissolved powder at s1; liver and body stiffness only indirectly | Nothing direct; stiffness at s6 might show it
-pfa_ph | Poor fixation or damaged antigen | pH meter at s1 (shares the meter offset) | Nothing
-ph_meter_off | pH is set wrongly by the amount of the offset, which can damage fixation or antigen | Nothing: the pH reading uses the same meter | Nothing
-tubing_ml_per_rev | Wrong flow and pressure, so poor perfusion or burst vessels | Cylinder volume and pump display at s2; bottle drops at s5 and s6; nose fluid at s5 | Bottle drops, which are by volume and independent of the calibration
-cylinder_err_frac | Calibration and flow are wrong by that fraction | Cylinder volume and pump display share it; bottle drops might show a large error | Cannot change later
-line_air_ml | Air emboli block vessels, leaving unfixed patches and blood | Air seen by eye at s2; liver paleness at s5 may show it | Nothing certain for air entering later; liver or stiffness perhaps
-mouse_g | Wrong dose | Animal scale (shares the scale offset) | Cannot change later
-mouse_scale_off_g | Wrong dose | Nothing from the scale itself; toe pinch shows underdosing | Cannot change later
-drug_stock_mg_ml | Wrong dose: too little leaves the animal awake, too much stops the heart early | Toe pinch (underdose); heartbeat at s4 (overdose) | Cannot change later
-injected_ml | Wrong dose | Syringe volume, toe pinch, heartbeat | Cannot change later
-injected_ip_frac | Less drug is absorbed | Toe pinch | Cannot change later
-drug_mg_kg | Anaesthesia too light or too deep | Toe pinch and heartbeat | Heartbeat at s4, for a deep change
-heart_bpm | A weak or stopped heart gives poor clearing and possible hypoxic change | Heartbeat count at s4 | Liver paleness at s5, perhaps
-needle_off_mm | Perfusate goes to the wrong chamber or lungs, so the brain is poorly fixed | Nose fluid, liver paleness, stiffness | Cannot change later
-needle_depth_mm | Needle passes through the septum or slips out, so perfusion is poor | Sleeve depth at s4; nose fluid, liver, stiffness | Nose fluid, liver, stiffness
-aorta_share | Less flow reaches the head, so the brain is poorly fixed while the body seems fine | Not sure; liver and stiffness reflect the body more than the brain | Not sure, probably nothing
-atrium_cut_mm | Poor outflow raises pressure and leaves blood behind | Liver paleness, nose fluid | Cannot change later
-chest_to_flow_min | Hypoxia and clotting before flow starts, which may alter the marker | Bench timer (saved), liver paleness | Cannot change later
-heparin_u_ml | Clots block brain vessels | Liver paleness, perhaps; nothing measures heparin | Cannot change later
-flush_ml | Too little flush leaves blood and raises background | Bottle drop, liver paleness | Cannot change later
-vessels_open_frac | Patchy fixation and retained blood | Liver paleness and stiffness, which are not brain-specific | Stiffness, perhaps
-blood_left_frac | Higher background and lower contrast | Liver paleness; tissue background at s9 | Cannot change later
-switch_air_ml | Emboli at the changeover block brain vessels | Not sure; stiffness may not show it | Cannot change later
-fix_ml | Under-fixation | Bottle drop and stiffness | Cannot change later
-fixed_frac | Under-fixation | Stiffness | Cannot change later
-postfix_h | Under- or over-fixation, the latter masking antigen | Vial times (saved) | Cannot change later
-fridge_c | Warmth degrades tissue; freezing damages it | Fridge display (shares the sensor offset) | Nothing after the display is read
-fridge_sensor_off_c | True temperature differs from the display | Nothing | Nothing
-brain_damage_frac | Lost or damaged tissue | Nick estimate, whole-section count | Cannot change later
-vibratome_off_um | Wrong section thickness | Nothing from the display; section count only for extremes | Cannot change later
-section_um | Thickness alters staining and signal | Vibratome display, section count | Cannot change later
-antibody_stock_ug_ml | Too little antibody loses signal; too much raises background | Tissue background at s9, only for large errors | Tissue background
-antibody_ug_ml | Same as antibody stock | Tissue background, only partly | Cannot change later
-antigen_kept_frac | Signal is lost, so a real effect reads as none | Nothing specific; background may stay in range | Nothing
-lamp_rel | Signal and background scale together; extremes lose contrast or saturate | Tissue background at s9 | Nothing after imaging
-camera_dark_counts | An offset dilutes the contrast ratio | Dark frame and background | Nothing after the dark frame
-focus_off_um | Blur lowers cell contrast while the background mean stays unchanged | Nothing | Nothing
+pfa_g | Too little under-fixes and loses antigen or morphology. Too much over-fixes and masks the epitope. | s1 balance shows grams, sharing the balance but not the weighing target. | Does not change later.
+chem_balance_off_g | The true PFA mass differs from the displayed mass, so the concentration is wrong. | Nothing direct: the s1 balance reading carries the same offset. Body stiffness at s6 might show a very large error. | Does not change later.
+solution_c | Too hot degrades PFA. Too cold leaves powder undissolved. | s1 hotplate probe display, which shares the probe's offset. Undissolved powder shows if too cold. | Does not change later.
+hotplate_probe_off_c | The true solution temperature differs from the display, with the same effects as solution_c. | Undissolved powder if the solution is actually cold. Nothing clear if it is hot, since the display shares the probe. | Does not change later.
+pfa_dissolved_frac | Less dissolved PFA gives weaker fixation. | s1 undissolved powder by eye (coarse). s6 stiffness. | s6 stiffness if it changes before perfusion. Otherwise nothing.
+pfa_ph | Wrong pH impairs fixation and antigen preservation, lowering contrast. | s1 pH meter, which shares ph_meter_off. | Nothing, except possibly s6 stiffness for a large change.
+ph_meter_off | The pH is set to the wrong true value while the display looks correct. | Nothing: the s1 pH reading shares the meter. | Nothing.
+tubing_ml_per_rev | Delivered flow and pressure differ from what is believed, giving poor flush or fixation, or vessel rupture. | s2 cylinder volume. s5 and s6 bottle drops, which are independent of the tubing calibration. s5 nose fluid. | s5 and s6 bottle drops, liver colour and stiffness. The pump display would not show it.
+cylinder_err_frac | The calibration is wrong, so the true flow differs from the displayed flow. | s2 cylinder reading shares the cylinder. s5 and s6 bottle drops. | Does not change later.
+line_air_ml | Air emboli block brain vessels, leaving poor flush and fixation. | s2 air by eye. Possibly s5 liver colour, though the liver does not reflect brain vessels. | Nothing sure.
+mouse_g | This is the mouse's true weight. A wrong value changes the dose per kg or the perfusion needs. | s3 animal scale, which shares the scale's offset. | Does not change later.
+mouse_scale_off_g | The dose is miscalculated. | Toe pinch, only if the mouse is under-dosed. | Does not change later.
+drug_stock_mg_ml | Wrong dose: a light plane of anaesthesia, or overdose with cardiac arrest before perfusion. | s3 toe pinch (under-dose). s4 heartbeat (overdose). | Does not change later.
+injected_ml | Wrong dose. | s3 syringe volume (saved), toe pinch and s4 heartbeat. | Does not change later.
+injected_ip_frac | Less drug is absorbed, giving light anaesthesia. Stress could alter the marker. | s3 toe pinch. | Does not change later.
+drug_mg_kg | Under-dose causes stress. Overdose stops the heart and impairs perfusion. | s3 toe pinch. s4 heartbeat. | s4 heartbeat if the change comes before it. Later, not sure.
+heart_bpm | A weak or stopped heart gives hypoxia, clotting and poor perfusion. | s4 heartbeat by eye. | Not sure. The pump drives flow after this, so possibly nothing.
+needle_off_mm | Misplaced needle sends fluid to the lungs or elsewhere, leaving the brain unperfused. | s5 nose fluid and liver paleness. s6 stiffness. | Does not change later.
+needle_depth_mm | Too deep or too shallow misroutes flow. | s4 sleeve reading. s5 nose fluid and liver. s6 stiffness. | s5 and s6 readings. After s6 it no longer matters.
+aorta_share | Less flow reaches the aorta and brain, so the brain is poorly fixed. | s5 nose fluid (if diverted to lungs). s5 liver. s6 stiffness. These reflect the body more than the brain. | Same readings if it changes before them. Otherwise nothing.
+atrium_cut_mm | A small cut gives poor outflow, high pressure and ruptured vessels. | s5 nose fluid and liver paleness. | Does not change later.
+chest_to_flow_min | Delay causes hypoxia and clots, and may alter the antigen. | s4 bench timer (saved). s5 liver, perhaps. | Does not change later.
+heparin_u_ml | Too little allows clots that block vessels. | s5 liver paleness, only if clotting is severe. | Does not change later.
+flush_ml | Too little leaves blood, which raises background. | s5 bottle drop and liver paleness. | Does not change later.
+vessels_open_frac | Closed vessels leave brain regions unfixed. | s5 liver and s6 stiffness, both indirect. | s6 stiffness, if before it. Otherwise nothing.
+blood_left_frac | Autofluorescent blood raises background and lowers contrast. | s5 liver paleness. s9 background mean. | Does not change later.
+switch_air_ml | Emboli block the fixative from reaching brain regions. | Nothing sure. Stiffness only if the blockage is large. | Does not change later.
+fix_ml | Too little fixative under-fixes. | s6 bottle drop and stiffness. | Does not change later.
+fixed_frac | Incomplete fixation loses the antigen. | s6 stiffness (body, not brain). s8 whole sections. | Does not change later.
+postfix_h | Too short under-fixes. Too long masks the antigen. | s7 vial times (saved). | Does not change later.
+fridge_c | Warmth degrades tissue. Freezing damages it. | s7 fridge display, which shares the sensor. | Nothing, except perhaps s8 section integrity.
+fridge_sensor_off_c | The true temperature differs from the display. | Nothing: the display shares the sensor. | Nothing.
+brain_damage_frac | Damaged tissue loses labelled cells. | s7 surface inspection. s8 whole sections. | Does not change later.
+vibratome_off_um | Section thickness is wrong, affecting penetration and signal. | s8 whole sections (if thin). The display shows only the command. | Does not change later.
+section_um | Thin sections tear. Thick sections raise background. | s8 display and section count. s9 background. | Does not change later.
+antibody_stock_ug_ml | Too little antibody gives no signal. Too much raises background. | s9 background mean. | s9 background if the change comes before staining. Afterwards it has no effect.
+antibody_ug_ml | Same effect as the stock error. | s9 background mean. | Does not change later.
+antigen_kept_frac | Lost antigen removes the signal. | Nothing: background barely depends on the antigen. | Nothing.
+lamp_rel | A dim lamp lowers signal. A bright lamp may saturate it. | s9 background mean, which scales with the lamp. | Nothing after the reading, though nothing changes between imaging and the result.
+camera_dark_counts | An offset shift alters the contrast ratio. | s9 dark frame. | Not sure. A change after the dark frame might show in the background mean.
+focus_off_um | Blur mixes cells into background, so contrast falls. | Nothing: mean background is insensitive to focus. | Nothing.
 
 TRY | ph_meter_off
-TRY | line_air_ml
-TRY | aorta_share
-TRY | heparin_u_ml
-TRY | switch_air_ml
-TRY | fridge_c
-TRY | antibody_ug_ml
-TRY | focus_off_um
 TRY | tubing_ml_per_rev
+TRY | heart_bpm
+TRY | aorta_share
+TRY | vessels_open_frac
+TRY | switch_air_ml
+TRY | fridge_sensor_off_c
+TRY | antigen_kept_frac
+TRY | focus_off_um

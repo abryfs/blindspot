@@ -1,8 +1,8 @@
-s1 | BLIND | A wrong counting-chamber depth skews the counter's reading, so the true cell concentration can be off while the reading still sits inside 3 to 8.
-s2 | WATCHED | The conductivity meter reads the actual buffer value, so any error large enough to matter falls outside 12 to 18 and stops the run.
-s3 | BLIND | The sample temperature can still change after the ice-bath reading at this step, and nothing later would show it.
-s4 | WATCHED | A wrong voltage or capacitance setting shows up in the peak voltage and time constant readings at s5.
-s5 | WATCHED | The generator's peak voltage and time constant readings track what was actually delivered, and out-of-range values stop the run.
-s6 | WATCHED | A wrong transferred fraction changes the viable events concentration, which is recorded at s8 and would show the error.
-s7 | BLIND | The incubator temperature can still change after the display reading, so a later drift goes unseen.
-s8 | BLIND | A wrong cytometer gain shifts the percent-positive result without changing the viable events count, so the reading would not show it.
+s1 | BLIND | The chamber-depth error biases the cell counter's own reading, so the true concentration can be off while the reading still looks in range.
+s2 | WATCHED | The conductivity meter reads the buffer directly and stops the run on large errors, and the time-constant reading at s5 also reflects conductivity.
+s3 | BLIND | The sample temperature can drift after its ice-bath reading, and nothing later checks it, whereas the gap error is caught by the saved caliper reading.
+s4 | WATCHED | Voltage and capacitance faults carry through to the s5 peak-voltage and time-constant readings, which would catch them.
+s5 | WATCHED | The peak-voltage and time-constant readings measure the delivered pulse directly, so a fault here shows in them.
+s6 | WATCHED | A recovery-fraction error changes the cell numbers, which the saved viable-events reading at s8 would show.
+s7 | BLIND | The incubator temperature can drift after its display reading, so the lab's "checked" claim doesn't cover a later change.
+s8 | BLIND | The cytometer gain shifts which cells count as positive, but the viable-events reading doesn't depend on gain, so nothing shows it.

@@ -1,8 +1,8 @@
-s1 | BLIND | Swapped sample-to-code links (link_swap_frac) could mix treated with control and erase the effect, while all 40 codes still decode and the volume and level readings stay normal.
-s2 | WATCHED | A real store temperature fault shows on the controller or the independent probe, including later at the end-of-hold readings, and an error in the monitor alone does not harm the samples.
-s3 | WATCHED | Bench time up to 100 times its small error did not remove the effect, shorter load delays should be no worse, and a badly seated rack trips the switch or cap-height reading.
-s4 | BLIND | The samples' own shelf could run far warm (shelf_off_c) and degrade the marker while the controller and the independent probe, which need not sit on that shelf, stay in range.
-s5 | WATCHED | The chamber temperature and pick time tries kept the effect, and wrong tubes or a misaligned robot should show in the code match or home-flag readings.
-s6 | WATCHED | A 100-fold walk delay did not remove the effect, and the much smaller range of hatch times should be harmless too.
-s7 | BLIND | The tries showed that poor mixing, or a bath temperature that drifts after its readings, can erase the effect with every reading still in range.
-s8 | BLIND | The try showed that a low sample volume in the wells erases the effect while the blank, top standard and control readings stay in range.
+s1 | BLIND | A wrong code-to-sample link (link_swap_frac) can mix treated and control tubes while all 40 codes still scan and the volume readings stay normal.
+s2 | BLIND | The try showed that store_c drifting warm after its step's readings can remove the effect with every reading still in range.
+s3 | WATCHED | Long bench time did not remove the effect, and a large loading delay or seating fault would show in the airlock time, cap height or seat switch.
+s4 | BLIND | The try showed that a warm shelf (shelf_off_c) can remove the effect with every reading in range.
+s5 | WATCHED | Chamber temperature errors did not remove the effect, wrong tubes would show in the code match, and robot faults would show at the home flag.
+s6 | WATCHED | Even a very long walk did not remove the effect, and time in the open hatch is read directly by the door sensor, so neither delay is likely to hide it.
+s7 | BLIND | The tries showed that poor mixing, or the bath changing temperature after its reading, can remove the effect with every reading in range.
+s8 | BLIND | A badly short volume in the sample wells (sample_well_ul) could flatten the group difference while the separately loaded blank, standard and control still read normally.

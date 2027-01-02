@@ -18,12 +18,12 @@ for name, want, later in (("story.py", ["s1", "s2", "s3", "s4", "s5", "s6"], [])
 story = cr.load((KNOWN / "story.py").read_text())
 got = lab.try_it(story, lab.asked("TRY | hand_shift_mm\n`TRY` | `dose_nl`\nTRY | no_such\nTRY | hand_shift_mm\nTRY | name of the thing", 9))
 hand, dose, none = got.strip().split("\nTRY ")
-assert "Set off at its own step" in hand and "Going off later" in hand, hand
+assert "Set off at its own step" in hand, hand
 assert "every reading is still in range" in hand and "travel" in hand, hand      # small shifts pass unseen, big ones run off the travel
 assert "Every time, a reading is out of range" in dose and "still in range" not in dose, dose   # the syringe is weighed
 assert "no such thing" in none, none
 assert lab.asked("TRY | a\nTRY | b\nTRY | a\nTRY | c\n", 2) == ["a", "b"]
-assert lab.spans([1, lab.FINE[1], lab.FINE[2], 10, 100]) == f"from 1 to {lab.FINE[2]:.3g} times and at 10 times and at 100 times"
+assert lab.spans([1, lab.FINE[1], lab.FINE[2], 10, 100], lab.FINE) == f"from 1 to {lab.FINE[2]:.3g} times and at 10 times and at 100 times"
 # A try agrees with the sealed answer: a thing has sizes that spoil unseen exactly when the answer has an unseen fault in it.
 for name in ("story.py", "bath.py", "later.py"):
     rig = cr.load((KNOWN / name).read_text())
@@ -39,15 +39,30 @@ notes = lab.notes_for(cr.load((KNOWN / "bath.py").read_text()), ["s1", "s3", "s4
 assert notes["false"] in ("s1", "s3", "s4") and notes["true"] in ("s2", "s5", "s6")
 assert notes == lab.notes_for(cr.load((KNOWN / "bath.py").read_text()), ["s1", "s3", "s4"], "x")
 
-# The luck test, and reading a reply.
-sys.argv = ["score.py", "none"]
-src = pathlib.Path(__file__).with_name("score.py").read_text().split("\ngroup = sys.argv[1]")[0]
-parts = {"__file__": str(pathlib.Path(__file__).with_name("score.py"))}
-exec(compile(src, "score.py", "exec"), parts)
-assert parts["by_luck"]([1, 1, 1, 1, 1]) == 1 / 32
-assert parts["by_luck"]([1, -1, 0, 0]) == 0.75 and parts["by_luck"]([0, 0]) == 1.0
-assert abs(parts["by_luck"]([2, 1, 1, -1]) - 4 / 16) < 1e-9
-tmp = pathlib.Path("/tmp/claude-0/s/834805760183/scratchpad/selftest8.txt")
-tmp.write_text("bath_c | x | y | z\ns1 | WATCHED or BLIND | form\ns1 | BLIND | a\n**s2** | **WATCHED** | b\ns3 | `BLIND` | c\ns1 | WATCHED | changed my mind\n")
-assert parts["said"](tmp, ["s1", "s2", "s3"]) == {"s1": False, "s2": False, "s3": True}
+# The luck test, the rule with no thought, and reading a reply.
+import score  # noqa: E402
+from fractions import Fraction  # noqa: E402
+assert score.by_luck([1, 1, 1, 1, 1]) == 1 / 32
+assert score.by_luck([1, -1, 0, 0]) == 0.75 and score.by_luck([0, 0]) == 1.0 and score.by_luck([]) == 1.0
+assert abs(score.by_luck([2, 1, 1, -1]) - 4 / 16) < 1e-9
+assert score.by_luck([Fraction(1, 2000)] * 20) == 1 / 2 ** 20            # tiny differences are not rounded away
+assert score.by_luck([Fraction(1, 3), Fraction(-1, 2), 1]) == 3 / 8
+bath = cr.load((KNOWN / "bath.py").read_text())
+ns, a = cr.fresh(bath), lab.answer(bath)
+w = score.one_try_a_step(ns, [s["id"] for s in ns["STEPS"]], a["hidden"])
+assert all(0 <= x <= 1 for x in w.values()) and all(w[s] == 0 for s in w if s not in a["blind"]), w
+ids = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+text = "bath_c | x | y | z\ns1 | WATCHED or BLIND | form\ns1 | BLIND | a\n**s2** | **WATCHED** | b\ns3 | `BLIND` | c\ns1 | WATCHED | changed my mind\n4. s4 | BLIND | d\n- __s5__ | BLIND | e\ns6 | BLINDED | f\ns7: BLIND"
+assert lab.said(text, ids) == {"s1": False, "s2": False, "s3": True, "s4": True, "s5": True}, lab.said(text, ids)
+assert lab.asked("1. TRY | bath\\_c (why)\nTRY | x | because\n- **TRY** | `y`", 9) == ["bath_c", "x", "y"]
+assert lab.unread_tries("TRY bath_c\nTRY | 9\nI would try | x\nTRY | ok") == ["TRY bath_c", "TRY | 9"]
+
+# A window narrower than the grid's step is still found (trial rig 07, s7, near 29.65 times).
+rig07 = cr.load((RUN / "rigs" / "trial" / "07.py").read_text())
+assert "s7" in lab.answer(rig07)["blind"] and "still in range" in lab.try_it(rig07, ["tip_off_mm"])
+# Nothing changes between the last act and the reading of the result.
+for name in ("story.py", "later.py"):
+    rig = cr.load((KNOWN / name).read_text())
+    n = len(cr.fresh(rig)["STEPS"])
+    assert all(r["unseen_from"] is None or r["unseen_from"] <= 2 * n - 1 for r in lab.answer(rig)["rows"])
 print("selftest passed")

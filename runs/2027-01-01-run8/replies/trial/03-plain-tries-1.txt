@@ -1,8 +1,8 @@
-s1 | BLIND | A large fraction of swapped sample-to-code links would mix treated and control samples, while volume, code decoding and liquid level all stay normal.
-s2 | WATCHED | A store or controller-probe fault big enough to erase the effect should push the independent probe or the controller display out of range, either here or in the end-of-hold readings, and a monitor offset does not itself harm the samples.
-s3 | WATCHED | Long bench time did not erase the effect, which suggests a long load would not either, and a badly seated rack would trip the height or switch readings.
-s4 | BLIND | A shelf running much warmer than the rest of the store erased the effect in the try while every reading stayed in range.
-s5 | WATCHED | Chamber temperature did not erase the effect, a long pick is unlikely to, and wrong tubes or robot misalignment would show in the code match or home-flag readings.
-s6 | WATCHED | A long walk did not erase the effect, and a similar wait in the hatch is unlikely to either, besides being timed by the door sensor.
-s7 | BLIND | Poor mixing, or a bath temperature that drifts after the display and ice checks, erased the effect with every reading in range.
-s8 | BLIND | A low sample volume in the wells erased the effect while the blank, standard and control readings stayed in range.
+s1 | BLIND | A large share of swapped sample-to-code links (link_swap_frac) would mix the groups, while the scanner would still decode 40 codes and the volume readings would not change.
+s2 | BLIND | The try showed that store_c drifting warm after the s2 readings can erase the effect while every reading, including the later ones, stays in range.
+s3 | WATCHED | Long bench time did not erase the effect, which suggests a long airlock time would not either (and it is logged), while a badly seated rack should trip the switch or cap-height reading.
+s4 | BLIND | The try showed that a warm shelf (shelf_off_c) can erase the effect with every reading still in range.
+s5 | WATCHED | A warm picking chamber did not erase the effect, and wrong tubes or robot misalignment should show in the code-match and position readings.
+s6 | WATCHED | Long walking time did not erase the effect, so a long hatch wait is unlikely to either, and it is also timed by the door sensor.
+s7 | BLIND | The tries showed that a later change in bath temperature, or too little mixing, can erase the effect with every reading in range.
+s8 | WATCHED | A gain fault that erases the effect trips the control or top standard, and I judge that large loading or standard errors would also show in the control sample, assuming it is pipetted like the test samples.

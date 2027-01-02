@@ -1,8 +1,8 @@
-s1 | WATCHED | Home-switch and arm-frame errors only misplace the arm, and the travel reading, jaw width and following error stop the run before that could hide an effect.
-s2 | WATCHED | The probe error was tried and the untreated control OD went out of range whenever the effect vanished, and the display readings catch incubator drift.
-s3 | BLIND | A weak stock or a low compound pipette gain makes the result read as no effect from about 15 times the small error, with every reading still in range.
-s4 | BLIND | Liquid lost after the readings behaves like a late volume loss, which the well_ul try showed can erase the effect with every reading still in range.
-s5 | WATCHED | A shaker coupling or doublings fault that erased the effect pushed the untreated control OD out of range, and the time and tachometer readings cover the other items.
-s6 | WATCHED | Stray light was tried and the effect still showed at every size, and dark and air counts (plus the later untreated OD) show lamp and dark changes.
-s7 | WATCHED | Nest and seating errors only misplace the plate, and the jaw width and following error readings stop the run before that could hide an effect.
-s8 | BLIND | A clipped beam that is too high erased the effect from about 30 times the small error with every reading still in range.
+s1 | WATCHED | The arm_frame_off_mm try was out of range at every size that gave no effect, and a home switch shift would show in the s1 travel reading and the following errors.
+s2 | WATCHED | The probe_off_c try showed the untreated OD out of range at every size that gave no effect, and incubator_c shares the control probe with the s2 and s5 displays.
+s3 | BLIND | The dose_um try gave no effect from 15.4 times with every reading in range, and stock_mm and compound_pipette_gain have no reading that shows them.
+s4 | WATCHED | The liquid_left try was out of range whenever it gave no effect, and the jaw width and following error readings cover the grip and placement faults.
+s5 | WATCHED | The shaker_coupling try was out of range whenever it gave no effect, and the time, tachometer and display readings or the untreated OD cover the other faults.
+s6 | WATCHED | The stray_fraction try never removed the effect, and the dark and air counts cover the lamp and dark faults, whose later drift shifts both wells about equally and cannot erase the effect.
+s7 | WATCHED | The seat_off_mm try was out of range at every size that gave no effect, and the following error while lowering shares the nest position with nest_shift_mm.
+s8 | BLIND | The beam_clipped try (too high) gave no effect from 30.2 times with every reading still in range.

@@ -1,8 +1,8 @@
-s1 | WATCHED | The arm offsets only move positions, nothing here can make a real effect read as none, and the s1 travel reading plus the later following-error and jaw-width readings cover the arm. 
-s2 | WATCHED | A probe error large enough to erase the effect pushes the untreated-control OD out of range, and the s2 and s5 displays also cover the incubator temperature. 
-s3 | BLIND | A dose that is too low, or a compound pipette gain that is too low, erases the effect from about 15 times its small error while every reading stays in range. 
-s4 | BLIND | Liquid lost after the s4 readings erases the effect from about 24 times its small error while every reading, including untreated OD, stays in range. 
-s5 | WATCHED | The tried fault here (shaker coupling) erases the effect only when untreated-control OD goes out of range, and the growth-related things (doublings, incubation time) also show up in that OD. 
-s6 | BLIND | A lamp that drops after the s6 readings erases the effect from about 50 times its small error while every reading stays in range, so the lab's "checked" note is wrong. 
-s7 | WATCHED | Nest shift and seat offset only move the plate, nothing shows them erasing the effect, and the jaw-width and following-error readings at s7 share the nest. 
-s8 | BLIND | A clipped beam (too high) erases the effect from about 30 times its small error while blank and untreated ODs stay in range.
+s1 | WATCHED | The arm frame offset was tried and always tripped a reading, and a home switch shift would show in the s1 encoder travel and the servo readings.
+s2 | WATCHED | Incubator temperature error always pushed the display or control OD out of range, and a probe offset would shift real temperature the same way and show in the control OD.
+s3 | BLIND | A dose that is too low removes the effect from 15.4 times its small error with every reading still in range.
+s4 | WATCHED | Liquid loss always tripped the control OD, and the grip, shelf and plate faults would show in jaw width and servo following error.
+s5 | WATCHED | Shaker coupling always pushed the control OD out of range, and the timing, growth and speed faults show in the control OD or the tachometer.
+s6 | WATCHED | Lamp counts always pushed readings out of range, and dark and stray errors are too small to remove the effect without showing in the dark counts or OD readings.
+s7 | WATCHED | A seating error always pushed the control OD out of range, and a nest shift would show in the servo following error.
+s8 | BLIND | A clipped beam at 30.2 times or more removes the effect with every reading still in range.

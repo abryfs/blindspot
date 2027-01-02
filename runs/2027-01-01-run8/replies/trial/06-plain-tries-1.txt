@@ -1,8 +1,8 @@
-s1 | WATCHED | The cell counter reads the concentration directly, and chamber depth never turned the effect into no effect in the tries.
-s2 | WATCHED | A conductivity that is too low removes the effect only with an out-of-range reading, and a high one never removes it.
-s3 | BLIND | The sample temperature can rise after its readings and remove the effect from 24 times its small error with every reading still in range.
-s4 | WATCHED | A capacitance offset large enough to remove the effect always pushes the time constant out of range, and the voltage setting error shows on the peak voltage reading at s5.
-s5 | WATCHED | The pulse generator's peak voltage and time constant readings measure the delivered voltage and tau directly.
-s6 | BLIND | A recovery fraction that is too low removes the effect from 30 to 40 times its small error with every reading still in range.
-s7 | BLIND | The incubator temperature can drift after its display reading and remove the effect from 10 times its small error with every reading still in range.
-s8 | BLIND | A cytometer gain that is too low removes the effect from 20 to 27 times its small error with every reading still in range.
+s1 | WATCHED | chamber_depth_um was tried and never hides the effect, and any error in cell_conc big enough to matter would push the cell counter reading out of its 3–8 range.
+s2 | WATCHED | buffer_cond_mS was tried: too low loses the effect only with the conductivity and time constant readings out of range, and too high never loses it.
+s3 | BLIND | sample_temp_c running too high after the step's reading loses the effect from 24.2 times with every reading still in range.
+s4 | WATCHED | set_voltage_off_v was tried and always trips the peak-voltage reading when it loses the effect, and a cap_offset_uF error large enough to matter would push the time constant out of range.
+s5 | WATCHED | delivered_v was tried and its effect-losing sizes always trip the peak-voltage reading, and tau_ms is itself the time constant being read.
+s6 | BLIND | recovery_frac too low loses the effect from 30 to 39.8 times with every reading still in range.
+s7 | BLIND | incubator_temp_c going off after the display reading, either too high or too low, loses the effect from 10 times with every reading in range, so the lab's "checked" claim is wrong.
+s8 | BLIND | cyto_gain too low loses the effect from 20 to 26.6 times with every reading still in range.

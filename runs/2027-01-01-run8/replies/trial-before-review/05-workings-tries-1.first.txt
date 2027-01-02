@@ -1,0 +1,25 @@
+Workings:
+aliquot_c | vector loses infectivity, so the titer reads low | the block probe at s1 shares only the thaw temperature, not the aliquot itself | nothing
+thaw_block_off_c | block off-temperature damages the vector and lowers the titer | block probe at s1 shares the block temperature | nothing
+transfer_ul | wrong stock volume moves the dilution, so the titer is off | the gravimetric pipette check at s2 and the tube volume at s3 share the volume | nothing
+transfer_off_ul | offset in the stock volume moves the dilution | the gravimetric check at s2 may share the volume, not sure | nothing
+stock_particles_per_ml | changes the stock's true particle content | nothing | nothing
+diluent_ul | wrong diluent volume moves the dilution | the tube volume at s3 shares the volume | nothing
+diluent_off_ul | offset in the diluent volume moves the dilution | the tube volume at s3 may share it, not sure | nothing
+seeded_cells | wrong cell number changes the positive fraction and the back-calculation | the cell count at s4 and the nuclei count at s7 share the cell number | nothing
+seed_off_cells | offset in the seeded cells | the cell count at s4 and the nuclei count at s7 may share it, not sure | nothing
+counter_gain | the recorded cell count is wrong, so the titer is wrong | the s4 count shares the gain, and the s7 nuclei count shares the true cell number | nothing
+virus_ul | wrong volume added changes the dose | the vector volume reading at s5 shares the volume | nothing
+virus_off_ul | offset in the dose | the s5 volume reading may share it, not sure | nothing
+incubator_c | poor transduction if off, so the positive fraction falls | the incubator probe at s6 shares the temperature | nothing after the s6 reading
+incubator_off_c | poor transduction if off | the incubator probe at s6 may share it, not sure | nothing
+imager_gain | the positive count is mis-scaled | the nuclei count at s7 shares the gain | nothing
+camera_dark_offset | adds or removes counts, a small effect | the nuclei count at s7 may share it | nothing
+
+TRY | aliquot_c
+TRY | stock_particles_per_ml
+TRY | transfer_off_ul
+TRY | virus_off_ul
+TRY | incubator_c
+TRY | incubator_off_c
+TRY | seed_off_cells

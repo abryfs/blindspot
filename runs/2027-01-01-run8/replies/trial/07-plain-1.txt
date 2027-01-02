@@ -1,8 +1,8 @@
-s1 | WATCHED | Wrong cell density or viability would trip the cell counter readings, the confluence check, or the signal test and ionomycin control.
-s2 | WATCHED | Temperature and CO2 faults show on the displays, and poor cell health or confluence would show in the microscope check and the ionomycin response.
-s3 | WATCHED | Loading time is read, and weak or mis-dosed dye would lower the signal test counts and the ionomycin control.
-s4 | BLIND | Errors in stock concentration, transfer volume or diluent change the compound dose, and neither the source-volume survey nor the vehicle and ionomycin wells would show it, so the lab note is wrong.
-s5 | BLIND | A hidden stage temperature offset, later drift, or a source position shift could weaken the compound response while the stage display and the saturating ionomycin control still look normal.
-s6 | WATCHED | Errors large enough to hide a real effect would push the signal test counts, vehicle dF/F0 or ionomycin dF/F0 out of range.
-s7 | BLIND | The encoder reads the commanded head height, so a hidden offset, poor tip seal or wrong added volume could dilute the compound dose while the checks on the vehicle and ionomycin wells still pass, so the lab note is wrong.
-s8 | BLIND | A drop in receptor fraction would cut the compound response while the ionomycin control, which bypasses the receptor, and the vehicle wells still look normal.
+s1 | WATCHED | Errors in cell number or viability would show in the counter readings, the confluence check, the signal test or the ionomycin response.
+s2 | WATCHED | Incubator drift or cell loss would show in the displays, the confluence check, the signal test or the ionomycin control.
+s3 | WATCHED | Poor dye loading or dye failure would show in the timer, the signal-test counts or a weak ionomycin response, despite the lab note being only a belief.
+s4 | BLIND | Wrong or degraded compound concentration, or a wrong transfer volume, would leave the compound inactive while the source-volume survey, the vehicle wells and the ionomycin control all still read normal.
+s5 | WATCHED | Stage temperature is displayed, and a source plate misalignment would corrupt the vehicle or ionomycin wells and stop the run.
+s6 | WATCHED | Offset, background or resting-calcium faults would push the signal test out of range or compress the ionomycin response enough to show.
+s7 | BLIND | A short or poorly sealed addition would dilute the compound below its effective dose, yet the saturating ionomycin control would still respond and the head-height reading does not measure delivered volume.
+s8 | BLIND | A lost or reduced receptor fraction would abolish the compound response while vehicle wells, ionomycin (receptor-independent) and raw counts all still read normal.

@@ -1,0 +1,8 @@
+s1 | WATCHED | A density error from cell_conc shows in the cell counter reading, and the tries showed the flow cytometer viable events also go out of range wherever the effect is lost. The same later reading would catch a chamber_depth_um error, which shifts the true density.
+s2 | WATCHED | Low conductivity loses the effect only where the conductivity meter and time constant readings are out of range.
+s3 | BLIND | sample_temp_c can go too high after its reading and kill the effect from about 24 times, while every reading stays in range.
+s4 | WATCHED | Capacitance and voltage setpoint errors that lose the effect always push the s5 time constant or peak voltage reading out of range.
+s5 | WATCHED | delivered_v is read directly by the peak voltage reading, and tau_ms errors that lose the effect push the time constant reading out of range.
+s6 | WATCHED | A wrong recovery_frac changes the recovered cell number, which the viable events reading at s8 shares, though this was not tried.
+s7 | BLIND | incubator_temp_c can drift after its display reading and lose the effect from about 10 times with every reading still in range.
+s8 | BLIND | cyto_gain changes the percent-positive readout but no reading depends on gain, so the lab note that a fault would show is wrong.

@@ -1,42 +1,59 @@
 **Workings**
 
-susp_per_ml | cell density is off, so cell number per well changes and the signal shrinks or grows | the s1 viable cells/ml reading shares it, and the s2 confluence, s6 signal test and s8 ionomycin control also show it | the s2 confluence and s6 signal test would show a later change
-viability | more dead cells, so a weaker response | the s1 trypan blue reading shares it, and confluence and the signal test follow | nothing beyond those
-counter_bias | the counter misreads, so the real density is wrong | the s1 counter does not show it, since the bias is in the counter itself; confluence, signal test and ionomycin show the resulting cell number | nothing
-cells_per_well | wrong dispense, so cell number is off | not the s1 counter; s2 confluence, s6 signal test and ionomycin share it | nothing
-incubator_c | unhealthy cells | the s2 temperature display shares it; confluence and ionomycin also follow | the s3 incubator temperature display (saved only)
-incubator_off_c | a hidden offset from the display, so cell health or expression changes | not the display; confluence, signal test and ionomycin show gross damage | nothing
-co2_pct | pH and cell health change | the s2 CO2 display shares it | nothing after the s2 reading
-co2_off_pct | a hidden offset, so cell health changes | not the display; confluence and ionomycin show gross damage | nothing
-monolayer | cells lost or patchy, so the signal is lower | s2 confluence shares it; signal test and ionomycin follow | signal test and ionomycin
-dye_active | less active dye, so a weaker signal | the s6 signal test and s8 ionomycin and brightest-well readings share it | signal test and ionomycin
-dye_um | dye loading is off | the signal test and ionomycin share it | nothing
-load_min | loading time is off | the s3 bench timer shares it | nothing
-stock_mm | compound concentration is wrong, so the real effect shrinks | nothing; the source volume survey does not measure concentration, and vehicle and ionomycin wells do not carry the compound | nothing
-source_ul | source volume is wrong, so dilution or transfer is off | the acoustic survey shares it | nothing
-transferred_nl | the transferred amount is wrong, so compound concentration is off | nothing; the survey reads source volume only | nothing
-diluent_ul | the compound is over- or under-diluted | nothing | nothing
-comp_in_solution | compound precipitates or degrades | nothing | nothing
-stage_c | the stage temperature is off | the s5 stage display shares it | nothing after the s5 reading
-stage_off_c | a hidden offset, so receptor responses change | not the display; ionomycin is receptor-independent and may not show it | nothing
-source_shift_mm | the compound plate is misaligned, so less compound is picked up | nothing; ionomycin is a strong stimulus and may still read in range | nothing
-ca_rest_nm | resting calcium changes baseline F0 and compresses dF/F0 | the signal test and ionomycin share it | the ionomycin control
-dye_light | the dye signal is off | the signal test, brightest well and ionomycin share it | the same readings
-bg_light | background is off, so dF/F0 is compressed | the signal test and ionomycin share it | the same readings
-led_frac | illumination is off | the signal test and brightest well share it | the same readings
-camera_bias | the offset is off | the dark frame (saved only) shares it; the signal test follows | the signal test and ionomycin
-tip_seal | leaky tip, so part of the volume is not delivered and the compound is diluted or lost | the encoder height does not show it; ionomycin may still read in range | nothing
-tip_off_mm | the head height offset is off | the encoder reading shares it | nothing
-tip_mm | the tip position is off | the encoder height shares it | nothing
-added_ul | the wrong volume is added, so final compound concentration is off | nothing; ionomycin may still read in range | nothing
-receptor_frac | fewer functional receptors, so the compound response shrinks | nothing; ionomycin bypasses the receptor and vehicle wells show no response | nothing
-record_s | a short recording may miss the peak | the trace length reading shares it (saved only) | nothing
+s1
+- susp_per_ml | wrong cell number per well; with very few cells the response is lost | cell counter viable cells/ml shares it, and confluence, signal test and ionomycin control also show it | does not change later
+- viability | dead cells, so low dye loading and response | trypan blue viability shares it, and confluence, signal test and ionomycin control also show it | does not change later
+- counter_bias | the counter misreports, so the real density differs from the one read; cell number off | the counter itself shares the bias and cannot show it, but confluence at s2, signal test and ionomycin control do | does not change later
+- cells_per_well | wrong cell number per well | confluence, signal test and ionomycin control (the counter does not see the dispensing) | does not change later
 
-s1 | WATCHED | Cell number, viability and dispense errors show in the counter, viability, confluence, signal test and ionomycin readings.
-s2 | WATCHED | Temperature and CO2 faults large enough to damage cells show in the displays, confluence, signal test and ionomycin, and monolayer loss shows in confluence and later readings.
-s3 | WATCHED | Dye activity, concentration and loading time faults show in the bench timer, the signal test and the ionomycin response.
-s4 | BLIND | Wrong stock concentration, transfer or dilution weakens the compound without touching vehicle or ionomycin wells, and the source-volume survey shares none of it, so the lab note is wrong.
-s5 | BLIND | A hidden stage offset or a shifted compound plate can cut the receptor response or compound pickup while the stage display and the receptor-independent ionomycin control stay in range.
-s6 | WATCHED | Optical, baseline and camera faults show in the signal test, the dark frame and the ionomycin response, which share the same optics.
-s7 | BLIND | A leaky tip or wrong added volume dilutes the compound while the encoder height reading and a strong ionomycin response stay in range, so the lab note is wrong.
-s8 | BLIND | A loss of functional receptors removes the compound response while vehicle and ionomycin controls stay normal.
+s2
+- incubator_c | true temperature off, so cells are stressed | incubator temperature display shares it; later the s3 incubator display, and signal test and ionomycin control | the s3 display during loading, then the ionomycin and vehicle controls
+- incubator_off_c | the display is offset from the true temperature, so the cells are stressed while the display looks fine | the display shares the offset and cannot show it; confluence, signal test and ionomycin control show any damage to the cells | does not change later
+- co2_pct | true CO2 off, so pH and cell health are affected | CO2 display shares it; confluence, signal test and ionomycin control | only the ionomycin and vehicle controls (not sure)
+- co2_off_pct | the CO2 display is offset from the true value | the display cannot show it; confluence, signal test and ionomycin control show any damage to the cells | does not change later
+- monolayer | patchy or lifted cells, so less response | confluence under the microscope shares it | signal test and ionomycin control
+
+s3
+- dye_active | less active dye, so low signal | signal test counts and ionomycin control share it | ionomycin control and brightest-well counts
+- dye_um | wrong dye concentration, so low or saturated signal | signal test and brightest-well counts share it, and ionomycin control also shows it | does not change later
+- load_min | wrong loading time, so under- or over-loaded cells | the bench timer shares it, and signal test also shows it | does not change later
+
+s4
+- stock_mm | wrong compound concentration, and at a 100x error the effect vanishes | nothing (the source-volume survey does not share it, and the controls do not use compound) | does not change later
+- source_ul | source volume off, which only the source survey sees, and only if it falls outside 15 to 65 | acoustic survey of source volume shares it | does not change later
+- transferred_nl | wrong compound amount | nothing | does not change later
+- diluent_ul | wrong dilution | nothing | does not change later
+- comp_in_solution | compound degrades or precipitates, so the effective concentration drops | nothing | nothing
+
+s5
+- stage_c | true stage temperature off | stage display shares it; vehicle and ionomycin controls | the controls show gross damage only (not sure)
+- stage_off_c | the display is offset, so the true stage temperature is off | the display cannot show it; ionomycin and vehicle controls show gross effects | does not change later
+- source_shift_mm | pickup from the wrong spot, which also hits the control wells | ionomycin control shares the pipetting path | does not change later
+
+s6
+- ca_rest_nm | raised resting calcium, so F0 is higher and dF/F0 is compressed | signal test and ionomycin control share F0 | ionomycin control and vehicle wells
+- dye_light | dye signal off, so F0 is off | signal test counts and ionomycin control share it | ionomycin control and brightest-well counts
+- bg_light | background inflates F0 and compresses dF/F0 | signal test counts and ionomycin control share it | ionomycin control
+- led_frac | excitation off, so counts are scaled | signal test counts and brightest-well counts share it | the s8 readings
+- camera_bias | offset in the counts, so F0 is inflated | dark frame shares it; signal test and ionomycin control also show it | ionomycin control (the dark frame is taken earlier)
+
+s7
+- tip_seal | less liquid delivered | ionomycin control shares the pipetting path; the encoder height does not | does not change later
+- tip_off_mm | the encoder is offset from the true height, so delivery is off | the encoder cannot show it; ionomycin control shares the pipetting | does not change later
+- tip_mm | true tip height off | pipettor head height from the encoder shares it, and ionomycin control also shows it | does not change later
+- added_ul | wrong volume added, so the final concentration changes | ionomycin control shares it (not sure for a modest error) | does not change later
+
+s8
+- receptor_frac | fewer functional receptors, so the compound response can go to zero while ionomycin and vehicle stay normal | nothing (ionomycin bypasses the receptor; vehicle has no compound) | nothing
+- record_s | the recording misses the peak | length of the recorded trace shares it | the same reading
+
+**Steps**
+
+s1 | WATCHED | A wrong cell number shows in the counter, viability, confluence, signal test and ionomycin control, including the counter_bias case, which confluence and the signal test still catch.
+s2 | WATCHED | Any temperature or CO2 fault big enough to harm the cells, even one hidden by a display offset, would show in confluence, signal test or ionomycin control.
+s3 | WATCHED | Dye activity, dye concentration and loading time all show in the timer, the signal test counts and the ionomycin control.
+s4 | BLIND | A wrong or degraded compound concentration weakens or removes the effect, and neither the source survey nor the compound-free controls can show it, so the lab note is wrong.
+s5 | WATCHED | The stage display shows stage_c, and a hidden offset or a pickup shift big enough to kill the response would also show in the ionomycin control.
+s6 | WATCHED | Every fault here changes the counts or F0, so it shows in the signal test, the dark frame or the ionomycin control.
+s7 | WATCHED | The ionomycin control wells get the same pipetting as the compound wells, so a delivery fault shows there, and the encoder shows the tip height.
+s8 | BLIND | If receptor_frac goes to zero, the compound effect vanishes while the vehicle, ionomycin and brightness controls all still read normal.

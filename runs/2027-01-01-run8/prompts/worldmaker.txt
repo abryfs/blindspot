@@ -30,6 +30,8 @@ Rules the code must keep:
 - The result is read during the last step, after its act and before its check.
 - Every number in w is something the rig does or holds. None is the effect itself or the thing the experiment is trying to find out.
 - If something is measured at a step and that measurement goes into the result, the act stores the measured value in d and result() uses the stored value, so that a change after the measurement does not rewrite what was measured.
+- If what matters is what happened over a period that has ended (a hold, an incubation, a thaw), the act that ends the period stores its consequence in d and result() uses that, so that a change after the period does not reach back into it.
+- OWNS lists at least three numbers of w for every step on average.
 
 A shortened example of the form only, with three steps and nothing to do with a lab:
 

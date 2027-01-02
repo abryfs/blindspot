@@ -1,8 +1,8 @@
-s1 | BLIND | Swapped sample links (link_swap_frac near one half) would cancel the group difference, and the scanner, volume and level readings cannot tell which sample is in which tube.
-s2 | WATCHED | The try showed that a store probe error large enough to erase the effect puts the independent probe out of range, and a store warm enough to matter should show on the display or independent probe, while the monitor does not touch the samples.
-s3 | WATCHED | Even very long bench time left the effect visible, and long airlock times or a badly seated rack are covered by the airlock log, seat switch and cap height.
-s4 | BLIND | The try showed that a warm shelf (shelf_off_c) can erase the effect with every reading still in range, whether it starts during the step or later.
-s5 | WATCHED | A pick probe error did not erase the effect, and wrong tubes or robot faults should show in the code match or home flag, while long picks or a warm chamber are judged unlikely to erase it (not tried directly).
-s6 | WATCHED | Even a very long walk left the effect visible, and a long stay in the open hatch is caught by the door sensor.
-s7 | BLIND | The try showed that poor mixing (mixed_frac) can erase the effect with every reading still in range.
-s8 | BLIND | The try showed that too little sample in the wells (sample_well_ul) can erase the effect with every reading still in range.
+s1 | BLIND | A swapped sample-to-code link (link_swap_frac) erased the effect from 24.3 times its small error with every reading in range, because the scanner checks codes and not which sample is in each tube.
+s2 | BLIND | A store_c rise after the step's readings erased the effect from 28.9 times its small error with every reading still in range.
+s3 | WATCHED | Bench time showed no harmful effect in its try, while a long airlock load or a badly seated rack should trip the airlock time, cap height or seat switch.
+s4 | BLIND | A warm shelf (shelf_off_c) erased the effect from 28.9 times its small error with every reading in range.
+s5 | WATCHED | Even a large chamber temperature error left the effect intact, which suggests probe error and pick time are also harmless, and wrong picks or robot faults should show in the code match or home flag readings.
+s6 | WATCHED | A long wait in the hatch would trip the door sensor, and the walk to the bench did not erase the effect at any size tried.
+s7 | BLIND | A bath temperature change after the display and ice readings erased the effect, high or low, with every reading still in range.
+s8 | WATCHED | Reader gain errors that erased the effect tripped the standard and control readings, and I judge that pipetting, standard and dark-offset faults would show in the control, top standard or blank, assuming the control is pipetted like the samples.

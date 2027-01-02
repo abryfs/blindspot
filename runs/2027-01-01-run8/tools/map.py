@@ -4,6 +4,7 @@ tried on the rig: the machine runs what they ask for and tells them what the rea
     python map.py sheets <group>               write the sheets into sheets/<group>/ (notes placed by code)
     python map.py first <group> <work dir>     jobs for the first call of every arm
     python map.py tries <group> <work dir>     run the tries asked for, then jobs for the deciding call
+    python map.py check <group> <work dir>     a final reply that does not mark every step is set aside and asked again, once
     python map.py keep <group> <work dir>      copy every reply and every try into replies/<group>/
 
 group is trial or counted.
@@ -81,6 +82,19 @@ elif mode == "tries":
                 jobs.append({"id": tag, "model": MODEL, "prompt_file": str(pf), "out_file": str(work / f"{tag}.txt")})
     (work / f"{group}.decide.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(len(jobs), "jobs")
+elif mode == "check":
+    for path in rigs:
+        ids = [s["id"] for s in cr.fresh(cr.load(path.read_text()))["STEPS"]]
+        for arm in ARMS:
+            for k in range(1, REPLIES + 1):
+                tag = f"{group}-{path.stem}-{arm}-{k}"
+                f, short = work / f"{tag}.txt", work / f"{tag}.short.txt"
+                if f.exists() and len(lab.said(f.read_text(), ids)) < len(ids) and not short.exists():
+                    f.rename(short)
+                    pf = work / (f"{tag}.decide.prompt.txt" if "tries" in arm else f"{group}-{path.stem}-{arm}.first.prompt.txt")
+                    jobs.append({"id": tag + ".again", "model": MODEL, "prompt_file": str(pf), "out_file": str(f)})
+    (work / f"{group}.again.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs))
+    print(len(jobs), "replies set aside and to ask again:", [j["id"] for j in jobs])
 else:
     dest = RUN / "replies" / group
     dest.mkdir(parents=True, exist_ok=True)

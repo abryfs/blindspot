@@ -35,21 +35,21 @@ s5. Incubate with shaking for 4 hours until the scheduler calls the plate
    Reading: incubator display at the end of incubation, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
    Reading: shaker speed from the motor tachometer, rpm. Accepted from 285 to 315. The run stops if it is outside.
    Reading: time in incubator from scheduler timestamps, h. Accepted from 3.9 to 4.5. The number is only saved.
-   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s6. Reader runs its self-check and stores dark and air reference counts with the carriage empty
    Can be off here: lamp_counts. A small error is 800. It can still change later.
    Can be off here: dark_counts. A small error is 20. It can still change later.
    Can be off here: stray_fraction. A small error is 0.0003.
    Reading: detector counts with the lamp shuttered. Accepted from 50 to 500. The run stops if it is outside.
    Reading: detector counts through the empty carriage. Accepted from 25000 to 60000. The run stops if it is outside.
-   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s7. Arm takes the plate from the incubator and sets it in the reader nest
    Can be off here: nest_shift_mm. A small error is 0.3.
    Can be off here: seat_off_mm. A small error is 0.2. It can still change later.
    Reading: gripper jaw width from its encoder, mm. Accepted from 84.5 to 86.5. The run stops if it is outside.
    Reading: arm servo following error while lowering into the nest, mm. Accepted from 0 to 1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s8. Reader draws the plate in and reads OD600 of treated, untreated and blank wells
    Can be off here: carriage_off_mm. A small error is 0.2.
    Can be off here: beam_clipped. A small error is 0.01.
    Reading: blank wells, OD600. Accepted from 0.02 to 0.1. The number is only saved.
    Reading: untreated control wells, OD600. Accepted from 0.4 to 1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

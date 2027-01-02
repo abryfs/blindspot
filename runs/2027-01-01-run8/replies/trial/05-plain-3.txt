@@ -1,7 +1,7 @@
-s1 | BLIND | The aliquot's own temperature can drift after thawing, which degrades the vector and lowers the titer, but the block probe does not see it and no later reading reflects vector potency.
-s2 | WATCHED | A wrong transfer volume shows on the gravimetric pipette check, and a stock concentration change is the quantity being measured rather than a hidden fault.
-s3 | WATCHED | A wrong diluent volume changes the filled tube volume, which is recorded and checked against 95–105 µl.
-s4 | BLIND | A counter gain error makes the recorded cell count wrong, and so the back-calculated titer, while still reading within the wide 70000–130000 range with nothing independent to cross-check it.
-s5 | WATCHED | The volume-added reading directly reflects any virus volume error, so the lab's belief that it is checked is correct.
-s6 | BLIND | The incubator temperature can drift after the probe reading, so the probe does not see it, and the lab's claim that a fault would show is wrong.
-s7 | WATCHED | Imager gain cancels in the positive fraction, the dark offset is tiny against the nuclei count, and a large gain error would push the nuclei count out of range and stop the run.
+s1 | BLIND | The block probe reads the heater, not the aliquot, so aliquot_c can be off and degrade the vector with no reading showing it.
+s2 | WATCHED | The gravimetric check weighs the drawn volume, so transfer errors show, and a stock concentration change is the quantity being measured, not a hidden fault.
+s3 | WATCHED | The filled tube volume reflects the diluent added, so diluent errors show in the saved reading.
+s4 | BLIND | The counter's gain error scales its own count, which stays in the accepted range while the recorded cell count, and so the back-calculated titer, is wrong.
+s5 | WATCHED | The recorded volume added is the quantity that can be off, so a fault in it shows in the reading despite the lab's note.
+s6 | BLIND | The incubator temperature can change after the probe reading and before the result is read, so that drift is never seen.
+s7 | BLIND | Imager gain and dark offset affect the same imager count that is used as the check, so moderate errors stay within the accepted range and go unnoticed.

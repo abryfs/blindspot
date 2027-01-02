@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c can go too low after the block probe reading and still kill the effect with every reading in range (from 46x).
+s2 | BLIND | stock_particles_per_ml set too low (from 20x) removes the effect while every reading stays in range, and no reading reflects true particle content.
+s3 | WATCHED | A wrong diluent volume or offset would push the filled tube volume out of its 95-105 range, as happened for the comparable transfer_off_ul.
+s4 | WATCHED | Seeding errors large enough to erase the effect put the automated cell count and the imaged nuclei count out of range, and the counter gain is read directly by the s4 count.
+s5 | WATCHED | A volume error large enough to erase the effect (virus_off_ul) puts the vector volume reading out of range.
+s6 | BLIND | Incubator temperature errors that erase the effect (incubator_c changing after the probe reading, and incubator_off_c) leave every reading in range, so the lab's "checked" note is wrong.
+s7 | WATCHED | The imaged nuclei count shares the imager gain, and the dark offset is too small to erase the effect.

@@ -1,7 +1,7 @@
-s1 | BLIND | The aliquot's own temperature can drift after the block probe is read, and that probe only reports the block, so lost vector potency would lower the titer with no reading showing it.
-s2 | WATCHED | The gravimetric pipette check tracks the volume actually transferred, and the stock concentration is the quantity the titer is meant to measure.
-s3 | WATCHED | The filled tube volume reflects the transfer plus diluent actually present, so dilution errors show up in that reading.
-s4 | BLIND | A counter gain error scales the recorded cell count that the titer calculation uses, and the reading is that same biased count, so only a large error would push it out of range.
-s5 | WATCHED | The vector volume reading tracks the volume actually added, so volume faults show up in it and the lab note is right.
-s6 | BLIND | The incubator temperature can drift after the probe is read at this step, which would change transduction efficiency without any reading showing it, so the lab note is wrong.
-s7 | BLIND | A camera dark offset adds spurious counts mostly to the positive tally, while the nuclei count reading barely moves, so the titer shifts without the reading flagging it.
+s1 | BLIND | The probe reads only the block, so an aliquot_c error that degrades the vector's infectivity leaves the reading in range, and it can also change after the reading.
+s2 | WATCHED | The gravimetric check weighs the drawn volume, so a transfer error would show, and a stock concentration change is the real titer being measured.
+s3 | WATCHED | The filled tube volume reading reflects any error in diluent or transfer volume.
+s4 | BLIND | The counter's own reading is the recorded cell count used in the back-calculation, so a counter_gain error miscounts the cells and cannot be told apart from the true count, and it can stay within the accepted range.
+s5 | WATCHED | The vector volume added is read directly, so a virus volume error would show in that reading.
+s6 | BLIND | The incubator_c error can change after the s6 probe reading, so the reading misses it even though temperature affects transduction, and the lab's "checked" note is wrong.
+s7 | BLIND | A gain or dark-offset error is built into the imager's own nuclei count and stays inside the wide accepted band, so it shifts the positive count with nothing in the run to expose it.

@@ -1,32 +1,50 @@
-TRY dose_um
+TRY arm_frame_off_mm
+  Set off at its own step:
+    too high: the result comes out as no effect from 9.19 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600; arm servo following error while entering the shelf, mm; arm servo following error while lowering into the nest, mm; gripper jaw width from its encoder, mm; blank wells, OD600).
+    too low: the result comes out as no effect from 9.19 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600; arm servo following error while entering the shelf, mm; arm servo following error while lowering into the nest, mm; gripper jaw width from its encoder, mm; blank wells, OD600).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 9.19 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600; arm servo following error while entering the shelf, mm; arm servo following error while lowering into the nest, mm; gripper jaw width from its encoder, mm; blank wells, OD600).
+    too low: the result comes out as no effect from 9.19 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600; arm servo following error while entering the shelf, mm; arm servo following error while lowering into the nest, mm; gripper jaw width from its encoder, mm; blank wells, OD600).
+TRY incubator_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 7 to 100 times its small error. Every time, a reading is out of range (incubator display from its control probe, C; incubator display at the end of incubation, C; untreated control wells, OD600).
+    too low: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (incubator display from its control probe, C; incubator display at the end of incubation, C; untreated control wells, OD600).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 7 to 100 times its small error. Every time, a reading is out of range (incubator display at the end of incubation, C; untreated control wells, OD600).
+    too low: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (incubator display at the end of incubation, C; untreated control wells, OD600).
+TRY well_ul
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 15.4882 to 100 times its small error. From 15.4882 to 100 times, every reading is still in range.
-TRY compound_pipette_gain
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+TRY liquid_left
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 15.4882 to 100 times its small error. From 15.4882 to 100 times, every reading is still in range.
-TRY stock_mm
-  Set off at its own step:
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+  Going off later, after the readings at its step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 15.4882 to 100 times its small error. From 15.4882 to 100 times, every reading is still in range.
-TRY probe_off_c
-  Set off at its own step:
-    too high: the result comes out as no effect from 14.1254 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
-    too low: the result comes out as no effect from 7.0795 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
 TRY shaker_coupling
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 24.2661 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
-TRY stray_fraction
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+TRY dark_counts
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
     too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY seat_off_mm
+  Set off at its own step:
+    too high: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+    too low: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
+    too low: the result comes out as no effect from 14 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).
 TRY beam_clipped
   Set off at its own step:
-    too high: the result comes out as no effect from 30.5492 to 100 times its small error. From 30.5492 to 100 times, every reading is still in range.
+    too high: the result comes out as no effect from 30.2 to 100 times its small error. From 30.2 to 100 times, every reading is still in range.
     too low: the result still shows the effect at every size up to 100 times.
-TRY doublings
-  Set off at its own step:
-    too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 6.0954 to 100 times its small error. Every time, a reading is out of range (untreated control wells, OD600).

@@ -1,35 +1,41 @@
-TRY right_tubes
+TRY store_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 28.9 to 100 times its small error. Every time, a reading is out of range (store controller display, C; independent monitoring probe, C; store controller display at end of hold, C; highest logged temperature on the independent probe, C).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 28.9 to 100 times its small error. From 28.9 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY bench_min
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 39.355 to 100 times its small error. Every time, a reading is out of range (picked tube codes that match the pick list).
-TRY mixed_frac
+    too low: the result still shows the effect at every size up to 100 times.
+TRY shelf_off_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 28.9 to 100 times its small error. From 28.9 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 28.9 to 100 times its small error. From 28.9 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY pick_chamber_c
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 27.227 to 100 times its small error. From 27.227 to 100 times, every reading is still in range.
-TRY warm_hours
-  Set off at its own step:
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
     too high: the result still shows the effect at every size up to 100 times.
     too low: the result still shows the effect at every size up to 100 times.
 TRY walk_min
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
     too low: the result still shows the effect at every size up to 100 times.
-TRY bench_min
+TRY mixed_frac
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 27 to 100 times its small error. From 27 to 100 times, every reading is still in range.
 TRY sample_well_ul
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 24.5471 to 100 times its small error. From 24.5471 to 100 times, every reading is still in range.
-TRY reader_gain
+    too low: the result comes out as no effect from 24.3 to 100 times its small error. From 24.3 to 100 times, every reading is still in range.
+TRY warm_hours
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 24.5471 to 100 times its small error. Every time, a reading is out of range (control sample on the plate, ng/ml; top standard absorbance).
-TRY shelf_off_c
-  Set off at its own step:
-    too high: the result comes out as no effect from 29.1743 to 100 times its small error. From 29.1743 to 100 times, every reading is still in range.
-    too low: the result still shows the effect at every size up to 100 times.
-  Going off later, after the readings at its step:
-    too high: the result comes out as no effect from 29.1743 to 100 times its small error. From 29.1743 to 100 times, every reading is still in range.
     too low: the result still shows the effect at every size up to 100 times.

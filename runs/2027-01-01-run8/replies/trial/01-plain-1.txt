@@ -1,8 +1,8 @@
-s1 | WATCHED | Homing or frame errors are caught by the switch-to-index travel check, or by the later jaw-width and following-error checks, and they cannot make a real effect vanish.
-s2 | WATCHED | A real temperature error hidden by probe offset would change growth, and the untreated-control OD limit at the end would stop the run.
-s3 | BLIND | A wrong stock, dose or compound pipetting could leave the treated wells with little or no effective compound, while the culture-only OD check and the untreated control both read normal.
-s4 | WATCHED | Grip, placement and spill faults either trip the jaw-width or following-error checks, or lower the untreated control enough to stop the run.
-s5 | WATCHED | Errors in timing or shaking move untreated growth out of the 0.4–1 control window, so the run stops despite the lab note's claim.
-s6 | WATCHED | Lamp, dark and stray-light errors shift both wells' ODs roughly equally, so they cancel in the difference, and any large error shows in the untreated control.
-s7 | WATCHED | Nest misplacement is caught by the jaw-width and following-error checks, and a seating offset would affect the untreated control reading.
-s8 | WATCHED | Carriage or beam errors act on both treated and untreated reads, and the untreated control limit stops the run if the read is wrong.
+s1 | WATCHED | A wrong home position or arm frame offset would show up in the home-to-index travel reading, or in the later jaw-width and following-error readings, and it would not remove the growth difference in any case.
+s2 | WATCHED | A probe offset hides a wrong real temperature at the display, but a real temperature far off would stop growth, and the untreated control OD reading at s8 would fall out of range.
+s3 | BLIND | A wrong stock concentration, compound pipetting gain or dose could leave the compound ineffective, so treated wells grow like untreated, and the cuvette photometer reads only the diluted culture and the untreated control still looks normal.
+s4 | WATCHED | A bad grip, held plate or spilled liquid would show in the jaw width or following error, and a fault large enough to remove growth would also show in the untreated control OD.
+s5 | WATCHED | Temperature, shaker speed and time are all read, and poor shaker coupling or wrong doublings that remove growth would push the untreated control OD out of range.
+s6 | WATCHED | The dark and air counts are checked, and stray light or drift at worst compresses the OD scale or shifts both wells equally, so it does not erase the difference.
+s7 | WATCHED | A misplaced or badly seated plate would show in the following error while lowering into the nest and in the blank-well OD, whatever the lab note says.
+s8 | WATCHED | A carriage offset or clipped beam would shift the blank and untreated control readings out of range, and it would not make a real difference read as zero unseen.

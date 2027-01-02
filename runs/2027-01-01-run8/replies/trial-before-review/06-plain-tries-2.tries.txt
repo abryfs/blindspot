@@ -1,0 +1,35 @@
+TRY cuvette_gap_cm
+  Set off at its own step:
+    too high: the result comes out as no effect from 38.9045 to 100 times its small error. Every time, a reading is out of range (caliper cuvette gap, cm).
+    too low: the result comes out as no effect from 37.5837 to 100 times its small error. Every time, a reading is out of range (caliper cuvette gap, cm; flow cytometer viable events, million/mL; pulse generator time constant, ms).
+TRY cap_offset_uF
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 80.3526 to 100 times its small error. Every time, a reading is out of range (pulse generator time constant, ms).
+TRY set_voltage_off_v
+  Set off at its own step:
+    too high: the result comes out as no effect from 36.3078 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V; flow cytometer viable events, million/mL).
+    too low: the result comes out as no effect from 16.9824 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V).
+TRY recovery_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 30.1995 to 100 times its small error. From 30.1995 to 39.8107 times, every reading is still in range. Otherwise a reading is out of range (flow cytometer viable events, million/mL).
+TRY cyto_gain
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 20.1837 to 100 times its small error. From 20.1837 to 26.6073 times, every reading is still in range. Otherwise a reading is out of range (flow cytometer viable events, million/mL).
+TRY buffer_cond_mS
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 30.1995 to 100 times its small error. Every time, a reading is out of range (conductivity meter, mS/cm; pulse generator time constant, ms).
+TRY chamber_depth_um
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY sample_temp_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 24.2661 to 100 times its small error. Every time, a reading is out of range (ice-bath thermometer, C).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 24.2661 to 100 times its small error. From 24.2661 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.

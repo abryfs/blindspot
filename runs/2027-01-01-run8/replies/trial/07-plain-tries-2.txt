@@ -1,8 +1,8 @@
-s1 | WATCHED | A cell-count error that removes the effect (cells_per_well too low) pushes confluence, the signal test and the ionomycin control out of range, and counter_bias never removes the effect. The untried susp_per_ml and viability errors should show in the cell counter readings.
-s2 | BLIND | A later drop in monolayer removes the effect from 15.5 times its small error, yet from 16.8 times every reading is still in range.
-s3 | WATCHED | A dye_active error that removes the effect, whether at this step or later, always pushes the signal test and the ionomycin control out of range. The untried dye_um and load_min errors should show in the signal test and the loading-time reading.
-s4 | BLIND | The only reading is the source well volume, so errors in stock concentration, transferred volume, diluent or compound in solution could remove the effect without any reading moving, and the lab's "checked" note is unfounded.
-s5 | BLIND | stage_off_c removes the effect from 24.3 times its small error while every reading stays in range, because the stage display does not show the offset.
-s6 | WATCHED | A ca_rest_nm error that removes the effect pushes the vehicle wells out of range, and the other errors here are harmless or should show in the signal test and the vehicle or ionomycin readings.
-s7 | BLIND | The only reading is the encoder head height, so a hidden offset or a volume error (tip_off_mm, added_ul, tip_seal) could remove the effect with every reading in range, and the lab's "checked" note is unfounded.
-s8 | BLIND | receptor_frac can drop later and remove the effect without moving the vehicle or ionomycin controls, which do not depend on the receptor, and the trace-length reading does not track it.
+s1 | WATCHED | Too few cells per well, the one try that mattered, drove the result to no effect with confluence, signal test and ionomycin readings out of range, and the untried count, viability and counter errors act through the same cell number.
+s2 | BLIND | A monolayer that goes too low after the step's readings gives no effect from 16.7 times its small error up while every reading stays in range.
+s3 | WATCHED | Low active dye gives no effect only with the signal test and ionomycin readings out of range, and the untried dye concentration and loading time act through the same dye signal.
+s4 | BLIND | Compound in solution that is too low gives no effect from 19.6 times its small error up with every reading in range, whether it is set off at its own step or later.
+s5 | BLIND | A stage temperature that drifts after the display reading gives no effect from 24.2 times its small error up while every reading stays in range.
+s6 | WATCHED | Resting calcium going wrong later shows in the vehicle wells, and the other untried light and bias errors would shrink the ionomycin dF/F0 out of range before the effect disappeared.
+s7 | WATCHED | Too little added volume gives no effect only with the ionomycin reading out of range, and the other pipettor faults would hit the ionomycin wells too or show in the head height reading.
+s8 | BLIND | Too low a receptor fraction gives no effect from 8.36 times its small error up while every reading stays in range.

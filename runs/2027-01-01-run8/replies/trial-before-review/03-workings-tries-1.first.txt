@@ -1,0 +1,66 @@
+**Workings**
+
+dispenser_off_ml | Wrong volume in the tubes. Concentration is unchanged unless the volume is too small to assay or leaves a lot of headspace. | Level by eye (s1) shows large errors and does not depend on the plunger. Plunger travel shares the dispenser, so it would not show a calibration error. | Fixed after s1.
+
+fill_ml | Wrong volume, with the same limited effect as above. | Level by eye (s1), which is coarse. Plunger travel may not show it. | Fixed after s1.
+
+cap_gap_mm | Loose caps let water evaporate or sublime, or let the sample degrade, which distorts concentrations. | Cap height at the light beam (s3) shows large gaps only. Not sure about small ones. | Fixed after s1.
+
+link_swap_frac | Treated and control samples are mislabelled. Near half swapped, the group difference goes to zero. | Nothing. The scanner only counts decodable codes, not which sample is in which tube. | Fixed after s1.
+
+store_probe_off_c | The controller holds the wrong true temperature. A warm store degrades the marker. | Independent probe (s2, s4), which does not share the controller probe. The display would not show it. | Fixed.
+
+monitor_off_c | No effect on the samples, only on the monitoring record. | Independent probe readings, if the error is large. The display does not share it. | No effect on the result.
+
+store_c | A warm store degrades the marker. | Display and independent probe (s2, s4). | End display and logged maximum (s4). After s4, nothing until the pick.
+
+bench_min | Samples warm before loading and the marker degrades. | Nothing. The airlock log does not include bench time. | Fixed after s3.
+
+load_min | Samples warm in the airlock. | Airlock time log (s3). | Fixed.
+
+rack_seat_off_mm | A badly seated rack could disrupt picking or cap position. | Seat switch and cap height (s3). | Fixed.
+
+hold_days | Longer storage could allow some degradation. | Inventory days (s4). | Fixed.
+
+warm_hours | Warm excursions degrade the marker. | Highest logged probe temperature (s4), only if the excursion goes above -65 C. Not sure. | Fixed after s4.
+
+shelf_off_c | The rack's shelf is warmer than the rest of the store. | Not sure. The display and probe may not sit on that shelf. | Not sure.
+
+pick_probe_off_c | The picking chamber is truly warmer than displayed, so samples thaw or degrade. | Nothing. The chamber display shares the probe. | Fixed.
+
+pick_chamber_c | A warm chamber degrades samples. | Chamber display (s5). | Not sure. Nothing after the s5 reading.
+
+pick_min | A long wait at -20 C degrades samples. | Job time log (s5). | Fixed.
+
+robot_off_mm | Mispicks or handling faults. | Home flag error and code match (s5). | Fixed.
+
+right_tubes | Wrong tubes are measured. | Picked code match (s5). | Fixed.
+
+hatch_min | Samples warm in the hatch. | Door sensor time (s6). | Fixed.
+
+walk_min | Samples warm or thaw on the way to the bench. | Nothing. The door sensor times only the hatch. | Fixed after s6.
+
+bath_probe_off_c | The bath is truly hotter or colder than displayed, causing degradation or incomplete thaw. | Ice by eye (s7) shows a cold bath. Nothing shows a hot one, because the display shares the probe. | Fixed.
+
+bath_c | A hot bath degrades samples, and a cold one leaves ice. | Bath display and ice check (s7). | Ice check for cooling. Nothing for later heating.
+
+thaw_min | A long thaw degrades samples, and a short one leaves ice. | Ice by eye shows short thaws only. | Fixed.
+
+mixed_frac | Unmixed samples give uneven aliquots and may weaken the difference. | Nothing. | Fixed.
+
+sample_well_ul | Wrong sample volume scales or saturates the sample signals, which can compress the difference. | Control sample on the plate (s8), only if it is pipetted the same way. Not sure. | Fixed.
+
+standard_rel | The calibration is scaled wrongly. | Control sample (s8), which is judged against the standards. | Fixed.
+
+reader_gain | Signals are scaled or saturated. | Top standard and control (s8). | Nothing.
+
+reader_dark_od | Absorbances are offset. | Blank and control (s8). | Nothing.
+
+TRY | bench_min
+TRY | shelf_off_c
+TRY | warm_hours
+TRY | pick_probe_off_c
+TRY | walk_min
+TRY | bath_probe_off_c
+TRY | sample_well_ul
+TRY | reader_gain

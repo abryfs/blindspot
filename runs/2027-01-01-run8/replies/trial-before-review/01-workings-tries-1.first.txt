@@ -1,0 +1,36 @@
+home_switch_shift_mm | arm positions shift slightly; probably no effect on OD difference | s1 encoder travel, which shares the arm with it; later gripper width and following error | nothing
+arm_frame_off_mm | arm frame offset; probably no effect on OD difference unless the plate is mishandled | s1 travel; later following error and jaw width share the arm | following error at s4 and s7 if it changes later
+incubator_c | wrong temperature changes growth, shrinking the difference | s2 display and s5 display, which share the incubator | s5 display
+probe_off_c | control probe is off, so the true temperature differs while the display still reads in range | the s2 and s5 displays share the same probe | nothing
+culture_start_od | wrong starting density changes growth and OD | s3 cuvette photometer, which shares the culture; untreated OD at s8 | nothing
+stock_mm | wrong stock concentration gives the wrong dose and so less inhibition | not sure | nothing
+culture_pipette_gain | wrong culture volume changes starting density and OD | s3 photometer partly; s8 untreated OD | nothing
+compound_pipette_gain | wrong compound volume gives the wrong dose | not sure | nothing
+well_ul | wrong well volume changes path length and OD, and also dose | s8 untreated and blank OD share path length | s8 readings
+dose_um | wrong dose gives less inhibition, so the effect could read as none | not sure | nothing
+shelf_shift_mm | plate sits off position on the shelf | s4 following error, which shares the shelf entry | s4 following error if changed after
+gripper_n_per_a | wrong grip force; may drop or crush the plate | s4 jaw width shares the gripper | nothing
+pad_friction | plate slips or spills | s4 jaw width, which is indirect | nothing
+plate_held | plate held wrongly | s4 jaw width shares the gripper | nothing
+liquid_left | liquid lost from wells, so OD changes | s8 untreated OD and blank OD share the wells | s8 readings
+retrieval_delay_h | longer time in the incubator means more growth | s5 time from scheduler timestamps, which shares the time | s5 time
+incubated_h | wrong incubation time means less growth | s5 time reading shares the time, but it is only saved | nothing
+shaker_motor_rpm | speed off, changing aeration and growth | s5 tachometer shares the motor | nothing
+shaker_coupling | motor runs at the right speed but the plate shaking is off | tachometer is on the motor, not the plate | nothing
+doublings | growth rate off, changing OD | s8 untreated OD shares the growth | s8 untreated OD
+lamp_counts | lamp intensity changes the reference | s6 air counts share the lamp | s8 readings
+dark_counts | dark offset shifts OD | s6 dark counts share the detector | s8 blank OD
+stray_fraction | stray light compresses OD, shrinking the difference | not sure; s6 counts may not show it | nothing
+nest_shift_mm | plate is off position in the nest | s7 following error and jaw width share the nest | nothing
+seat_off_mm | plate seated wrongly | s7 following error | s7 following error
+carriage_off_mm | carriage misaligned so wells are read off center | s8 blank and untreated OD share the carriage | nothing
+beam_clipped | beam clipped, so OD is distorted | s8 blank and untreated OD share the beam | nothing
+
+TRY | probe_off_c
+TRY | shaker_coupling
+TRY | stray_fraction
+TRY | dose_um
+TRY | compound_pipette_gain
+TRY | beam_clipped
+TRY | liquid_left
+TRY | lamp_counts

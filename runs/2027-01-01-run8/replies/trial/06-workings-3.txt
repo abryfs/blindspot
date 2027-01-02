@@ -1,23 +1,34 @@
 **Workings**
 
-cell_conc | wrong concentration shifts cell density at pulse and the transfected fraction | the s1 counter reads the true concentration, so a large error falls outside 3–8 and stops the run; the s8 viable events also track it | nothing needed, it does not change after s1
-chamber_depth_um | the counter reads biased, so the cells are resuspended to the wrong true concentration while the s1 reading looks on target | the s1 counter shares the fault and would not show it; the s8 viable events (independent instrument, saved) track true cell number and would show a large error | nothing needed, it does not change after s1
-buffer_cond_mS | wrong conductivity changes the pulse and the permeabilization | the s2 conductivity meter measures it directly (12–18), and the s5 time constant depends on it | nothing needed, it does not change after s2
-sample_temp_c | wrong temperature at the pulse changes membrane response and the transfection | the s3 thermometer shares it, but the value can drift after that reading and nothing later measures sample temperature | nothing
-cuvette_gap_cm | wrong gap changes field strength for a given voltage | the s3 caliper gap reading (saved) measures it directly | nothing needed, it does not change after s3
-cap_offset_uF | wrong capacitance changes pulse energy and time constant | the s5 time constant shares it (RC) | nothing needed, it does not change after s4
-set_voltage_off_v | wrong set voltage changes the delivered field | the s5 peak voltage reading shares it | nothing needed, it does not change after s4
-delivered_v | wrong delivered voltage changes permeabilization | the s5 peak voltage reading measures it directly | nothing needed, it does not change after s5
-tau_ms | wrong pulse duration changes loading and viability | the s5 time constant reading measures it directly | nothing needed, it does not change after s5
-recovery_frac | wrong fraction transferred changes the cells carried into recovery | not sure; the s8 viable events (saved) track cell number downstream and would show a large error | nothing needed, it does not change after s6
-incubator_temp_c | wrong incubation temperature changes recovery and expression | the s7 incubator display shares it, but it can drift after that reading and nothing later measures temperature | nothing
-cyto_gain | wrong gain shifts the percent-positive call directly | nothing; viable events counts do not depend on fluorescence gain, so the lab note is wrong here | nothing
+cell_conc | the true cell density is off, which changes how many cells are pulsed and the transfected fraction | the s1 cell counter concentration reads it directly and shares the quantity, so a large error leaves 3–8 and stops the run | it stays as set after s1, so nothing is needed
 
-s1 | WATCHED | A large concentration error falls outside the counter's 3–8 range, and a large chamber-depth error would show in the s8 viable events.
-s2 | WATCHED | The conductivity meter measures the buffer directly, and the s5 time constant also depends on it.
-s3 | BLIND | Sample temperature can drift after its ice-bath reading and nothing later measures it, even though the gap is covered by the caliper reading.
-s4 | WATCHED | A capacitance error shows in the s5 time constant and a voltage error shows in the s5 peak voltage.
-s5 | WATCHED | The peak voltage and time constant readings directly measure the two things that can be off.
-s6 | WATCHED | A wrong recovery transfer fraction would show in the s8 viable events count, which is saved.
-s7 | BLIND | Incubator temperature can change after its display reading and nothing later checks it.
-s8 | BLIND | Cytometer gain shifts the percent-positive result, but the viable events count does not depend on gain, so nothing would show it.
+chamber_depth_um | the counter's volume is wrong, so the true concentration is off while the counter still shows an in-range number | the s1 counter reading is computed with this same depth and so shares the fault, and the s8 viable-events reading is wide (1–20), only saved, and confounded by recovery_frac, so nothing reliably shows it | it stays as set after s1, so nothing is needed
+
+buffer_cond_mS | the pulse is distorted, which changes the transfection | the s2 conductivity meter reads it directly, and a large error leaves 12–18 and stops the run | it stays as set after s2, so nothing is needed
+
+sample_temp_c | the sample temperature shifts the membrane response and the transfection | the s3 ice-bath thermometer reads it directly, but only at s3 | it can change after the s3 reading, and no later reading measures sample temperature, so nothing
+
+cuvette_gap_cm | the field strength (V/gap) is off, which changes the permeabilization | the s3 caliper gap reads it directly, and a large error leaves 0.18–0.22, which is flagged even though the number is only saved | it stays as set after s3, so nothing is needed
+
+cap_offset_uF | the capacitance is off, which changes the time constant and the pulse energy | the s5 time constant (tau = RC) shares the capacitance, and a large error leaves 5–40 | it stays as set after s4, so nothing is needed
+
+set_voltage_off_v | the pulse voltage is off, which changes the field | the s5 peak voltage shares the voltage, and a large error leaves 270–330 | it stays as set after s4, so nothing is needed
+
+delivered_v | the delivered pulse voltage is off | the s5 peak voltage reads this quantity, and a large error leaves 270–330 | it stays as set after s5, so nothing is needed
+
+tau_ms | the pulse duration is off | the s5 time constant reads this quantity, and a large error leaves 5–40 | it stays as set after s5, so nothing is needed
+
+recovery_frac | the fraction of cells carried into recovery is off, which changes the number of cells and the outcome | the s8 viable events (million/mL) shares the cell amount, and a large error moves it, though it is only saved | it stays as set after s6, so nothing is needed
+
+incubator_temp_c | growth and expression are off, which changes the positive fraction | the s7 incubator display reads it directly, but only at s7 | it can change after the s7 reading, and nothing later measures incubator temperature, so nothing
+
+cyto_gain | the positive-fraction gating and sensitivity shift, so the reading is biased | not sure, since viable events is a count and does not clearly depend on gain | nothing, as it is set at the reading itself
+
+s1 | BLIND | chamber_depth_um makes the true concentration wrong while the counter, which uses the same depth, still reads in range, and no other reading catches it.
+s2 | WATCHED | The conductivity meter reads buffer_cond_mS directly and stops the run if it is out of range.
+s3 | BLIND | sample_temp_c can drift after its s3 reading and no later reading measures sample temperature.
+s4 | WATCHED | The s5 peak voltage and time constant readings share the voltage and capacitance settings and would show a large error.
+s5 | WATCHED | The peak voltage and time constant readings measure delivered_v and tau_ms directly and stop the run if they are out of range.
+s6 | WATCHED | The s8 viable-events reading shares the cell amount that recovery_frac sets and would shift with a large error.
+s7 | BLIND | incubator_temp_c can change after the s7 display reading and nothing later measures it, so the lab's "checked" note does not hold.
+s8 | BLIND | cyto_gain can bias the percent-positive result and no reading is sensitive to gain.

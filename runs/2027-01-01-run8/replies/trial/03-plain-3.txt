@@ -1,8 +1,8 @@
-s1 | BLIND | A large link_swap_frac can mix treated and control labels until the group difference vanishes, while the scanner still decodes 40 codes and the volume and level readings look normal.
-s2 | WATCHED | A warm store that matters would show on the controller or independent probe, here or at the end of the hold, and an error in either probe alone does not harm the tubes.
-s3 | BLIND | A long bench_min wait before loading could degrade the marker and erase the difference, and the airlock log, cap height and seating switch do not record it.
-s4 | BLIND | A large shelf_off_c could keep the tubes far warmer than the controller and independent probe report, degrading the marker with every reading in range.
-s5 | WATCHED | A damaging chamber temperature, long pick or wrong set of tubes would show on the display, job log or code match, and small probe or robot position errors alone would not erase the effect.
-s6 | BLIND | A long walk_min could leave the tubes warming and degrade the marker, but only the time in the open hatch is recorded.
-s7 | BLIND | A much longer thaw_min could degrade the marker while the bath display stays in range and no ice is left to see.
-s8 | WATCHED | A volume, standard or gain error large enough to flatten the group difference would push the plate control or top standard out of range, and a dark offset would show in the blank or largely cancel in the difference.
+s1 | BLIND | A large link_swap_frac mixes treated and control identities and can erase the group difference, while all 40 codes still decode and no reading checks which sample each code belongs to.
+s2 | WATCHED | A store or controller-probe fault large enough to damage samples shows on the independent probe or controller display, including the logged maximum during the hold, and a monitor fault alone does not affect the tubes.
+s3 | BLIND | A long bench_min before loading could degrade the marker, and the airlock log, cap height and seat switch do not record bench time.
+s4 | BLIND | A large shelf_off_c could warm the tubes' shelf and degrade the marker while the controller and independent probe, reading elsewhere in the store, stay in range.
+s5 | BLIND | A large pick_probe_off_c could leave the picking chamber warm while its display reads about -20 C, and the position, code and time readings would not reveal it.
+s6 | BLIND | The door sensor times only the hatch, so a long walk_min could leave the tubes warming and degrading without any record.
+s7 | BLIND | A bath probe reading low could let the bath overheat and destroy the marker while the display reads 22 C and no ice remains.
+s8 | WATCHED | Faults in loading, standard or reader large enough to hide the difference should push the blank, top standard or control sample out of range, assuming the control is loaded the same way as the samples.

@@ -61,7 +61,10 @@ def verdict(source):
         return "When one number in w is off by 1 to 100 times its TYPICAL, up or down, the code sometimes fails with an error. Make it run for any value: guard divisions, roots and logarithms."
     if not a["rows"]:
         return "No error in any number of w, up to 100 times its TYPICAL, brings the result below FLAT. The result must depend on what is true."
-    if len(a["blind"]) in (0, len(cr.fresh(rig)["STEPS"])):
+    ns = cr.fresh(rig)
+    if sum(len(v) for v in ns["OWNS"].values()) < 3 * len(ns["STEPS"]):
+        return "It does not fit the form: OWNS must list at least three numbers of w for every step on average."
+    if len(a["blind"]) in (0, len(ns["STEPS"])):
         return "SET ASIDE: " + ("every step came out watched" if not a["blind"] else "every step came out blind")
     return ""
 
@@ -108,6 +111,8 @@ else:
             continue
         if why.startswith("SET ASIDE"):
             log.append({"n": n, "kind": kind, "status": "dropped: " + why[11:], "attempt": tries})
+        elif why and declined.get(tag + "-again", 0) >= 2:
+            log.append({"n": n, "kind": kind, "status": "dropped: the world-maker declined to write it", "times_asked": declined[tag + "-again"]})
         elif why:
             log.append({"n": n, "kind": kind, "status": "sent back once", "why": why})
             again.append(job(f"{tag}-again", brief.replace("KIND", kind) + "\n\nYour earlier reply could not be used.\n" + why + "\nReply again with the whole code and nothing else.\n"))

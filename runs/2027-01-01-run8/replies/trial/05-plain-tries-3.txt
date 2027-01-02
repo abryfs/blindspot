@@ -1,7 +1,7 @@
-s1 | BLIND | aliquot_c can drift low after the thaw reading and erase the effect from 46 times its small error while every reading stays in range.
-s2 | WATCHED | A low transfer error that erases the effect always pushes the gravimetric pipette check and the filled tube volume out of range.
-s3 | WATCHED | A low diluent error that erases the effect always pushes the filled tube volume out of range.
-s4 | WATCHED | A low counter gain that erases the effect always pushes the automated cell count out of range, and seeding errors large enough to matter also show in that count.
-s5 | WATCHED | A low virus volume error that erases the effect always pushes the vector volume added out of range, whatever the lab note says.
-s6 | BLIND | A too-high or too-low incubator offset erases the effect from about 31 times its small error while the incubator probe and every other reading stay in range, whatever the lab note says.
-s7 | BLIND | A low camera dark offset erases the effect from about 50 times its small error while every reading stays in range.
+s1 | BLIND | aliquot_c drifting low after the s1 probe reading hides the effect from 46.2 times, and every reading stays in range.
+s2 | BLIND | stock_particles_per_ml was not tried and no reading at this step reflects it, so a real fault there would go unseen.
+s3 | WATCHED | Low diluent hid the effect only at 100 times and always put the filled tube volume out of range, and diluent_off_ul would show in the same reading.
+s4 | WATCHED | A low counter_gain hides the effect only with the automated cell count out of range, and a seeding error would show in that same count.
+s5 | WATCHED | Low virus_ul hides the effect only with the vector volume out of range, and virus_off_ul would show in the same reading.
+s6 | BLIND | incubator_c drifting after the probe reading hides the effect from 30.3 times with every reading in range, so the lab's "checked" note is wrong.
+s7 | BLIND | camera_dark_offset was not tried, and an added offset of up to 2000 counts would stay inside the wide nuclei-count range while possibly masking a real effect.

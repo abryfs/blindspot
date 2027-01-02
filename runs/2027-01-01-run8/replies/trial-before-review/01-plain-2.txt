@@ -1,0 +1,8 @@
+s1 | WATCHED | Arm position errors do not change the chemistry or biology, and any real misplacement would show in the encoder travel reading or in the later jaw-width and following-error readings.
+s2 | WATCHED | A wrong real temperature large enough to matter would stunt growth, and the untreated-control OD reading (0.4 to 1) would stop the run.
+s3 | BLIND | A much too dilute stock, a low compound pipette gain, or a low dose would leave the compound without effect while the culture photometer reading, which only checks culture density, looks normal, and untreated growth is normal too.
+s4 | WATCHED | Grip, placement, or spill faults would show in jaw width or following error, or would lower the untreated OD enough to stop the run, and none of them removes the inhibition itself.
+s5 | WATCHED | The temperature, shaker speed, and time in incubator are all read (the timestamp is only saved), and a failure of shaking or growth would push the untreated control below 0.4.
+s6 | WATCHED | The dark and air counts are range-checked, and any leftover stray-light fault only compresses high ODs slightly without erasing the untreated-minus-treated difference.
+s7 | WATCHED | A misplaced or unseated plate would show in the jaw width or following error, or would put low-OD treated wells under the untreated reading, which the untreated-control check would catch.
+s8 | WATCHED | A clipped beam or offset carriage would raise the blank OD (saved but still recorded) or push the untreated OD out of range, so it would not pass unnoticed.

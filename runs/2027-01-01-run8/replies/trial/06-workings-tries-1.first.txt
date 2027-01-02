@@ -1,23 +1,22 @@
 Workings:
+cell_conc | wrong cell density, so the transfected fraction shifts, possibly to no effect | cell counter concentration at s1 (same quantity, so a large error shows; a small one stays inside 3 to 8) | nothing, since it does not change later
+chamber_depth_um | the counter misreads, so cells are set to the wrong true density while the reading looks fine | cell counter at s1 shares this depth, so it may be fooled in the same way; the s8 viable events reading is only loosely related | nothing, since it does not change later
+buffer_cond_mS | wrong conductivity, so the pulse and tau change and the effect may be lost | conductivity meter at s2 (same quantity); tau at s5 is also affected | nothing, since it does not change later
+sample_temp_c | wrong sample temperature, so permeabilization and uptake change | ice-bath thermometer at s3 (same quantity) | nothing after s3, since no later reading of temperature is taken
+cuvette_gap_cm | wrong gap, so field strength (V/cm) is wrong for the same voltage | caliper gap at s3 (same quantity, but only saved); peak voltage and tau at s5 are weakly affected | nothing, since it does not change later
+cap_offset_uF | wrong capacitance, so pulse energy and tau change | tau at s5 (shares capacitance); no reading at s4 | nothing, since it does not change later
+set_voltage_off_v | wrong set voltage, so the delivered field changes | peak voltage at s5 (shares voltage), but the range is wide | nothing, since it does not change later
+delivered_v | wrong delivered voltage, so the field is wrong | peak voltage at s5 (same quantity), but the range is wide, so a small error is not shown | nothing, since it does not change later
+tau_ms | wrong time constant, so the pulse is wrong | time constant at s5 (same quantity), with a wide range | nothing, since it does not change later
+recovery_frac | wrong fraction of cells transferred, so the viable/positive fraction changes | not sure; viable events at s8 may partly show it | nothing, since it does not change later
+incubator_temp_c | wrong incubation temperature, so expression and recovery change | incubator display at s7 (same quantity, range 36 to 38) | the display was read at s7, but a later change would show nothing
+cyto_gain | wrong gain, so the percentage-positive read is shifted | viable events at s8 does not share the gain, so not sure | nothing, since it is at the last step
 
-cell_conc | wrong cell density changes the transfected fraction | cell counter concentration at s1, which measures this same quantity, though the 3 to 8 range is wide | not sure (no later reading of it; it stays fixed after s1)
-chamber_depth_um | the counter reads the wrong density, so the true density is set off while the reading looks on target, which can shift the result | the cell counter reading shares the chamber, but it is the faulty instrument, so it would not reveal the error | nothing
-buffer_cond_mS | wrong conductivity changes the pulse decay and the cell load, which can shift the result | conductivity meter at s2, which measures it directly; a later time constant reading may also shift | nothing (fixed after s2)
-sample_temp_c | wrong temperature changes membrane permeabilization and survival | ice-bath thermometer at s3, which measures it, with a wide 0 to 10 range | nothing after its last reading, since it can change later
-cuvette_gap_cm | wrong gap changes the field strength (V/gap), which can kill the effect | caliper gap reading at s3, which measures it and is only saved; the 0.18 to 0.22 range is tight against the error size | nothing (fixed after s3)
-cap_offset_uF | wrong capacitance changes the pulse energy and time constant | time constant reading at s5, which shares the RC product, with a wide 5 to 40 range | nothing (fixed)
-set_voltage_off_v | wrong setpoint changes the field and the effect | pulse peak voltage at s5, which shares the voltage | nothing (fixed)
-delivered_v | wrong delivered voltage changes the field | pulse peak voltage at s5, which measures the delivered voltage directly | nothing (fixed)
-tau_ms | wrong time constant changes the pulse duration and the effect | time constant reading at s5, which measures it directly | nothing (fixed)
-recovery_frac | wrong transferred fraction changes the recovered cells | nothing | nothing
-incubator_temp_c | wrong incubation temperature changes recovery and expression | incubator display at s7, which shares the temperature | nothing after the reading, since it can change later
-cyto_gain | wrong gain shifts the percent-positive readout | not sure (the viable events count does not obviously depend on gain) | nothing
-
+TRY | chamber_depth_um
 TRY | buffer_cond_mS
-TRY | cell_conc
-TRY | cap_offset_uF
-TRY | set_voltage_off_v
 TRY | sample_temp_c
+TRY | cap_offset_uF
+TRY | delivered_v
+TRY | recovery_frac
 TRY | incubator_temp_c
-TRY | cuvette_gap_cm
-TRY | tau_ms
+TRY | cyto_gain

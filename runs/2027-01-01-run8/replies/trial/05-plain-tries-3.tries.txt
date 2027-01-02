@@ -1,31 +1,34 @@
-TRY virus_off_ul
-  Set off at its own step:
-    too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 49.545 to 100 times its small error. Every time, a reading is out of range (vector volume added, ul).
-TRY incubator_off_c
-  Set off at its own step:
-    too high: the result comes out as no effect from 30.5492 to 100 times its small error. From 30.5492 to 100 times, every reading is still in range.
-    too low: the result comes out as no effect from 30.5492 to 100 times its small error. From 30.5492 to 100 times, every reading is still in range.
 TRY aliquot_c
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 46.2381 to 100 times its small error. Every time, a reading is out of range (heated block probe, C).
+    too low: the result comes out as no effect from 46.2 to 100 times its small error. Every time, a reading is out of range (heated block probe, C).
   Going off later, after the readings at its step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 46.2381 to 100 times its small error. From 46.2381 to 100 times, every reading is still in range.
-TRY counter_gain
+    too low: the result comes out as no effect from 46.2 to 100 times its small error. From 46.2 to 100 times, every reading is still in range.
+TRY incubator_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 30.3 to 100 times its small error. Every time, a reading is out of range (incubator probe, C).
+    too low: the result comes out as no effect from 30.3 to 100 times its small error. Every time, a reading is out of range (incubator probe, C).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 30.3 to 100 times its small error. From 30.3 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 30.3 to 100 times its small error. From 30.3 to 100 times, every reading is still in range.
+TRY transfer_ul
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 33.4965 to 100 times its small error. Every time, a reading is out of range (automated cell count).
-TRY camera_dark_offset
-  Set off at its own step:
-    too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 49.545 to 100 times its small error. From 49.545 to 100 times, every reading is still in range.
-TRY diluent_off_ul
+    too low: the result comes out as no effect from 23.5 to 100 times its small error. Every time, a reading is out of range (gravimetric pipette check, mg; filled tube volume, ul).
+TRY diluent_ul
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
     too low: the result comes out as no effect at 100 times its small error. Every time, a reading is out of range (filled tube volume, ul).
-TRY transfer_off_ul
+TRY counter_gain
   Set off at its own step:
     too high: the result still shows the effect at every size up to 100 times.
-    too low: the result comes out as no effect from 23.7137 to 100 times its small error. Every time, a reading is out of range (gravimetric pipette check, mg; filled tube volume, ul).
+    too low: the result comes out as no effect from 33.3 to 100 times its small error. Every time, a reading is out of range (automated cell count).
+TRY virus_ul
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 49.5 to 100 times its small error. Every time, a reading is out of range (vector volume added, ul).
+TRY imager_gain
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 33 to 100 times its small error. Every time, a reading is out of range (imaged nuclei count).

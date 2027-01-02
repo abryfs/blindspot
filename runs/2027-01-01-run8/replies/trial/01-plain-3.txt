@@ -1,8 +1,8 @@
-s1 | WATCHED | A home-switch shift changes the switch-to-index travel reading, and an arm-frame offset only moves positions, which the later jaw-width and following-error checks catch, so it cannot hide the compound effect.
-s2 | WATCHED | A wrong real temperature (from probe or incubator error) would ruin growth in the untreated wells, which the display check and the untreated OD range at s8 would catch.
-s3 | BLIND | The only reading is the culture OD, so a low stock, dose or compound pipette gain (up to 100 times off) leaves no effective compound and no difference, with nothing checking the compound.
-s4 | WATCHED | Grip, placement and spill faults hit the jaw-width and following-error readings or affect all wells, which the untreated OD check catches.
-s5 | BLIND | A late retrieval or extra doublings are only saved in the time reading, so treated wells can catch up to saturated untreated wells while untreated OD stays inside 0.4–1, and the lab's belief that it is checked is wrong.
-s6 | WATCHED | Lamp, dark and stray-light errors act on all wells alike and cannot erase the treated/untreated difference, and gross faults fail the dark and air count ranges or the untreated OD range.
-s7 | WATCHED | Nest shift or poor seating shows in the following-error and jaw-width readings, and a badly positioned plate would disturb the untreated OD reading.
-s8 | WATCHED | A carriage offset or clipped beam alters the untreated control reading, which stops the run if it leaves 0.4–1, so it cannot quietly cancel the effect.
+s1 | WATCHED | Homing or frame offsets only shift arm positions, so large ones break the encoder travel check, the jaw width or the following-error checks, and small ones cannot erase the compound effect.
+s2 | WATCHED | A wrong real temperature that stops growth would drop the untreated control OD below 0.4 and stop the run, and nothing else here could hide a compound effect.
+s3 | BLIND | A compound pipette gain or stock or dose error could leave the treated wells with little or no compound, so treated matches untreated, and the cuvette photometer reads only the culture, so nothing would show it.
+s4 | WATCHED | Slipping, spilling or a bad hold shows in jaw width or following error, and any liquid loss from treated wells would only enlarge the difference, while loss from untreated wells would be caught by the control OD.
+s5 | WATCHED | Timing errors show in the scheduler timestamp and the tachometer, and poor growth from bad shaking or doublings would push the untreated control OD out of range.
+s6 | WATCHED | Lamp and dark drift act as common offsets that cancel in the untreated-minus-treated difference, and stray light only compresses OD without erasing the difference.
+s7 | WATCHED | Nest or seating errors large enough to mis-read wells would show in the jaw width, following error or untreated control reading, and small ones cannot erase the effect; the lab note is not relied on.
+s8 | WATCHED | A carriage offset or clipped beam would shift or compress readings, which the blank and untreated control readings would expose, and neither could make the treated and untreated wells read the same.

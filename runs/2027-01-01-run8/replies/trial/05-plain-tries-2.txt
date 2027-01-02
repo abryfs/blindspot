@@ -1,7 +1,7 @@
-s1 | BLIND | aliquot_c can drift low after the thaw readings, and from 46x the result reads as no effect while every reading stays in range.
-s2 | BLIND | stock_particles_per_ml set too low gives no effect from 20x while every reading stays in range.
-s3 | WATCHED | A diluent error large enough to erase the effect would push the filled tube volume out of 95 to 105, as the transfer volume error did at its step.
-s4 | WATCHED | A counter_gain error too low enough to erase the effect always pushed the automated cell count out of range, and a seeding error should show in the same count.
-s5 | WATCHED | A vector volume error large enough to erase the effect always pushed the vector volume reading out of range.
-s6 | BLIND | incubator_c can drift after the probe reading, and from 30.5x the result reads as no effect while every reading stays in range, so the lab's "checked" note is wrong.
-s7 | BLIND | camera_dark_offset set too low gives no effect from about 50x while every reading, including the nuclei count, stays in range.
+s1 | BLIND | aliquot_c can drift too low after the s1 reading, and from 46.2 times its small error that erases the effect while every reading stays in range.
+s2 | BLIND | stock_particles_per_ml was not tried, and nothing read at this step (pipette check, tube volume) reflects the stock's particle content, so a large error there could erase the effect unseen.
+s3 | WATCHED | The one thing tried here (diluent_off_ul) only erases the effect with the filled tube volume out of range, and diluent_ul shares that reading.
+s4 | WATCHED | seed_off_cells erases the effect only with the cell count out of range, and seeded_cells and counter_gain both feed that same count, which stops the run.
+s5 | WATCHED | virus_off_ul erases the effect only with the vector volume reading out of range, and virus_ul is read by the same check.
+s6 | BLIND | incubator_c can go off after the incubator reading, and from 30.3 times its small error that erases the effect with every reading still in range.
+s7 | BLIND | camera_dark_offset too low erases the effect from 49.3 times its small error with every reading still in range.

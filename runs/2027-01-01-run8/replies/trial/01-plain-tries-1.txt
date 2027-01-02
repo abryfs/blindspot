@@ -1,8 +1,8 @@
-s1 | WATCHED | Homing and arm-frame offsets only move the arm, and any misplacement would show in the jaw-width and servo-following-error readings, so they cannot hide a lost effect.
-s2 | WATCHED | A wrong probe offset or incubator temperature that kills the effect pushes the untreated control OD out of range, which stops the run.
-s3 | BLIND | A dose that is too low removes the effect from about 15.5 times its small error with every reading still in range.
-s4 | BLIND | If liquid_left goes too low after the readings at this step, the effect is lost from about 24.5 times its small error with every reading still in range.
-s5 | WATCHED | Every fault here that removes the effect (shaker coupling, doublings, incubation time) pushes the untreated control OD out of range and stops the run.
-s6 | BLIND | If lamp_counts drifts too low after the self-check, the effect is lost from about 50 times its small error with every reading still in range, despite the lab's belief that it is checked.
-s7 | WATCHED | Nest shift and seating offsets would show in the jaw-width and servo-following-error readings and have no route to erasing the effect unnoticed.
-s8 | BLIND | A clipped beam that is too high removes the effect from about 30.5 times its small error with every reading still in range.
+s1 | WATCHED | The encoder travel reading from switch to index would expose a home switch shift, and the arm frame offset tries showed out-of-range readings every time the result was lost.
+s2 | WATCHED | A probe offset changes the true temperature the same way incubator_c does, and every try that lost the effect also pushed the untreated control OD out of range.
+s3 | BLIND | A low stock, low compound pipette gain or low dose would leave the treated wells uninhibited so the effect reads as none, while no reading looks at the treated wells and the cuvette photometer reading only checks the culture.
+s4 | WATCHED | Jaw width and servo following error catch grip, shelf and plate-holding faults, and the liquid_left tries that lost the effect also pushed the untreated OD out of range.
+s5 | WATCHED | Lost growth or timing faults such as doublings showed up as an out-of-range untreated OD whenever the effect was lost, with the time and shaker readings as extra checks.
+s6 | WATCHED | The dark and air count readings bound the lamp and dark counts, and a lamp drop that lost the effect was flagged, while stray light and dark shifts only modestly compress OD and do not erase the effect.
+s7 | WATCHED | Nest misalignment would show in the jaw width and following error readings, and seat_off_mm losing the effect always pushed the untreated OD out of range.
+s8 | BLIND | A clipped beam (too high) erased the effect from 30 times its small error with every reading still in range, so the lab's belief that a fault would show is wrong.

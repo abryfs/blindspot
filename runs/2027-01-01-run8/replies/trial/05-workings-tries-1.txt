@@ -1,7 +1,7 @@
-s1 | BLIND | aliquot_c can go too low after the block probe reading and still kill the effect with every reading in range (from 46x).
-s2 | BLIND | stock_particles_per_ml set too low (from 20x) removes the effect while every reading stays in range, and no reading reflects true particle content.
-s3 | WATCHED | A wrong diluent volume or offset would push the filled tube volume out of its 95-105 range, as happened for the comparable transfer_off_ul.
-s4 | WATCHED | Seeding errors large enough to erase the effect put the automated cell count and the imaged nuclei count out of range, and the counter gain is read directly by the s4 count.
-s5 | WATCHED | A volume error large enough to erase the effect (virus_off_ul) puts the vector volume reading out of range.
-s6 | BLIND | Incubator temperature errors that erase the effect (incubator_c changing after the probe reading, and incubator_off_c) leave every reading in range, so the lab's "checked" note is wrong.
-s7 | WATCHED | The imaged nuclei count shares the imager gain, and the dark offset is too small to erase the effect.
+s1 | BLIND | aliquot_c going off after the block-probe reading (too low, 46.2 to 100 times) gives no effect while every reading stays in range, and the probe measures the block, not the aliquot.
+s2 | BLIND | stock_particles_per_ml too low (19.8 to 100 times) gives no effect with every reading in range, and no reading measures particle content.
+s3 | WATCHED | A diluent volume fault that cancels the effect pushes the filled tube volume reading out of range, and diluent_ul shares that reading like the tried diluent_off_ul.
+s4 | WATCHED | counter_gain too low (33.3 to 100 times) gives no effect but the automated cell count goes out of range, and seeded_cells faults would also show in both cell counts.
+s5 | WATCHED | virus_ul too low (49.5 to 100 times) gives no effect but the vector volume reading goes out of range, and virus_off_ul shares that volume reading.
+s6 | BLIND | incubator_c changing after the probe reading (30.3 to 100 times, high or low) gives no effect with every reading in range, so the lab's "checked" note is wrong.
+s7 | BLIND | camera_dark_offset too low (49.3 to 100 times) gives no effect while the imaged nuclei count stays in range.

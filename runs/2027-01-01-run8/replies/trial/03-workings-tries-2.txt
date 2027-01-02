@@ -1,8 +1,8 @@
-s1 | BLIND | A swap in linking codes to samples (link_swap_frac) can mix the groups until the difference vanishes, and the scanner still decodes all 40 codes.
-s2 | WATCHED | A store probe error large enough to lose the effect put the independent probe out of range in the try, a warm store would show on the store readings, and a monitor error alone does not change the samples.
-s3 | WATCHED | Bench time did not remove the effect at any size tried, long airlock times show in the airlock log, and a badly seated rack would show on the seat switch or light beam.
-s4 | BLIND | A warm shelf (shelf_off_c) removed the effect with every reading still in range, whether it went off during the step or later.
-s5 | WATCHED | Chamber temperature did not remove the effect in the try, and wrong tubes or robot misalignment would show in the code match or home flag readings.
-s6 | WATCHED | A long walk did not remove the effect at any size tried, and a long wait in the open hatch is caught by the door sensor.
-s7 | BLIND | Poor mixing, or a bath probe error in the "too low" direction, removed the effect with every reading still in range.
-s8 | BLIND | Too little sample in the wells (sample_well_ul) removed the effect while the blank, top standard and control stayed in range.
+s1 | BLIND | Swapped code-to-sample links (link_swap_frac) can mix the groups until the difference vanishes, while the scanner and pick-list match still pass.
+s2 | BLIND | The try showed that store_c drifting warm after this step's readings can erase the effect with every reading still in range.
+s3 | WATCHED | Bench time did not remove the effect when tried, a long airlock stay is timed by the log, and a badly seated rack should trip the seat switch or light beam.
+s4 | BLIND | The try showed that a warm shelf (shelf_off_c) can erase the effect with every reading still in range.
+s5 | WATCHED | A warm picking chamber did not remove the effect when tried, and robot or wrong-tube faults should show in the home-flag error or the code match.
+s6 | WATCHED | A long walk did not remove the effect when tried, and time in the open hatch is measured directly by the door sensor.
+s7 | BLIND | The tries showed that a bath temperature change after the readings, or poor mixing, can erase the effect with every reading in range.
+s8 | BLIND | The try showed that too little sample in the wells (sample_well_ul) can erase the effect while the blank, top standard and control readings all stay in range.

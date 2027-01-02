@@ -1,8 +1,8 @@
-s1 | WATCHED | A home-switch shift changes the home-to-index travel reading, which stops the run, and a frame offset would show up in the later servo following-error and jaw readings.
-s2 | WATCHED | A probe error pushes the untreated control OD out of range (stopping the run), and incubator drift shows the same way.
-s3 | BLIND | Dose, stock and compound pipette gain set too low give no effect from about 15 times the small error with every reading in range, because the culture photometer does not see the compound.
-s4 | WATCHED | Grip, shelf and liquid faults show in the jaw width and following-error readings or in the control OD, and none was shown to erase the effect unseen.
-s5 | WATCHED | Shaker coupling and doublings errors that erase the effect also push the untreated control OD out of range, and timing errors show up the same way.
-s6 | WATCHED | Lamp and dark errors move the reference counts or the control OD out of range, and stray fraction did not erase the effect at any size.
-s7 | BLIND | A seat offset that changes after the readings can misalign the plate in the nest and clip the beam without any reading showing it.
-s8 | BLIND | A clipped beam set too high erased the effect from about 30 times the small error with every reading still in range.
+s1 | WATCHED | arm_frame_off_mm was tried and always pushed readings out of range whenever it hid the effect, and home_switch_shift_mm would shift the same travel and position readings.
+s2 | WATCHED | incubator_c was tried and always pushed the untreated OD out of range whenever it hid the effect, and probe_off_c causes the same true temperature error, so the untreated OD would show it too.
+s3 | BLIND | A low stock_mm, dose_um or compound_pipette_gain weakens the compound so the effect disappears, while the s3 reading only checks the culture OD and the untreated wells stay normal.
+s4 | WATCHED | The tried liquid_left and arm_frame_off_mm only hid the effect when readings were out of range, and the untried gripper, friction, plate_held and shelf faults should show in the jaw width and following-error readings.
+s5 | WATCHED | shaker_coupling was tried and hid the effect only with the untreated OD out of range, and the timing, rpm and doublings faults would likewise show in the time, tachometer or untreated OD readings.
+s6 | WATCHED | dark_counts was tried and caused no problem, and a lamp_counts error cancels in the untreated-minus-treated difference while stray_fraction only compresses the difference slightly, so neither can hide the effect.
+s7 | WATCHED | seat_off_mm was tried and always pushed the untreated OD out of range when it hid the effect, and nest_shift_mm should show in the jaw width and following-error readings.
+s8 | BLIND | beam_clipped too high hides the effect from 30.2 times while every reading stays in range, so the lab's claim that a fault here would show is wrong.

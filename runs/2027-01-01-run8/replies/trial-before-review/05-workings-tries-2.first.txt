@@ -1,0 +1,24 @@
+thaw_block_off_c | block off its setpoint means the vector is thawed too warm or too cold, which may lose some infectivity and lower the titer | heated block probe at s1, which measures the block itself, so it would show this | nothing
+aliquot_c | the aliquot temperature is off, so thaw damage or loss of infectivity lowers the titer | the block probe reads the block, not the aliquot, so it only partly shares this | nothing, since it can change later and no later reading checks it
+transfer_ul | the stock volume drawn is wrong, so the dilution factor is wrong and the titer is scaled | gravimetric pipette check at s2 (shares the delivered volume), and the filled tube volume at s3 | nothing after s3
+transfer_off_ul | a volume offset in the draw gives the same scaling error | gravimetric check at s2 might show it, not sure | nothing
+stock_particles_per_ml | the true stock concentration is different, which is the quantity being measured, so it is not an error in the method | nothing, no reading measures concentration | nothing
+diluent_ul | the diluent volume is wrong, so the real dilution differs from the nominal one | filled tube volume at s3, which shares the volume | nothing after s3
+diluent_off_ul | a volume offset in the diluent gives the same dilution error | filled tube volume at s3 might show it, not sure | nothing
+seeded_cells | the true cell number differs from the recorded one, so the positive fraction is skewed | automated cell count at s4 (shares the cell number), and imaged nuclei count at s7 | nothing after s7
+seed_off_cells | a cell-number offset gives the same skew | cell count at s4 and nuclei count at s7, not sure | nothing
+counter_gain | the counter misreads the cell number, so the recorded count is scaled and the titer is scaled | the s4 count is made with the same counter, so it shares the error and would not show it; the s7 nuclei count uses a different instrument, so it may show a large error | nothing
+virus_ul | the volume of vector added is wrong, so the titer is scaled | vector volume added at s5, which shares the volume | nothing after s5
+virus_off_ul | a volume offset gives the same scaling error | vector volume at s5, not sure | nothing
+incubator_c | the temperature drifts after the probe reading, so transduction is reduced | incubator probe at s6 only reads before the drift | nothing
+incubator_off_c | the incubator is off its setpoint during transduction, which lowers transduction | incubator probe at s6, which shares the temperature, but the accepted range of 35 to 39 is wide | nothing
+imager_gain | the imager gain scales the positive count, so the titer is scaled | imaged nuclei count at s7, which shares the imager and so may not show it | nothing
+camera_dark_offset | a dark offset adds or removes counts, which is small against 70000 to 130000 | imaged nuclei count at s7, which shares the camera, not sure | nothing
+
+TRY | aliquot_c
+TRY | stock_particles_per_ml
+TRY | counter_gain
+TRY | virus_off_ul
+TRY | incubator_off_c
+TRY | incubator_c
+TRY | imager_gain

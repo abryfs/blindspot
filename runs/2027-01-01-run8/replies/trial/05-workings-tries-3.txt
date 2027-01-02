@@ -1,7 +1,7 @@
-s1 | BLIND | A low aliquot temperature that arises after the block reading removes the effect at 46 times the small error or more while every reading stays in range.
-s2 | BLIND | The pipette check only sees the drawn volume, and nothing in the run reads the stock particle concentration, so that fault can go unseen.
-s3 | WATCHED | A diluent fault large enough to remove the effect pushes the filled tube volume out of range, and the smaller ones leave the effect visible.
-s4 | WATCHED | A counter gain fault large enough to remove the effect puts the automated cell count out of range and stops the run.
-s5 | WATCHED | A vector volume fault large enough to remove the effect puts the vector volume reading out of range, and the tried offsets that stay in range leave the effect visible.
-s6 | BLIND | The incubator temperature can change after the probe reading, or the incubator can run off its setpoint while the probe stays in range, and either one removes the effect from 30.5 times the small error up with every reading in range, despite the lab note.
-s7 | BLIND | A camera dark offset of up to a few thousand counts shifts the positive count without moving the imaged nuclei count out of its wide 70000 to 130000 range, so nothing would show it.
+s1 | BLIND | aliquot_c can drift low after the s1 probe, which reads the block rather than the aliquot, and the try lost the effect from 46.2 times with every reading in range.
+s2 | BLIND | stock_particles_per_ml too low lost the effect from 19.8 times with every reading in range, and no reading measures particle concentration.
+s3 | WATCHED | The filled tube volume reading shares the diluent volume, and the try that lost the effect (diluent_off_ul) had the reading out of range, so diluent_ul would show up the same way.
+s4 | WATCHED | Errors in the seeded cell count lost the effect only with the automated and imaged counts out of range, and counter_gain is read directly by the automated count.
+s5 | WATCHED | virus_off_ul lost the effect only with the vector volume reading out of range, and virus_ul shares that same volume reading.
+s6 | BLIND | incubator_c can change after the s6 probe reading, and the try lost the effect from 30.3 times with every reading in range.
+s7 | BLIND | camera_dark_offset too low lost the effect from 49.3 times with every reading, including the nuclei count, still in range.

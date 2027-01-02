@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | a warmer or cooler aliquot changes how much vector survives thawing, so the titer reads off | not sure; the block probe reads the block, not the aliquot, and shares nothing with it | nothing, since it can change after the thaw and no later reading looks at it
+thaw_block_off_c | a wrong block temperature changes vector survival and the titer | the block probe at s1, which reads the block itself, though only a large error goes out of 30–40 | nothing
+transfer_ul | the wrong stock volume moves the true dilution away from the nominal one, so the titer is biased | the gravimetric pipette check at s2, which measures the same dispensed volume | nothing needed, since it is fixed after s2
+transfer_off_ul | same as transfer_ul | the gravimetric pipette check at s2, same dispensed volume; the filled tube volume at s3 also includes it | nothing needed
+stock_particles_per_ml | the real stock concentration changes, and the positive fraction and titer move with it | no s2 reading measures it, but it is the quantity being measured, so the s7 positive fraction carries it | nothing needed, since it is fixed
+diluent_ul | the wrong diluent volume moves the true dilution away from the nominal one | the filled tube volume at s3, which includes the diluent | nothing needed
+diluent_off_ul | same as diluent_ul | the filled tube volume at s3, same tube contents | nothing needed
+seeded_cells | the true cell number differs from the one used in the titer | the automated count at s4 and the imaged nuclei count at s7, both of which count those cells | nothing needed
+seed_off_cells | same as seeded_cells | the automated count at s4 and the imaged nuclei count at s7 | nothing needed
+counter_gain | the recorded cell count is wrong, and the titer scales with it | the automated count at s4, which is the counter's own output; the s7 nuclei count is an independent cross-check | nothing needed
+virus_ul | the true vector volume differs from the one used in the titer | the vector volume added at s5, which measures that volume | nothing needed
+virus_off_ul | same as virus_ul | the vector volume added at s5 | nothing needed
+incubator_c | a wrong temperature changes transduction efficiency and the titer | the incubator probe at s6 shares it, but only at the moment of reading | nothing; it can drift after the last reading and no later reading shows it
+incubator_off_c | a wrong temperature offset changes transduction efficiency | the incubator probe at s6, which reads the incubator itself | nothing needed
+imager_gain | the counted nuclei and positives scale wrongly | the imaged nuclei count at s7, which is the imager's own output | nothing needed, since it is read at the last step
+camera_dark_offset | background is added to the counts, so the counts shift | the imaged nuclei count at s7, which comes from the same camera | nothing needed, since it is read at the last step
+
+s1 | BLIND | The aliquot temperature can change later and is not what the block probe measures, so a real loss of vector from thawing could go unseen.
+s2 | WATCHED | The gravimetric pipette check measures the dispensed stock volume, and the stock concentration is the quantity the result reports.
+s3 | WATCHED | The filled tube volume reading includes the diluent volume, so diluent errors would show.
+s4 | WATCHED | The automated count is itself the counter's output and the seeded cells are also counted again by the imaged nuclei count at s7.
+s5 | WATCHED | The vector volume reading measures the volume added, and nothing at this step can change after it is read.
+s6 | BLIND | The incubator temperature can still change after the probe reading and nothing later shows it, so the lab's "checked" note is wrong.
+s7 | WATCHED | The imaged nuclei count comes from the same imager and camera, so gain or offset faults would show in it.

@@ -1,8 +1,8 @@
-s1 | WATCHED | Cell concentration errors large enough to matter fall outside the 3–8 counter range and stop the run, and chamber depth never turned the effect into no effect at any size.
-s2 | WATCHED | A too-low conductivity that erased the effect always put the conductivity meter or the time constant out of range.
-s3 | BLIND | Sample temperature drifting too high after the s3 reading erased the effect from 24 times its small error while every reading stayed in range, and nothing later checks it.
-s4 | WATCHED | Capacitance and set-voltage errors that erased the effect always pushed the time constant or peak voltage at s5 out of range.
-s5 | WATCHED | Delivered voltage and time constant are read directly at this step, and errors large enough to erase the effect land outside the accepted ranges.
-s6 | BLIND | Too-low recovery fraction erased the effect from 30 to 40 times its small error while every reading stayed in range.
-s7 | BLIND | An incubator temperature change after the display reading erased the effect from 10 times its small error with all readings still in range.
-s8 | BLIND | Too-low cytometer gain erased the effect from 20 to 27 times its small error with all readings in range, so the lab note that a fault would show is wrong.
+s1 | BLIND | chamber_depth_um can make the counter read on target while the true concentration is off, and the only other check (viable events, 1–20) is wide and was not tried for this fault.
+s2 | WATCHED | The low-conductivity fault that removed the effect always put the conductivity meter or the time constant out of range.
+s3 | BLIND | Sample temperature going too high after its reading removes the effect from 24.2 times while every reading stays in range.
+s4 | WATCHED | Capacitance faults that kill the effect put the time constant out of range, and voltage-setting faults share the quantity the peak-voltage reading measures.
+s5 | WATCHED | Delivered voltage faults that kill the effect always put a reading out of range, and the peak-voltage and time-constant readings measure the pulse directly.
+s6 | BLIND | Too little recovery fraction removes the effect from 30 to 39.8 times with every reading still in range.
+s7 | BLIND | The incubator temperature can change after its display reading and remove the effect from 10 times while every reading stays in range, so the lab's "checked" claim is wrong.
+s8 | BLIND | Too low a cytometer gain removes the effect from 20 to 26.6 times with every reading still in range.

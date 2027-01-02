@@ -1,8 +1,8 @@
-s1 | WATCHED | The cell counter reads cell concentration directly, and chamber depth never turned the effect into no effect at any size.
-s2 | WATCHED | A too-low buffer conductivity that erased the effect always pushed the conductivity meter and time constant out of range, and too high was harmless.
-s3 | BLIND | The sample temperature can rise after its reading at this step, and a rise of 24 times its small error or more removes the effect while every reading stays in range.
-s4 | WATCHED | Every voltage error and every capacitance error that erased the effect pushed the peak voltage or time constant out of range, and a too-high capacitance offset was harmless.
-s5 | WATCHED | The peak voltage and time constant are read right at the pulse, so any delivered voltage or time constant fault shows in those readings.
-s6 | BLIND | A too-low recovery fraction erased the effect from 30 to 40 times its small error with every reading still in range, and there is no reading at this step.
-s7 | BLIND | The incubator temperature can change after its display is read, so a real drift could erase the effect without any reading showing it.
-s8 | BLIND | A too-low cytometer gain erased the effect from 20 to 27 times its small error with every reading still in range, so the lab note is wrong.
+s1 | WATCHED | Low cell_conc is caught by the counter and the viable-events readings, high cell_conc still shows the effect, and a chamber_depth_um error would also show up in the viable-events reading.
+s2 | WATCHED | Low buffer_cond_mS pushes the conductivity and time-constant readings out of range, and high buffer_cond_mS still shows the effect.
+s3 | BLIND | sample_temp_c drifting high after its reading gives no effect with every reading still in range, and cuvette_gap_cm is only saved and was not tried.
+s4 | WATCHED | set_voltage_off_v errors at the no-effect sizes push the peak voltage out of range, and cap_offset_uF would show in the time-constant reading.
+s5 | WATCHED | delivered_v errors that lose the effect push the peak voltage out of range, and tau_ms is read directly at this step.
+s6 | BLIND | Low recovery_frac gives no effect from 30 to 39.8 times with every reading in range, and there is no reading at this step.
+s7 | BLIND | incubator_temp_c drifting either way after the display reading gives no effect with every reading in range, so the lab's "checked" claim is wrong.
+s8 | BLIND | Low cyto_gain gives no effect from 20 to 26.6 times with the viable-events reading still in range.

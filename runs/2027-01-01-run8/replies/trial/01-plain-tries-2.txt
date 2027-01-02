@@ -1,8 +1,8 @@
-s1 | WATCHED | Homing and arm-frame offsets only move the arm, which cannot erase the growth difference, and the encoder travel reading would catch a gross homing error.
-s2 | BLIND | A probe offset makes the true temperature wrong while the display, which reads from that same probe, still shows 37 C, so growth can stop in both sets of wells with every reading in range.
-s3 | BLIND | Low dose, stock concentration or compound pipette gain each give no effect from about 15 times their small error up to 100 times, with every reading still in range.
-s4 | WATCHED | Grip, shelf and plate-holding faults do not change growth, and the jaw width and servo following error readings would catch them.
-s5 | WATCHED | Low doublings or low shaker coupling give no effect only when the untreated control OD falls out of range, and the time and incubated-hours faults still show the effect.
-s6 | WATCHED | Stray light has no effect at any size, and lamp and dark count errors shift both sets of wells alike and are caught by the reference count readings.
-s7 | WATCHED | Nest and seat offsets only affect positioning, which the jaw width and following error readings would catch, and they do not erase the effect.
-s8 | BLIND | A clipped beam at high error sizes gives no effect with the blank and control readings still in range, so nothing stops the run.
+s1 | WATCHED | Both the home-switch shift and the arm-frame offset show up as out-of-range travel, jaw width or servo-error readings, and the arm-frame try confirmed this.
+s2 | WATCHED | Both the incubator temperature and the probe offset change real growth, so the untreated OD goes out of range, and the incubator try showed this.
+s3 | BLIND | A low stock concentration, compound pipette gain or dose can erase the effect while the culture OD and untreated and blank wells stay in range, and none of these was tried.
+s4 | WATCHED | The tries on arm position and liquid loss both showed out-of-range readings wherever the effect vanished, and the untried grip and friction faults would show at the jaw-width or servo-error readings.
+s5 | WATCHED | Incubation time, shaker speed and doublings are read directly or push the untreated OD out of range, and the shaker-coupling try confirmed this.
+s6 | WATCHED | Stray light did not matter in its try, and lamp drift largely cancels in the OD difference; a dark-count shift would distort the untreated OD enough to show.
+s7 | WATCHED | The seat-offset try always put the untreated OD out of range, and a nest shift would show in the jaw-width and servo-error readings.
+s8 | BLIND | A clipped beam that is too high removes the effect from 30.2 times its small error upward with every reading still in range.

@@ -1,36 +1,39 @@
-home_switch_shift_mm | arm positions shift slightly; probably no effect on OD difference | s1 encoder travel, which shares the arm with it; later gripper width and following error | nothing
-arm_frame_off_mm | arm frame offset; probably no effect on OD difference unless the plate is mishandled | s1 travel; later following error and jaw width share the arm | following error at s4 and s7 if it changes later
-incubator_c | wrong temperature changes growth, shrinking the difference | s2 display and s5 display, which share the incubator | s5 display
-probe_off_c | control probe is off, so the true temperature differs while the display still reads in range | the s2 and s5 displays share the same probe | nothing
-culture_start_od | wrong starting density changes growth and OD | s3 cuvette photometer, which shares the culture; untreated OD at s8 | nothing
-stock_mm | wrong stock concentration gives the wrong dose and so less inhibition | not sure | nothing
-culture_pipette_gain | wrong culture volume changes starting density and OD | s3 photometer partly; s8 untreated OD | nothing
-compound_pipette_gain | wrong compound volume gives the wrong dose | not sure | nothing
-well_ul | wrong well volume changes path length and OD, and also dose | s8 untreated and blank OD share path length | s8 readings
-dose_um | wrong dose gives less inhibition, so the effect could read as none | not sure | nothing
-shelf_shift_mm | plate sits off position on the shelf | s4 following error, which shares the shelf entry | s4 following error if changed after
-gripper_n_per_a | wrong grip force; may drop or crush the plate | s4 jaw width shares the gripper | nothing
-pad_friction | plate slips or spills | s4 jaw width, which is indirect | nothing
-plate_held | plate held wrongly | s4 jaw width shares the gripper | nothing
-liquid_left | liquid lost from wells, so OD changes | s8 untreated OD and blank OD share the wells | s8 readings
-retrieval_delay_h | longer time in the incubator means more growth | s5 time from scheduler timestamps, which shares the time | s5 time
-incubated_h | wrong incubation time means less growth | s5 time reading shares the time, but it is only saved | nothing
-shaker_motor_rpm | speed off, changing aeration and growth | s5 tachometer shares the motor | nothing
-shaker_coupling | motor runs at the right speed but the plate shaking is off | tachometer is on the motor, not the plate | nothing
-doublings | growth rate off, changing OD | s8 untreated OD shares the growth | s8 untreated OD
-lamp_counts | lamp intensity changes the reference | s6 air counts share the lamp | s8 readings
-dark_counts | dark offset shifts OD | s6 dark counts share the detector | s8 blank OD
-stray_fraction | stray light compresses OD, shrinking the difference | not sure; s6 counts may not show it | nothing
-nest_shift_mm | plate is off position in the nest | s7 following error and jaw width share the nest | nothing
-seat_off_mm | plate seated wrongly | s7 following error | s7 following error
-carriage_off_mm | carriage misaligned so wells are read off center | s8 blank and untreated OD share the carriage | nothing
-beam_clipped | beam clipped, so OD is distorted | s8 blank and untreated OD share the beam | nothing
+**Workings**
 
-TRY | probe_off_c
-TRY | shaker_coupling
-TRY | stray_fraction
+thing | effect on result if off | reading that would show it (and what it shares with the thing) | what would show a later change
+home_switch_shift_mm | arm positions shift; probably no change to the OD difference | s1 encoder travel, which shares the home switch | nothing (it does not change later)
+arm_frame_off_mm | arm frame offset; probably harmless to the OD difference | not sure | nothing
+incubator_c | wrong temperature; less growth in both sets, so the difference shrinks | s2 display and s5 display, but both read the control probe | s5 display only, and it shares the probe
+probe_off_c | the display is wrong while the real temperature is off | s2 and s5 displays share the probe, so they cannot show it | nothing
+culture_start_od | wrong starting density | s3 cuvette OD | nothing
+stock_mm | compound too weak or absent, so no effect | nothing | nothing
+culture_pipette_gain | wrong culture volume | s3 cuvette OD, partly | nothing
+compound_pipette_gain | wrong compound volume, so no effect | nothing | nothing
+well_ul | wrong well volume | not sure | nothing
+dose_um | wrong dose, so no effect | nothing | nothing
+shelf_shift_mm | plate misplaced on the shelf | s4 servo following error | nothing
+gripper_n_per_a | wrong grip force | s4 jaw width | nothing after the s4 readings
+pad_friction | wrong grip | s4 jaw width, partly | nothing
+plate_held | plate mis-held | s4 jaw width | nothing
+liquid_left | liquid lost from wells, which could remove the effect | not sure | nothing
+retrieval_delay_h | incubation time too long | s5 timestamp, which is only saved | s5 timestamp
+incubated_h | wrong growth time | s5 timestamp, which is only saved | nothing
+shaker_motor_rpm | wrong motor speed | s5 tachometer | nothing
+shaker_coupling | poor shaking, less growth | the tachometer reads the motor, so it does not show it | nothing
+doublings | less growth, so the difference shrinks | s8 control OD, partly | s8 control OD
+lamp_counts | the reader scale is wrong, which could compress OD | s6 air counts, which share the lamp | s8 readings, partly
+dark_counts | the offset is wrong | s6 dark counts, which share the detector | s8 blank OD, partly
+stray_fraction | stray light compresses high OD | nothing | nothing
+nest_shift_mm | plate misplaced in the nest | s7 servo following error | nothing
+seat_off_mm | plate not seated | s7 following error | nothing after the s7 readings
+carriage_off_mm | the beam is misaligned with the wells | not sure | nothing
+beam_clipped | the beam is partly blocked, which compresses OD | blank and control OD, partly | nothing
+
+TRY | arm_frame_off_mm
+TRY | incubator_c
 TRY | dose_um
-TRY | compound_pipette_gain
-TRY | beam_clipped
 TRY | liquid_left
+TRY | shaker_coupling
 TRY | lamp_counts
+TRY | seat_off_mm
+TRY | beam_clipped

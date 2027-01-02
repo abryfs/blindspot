@@ -9,7 +9,6 @@ s1. Count cells and resuspend to the target concentration
 s2. Prepare the electroporation buffer to the target conductivity
    Can be off here: buffer_cond_mS. A small error is 0.5.
    Reading: conductivity meter, mS/cm. Accepted from 12 to 18. The run stops if it is outside.
-   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s3. Chill the sample on ice and load it into the cuvette
    Can be off here: sample_temp_c. A small error is 1. It can still change later.
    Can be off here: cuvette_gap_cm. A small error is 0.002.
@@ -24,13 +23,14 @@ s5. Deliver the pulse and record peak voltage and time constant
    Can be off here: tau_ms. A small error is 0.5.
    Reading: pulse generator peak voltage, V. Accepted from 270 to 330. The run stops if it is outside.
    Reading: pulse generator time constant, ms. Accepted from 5 to 40. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s6. Transfer the pulsed cells into recovery medium
    Can be off here: recovery_frac. A small error is 0.02.
    No reading is taken at this step.
 s7. Incubate the plate at 37 C
    Can be off here: incubator_temp_c. A small error is 0.3. It can still change later.
    Reading: incubator display, C. Accepted from 36 to 38. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
 s8. Read the transfected fraction on the flow cytometer
    Can be off here: cyto_gain. A small error is 0.03.
    Reading: flow cytometer viable events, million/mL. Accepted from 1 to 20. The number is only saved.
-   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

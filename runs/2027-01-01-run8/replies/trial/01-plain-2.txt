@@ -1,8 +1,8 @@
-s1 | WATCHED | Arm position errors do not change the chemistry or biology, and any real misplacement would show in the encoder travel reading or in the later jaw-width and following-error readings.
-s2 | WATCHED | A wrong real temperature large enough to matter would stunt growth, and the untreated-control OD reading (0.4 to 1) would stop the run.
-s3 | BLIND | A much too dilute stock, a low compound pipette gain, or a low dose would leave the compound without effect while the culture photometer reading, which only checks culture density, looks normal, and untreated growth is normal too.
-s4 | WATCHED | Grip, placement, or spill faults would show in jaw width or following error, or would lower the untreated OD enough to stop the run, and none of them removes the inhibition itself.
-s5 | WATCHED | The temperature, shaker speed, and time in incubator are all read (the timestamp is only saved), and a failure of shaking or growth would push the untreated control below 0.4.
-s6 | WATCHED | The dark and air counts are range-checked, and any leftover stray-light fault only compresses high ODs slightly without erasing the untreated-minus-treated difference.
-s7 | WATCHED | A misplaced or unseated plate would show in the jaw width or following error, or would put low-OD treated wells under the untreated reading, which the untreated-control check would catch.
-s8 | WATCHED | A clipped beam or offset carriage would raise the blank OD (saved but still recorded) or push the untreated OD out of range, so it would not pass unnoticed.
+s1 | WATCHED | Home-switch or arm-frame offsets only move the arm and cannot change the growth difference, and gross ones would trip the encoder-travel, jaw-width or following-error checks.
+s2 | WATCHED | A wrong temperature that removed the effect would need growth to fail or saturate, and the untreated-well OD window (0.4 to 1) would stop the run.
+s3 | BLIND | A dose that is too low, from stock, compound pipetting or dose error, leaves the treated wells growing like the untreated ones, and the culture OD check and the untreated OD check both still pass.
+s4 | WATCHED | Grip, placement or liquid faults either trip the jaw-width and following-error checks or lower both sets of wells, which the untreated OD window catches.
+s5 | WATCHED | Wrong incubation time, shaking or growth pushes the untreated OD out of 0.4 to 1, and the time is also logged.
+s6 | WATCHED | Lamp and dark counts are checked directly, and a larger stray-light fraction only compresses high OD values without erasing the difference.
+s7 | BLIND | A nest shift or seating offset could put the reader's treated positions over untreated wells, which the gripper-width and following-error readings do not see, and the untreated OD still passes, so the lab note is wrong.
+s8 | BLIND | A carriage offset could make the reader sample untreated wells in place of treated ones, so the difference goes to zero while the untreated OD check still passes, and the lab note is wrong.

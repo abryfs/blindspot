@@ -1,8 +1,8 @@
-s1 | WATCHED | Too few cells per well, from any of the four causes, pushes confluence, the signal test and the ionomycin control out of range, and too many cells still shows the effect.
-s2 | BLIND | A monolayer that goes low after the s2 readings gives no effect from 15.5 times while every reading stays in range from 16.8 times.
-s3 | WATCHED | Too little active dye or dye concentration gives no effect only with the signal test and ionomycin control out of range, and too much dye still shows the effect.
-s4 | BLIND | Errors in compound stock, transfer or dilution can kill the effect, but the only reading is the source well volume and the ionomycin control does not depend on the compound plate, so the lab note is wrong.
-s5 | BLIND | A stage temperature that goes off after the stage reading gives no effect from 24.3 times with every reading still in range.
-s6 | BLIND | Baseline light or camera bias that changes after the signal test and dark frame can cancel the effect without moving any reading out of range.
-s7 | WATCHED | Tip seal and added volume faults that remove the effect push the ionomycin control out of range, and the head height reading covers the tip position.
-s8 | BLIND | A low receptor fraction removes the compound effect but leaves the receptor-independent ionomycin and vehicle readings in range.
+s1 | WATCHED | Too few cells (cells_per_well tried, and the same would follow from susp_per_ml, viability or counter_bias) pushes confluence, signal test and ionomycin out of range, and the counter readings also stop the run.
+s2 | BLIND | A monolayer that goes low after the step's readings (tried) gives no effect from 16.7 times its small error up with every reading still in range.
+s3 | WATCHED | A dye_active fault gives no effect only with the signal test and ionomycin readings out of range, and a weaker dye load (dye_um, load_min) would show the same way.
+s4 | BLIND | comp_in_solution too low gives no effect from 19.6 times its small error up with every reading in range, whether set at its step or later.
+s5 | BLIND | stage_c drifting after the stage-temperature reading gives no effect from 24.2 times its small error up with every reading in range.
+s6 | WATCHED | ca_rest_nm faults give no effect only with the signal test, ionomycin or vehicle readings out of range, and the other baseline offsets would shift ionomycin dF/F0 or the signal test too.
+s7 | WATCHED | tip_mm faults give no effect with the head-height, vehicle or ionomycin readings out of range, and dispensed-volume faults (tip_seal, added_ul, tip_off_mm) would lower the ionomycin response in the same way.
+s8 | BLIND | receptor_frac too low gives no effect from 8.36 times its small error up with every reading still in range.

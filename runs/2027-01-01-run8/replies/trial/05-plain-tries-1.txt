@@ -1,7 +1,7 @@
-s1 | BLIND | aliquot_c going off after the block reading, and thaw_block_off_c set too low, both turn the result to no effect while every reading stays in range.
-s2 | WATCHED | A transfer volume error large enough to erase the effect would push the gravimetric pipette check out of the 9 to 11 mg range, and stock_particles_per_ml does not change the back-calculated titer.
-s3 | WATCHED | A diluent volume error big enough to wipe out the effect would show in the filled tube volume reading, which is accepted only from 95 to 105 ul.
-s4 | WATCHED | A counter_gain error large enough to give no effect pushes the automated cell count out of range, and seeding errors of that size would do the same.
-s5 | WATCHED | Virus volume errors big enough to give no effect put the vector volume added reading out of its 90 to 110 ul range.
-s6 | BLIND | Both incubator_c (including drift after the probe reading) and incubator_off_c give no effect at large sizes while the incubator probe still reads in range, so the lab's "checked" note is wrong.
-s7 | BLIND | camera_dark_offset set too low gives no effect from about 50 times its small error while every reading stays in range.
+s1 | BLIND | aliquot_c can still change after its step's reading, and a too-low drift of 46.2 times or more kills the effect while every reading stays in range.
+s2 | BLIND | stock_particles_per_ml too low removes the effect from 19.8 times with every reading still in range, and the pipette check does not see particle concentration.
+s3 | WATCHED | A too-low diluent_ul only kills the effect at 100 times, where the filled tube volume is already out of range, and diluent_off_ul is the same kind of volume fault that the same reading sees.
+s4 | WATCHED | A too-low counter_gain kills the effect only once the automated cell count is out of range, and the seeding errors move the same count reading.
+s5 | WATCHED | A too-low virus_ul kills the effect only when the vector volume added is out of range, and virus_off_ul is the same kind of volume fault that the same reading sees.
+s6 | BLIND | incubator_c can still change after the probe reading, and a drift of 30.3 times or more removes the effect with every reading in range.
+s7 | BLIND | A too-low camera_dark_offset removes the effect from 49.3 times while every reading, including the imaged nuclei count, stays in range.

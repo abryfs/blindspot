@@ -1,8 +1,8 @@
-s1 | BLIND | A swap in `link_swap_frac` can mix treated and control identities and erase the difference, while the scanner still decodes all 40 codes and the volume and level readings are unaffected.
-s2 | WATCHED | A truly warm store shows on the controller or the independent probe, including later through the hold readings, and an error in the monitor alone does not harm the samples.
-s3 | BLIND | A long `bench_min` before loading could degrade the marker in every tube, and the airlock log, cap height and seat switch do not time or sense it.
-s4 | BLIND | A warm shelf (`shelf_off_c`) could degrade the stored samples while the controller and independent probe, reading elsewhere in the store, stay in range.
-s5 | BLIND | If `pick_probe_off_c` misleads the chamber's control, the chamber could be warm enough to damage the tubes while its display reads normal, and the code, position and time readings would not reveal it.
-s6 | BLIND | A long `walk_min` could degrade the marker at room temperature, and the door sensor times only the wait in the hatch.
-s7 | BLIND | A faulty bath probe (`bath_probe_off_c`) could leave the bath hot enough to destroy the marker while the display reads about 22 C and no ice remains.
-s8 | WATCHED | A volume, standard, gain or dark-offset error large enough to flatten the group difference should push the blank, top standard or on-plate control sample out of range.
+s1 | BLIND | A swap in the code-to-sample links can mix treated with control samples, while all 40 codes still decode and the volume and level readings look normal.
+s2 | WATCHED | A store temperature fault large enough to matter would show on the controller or the independent probe, including in the later end-of-hold and highest-temperature readings, and a monitor fault alone does not harm the samples.
+s3 | BLIND | The rack could sit on the bench for hours and degrade the marker before loading, because the airlock log does not time that wait and the other readings check only cap height and seating.
+s4 | BLIND | The rack's shelf could run much warmer than where the controller and independent probe measure, degrading the samples while both temperatures pass.
+s5 | BLIND | A faulty picking-chamber probe could let the chamber run warm while its display, which relies on that probe, still reads in range, and no other reading measures temperature there.
+s6 | BLIND | A long delay on the walk to the bench could degrade the marker, since the door sensor times only the rack's stay in the open hatch.
+s7 | BLIND | A faulty bath probe could leave the water hot enough to destroy the marker while the display reads about 22 C and the ice check passes.
+s8 | WATCHED | Faults in loading, standard or reader that could hide the effect would push the blank, top standard or control sample outside its accepted range, assuming the control is pipetted like the samples.

@@ -1,8 +1,8 @@
-s1 | WATCHED | A wrong cell concentration or counter chamber depth shows up in the cell counter reading, which stops the run when it is out of range.
-s2 | WATCHED | A conductivity fault shows directly in the conductivity meter reading, which stops the run when it is out of range, so the lab's belief is correct.
-s3 | BLIND | The sample temperature can change after the ice-bath reading is taken and nothing later measures it, although the cuvette gap fault is caught by the saved caliper reading.
-s4 | WATCHED | A voltage offset shows in the peak voltage reading and a capacitance offset shows in the time constant reading at the next step.
-s5 | WATCHED | The peak voltage and time constant are read directly at this step and stop the run when out of range.
-s6 | WATCHED | A wrong recovery fraction changes the number of cells carried forward, which shows in the saved viable events reading at the end.
-s7 | BLIND | The incubator temperature can drift after the display reading is taken, and no later reading checks it.
-s8 | BLIND | A cytometer gain error shifts the percent-positive result without changing the viable event count, so the saved reading would not show it, and the lab's belief that it is checked is wrong.
+s1 | WATCHED | The cell counter reading reflects the actual concentration, so a cell_conc error shows up there, and a chamber-depth error only skews the counter reading itself.
+s2 | WATCHED | The conductivity meter measures the buffer conductivity directly, so an error in it shows up in the reading.
+s3 | BLIND | Sample temperature can drift after the ice-bath reading is taken, and nothing later in the run would show it.
+s4 | WATCHED | Voltage and capacitance offsets carry through to the peak voltage and time constant readings at s5.
+s5 | WATCHED | The peak voltage and time constant readings measure the delivered pulse directly, so a fault there would show despite the lab's note being only a belief.
+s6 | WATCHED | A recovery-fraction error changes the viable event count, which is read and saved at s8.
+s7 | BLIND | The incubator temperature can drift after its display reading, so the reading cannot show a later change, whatever the lab note says.
+s8 | BLIND | Cytometer gain shifts the percent-positive signal while the viable-events count reading barely depends on it, so nothing would show the error.

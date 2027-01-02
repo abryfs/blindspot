@@ -1,8 +1,8 @@
-s1 | WATCHED | Low cell_conc removes the effect only when the counter and viable-events readings go out of range, and chamber_depth_um never removes the effect at any size.
-s2 | WATCHED | Low buffer_cond_mS removes the effect only when the conductivity meter and time constant go out of range.
-s3 | BLIND | sample_temp_c can still change after its thermometer reading and no later reading shares it, so a real effect could vanish unseen, even though cuvette_gap_cm is caught by the caliper.
-s4 | WATCHED | Low cap_offset_uF and either off-size set_voltage_off_v that remove the effect push the time constant or peak voltage out of range at s5.
-s5 | WATCHED | Off-size delivered_v that removes the effect pushes the peak voltage out of range, and tau_ms is read directly by the time constant.
-s6 | BLIND | Low recovery_frac removes the effect at 30 to 40 times with every reading still in range, and no other reading shares it.
-s7 | BLIND | incubator_temp_c can change after the s7 display reading and nothing later would show it.
-s8 | BLIND | cyto_gain changes the percentage-positive signal but no reading depends on gain, so nothing would show it.
+s1 | WATCHED | Low cell concentration that loses the effect always pushes the cell counter and the viable-events reading out of range, and the untried chamber depth would show up the same way through the viable-events reading.
+s2 | WATCHED | Low buffer conductivity that loses the effect always pushes the conductivity meter and time constant out of range, and high conductivity never loses the effect.
+s3 | BLIND | Sample temperature going too high after its reading loses the effect from 24.2 times its small error while every reading stays in range.
+s4 | WATCHED | Capacitance errors that lose the effect push the time constant out of range, and the untried set voltage would show in the s5 peak voltage reading.
+s5 | WATCHED | Delivered voltage errors that lose the effect always push the peak voltage out of range, and the untried time constant is measured directly by its own reading.
+s6 | BLIND | A low recovery fraction loses the effect from 30 to 39.8 times its small error with every reading still in range.
+s7 | BLIND | The incubator temperature changing after its reading loses the effect from 10 times its small error with every reading in range, despite the lab note.
+s8 | BLIND | Low cytometer gain loses the effect from 20 to 26.6 times its small error with the viable-events reading still in range.

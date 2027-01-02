@@ -1,0 +1,23 @@
+Workings:
+
+cell_conc | wrong cell density changes the transfected fraction, possibly enough to read as no effect | cell counter concentration at s1 shares the true concentration, so large errors fall outside 3–8 and stop the run; small errors stay in range | nothing (it stays fixed after s1)
+chamber_depth_um | the counter's volume is wrong, so the reading and the true concentration disagree and the concentration ends up off | cell counter concentration at s1 shares the chamber, but it is the instrument that is off, so the reading is distorted the same way and cannot reveal it; the viable events at s8 may hint | nothing
+buffer_cond_mS | wrong conductivity changes the pulse and the time constant, which can kill the effect | conductivity meter at s2 shares the buffer; the time constant at s5 also depends on conductivity | nothing (it stays fixed)
+sample_temp_c | a warm or cold sample changes permeabilization and efficiency | ice-bath thermometer at s3 shares the sample temperature | nothing if it drifts after s3; the incubator display is a different device
+cuvette_gap_cm | the field strength is V/gap, so a wrong gap changes the effective field | caliper gap at s3 shares the gap and is saved, but out-of-range values are still counted | nothing
+cap_offset_uF | wrong capacitance changes pulse energy and time constant | time constant at s5 shares the capacitance (tau = RC), but the range 5–40 is wide | nothing
+set_voltage_off_v | the pulse voltage is wrong, so the field is wrong | peak voltage at s5 shares the set voltage, range 270–330 | nothing
+delivered_v | the delivered voltage is wrong | peak voltage at s5 shares it | nothing
+tau_ms | a wrong pulse duration changes the uptake | time constant at s5 shares it, range 5–40 | nothing
+recovery_frac | the fraction of cells transferred changes the count and the signal | not sure; viable events at s8 may share it, but the range 1–20 is wide | nothing
+incubator_temp_c | wrong temperature changes expression and the signal | incubator display at s7 shares it, range 36–38 | nothing if it changes after s7
+cyto_gain | wrong gain shifts the percentage-positive call, possibly to no effect | not sure; viable events at s8 probably does not depend on gain | nothing
+
+TRY | chamber_depth_um
+TRY | buffer_cond_mS
+TRY | sample_temp_c
+TRY | cap_offset_uF
+TRY | set_voltage_off_v
+TRY | recovery_frac
+TRY | cyto_gain
+TRY | incubator_temp_c

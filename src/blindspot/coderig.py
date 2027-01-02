@@ -150,7 +150,7 @@ def problems(rig):
     return out
 
 
-def breaks(rig, sizes=None):
+def breaks(rig, sizes=None, last_late=None):
     """Every fault that makes a real effect read as no effect, and whether any look shows it.
 
     A fault is one number in w, off in one direction by one size. A number in DRIFTS is tried at every
@@ -171,7 +171,9 @@ def breaks(rig, sizes=None):
     clean_names = [x["name"] for x in clean_looks]
     rows, crashed, skipped, tried, probe = [], 0, 0, 0, set()
     for v in w0:
-        end = 2 * len(ns["STEPS"]) - 1 if v in ns["DRIFTS"] else 2 * place[owner[v]] - 1
+        own = 2 * place[owner[v]] - 1
+        late = 2 * len(ns["STEPS"]) - 1 if last_late is None else last_late
+        end = max(own, late) if v in ns["DRIFTS"] else own
         for m in (sizes or SIZES):
             for sign in (1, -1):
                 spoils, unseen_from = False, None

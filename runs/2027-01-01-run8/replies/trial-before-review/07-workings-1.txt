@@ -1,0 +1,44 @@
+**Workings**
+
+susp_per_ml | wrong density means more or fewer cells, which mainly changes raw counts; dF/F0 is a ratio, so the effect is small | cell counter viable cells/ml (same suspension), later the signal test counts, confluence and the ionomycin peak | nothing
+viability | dead cells mean a weaker response | trypan viability (same quantity), later confluence and ionomycin peak | nothing
+counter_bias | the counter misreads, so the true density is off | not caught by the counter (it is the counter's own error); confluence, signal test counts and ionomycin peak show a large miss | nothing
+cells_per_well | fewer or more cells per well, so counts and response change | confluence, signal test counts, ionomycin peak | nothing
+incubator_c | cell health and growth change | temperature display (same quantity), confluence | confluence and ionomycin peak if it happens later
+incubator_off_c | true temperature differs from the display, so cell health changes | not the display; confluence and ionomycin peak show real damage | nothing
+co2_pct | pH and growth change | CO2 display (same quantity), confluence | confluence and ionomycin peak
+co2_off_pct | true CO2 differs from the display | not the display; confluence and ionomycin peak show real damage | nothing
+monolayer | patchy cells give a weaker or noisier response | confluence under the microscope (same quantity), ionomycin peak | ionomycin peak, brightest well
+dye_active | less active dye gives low signal and a smaller dF/F0 | signal test counts (same dye light), ionomycin peak | ionomycin peak and brightest well
+dye_um | too little or too much dye changes counts and calcium buffering | signal test counts, ionomycin peak | nothing
+load_min | loading is too short or too long | bench timer (same quantity), signal test counts | nothing
+stock_mm | the compound concentration is wrong, so the compound response is wrong | nothing (the source survey reads volume only; controls carry no compound) | nothing
+source_ul | source volume is wrong | acoustic source volume survey (same quantity) | nothing
+transferred_nl | the compound dose is wrong | nothing | nothing
+diluent_ul | the compound dilution is wrong | nothing | nothing
+comp_in_solution | the compound degrades or precipitates, so less effective compound is delivered | nothing | nothing
+stage_c | temperature changes kinetics and response | stage display (same quantity), ionomycin peak | ionomycin peak
+stage_off_c | true stage temperature differs from the display | not the display; ionomycin and vehicle wells share the stage and would show a large effect | nothing
+source_shift_mm | the pipettor picks up from the wrong spot; a large shift means wrong or empty aspiration | vehicle and ionomycin wells share the same pipetting and would show a large miss | nothing
+ca_rest_nm | raised resting calcium raises F0 and shrinks dF/F0 | signal test counts (same baseline), vehicle and ionomycin dF/F0 | ionomycin peak, vehicle dF/F0
+dye_light | the dye signal changes F0 counts | signal test counts (same quantity) | ionomycin peak, brightest well
+bg_light | extra background inflates F0 and shrinks dF/F0 | signal test counts (same quantity) | ionomycin peak, brightest well
+led_frac | the excitation level changes counts | signal test counts (same quantity) | brightest well
+camera_bias | an additive offset shifts counts and F0 | dark frame (same quantity), signal test counts | ionomycin peak, brightest well
+tip_seal | leaky tips deliver less volume and less compound | nothing (the encoder reads height only; the saturating ionomycin control stays in its wide range) | nothing
+tip_off_mm | the true tip height differs from the encoder value | not the encoder; only a gross failure would show in controls | nothing
+tip_mm | the head height is wrong | encoder head height (same quantity) | nothing
+added_ul | the added volume is wrong, so the final compound concentration is wrong | nothing specific (the wide ionomycin window would not catch a moderate error) | nothing
+receptor_frac | fewer functional receptors give a smaller compound response | nothing (ionomycin bypasses the receptor and vehicle has no compound) | nothing
+record_s | the recording window is too short and may miss the peak | trace length from frame times (same quantity) | nothing
+
+**Steps**
+
+s1 | WATCHED | Density and viability are read directly by the counter, and any cell loss would also show in confluence and the ionomycin peak.
+s2 | WATCHED | Temperature and CO2 faults act through cell health, which confluence, the displays and the ionomycin control would reveal.
+s3 | WATCHED | Dye activity, concentration and loading time show up in the timer, the signal test counts and the ionomycin peak.
+s4 | BLIND | Compound concentration and stability can be off with no reading on compound delivery, because the source survey reads volume only and the controls carry no compound, so the lab note is wrong.
+s5 | WATCHED | The stage display covers stage temperature, and stage offset or source shift large enough to matter would also disturb the vehicle and ionomycin wells.
+s6 | WATCHED | Baseline, background, LED and camera faults show in the signal test counts, the dark frame and the later ionomycin and vehicle readings.
+s7 | BLIND | Tip seal, tip offset and added volume can reduce the compound delivered without any reading catching it, because the encoder reads head height only and the saturating ionomycin control passes anyway, so the lab note is wrong.
+s8 | BLIND | A drop in receptor_frac weakens the compound response but not the vehicle or ionomycin wells, so no reading would show it.

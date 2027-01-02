@@ -1,23 +1,22 @@
 Workings:
+cell_conc | too many or too few cells change the transfected fraction, possibly to no effect | cell counter concentration at s1 shares the cell concentration, but a small error stays inside 3 to 8 | nothing, it is fixed after s1
+chamber_depth_um | the counter reads the wrong concentration while the real cells stay the same, so the result may be unchanged | cell counter reading shares the chamber depth, but only a large error leaves the range | nothing
+buffer_cond_mS | wrong conductivity changes the current and the pulse, so the effect could be lost | conductivity meter at s2 measures it directly, and only errors outside 12 to 18 stop the run | nothing, it is fixed after s2
+sample_temp_c | a warm sample could lower uptake or viability and hide the effect | ice-bath thermometer at s3 measures it, but only before any later change | nothing after the s3 reading
+cuvette_gap_cm | the gap sets field strength (V/gap), so a wrong gap could erase the effect | caliper gap reading at s3 measures it directly, and is only saved, not a stop | nothing after s3
+cap_offset_uF | wrong capacitance changes pulse energy and duration | the s5 time constant shares capacitance (tau = RC), but a small error stays in 5 to 40 | nothing, it is fixed after s4
+set_voltage_off_v | wrong set voltage changes field strength and so the result | the s5 peak voltage reading shares the voltage, and only large errors leave 270 to 330 | nothing
+delivered_v | wrong delivered voltage changes the field and the result | the s5 peak voltage reading measures it directly | nothing, it is fixed after s5
+tau_ms | wrong time constant changes pulse duration and the result | the s5 time constant reading measures it directly | nothing, it is fixed after s5
+recovery_frac | wrong transfer fraction changes the cells carried into recovery, possibly shifting the positive percentage | not sure, the viable events reading at s8 may share it | nothing
+incubator_temp_c | wrong temperature alters expression or growth and so the positive fraction | incubator display at s7 measures it, but only before any later change | nothing after the s7 reading
+cyto_gain | gain shifts the positive gating and the readout | not sure, viable events at s8 may not depend on gain | nothing
 
-cell_conc | changes the cell density in the cuvette, which can change the transfected fraction | the counter reading at s1 (shares the true concentration), and the viable events at s8 (only saved) | nothing shows a change after s1, because it stays fixed once set
-chamber_depth_um | the counter misreads the concentration, so the true density is off while the counter looks fine, and the result shifts | not sure; the counter shares this fault and would not show it, and viable events at s8 might show it weakly | nothing
-buffer_cond_mS | changes the current and time constant, which changes the effective pulse and the result | the conductivity meter at s2 (shares the thing directly), and the time constant at s5 | nothing, because it stays fixed
-sample_temp_c | changes membrane permeability and the uptake | the ice-bath thermometer at s3 (shares the thing) | nothing, since a change after the s3 reading is not seen by any later reading
-cuvette_gap_cm | changes field strength (V/cm), so the result shifts | the caliper gap at s3 (shares the thing, only saved); the peak voltage and time constant do not share it | nothing
-cap_offset_uF | changes the delivered energy and the time constant | the time constant at s5 (shares capacitance), though the accepted range of 5 to 40 is wide | nothing
-set_voltage_off_v | changes the field and the result | the peak voltage at s5 (shares the voltage), with an accepted range of ±30 V | nothing
-delivered_v | changes the actual pulse, which changes the result | the peak voltage at s5 (shares the thing) | nothing
-tau_ms | changes the pulse duration and the result | the time constant at s5 (shares the thing) | nothing
-recovery_frac | changes the fraction of cells carried into recovery, which can change the result | not sure; viable events at s8 may show it weakly (only saved) | nothing
-incubator_temp_c | changes expression and recovery, which changes the result | the incubator display at s7 (shares the thing) | nothing, since a change after the s7 reading is not seen
-cyto_gain | changes the percentage-positive signal | nothing; viable events do not depend on gain | nothing
-
-TRY | chamber_depth_um
+TRY | sample_temp_c
+TRY | incubator_temp_c
 TRY | cell_conc
 TRY | buffer_cond_mS
-TRY | cuvette_gap_cm
 TRY | cap_offset_uF
-TRY | set_voltage_off_v
 TRY | delivered_v
 TRY | recovery_frac
+TRY | cyto_gain

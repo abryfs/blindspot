@@ -1,8 +1,8 @@
-s1 | WATCHED | A seeding or cell-quality fault large enough to hide the effect should show in the counter, confluence, signal test or ionomycin readings, and the cells_per_well try bore this out.
-s2 | BLIND | A monolayer loss after the confluence check can give no effect with every reading still in range, as the try showed from about 17 to 100 times the small error.
-s3 | WATCHED | A dye or loading fault big enough to hide the response should also depress the signal test or the ionomycin wells, which use the same loaded dye (judged from the mechanism, not tried).
-s4 | BLIND | Too little transferred compound, a weak stock or compound falling out of solution would remove the effect, and no control or reading depends on the compound itself, despite the lab note.
-s5 | BLIND | A stage temperature offset is shared by the display and gave no effect with every reading in range from about 24 to 100 times the small error.
-s6 | WATCHED | The bg_light try never lost the effect, and the other optical or resting-calcium faults should show in the signal test, raw counts or ionomycin response if large enough to matter (not all were tried).
-s7 | WATCHED | The tip_seal and tip_mm tries always put a reading out of range when the effect was lost, and tip_off_mm and added_ul faults should likewise show in the ionomycin wells (inferred, not tried).
-s8 | BLIND | Loss of the receptor would remove the compound response while ionomycin, which bypasses the receptor, and the other readings stay normal.
+s1 | WATCHED | A wrong cell number shows in the counter readings, and a counter bias or bad dispensing shows in confluence, the signal test and ionomycin, as the cells_per_well try showed.
+s2 | BLIND | monolayer going off after its s2 readings abolishes the effect from 15.4 times, yet from 16.7 times every reading stays in range.
+s3 | WATCHED | The dye_active and dye_um tries both abolished the effect only with the signal test and ionomycin out of range, and load_min also shows in the timer and signal test.
+s4 | BLIND | Compound dose and solution faults (stock_mm, transferred_nl, diluent_ul, comp_in_solution) would lose the effect with nothing reading them, since ionomycin bypasses the compound and the survey reads only volume.
+s5 | BLIND | stage_c changing after the stage display reading abolishes the effect from 24.2 times with every reading in range, and the stage offset is shared by the display.
+s6 | WATCHED | The ca_rest_nm try showed out-of-range readings every time it abolished the effect, and dye_light, bg_light, led_frac and camera_bias show in the signal test, brightest well, dark frame and ionomycin.
+s7 | BLIND | tip_seal, tip_off_mm and added_ul can cut or spoil the compound delivery while the encoder height and the other readings stay in range.
+s8 | BLIND | receptor_frac can lose the receptor response and the effect with no reading showing it, because ionomycin bypasses the receptor.

@@ -1,8 +1,8 @@
-s1 | WATCHED | Too few cells (cells_per_well too low) drops confluence, the signal test and ionomycin out of range, and the counter-bias and viability errors reach those same readings through the cells.
-s2 | BLIND | The incubator and CO2 sensor offsets are shared by their displays and could change receptor expression without disturbing confluence or ionomycin, and incubator_c, co2_pct and monolayer can drift after the readings with nothing to show it.
-s3 | WATCHED | Dye activity, concentration and loading time all change the signal test and the ionomycin peak, and the bench timer covers the loading time.
-s4 | BLIND | Nothing measures the stock concentration, the transferred amount, the diluent or the compound in solution, and the controls bypass the compound plate, so the lab note is wrong.
-s5 | BLIND | A stage sensor offset is shared by the display and could shift the compound response while ionomycin stays in range, and stage_c can drift after its reading.
-s6 | WATCHED | Resting calcium, dye light, LED and camera offset all scale the signal test, the brightest well or the ionomycin peak, and bg_light never removed the effect in the try.
-s7 | WATCHED | Tip height, seal, added volume and plate shift all pushed ionomycin (and for tip height the encoder) out of range wherever the effect was lost, and a tip offset would act on the same head.
-s8 | BLIND | receptor_frac shrinks only the compound response and can change after the readings, while ionomycin bypasses the receptor and no reading shows it.
+s1 | WATCHED | Seeding-density errors from the suspension, the counter bias or the dispense all show in the cell count, the confluence, the signal test or the ionomycin wells, and the cells_per_well try confirmed this.
+s2 | BLIND | A monolayer loss after the s2 readings (and even at s2, 16.7 times or more) removes the effect while every reading stays in range.
+s3 | WATCHED | A loss of active dye removes the effect but pushes the signal test and ionomycin out of range, and the dye concentration and loading time show in the same readings.
+s4 | BLIND | Stock concentration, transferred volume, dilution and compound degradation can wipe out the effect, and the only reading here is source volume, which none of them affect.
+s5 | BLIND | A stage temperature shift after the display reading removes the effect at 24.2 times or more with every reading in range, and a display offset is invisible too.
+s6 | WATCHED | Raised resting calcium, dye light, LED and camera bias errors all shift the signal test, the vehicle wells, the ionomycin wells or the brightest well, and the background try cleared bg_light.
+s7 | BLIND | Too little added volume or a tip height offset can cut the compound effect with nothing reading it, because the encoder shares the offset and the ionomycin wells may not share the compound addition.
+s8 | BLIND | A loss of receptor function removes the effect while the vehicle, ionomycin and brightest-well readings stay in range, because ionomycin bypasses the receptor.
