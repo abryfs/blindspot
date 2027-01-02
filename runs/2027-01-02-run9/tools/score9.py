@@ -56,7 +56,7 @@ def one(path, group):
     m = out["markers"]
     m["nothing"], m["everything"] = outcome(k, []), outcome(k, things)
     for arm, factor in ARMS.items():
-        votes, shown, missing = {v: 0 for v in things}, {v: 0 for v in things}, 0
+        votes, shown, missing, first_alone = {v: 0 for v in things}, {v: 0 for v in things}, 0, []
         for r in range(1, REPLIES + 1):
             f = RUN / "replies" / group / f"{path.stem}-{arm}-{r}.txt"
             if not f.exists():
@@ -65,6 +65,8 @@ def one(path, group):
             missing += len(things) - len(said)
             for v in things:
                 votes[v] += bool(said.get(v))
+            if r == 1:
+                first_alone = [v for v in things if said.get(v)]
             if factor:
                 first = (RUN / "replies" / group / f"{path.stem}-{arm}-{r}.first.txt").read_text()
                 found = json.loads((RUN / "replies" / group / f"{path.stem}-{arm}-{r}.tries.json").read_text())
@@ -75,6 +77,7 @@ def one(path, group):
         out["lines_missing"][arm] = missing
         m[arm] = outcome(k, [v for v in things if votes[v] >= 2])
         m[arm + ", any one marks"] = outcome(k, [v for v in things if votes[v] >= 1])
+        m[arm + ", first reply alone"] = outcome(k, first_alone)
         if factor:
             m[arm + ", runs only"] = outcome(k, [v for v in things if shown[v] >= 2])
             limit = round(factor * len(k["steps"]))

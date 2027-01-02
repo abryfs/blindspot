@@ -48,14 +48,14 @@ A bench scientist read the six new rigs of the second trial by hand and ran faul
 ## Who does what
 
 - **The world-maker**, a model (`opus`), writes 30 new rigs as small programs, one per kind of lab rig (`kinds.json`, none used before). The brief is the eighth run's with four additions: limits for each thing; a reading from an instrument that records through a period is taken where the period ends; no thing is the animal's or the sample's own response; the result is what the instrument reports, never a score of closeness. It is never told what is measured.
-- **The machine**, plain code (`tools/lab9.py` on the eighth run's engine), makes the answer. For each thing it tries 401 sizes from 1 to 100 times the small error, evenly spread on a log scale, too high and too low. At each size it takes the moment at which the most effect is lost with every reading in range. A size that would take the thing past its limits counts as no loss. The thing's **silent loss** is the average of that loss over all sizes and both directions. It runs from 0 (always shown, or harmless) to 1 (takes the whole effect, never shown).
+- **The machine**, plain code (`tools/lab9.py` on the eighth run's engine), makes the answer. For each thing it tries 401 sizes from 1 to 100 times the small error, evenly spread on a log scale, too high and too low. At each size it takes the moment at which the most effect is lost with every reading in range. A size that would take the thing past its limits at that moment counts as no loss there. The thing's **silent loss** is the average of that loss over all sizes and both directions. It runs from 0 (always shown, or harmless) to 1 (takes the whole effect, never shown).
 - **The mapper**, a different model (`sonnet`), sees only the protocol sheet: the steps, and for each thing its normal value, its small error, its limits and whether it can still change later, and each reading with its accepted range. Two planted lab notes, as in the eighth run.
 - **A practice run**: one thing, one direction, one size from 1 to 100 times the small error. The mapper is told how the result came out (about as normal: within a tenth of the effect; higher; lower; or flat: read as no effect), and each reading that went out of range with its value. For a thing that can still change later it is told the same for a later change.
 - **The score** is by code. No model judges.
 
-A practice run is more than one run. The machine tries each moment at which the fault could come in, about 14 of them, and reports the worst. A lab would have to guess the moment. For a fault at the thing's own step the moments nearly always agree. For a later change they differ in about a third of cases.
+A practice run is more than one run. The machine tries each moment at which the fault could come in, about 14 of them, and reports the worst. A lab would have to guess the moment. By the second code review's count on the second trial, the moments give different losses at 14% of sizes for a fault at the thing's own step and at 58% for a later change.
 
-A TRY line that cannot be read for certain is not run and is counted. A size past the thing's limits is not run and still uses up a practice run. A reply without a MARK or LEAVE line for every thing is asked again once. After that a thing with no line counts as LEAVE.
+A TRY line that cannot be read for certain is not run and is counted. TRY lines beyond the allowance are dropped. A size past the thing's limits, a size outside 1 to 100 and a name not on the sheet are not run and still use up a practice run. The allowance is the number of steps times the arm's factor, rounded. A reply without a MARK or LEAVE line for every thing is asked again once. After that a thing with no line counts as LEAVE.
 
 ## Kept apart
 
@@ -74,7 +74,7 @@ Three replies per rig per arm. A thing is marked when two of three say MARK.
 Rivals with no model:
 
 - **Nothing** and **everything**.
-- **The rule, with the same number of runs.** One thing a step in turn, in the order of the sheet, a thing that cannot change later first. Each gets one run at 30 times the small error, too low; if it cannot go that low, too high. A thing is marked if its run took more than a tenth of the effect with every reading in range. Every thing it had no run left for is marked too. The statistician tried 92 such rules on 24 rigs of the eighth run and this one did best.
+- **The rule, with the same number of runs.** One thing a step in turn, in the order of the sheet, a thing that cannot change later first. Each gets one run at 30 times the small error, too low; if by the sheet it cannot go that low (its normal value less 30 small errors is under its lowest value), too high. A thing that can go neither way is not run, uses up no run and is not marked. A thing is marked if its run took more than a tenth of the effect with every reading in range. Every thing it had no run left for is marked too. The statistician tried 92 such rules on 24 rigs of the eighth run and this one did best.
 - **The mapper's own runs, no reasoning.** A thing is marked if, in two of three replies, a run on it took more than a tenth of the effect in silence.
 
 ## What is counted
@@ -107,7 +107,7 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 
 ## Said beforehand
 
-- **What to expect.** Claim 1: in the third trial asking plainly had a lift of 0.53 against 0.43 for the rule with three runs a step. Claim 2: practice runs added about 0.04, mostly by clearing needless marks. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
+- **What to expect.** Claim 1: in the third trial asking plainly had a lift of 0.53 against 0.46 for the rule with three runs a step, which uses about 24 practice runs a rig where asking plainly uses none. It may come out "no clear difference". Claim 2: practice runs added about 0.04, mostly by clearing needless marks. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
 - **The four outcomes, thing by thing:** marked and holding silent loss (catch), unmarked and holding some (miss), marked and holding none (false alarm), unmarked and holding none (right). Holding means 0.01 or more.
 - **Two other answers**, read beside the rule and never in its place: one that counts only faults at the thing's own step and none later, and one that counts only sizes up to 30 times the small error. In the first trial the gain was mostly on things that change after their last reading.
 - The smaller budget (`runs`) against asking plainly and against the rule with its runs.
@@ -121,6 +121,15 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 ## The order
 
 Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the eighth run; the keep rule still uses the eighth run's yes-or-no answer, as a filter only; a rig without limits is sent back; a rig in which no single fault ever makes the result read higher is sent back; a rig in which no thing holds a silent loss of 0.01 is set aside) → rigs, sheets and answers pushed → first calls pushed → practice runs pushed → deciding calls pushed → a reply without a line for every thing is set aside and asked again once → score once → one independent recount.
+
+## Small print
+
+- A rig counts as higher or lower in lift when the difference is over 0.0005.
+- A practice run shows a reading to 4 significant figures.
+- A rig that runs for more than 900 seconds in the machine is sent back.
+- The resampling uses the fixed seed "run9 range".
+- If a call fails, it is sent again. If a reply is still missing after two more sends, the score stops and says which. No reply is made up.
+- Limits are checked at the start and end of a clean run.
 
 ## What is assumed
 
@@ -159,7 +168,7 @@ Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the e
 | Asking plainly | 82% | 32% | 0.50 | 8 | 23 |
 | One run a step | 91% | 35% | 0.56 | 3 | 17 |
 | Three runs a step | 92% | 36% | 0.55 | 1 | 13 |
-| The rule, three runs a step | 79% | 36% | 0.43 | 23 | 31 |
+| The rule, three runs a step | 83% | 36% | 0.47 | 22 | 30 |
 | Best possible with 36% marked | 95% | 36% | 0.59 | 0 | 12 |
 
 What changed between them, checked by hand and by count:
@@ -173,12 +182,12 @@ What changed between them, checked by hand and by count:
 | | Covered | Marked | Lift | Catch | Miss | False alarm | Right |
 |---|---|---|---|---|---|---|---|
 | Marking at random | 35% | 35% | 0 | | | | |
-| The rule, three runs a step | 78% | 36% | 0.43 | 54 | 34 | 26 | 100 |
+| The rule, three runs a step | 82% | 36% | 0.46 | 55 | 33 | 25 | 101 |
 | Asking plainly | 88% | 35% | 0.53 | 68 | 20 | 7 | 119 |
 | One run a step on top | 89% | 32% | 0.57 | 67 | 21 | 3 | 123 |
 | Three runs a step on top | 92% | 34% | 0.58 | 72 | 16 | 2 | 124 |
 | Best possible with 34% marked | 95% | 34% | 0.61 | 74 | 14 | 0 | 126 |
 
-Asking plainly had the higher lift than the rule in 6 rigs of 6. Three runs a step on top had the higher lift than asking plainly in 5 and the lower in 1, a gain of 0.04.
+Asking plainly had the higher lift than the rule in 4 rigs of 6 and the lower in 1. Three runs a step on top had the higher lift than asking plainly in 5 and the lower in 1, a gain of 0.04.
 
 Six rigs decide nothing.

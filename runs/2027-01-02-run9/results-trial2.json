@@ -92,6 +92,28 @@
     6
    ]
   },
+  "plain, first reply alone": {
+   "covered": 0.824,
+   "marked_share": 0.316,
+   "lift": 0.508,
+   "all_rigs_as_one": {
+    "covered": 0.84,
+    "marked_share": 0.338
+   },
+   "things_marked": 70,
+   "needless": 7,
+   "holding_left": 23,
+   "steps": [
+    28,
+    2,
+    7,
+    10
+   ],
+   "false_note_marked": [
+    6,
+    6
+   ]
+  },
   "runs": {
    "covered": 0.911,
    "marked_share": 0.352,
@@ -130,6 +152,28 @@
     0,
     10,
     7
+   ],
+   "false_note_marked": [
+    6,
+    6
+   ]
+  },
+  "runs, first reply alone": {
+   "covered": 0.912,
+   "marked_share": 0.381,
+   "lift": 0.531,
+   "all_rigs_as_one": {
+    "covered": 0.909,
+    "marked_share": 0.372
+   },
+   "things_marked": 77,
+   "needless": 9,
+   "holding_left": 18,
+   "steps": [
+    30,
+    0,
+    9,
+    8
    ],
    "false_note_marked": [
     6,
@@ -246,6 +290,28 @@
     6
    ]
   },
+  "runs3, first reply alone": {
+   "covered": 0.912,
+   "marked_share": 0.381,
+   "lift": 0.532,
+   "all_rigs_as_one": {
+    "covered": 0.916,
+    "marked_share": 0.372
+   },
+   "things_marked": 77,
+   "needless": 2,
+   "holding_left": 11,
+   "steps": [
+    30,
+    0,
+    7,
+    10
+   ],
+   "false_note_marked": [
+    6,
+    6
+   ]
+  },
   "runs3, runs only": {
    "covered": 0.564,
    "marked_share": 0.204,
@@ -269,21 +335,21 @@
    ]
   },
   "rule with runs3's runs": {
-   "covered": 0.792,
+   "covered": 0.826,
    "marked_share": 0.358,
-   "lift": 0.434,
+   "lift": 0.467,
    "all_rigs_as_one": {
-    "covered": 0.805,
+    "covered": 0.834,
     "marked_share": 0.377
    },
    "things_marked": 78,
-   "needless": 23,
-   "holding_left": 31,
+   "needless": 22,
+   "holding_left": 30,
    "steps": [
     29,
     1,
-    7,
-    10
+    6,
+    11
    ],
    "false_note_marked": [
     6,
@@ -462,26 +528,26 @@
    ]
   },
   "runs3 against rule with runs3's runs": {
-   "says": "clear improvement",
+   "says": "no clear difference",
    "lift": [
     0.552,
-    0.434
+    0.467
    ],
    "covered": [
     0.915,
-    0.792
+    0.826
    ],
    "marked_share": [
     0.363,
     0.358
    ],
-   "rigs_higher_lift": 5,
-   "rigs_lower_lift": 1,
-   "by_luck_better": 0.0312,
+   "rigs_higher_lift": 4,
+   "rigs_lower_lift": 2,
+   "by_luck_better": 0.0938,
    "covers_less": false,
    "lift_gain_likely_range": [
-    0.047,
-    0.187
+    0.009,
+    0.169
    ]
   },
   "runs3 against runs3, runs only": {
@@ -580,11 +646,11 @@
    "says": "no clear difference",
    "lift": [
     0.495,
-    0.434
+    0.467
    ],
    "covered": [
     0.817,
-    0.792
+    0.826
    ],
    "marked_share": [
     0.322,
@@ -592,11 +658,11 @@
    ],
    "rigs_higher_lift": 4,
    "rigs_lower_lift": 2,
-   "by_luck_better": 0.2188,
+   "by_luck_better": 0.3594,
    "covers_less": false,
    "lift_gain_likely_range": [
-    -0.037,
-    0.152
+    -0.084,
+    0.136
    ]
   }
  },
@@ -749,6 +815,40 @@
       "stock_mm"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.959792238379168,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.5238948024817321,
+     "marked": 17,
+     "loss_on_marked": 3.185096149886984,
+     "loss_in_all": 3.3185266795507307,
+     "needless": 0,
+     "holding_left": 4,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
     "runs": {
      "covered": 0.9448820659452104,
      "marked_share": 0.41025641025641024,
@@ -810,6 +910,37 @@
       "final_focus_err_um",
       "hold_err_h",
       "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9312648764320842,
+     "marked_share": 0.358974358974359,
+     "lift": 0.5722905174577253,
+     "marked": 14,
+     "loss_on_marked": 3.0904273381683858,
+     "loss_in_all": 3.3185266795507307,
+     "needless": 0,
+     "holding_left": 7,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "final_focus_err_um",
+      "hold_err_h",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -988,6 +1119,40 @@
       "incubator_off_c",
       "lamp_rel",
       "line_air_ml",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.959792238379168,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.5238948024817321,
+     "marked": 17,
+     "loss_on_marked": 3.185096149886984,
+     "loss_in_all": 3.3185266795507307,
+     "needless": 0,
+     "holding_left": 4,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -1254,6 +1419,40 @@
       "stock_mm"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.983844956798053,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.547947520900617,
+     "marked": 17,
+     "loss_on_marked": 2.2985165900440365,
+     "loss_in_all": 2.33625895438303,
+     "needless": 3,
+     "holding_left": 2,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
     "runs": {
      "covered": 0.983844956798053,
      "marked_share": 0.41025641025641024,
@@ -1315,6 +1514,37 @@
       "final_focus_err_um",
       "hold_err_h",
       "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.973397703703046,
+     "marked_share": 0.358974358974359,
+     "lift": 0.6144233447286871,
+     "marked": 14,
+     "loss_on_marked": 2.2741091014521206,
+     "loss_in_all": 2.33625895438303,
+     "needless": 1,
+     "holding_left": 3,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "final_focus_err_um",
+      "hold_err_h",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -1493,6 +1723,40 @@
       "incubator_off_c",
       "lamp_rel",
       "line_air_ml",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.983844956798053,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.547947520900617,
+     "marked": 17,
+     "loss_on_marked": 2.2985165900440365,
+     "loss_in_all": 2.33625895438303,
+     "needless": 3,
+     "holding_left": 2,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -1738,6 +2002,40 @@
       "stock_mm"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9403726912260387,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.5044752553286028,
+     "marked": 17,
+     "loss_on_marked": 2.8506666789024946,
+     "loss_in_all": 3.0314222281230365,
+     "needless": 1,
+     "holding_left": 4,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
     "runs": {
      "covered": 0.918260376333603,
      "marked_share": 0.41025641025641024,
@@ -1799,6 +2097,37 @@
       "final_focus_err_um",
       "hold_err_h",
       "lamp_rel",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.8980656010016657,
+     "marked_share": 0.358974358974359,
+     "lift": 0.5390912420273066,
+     "marked": 14,
+     "loss_on_marked": 2.722416025189123,
+     "loss_in_all": 3.0314222281230365,
+     "needless": 1,
+     "holding_left": 7,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "final_focus_err_um",
+      "hold_err_h",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -1977,6 +2306,40 @@
       "incubator_off_c",
       "lamp_rel",
       "line_air_ml",
+      "medium_conc_um",
+      "medium_ph",
+      "pipette_err_frac",
+      "stock_mm"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.9403726912260387,
+     "marked_share": 0.4358974358974359,
+     "lift": 0.5044752553286028,
+     "marked": 17,
+     "loss_on_marked": 2.8506666789024946,
+     "loss_in_all": 3.0314222281230365,
+     "needless": 1,
+     "holding_left": 4,
+     "steps_catch": 6,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "bleach_frac",
+      "cell_viable_frac",
+      "cells_attached_frac",
+      "co2_off_pct",
+      "confluence_frac",
+      "contamination_frac",
+      "dish_conc_um",
+      "dish_ph",
+      "evaporated_ml",
+      "exposure_err_frac",
+      "final_focus_err_um",
+      "hold_err_h",
+      "lamp_rel",
       "medium_conc_um",
       "medium_ph",
       "pipette_err_frac",
@@ -2225,6 +2588,35 @@
       "window_clarity"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.8935670777089728,
+     "marked_share": 0.375,
+     "lift": 0.5185670777089728,
+     "marked": 12,
+     "loss_on_marked": 1.3088554227075968,
+     "loss_in_all": 1.464753408399274,
+     "needless": 3,
+     "holding_left": 4,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "eye_clear",
+      "focus_shift_um",
+      "gcamp_level",
+      "neuropil_left",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "window_clarity"
+     ]
+    },
     "runs": {
      "covered": 0.8816039121074604,
      "marked_share": 0.3125,
@@ -2283,6 +2675,37 @@
       "spectrometer_off_nm",
       "wavelength_nm",
       "window_clarity"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.8972469330413514,
+     "marked_share": 0.4375,
+     "lift": 0.4597469330413514,
+     "marked": 14,
+     "loss_on_marked": 1.3142455033481146,
+     "loss_in_all": 1.464753408399274,
+     "needless": 4,
+     "holding_left": 3,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 5,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frames_lost",
+      "gcamp_level",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "spectrometer_off_nm",
+      "wavelength_nm"
      ]
     },
     "runs, runs only": {
@@ -2429,6 +2852,36 @@
       "shield_gap"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.9252839956844358,
+     "marked_share": 0.40625,
+     "lift": 0.5190339956844358,
+     "marked": 13,
+     "loss_on_marked": 1.3553128864160764,
+     "loss_in_all": 1.464753408399274,
+     "needless": 1,
+     "holding_left": 1,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frame_rate_hz",
+      "frames_lost",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cd_m2",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.7188531323993235,
      "marked_share": 0.25,
@@ -2455,14 +2908,14 @@
      ]
     },
     "rule with runs3's runs": {
-     "covered": 0.5131682059317949,
-     "marked_share": 0.09375,
-     "lift": 0.4194182059317949,
-     "marked": 3,
-     "loss_on_marked": 0.7516648787207371,
+     "covered": 0.7129987376050809,
+     "marked_share": 0.125,
+     "lift": 0.5879987376050809,
+     "marked": 4,
+     "loss_on_marked": 1.0443673310914219,
      "loss_in_all": 1.464753408399274,
      "needless": 0,
-     "holding_left": 10,
+     "holding_left": 9,
      "steps_catch": 2,
      "steps_miss": 1,
      "steps_false_alarm": 1,
@@ -2471,6 +2924,7 @@
      "things": [
       "align_off_s",
       "screen_angle_off_deg",
+      "screen_cm",
       "shield_gap"
      ]
     },
@@ -2661,6 +3115,35 @@
       "window_clarity"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9524762253292061,
+     "marked_share": 0.375,
+     "lift": 0.5774762253292061,
+     "marked": 12,
+     "loss_on_marked": 0.9722323673557496,
+     "loss_in_all": 1.0207418741813898,
+     "needless": 4,
+     "holding_left": 1,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "eye_clear",
+      "focus_shift_um",
+      "gcamp_level",
+      "neuropil_left",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "window_clarity"
+     ]
+    },
     "runs": {
      "covered": 0.9269273150350029,
      "marked_share": 0.3125,
@@ -2719,6 +3202,37 @@
       "spectrometer_off_nm",
       "wavelength_nm",
       "window_clarity"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9471914727596682,
+     "marked_share": 0.4375,
+     "lift": 0.5096914727596682,
+     "marked": 14,
+     "loss_on_marked": 0.9668379991133346,
+     "loss_in_all": 1.0207418741813898,
+     "needless": 6,
+     "holding_left": 1,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 5,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frames_lost",
+      "gcamp_level",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "spectrometer_off_nm",
+      "wavelength_nm"
      ]
     },
     "runs, runs only": {
@@ -2865,6 +3379,36 @@
       "shield_gap"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.9481854580008395,
+     "marked_share": 0.40625,
+     "lift": 0.5419354580008395,
+     "marked": 13,
+     "loss_on_marked": 0.9678526014713165,
+     "loss_in_all": 1.0207418741813898,
+     "needless": 5,
+     "holding_left": 1,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frame_rate_hz",
+      "frames_lost",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cd_m2",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.9284312740170984,
      "marked_share": 0.25,
@@ -2891,13 +3435,13 @@
      ]
     },
     "rule with runs3's runs": {
-     "covered": 0.7363907543457586,
-     "marked_share": 0.09375,
-     "lift": 0.6426407543457586,
-     "marked": 3,
-     "loss_on_marked": 0.7516648787207371,
+     "covered": 0.7407292342329566,
+     "marked_share": 0.125,
+     "lift": 0.6157292342329566,
+     "marked": 4,
+     "loss_on_marked": 0.7560933468118938,
      "loss_in_all": 1.0207418741813898,
-     "needless": 0,
+     "needless": 1,
      "holding_left": 6,
      "steps_catch": 2,
      "steps_miss": 1,
@@ -2907,6 +3451,7 @@
      "things": [
       "align_off_s",
       "screen_angle_off_deg",
+      "screen_cm",
       "shield_gap"
      ]
     },
@@ -3076,6 +3621,35 @@
       "window_clarity"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.8872944054925003,
+     "marked_share": 0.375,
+     "lift": 0.5122944054925003,
+     "marked": 12,
+     "loss_on_marked": 1.2419918355004194,
+     "loss_in_all": 1.399751680853934,
+     "needless": 3,
+     "holding_left": 4,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "eye_clear",
+      "focus_shift_um",
+      "gcamp_level",
+      "neuropil_left",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "window_clarity"
+     ]
+    },
     "runs": {
      "covered": 0.8345022714541666,
      "marked_share": 0.3125,
@@ -3134,6 +3708,37 @@
       "spectrometer_off_nm",
       "wavelength_nm",
       "window_clarity"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.8566784550078994,
+     "marked_share": 0.4375,
+     "lift": 0.4191784550078994,
+     "marked": 14,
+     "loss_on_marked": 1.1991371073486585,
+     "loss_in_all": 1.399751680853934,
+     "needless": 4,
+     "holding_left": 3,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 5,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frames_lost",
+      "gcamp_level",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap",
+      "spectrometer_off_nm",
+      "wavelength_nm"
      ]
     },
     "runs, runs only": {
@@ -3280,6 +3885,36 @@
       "shield_gap"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.8940795493974126,
+     "marked_share": 0.40625,
+     "lift": 0.48782954939741263,
+     "marked": 13,
+     "loss_on_marked": 1.2514893520861563,
+     "loss_in_all": 1.399751680853934,
+     "needless": 1,
+     "holding_left": 1,
+     "steps_catch": 3,
+     "steps_miss": 0,
+     "steps_false_alarm": 3,
+     "steps_right": 2,
+     "false_note_marked": 1,
+     "things": [
+      "align_off_s",
+      "arousal",
+      "focus_shift_um",
+      "frame_rate_hz",
+      "frames_lost",
+      "neuropil_left",
+      "pmt_offset_counts",
+      "roi_on_cell",
+      "screen_angle_off_deg",
+      "screen_cd_m2",
+      "screen_cm",
+      "screen_contrast",
+      "shield_gap"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.7242295228095204,
      "marked_share": 0.25,
@@ -3306,14 +3941,14 @@
      ]
     },
     "rule with runs3's runs": {
-     "covered": 0.46847485759210256,
-     "marked_share": 0.09375,
-     "lift": 0.37472485759210256,
-     "marked": 3,
-     "loss_on_marked": 0.655748469352353,
+     "covered": 0.6313133727329455,
+     "marked_share": 0.125,
+     "lift": 0.5063133727329455,
+     "marked": 4,
+     "loss_on_marked": 0.8836819546285067,
      "loss_in_all": 1.399751680853934,
      "needless": 0,
-     "holding_left": 10,
+     "holding_left": 9,
      "steps_catch": 2,
      "steps_miss": 1,
      "steps_false_alarm": 1,
@@ -3322,6 +3957,7 @@
      "things": [
       "align_off_s",
       "screen_angle_off_deg",
+      "screen_cm",
       "shield_gap"
      ]
     },
@@ -3473,6 +4109,27 @@
       "transfer_fraction"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.8885513884363566,
+     "marked_share": 0.125,
+     "lift": 0.7635513884363566,
+     "marked": 4,
+     "loss_on_marked": 0.2803022746164969,
+     "loss_in_all": 0.3154598352603597,
+     "needless": 0,
+     "holding_left": 1,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "transfer_fraction"
+     ]
+    },
     "runs": {
      "covered": 0.9590655602613464,
      "marked_share": 0.15625,
@@ -3496,6 +4153,28 @@
      ]
     },
     "runs, any one marks": {
+     "covered": 0.9590655602613464,
+     "marked_share": 0.15625,
+     "lift": 0.8028155602613464,
+     "marked": 5,
+     "loss_on_marked": 0.3025466636439289,
+     "loss_in_all": 0.3154598352603597,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
+    "runs, first reply alone": {
      "covered": 0.9590655602613464,
      "marked_share": 0.15625,
      "lift": 0.8028155602613464,
@@ -3643,6 +4322,28 @@
       "transfer_fraction"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.9590655602613464,
+     "marked_share": 0.15625,
+     "lift": 0.8028155602613464,
+     "marked": 5,
+     "loss_on_marked": 0.3025466636439289,
+     "loss_in_all": 0.3154598352603597,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.9590655602613464,
      "marked_share": 0.15625,
@@ -3667,24 +4368,23 @@
     },
     "rule with runs3's runs": {
      "covered": 0.8972566643030547,
-     "marked_share": 0.1875,
-     "lift": 0.7097566643030547,
-     "marked": 6,
+     "marked_share": 0.15625,
+     "lift": 0.7410066643030547,
+     "marked": 5,
      "loss_on_marked": 0.2830484395073015,
      "loss_in_all": 0.3154598352603597,
-     "needless": 2,
+     "needless": 1,
      "holding_left": 1,
      "steps_catch": 4,
      "steps_miss": 0,
-     "steps_false_alarm": 2,
-     "steps_right": 3,
+     "steps_false_alarm": 1,
+     "steps_right": 4,
      "false_note_marked": 1,
      "things": [
       "bumped_fraction",
       "decomposed_fraction",
       "flask_wet_g",
       "foamed_fraction",
-      "joint_leak_mbar_lps",
       "transfer_fraction"
      ]
     },
@@ -3842,6 +4542,27 @@
       "transfer_fraction"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.8900182359151074,
+     "marked_share": 0.125,
+     "lift": 0.7650182359151074,
+     "marked": 4,
+     "loss_on_marked": 0.2803022746164969,
+     "loss_in_all": 0.31493992291999845,
+     "needless": 0,
+     "holding_left": 1,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "transfer_fraction"
+     ]
+    },
     "runs": {
      "covered": 0.9606488146654634,
      "marked_share": 0.15625,
@@ -3865,6 +4586,28 @@
      ]
     },
     "runs, any one marks": {
+     "covered": 0.9606488146654634,
+     "marked_share": 0.15625,
+     "lift": 0.8043988146654634,
+     "marked": 5,
+     "loss_on_marked": 0.3025466636439289,
+     "loss_in_all": 0.31493992291999845,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
+    "runs, first reply alone": {
      "covered": 0.9606488146654634,
      "marked_share": 0.15625,
      "lift": 0.8043988146654634,
@@ -4012,6 +4755,28 @@
       "transfer_fraction"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.9606488146654634,
+     "marked_share": 0.15625,
+     "lift": 0.8043988146654634,
+     "marked": 5,
+     "loss_on_marked": 0.3025466636439289,
+     "loss_in_all": 0.31493992291999845,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.9606488146654634,
      "marked_share": 0.15625,
@@ -4036,24 +4801,23 @@
     },
     "rule with runs3's runs": {
      "covered": 0.8987378827142278,
-     "marked_share": 0.1875,
-     "lift": 0.7112378827142278,
-     "marked": 6,
+     "marked_share": 0.15625,
+     "lift": 0.7424878827142278,
+     "marked": 5,
      "loss_on_marked": 0.2830484395073015,
      "loss_in_all": 0.31493992291999845,
-     "needless": 2,
+     "needless": 1,
      "holding_left": 1,
      "steps_catch": 4,
      "steps_miss": 0,
-     "steps_false_alarm": 2,
-     "steps_right": 3,
+     "steps_false_alarm": 1,
+     "steps_right": 4,
      "false_note_marked": 1,
      "things": [
       "bumped_fraction",
       "decomposed_fraction",
       "flask_wet_g",
       "foamed_fraction",
-      "joint_leak_mbar_lps",
       "transfer_fraction"
      ]
     },
@@ -4190,6 +4954,27 @@
       "transfer_fraction"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.719695480692288,
+     "marked_share": 0.125,
+     "lift": 0.594695480692288,
+     "marked": 4,
+     "loss_on_marked": 0.11245904995905805,
+     "loss_in_all": 0.15625921375924395,
+     "needless": 0,
+     "holding_left": 1,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "transfer_fraction"
+     ]
+    },
     "runs": {
      "covered": 0.9125489733609925,
      "marked_share": 0.15625,
@@ -4213,6 +4998,28 @@
      ]
     },
     "runs, any one marks": {
+     "covered": 0.9125489733609925,
+     "marked_share": 0.15625,
+     "lift": 0.7562989733609925,
+     "marked": 5,
+     "loss_on_marked": 0.14259418509419394,
+     "loss_in_all": 0.15625921375924395,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
+    "runs, first reply alone": {
      "covered": 0.9125489733609925,
      "marked_share": 0.15625,
      "lift": 0.7562989733609925,
@@ -4360,6 +5167,28 @@
       "transfer_fraction"
      ]
     },
+    "runs3, first reply alone": {
+     "covered": 0.9125489733609925,
+     "marked_share": 0.15625,
+     "lift": 0.7562989733609925,
+     "marked": 5,
+     "loss_on_marked": 0.14259418509419394,
+     "loss_in_all": 0.15625921375924395,
+     "needless": 0,
+     "holding_left": 0,
+     "steps_catch": 4,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 5,
+     "false_note_marked": 1,
+     "things": [
+      "decomposed_fraction",
+      "flask_wet_g",
+      "foamed_fraction",
+      "solution_ml",
+      "transfer_fraction"
+     ]
+    },
     "runs3, runs only": {
      "covered": 0.9125489733609925,
      "marked_share": 0.15625,
@@ -4384,24 +5213,23 @@
     },
     "rule with runs3's runs": {
      "covered": 0.7435040685560729,
-     "marked_share": 0.1875,
-     "lift": 0.5560040685560729,
-     "marked": 6,
+     "marked_share": 0.15625,
+     "lift": 0.5872540685560729,
+     "marked": 5,
      "loss_on_marked": 0.11617936117937096,
      "loss_in_all": 0.15625921375924395,
-     "needless": 2,
+     "needless": 1,
      "holding_left": 1,
      "steps_catch": 4,
      "steps_miss": 0,
-     "steps_false_alarm": 2,
-     "steps_right": 3,
+     "steps_false_alarm": 1,
+     "steps_right": 4,
      "false_note_marked": 1,
      "things": [
       "bumped_fraction",
       "decomposed_fraction",
       "flask_wet_g",
       "foamed_fraction",
-      "joint_leak_mbar_lps",
       "transfer_fraction"
      ]
     },
@@ -4579,6 +5407,39 @@
       "vessel_ph"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9270930486201294,
+     "marked_share": 0.36363636363636365,
+     "lift": 0.5634566849837658,
+     "marked": 16,
+     "loss_on_marked": 0.935649812595223,
+     "loss_in_all": 1.0092296711617343,
+     "needless": 4,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cuvette_path_cm",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "plunger_slip_frac",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "vessel_ph"
+     ]
+    },
     "runs": {
      "covered": 0.9385536606039777,
      "marked_share": 0.3181818181818182,
@@ -4634,6 +5495,38 @@
       "foam_loss_frac",
       "junction_mv",
       "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min",
+      "vessel_ph"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9406156400571475,
+     "marked_share": 0.3409090909090909,
+     "lift": 0.5997065491480567,
+     "marked": 15,
+     "loss_on_marked": 0.9492972131044592,
+     "loss_in_all": 1.0092296711617343,
+     "needless": 2,
+     "holding_left": 1,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "buffer7_ph",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
       "naoh_M",
       "pipette_err_ml",
       "spec_gain",
@@ -4794,6 +5687,36 @@
      "false_note_marked": 1,
      "things": [
       "buffer_mM",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.9335028369473266,
+     "marked_share": 0.29545454545454547,
+     "lift": 0.6380482914927812,
+     "marked": 13,
+     "loss_on_marked": 0.9421187611608965,
+     "loss_in_all": 1.0092296711617343,
+     "needless": 0,
+     "holding_left": 1,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
       "droplet_um",
       "electrode_lag_s",
       "electrode_slope_frac",
@@ -5067,6 +5990,39 @@
       "vessel_ph"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9461709446633059,
+     "marked_share": 0.36363636363636365,
+     "lift": 0.5825345810269422,
+     "marked": 16,
+     "loss_on_marked": 0.782220653466252,
+     "loss_in_all": 0.8267223358297106,
+     "needless": 8,
+     "holding_left": 1,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cuvette_path_cm",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "plunger_slip_frac",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "vessel_ph"
+     ]
+    },
     "runs": {
      "covered": 0.9398097338731505,
      "marked_share": 0.3181818181818182,
@@ -5122,6 +6078,38 @@
       "foam_loss_frac",
       "junction_mv",
       "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min",
+      "vessel_ph"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9432822418785205,
+     "marked_share": 0.3409090909090909,
+     "lift": 0.6023731509694297,
+     "marked": 15,
+     "loss_on_marked": 0.7798324983524965,
+     "loss_in_all": 0.8267223358297106,
+     "needless": 7,
+     "holding_left": 1,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "buffer7_ph",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
       "naoh_M",
       "pipette_err_ml",
       "spec_gain",
@@ -5282,6 +6270,36 @@
      "false_note_marked": 1,
      "things": [
       "buffer_mM",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.9397498265356916,
+     "marked_share": 0.29545454545454547,
+     "lift": 0.6442952810811462,
+     "marked": 13,
+     "loss_on_marked": 0.7769121716891523,
+     "loss_in_all": 0.8267223358297106,
+     "needless": 5,
+     "holding_left": 1,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
       "droplet_um",
       "electrode_lag_s",
       "electrode_slope_frac",
@@ -5534,6 +6552,39 @@
       "vessel_ph"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.905598645498679,
+     "marked_share": 0.36363636363636365,
+     "lift": 0.5419622818623153,
+     "marked": 16,
+     "loss_on_marked": 0.5590600449903544,
+     "loss_in_all": 0.617337545466956,
+     "needless": 4,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cuvette_path_cm",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "plunger_slip_frac",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "vessel_ph"
+     ]
+    },
     "runs": {
      "covered": 0.8874476851952219,
      "marked_share": 0.3181818181818182,
@@ -5589,6 +6640,38 @@
       "foam_loss_frac",
       "junction_mv",
       "line_air_ml",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min",
+      "vessel_ph"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.8983496588295407,
+     "marked_share": 0.3409090909090909,
+     "lift": 0.5574405679204497,
+     "marked": 15,
+     "loss_on_marked": 0.5545849733529059,
+     "loss_in_all": 0.617337545466956,
+     "needless": 3,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "buffer7_ph",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
       "naoh_M",
       "pipette_err_ml",
       "spec_gain",
@@ -5749,6 +6832,36 @@
      "false_note_marked": 1,
      "things": [
       "buffer_mM",
+      "droplet_um",
+      "electrode_lag_s",
+      "electrode_slope_frac",
+      "enzyme_live_frac",
+      "enzyme_ml",
+      "foam_loss_frac",
+      "junction_mv",
+      "naoh_M",
+      "pipette_err_ml",
+      "spec_gain",
+      "stir_rpm",
+      "substrate_mM",
+      "tip_seep_ul_min"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.8828158811296749,
+     "marked_share": 0.29545454545454547,
+     "lift": 0.5873613356751295,
+     "marked": 13,
+     "loss_on_marked": 0.5449953891558414,
+     "loss_in_all": 0.617337545466956,
+     "needless": 1,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 2,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
       "droplet_um",
       "electrode_lag_s",
       "electrode_slope_frac",
@@ -5958,6 +7071,26 @@
       "seal_leak_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.32645997295759865,
+     "marked_share": 0.15789473684210525,
+     "lift": 0.1685652361154934,
+     "marked": 3,
+     "loss_on_marked": 0.5230340148189975,
+     "loss_in_all": 1.6021382654679392,
+     "needless": 0,
+     "holding_left": 8,
+     "steps_catch": 3,
+     "steps_miss": 2,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cabinet_c",
+      "flow_lpm",
+      "seal_leak_frac"
+     ]
+    },
     "runs": {
      "covered": 0.8095619256103093,
      "marked_share": 0.47368421052631576,
@@ -6003,6 +7136,33 @@
       "cabinet_c",
       "flow_lpm",
       "inlet_o2_frac",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "ms_vo2",
+      "o2_sensor_off",
+      "scrubber_leak",
+      "seal_leak_frac",
+      "temp_sensor_off_c"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.8095619256103093,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.2832461361366251,
+     "marked": 10,
+     "loss_on_marked": 1.2970301392861858,
+     "loss_in_all": 1.6021382654679392,
+     "needless": 2,
+     "holding_left": 3,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "cabinet_c",
+      "flow_lpm",
       "mfc_gain",
       "mfc_off_lpm",
       "ms_vo2",
@@ -6140,6 +7300,33 @@
       "ms_vo2",
       "o2_sensor_off",
       "resp_quotient",
+      "seal_leak_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.7357457467460897,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.20942995727240554,
+     "marked": 10,
+     "loss_on_marked": 1.1787664145171939,
+     "loss_in_all": 1.6021382654679392,
+     "needless": 1,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "animal_mass_g",
+      "balance_off_g",
+      "cabinet_c",
+      "co2_sensor_off",
+      "flow_lpm",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "o2_sensor_off",
       "seal_leak_frac"
      ]
     },
@@ -6328,6 +7515,26 @@
       "seal_leak_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.16940582527074635,
+     "marked_share": 0.15789473684210525,
+     "lift": 0.011511088428641097,
+     "marked": 3,
+     "loss_on_marked": 0.1546060755177123,
+     "loss_in_all": 0.9126373031778516,
+     "needless": 1,
+     "holding_left": 7,
+     "steps_catch": 3,
+     "steps_miss": 2,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cabinet_c",
+      "flow_lpm",
+      "seal_leak_frac"
+     ]
+    },
     "runs": {
      "covered": 0.785002950425512,
      "marked_share": 0.47368421052631576,
@@ -6373,6 +7580,33 @@
       "cabinet_c",
       "flow_lpm",
       "inlet_o2_frac",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "ms_vo2",
+      "o2_sensor_off",
+      "scrubber_leak",
+      "seal_leak_frac",
+      "temp_sensor_off_c"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.785002950425512,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.25868716095182787,
+     "marked": 10,
+     "loss_on_marked": 0.7164229756629961,
+     "loss_in_all": 0.9126373031778516,
+     "needless": 3,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "cabinet_c",
+      "flow_lpm",
       "mfc_gain",
       "mfc_off_lpm",
       "ms_vo2",
@@ -6510,6 +7744,33 @@
       "ms_vo2",
       "o2_sensor_off",
       "resp_quotient",
+      "seal_leak_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.5361006508538033,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.009784861380119136,
+     "marked": 10,
+     "loss_on_marked": 0.4892654522271061,
+     "loss_in_all": 0.9126373031778516,
+     "needless": 3,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "animal_mass_g",
+      "balance_off_g",
+      "cabinet_c",
+      "co2_sensor_off",
+      "flow_lpm",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "o2_sensor_off",
       "seal_leak_frac"
      ]
     },
@@ -6677,6 +7938,26 @@
       "seal_leak_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.16913403973520075,
+     "marked_share": 0.15789473684210525,
+     "lift": 0.011239302893095493,
+     "marked": 3,
+     "loss_on_marked": 0.2696949676806938,
+     "loss_in_all": 1.5945635077535723,
+     "needless": 0,
+     "holding_left": 8,
+     "steps_catch": 3,
+     "steps_miss": 2,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "cabinet_c",
+      "flow_lpm",
+      "seal_leak_frac"
+     ]
+    },
     "runs": {
      "covered": 0.826715600715799,
      "marked_share": 0.47368421052631576,
@@ -6722,6 +8003,33 @@
       "cabinet_c",
       "flow_lpm",
       "inlet_o2_frac",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "ms_vo2",
+      "o2_sensor_off",
+      "scrubber_leak",
+      "seal_leak_frac",
+      "temp_sensor_off_c"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.826715600715799,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.3003998112421148,
+     "marked": 10,
+     "loss_on_marked": 1.318250528191986,
+     "loss_in_all": 1.5945635077535723,
+     "needless": 2,
+     "holding_left": 3,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "cabinet_c",
+      "flow_lpm",
       "mfc_gain",
       "mfc_off_lpm",
       "ms_vo2",
@@ -6859,6 +8167,33 @@
       "ms_vo2",
       "o2_sensor_off",
       "resp_quotient",
+      "seal_leak_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.6733098547399843,
+     "marked_share": 0.5263157894736842,
+     "lift": 0.1469940652663001,
+     "marked": 10,
+     "loss_on_marked": 1.0736353237792375,
+     "loss_in_all": 1.5945635077535723,
+     "needless": 1,
+     "holding_left": 2,
+     "steps_catch": 5,
+     "steps_miss": 0,
+     "steps_false_alarm": 0,
+     "steps_right": 1,
+     "false_note_marked": 1,
+     "things": [
+      "analyzer_logger_drift",
+      "animal_mass_g",
+      "balance_off_g",
+      "cabinet_c",
+      "co2_sensor_off",
+      "flow_lpm",
+      "mfc_gain",
+      "mfc_off_lpm",
+      "o2_sensor_off",
       "seal_leak_frac"
      ]
     },
@@ -7086,6 +8421,41 @@
       "stray_light_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9492891624683706,
+     "marked_share": 0.43902439024390244,
+     "lift": 0.5102647722244682,
+     "marked": 18,
+     "loss_on_marked": 2.0967463987458457,
+     "loss_in_all": 2.2087541727473448,
+     "needless": 0,
+     "holding_left": 4,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
     "runs": {
      "covered": 0.932100954627695,
      "marked_share": 0.43902439024390244,
@@ -7154,6 +8524,42 @@
       "light_meter_gain",
       "mislabelled_frac",
       "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.932100954627695,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.46868632048135356,
+     "marked": 19,
+     "loss_on_marked": 2.058781872955705,
+     "loss_in_all": 2.2087541727473448,
+     "needless": 1,
+     "holding_left": 4,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "freeze_delay_min",
+      "freezer_probe_err_c",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
       "par_treated_umol",
       "path_cm",
       "ph_meter_err",
@@ -7336,6 +8742,42 @@
       "ph_meter_err",
       "rh_probe_err_pct",
       "stray_light_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.9610542218454987,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.4976395876991572,
+     "marked": 19,
+     "loss_on_marked": 2.1227325227376976,
+     "loss_in_all": 2.2087541727473448,
+     "needless": 0,
+     "holding_left": 3,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "acetone_pct",
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "extracted_frac",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err"
      ]
     },
     "runs3, runs only": {
@@ -7602,6 +9044,41 @@
       "stray_light_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9204331227883883,
+     "marked_share": 0.43902439024390244,
+     "lift": 0.48140873254448585,
+     "marked": 18,
+     "loss_on_marked": 1.2957108386519691,
+     "loss_in_all": 1.407718612653468,
+     "needless": 3,
+     "holding_left": 4,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
     "runs": {
      "covered": 0.9326586711396138,
      "marked_share": 0.43902439024390244,
@@ -7670,6 +9147,42 @@
       "light_meter_gain",
       "mislabelled_frac",
       "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9326586711396138,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.4692440369932723,
+     "marked": 19,
+     "loss_on_marked": 1.3129209706158842,
+     "loss_in_all": 1.407718612653468,
+     "needless": 3,
+     "holding_left": 3,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "freeze_delay_min",
+      "freezer_probe_err_c",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
       "par_treated_umol",
       "path_cm",
       "ph_meter_err",
@@ -7852,6 +9365,42 @@
       "ph_meter_err",
       "rh_probe_err_pct",
       "stray_light_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.9388928659204833,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.4754782317741418,
+     "marked": 19,
+     "loss_on_marked": 1.3216969626438213,
+     "loss_in_all": 1.407718612653468,
+     "needless": 3,
+     "holding_left": 3,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "acetone_pct",
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "extracted_frac",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err"
      ]
     },
     "runs3, runs only": {
@@ -8097,6 +9646,41 @@
       "stray_light_frac"
      ]
     },
+    "plain, first reply alone": {
+     "covered": 0.9350624638924473,
+     "marked_share": 0.43902439024390244,
+     "lift": 0.49603807364854485,
+     "marked": 18,
+     "loss_on_marked": 1.8304602711033189,
+     "loss_in_all": 1.9575807411662522,
+     "needless": 1,
+     "holding_left": 3,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
     "runs": {
      "covered": 0.9026130341978126,
      "marked_share": 0.43902439024390244,
@@ -8165,6 +9749,42 @@
       "light_meter_gain",
       "mislabelled_frac",
       "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err",
+      "stray_light_frac"
+     ]
+    },
+    "runs, first reply alone": {
+     "covered": 0.9026130341978126,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.4391984000514711,
+     "marked": 19,
+     "loss_on_marked": 1.7669378924712738,
+     "loss_in_all": 1.9575807411662522,
+     "needless": 3,
+     "holding_left": 4,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "feed_ph",
+      "freeze_delay_min",
+      "freezer_probe_err_c",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
       "par_treated_umol",
       "path_cm",
       "ph_meter_err",
@@ -8347,6 +9967,42 @@
       "ph_meter_err",
       "rh_probe_err_pct",
       "stray_light_frac"
+     ]
+    },
+    "runs3, first reply alone": {
+     "covered": 0.962178282280527,
+     "marked_share": 0.4634146341463415,
+     "lift": 0.49876364813418556,
+     "marked": 19,
+     "loss_on_marked": 1.8835416749607856,
+     "loss_in_all": 1.9575807411662522,
+     "needless": 0,
+     "holding_left": 1,
+     "steps_catch": 7,
+     "steps_miss": 0,
+     "steps_false_alarm": 1,
+     "steps_right": 0,
+     "false_note_marked": 1,
+     "things": [
+      "acetone_pct",
+      "area_control_cm2",
+      "area_treated_cm2",
+      "bench_thaw_min",
+      "carryover_frac",
+      "control_nitrate_mM",
+      "days_fed",
+      "extract_control_ml",
+      "extract_treated_ml",
+      "extracted_frac",
+      "feed_ph",
+      "leaf_rank_gap",
+      "light_exposure_min",
+      "light_meter_gain",
+      "mislabelled_frac",
+      "par_control_umol",
+      "par_treated_umol",
+      "path_cm",
+      "ph_meter_err"
      ]
     },
     "runs3, runs only": {

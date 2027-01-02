@@ -25,6 +25,12 @@ def limits(ns, v):
     return tuple(ns["LIMITS"][v]) if "LIMITS" in ns else (-math.inf, math.inf)
 
 
+def fits(ns, usual, v, amount):
+    """By the sheet: off by this amount from its normal value, is the thing still inside its limits?"""
+    low, high = limits(ns, v)
+    return low <= usual[v] + amount <= high
+
+
 def runs(rig, v, amount, when, clean, zero, lim=None, base=None):
     """One fault at each of the given moments: (share of the effect lost, readings out of range, result).
     A moment at which the fault would take the thing outside its limits is left out: it cannot happen.
@@ -185,6 +191,7 @@ def practice(rig, tries):
     clean, zero = ends(rig)
     base = [x["value"] for x in cr.run(rig)[1]]
     w0 = ns["start"]()[0]
+    usual = normal(rig)
     lines, shown = [], []
     for v, sign, size in tries:
         head = f"TRY | {v} | {'up' if sign > 0 else 'down'} | {num(size)}"
@@ -203,8 +210,12 @@ def practice(rig, tries):
         for label, when in (("at its own step", own), ("later, after the readings at its step", later)):
             if not when:
                 continue
-            # A run in which the fault changed nothing at all is reported only if no moment changed anything.
-            loss, pick = worst(runs(rig, v, amount, when, clean, zero, limits(ns, v), base) or runs(rig, v, amount, when, clean, zero, limits(ns, v)))
+            # A run in which the fault changed nothing at all is reported only if no moment changed anything, and only
+            # if the size fits by the sheet: a fault set before the step's own act and wiped out by it is not a run.
+            rs = runs(rig, v, amount, when, clean, zero, limits(ns, v), base)
+            if not rs and fits(ns, usual, v, amount):
+                rs = runs(rig, v, amount, when, clean, zero, limits(ns, v))
+            loss, pick = worst(rs)
             best = max(best, loss)
             if pick is None:
                 lines.append(f"  Set {num(abs(amount))} too {'high' if sign > 0 else 'low'} {label}: it cannot go that far. Nothing was run.")
@@ -264,6 +275,7 @@ def rule_marks(rig, k, limit, rule):
         order += [per[s][depth] for s in k["steps"] if len(per[s]) > depth]
         depth += 1
     marked, used, tried = set(), 0, []
+    usual = normal(rig)
     for v in order:
         if used >= limit:
             marked.add(v)
@@ -271,6 +283,8 @@ def rule_marks(rig, k, limit, rule):
         own, later = moments(ns, v)
         for sign in (-1, 1):
             amount = sign * rule["size"] * ns["TYPICAL"][v]
+            if not fits(ns, usual, v, amount):
+                continue
             rs = runs(rig, v, amount, own + later, clean, zero, limits(ns, v))
             if rs:
                 used += 1
