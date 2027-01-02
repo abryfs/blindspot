@@ -92,12 +92,13 @@ def likely_range(diffs, draws=10000):
     return [round(means[int(0.05 * draws)], 3), round(means[int(0.95 * draws)], 3)]
 
 
-def compare(rows, a, b):
-    """Is a better than b? Lift is what counts. Not a trade: a must not cover less, nor mark more, by more than luck."""
+def compare(rows, a, b, rival=False):
+    """Is a better than b? Lift is what counts. Not a trade: a must not cover less, nor mark more, by more than luck.
+    Against a rival with no model only covering less counts: such a rival marks nothing it has not run."""
     d = {key: [r["markers"][a][key] - r["markers"][b][key] for r in rows] for key in ("lift", "covered", "marked_share")}
     better, worse = by_luck(d["lift"]), by_luck([-x for x in d["lift"]])
     covers_less = by_luck([-x for x in d["covered"]]) <= 0.2 and sum(d["covered"]) < 0
-    marks_more = by_luck(d["marked_share"]) <= 0.2 and sum(d["marked_share"]) > 0
+    marks_more = not rival and by_luck(d["marked_share"]) <= 0.2 and sum(d["marked_share"]) > 0
     says = ("clear improvement" if better <= 0.05 and not covers_less and not marks_more else
             "higher lift, but a trade" if better <= 0.05 else "does worse" if worse <= 0.05 else "no clear difference")
     return {"says": says, "lift": [round(statistics.mean(r["markers"][x]["lift"] for r in rows), 3) for x in (a, b)],
@@ -127,8 +128,15 @@ if __name__ == "__main__":
            "try_lines_unread": {a: sum(r["try_lines_unread"].get(a, 0) for r in rows) for a in ARMS if ARMS[a]}, "compare": {}, "per_rig": rows}
     runs_arms = [a for a in ARMS if ARMS[a]]
     for a in runs_arms:
-        for b in ["plain", f"rule with {a}'s runs", a + ", runs only"]:
-            res["compare"][f"{a} against {b}"] = compare(rows, a, b)
+        res["compare"][f"{a} against plain"] = compare(rows, a, "plain")
+        for b in [f"rule with {a}'s runs", a + ", runs only"]:
+            res["compare"][f"{a} against {b}"] = compare(rows, a, b, rival=True)
+    if len(runs_arms) == 2:
+        res["compare"][f"{runs_arms[1]} against {runs_arms[0]}"] = compare(rows, runs_arms[1], runs_arms[0], rival=True)
+    process = json.loads((RUN / "rule.json").read_text())["process"]
+    halves = [res["compare"][f"{process} against plain"]["says"], res["compare"][f"{process} against rule with {process}'s runs"]["says"]]
+    res["rule"] = {"process": process, "against_plain_asking": halves[0], "against_the_rule_with_the_same_runs": halves[1],
+                   "verdict": ("pass" if halves == ["clear improvement"] * 2 else "fail") if len(rows) == 30 or group != "counted" else "not read: not exactly 30 rigs"}
     (RUN / f"results-{group}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(f"{group}: {res['rigs']} rigs, {res['things']} things, {res['things_holding_silent_loss']} hold silent loss, {res['steps']} steps")
     for n in names:
@@ -136,4 +144,5 @@ if __name__ == "__main__":
         print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} | things marked {p['things_marked']:4} needless {p['needless']:3} holding left {p['holding_left']:3} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
     for name, c in res["compare"].items():
         print(name, {k: v for k, v in c.items()})
+    print("rule", res["rule"])
     print("lines missing", res["lines_missing"], "try lines unread", res["try_lines_unread"])
