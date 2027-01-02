@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and eight tests of that idea. The seventh showed the idea's question adds nothing to asking plainly. The eighth tested what the seventh pointed to: break things on purpose and see what shows. On rigs in code it clearly beat asking plainly. This is the record of the attempt and what it taught.
+An idea for telling a failed hypothesis from a broken run, and nine tests of that idea. The seventh showed the idea's question adds nothing to asking plainly. The eighth seemed to show that breaking things on purpose beats asking. The ninth mended the eighth's answer key and found that, on a full protocol sheet, asking plainly already does most of the work and practice runs add a little. All of it is on rigs in code. This is the record of the attempt and what it taught.
 
 A result comes back flat. Did the idea fail, or did the run?
 
@@ -15,7 +15,7 @@ A result comes back and someone decides whether to believe it. There are four wa
 
 With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
 
-## The eight tests, each against that question
+## The nine tests, each against that question
 
 | Test | What it asked | What came out | Did it pass? |
 |---|---|---|---|
@@ -26,7 +26,8 @@ With no process at all, every result is believed and every broken one is a miss.
 | [5. A second check on top](runs/2026-12-29-run5/RESULTS.md) | Does a second check, built on what the first missed, add catches? | The two together: 45 catches, 10 false alarms. | Not a test. It was counted on studies already seen. |
 | [6. The question itself, on rigs in code](runs/2026-12-29-run6/RESULTS.md) | On 15 small rigs built in code, where a machine breaks every step to find which are really unwatched, does the question point to those steps? | 69 catches, 8 misses, 18 false alarms, 29 right. With checks where it pointed, 2% of good ideas were written off, against 12% for the same number of checks at random and 51% with none. | It failed as run, but a review found a mistake in the test's own code. Mended, the same replies pass. It settles nothing. |
 | [7. The question with its missing half, on rigs that run](runs/2026-12-30-run7/RESULTS.md) | On 15 rigs written as small running programs, does the question find the steps a machine shows to be blind, and does it beat asking plainly? The mapper reads each rig as code and as a protocol sheet. | As code: 58 catches, 9 misses, 5 false alarms with the question; 60, 7 and 7 asking plainly. As a sheet: 56, 11 and 27 with the question; 46, 21 and 19 plainly. | The setup passed. The question did not beat asking plainly. Reviewed five times before the run; recounted after. |
-| [8. Break things on purpose](runs/2027-01-01-run8/RESULTS.md) | On 30 new rigs, a model reads only a protocol sheet, writes down how the rig works, picks things to break, and marks the steps from what the breaks show. Does that beat asking plainly, and beat breaking one thing a step without thought? | The process: 98 catches, 12 misses, 5 false alarms, 124 right. Asking plainly: 90, 20, 32 and 97. One break a step: 49, 61, 0 and 129. | Yes, by the rule fixed beforehand. On rigs in code only, with perfect breaks no lab has. Reviewed five times before the run; recounted after. |
+| [8. Break things on purpose](runs/2027-01-01-run8/RESULTS.md) | On 30 new rigs, a model reads only a protocol sheet, writes down how the rig works, picks things to break, and marks the steps from what the breaks show. Does that beat asking plainly, and beat breaking one thing a step without thought? | The process: 98 catches, 12 misses, 5 false alarms, 124 right. Asking plainly: 90, 20, 32 and 97. One break a step: 49, 61, 0 and 129. | Yes, by the rule fixed beforehand. But a [diagnosis](runs/2027-01-01-run8/DIAGNOSIS.md) found its yes-or-no answer key too blunt: a third of the steps sat close to the line. |
+| [9. Practice runs, scored by degree](runs/2027-01-02-run9/RESULTS.md) | On 30 new rigs, each thing that can be off gets a number: how much of a real effect it takes away with no reading showing it. A model marks the things to re-examine. Does asking plainly beat a fixed rule with no model? Do practice runs add? | Of 335 harmful things, asking plainly: 242 catches, 93 misses, 45 false alarms. With three practice runs a step: 264, 71 and 15. The fixed rule: 191, 144 and 193. | Yes to both, by the rule fixed beforehand. The gain from practice runs is small and sits in a few rigs. The sheet listed every thing that could be off, which no lab is handed. Reviewed six times before the run; recounted after. |
 
 Each process comes down to two numbers: of 100 retracted studies how many it flags, and of 100 matched ones how many. The plain review: 95 and 85. The check in test 4: 44 and 11. When the two numbers are about equal, the process tells nothing.
 
@@ -83,6 +84,13 @@ Of the faults that turn a good idea into a flat result, the share that nothing s
 | The same number of checks, placed at random | 14% |
 | A check on each step marked from the code | 2% |
 
+- **Test 9 puts test 8 in its place.** Its answer is by degree, every thing has limits on the values it can take, and a practice run has one size.
+  - **Asking plainly does most of the work.** Reading the sheet alone, the model marked 30% of things and they held 82% of the silent loss. Marking at random holds 30%. The best possible is 91%.
+  - **It beat a fixed rule that had 24 practice runs a rig.** The rule covered 74% marking 36%.
+  - **Practice runs add a little.** Three a step raised cover to 88% and cut needless marks from 45 to 15. One a step made no clear difference.
+  - **Most of test 8's gain was the blunt key and unsound rigs.** Once loggers were coded as loggers and the answer stopped counting values no rig can hold, asking plainly caught most of what only a break had shown before.
+  - **The model chose from a list it was given.** The sheet names every thing that can be off. Writing that list is the hard part and it is not tested here.
+
 Asking plainly reached the same 2%. The test does not start from a flat result. It tests finding the blind steps beforehand, on rigs a model wrote.
 
 ## How the eighth test works
@@ -108,6 +116,22 @@ A break here is a perfect answer about one thing: thousands of runs on a copy of
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
 There is no working tool. The question behind this is not mine. It comes from a job posting by Exin Therapeutics. What follows on this page is the idea as first written, kept so the tests can be read against it.
+
+## How the ninth test works
+
+A model writes 30 new rigs as small programs. For each thing that can be off, the machine measures its silent loss: the share of a real effect a fault in it takes away with every reading in range, averaged over sizes from 1 to 100 small errors. A different model sees only a protocol sheet and marks each thing MARK or LEAVE.
+
+A flat result comes back. The lab re-examines the marked things.
+
+| | Share of things re-examined | Share of the silent loss they hold |
+|---|---|---|
+| Marking at random | 30% | 30% |
+| A fixed rule with three practice runs a step, no model | 36% | 74% |
+| Asking plainly, no practice runs | 30% | 82% |
+| Three practice runs a step on top | 29% | 88% |
+| Best possible | 29% | 91% |
+
+A practice run sets one thing off by one size and reports how the result came out and which readings went out of range. Here it is exact and free. In a lab it costs days, and many faults cannot be set on purpose.
 
 ## Why
 
@@ -205,7 +229,7 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the eight tests and what the eighth one showed.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the nine tests and what the ninth one showed.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
@@ -221,13 +245,17 @@ The sixth run is in [runs/2026-12-29-run6](runs/2026-12-29-run6). It is the firs
 
 The seventh run is in [runs/2026-12-30-run7](runs/2026-12-30-run7). It mended what the sixth got wrong: the rig is a program that runs, so nobody labels it, and five reviewers attacked the rules and the code before a single counted rig was made. The setup passed. The question did not beat asking plainly.
 
-The eighth run is in [runs/2027-01-01-run8](runs/2027-01-01-run8). It dropped the wording of the question and tested a process: write the workings, break things on purpose, then mark the steps. Five reviewers attacked it before the run. It passed its declared rule on 30 new rigs.
+The eighth run is in [runs/2027-01-01-run8](runs/2027-01-01-run8). It dropped the wording of the question and tested a process: write the workings, break things on purpose, then mark the steps. Five reviewers attacked it before the run. It passed its declared rule on 30 new rigs. A diagnosis afterwards found its answer key too blunt.
+
+The ninth run is in [runs/2027-01-02-run9](runs/2027-01-02-run9). It scored by degree, marked things in place of steps, and gave a practice run one size. Six review passes and three small trials came first. Both of its claims passed on 30 new rigs, and a recount matched every number.
 
 ## What I don't know
 
-Whether breaking things on purpose helps on a real rig. In the eighth test a break was exact and free. In a lab it is a practice run with a deliberate fault, which costs time and shows one size of fault.
+Whether a model can write the list of things that can be off. In the ninth test the sheet gave it the list, and that is the hard part.
 
-Whether the eighth test's blind steps are blind as a lab would see them. At least 17 of 110 are doubtful, and 69 were not read by a person or a reviewer.
+Whether any of this holds on a real rig. The rigs are a model's idea of a rig, in code, with no noise and nobody looking. A bench read put 8% of the ninth test's answer down to how a rig was coded, and about two fifths at fault sizes a person would often see.
+
+Whether practice runs are worth their cost in a lab. In the ninth test they added about 6 points of cover for about 24 runs a rig, each exact and free.
 
 
 Whether writing the workings down helps on a real rig. In the seventh test it is what cut false alarms from half the sound steps to a tenth, but those rigs were written by a model, and nobody checked them against a lab.
@@ -260,7 +288,9 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the eight tests and what was learned
+- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the nine tests and what was learned
+- [runs/2027-01-02-run9/RESULTS.md](runs/2027-01-02-run9/RESULTS.md), the ninth run, practice runs scored by degree on 30 new rigs
+- [runs/2027-01-01-run8/DIAGNOSIS.md](runs/2027-01-01-run8/DIAGNOSIS.md), where the eighth run's doubts come from, counted over every step
 - [runs/2027-01-01-run8/RESULTS.md](runs/2027-01-01-run8/RESULTS.md), the eighth run, breaking things on purpose on 30 new rigs
 - [runs/2026-12-30-run7/RESULTS.md](runs/2026-12-30-run7/RESULTS.md), the seventh run, the question on rigs that run, read as code and as a protocol sheet
 - [runs/2026-12-29-run6/RESULTS.md](runs/2026-12-29-run6/RESULTS.md), the sixth run, the question itself on rigs in code
