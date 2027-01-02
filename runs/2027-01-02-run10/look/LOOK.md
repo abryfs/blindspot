@@ -59,7 +59,7 @@ The rig is hand-made. Four facts in it come from the published account and the r
 
 Rigs 01 and 02 of the ninth run, picked by number, with the "can be off" lines taken out. Read by hand against what really spoils each rig in silence.
 
-- In 2 replies of 6 the model named things that hold half or more of the rig's silently spoiling faults. In the other 4 it was a quarter or less.
+- In 2 replies of 6 the model named things that hold half or more of the rig's silently spoiling faults. In one it was about two fifths, and in three a quarter or less.
 - What it named in their place were real lab failures the rig never coded: activity lost in the freezer, no positive control, a dose on the wrong part of the curve.
 
 So the prediction failed, and the reason matters. A coded rig holds only what its writer thought of. It cannot fairly score a list written freely. That question belongs to real traced cases.
