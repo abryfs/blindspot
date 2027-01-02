@@ -1,0 +1,51 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+bal_sens | Mass is wrong by up to about 2%, too little to remove the effect | s1 check weight on the same balance; a large error stops the run | nothing
+bal_tilt_deg | Small weighing error | s1 bubble, which reads the tilt directly | nothing
+int_weight_err_mg | Balance is miscalibrated very slightly | s1 check weight (only beyond 10 mg) | cannot change later
+check_weight_err_mg | None, as it affects only the check | s1 check weight reading (only if large) | cannot change later
+powder_mg | Different mass weighed, carried into the label if measured correctly | s2 display and s3 difference, on the same balance | cannot change later
+powder_active_frac | True active concentration falls below the label, to zero at the extreme | s6 UV (saved only), if the inactive material absorbs differently; not sure | cannot change later
+static_mg | Mass is misread by up to 10 mg, so the label is wrong | s2 and s3 share the disturbed balance; s6 UV may show it | cannot change later
+bal_zero_mg | Largely cancels in weighing by difference | s3 emptied boat, on the same balance | cancels, otherwise nothing
+left_on_boat_mg | Less powder reaches the flask, but the difference accounts for it | s3 emptied boat reading | cannot change later
+spilled_mg | Concentration is below the label, by up to about 40% | s6 UV (saved only) | cannot change later
+flask_powder_mg | Powder in the flask differs from the mass by difference (my reading of the name) | s6 UV (saved only) | cannot change later
+flask_cap_err_ml | Concentration is wrong by the volume ratio | s6 UV; the meniscus by eye shares the flask mark and would not show it | cannot change later
+meniscus_err_ml | Concentration is wrong by the volume ratio | s4 meniscus by eye (same eye and mark); s6 UV | cannot change later
+solvent_c | Small volume error; cold DMSO may freeze or dissolve poorly | s4 thermometer (saved only); s5 solid check | nothing
+dmso_water_frac | Inhibitor may precipitate, especially on freezing | s5 solid check; not sure about s6 UV | nothing
+stock_ml | Concentration is wrong by the volume ratio | s4 meniscus (not sure); s6 UV | cannot change later
+bath_c | Heat may degrade the inhibitor, or cold leaves it undissolved | s5 bath display, sharing the bath probe; solid check; s6 UV (not sure) | nothing
+bath_probe_off_c | Bath is hotter or colder than shown, with possible degradation | s5 display cannot show it, as it uses the same probe; s6 UV (not sure) | cannot change later
+sonic_power | Incomplete dissolution, or heating | s5 solid check | cannot change later
+sonic_min | Incomplete dissolution, or heating | s5 solid check | cannot change later
+stock_mM | Stock is below the label, possibly with no active inhibitor | s6 UV (saved only) | nothing
+qc_pip_rel | None on the result, only on the QC number | s6 UV | cannot change later
+spec_blank_off | None on the result, only on the QC number | s6 UV | cannot change later
+freezer_c | Warm storage may degrade or precipitate the stock | s6 freezer display (not sure it is independent) | nothing
+store_days | Long storage may degrade the stock | nothing | cannot change later
+thaw_mix_frac | Aliquot is non-uniform, so the working solution may be very weak | nothing | cannot change later
+take_pip_rel | Too little stock is transferred, possibly none | nothing: volume set shows the setting, and liquid level cannot resolve 10 µl | cannot change later
+buffer_rel | Dilution is wrong, by up to twofold | s7 liquid level (saved only) | cannot change later
+work_uM | Working solution is weak or has no inhibitor | nothing | nothing
+well_pip_rel | Too little inhibitor reaches the well, possibly none | nothing | cannot change later
+plate_c | Enzyme rate and binding change | s8 incubator display | nothing
+incub_min | Incomplete or excessive incubation | s8 timer | cannot change later
+enzyme_act | Signal changes; very high activity could weaken apparent inhibition | s9 vehicle wells, which use the same enzyme | s9 vehicle wells
+well_uM | Inhibitor in the well is low or absent | nothing | cannot change later
+bg_rfu | Background shifts all wells | s9 blank wells | cannot change later
+treated_glow_rfu | Extra signal in treated wells hides inhibition | nothing: blank and vehicle wells lack it | cannot change later
+reader_gain | Scales all signals and largely cancels in the ratio | s9 vehicle and blank wells, on the same reader | cannot change later
+substrate_rel | Signal changes for vehicle and treated wells alike | s9 vehicle wells | cannot change later
+
+TRY | stock_mM
+TRY | work_uM
+TRY | treated_glow_rfu
+TRY | well_pip_rel
+TRY | powder_active_frac
+TRY | dmso_water_frac
+TRY | freezer_c
+TRY | bath_probe_off_c
+TRY | flask_powder_mg

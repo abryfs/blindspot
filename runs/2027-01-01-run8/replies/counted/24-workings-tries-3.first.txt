@@ -1,0 +1,43 @@
+naoh_molar | A wrong concentration scales the rate. If NaOH is near zero, pH cannot be held. A rise after s2 lowers the reported activity, by about half at the top size. | s2 NaOH concentration against KHP (a direct titration of the same solution). The s7 pH shown would show failure to hold, and shares the electrode. | Only a large loss of strength would show, through s7 pH. Otherwise nothing.
+air_in_line_ml | A bubble makes the recorded volume differ from the delivered volume, distorting the blank or rate. At most 0.2 ml against about 2 ml of base. | s1 air length in the tube (looks directly at the air). | Nothing, unless pH drifts at s7.
+fitting_leak_frac | Less base reaches the vessel than is counted, so the rate reads high. | s2 NaOH concentration, which shares the dosing line. | Nothing. It is unlikely to produce a no-effect result.
+burette_gain | Scales the delivered volume by up to about 20%. It is largely cancelled by standardisation. | s2 NaOH concentration, which shares the burette. | Does not change later.
+balance_gain | A small error in the NaOH concentration. | s2 check weight, which shares only the balance and uses an independent mass. | Does not change later.
+khp_spilled_g | The NaOH concentration is wrong, which scales the rate. | s2 NaOH concentration range, which shares the weighed portion. | Does not change later.
+khp_purity | A small scaling of the NaOH concentration. | s2 NaOH concentration range, which shares the KHP. | Does not change later.
+electrode_zero_mv | After calibration, the true pH differs from the shown 8.0. A large shift could inactivate the lipase. | s8 pH 7 buffer check (shares the electrode and probably the buffer). The s5 blank might show it at high pH. The shown pH shares the fault. | s8 pH 7 buffer check.
+electrode_slope_frac | The true pH at a shown 8.0 is wrong, which changes the enzyme rate. | s3 slope, for a fault present at calibration. Later, possibly the s5 blank. | Probably nothing, since the s8 check at pH 7 is insensitive to slope.
+buffer7_ph | Calibration is shifted, so the true pH is wrong. | s3 slope and zero (share the buffer). The s8 check probably reuses the same buffer. | Does not change later.
+buffer10_ph | Calibration slope is wrong, so the true pH is wrong. | s3 slope (shares the buffer). | Does not change later.
+buffer_c | Buffer pH and temperature compensation are slightly wrong. | s3 buffer temperature on the probe, which measures it directly. | Does not change later.
+temp_probe_off_c | Temperature compensation and the temperature readings are wrong. | s3 buffer temperature, s4 and s7 vessel temperature (all share the probe). | s7 vessel temperature, which shares the probe. After s7 it has no effect.
+bath_off_c | The vessel is at the wrong temperature. | s4 and s7 vessel temperature (independent probe). | Does not change later.
+jacket_loss_c | The vessel is at the wrong temperature. | s4 and s7 vessel temperature. | Does not change later.
+vessel_c | The vessel is at the wrong temperature, and heat can denature the enzyme. | s4 and s7 vessel temperature. | s7 vessel temperature.
+substrate_mm | With little or no tributyrin, an active enzyme reads near zero. | Nothing. | Does not change later.
+stir_coupling | Poor stirring leaves a poor emulsion and mixing, so the rate could fall towards zero. | s4 drive speed, which shows the drive and not the stir bar, so probably nothing. Perhaps s7 pH. | Probably nothing.
+emulsion_start_ph | It is titrated to 8.0 before the blank, so it has little effect. | s5 pH before enzyme. | Does not change later.
+vessel_ph | The true vessel pH differs from the shown pH, so the enzyme could be inactive. | s5 pH shown shares the fault. The s5 blank might show it at high pH. | Not sure. Probably nothing.
+vessel_buffer_umol_per_ph | Changes how pH responds to acid and base, with little effect on the steady rate. | s5 pH and blank, weakly. | Does not change later.
+co2_uptake_umol_min | Extra base use. It is subtracted if present during the blank, and raises the rate if it appears later. | s5 blank rate. | Nothing. It is unlikely to hide activity.
+spontaneous_acid_umol_min | Extra base use, subtracted by the blank. | s5 blank rate. | Nothing. It is unlikely to hide activity.
+tip_diffusion_umol_min | Extra NaOH enters the vessel, a small bias in the rate. | s5 blank rate and pH. | Nothing.
+stock_mg_ml | The enzyme dose is wrong. | s6 A280 (measures the stock itself). | Does not change later.
+spectro_gain | The stock concentration is read wrongly, so specific activity is scaled. | s6 A280 range, which shares the spectrophotometer. | Does not change later.
+pipette_gain | Little or no enzyme is delivered, so an active preparation reads near zero. | Nothing, since A280 is taken on the stock. | Does not change later.
+stock_off_ice_h | The enzyme loses activity and can read near zero. | Nothing, since A280 does not measure activity. | Does not change later.
+enzyme_added_mg | Little or no enzyme in the vessel reads as no effect. | Nothing. | Does not change later.
+timer_gain | A small scaling of the rate. | Nothing. | Does not change later.
+enzyme_loss_per_min | The rate falls during the hold, possibly substantially. | Nothing direct. The s7 pH would stay in range. | Does not change later.
+electrode_film_mv | The true pH shifts during the hold, which can lower activity. | s7 pH shares the fault. The s8 pH 7 check uses the same electrode against an external buffer. | s8 pH 7 check.
+counter_residue_ml | The recorded volume is offset, which biases the rate. | Nothing. | Does not change later.
+entered_mass_error_mg | Specific activity is divided by the wrong mass. | Nothing. | Does not change later.
+
+TRY | electrode_slope_frac
+TRY | vessel_ph
+TRY | stir_coupling
+TRY | electrode_zero_mv
+TRY | air_in_line_ml
+TRY | enzyme_loss_per_min
+TRY | electrode_film_mv
+TRY | naoh_molar

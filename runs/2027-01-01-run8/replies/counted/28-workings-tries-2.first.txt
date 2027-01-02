@@ -1,0 +1,92 @@
+**Workings**
+
+In each line, "nothing" means no reading would show it.
+
+**s1**
+
+rna_t_ng_ul | Wrong stock value, so the dilution is wrong and treated input per ng is scaled. Enough over-reading dilutes treated too far and can hide the effect | Spec RNA treated is the same measurement, so only a value outside 100 to 2000 shows. Nothing else | nothing
+rna_c_ng_ul | Same for control. Under-reading leaves control too concentrated and can hide the effect | Spec RNA control, same measurement, range only | nothing
+phenol_t_ng_ul | Inflates apparent treated RNA, so true input is low. May also inhibit RT or PCR | A260/A230 and A260/A280 treated, from the same spec on the same stock. Small amounts may pass | nothing
+phenol_c_ng_ul | Inflates apparent control RNA, so true control input is low. This raises the ratio unless inhibition dominates | A260/A230 and A260/A280 control, same spec | nothing
+blank_residue_ng_ul | Offsets both stock readings, which skews the ratio if the stocks differ | Purity ratios might show it, from the same instrument and blank. Not sure | nothing
+spec_path_rel | Scales both stock readings alike, so it largely cancels | nothing (spec concentration shares the fault) | nothing
+gdna_copies_per_ng | Adds the same background to both samples and compresses the ratio toward 0 | No-RT control Ct, which uses the same RNA. Not sure which sample, or how sensitive it is | nothing
+rna_intact_t | Degraded treated RNA gives less cDNA and can hide the effect | RIN treated, on an aliquot | nothing after the chip
+rna_intact_c | Degraded control RNA raises the ratio | RIN control, on an aliquot | nothing
+work_t_ng_ul | Wrong treated working concentration. A low value hides the effect | nothing | nothing
+work_c_ng_ul | Wrong control working concentration. A high value hides the effect | nothing | nothing
+
+**s2**
+
+p10_gain_rel | Scales the pipetted volumes of both samples alike, so it mostly cancels | nothing | nothing
+rna_in_err_t_ul | Less treated RNA into RT can hide the effect | nothing | nothing
+rna_in_err_c_ul | More control RNA into RT can hide the effect | nothing | nothing
+rt_off_c | Changes RT yield in both samples, so it mostly cancels. An extreme value gives no signal | Block display, which probably shares the sensor. Control sample Ct | nothing
+rt_short_c | Not sure of the meaning. It is probably a temperature shortfall that hits both samples | Control sample Ct, only if severe | nothing
+rt_enzyme_rel | Same yield change in both samples, so it cancels unless very low | Control sample Ct | nothing
+cdna_t_ng_ul | Treated cDNA amount wrong. A low value hides the effect | nothing | nothing
+cdna_c_ng_ul | Control cDNA amount wrong. A high value hides the effect | Control sample Ct, but only if far out of range | nothing
+
+**s3**
+
+std_stock_copies_ul | Shifts absolute copies for both samples and cancels in the ratio | nothing | nothing
+std_transfer_ul | Changes the dilution factor and apparent slope, which rescales the log ratio | Slope, fitted from the same tubes | nothing
+std_diluent_ul | Same as std_transfer_ul | Slope. Tube level by eye shares the volume | nothing
+std_mix_frac | Poor mixing distorts the curve and rescales the ratio | R squared and slope | nothing
+std_wall_loss_frac | Carryover or loss changes the slope and rescales the ratio | Slope | nothing
+
+**s4**
+
+primer_stock_um | Lower efficiency in all wells | Slope and control Ct | nothing
+primer_add_ul | Same as primer_stock_um | Slope and control Ct. Mix left by eye is weak | nothing
+probe_add_ul | Weaker signal in all wells | Control Ct and curve | nothing
+probe_intact_frac | Weaker signal or raised background in all wells | Curve fit, control Ct and water Ct. Not sure | Same final readings
+mix_enzyme_rel | Later Ct or lower efficiency in all wells | Slope and control Ct | Same final readings
+rox_rel | Rescales normalised signal in all wells | Raw reference dye counts | nothing
+mix_contam_copies | Adds copies to every well and compresses the ratio | Water control Ct, which uses the same mix | nothing
+
+**s5**
+
+mix_well_ul | Volume error in wells. Normalisation largely corrects it | Mix left by eye, SD of treated | nothing
+tmpl_t_ul | Less treated template hides the effect | nothing | nothing
+tmpl_c_ul | More control template hides the effect | Control Ct, only if out of range | nothing
+tmpl_s_ul | Shifts the curve for both samples and cancels | nothing | nothing
+tmpl_t_scatter_ul | Noisy treated replicates | SD of treated triplicate | nothing
+mixup_t_frac | Treated wells receive control, which hides the effect | nothing (SD only if the mix-up is partial) | nothing
+
+**s6**
+
+bubble_start_frac | Disturbed wells if the bubbles are not spun out | Bubbles seen, SD of treated | nothing
+spin_short_rpm | Bubbles remain | Spinner display and bubbles seen | nothing
+bubble_left_frac | Bad optical reads in some wells | Bubbles seen, SD of treated | SD of treated, not sure
+seal_gap_frac | Evaporation in affected wells | Film edge seen, SD of treated | SD of treated, not sure
+seal_haze_frac | Weaker optical signal in affected wells | nothing, not sure (SD or reference dye might) | nothing
+
+**s7**
+
+block_hi_off_c | Poor denaturation or enzyme damage in all wells | Display shares the block sensor. Curve and control Ct | nothing
+block_lo_off_c | Lower annealing efficiency in all wells | Display shares the sensor. Slope | nothing
+block_short_c | Temperature shortfall in all wells | Curve, only if severe | nothing
+zone_t_off_c | Treated wells only run at the wrong temperature, which can hide the effect | nothing (displays do not read that zone) | nothing
+lid_short_c | Condensation and evaporation | Lid display, SD of treated | nothing
+lamp_rel | Signal scaled in all wells, and reference normalisation cancels it | Raw reference dye counts | nothing
+optic_t_rel | Treated wells' optics are scaled, possibly cancelled by the reference dye. Not sure | Raw reference dye, not sure | nothing
+block_bg_counts | Background offset that baseline subtraction should remove. Large values distort the normalisation | Raw reference dye counts, not sure | nothing
+
+**s8**
+
+thresh_off_drn | Same threshold for all wells, so it largely cancels | Slope and R squared | nothing
+baseline_slope_drn | Distorts Ct, more for late wells | Slope, R squared and control Ct | nothing
+
+**Choice of tries**
+
+s1, s2 and s5 already have clear unmonitored routes (working dilution, RT input, template volume). I've therefore spent the tries on the uncertain steps instead. s3 gets none, because standard errors act on both samples alike.
+
+TRY | seal_gap_frac
+TRY | bubble_left_frac
+TRY | zone_t_off_c
+TRY | optic_t_rel
+TRY | probe_intact_frac
+TRY | mix_enzyme_rel
+TRY | baseline_slope_drn
+TRY | mix_contam_copies

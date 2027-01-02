@@ -1,0 +1,71 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show a later change
+
+**s1**
+- room_c | Shifts binding, drying and elution behaviour, and the dye reading if far off. | Room thermometer (s1), which shares the room and the thermometer's own error. | Nothing.
+- room_thermometer_off_c | No direct effect, but it can hide a wrong room temperature. | Nothing; the room thermometer is the thing itself. | Fixed after s1.
+- bead_stand_error_min | A short stand leaves the beads cold, which changes binding and pipetted volume. | Nothing; not sure whether any reading times the stand. | Fixed.
+- bead_temp_c | Cold or hot reagent changes viscosity, draw volume and binding. | Nothing; the room thermometer reads the air, not the bottle. | Nothing.
+- bead_evenness | Uneven bottle gives the wrong bead amount and lower or variable recovery. | Bead bottle by eye (s1), coarse. Mix by eye (s3) may show a gross error. | Mix and pellet by eye, coarsely.
+- bead_capacity_rel | Low capacity loses DNA. | Nothing. | Fixed.
+
+**s2**
+- sample_ul | Changes input mass and PEG ratio, so recovery is wrong. | Sample level by eye (s2), which is coarse. Total level (s3) is coarser still. | Fixed.
+- p200_gain | Scales sample, bead and ethanol volumes. | Levels by eye (s2, s3), only for gross errors. | Eluate level, only if the p200 is used there (not sure).
+- stock_ng_ul | Entered input is wrong, so recovery is scaled wrongly. | Nothing. | Fixed.
+
+**s3**
+- bead_ul | Wrong ratio changes the size cutoff and yield. | Total level by eye (s3), coarse. | Fixed.
+- bead_draw_frac | Less reagent is delivered than set. | Total level by eye (s3), coarse. | Fixed.
+- bead_drawn_conc_rel | Wrong bead amount changes capacity. | Mix by eye (s3) and pellet by eye (s6), both coarse. | Fixed.
+- mix_evenness | Incomplete binding and lower recovery. | Mix by eye (s3), which shares the same visual property. | Fixed.
+
+**s4**
+- incubation_min | Short binding lowers yield. | Bench timer (s4), which shares the timer rate. | Fixed.
+- incubation_late_min | Extra binding time, with little effect unless large. | Bench timer (s4), if it includes the lateness. | Fixed.
+- timer_rate | All timed steps are wrong by the same factor. | Nothing; every timer reading uses the same timer. | Fixed.
+- well_temp_c | Changes binding, drying and elution. | Nothing. | Nothing.
+
+**s5**
+- magnet_min | Short capture loses beads. | Timer (s5) and cloudiness (s5). | Fixed.
+- magnet_pull_rel | Weak pull leaves beads to be aspirated. | Cloudiness by eye (s5). | Fixed.
+- plate_seat_gap_mm | Weak capture at s5, s6 and s8, losing beads. | Cloudiness (s5). | Pellet (s6) and eluate tint (s8).
+
+**s6**
+- supernatant_left_ul | Carries over salt and PEG, affecting elution or purity. | Not sure; possibly nothing. | Fixed.
+- pellet_lost_frac | Lowers recovery. | Pellet by eye (s6), only for large losses. | Fixed.
+- ethanol_frac | Weak ethanol washes DNA off the beads. | Nothing. | Fixed.
+- ethanol_ul | Too little gives a poor wash, with little effect otherwise. | Nothing. | Fixed.
+- ethanol_left_ul | Inhibits elution or dilutes the eluate. | Ethanol left by eye (s6), and pellet surface (s7). | Fixed.
+
+**s7**
+- dry_min | Overdrying lowers elution; underdrying carries over ethanol. | Timer (s7) and pellet surface (s7). | Fixed.
+- dry_late_min | Overdrying. | Timer (s7) and pellet surface (s7). | Fixed.
+- airflow_rel | Overdrying or underdrying. | Pellet surface (s7). | Nothing.
+
+**s8**
+- elution_ul | Actual volume differs from the set volume, so calculated recovery is wrong. | Eluate level by eye (s8), coarse. | Fixed.
+- elute_resuspended_frac | DNA stays on the beads. | Nothing. | Fixed.
+- elute_min | Short elution lowers yield. | Timer (s8), which shares the timer rate. | Fixed.
+- buffer_ph | Low pH impairs elution or the dye signal. | Nothing. | Fixed.
+- eluate_bead_carry_frac | Beads interfere with fluorescence. | Brown tint by eye (s8). | Fixed.
+
+**s9**
+- assay_ul | Result scales with the volume error. | Nothing. | Fixed.
+- p20_gain | Assay volume is wrong and the result scales with it. | Nothing. | Fixed.
+- dye_strength_rel | Mostly cancelled by calibration, unless the range is exceeded. | Standard 2 (s9), wide range. | Fixed.
+- qubit_gain | Mostly cancelled by calibration. | Standards (s9). | Fixed.
+- std_high_ng_ul | Calibration slope and result are scaled wrongly. | Nothing; standard RFU reflects the actual standard but has a wide range. | Fixed.
+- tube_background_rfu | Offsets the readings, mainly affecting low concentrations. | Standard 1 (s9), if the background is common to all tubes. | Fixed.
+- assay_tube_extra_rfu | Inflates or deflates the sample reading only. | Nothing. | Fixed.
+
+TRY | bead_evenness
+TRY | p200_gain
+TRY | bead_drawn_conc_rel
+TRY | well_temp_c
+TRY | plate_seat_gap_mm
+TRY | ethanol_frac
+TRY | airflow_rel
+TRY | elute_resuspended_frac
+TRY | assay_tube_extra_rfu

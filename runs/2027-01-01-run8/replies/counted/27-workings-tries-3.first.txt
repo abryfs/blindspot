@@ -1,0 +1,41 @@
+stock_mg_ml | A wrong starting concentration changes the denominator of the fold. A very high stock, or a retentate past the instrument's range, could pull the fold down. | Starting sample A280 (0.8 to 1.2), which shares the sample and spectrophotometer with it | does not change later
+stock_haze_a | Haze inflates the starting A280, so the fold reads low. A large haze could approach a fold of 1. | A340 baseline (only saved) and starting A280 range, both on the same sample and instrument | does not change later
+spectro_path_cm | A path error before s1 scales both readings and largely cancels. A path that shortens after s1 makes the retentate read low, so the fold could look near 1. | Starting A280 at s1 shows only a large error present then. Buffer re-reads are near zero and hardly depend on path. | nothing
+stray_light_frac | Compresses high absorbance, mostly in the concentrated retentate, so the fold reads low. | Blank re-reads are near zero absorbance and would not respond. The starting A280 responds only weakly. | nothing
+first_blank_residue_a | Offsets the starting A280 and changes the fold denominator. | Buffer re-read against the stored blank, which shares the blank and pedestal. Starting A280 range. | does not change later
+membrane_perm_rel | Low permeability leaves too much retentate and a low fold. High permeability gives a smaller volume. | Rinse volume by eye at s2 and retentate level at s6, which both depend on flow through the same membrane | does not change later
+membrane_leak_frac | Protein passes into the filtrate, so a real retention effect reads as a fold near 1. | nothing (volumes and levels do not respond to protein passage) | nothing
+rinse_left_ml | Buffer left in the device dilutes the sample and lowers the fold if large. | Sample level at s3 and retentate level at s6, which share the device volume | does not change later
+rotor_radius_cm | Changes the g force, so the retentate volume and fold change. | Retentate level at s6. The speed display does not reflect radius. | does not change later
+tach_err_rel | True speed differs from the displayed speed, changing g and the retentate volume. | Retentate and filtrate levels at s6. The speed display shares the tachometer. | does not change later
+load_pipette_rel | Loads the wrong volume, with a small effect on the fold. | Sample level against marks at s3 | does not change later
+load_air_ml | Less sample is loaded, changing the final volume and fold. | Sample level at s3 | does not change later
+loaded_ml | A wrong loaded volume changes the fold. A small load gives less concentration. | Sample level at s3, which reads this volume against the device marks | does not change later
+load_read_off_ml | Only misreads the level, with no direct effect on the result. | Sample level at s3, which shares the error | does not change later
+device_dry_g | Wrong device mass in the weighing, with possible imbalance but little effect on the result. | not sure (balance difference and imbalance alarm) | does not change later
+balance_gain_rel | Small weighing error with little effect on the result. | not sure (the balance difference shares the balance) | does not change later
+balance_drift_g | Counterbalance mismatch with little effect on the result unless the imbalance stops the spin. | Balance difference at s4 (same balance) and imbalance alarm at s5 | Imbalance alarm and run time, otherwise nothing
+counter_mass_g | Imbalance, with little effect on the result. | Balance difference at s4 and imbalance alarm at s5 | does not change later
+spin_rpm | Low speed leaves more retentate and a lower fold. | Speed display at s5 and retentate level at s6 | Retentate and filtrate levels at s6
+spin_min | A short spin leaves more retentate and a lower fold. | Run time display and retentate level at s6 | Retentate level at s6 if it changes before then, otherwise nothing needed
+chamber_c | Temperature changes viscosity and flow, and heat might damage the protein. | Chamber temperature display, which may share the sensor, and retentate level | Retentate level, for flow effects only
+chamber_sensor_off_c | The true temperature differs from the display, changing flow. | Retentate level at s6. The temperature display shares the sensor. | does not change later
+retentate_ml | More retentate than expected lowers the fold. | Retentate level at s6 against the device marks, and filtrate level | does not change later
+sit_min | A long wait might let filtrate flow back or protein settle on the membrane, lowering the fold. | not sure (retentate level if liquid flows back) | does not change later
+end_read_off_ml | Only misreads the level, with no direct effect on the result. | Retentate level, which shares the error | does not change later
+resuspended_frac | Protein left on the membrane makes the retentate A280 low, so a real effect could read as a fold near 1. | nothing | does not change later
+left_behind_ml | Some retentate is lost in the device, with little effect on concentration. | nothing | does not change later
+recovered_ml | A wrong recovered volume may mean extra liquid diluting the sample, or a partial recovery. | Pipette dial volume, which is a setting and shares the pipette | does not change later
+filtrate_carry_ml | Filtrate carried into the tube dilutes the retentate and lowers the fold. | nothing | does not change later
+second_blank_residue_a | Offsets the retentate A280. A large positive residue in the blank lowers the reading. | Buffer re-read against the second blank, which shares that blank and pedestal | does not change later
+retentate_haze_a | Raises or otherwise distorts the retentate A280, mostly inflating the fold. | nothing | does not change later
+drop_ul | A drop that is too small may not form the full column, so the retentate reads low. | nothing (the blank re-read does not test the sample drop) | does not change later
+
+TRY | spectro_path_cm
+TRY | membrane_leak_frac
+TRY | resuspended_frac
+TRY | drop_ul
+TRY | stray_light_frac
+TRY | loaded_ml
+TRY | sit_min
+TRY | filtrate_carry_ml

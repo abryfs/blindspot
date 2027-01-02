@@ -1,0 +1,57 @@
+**How the rig works.** AMC release is read as counts over time and converted to nM using the on-plate standard. The result is the treated slope minus the vehicle slope. A real activator effect can vanish if the activator fails to reach or act on the treated wells, if it also reaches the vehicle wells, or if the signal or enzyme activity collapses or saturates.
+
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+block_c | Wrong assay temperature changes enzyme rates and could shrink the difference | Chamber display at s1, s5 and s8, which probably comes from the block sensor; vehicle rate at s8 | Display at s5 and s8; vehicle rate
+block_sensor_off_c | The controller drives the block to the wrong temperature; a large error could denature the enzyme or slow it | Display shares this sensor, so it would not show it; vehicle rate against past runs would show large shifts | Vehicle rate only
+lamp_rel | Scales the excitation and counts | Reference diode at s1 and s8 (shares ref_diode_gain); lamp-corrected standard; the AMC standard cancels much of it | Reference diode during the read (saved only); vehicle raw counts
+ref_diode_gain | Mis-scales the lamp correction, mostly cancelled by the standard | Reference diode reading, which is the thing itself; standard corrected counts | Reference diode during the read (saved only); not sure
+ex_off_nm | Poorer excitation and less signal | Lamp line self-test; standard counts and gain | Cannot change later
+dark_counts | Offset, which cancels in slopes unless very large | Dark counts at s1; blank well | Blank at s6 if before it; after that, vehicle raw counts only if very large
+ph_meter_off | Buffer adjusted to the wrong pH, changing activity | pH 7.00 standard check; the buffer pH reading shares the meter | Cannot change later
+buffer_ph | Changes enzyme activity and AMC fluorescence | Buffer pH on the meter (shares ph_meter_off); vehicle rate | Cannot change later
+sub_stock_mM | Substrate concentration wrong, which could change the activator effect | Vehicle rate | Cannot change later
+sub_stock_ul | As above | Tube level barely sees it; vehicle rate | Cannot change later
+sub_buffer_ml | Substrate dilution wrong | Substrate tube level; vehicle rate | Cannot change later
+sub_free_amc_frac | High background that could saturate the detector | Vehicle raw counts at the last read | Vehicle raw counts
+enz_stock_nM | Too little or too much enzyme, risking no signal or substrate exhaustion | Vehicle rate against past runs | Cannot change later
+enz_active_frac | Same as enzyme amount | Vehicle rate | Vehicle rate
+enz_stock_ul | Same as enzyme amount | Enzyme tube level (very coarse); vehicle rate | Cannot change later
+enz_buffer_ml | Enzyme dilution wrong | Enzyme tube level; vehicle rate | Cannot change later
+ice_c | Warm holding loses activity; freezing may damage the enzyme | Ice thermometer (saved only); vehicle rate | Vehicle rate
+ice_hold_min | Loss of activity | Vehicle rate | Cannot change later
+enz_well_ul | Wrong enzyme amount in wells | Well level by eye (coarse); vehicle rate | Cannot change later
+cmpd_work_uM | Wrong activator dose; too little gives no effect | Nothing | Cannot change later
+cmpd_well_ul | Wrong activator dose | Nothing for small volumes; well level by eye | Cannot change later
+carryover_frac | Activator in vehicle wells shrinks the difference | Vehicle rate, only if it leaves the accepted range | Cannot change later
+std_uM | Mis-scales the nM conversion | Standard counts and gain | Cannot change later
+std_well_ul | Mis-scales the conversion | Standard well level by eye; standard counts | Cannot change later
+bench_c | Affects plate starting temperature and pipetting | not sure; probably nothing | Cannot change later
+well_c | Wells at the wrong temperature while the display looks normal | Vehicle rate; the display does not measure the wells | Vehicle rate
+preinc_min | Activator binding or enzyme stability differs | Incubation time on the log; vehicle rate | Cannot change later
+evap_ul | Concentrates the wells | Nothing for small amounts; vehicle rate if large | Vehicle rate
+plate_seat_mm | Misaligned optics and lower or uneven signal | Standard and gain at s6; vehicle raw counts | Vehicle raw counts and rate
+pmt_sens | Changes the counts scale | Gain chosen and standard counts | Vehicle raw counts and rate; a change after the standard mis-scales the conversion
+focus_off_mm | Less signal | Gain and standard counts | Vehicle raw counts and rate
+plastic_glow_uM | Background offset | Blank well | Cannot change later
+inj_cal | Wrong substrate volume | Balance test shots | Cannot change later
+inj_air_ul | Short injection | Test shots, only if the air is present then; vehicle rate | Cannot change later
+inj_ul | Wrong substrate volume | Test shots; vehicle rate | Cannot change later
+sub_line_c | Cold or hot substrate disturbs the well temperature or degrades substrate | Vehicle rate, if large | Vehicle rate
+shake_s | Poor mixing | Shake time log (saved only); not sure about vehicle rate | Cannot change later
+bleach_per_read | Lowers slopes and can flatten the difference | Vehicle rate | Cannot change later
+light_leak_counts | Offset or noise, cancelled in slopes if steady | Vehicle raw counts, only if very large | Cannot change later
+bubble_frac | Distorts some wells' signal and slope | Nothing for treated wells; vehicle rate if vehicle wells are hit | Cannot change later
+
+I have spread the tries across the steps. s4 gets none, because the sheet already shows that nothing reads the activator dose.
+
+TRY | block_sensor_off_c
+TRY | sub_free_amc_frac
+TRY | enz_active_frac
+TRY | well_c
+TRY | pmt_sens
+TRY | sub_line_c
+TRY | bubble_frac
+TRY | ice_c

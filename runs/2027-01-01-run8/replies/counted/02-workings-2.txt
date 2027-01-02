@@ -1,0 +1,64 @@
+**Workings**
+
+s1 (cutting solution)
+- balance_off_g | wrong sucrose mass changes osmolality and slice health, with little effect on the drug ratio | osmometer at s1 (same solution) | nothing except the s5 slice count and s7 baseline slope, which share slice health
+- water_off_ml | same as above | osmometer at s1 (same solution) | same as above
+- cut_osm | osmolality is off and slices are stressed | osmometer at s1 (same solution) | s5 whole-slice count and s7 baseline slope, which share slice health
+- osmometer_off | the meter is wrong but the solution is fine, so no effect on the result; a large error trips the range | osmometer at s1 | nothing, and no harm
+- gas_co2_pct | pH is off and slices are stressed | pH meter at s1 (same bubbled solution) | s5 slice count and s7 baseline slope
+- ph_meter_off | the meter is wrong but the solution is fine, so no effect | pH meter at s1 | nothing, and no harm
+- rotameter_off_l_min | only the gauge is wrong, so no true effect | rotameter at s1 | nothing, and no harm
+- carbogen_l_min | poor oxygenation or pH of the cutting solution | rotameter at s1 (same gas line) | s5 slice count and s7 baseline slope
+
+s2 (chilling)
+- chamber_c | warm cutting gives poorer slices | thermocouple at s2 and again at s5 (same chamber) | the s5 thermocouple
+- ice_fill | the chamber warms | thermocouple at s2 (same chamber) | the s5 thermocouple
+- probe_off_c | the probe reads wrong, so the reading itself is off and the chamber is fine | thermocouple at s2 and s5 (same probe) | the s5 thermocouple
+
+s3 (blade)
+- blade_dull | rougher cutting and damaged slices | not sure; optical checker at s3 only partly | s5 slice count and s7 baseline slope share slice health
+- z_deflect_um | cell damage at the slice surface | optical checker at s3 (same deflection) | s5 slice count and s7 baseline slope
+- vibrocheck_off_um | the checker misreads, so true deflection can be bad while the reading looks fine | nothing direct | s5 slice count and s7 baseline slope (slice health)
+- amp_off_mm | cutting amplitude is off and slices are damaged | amplitude reading at s3 (same setting) | s5 slice count and s7 baseline slope
+
+s4 (block)
+- dissect_s | slow dissection gives poorer tissue | stopwatch at s4 (same time) | nothing except the baseline slope
+- block_tilt_deg | slices are cut off-angle | tilt by eye at s4 (same tilt) | s5 slice count
+- glue_hold | the block shifts during cutting | brush nudge at s4 | s5 slice count and thickness
+
+s5 (cutting)
+- stage_gain | actual travel and thickness are off | not sure; the controller thickness may only show the command | s7 baseline slope, and the s5 slice count if the error is large
+- advance_gain | same as above | not sure, as above | s7 baseline slope
+- slice_um | slices are too thick or thin, which changes health and slope size | controller thickness (saved only) | s7 baseline slope
+- dead_um | cut is lost to blade dead zone, so thickness is off | controller thickness (saved only) | s5 slice count and s7 baseline slope
+
+s6 (recovery)
+- recover_bath_off_c | the bath is really off | water bath display (same bath) | baseline slope
+- recover_cool_c | the holding chamber is cooler than the bath | bath display shares the bath only, so not sure | baseline slope and drift
+- recover_min_err | recovery time is wrong | notebook time (same quantity) | nothing
+- recover_frit_open | gas delivery is poor and slices are hypoxic | rotameter on the line shares gas flow only upstream of the frit, so not sure | baseline slope and drift
+
+s7 (recording)
+- pump_gain | perfusion rate is off | cylinder at s7 (same flow) | nothing
+- perf_ml_min | flow changes after the s7 reading, so the drug arrives slowly or not at all and the effect is lost | cylinder at s7 (same flow) | nothing
+- rec_c | the bath temperature moves after s7 | thermistor at s7 | thermistor at the end of s8 (same bath)
+- rec_probe_off_c | the thermistor is off, so its reading is off | thermistor at s7 and s8 (same probe) | s8 thermistor
+- elec_off_um | the electrode drifts and the slope changes | baseline slope at s7 (same electrode) | nothing after the baseline
+- stim_gain | the stimulus scale changes after baseline, so the percent change is shifted or hidden | baseline slope at s7 | nothing after the baseline
+- amp_gain | the amplifier gain changes after baseline, so the percent change is scaled | baseline slope at s7 | nothing after the baseline
+- creep_pct | slope drifts after the baseline | baseline drift at s7 | nothing after the baseline
+
+s8 (drug)
+- stock_mm | the wrong drug concentration, so the effect is lost | nothing | nothing
+- pipette_off_ul | the wrong drug amount, so the effect is lost | nothing | nothing
+- reservoir_off_ml | the wrong volume means a wrong concentration | reservoir graduation reading (same volume) | nothing
+- wash_min_err | the wash time is wrong | wash-in time on the file (same time) | nothing
+
+s1 | WATCHED | Osmolality, pH and gas faults are each read by a meter on the same solution, and any slice damage from later drift would show in the slice count and baseline slope.
+s2 | WATCHED | The thermocouple reads the chamber itself at s2 and again during cutting at s5, so any temperature fault or drift shows.
+s3 | WATCHED | Deflection and amplitude are read directly, and the remaining faults only damage slices, which the s5 slice count and s7 baseline slope would show.
+s4 | WATCHED | Dissection time, block movement and tilt are each read, and a later glue slip would show in the s5 slice count.
+s5 | WATCHED | Thickness faults would show in the thickness display, slice count or baseline slope, and none of them can erase a drug effect on its own.
+s6 | WATCHED | Bath temperature, gas flow and time are read, and poorer recovery from the unread faults would show in the baseline slope and drift, so the lab note holds.
+s7 | BLIND | Perfusion, stimulus gain, amplifier gain and electrode drift can all change after the last reading here and nothing later reads them, so a real effect could vanish unseen despite the lab note.
+s8 | BLIND | Stock concentration and pipetted volume set the drug dose and no reading shares them, so an under-dosed wash reads as no effect.

@@ -1,0 +1,36 @@
+**Workings**
+
+The result is reinforcers per minute, so it depends on the rat's behaviour, pellet delivery, counting and the session clock. These are judgements from the sheet before any tries.
+
+balance_zero_g | shifts the weights slightly; at its largest (5 g) it could misplace the rat in the deprivation window | s1 tare zero reads the zero directly and shares the balance; it stops the run beyond 0.5 g | nothing (cannot change later)
+balance_gain | scales the weights, by up to 10% | s1 reading of the standard, which shares the balance and the calibration weight | nothing (cannot change later)
+cal_mass_true_g | a wrong standard misleads the gain check, by up to 2 g; little effect on the rate | s1 reading of the standard, which shares the balance, so opposing errors could cancel | nothing (cannot change later)
+animal_mass_g | a rat outside the deprivation state responds differently, which could hide the effect | s2 body weight, which shares the balance; only values outside 320–360 g stop the run | nothing (cannot change later)
+pan_residue_g | the rat's weight reads high, so a rat that is too light could pass (up to 20 g) | s2 body weight, which includes the residue itself; not sure it would show | nothing (cannot change later)
+weigh_drift_g | biases the rat's weight by up to 10 g | s2 body weight, which shares the drift; s1 readings come before it | nothing (cannot change later)
+pellet_mass_mg | large pellets satiate the rat and small ones weaken reinforcement, changing the rate | s3 mean pellet mass, which shares the balance; stops outside 40–50 mg | nothing (cannot change later)
+dispense_reliability | missed pellets weaken responding and can make the count disagree with what was earned | nothing certain; the s3 pellet mass does not measure missed dispenses | nothing (cannot change later)
+hopper_fill | an empty or short hopper stops reinforcement partway through | s3 hopper count, only saved; it shares the hopper and is read before the session | nothing (cannot change later)
+lever_spring_n | a stiff or loose lever changes the response rate | s4 lever actuation force, which measures it directly (0.1–0.3 N) | nothing (cannot change later)
+switch_offset_n | presses register at the wrong force, so responses are missed or spurious | s4 lever force, not sure it includes the switch point | nothing (cannot change later)
+house_lux | abnormal light alters behaviour | s4 house light reading, which may share the light sensor | nothing (cannot change later)
+clock_rate | scales the session time and so the rate, by up to 20% | nothing | nothing
+timer_drift_s | wrong session duration, by up to 100 s | nothing | nothing
+applied_force_n | the rat's presses may fail to reach the actuation force, cutting the count (up to 2 N) | nothing; the s4 force check is earlier and concerns the lever | nothing
+chamber_temp_c | heat or cold suppresses responding (up to 30 °C off) | s5 chamber temperature, which may share its sensor | nothing, if it changes after the s5 reading
+beam_gain | pellets are miscounted | s6 gain with test pellets, which shares the beam counter | nothing (cannot change later)
+count_offset | adds or removes counts, by up to 50 | s6 dark reading, only saved; not sure it includes this offset | nothing (cannot change later)
+beam_baseline | false or missed detections | s6 dark reading, which shares the beam and is only saved | nothing (cannot change later)
+analyzer_gain | scales the reported rate | s7 analyzer gain check, which shares the analyzer; stops beyond 5% | nothing (cannot change later)
+analyzer_offset | shifts the reported rate, by up to 10 per minute, which could cancel a difference | nothing certain; a gain check may not see an offset | nothing (cannot change later)
+recorder_slope | distorts the cumulative record; not sure the rate is read from it | s7 recorder cal pulse, only saved | nothing (cannot change later)
+
+I used one try on each of steps s2 to s7. I skipped s1 because its two readings check the balance directly, and used that try for a second one at s5.
+
+TRY | chamber_temp_c
+TRY | applied_force_n
+TRY | dispense_reliability
+TRY | animal_mass_g
+TRY | switch_offset_n
+TRY | count_offset
+TRY | analyzer_offset

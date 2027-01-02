@@ -1,0 +1,79 @@
+**Workings**
+
+I assume humid storage raises povidone's water by several percent by mass, so a shift of a few percent *of the reading* cannot erase it. The result is taken as titrant volume × stored titer ÷ sample mass, less drift.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+
+solvent_ml | little effect unless the electrode is uncovered or the powder cannot dissolve | solvent level (s1), a direct look at the same liquid; vortex depth (s2) | undissolved powder (s7) for a large loss, otherwise nothing
+fill_off_ml | as for solvent_ml, with no direct effect on water found | solvent level (s1), which may share the cell marks (not sure) | cannot change later
+solvent_water_mg | none, as it is titrated away in s2 | nothing, and none is needed | cannot change later
+burette_gain | cancels between standardisation and sample | titer (s3) for a large error, though it uses the same burette | cannot change later
+burette_air_ml | air during standardisation lowers the titer and the result; air arising later raises the result | titer (s3), same burette; tartrate recovery (s4), same burette but independent water | nothing
+titrant_mg_ml | covered by the titer; a later rise in strength lowers the result, and a fall raises it | titer (s3) and recovery (s4), both using this titrant | nothing
+room_temp_c | changes titrant volume by about 0.1% per °C | room logger (s1), a separate sensor | nothing, but the effect is small
+
+**s2**
+
+cell_water_mg | leftover water lowers the titer; an over-titrated cell lowers the sample result by a few mg | indicator voltage (s2), same electrode; titer (s3) and recovery (s4) | nothing
+seal_leak_ug_min | mostly raises the result | drift (s2), measured through the same titrant and electrode | drift after titration (s8)
+desiccant_spent_frac | moisture ingress raises the result | tube colour and drift (s2) | drift after titration (s8)
+room_rh_pct | changes ingress and uptake, with a small effect | humidity logger (s2), a separate sensor | drift (s8), only through ingress
+electrode_offset_mv | a constant offset largely cancels; a later shift can stop the sample titration early and read low | indicator voltage (s2) cannot show it, because the titrator drives that same electrode's signal to the endpoint | nothing reliable; titration time (s8) only if it falls below 1 min
+stir_off_rpm | poor mixing or extraction | vortex depth (s2), by eye and independent | cannot change later
+stir_rpm | poor extraction reads low | vortex depth (s2) | undissolved powder (s7)
+
+**s3**
+
+balance_gain | largely cancels; at most about 2% of the reading | nothing, since weighings use the same balance | nothing
+balance_shift_mg | at most about 1–2% of the reading | nothing reliable, since weighings use the same balance | nothing
+std_mass_g | wrong titer | mass and titer (s3), which share the weighing; recovery (s4) is independent of it | cannot change later
+std_water_mg_g | wrong titer | titer (s3), which depends on this value; recovery (s4) is independent of it | cannot change later
+std_lost_mg | wrong titer | titer (s3); recovery (s4) | cannot change later
+
+**s4**
+
+tart_mass_g | affects only the check | tartrate mass and recovery (s4), sharing the weighing | cannot change later
+tart_water_frac | affects only the check | recovery (s4) for a large error | cannot change later
+tart_undissolved_frac | leftover tartrate could add water to the sample and raise it | recovery (s4) | cannot change later
+tart_lost_mg | affects only the check | recovery (s4) | cannot change later
+
+**s5**
+
+sample_mass_g | harmless if it is a real mass correctly weighed; an error in the recorded mass biases the result | boat mass (s5), same balance | cannot change later
+vial_loss_frac | water lost from the stored powder reads low, possibly down to the control | nothing | cannot change later
+weigh_exposure_min | longer exposure mainly adds water | nothing | cannot change later
+sample_uptake_mg | raises the result; a loss would lower it only slightly | nothing | cannot change later
+static_mg | small mass error | nothing reliable | cannot change later
+
+**s6**
+
+boat_residue_mg | corrected by back-weighing | back-weighing (s6), same balance | cannot change later
+neck_stuck_mg | undissolved-in-liquid powder reads low | neck by eye (s6), independent, for large amounts | cannot change later
+port_open_s | humid air raises the result | nothing certain | cannot change later
+port_water_mg | small water error | nothing | cannot change later
+in_cell_g | less powder in the cell than calculated reads low, by up to 0.2 g | nothing, as back-weighing shows only what left the boat | cannot change later
+
+**s7**
+
+extract_min | short stirring reads low | timer (s7); undissolved powder (s7) | cannot change later
+timer_off_min | actual stirring time differs from the displayed time | undissolved powder (s7); the timer shares the fault | cannot change later
+extract_rate_per_min | incomplete release reads low | undissolved powder (s7), independent | cannot change later
+
+**s8**
+
+side_reaction_mg | usually consumes iodine and reads high; a reverse reaction would lower it modestly | drift after titration (s8), only if still reacting | nothing
+titration_min | small drift-correction error | titration time (s8), same timer | nothing changes after this step
+tip_drop_ml | at most about 5 mg of water either way | nothing | nothing changes after this step
+
+**Verdicts**
+
+s1 | BLIND | Titrant that becomes stronger after the tartrate check would make the stored titer too low for the sample, reading low with no later reading to reveal it.
+s2 | BLIND | An electrode shift after the checks could end the sample titration early, and the indicator voltage cannot independently expose it, despite the lab note.
+s3 | WATCHED | A material titer error from the standard shows in the titer range or the tartrate recovery, and the balance errors are too small to hide the effect.
+s4 | WATCHED | Tartrate faults do not lower the sample result, and large ones stop the run on recovery.
+s5 | BLIND | Water lost from the vial before weighing removes the effect itself, and no reading would show it.
+s6 | BLIND | Powder that misses the cell still counts in the sample mass, and neither back-weighing nor looking at the neck need show it.
+s7 | WATCHED | Extraction bad enough to hide the effect should leave visible undissolved powder and stop the run.
+s8 | WATCHED | The faults here shift the result only modestly, too little to erase the assumed several-percent effect.

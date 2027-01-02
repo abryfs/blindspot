@@ -1,0 +1,53 @@
+**Workings**
+
+Format: thing | what being off does | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+- balance_off_g | wrong sucrose mass gives wrong cutting osmolality, so slices are stressed and may potentiate less | freezing point osmometer in s1, which measures the same solution, but osmometer_off can hide it | nothing
+- water_off_ml | wrong water volume gives wrong osmolality, with the same effect | osmometer in s1, which measures the same solution | nothing
+- cut_osm | osmolality of the cutting solution drifts, so slices are stressed | osmometer in s1, only if the error is present at that reading | nothing
+- osmometer_off | the osmometer misreads, so a bad solution can read as acceptable | nothing, because it is the instrument itself | nothing
+- gas_co2_pct | wrong CO2 shifts the pH and leaves slices stressed | pH meter in s1, which measures the same bubbled solution, but ph_meter_off can hide it | nothing
+- ph_meter_off | the pH reading is wrong, so a bad pH can read as acceptable | nothing, because it is the instrument itself | nothing
+- rotameter_off_l_min | true gas flow differs from the displayed flow, so oxygenation is poor | the s1 rotameter shows only the displayed value, so nothing reveals it | nothing
+- carbogen_l_min | true gas flow is wrong, so oxygenation is poor | s1 rotameter, which measures the same flow, but rotameter_off can hide it | nothing
+- chamber_c | the slicing chamber is too warm or cold, so slice quality suffers | s2 thermocouple and s5 thermocouple, which sit in the same chamber | s5 thermocouple during cutting
+- ice_fill | the ice is insufficient, so the chamber warms | s2 thermocouple and s5 thermocouple, which sit in the same chamber | s5 thermocouple during cutting
+- probe_off_c | the thermocouple misreads, but the true temperature is fine, so the result is not affected | s2 thermocouple, which misreads, and possibly stops the run falsely | nothing needed
+- blade_dull | a dull blade damages the tissue, so the drug effect is weaker | s3 deflection check and s5 whole-slice count only partly reflect it | s5 whole-slice count, weakly
+- z_deflect_um | vertical deflection damages the slices | s3 optical checker, which measures the blade itself | s5 whole-slice count, weakly
+- vibrocheck_off_um | the checker misreads, so a real deflection passes unnoticed | nothing, because it is the instrument itself | nothing
+- amp_off_mm | true amplitude differs from the display, so the tissue is damaged | s3 amplitude display, which shows only the setting | nothing
+- dissect_s | slow dissection leaves the tissue hypoxic and the slices unhealthy | s4 stopwatch, which times the same interval | nothing needed
+- block_tilt_deg | a tilted block gives poor, oblique slices | s4 eye tilt check, which looks at the same block | nothing needed
+- glue_hold | a loose block gives poor cutting | s4 brush nudge test, which tests the same block | s5 whole-slice count
+- stage_gain | real slice thickness differs from the displayed thickness | s5 controller thickness, which shows only the commanded value | nothing
+- advance_gain | real advance differs from the displayed advance, so thickness is off | s5 controller thickness, which shows only the commanded value | nothing
+- slice_um | the slice thickness is wrong, so the core may be hypoxic | s5 displayed thickness, which shows only the setting; the whole-slice count shows gross errors only | nothing
+- dead_um | backlash or dead travel changes the real thickness | s5 displayed thickness, which does not measure it | nothing
+- recover_bath_off_c | recovery temperature is wrong, so slices recover poorly | s6 bath display, which reads the bath but not necessarily the chamber | nothing
+- recover_cool_c | the holding chamber is cooler than the bath | nothing, because the bath display does not measure the chamber | nothing
+- recover_min_err | recovery time is wrong | s6 notebook time, which records the same interval | nothing needed
+- recover_frit_open | the frit is partly blocked, so oxygenation is poor | s6 rotameter, which shows line flow but not frit delivery | nothing
+- pump_gain | perfusion rate is wrong | s7 cylinder collection, which measures the same flow | nothing
+- perf_ml_min | flow drifts after the s7 check, so oxygenation and temperature change | s7 cylinder collection, only at that moment | s8 thermistor, weakly
+- rec_c | the recording temperature is wrong | s7 thermistor and s8 end thermistor, which sit in the same bath | s8 end thermistor
+- rec_probe_off_c | the thermistor misreads, but the true temperature is fine | s7 thermistor, which misreads | nothing needed
+- elec_off_um | the electrode moves after the baseline, so the slope changes and can mask or fake an effect | s7 baseline slope and drift, only before the move | nothing
+- stim_gain | stimulus gain changes after the baseline, so the slope scales and can mask the effect | s7 baseline slope, only before the change | nothing
+- amp_gain | amplifier gain changes after the baseline, so the slope scales | s7 baseline slope, only before the change | nothing
+- creep_pct | slope creep after the baseline can cancel a real potentiation | s7 20-minute drift, only during the baseline | nothing
+- stock_mm | wrong stock concentration gives a wrong dose, so an effect can vanish | not sure; no reading measures concentration | nothing
+- pipette_off_ul | wrong drug volume gives a wrong dose | nothing | nothing
+- reservoir_off_ml | wrong reservoir volume gives a wrong dose | s8 reservoir graduations, which measure the same volume | nothing needed
+- wash_min_err | wash time is wrong | s8 wash-in time on the file, which records the same interval | nothing needed
+
+**Steps**
+
+s1 | BLIND | cut_osm, gas_co2_pct and the instrument offsets can shift or hide a solution fault after or at the reading, leaving stressed slices with nothing later showing it.
+s2 | WATCHED | chamber_c and ice_fill are read by the s2 thermocouple and again by the s5 thermocouple during cutting, and probe_off_c does not change the true temperature.
+s3 | BLIND | blade wear, z deflection drift after the check, amplitude error and the checker offset can damage slices without any reading showing it.
+s4 | WATCHED | the stopwatch, brush nudge and tilt checks each measure their own fault, and a glue failure later would show in the s5 whole-slice count.
+s5 | BLIND | the controller thickness shows only the commanded value, so gain or dead-travel errors in real thickness are not measured.
+s6 | BLIND | the chamber cooling and frit blockage are not measured by the bath display or line rotameter, so the lab note that a fault would show is wrong.
+s7 | BLIND | electrode, stimulus, amplifier and creep changes after the baseline can mask a real potentiation with no later slope reading, so the lab note is wrong.
+s8 | BLIND | stock concentration and pipetted volume errors change the dose and no reading measures either of them.

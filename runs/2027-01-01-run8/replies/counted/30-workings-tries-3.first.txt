@@ -1,0 +1,79 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+
+air_c | Temperature stress or warmth changes anthocyanin in both trays and could shrink induction | Panel air temperature (may share the control probe), logger temperature (separate), hold temperatures at s5 | Hold temperatures at s5 show it only if it persists. A change during growth that reverts: nothing
+air_probe_off_c | Chamber is controlled to the wrong true temperature | Logger temperature at s1 and s5 (independent of the probe). Panel reading shares the probe and would not show it | Does not change later
+logger_off_c | No effect on the plants or result | Logger disagrees with the panel | Does not change later
+rh_pct | Alters water status and stress, probably a modest effect on the result | Panel humidity (may share the probe) | Nothing
+rh_probe_off_pct | True humidity is wrong | Nothing, if the panel shares the probe | Does not change later
+lamp_umol_per_pct | Wrong light per lamp setting, changing anthocyanin | Handheld sensor at tray height (independent of lamp calibration) | Does not change later
+par_umol | Low light weakens anthocyanin induction; high light raises the background | Handheld sensor at s1 (not sure whether it shares the quantum gain) | Nothing
+quantum_gain | Sensor misreads, so the light may be set wrongly | Nothing independent if the light is set using this sensor | Does not change later
+
+**s2**
+
+soil_dry_g | Pot weight target gives the wrong water content, causing drought or waterlogging | Pot weight reads total weight and would not show it. Rosette size and end pot weight might | Does not change later
+pot_scale_off_g | Slightly wrong watering | Nothing at s2, as the same scale is used. End pot weight probably shares the scale | Does not change later
+pot_water_g | Drought or excess water, changing background anthocyanin | Pot weight at s2, rosette diameter and end weight at s4 | Does not change later
+germ_frac | Fewer plants, with little effect on a per-weight result | Seedling count | Does not change later
+
+**s3**
+
+timer_err_h | Day length is wrong | Logger lights-on time (independent) | Does not change later
+day_h | Wrong photoperiod | Panel day length (programmed value) and logger file | Nothing
+emitter_frac | Wrong water delivery | Drip catch, rosette diameter, end pot weight | Does not change later
+irrigation_ml | Drought or flooding stress, which may mask induction | Drip catch, end pot weight, rosette diameter | End pot weight at s4. After that, nothing
+thrips_per_leaf | Damage induces anthocyanin or defences in both trays, shrinking the difference | Hand lens count | Nothing
+
+**s4**
+
+stock_mm | Wrong elicitor dose, possibly no induction | Nothing | Does not change later
+pipette_gain | Wrong dose | Nothing | Does not change later
+spray_mm | Wrong final dose | Nothing | Does not change later
+nozzle_frac | Less or more spray deposited | Spray used by sprayer weight, if the fault changes volume | Does not change later
+spray_ml | Wrong volume applied | Spray used | Does not change later
+spray_drift_frac | Control gets elicitor, shrinking the difference | Nothing, except perhaps control A530 staying within its wide range | Does not change later
+swapped_frac | Mixed treated and control pots can cancel the effect at about half swapped | Nothing | Does not change later
+
+**s5**
+
+late_h | Sampling at the wrong time after spraying | Nothing, if the written times don't record it (not sure) | Does not change later
+hold_h | Sampling too early or late | Written hold time (may share the error) | Does not change later
+treated_light_rel | Treated tray gets less light, offsetting induction | Nothing | Nothing
+washoff_frac | Elicitor is removed, so there is no induction | Nothing | Nothing
+
+**s6**
+
+disc_mg | Disc mass is off in both groups | Tissue weights | Does not change later
+tissue_t_mg | Treated mass differs, but the result is normalised by weight | Treated fresh weight at s7 | Does not change later
+tissue_c_mg | Same, for the control | Control fresh weight at s7 | Does not change later
+leaf_rank_off | Leaves of a different age may respond less | Leaf position record (may share the error) | Does not change later
+bench_min | Degradation before freezing | Time on the sheet | Does not change later
+surface_water_mg | Inflates fresh weight and dilutes content | Tissue weights, only if large | Does not change later
+
+**s7**
+
+balance_off_mg | Fresh weight bias | Check weight on the same balance | Does not change later
+dispenser_gain | Scales volume in both groups, so it cannot null a real difference unless extreme | Nothing directly; A530 ranges | Does not change later
+solvent_ml | Concentration shifts in both groups | A530 ranges | Does not change later
+hcl_pct | Poor extraction or colour development if low | A530 ranges | Does not change later
+extract_h | Incomplete extraction or degradation | A530 ranges | Does not change later
+cold_c | Degradation if warm | Cold room display | Nothing
+evaporated_ml | Concentrates extracts and could distort the difference if unequal | A530 ranges | A530 ranges, only if large
+blank_off_a | Offset that largely cancels in the difference | Blank re-read | Does not change later
+wavelength_off_nm | Small loss of signal in both groups | A530 ranges, weakly | Does not change later
+path_cm | Scales both groups | Nothing much | Does not change later
+stray_frac | Compresses high absorbance, shrinking the difference | Nothing, unless A530 leaves its range | Does not change later
+turbidity_a | Adds absorbance, partly corrected using 657 nm | A657 readings | Does not change later
+
+TRY | par_umol
+TRY | pot_water_g
+TRY | thrips_per_leaf
+TRY | washoff_frac
+TRY | leaf_rank_off
+TRY | evaporated_ml
+TRY | stray_frac
+TRY | air_c

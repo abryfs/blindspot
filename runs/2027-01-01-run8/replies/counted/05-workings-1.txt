@@ -1,0 +1,52 @@
+**Workings**
+
+chamber_c | wrong culture temperature slows or kills cells and can blunt the growth response | s1 display (shares the controlling probe) and flask thermometer; s3 and s6 display | s6 display up to s6; after that, only vehicle RFU, roughly, and it mainly affects both arms alike
+probe_off_c | controller holds the chamber at the wrong temperature while appearing correct, so growth can stall | s1 flask thermometer (independent); the displays share the probe | nothing reliable (vehicle RFU only if the loss of signal is gross)
+thermometer_err_c | no direct effect on the result, as it is only a check instrument | s1 flask thermometer against its limits, if the error is large | not applicable
+co2_pct | wrong medium pH alters growth | s1 display (shares the control sensor) and analyser; s3 and s6 displays; s6 pH | s6 pH; after that, nothing, with little effect expected
+co2_sensor_off_pct | controller holds the wrong CO2 level while the display looks normal | s1 analyser (independent); s6 pH | s6 pH; after that, nothing, with little effect expected
+analyser_err_pct | no direct effect on the result | s1 analyser against its limits, if the error is large | not applicable
+humidity_pct | evaporation concentrates the medium, and humidity may also bias the thermal conductivity sensor | s1 pan level only indirectly; s5 medium level (saved only); s6 pH | s6 pH and vehicle RFU, both only roughly
+pan_ml | a dry pan lowers humidity and increases evaporation | s1 pan level by eye (direct) | s5 medium level and s6 pH, only roughly
+cylinder_kg | an empty cylinder loses CO2 and pH rises | s1 pressure gauge; CO2 displays | s3 and s6 displays, s6 pH
+stock_cells_per_ml | little effect, because the dilution follows the count | s2 haemocytometer count | not applicable
+viable_frac | fewer live cells are seeded | s2 trypan fraction; s3 cover | not applicable
+count_ratio | a wrong count gives the wrong seeding density | s2 count if gross; s3 cover (independent) | not applicable
+seed_pipette_gain | wrong seeding density | s3 cover | not applicable
+seeded_cells | too few or too many cells, with crowding blunting the effect | s3 cover | not applicable
+attach_extra_h | changes the cell number or state at the media change | s3 cover | not applicable
+surface_quality | poor attachment | s3 and s5 cover | not applicable
+shelf_tilt_deg | uneven cells in wells, with little effect on the mean | s3 cover, if the unevenness is seen | s5 cover; after that, nothing, with little effect expected
+bath_off_c | medium is too hot or cold, and heat can damage the factor | s4 bath thermometer | not applicable
+bath_thermometer_err_c | no direct effect on the result | s4 bath thermometer, if the error is large | not applicable
+warm_short_min | medium is cold, or if warmed much longer the factor can lose activity | nothing (the thermometer reads the water, not the time or the factor) | not applicable
+medium_c | overheated medium can inactivate the factor | nothing for the factor (the thermometer reads the bath); s5 cover only if cells are visibly harmed | nothing
+stock_active_frac | inactive factor makes treated wells the same as vehicle | nothing | nothing
+dose_pipette_gain | too little factor is delivered | nothing (the dial shows the setting, not the delivery) | not applicable
+dose_ng_ml | wrong dose can remove the effect | nothing | nothing
+out_extra_min | cooling and pH shift stress the cells | s5 timer | not applicable
+timer_late_min | time out is under-recorded, with no direct effect on the cells | nothing (the timer is the thing affected) | not applicable
+dry_extra_min | drying injures or kills cells in both arms | s5 cover, and vehicle RFU if the injury is severe | not applicable
+aspirate_loss_frac | cells are sucked off | s5 cover | not applicable
+residual_ul | old medium dilutes the dose | s5 medium level (saved only) | not applicable
+add_pipette_gain | wrong volume of fresh medium | s5 medium level | not applicable
+added_ul | wrong volume and amount of factor | s5 medium level | not applicable
+microbe_cfu | contamination swamps or suppresses the cell signal | s6 cloudiness | s6 cloudiness; after that, little time to act
+grow_extra_h | too short gives no time for an effect, and too long lets vehicle catch up at confluence | vehicle RFU only for extreme values; nothing records the duration | not applicable
+medium_bicarb_mm | wrong pH | s6 pH | not sure; only vehicle RFU after s6, with little effect expected
+door_open_min | temporary cooling and CO2 loss slow growth | not sure; the s6 displays and pH may have recovered by the time they are read | not applicable
+dye_pipette_gain | scales the dye signal in all wells | s7 blank and vehicle RFU | not applicable
+dye_extra_h | a long incubation can exhaust the dye and compress the difference | s7 vehicle and blank RFU (same reader and dye) | not applicable
+reader_gain | scales all signals and largely cancels in the ratio | s7 blank and vehicle RFU | not applicable
+reader_off_rfu | cancels on blank subtraction | s7 blank RFU | not applicable
+blank_stray_cells | raises the blank and inflates the gain, without nulling it | s7 blank RFU, if large | not applicable
+
+**Steps**
+
+s1 | BLIND | A probe offset that develops after the flask thermometer reading leaves the display looking normal while a wrong temperature can stall growth and hide the effect.
+s2 | WATCHED | Seeding errors large enough to matter should show in the independent phase contrast cover at s3.
+s3 | WATCHED | Attachment time and surface faults show in the cover readings, and tilt is unlikely to erase the effect.
+s4 | BLIND | Inactive stock, a wrong delivered dose or overheated medium can remove the factor's action while the bath thermometer and pipette dial read normally.
+s5 | WATCHED | Cell loss, volume errors and contamination have cover, level or cloudiness readings, and the timing faults are unlikely to null the effect unseen.
+s6 | BLIND | A wrong growth period can remove the difference between arms with no record of time and with vehicle signal still in range.
+s7 | WATCHED | Reader and dye faults either cancel in the blank-corrected ratio or, if large enough to compress it, should push the blank or vehicle readings out of range.

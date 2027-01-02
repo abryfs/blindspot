@@ -1,0 +1,55 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+balance_span_err | Scales the weighings. A shift between tare and final weighing acts on the whole flask mass (up to about 0.2 g at 200 g). | s1 check weight shows errors above about 5e-5. It shares the balance, but the 200 g weight is an outside reference. | Nothing. The s8 empty-pan reading shows zero, not span.
+balance_zero_g | Shifts a weighing, and so the yield. | s1 check weight, and s8 empty pan, if above about 0.01 g. Both use the same balance. | The s8 empty pan, for a zero shift still present then.
+flask_g | Wrong tare, which goes directly into the yield. | Nothing for plausible errors. The saved flask weight is the number itself, and its 150–220 g range is too wide. | Not applicable.
+flask_damp_g | Tare too high, so yield reads low once the water has dried off. | Nothing. | Not applicable.
+solution_ml | Changes the solvent load, with probably little effect on yield unless solvent is left behind. | s2 level by eye and s6 distillate show only large errors. | Not applicable.
+transfer_left_frac | Product left behind, so yield reads low. | Nothing for small or moderate losses. The s2 level by eye is far too coarse. | Not applicable.
+drying_agent_g | Solid carried into the flask raises the yield. | Nothing. | Not applicable.
+bath_c | Changes evaporation rate and heat exposure of the product. | s3 and s6 bath display show excursions outside their ranges. The display presumably shares the bath probe. | Nothing after s6.
+bath_probe_off_c | True bath temperature differs from that shown: residue may keep solvent, or product may be overheated. | Nothing reliable. The bath display shares the probe. Distillate and bump trap show only gross effects. | Not applicable.
+coolant_c | Poorer condensation, with little effect on the residue. | s3 chiller display (shares the coolant probe) and possibly s6 distillate. | s6 distillate, only if the change is large and before then.
+coolant_probe_off_c | True coolant temperature differs from that shown, with little effect on the residue. | Possibly s6 distillate, for large errors. The chiller display shares the probe. | Not applicable.
+bath_level_frac | Poorer heating, so solvent may be left. | s3 level by eye. | s6 distillate, only for a gross loss of heating.
+rpm | Changes evaporation rate and bumping. | s4 encoder display, outside 130–170. It shares the motor drive. | s6 distillate or bump trap, only for gross effects.
+drive_slip_frac | Flask turns slowly or not at all, giving slow evaporation or bumping. | Not the encoder, which reads the motor and not the flask. s6 distillate and bump trap show only gross effects. | Not applicable.
+joint_leak_mbar_l_s | Air and moisture get in, and drying pressure may rise. | Not sure. The controller hides it at s5, and the s7 display shows it only if pressure exceeds 20 mbar. | s7 display, only if large.
+flask_immersion_frac | Poorer heating, so solvent may be left. | s6 distillate, only for a large shortfall. | Not applicable.
+pressure_mbar | Changes evaporation rate and bumping. | s5 controller display, outside 140–160. It shares the gauge and controller. | s6 distillate or bump trap, only for gross effects.
+gauge_off_mbar | True pressure differs from that shown, including during drying, so solvent may stay or product may bump. | Nothing reliable. The s5 and s7 displays share the gauge. The saved vapour temperature is independent but has a wide range. | Nothing reliable.
+pump_ultimate_mbar | Weaker drying vacuum, so solvent may stay. | s7 display, only above 20 mbar. It reads through the gauge. | Not applicable.
+pump_speed_l_s | Slower pump-down and less margin against leaks. | Not sure. s6 distillate or s7 pressure would show only a severe loss. | Not applicable.
+distil_time_err_min | A short run leaves solvent for the drying step. | s6 distillate, only for a large shortfall. | Not applicable.
+vapour_c | Little direct effect on the result. | s6 vapour thermometer, outside 22–36 C. It is the measurement of this quantity. | Not applicable.
+distillate_ml | No direct effect on the residue mass. | s6 receiver volume, outside 115–165 ml. It is the same quantity. | Not applicable.
+solvent_left_ml | Extra load on drying, so yield may read high. | s6 distillate, only for large amounts, since it also depends on the starting volume. | Not applicable.
+bumped_frac | Product lost, so yield reads low. | s6 bump trap, only above 3 ml. Small losses pass. | Not applicable.
+dry_pressure_mbar | Residue keeps solvent, so yield reads high. | s7 display, only above 20 mbar. It shares the gauge. | Not applicable.
+dry_time_err_min | Short drying leaves solvent. | Nothing. | Not applicable.
+solvent_left_g | Adds mass, so yield reads high. | Nothing. | Not applicable.
+occluded_solvent_g | Adds mass, so yield reads high. | Nothing. | Not applicable.
+bath_water_on_flask_g | Adds mass, so yield reads high. | Nothing. | Not applicable.
+flask_temp_c | A warm flask disturbs the weighing, usually reading low. | Nothing. The empty-pan reading has no flask on it. | Not applicable.
+balance_draft_g | Shifts the final weight. | s8 empty pan, only if above 0.01 g and present at that moment. It uses the same balance. | Nothing if the draft comes during the flask weighing.
+vent_blown_frac | Product blown out, so yield reads low. | Nothing. | Not applicable.
+
+**Verdicts**
+
+s1 | BLIND | A wrong or damp tare goes straight into the yield, and no reading checks it.
+
+s2 | BLIND | Product left on the filter or drying agent carried into the flask changes the yield without any visible sign at the precision of a by-eye level.
+
+s3 | BLIND | A bath probe offset leaves the display looking normal while the true temperature could leave solvent in the residue or overheat the product.
+
+s4 | BLIND | The motor encoder cannot see drive slip, and the later distillate and bump trap readings catch only gross consequences.
+
+s5 | BLIND | A gauge offset misleads both pressure displays, so drying could run at a poorer vacuum than shown and leave solvent.
+
+s6 | BLIND | A small bumped loss stays within the 3 ml trap allowance and lowers the yield unnoticed.
+
+s7 | BLIND | Residual or trapped solvent and a short drying time add mass that no reading detects.
+
+s8 | BLIND | Water on the flask, a warm flask or product blown out on venting changes the result, and the empty-pan check sees none of them.

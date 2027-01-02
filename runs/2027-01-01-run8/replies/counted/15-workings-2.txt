@@ -1,0 +1,44 @@
+**Workings**
+
+laser_nm | Far from 920 nm, GCaMP's calcium-dependent signal can shrink towards zero | s1 wavelength readout (same laser controller and its calibration); s5 and s7 brightness (also depends on PMT, expression and optics) | s8 brightness ratio if brightness changes, but a wavelength change that leaves brightness similar is not sure to show
+laser_cal_off_nm | The true wavelength differs from the displayed one, and near 820 nm dF/F can almost vanish | nothing reliable: the s1 readout shares the calibration error, the thermal meter does not identify wavelength, and brightness may stay in range | nothing (it cannot change later)
+pulse_fs | Longer pulses weaken two-photon excitation and bury responses in noise | s5 and s7 cell brightness (independent of pulse width measurement) | s8 brightness ratio
+laser_w | Wrong laser output changes the power at the sample | s1 controller power (same laser's own sensor); s5 and s7 brightness | s8 brightness ratio
+path_trans | Loss in the optical path dims the signal | s1 power meter (shares meter_gain); s5 and s7 brightness | s8 brightness ratio
+pockels_bias_pct | Imaging power is too low or too high | s1 power meter (shares meter_gain); s5 and s7 brightness | s8 brightness ratio
+meter_gain | The power table is wrong, so true imaging power is wrong | s1 meter range for large errors (the meter itself); s5 brightness (independent of the meter), but not the software power, which comes from the table | nothing needed (it cannot change later)
+plate_play_um | Movement takes cells out of the ROIs or out of focus | s2 nudge test (range allows up to 50 um); s7 saved frame shifts (brain image, in-plane only) | s8 registered-image correlation
+arousal | A drowsy or stressed mouse can have strongly reduced evoked responses | s2 camera judgement (the same alertness, at that time only) | nothing
+expression | Poor or excessive expression weakens dF/F | s3 widefield fluorescence and s5 brightness (share the optics) | nothing needed (it cannot change later)
+water_fill | Lost immersion water destroys excitation and collection | s3 widefield and s5/s7 brightness (share the light path) | s8 brightness ratio
+window_tilt_deg | Tilt distorts the focus and puts part of the field at the wrong depth | s3 focus height difference (measures the tilt directly) | nothing needed (it cannot change later)
+window_trans | A cloudy window dims the signal | s3 widefield and s5 brightness | nothing needed (it cannot change later)
+leak_counts | Added light dilutes dF/F and adds noise, probably without removing it entirely | s5 dark frame (shares PMT offset) | s8 brightness ratio, for a large enough change
+stage_scale | Imaging is at the wrong depth, on the wrong cells | s4 reference correlation (independent of the stage scale); the depth readout shares the error | nothing needed (it cannot change later)
+pia_zero_err_um | Imaging is at the wrong depth | s4 reference correlation; the depth readout shares the zero error | nothing needed (it cannot change later)
+depth_um | Mapped cells are out of the focal plane | s4 reference correlation | s8 registered-image correlation and brightness ratio (sensitivity to small drift not sure)
+fov_shift_um | ROIs or mapped cells are missed | s4 reference correlation | s7 frame shifts and s8 registered-image correlation
+pmt_sens | Low sensitivity makes the signal noisy | s5 and s7 brightness (same PMT, but a loss lowers the reading) | nothing needed (it cannot change later)
+pmt_gain | The signal is lost in noise or clipped | s5 brightness and brightest pixels | s8 brightness ratio
+pmt_offset_counts | A wrong offset dilutes or distorts dF/F, or clips the baseline | s5 dark frame (direct) | s8 brightness ratio, for a large enough change
+monitor_cd | A dim or dark screen gives weak or no responses | s6 photodiode (measures the screen) | nothing
+monitor_dist_cm | Wrong distance changes the stimulus's visual angle and spatial frequency | s6 tape measure (direct) | nothing needed (it cannot change later)
+eye_clear | A clouded or closed eye gives weak or no responses | s6 eye camera (direct) | nothing
+stim_lag_ms | Analysis windows are misaligned with the responses | s6 photodiode edge (direct) | nothing
+brain_motion_um | Motion blurs traces or moves cells out of focus | s7 saved frame shifts (in-plane only) | s8 registered-image correlation
+bleach_per_min | Signal fades over the recording | s8 brightness ratio (same movie) | s8 brightness ratio
+missed_ttls | Frames and stimuli are misaligned, which can average responses away | s8 movie frames minus DAQ pulses, assuming these are the TTLs meant | the same s8 reading
+roi_shift_px | ROIs miss the cells, so evoked responses disappear | nothing | nothing needed (the result is read at this step)
+neuropil_frac | Over-subtraction can remove real responses | nothing | nothing needed (the result is read at this step)
+mislabelled_frac | Mislabelled trials mix stimulus and blank, cancelling the response | nothing | nothing needed (the result is read at this step)
+
+**Verdicts**
+
+s1 | BLIND | A wavelength calibration offset would leave the readout looking correct while the true wavelength could nearly abolish dF/F at an acceptable brightness.
+s2 | BLIND | Arousal can change during the recording, after its only reading, and suppress responses unnoticed.
+s3 | WATCHED | Water, window and tilt faults show in the widefield, focus or brightness readings, and a light leak is unlikely to erase a real effect entirely.
+s4 | WATCHED | The reference-image correlations check the actual field independently of the stage, both at placement and after registration, though their sensitivity to small depth drift is uncertain.
+s5 | WATCHED | Serious PMT faults show in the dark frame or brightness readings, and later offset changes are more likely to weaken or distort dF/F than erase it.
+s6 | BLIND | The screen can dim or the eye can cloud after the checks, and no later reading would show it.
+s7 | WATCHED | Motion, bleaching and missed pulses each have a saved or stopping reading, assuming the missed TTLs are the DAQ frame pulses.
+s8 | BLIND | Misplaced ROIs, excess neuropil subtraction or mislabelled trials can null the result, and no reading tests any of them.

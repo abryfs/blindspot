@@ -1,0 +1,52 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+- bal_sens | Weighed masses are scaled, at most about 2%, so the stock concentration shifts slightly. | The 20 g check weight display shares the scale factor. UV absorbance also tracks the true concentration. | Nothing, but a change only matters before the s3 weighing, and the UV check covers that.
+- bal_tilt_deg | Weighings read slightly low, about 1.5% at worst. | The level bubble shares the tilt. UV absorbance shows the concentration. | Nothing, but the effect is small and is covered by UV.
+- int_weight_err_mg | The balance adjustment is off by a fraction of a percent, so masses are barely affected. | The 20 g check weight display shares the adjustment. | Nothing, and it cannot change later.
+- check_weight_err_mg | Only the check itself is distorted. The inhibitor mass is untouched. | The check weight display. | Nothing needed.
+- powder_mg | The actual mass differs from what is intended, so the stock concentration changes. | UV absorbance tracks the true concentration. The powder display and mass by difference share the mass. | Nothing needed, since it is fixed after s3.
+- powder_active_frac | A lower active fraction means less real inhibitor, and the effect could vanish entirely. | Not sure any reading shows it. Balance readings see only the mass. UV sees total absorbing material, not active material. The only wells read are blank and vehicle, and neither holds inhibitor. | Nothing.
+- static_mg | The powder display is wrong, so the mass is wrong. | The powder display (±1 mg window) and mass by difference share the mass. UV absorbance also shows the concentration. | Nothing needed.
+- bal_zero_mg | The mass by difference is off, up to about 20%. | The emptied-boat display and the mass by difference share the zero. UV absorbance shows it too. | The emptied-boat reading would show a shift before it. A later change no longer matters.
+- left_on_boat_mg | Less powder reaches the flask. | The emptied-boat display and the mass by difference share it. UV absorbance also shows it. | Nothing needed.
+- spilled_mg | The flask gets less than the mass by difference says, up to about 40% low. | UV absorbance shares the true concentration. The balance readings do not show it. | Nothing needed.
+- flask_powder_mg | The powder in the flask differs from the calculated amount. | UV absorbance shares the concentration. The undissolved-solid reading may also show it. | Nothing needed.
+- flask_cap_err_ml | The volume is wrong, up to 40%, so the concentration is wrong. | UV absorbance shares the concentration. | Nothing needed.
+- meniscus_err_ml | The volume is wrong. | The meniscus reading and UV absorbance share the volume. | Nothing needed.
+- solvent_c | Only a negligible volume effect. | The bench thermometer shares it, but it is only saved. | Nothing, and the effect is negligible.
+- dmso_water_frac | Extra water can cause precipitation or degradation, leaving less active inhibitor. | Not sure. UV and the solid-seen reading show it only before their own steps. | Nothing. No reading after s6 looks at the stock's integrity.
+- stock_ml | The volume is wrong, so the concentration is wrong. | UV absorbance shares the concentration. | Nothing needed.
+- bath_c | Heat could degrade the compound. | The bath display shares the temperature. | Nothing after s5.
+- bath_probe_off_c | The display reads right while the real bath is hot, so the compound may degrade. | Nothing. The display is the faulty probe itself, and UV does not see degradation. | Nothing.
+- sonic_power | Incomplete dissolution. | The undissolved-solid reading and UV absorbance share it. | Nothing needed.
+- sonic_min | Incomplete dissolution. | The undissolved-solid reading and UV absorbance share it. | Nothing needed.
+- stock_mM | The real stock concentration can go anywhere from 10 mM down to 0. | UV absorbance shares the concentration, but only up to s6. | Nothing. After s6 no reading looks at the stock.
+- qc_pip_rel | Only the UV check reading is distorted. The label comes from mass and volume. | The UV reading itself. | Nothing needed, since it does not touch the result.
+- spec_blank_off | Only the UV reading is distorted. | The UV reading itself. | Nothing needed, since it does not touch the result.
+- freezer_c | A warm freezer degrades the stock. | The freezer display shares the temperature at s6. | Nothing. No later reading sees the stock's state.
+- store_days | Longer storage degrades the stock. | Nothing. | Nothing.
+- thaw_mix_frac | A poorly mixed aliquot has the wrong concentration. | Not sure. The pipette setting and the tube level do not see concentration. | Nothing.
+- take_pip_rel | The real stock volume taken is wrong, so the dilution is wrong, by up to 100% or more. | The pipette setting is only a setting. The tube level shares the volume, but 10 µl in 1000 µl is too small to see. | Nothing.
+- buffer_rel | The buffer volume is wrong. | The tube level shares the volume, and a large error would show. | Nothing needed.
+- work_uM | The working concentration is wrong. | Nothing. No reading sees concentration here. | Nothing.
+- well_pip_rel | The inhibitor volume in the well is wrong, possibly near zero. | Nothing. The vehicle wells do not get the inhibitor. | Nothing.
+- plate_c | The enzyme rate changes. | The incubator display shares the temperature at s8. The vehicle wells share the rate. | The vehicle wells are read at the end and share the rate.
+- incub_min | The incubation time is wrong. | The timer shares it. | Nothing needed.
+- enzyme_act | The signal level changes. | The vehicle wells share the activity. | The vehicle wells are read at the end.
+- well_uM | The well concentration is off by about 30%. | Nothing. | Nothing.
+- bg_rfu | The background is shifted. | The blank wells share the background. | The blank wells are read at the end.
+- treated_glow_rfu | Extra glow in the treated wells only, up to about 5000 RFU, which hides inhibition. | Nothing. Only the blank and vehicle wells are read. | Nothing.
+- reader_gain | The gain is wrong for all wells. | The vehicle and blank wells share the gain. | The vehicle wells are read at the end.
+- substrate_rel | The signal level changes. | The vehicle wells share the substrate amount. | The vehicle wells are read at the end.
+
+s1 | WATCHED | Balance errors here are at most a few percent, and the check weight, the bubble and the UV absorbance show them.
+s2 | BLIND | powder_active_frac can remove the active inhibitor while the balance readings and UV absorbance cannot see it.
+s3 | WATCHED | Powder lost or left behind changes the emptied-boat reading, the mass by difference or the UV absorbance.
+s4 | BLIND | dmso_water_frac can change later and spoil the stock, and no reading after s6 looks at the stock.
+s5 | BLIND | stock_mM can drop to zero after the UV check, and the bath probe offset hides a real overheat.
+s6 | BLIND | freezer_c can go warm after its display reading and degrade the stock with nothing to show it.
+s7 | BLIND | take_pip_rel, thaw_mix_frac, store_days and work_uM change the working concentration while the pipette setting and tube level do not show it.
+s8 | BLIND | well_pip_rel and well_uM change the inhibitor dose in the well, and only the incubator and timer are read, not the dose.
+s9 | BLIND | treated_glow_rfu raises only the treated wells, which no reading covers, so inhibition can be hidden.

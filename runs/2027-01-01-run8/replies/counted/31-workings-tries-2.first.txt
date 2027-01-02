@@ -1,0 +1,65 @@
+**Workings**
+
+"Curve + QC" below means the top standard OD and the QC pool. Both go through the same plate chemistry as the samples, so a fault that affects every well alike is partly cancelled by the curve. It shows only if it pushes those readings out of range.
+
+p200_err | changes coating and other small volumes; a large error weakens or distorts the signal, possibly in samples and standards differently | top standard OD, QC pool (s8); not sure which pipetting uses the P200, and QC and standards may share it | nothing
+capture_stock_mg_ml | less or more capture antibody; low capacity flattens the high end | top standard OD, QC (s8), which share the coated plate | nothing
+coat_ug_ml | same as capture stock | top standard OD, QC (s8), same coat | nothing
+coat_ul | changes the coated area, little effect unless very low | top standard OD, QC (s8), same coat | nothing
+ph_meter_off | buffer pH is really wrong while the meter reads in range, so binding is weaker | pH meter (s1) shares the fault and cannot show it; top standard, QC (s8) | nothing
+coat_ph | weaker coating | pH meter (s1); top standard, QC (s8) | nothing
+fridge_off_c | true temperature differs from the display; coating changes | door display (s1) shares the offset; top standard, QC (s8) | nothing
+fridge_c | coating changes, or the plate freezes or warms | door display (s1); top standard, QC (s8) | top standard, QC, though the coating step is over by then
+coat_h | under- or over-coating | notebook time (s1, saved only); top standard, QC | nothing
+balance_off_g | BSA mass is really wrong while the display reads in range | balance shares the fault; blanks (s8) | nothing
+block_bsa_pct | poor blocking gives high background that can swamp differences | balance display (s2), blanks (s8) | nothing
+block_ul | walls or wells partly unblocked, raising background in sample wells | blanks (s8), same volume | nothing
+block_min | short blocking raises background | bench timer (s2), blanks (s8) | nothing
+p1000_err | standard concentrations are off, scaling the results | P1000 set volume (s3) shows only the setting; QC (s8) | nothing
+std_vial_ng | curve is rescaled, so the difference is scaled | QC (s8), independent if the pool was not made from this vial | nothing
+std_recon_ml | curve is rescaled | QC (s8) | nothing
+std_rest_min | incomplete dissolving gives a weak standard and inflated results | timer (s3), QC, top standard (s8) | nothing
+serial_transfer_ul | curve shape is distorted, possibly flat where the samples fall | top standard is barely affected if it is the first tube; QC (s8) covers only one point | nothing
+serial_diluent_ul | curve shape is distorted | QC (s8), one point only | nothing
+well_std_ul | curve shifts against the samples | fill by eye (s4, saved only), QC, top standard | nothing
+well_sample_ul | sample signal shifts relative to the curve | fill by eye (coarse, saved only); QC only if loaded the same way | nothing
+sample_dilution | over-dilution puts samples at the floor, so the difference vanishes | nothing, as standards and QC are not diluted this way | nothing
+sample_lost_frac | analyte is lost from samples, so the difference shrinks to zero | nothing | nothing
+incub_off_c | true temperature differs; binding changes in all wells | display shares the offset; top standard, QC | nothing
+incub_c | binding changes | incubator display (s4); top standard, QC | s6 incubator display, QC
+shaker_rpm | binding kinetics change | speed display, top standard, QC | nothing
+incub_min | binding changes in all wells | timer, top standard, QC | nothing
+washer_pump_err | weak washing gives high background; harsh washing strips signal; it acts again at s7 | blanks, top standard, QC (s8) | nothing
+nozzle_off_mm | poor aspiration or scraping of the wells, possibly uneven across the plate | residual by eye (s5), blanks; QC and blanks occupy only some wells | nothing
+wash_ul | poor washing | blanks, QC (s8) | nothing
+wash_residual_ul | carry-over and dilution of the next reagent | residual by eye (s5), blanks | nothing
+wash_cycles_done | too few washes raise background | washer screen (s5), blanks | nothing
+detect_ab_ng_ml | signal is scaled | top standard, QC | nothing
+detect_ul | signal changes if very low | top standard, QC | nothing
+detect_min | signal changes | timer, top standard, QC | nothing
+hrp_dilution | signal is too low or saturated | top standard, blanks, QC | nothing
+hrp_activity | signal is too low or saturated | top standard, QC | nothing
+hrp_min | signal changes | timer, top standard | nothing
+tmb_ul | OD changes | top standard, QC | nothing
+tmb_strength | OD is scaled | top standard, QC | nothing
+tmb_preoxidised_od | raised background | blue tint by eye (s7), blanks | nothing
+room_off_c | true temperature differs; development rate changes | wall thermometer shares the offset; top standard, blanks | nothing
+room_c | development too fast (saturation) or too slow | wall thermometer (saved only), top standard, blanks, QC | top standard, QC
+tmb_min | under- or over-development | timer, top standard | nothing
+stop_ul | incomplete stop or dilution of the colour | top standard, QC | nothing
+read_delay_min | colour drifts | minutes noted (s8, saved only), top standard, blanks | nothing
+reader_gain_err | OD is scaled in all wells | top standard, QC, read on the same reader | nothing
+filter_off_nm | slightly lower OD | top standard, QC | nothing
+stray_light_frac | high OD is compressed, so high samples look alike | top standard, QC, read on the same reader | nothing
+plate_haze_od | added background, possibly uneven | empty plastic at 570 nm (saved only), blanks | nothing
+
+s4 already looks blind through sample_dilution and sample_lost_frac, so I have spent no try there. The second tries go to s5.
+
+TRY | fridge_c
+TRY | block_bsa_pct
+TRY | serial_transfer_ul
+TRY | washer_pump_err
+TRY | hrp_dilution
+TRY | room_c
+TRY | stray_light_frac
+TRY | nozzle_off_mm

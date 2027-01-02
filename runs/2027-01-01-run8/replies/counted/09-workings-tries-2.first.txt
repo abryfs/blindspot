@@ -1,0 +1,54 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+room_c | Shifts binding and drying behaviour, probably only mildly unless extreme | Room thermometer (s1); shares the thermometer, so a thermometer offset would mislead it | nothing
+room_thermometer_off_c | No direct effect on DNA; it misreports room temperature | Nothing independent; the room thermometer is the thing itself | not sure (listed as unable to change later)
+bead_stand_error_min | Beads too cold or warm if stood too short, changing binding | Nothing (the room thermometer reads the air, not the beads) | cannot change later
+bead_temp_c | Changes binding efficiency and pipetted viscosity | Nothing | nothing
+bead_evenness | Wrong bead-to-liquid ratio drawn, lowering recovery or shifting size cutoff | Bead bottle by eye (s1); shares the same bottle, and the eye is coarse | Possibly the mix or pellet by eye, coarsely
+bead_capacity_rel | Low capacity leaves DNA unbound, lowering recovery | Nothing | cannot change later
+sample_ul | Less or more DNA and a changed bead ratio, so recovery is wrong | Sample level by eye (s2), coarse; total level (s3) | cannot change later
+p200_gain | Wrong sample, bead, ethanol and other p200 volumes | Sample and total levels by eye, both coarse; they share the pipetted volumes | Eluate level and ethanol left, only for gross errors
+stock_ng_ul | Actual input differs from the entered value, so recovery is biased | Nothing | cannot change later
+bead_ul | Wrong PEG ratio; too little loses DNA | Total level by eye (s3), coarse | cannot change later
+bead_draw_frac | Fewer beads or less reagent drawn, lowering binding | Total level by eye, coarse; mix colour | cannot change later
+bead_drawn_conc_rel | Wrong bead amount, affecting capacity | Mix evenly brown by eye; it judges evenness more than concentration | cannot change later
+mix_evenness | Incomplete binding, lower recovery | Mix by eye (s3), the same property judged coarsely | cannot change later
+incubation_min | Short binding lowers recovery | Bench timer (s4); shares the timer rate | cannot change later
+incubation_late_min | Longer time off the magnet, probably little effect | Bench timer, if the delay is counted (not sure) | cannot change later
+timer_rate | Scales all timed steps | Nothing, since every time check uses the same timer | cannot change later
+well_temp_c | Changes binding | Nothing | nothing
+magnet_min | Short capture loses beads and DNA | Timer and cloudiness (s5); cloudiness is independent | cannot change later
+magnet_pull_rel | Weak pull loses beads | Cloudiness by eye (s5) | cannot change later
+plate_seat_gap_mm | Weak capture on the magnet, with beads lost in supernatant, washes or eluate | Cloudiness (s5), pellet in place (s6) | Eluate brown tint (s8), pellet by eye
+supernatant_left_ul | Carries PEG and salt forward and dilutes the first wash | Nothing clear; ethanol left is read after the washes | cannot change later
+pellet_lost_frac | Direct DNA loss | Pellet in place by eye (s6), catches only losses over about 30% | cannot change later
+ethanol_frac | Weak ethanol dissolves DNA off the beads during washes | Nothing | cannot change later
+ethanol_ul | Incomplete wash if low, probably a small effect | Nothing | cannot change later
+ethanol_left_ul | Carryover inhibits elution and adds volume | Ethanol left by eye (s6), same quantity; pellet surface (s7) | cannot change later
+dry_min | Under-drying leaves ethanol; over-drying hampers elution | Timer and pellet surface (s7) | cannot change later
+dry_late_min | Over-drying, lower elution | Pellet surface by eye; timer (not sure) | cannot change later
+airflow_rel | Over- or under-drying | Pellet surface by eye (s7) | nothing
+elution_ul | Concentration changes while calculation uses 25 ul | Eluate level by eye (s8), coarse | cannot change later
+elute_resuspended_frac | DNA stays on unresuspended beads | Nothing | cannot change later
+elute_min | Incomplete elution | Timer (s8) | cannot change later
+buffer_ph | Low pH impairs elution or the assay | Nothing | cannot change later
+eluate_bead_carry_frac | Beads in the eluate disturb fluorescence | Brown tint by eye (s8) | cannot change later
+assay_ul | Wrong eluate volume in the assay, so the result scales | Nothing | cannot change later
+p20_gain | Same scaling of assay volume | Nothing, unless standards are pipetted with it (not sure) | cannot change later
+dye_strength_rel | Changes the signal, largely cancelled by calibration | Standards 1 and 2, which share the dye | cannot change later
+qubit_gain | Largely cancelled by calibration | Standards, which share the instrument | cannot change later
+std_high_ng_ul | Calibration slope wrong, so the result is biased | Nothing; standard 2 RFU depends on it only weakly within a wide range | cannot change later
+tube_background_rfu | Offset in all tubes, mostly cancelled by calibration | Standard 1 RFU | cannot change later
+assay_tube_extra_rfu | Sample reads high or low, which could mask a loss | Nothing | cannot change later
+
+TRY | bead_evenness
+TRY | p200_gain
+TRY | bead_drawn_conc_rel
+TRY | well_temp_c
+TRY | plate_seat_gap_mm
+TRY | ethanol_frac
+TRY | airflow_rel
+TRY | elute_resuspended_frac
+TRY | assay_tube_extra_rfu

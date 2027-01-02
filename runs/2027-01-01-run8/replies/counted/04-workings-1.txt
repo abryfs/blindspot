@@ -1,0 +1,61 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+dewar_empty_kg | nothing of consequence, because taring removes it | empty dewar weight (same floor scale) | cannot change later
+scale_zero_kg | after taring, shifts the filled mass by up to a few kg; the rack should still stay cold | not the check weight (tare hides it) or net nitrogen (same scale); the s3 dipstick would show a changed level independently | s5 nitrogen left shares the scale; s5 temperature log would show only a serious shortage
+scale_gain | fills too much or too little nitrogen | 20 kg check weight (same scale, known mass); s3 dipstick | s3 dipstick and s5 temperature log
+room_o2_pct | nothing; it is a safety matter | room oxygen monitor (same cell) at s1, s2, s3 | nothing after s3
+o2_cell_gain | nothing; only the oxygen reading changes | room oxygen monitor, only if the error is large (it is the faulty instrument) | nothing after s3
+ln2_kg | too little could let the vials warm | net nitrogen (same scale); s3 dipstick | s5 nitrogen left and temperature log
+hose_pull_kg | wrong fill mass | net nitrogen with hose off (same scale, hose pull removed) | cannot change later
+hose_flash_frac | nothing; the fill uses more supply and takes longer | fill time, partly | cannot change later
+supply_bar | nothing; changes fill speed | supply pressure gauge (reads this pressure); fill time | nothing, and it no longer matters after the fill
+supply_gauge_off_bar | nothing; only the gauge reading changes | supply pressure gauge, if large (it is the faulty instrument) | nothing, and no effect on the result
+supply_kg | a short supply would underfill | float gauge; net nitrogen | no effect after the fill
+vent_m3_h | nothing; it is a safety matter | room oxygen monitor (separate from the ventilation) | s3 oxygen reading; nothing after that, with no effect on the result
+rack_kg | slightly changes boil-off and the "less rack" subtraction | s5 nitrogen left, only if large (same scale) | cannot change later
+rack_start_c | changes boil-off during cooling; no effect once the rack is cold | rack thermocouple, only if the rack stays warm | cannot change later
+rack_soak_min | a short soak leaves the rack warm when vials are loaded | rack thermocouple at s3 and s4 (same rack, single point) | cannot change later
+rack_temp_c | a warm rack damages the vials | rack thermocouple (the sensor is separate from the temperature it measures) | s4 thermocouple reading and s5 log
+tc_offset_c | nothing; only the temperature reading changes | rack thermocouple, if large (it is the faulty instrument) | s5 log, if large
+tc_cold_junction_off_c | nothing; only the temperature reading changes | rack thermocouple, if large (same instrument) | s5 log, if large
+dipstick_off_cm | nothing; only the level reading changes | frost line, if large | cannot change later
+cells_m | scales the recovery | total cell count (shares the counter, not the cells frozen), if large | cannot change later
+cool_rate_off_c_min | can kill most cells in both arms and hide the additive's effect | nothing; the freezer end temperature need not depend on the rate (not sure how the programme ends), and total count includes dead cells | cannot change later
+freezer_offset_c | vials are much warmer or colder than shown, which can damage both arms | nothing; the freezer display shares the offset sensor | cannot change later
+vial_temp_c | warmed vials lose viability | nothing; no reading is of the vials themselves, and the rack thermocouple is not sure to register them | nothing
+transfer_s | a long carry warms the vials | transfer time on bench timer | cannot change later
+air_temp_c | changes how fast vials warm in the carry; probably a modest effect | nothing | nothing
+cap_leak_frac | nitrogen enters vials, which may lose cells or burst | not sure; total count only if many cells are lost | cannot change later
+hold_h | little effect at nitrogen temperature | storage time from log sheet | cannot change later
+boiloff_kg_h | the dewar could run low or dry | nitrogen left and warmest logged temperature | s6 onward no longer depends on storage
+lid_loss_mult | the dewar could run low or dry | nitrogen left and warmest logged temperature | s6 onward no longer depends on storage
+retrieve_s | a long delay in room air warms the vials slowly and can kill cells in both arms | nothing; the thaw timer covers the thaw (not sure whether pre-warming would shorten it noticeably) | cannot change later
+bath_c | a wrong thaw temperature harms recovery | bath display and glass thermometer | no effect after the thaw
+bath_offset_c | may make the controller hold the wrong temperature | glass thermometer (independent of the bath sensor) | no effect after the thaw
+thermometer_off_c | nothing; only the thermometer reading changes | glass thermometer against the display, if large | no effect on the result
+thaw_s | under- or over-thawing lowers recovery | thaw time on bench timer | cannot change later
+vial_ml | scales the recovery | tube volume and total count, if large | cannot change later
+medium_ml | changes the dilution | tube volume (same tube) | cannot change later
+medium_pipette_err_frac | changes the dilution | tube volume (independent graduations) | cannot change later
+tube_read_off_ml | nothing; only the volume reading changes | tube volume, if large | cannot change later
+dmso_contact_min | long contact is toxic to cells | time from thaw to dilution | cannot change later
+add_s | adding medium too fast causes osmotic shock that can kill cells in both arms | nothing; not sure the thaw-to-dilution time includes the addition, and it would not flag a fast one | cannot change later
+sample_ul | changes the dye ratio and count | total cell count, only if large | cannot change later
+dye_ul | changes the dye ratio and staining | total cell count, only if large | cannot change later
+small_pipette_err_frac | largely cancels between sample and dye | total count only if the delivery fails badly | cannot change later
+chamber_depth_um | scales the count | total cell count (same slide and counter) | cannot change later
+focus_off_um | can make the counter misclassify live and dead cells and hide the difference | nothing reliable; total count can stay in range | cannot change later
+stain_wait_min | too short misses dead cells, and too long kills cells | time in trypan blue | cannot change later
+settled_frac | an unmixed sample biases the count | total cell count, if large | cannot change later
+
+**Steps**
+
+s1 | WATCHED | The scale and oxygen faults here either show in a reading or cannot plausibly erase a difference in recovery.
+s2 | WATCHED | Fill faults that matter show in net nitrogen, the dipstick or the temperature log, and the rest do not touch the result.
+s3 | WATCHED | A warm rack shows on the thermocouple, and the sensor and dipstick errors do not change the cells.
+s4 | BLIND | A wrong cooling rate or freezer offset could kill cells in both arms while the freezer display and other readings still pass.
+s5 | WATCHED | Excess boil-off or lid loss shows in the remaining nitrogen and logged temperature, and storage time matters little.
+s6 | BLIND | A long delay between retrieval and the bath could damage both arms, and no reading times it.
+s7 | BLIND | Adding the medium too fast could cause osmotic killing in both arms, and neither the tube volume nor the recorded time would reliably show it.
+s8 | BLIND | Poor focus could make dead cells count as viable while the total count stays in range, despite the lab's note that this step is checked.

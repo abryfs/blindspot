@@ -1,0 +1,8 @@
+s1 | WATCHED | Osmolality, pH and gas flow are each read against stop limits, and any later drift that harmed the slices would show in the s5 collection and the s7 baseline readings.
+s2 | WATCHED | The chamber thermocouple is read with a stop at this step and again during cutting, so a temperature fault would halt the run.
+s3 | WATCHED | A blade or deflection fault would be stopped by the deflection reading or show up as poor slice collection and a poor baseline downstream.
+s4 | WATCHED | Block movement and tilt are read with stops, and a slow dissection that harmed the tissue would show in the slice count and baseline.
+s5 | WATCHED | Whole-slice count and chamber temperature are read with stops, and a thickness fault would show up in the baseline slope and drift readings.
+s6 | BLIND | A recovery temperature, cooling or duration fault could leave the slices less responsive to the drug while the bath display, gas flow and a baseline within its wide range all still pass, so the lab's "checked" note is wrong.
+s7 | BLIND | A thermistor offset, or electrode, stimulus or gain drift after the baseline window, could shrink the apparent potentiation without any reading catching it, so the lab's "checked" note is wrong.
+s8 | BLIND | A wrong stock concentration or pipetted volume gives too low a dose, and the reservoir volume and wash-time readings would not reveal it.

@@ -1,0 +1,48 @@
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+organic_ml | Shifts retention, and a large error could move or lose the peak | Cylinder volume (same cylinder measurement), then standard retention time | Closing standard retention time
+buffer_ml | Changes the solvent ratio and so the retention | Buffer cylinder volume (same cylinder), then standard retention time | Cannot change later
+buffer_ph | May shift retention or peak shape | pH meter (shares the meter, which is sound if only the pH is off) | Cannot change later
+ph_meter_offset | Could leave the buffer at the wrong pH, with a possible retention shift | pH reading if the buffer was not adjusted to this meter (not sure), then standard retention time | Cannot change later
+dissolved_air_frac | Bubbles could disturb flow, baseline and areas | Not sure; pressure, retention time and standard area could show it | Closing standard area and retention time, if the disturbance persists
+pump_delivery_frac | Changes areas and retention times inversely with flow | Standard retention time (independent of the pump setting) | Closing retention time and closing standard ratio
+column_temp_c | Shifts retention slightly | Oven display (shares the oven sensor, which is sound here) | s7 oven display and retention times
+oven_sensor_offset_c | Puts the column at the wrong temperature and shifts retention | Not the oven display, which shares the sensor; standard retention time for a large error | Closing retention time
+column_resistance | Raises or lowers pressure, with little effect on areas | Pump pressure | s7 pressure alarm limits
+pressure_sensor_offset_bar | No effect on concentrations | Pressure display (shares the sensor) | s7 pressure limits, for a large offset
+column_plates | Broadens peaks but largely preserves their area | Standard plate count | Nothing for a moderate loss; closing standard only if integration is badly affected
+column_volumes_run | Poor equilibration makes retention drift | Standard retention time | Cannot change later
+lamp_output_frac | Changes noise, with little effect on area unless the lamp nearly fails | Lamp energy counts | Closing standard, for a gross failure
+wavelength_offset_nm | Changes response for the analyte | Deuterium line (shares the monochromator), and saved standard area | Closing standard ratio
+background_mau | A steady background does not change peak areas | Nothing at autozero, which removes it before the baseline reading | Nothing for a steady shift
+std_mass_mg | Scales both concentrations and their difference, without erasing it | Balance display, for a large error (same balance) | Cannot change later
+balance_gain | Scales both concentrations slightly | 100 mg check weight (same balance, known mass) | Cannot change later
+std_flask_ml | Scales both concentrations | Saved standard area, only for a large error | Cannot change later
+std_purity_frac | Scales both concentrations | Saved standard area, only for a large error | Nothing, as the closing standard is the same solution (not sure)
+pipette_gain | Scales the extract aliquots, and its effect may cancel if diluent uses the same pipette (not sure) | Vial fill by eye, only for a gross error | Cannot change later
+control_extract_ul | Changes the control alone and can cancel a real difference | Nothing; vial fill is too coarse | Cannot change later
+treated_extract_ul | Changes the treated alone and can cancel a real difference | Nothing; vial fill is too coarse | Cannot change later
+diluent_ul | Changes dilution, possibly in one vial only (not sure) | Nothing within the 700 to 1300 ul fill range | Cannot change later
+filter_recovery_frac | Loses analyte, and unequal loss could offset a difference | Nothing | Cannot change later
+control_in_treated_frac | Pulls the treated value towards the control | Nothing | Cannot change later
+tray_temp_c | May degrade or concentrate samples | Tray display (shares the tray sensor, which is sound here) | s7 saved tray temperature
+tray_sensor_offset_c | Puts the samples at the wrong temperature | Nothing, as the tray displays share the sensor | Nothing
+syringe_delivery_frac | A constant error cancels against the standard, while a later change scales sample areas | Saved standard area, for a large error | Closing standard ratio
+needle_height_error_mm | A gross error draws air or sediment and changes the injection | Standard area | Closing standard ratio, if the fault persists
+std_bubble_ul | Lowers the response factor and inflates both concentrations | Saved standard area | Cannot change later; closing standard also compares with it
+carryover_frac | Adds part of the previous injection to the next | Blank after standard (same needle path) | Nothing for a few percent, as the closing ratio tolerates 5%
+start_delay_min | Shifts retention times, not areas | Standard retention time, for a large delay | Cannot change later
+control_bubble_ul | Lowers the control area alone and can cancel a difference | Nothing; retention time does not measure injected volume | Cannot change later
+treated_bubble_ul | Lowers the treated area alone and can cancel a difference | Nothing | Cannot change later
+queue_delay_h | Longer waiting could degrade samples (not sure) | Nothing direct if samples are unstable; the tray log shows only temperature | Cannot change later
+closing_bubble_ul | Affects only the closing check, not the result | Closing standard ratio | Cannot change later
+control_baseline_error_mau | Biases the control area alone and can cancel a difference | Nothing | Cannot change later
+treated_baseline_error_mau | Biases the treated area alone and can cancel a difference | Nothing | Cannot change later
+
+s1 | WATCHED | Faults large enough to move or lose the peak should show in the cylinder, pH or retention-time readings, though the effect of dissolved air is less certain.
+s2 | WATCHED | Flow, temperature and equilibration faults large enough to matter should show in retention times or the closing standard, and plate or pressure faults do not erase an area difference.
+s3 | WATCHED | Optical faults either act equally on standard and samples, show in the lamp, wavelength or standard readings, or leave peak areas unchanged.
+s4 | WATCHED | Standard errors rescale both concentrations but cannot turn a real difference into zero, even where they go unnoticed.
+s5 | BLIND | A wrong extract volume or control carried into the treated vial can cancel the difference without visibly changing the fill level.
+s6 | WATCHED | The blank and closing standard catch gross faults, on my assumption that shifts within the 5% tolerance (including late carryover of up to about 3%) are too small to count.
+s7 | BLIND | A bubble in one sample injection lowers only that peak and can cancel the difference, with no reading of injected volume.
+s8 | BLIND | A baseline error on one sample peak can cancel the difference, and the closing-standard checks never examine sample integration.

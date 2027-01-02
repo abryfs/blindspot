@@ -1,0 +1,44 @@
+**Workings**
+
+strip_activity | scales every lactate reading, so it shrinks both rises and the difference between them | the control reading and the resting readings share the strip and meter, so they show a fault present at s1 or s4 | nothing shows a drop after the resting readings, because no later reading looks at lactate gain
+control_true_mM | a wrong control value makes the meter look off at the check but leaves the rats' readings alone | the control reading itself | nothing (it does not affect the result anyway)
+thermistor_off_c | wrong temperature compensation scales the lactate readings | the meter's temperature display shares the thermistor, but only shows gross errors | nothing shows a later change (the s7 display shares the thermistor, so it would show a shift only if it left the 15–35 range)
+meter_zero_mM | a constant offset cancels in rise = post minus rest | the control reading would show a big offset | nothing needed, since it cancels
+room_c | changes meter and sample temperature slightly | the room thermometer (saved only) and the meter temperature display | the s7 meter temperature display
+roller_mm | the true belt speed differs from the encoder value, so the work done changes | the tape-mark lap timing is independent of the encoder and shows it | nothing (fixed after s2)
+encoder_gain | the console speed reads wrong while the real speed stays the same | console against tape-mark timing | the s5 console speed would look off, but the result is unaffected
+motor_rpm | the real belt speed changes, so the work changes | console and tape-mark timing at s2 | the s5 console speed during the run
+bench_tilt_deg | the true incline differs from the frame scale | not sure (the frame scale may share the tilt, and the small error is likely minor) | nothing (fixed after s2)
+incline_deg | less incline means less work, so both rises shrink and the effect fades | the frame scale at s2 | nothing after s2, because no later reading sees incline
+grid_ma | changes how hard the rats are driven | the dry-bar meter at s2 | the lane times at s5 show it only partly
+balance_off_g | wrong masses lead to a wrong dose | the 200 g check weight | nothing (fixed after s3)
+treated_mass_g | wrong mass gives a wrong dose | the treated rat's weight on the balance | nothing
+stock_mg_ml | a weak stock gives a low dose, so the effect reads as none | nothing, because the volume check compares only volumes | nothing
+vehicle_drug_mg_ml | drug in the vehicle treats both rats, so the effect cancels | nothing | nothing
+given_ml | a wrong dose volume | syringe volume minus calculated volume | nothing
+dose_lost_frac | part of the dose is lost, so the dose is low | nothing | nothing
+rest_treated_mM | shifts the treated rise | the treated resting lactate reading is this quantity itself | nothing
+rest_vehicle_mM | shifts the vehicle rise | the vehicle resting lactate reading is this quantity itself | nothing
+rest_tail_fluid_frac | dilutes the resting samples, but the shift largely cancels between the two rats | the resting readings | nothing
+wait_min | the timing after dosing changes the drug effect | the wall-clock minutes since dosing | nothing
+belt_slip_frac | the belt runs slower than the motor, so less work and smaller rises | nothing, because the console speed comes from the motor encoder and a slower belt does not raise grid time | not sure that anything shows a later change
+run_min | a different run length | the bench stopwatch | nothing
+treated_rest_frac | the treated rat works less | the treated lane grid time | nothing
+vehicle_rest_frac | the vehicle rat works less | the vehicle lane grid time | nothing
+grid_shunt_frac | the lane counter under-reads, but the rats' work is unchanged | lane times | nothing (it does not affect the result)
+delay_treated_min | shifts the treated post value through lactate change over time | the treated draw time | nothing
+delay_vehicle_min | shifts the vehicle post value | the vehicle draw time | nothing
+post_tail_fluid_frac | tail fluid dilutes the post samples, so the post values fall and the rises converge | nothing, because the fill line checks volume, not blood content | nothing
+tube_ul | wrong fill volume | the fill-line reading | nothing
+fluoride_frac | the fluoride mix changes slightly | not sure (the fill line may not show it) | nothing
+tube_wait_min | lactate drifts in the tube before reading | minutes from draw to strip | nothing
+strip_drop_ul | an under-filled strip gives a wrong reading | the fill electrode | nothing
+sample_below_room_c | a cold sample changes the strip reading, scaling both rises | not sure (the meter display shows the meter's temperature, not the sample's) | nothing
+
+s1 | BLIND | strip_activity can drop after the resting readings, shrinking both rises, and no later reading checks lactate gain.
+s2 | BLIND | incline_deg can change after the frame-scale check, cutting the work and the lactate rise, and nothing later shows it.
+s3 | BLIND | a weak stock, drug in the vehicle or lost dose can erase the effect, and the checks cover only weights and volumes.
+s4 | WATCHED | the resting lactate readings and the wall-clock dosing time show each fault here, and a shared dilution largely cancels in the difference.
+s5 | BLIND | belt slip can cut the real work while the motor-encoder console speed and the lane times stay in range.
+s6 | BLIND | tail-fluid dilution of the post samples shrinks both rises, and the fill-line check sees only volume, not blood content.
+s7 | BLIND | a cold sample can scale the strip readings and neither the fill electrode nor the meter's temperature display shows the sample's temperature.

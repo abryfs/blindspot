@@ -1,0 +1,44 @@
+**Workings**
+
+balance_span_err | Scales the weighed masses. A change between the tare and the final weighing shifts the product mass, and so the yield | 200 g check weight at s1, which uses the same balance and shows only errors above about 5e-05 | nothing (the s8 empty pan is blind to span)
+balance_zero_g | Offsets a weighing, so the yield is shifted if the offset differs between tare and final | s1 check weight (same balance, only if above 0.01 g); s8 empty pan (same balance, above 0.01 g) | s8 empty pan, only above 0.01 g
+flask_g | The tare is wrong, so the yield shifts directly | s1 notebook weight, which is the same number and has a very wide range. Not sure it shows anything | cannot change later
+flask_damp_g | Water inflates the tare and may dry off by s7, so the yield reads low | nothing | cannot change later
+solution_ml | Less or more extract changes the product mass relative to theoretical | s2 level by eye (coarse); s6 distillate volume (indirect) | cannot change later
+transfer_left_frac | Product is left behind, so the yield reads low | nothing (the level by eye cannot resolve it) | cannot change later
+drying_agent_g | Solid carried into the flask makes the yield read high | nothing | cannot change later
+bath_c | Changes the distillation rate and bumping; possibly degrades product | s3 bath display (probably the same probe as the control); s6 bath display | not sure; nothing after s6
+bath_probe_off_c | The true bath temperature differs from the displayed one | nothing (the display shares the probe); the s6 vapour temperature is weakly related | cannot change later
+coolant_c | Poor condensation loses distillate to the pump; little effect on residue mass | s3 chiller display; s6 distillate volume | nothing after s6
+coolant_probe_off_c | Same as coolant_c, hidden from the display | s6 distillate volume (weakly) | cannot change later
+bath_level_frac | Poor heating leaves solvent behind | s3 level by eye; s6 distillate volume | s6 distillate volume if the change is before distillation; otherwise nothing
+rpm | Changes the evaporation rate and bumping | s4 encoder display (motor side); s6 distillate and bump trap | s6 readings; nothing after
+drive_slip_frac | The flask turns slower than the motor | nothing at s4 (the encoder is on the motor); s6 distillate and bump trap (weakly) | cannot change later
+joint_leak_mbar_l_s | Raises pressure and lets air or moisture in, leaving solvent behind | s5 controller (the controller may hide it); s7 drying pressure; s6 distillate | s7 drying pressure if large; nothing after s7
+flask_immersion_frac | Changes heating, leaving solvent or causing bumping | s6 distillate and bump trap | cannot change later
+pressure_mbar | Wrong pressure causes bumping or incomplete stripping | s5 controller display; s6 vapour temperature, distillate and trap | s6 readings; nothing after
+gauge_off_mbar | The true pressure differs from the displayed one, causing bumping or residual solvent | s6 vapour temperature and distillate (independent). The s5 display shares the gauge | s7 display shares the gauge, so not sure
+pump_ultimate_mbar | Poorer drying leaves solvent, so the yield reads high | s7 drying pressure (same gauge) | cannot change later
+pump_speed_l_s | Slower pull-down and drying | s5 and s7 pressure readings (weakly) | cannot change later
+distil_time_err_min | Solvent is left after distillation, mostly removed at s7 | s6 distillate volume | cannot change later
+vapour_c | Probably only a thermometer or vapour temperature deviation, with little effect on yield | s6 vapour thermometer (saved only) | cannot change later
+distillate_ml | Indicates solvent recovery, with little direct effect on yield | s6 receiver volume | cannot change later
+solvent_left_ml | Extra solvent that drying may not remove, so the yield reads high | s6 distillate volume (coarse) | cannot change later
+bumped_frac | Product is lost, so the yield reads low | s6 bump trap (sees liquid only if enough is carried over) | cannot change later
+dry_pressure_mbar | Incomplete drying, so the yield reads high | s7 controller display (same gauge) | cannot change later
+dry_time_err_min | Incomplete drying | nothing | cannot change later
+solvent_left_g | Residual solvent makes the yield read high | nothing | cannot change later
+occluded_solvent_g | Trapped solvent makes the yield read high | nothing | cannot change later
+bath_water_on_flask_g | Yield reads high | nothing | cannot change later
+flask_temp_c | A warm flask gives a buoyancy or convection error in the weight | nothing | cannot change later
+balance_draft_g | Error in the final weight | s8 empty pan (same balance, only above 0.01 g) | cannot change later
+vent_blown_frac | Solid is blown out on venting, so the yield reads low | nothing | cannot change later
+
+TRY | balance_span_err
+TRY | transfer_left_frac
+TRY | bath_level_frac
+TRY | joint_leak_mbar_l_s
+TRY | gauge_off_mbar
+TRY | bumped_frac
+TRY | occluded_solvent_g
+TRY | vent_blown_frac

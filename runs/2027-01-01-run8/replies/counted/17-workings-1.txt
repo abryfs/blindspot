@@ -1,0 +1,48 @@
+**Workings**
+
+balance_span_err | Scales the gross weighing, flask included. An error of 1e-3 on about 180 g is about 0.18 g, which shifts the yield either way. | The s1 check weight shows larger errors present at s1. It uses the same balance but compares it with a known mass. | Nothing: the s8 empty-pan reading cannot show a span error.
+balance_zero_g | Offsets a weighing and so the residue mass. | The s1 check weight (to about 0.01 g) and the s8 empty pan, both on the same balance. | The s8 empty pan.
+flask_g | A wrong tare moves the residue mass gram for gram. | Nothing: the saved flask weight is the suspect number, and its accepted range is very wide. | Cannot change later.
+flask_damp_g | Water in the tare evaporates later, so the yield reads low. | Nothing. | Cannot change later.
+solution_ml | Less or more solution changes how much product is in the flask. | The s2 level by eye and s6 distillate show only large errors. Both are coarse volume readings. | Cannot change later.
+transfer_left_frac | Product left behind lowers the yield. | Only a very large loss would show in the s2 level or s6 distillate. | Cannot change later.
+drying_agent_g | Solid carried into the flask raises the yield. | Nothing. | Cannot change later.
+bath_c | Changes the distillation rate and bumping. | The s3 and s6 bath displays, which presumably use the bath's own probe, and s6 distillate and trap. | s6 bath display, distillate and trap. After s6, nothing, with little effect expected.
+bath_probe_off_c | The true bath temperature differs from the display, so distillation is slower or bumps. Heat damage to the product is not sure. | The bath displays share the probe and cannot show it. A large effect shows in s6 distillate or trap. | Cannot change later.
+coolant_c | Warm coolant loses vapour to the pump, with little effect on residue mass. | s3 chiller display (same chiller) and s6 distillate. | s6 distillate. After s6, little effect.
+coolant_probe_off_c | As for coolant_c. | The chiller display shares the probe. s6 distillate shows a large loss of condensation. | Cannot change later.
+bath_level_frac | Low water slows heating. | s3 level by eye and s6 distillate. | s6 distillate, if the effect is large. Otherwise nothing, with little effect expected.
+rpm | Changes the evaporation rate and bumping. | s4 encoder display (same motor), s6 distillate and trap. | s6 distillate and trap. During drying, nothing.
+drive_slip_frac | The flask turns slower than shown, so evaporation is slower and bumping more likely. | The encoder is on the motor and cannot see slip. Large effects show in s6 trap or distillate. | Cannot change later.
+joint_leak_mbar_l_s | Raises the load on the vacuum, with little effect on mass. | A large leak shows on the s7 pressure display. | s7 display, if large.
+flask_immersion_frac | Changes the heating and distillation rate. | s6 distillate and trap. | Cannot change later.
+pressure_mbar | Too low bumps, too high leaves solvent. | s5 controller display (same gauge loop), s6 distillate, trap and vapour temperature. | s6 readings. After s6, little effect.
+gauge_off_mbar | The true pressure differs from the display, with the same consequences. | The controller display shares the gauge. s6 distillate and trap show large effects. | s6 readings. During full-vacuum drying it has little effect.
+pump_ultimate_mbar | Poorer drying leaves solvent. | s7 pressure display, through the gauge. | Cannot change later.
+pump_speed_l_s | Slower evacuation and drying. | s5 and s7 pressure displays, if large. | Cannot change later.
+distil_time_err_min | Changes how much solvent is left before drying. | s6 distillate, if large. Drying removes a small remainder. | Cannot change later.
+vapour_c | Mainly a temperature indication, with little effect on mass (not sure). | s6 vapour thermometer, which is only saved. | Cannot change later.
+distillate_ml | Affects the recovered solvent reading, not directly the yield. | s6 receiver volume. | Cannot change later.
+solvent_left_ml | Leftover solvent raises the yield if drying does not remove it. | A large amount shows as low distillate. A small amount does not show. | Cannot change later.
+bumped_frac | Lost product lowers the yield. | The s6 trap, but about 1% can stay below the 3 ml limit. | Cannot change later.
+dry_pressure_mbar | Poor vacuum leaves solvent, so the yield reads high. | s7 display (same gauge), only above 20 mbar. | Cannot change later.
+dry_time_err_min | Short drying leaves solvent. | Nothing. | Cannot change later.
+solvent_left_g | Residual solvent raises the yield. | Nothing. | Cannot change later.
+occluded_solvent_g | Trapped solvent raises the yield. | Nothing. | Cannot change later.
+bath_water_on_flask_g | Extra weight raises the yield. | Nothing. | Cannot change later.
+flask_temp_c | A warm flask gives a biased weight. | Nothing. | Cannot change later.
+balance_draft_g | Disturbs the gross weight. | The s8 empty pan, only if the draft also acts then and exceeds 0.01 g. | Cannot change later.
+vent_blown_frac | Residue blown out lowers the yield. | Nothing. | Cannot change later.
+
+**Verdicts**
+
+The s3 and s4 calls are the least certain. They assume heat damage is not a concern and that any disturbance large enough to matter shows in the distillation readings.
+
+s1 | BLIND | A wrong or damp tare, or a span shift after the check weight, changes the residue mass with no reading to reveal it.
+s2 | BLIND | A modest transfer loss or carried-over drying agent changes the yield while the level by eye stays in range.
+s3 | WATCHED | The displays cannot reveal their own probe offsets, but a disturbance large enough to matter should show in the distillate or bump trap.
+s4 | WATCHED | The encoder cannot see drive slip, but serious bumping or slow distillation should show at s6, and small effects should barely change the residue mass.
+s5 | WATCHED | A wrong true pressure large enough to matter shows in the distillate, bump trap or drying pressure.
+s6 | BLIND | A bumping loss of about 1% of the product can stay within the trap limit and lower the yield unnoticed.
+s7 | BLIND | Solvent retained or occluded in the residue raises the yield, and the pressure display cannot show it.
+s8 | BLIND | Water on the flask or residue blown out on venting changes the weight, and the empty-pan check shows neither.

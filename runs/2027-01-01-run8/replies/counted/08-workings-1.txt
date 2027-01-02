@@ -1,0 +1,74 @@
+**Workings**
+
+s1
+- source_mM | less compound reaches the wells, so inhibition reads lower | nothing; barcode, precipitate and level do not measure concentration | nothing
+- source_vol_ul | if too low, air is aspirated and the dose drops | the well level by eye, which reads the same volume (coarse) | nothing
+- source_undissolved_frac | less dissolved compound, so lower dose | the precipitate check, which looks at the same solid | nothing
+- source_turned | wrong compounds in the wells | the barcode match (a turned plate will not read) | nothing
+- source_swapped | wrong plate | the barcode match | nothing
+- bench_c | thaw temperature, a small effect on the compound | the room thermometer, which reads the same bench | nothing
+- source_c | plate temperature, a small effect on the compound | not sure | nothing
+
+s2
+- buffer_ul | a different volume changes the compound concentration | the buffer mass in one plate | the NIR well volume at s9
+- buffer_cassette_gain | same as buffer_ul | the buffer mass | the NIR well volume
+- nozzle_blocked_frac | some wells get less buffer | the buffer mass (total) | the NIR well volume
+- balance_zero_g | only shifts the mass reading, with no effect on the result | the mass reading itself | nothing
+
+s3
+- tips_missing_frac | wells get no compound | the tip presence count | nothing
+- tip_leak_frac | volume is lost, so the dose drops | the fill height by eye, which is coarse (±30%); a leak later is not seen | nothing
+- head_x_off_mm | the dispense is mis-centred | the centring check by eye at s3 only | nothing
+- head_z_lost_mm | wrong tip depth | the Z encoder at s3 only | nothing
+
+s4
+- source_nest_z_mm | aspirates air or the wrong volume | the fill height by eye (coarse) | nothing
+- plunger_gain | wrong volume drawn | the plunger encoder volume | nothing
+- plunger_stall_ul | less volume drawn | the plunger encoder volume | nothing
+- tip_clog_frac | less liquid drawn while the plunger still moves | the fill height by eye (coarse); the encoder does not see it | nothing
+- bubble_ul | less liquid drawn | the fill height by eye (coarse) | nothing
+- aspirated_ul | actual volume differs from the plunger travel | the fill height by eye (coarse) | nothing
+
+s5
+- dest_nest_z_mm | the compound is not dispensed below the surface, so mixing and dose change | nothing | nothing
+- dest_turned_plates | wrong orientation | the plate barcode reads | nothing
+- droplet_hang_frac | part of the dose stays on the tip | nothing; the log only counts dispenses | nothing
+- transferred_ul | the dose is wrong | nothing | nothing
+
+s6
+- enzyme_activity | scales all wells, mostly cancelled by the controls | the uninhibited control OD, which shares the enzyme | the uninhibited control OD
+- enzyme_hold_c | enzyme activity changes | the chiller probe, which reads the same reservoir | the uninhibited control OD
+- reagent_cassette_gain | the reagent volume changes | the reagent mass (saved only, but it counts) | the NIR well volume
+- substrate_stock_mM | substrate concentration shifts apparent inhibitor potency | only the uninhibited control OD, with a wide window (0.8–1.5) | the same control OD
+- enzyme_well_rel | enzyme amount in the wells | the uninhibited control OD | the same control OD
+- substrate_well_mM | same as substrate_stock_mM | the uninhibited control OD (wide window) | the same control OD
+- well_ul | the volume changes | the reagent mass | the NIR well volume
+
+s7
+- incub_c | changes the rate in all wells, mostly cancelled by the controls | the incubator display, which reads the same temperature | the uninhibited control OD
+- incub_offset_c | true temperature differs from the display, mostly cancelled by the controls | the uninhibited control OD | the same control OD
+- seal_gap_frac | evaporation | the NIR well volume at s9 | the same reading
+
+s8
+- pickup_late_min | longer reaction, applies equally to all wells | the scheduler time log | the uninhibited control OD
+- incub_min | same as pickup_late_min | the scheduler time log | the uninhibited control OD
+- stop_pump_gain | the stop volume differs, which is harmless once the reaction is stopped | the NIR well volume (the step-count reading does not see gain) | the NIR well volume
+- stop_ul | same as stop_pump_gain | the NIR well volume | the NIR well volume
+
+s9
+- lamp_rel | scales all ODs, cancelled by the controls | the lamp self-test | the control ODs
+- stray_light_frac | slightly compresses high OD | the uninhibited control OD (weak) | nothing
+- reader_zero_od | offset cancelled by the controls | the no-enzyme control OD | the same control OD
+- wavelength_off_nm | a small effect that cancels | the control ODs | the control ODs
+
+**Steps**
+
+s1 | BLIND | source_mM can be low enough to cut the dose and no reading measures concentration.
+s2 | WATCHED | The buffer mass and later the NIR well volume show any volume error that matters, and the balance zero does not touch the result.
+s3 | BLIND | A tip leak or a later head shift can cut the delivered dose while the tip count, Z check and coarse fill-height check still pass.
+s4 | BLIND | A clog, bubble or aspiration error within the ±30% eye-judged window leaves the plunger encoder reading normal.
+s5 | BLIND | Dispense height, droplet hang and transferred volume have no reading that measures them; the log only counts dispenses.
+s6 | BLIND | A substrate concentration error shifts inhibitor potency while the uninhibited control OD stays inside its wide window.
+s7 | WATCHED | Temperature and evaporation errors act on all wells and mostly cancel against the controls, and the display, control OD and NIR volume show the large ones.
+s8 | WATCHED | Timing and stop-volume errors affect all wells alike, and the time log, control OD and NIR volume show the large ones.
+s9 | WATCHED | Lamp, zero and wavelength errors cancel against the controls and are shown by the self-test and control ODs, and stray light has only a small effect.

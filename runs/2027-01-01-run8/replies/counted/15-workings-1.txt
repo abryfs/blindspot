@@ -1,0 +1,44 @@
+**Workings**
+
+laser_nm | Moves excitation away from 920 nm, giving dimmer cells and, far enough off, weaker or no dF/F | s1 wavelength readout (shares the controller and its calibration); s5 and s7 brightness (share the PMT and expression) | s7 first-minute brightness, then the saved last/first brightness ratio
+laser_cal_off_nm | The true wavelength differs from the displayed one, and near 820 nm GCaMP fluorescence barely depends on calcium, so dF/F can vanish | nothing reliable: the s1 readout shares the calibration, and brightness at s5 and s7 can stay in range | cannot change later
+pulse_fs | Longer pulses reduce two-photon signal and raise noise | s5 and s7 brightness, if the loss is large (shares PMT, expression and power) | s7 brightness, then the last/first ratio
+laser_w | Changes the power available and so the signal | s1 controller power readout (shares the laser controller); s5 and s7 brightness | s7 brightness and the last/first ratio
+path_trans | Changes power at the sample | s1 power meter (shares the optical path); s5 and s7 brightness | s7 brightness and the last/first ratio
+pockels_bias_pct | Makes delivered power differ from the power table | s1 power meter at the test setting (shares the Pockels cell); s5 and s7 brightness | s7 brightness and the last/first ratio
+meter_gain | Makes the power table wrong, so imaging power is wrong | s1 power meter (it is the faulty meter, but a large gain error puts its reading out of range); s5 brightness | cannot change later
+plate_play_um | Lets the head move, so cells leave their regions | s2 nudge test (direct, but accepts up to 50 um); s7 saved frame shifts | s7 frame shifts and s8 image correlation
+arousal | A drowsy or sleeping mouse, with eyes closing, can give little or no visual response | s2 behaviour camera (direct) | nothing
+expression | Too little gives a weak signal, and too much can blunt responses | s3 widefield fluorescence and s5 brightness (share the indicator itself) | cannot change later
+water_fill | Lost immersion water dims and blurs the image | s3 widefield fluorescence, s5 and s7 brightness (share the optical path) | last/first ratio and s8 image correlation
+window_tilt_deg | Tilts the imaging plane and degrades focus | s3 focus height difference (direct) | cannot change later
+window_trans | A cloudy window dims the signal | s3 widefield fluorescence and s5 brightness (share the window) | cannot change later
+leak_counts | Adds background that dilutes dF/F, but is unlikely to erase it | s5 dark frame (shares the PMT, and is taken before the monitor is placed) | s7 brightness only if large; otherwise nothing
+stage_scale | Puts the focus at the wrong depth | s4 field correlation (independent of the stage scale); the depth readout shares the scale | cannot change later
+pia_zero_err_um | Puts the focus at the wrong depth | s4 field correlation; the depth readout shares the zero | cannot change later
+depth_um | Takes the mapped cells out of the focal plane | s4 field correlation (the depth readout may not see it) | s8 saved image correlation
+fov_shift_um | Puts different cells in the field | s4 field correlation (direct) | s7 frame shifts and s8 image correlation
+pmt_sens | Changes signal size and noise | s5 mean and brightest-pixel brightness (share the PMT) | cannot change later
+pmt_gain | Causes a weak signal or saturation | s5 mean and brightest-pixel brightness (share the PMT) | s7 brightness and the last/first ratio
+pmt_offset_counts | Shifts the baseline and biases dF/F, but is unlikely to erase it | s5 dark frame (direct) | s7 brightness only if large; otherwise nothing
+monitor_cd | A dim or dark screen gives weak or no stimulation | s6 photodiode voltage (shares the screen) | nothing
+monitor_dist_cm | Changes the grating's size and spatial frequency on the retina | s6 tape measure (direct) | cannot change later
+eye_clear | A clouded or closed eye blocks the stimulus | s6 eye camera (direct) | nothing
+stim_lag_ms | Misaligns traces with the stimulus and reduces the evoked value | s6 photodiode edge timing (shares the trigger chain) | nothing
+brain_motion_um | Moves cells out of their regions or the focal plane | s7 saved frame shifts (lateral only) and s8 image correlation | the same readings, which cover the recording
+bleach_per_min | The signal fades over the recording | s8 saved last/first brightness ratio | the same ratio
+missed_ttls | Misaligns frames with the stimulus | s8 frames minus DAQ pulses (shares the pulse record) | the same count
+roi_shift_px | Regions miss the cells, so responses can read as zero | nothing: the s8 image correlation does not test region placement | cannot change later
+neuropil_frac | Over-subtraction can cancel real responses | nothing | cannot change later
+mislabelled_frac | Mixing up stimulus and blank trials can average the response away | nothing | cannot change later
+
+**Verdicts**
+
+s1 | BLIND | A wavelength calibration offset leaves the controller showing 920 nm while the true wavelength can remove calcium sensitivity and still give acceptable brightness.
+s2 | BLIND | The mouse can become drowsy or fall asleep after the s2 check, and no later reading measures alertness.
+s3 | WATCHED | Errors large enough to erase the response would show in widefield fluorescence, focus difference or brightness, while an unseen light leak mainly dilutes dF/F.
+s4 | WATCHED | Depth and field errors are tested against the reference image at s4, and later movement is covered by the saved shifts and image correlation.
+s5 | WATCHED | PMT faults large enough to matter show in the dark frame or brightness readings, and smaller later changes would not erase a response.
+s6 | BLIND | The screen can dim or the eye can cloud or close after the s6 checks, with nothing later to show that the stimulus was not seen.
+s7 | WATCHED | Motion, bleaching and missed pulses each have a reading covering the recording.
+s8 | BLIND | Misplaced regions, excessive neuropil subtraction or mislabelled trials can erase the response without changing any s8 reading.

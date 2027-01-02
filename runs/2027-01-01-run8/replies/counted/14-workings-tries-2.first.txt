@@ -1,0 +1,75 @@
+**How the rig works**
+
+The result is the sensor reading for the amended pot minus the reading for the control pot, converted with the s4 calibration slope. Faults that act on both pots alike mostly cancel or only rescale the difference. Faults that act on one pot only can offset a real effect.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- bal_zero_g | Shifts weighed masses, mostly alike for both pots, so little effect on the difference | Empty pan after tare (same balance and zero). The 2 kg re-read at s7 | 2 kg re-read at s7, only if the shift exceeds 3 g
+- bal_span_err | Scales all masses alike, so little effect | 2 kg after span adjustment (same balance and weight). 2 kg re-read at s7 | 2 kg re-read at s7, if large
+- bal_tilt_deg | Small proportional mass error in both pots | Level bubble (independent of the weighing) | 2 kg re-read at s7, only if very large
+- cal_weight_err_g | Scales all masses alike, so little effect | Nothing, because the span check and re-read use the same weight | Cannot change later
+
+**s2**
+- oven_c | Wrong starting moisture, shifting both pots' soil mass alike | Oven display (probably shares the oven's sensor). Mass change 22–24 h and moisture value | Nothing, and the drying is already done
+- oven_offset_c | Same as oven_c, with the true temperature differing from the display | Mass change and moisture value, only if the error is large | Nothing, and the drying is already done
+- oven_lost_h | Soil not fully dry, affecting both pots alike | Mass change 22–24 h | Cannot change later
+- airdry_gg | Different starting moisture, affecting both pots alike | Moisture from subsample (same soil) | Cannot change later
+- sample_regain_g | Moisture underestimated, affecting both pots alike | Moisture value, only if large | Cannot change later
+
+**s3**
+- soil_ctl_g | Control soil mass wrong, a modest shift in its water content | Control soil g from target (same balance). Height by ruler | Cannot change later
+- soil_amd_g | Same for the amended pot | Amended soil g from target. Height | Cannot change later
+- spill_ctl_g | Less soil in the control pot | Height, only if large. Not sure whether the soil weight reading comes after the spill | Cannot change later
+- spill_amd_g | Less soil or amendment in the amended pot | Height, only if large. Not sure about the weight reading | Cannot change later
+- pot_ctl_g | Wrong tare, so wrong soil and water targets for the control | Nothing, or s7 sensor minus weighing if large (shares the tare) | Cannot change later
+- pot_amd_g | Wrong tare, so wrong water in the amended pot | Nothing | Cannot change later
+- amend_g | Wrong amendment dose, weakening the effect if too little | Amended pot g from target, if beyond 10 g | Cannot change later
+- amend_err_g | Dose wrong without the weighing knowing, possibly removing the effect | Not sure, probably nothing | Cannot change later
+- amend_mix | Uneven mixing, so the sensor may miss the amendment | Nothing | Cannot change later
+- vol_ctl_l | Control packed volume wrong, changing volumetric water content | Height by ruler. s7 sensor minus weighing (shares the volume) | Cannot change later
+- vol_amd_l | Amended volume wrong, which can offset the effect | Amended height by ruler | Cannot change later
+
+**s4**
+- cal_vol_l | Slope wrong, which rescales the difference | Calibration slope (shares the calibration pot). s7 control check | Cannot change later
+- cal_uneven | Slope wrong | Slope. s7 check | Cannot change later
+- cal_contact | Slope wrong | Slope. Air-dry output. s7 check | Cannot change later
+- sensor_gain | Rescales the readings | Slope. s7 control check (same sensor) | s7 control check
+- sensor_offset_mv | Cancels in the difference | Output in air. s7 control check | s7 control check
+- supply_v | Rescales or shifts the output | Supply at the logger. Slope | s7 control check
+- lab_c | Small temperature effect on the sensor | Lab thermometer | s7 control check, only if large
+- cal_ec | Slope wrong | Slope. s7 check | Cannot change later
+
+**s5**
+- water_ctl_g | Control water wrong | After-drain weight (same balance). s7 control weight | Cannot change later
+- water_amd_g | Amended water wrong, which can offset the effect | Amended after-drain weight (same balance) | Cannot change later
+- drain_ctl_g | Control loses water | Control after-drain weight | Cannot change later
+- drain_amd_g | Amended pot loses water | Amended after-drain weight, not sure of the order | Cannot change later
+- irrig_ec | Sensor bias in both pots, mostly cancelling | s7 control check, if large | Cannot change later
+
+**s6**
+- chamber_c | Changes the drying of both pots | Temperature display. Control weight lost | Control weight lost and final weight
+- chamber_c_offset | Same, hidden from the display | Control weight lost | Control weight lost
+- chamber_rh | Changes the drying of both pots | Humidity display. Control weight lost | Control weight lost
+- chamber_rh_offset | Same, hidden from the display | Control weight lost | Control weight lost
+- fan_ms | Changes the drying of both pots | Control weight lost | Control weight lost
+- chamber_lost_h | Less drying of both pots | Control weight lost | Cannot change later
+- bench_pos_ctl | Control dries differently, shifting the difference | Control weight lost (same pot) | Cannot change later
+- bench_pos_amd | Amended pot dries faster, which can cancel the effect | Nothing | Cannot change later
+
+**s7**
+- contact_ctl | Control reads low, inflating the difference | Control sensor minus weighing | Nothing changes after this
+- contact_amd | Amended pot reads low, which can cancel the effect | Nothing | Nothing changes after this
+- uneven_ctl | Control reading biased | Control sensor minus weighing | Nothing changes after this
+- uneven_amd | Amended reading biased, which can cancel the effect | Nothing | Nothing changes after this
+- pot_warm_c | Small temperature bias in the sensor | Control check, if large | Nothing changes after this
+
+I skipped a try at s2 because its faults act on both pots alike. That frees a second try for s3.
+
+TRY | bal_zero_g
+TRY | amend_mix
+TRY | amend_err_g
+TRY | sensor_gain
+TRY | water_amd_g
+TRY | bench_pos_amd
+TRY | contact_amd

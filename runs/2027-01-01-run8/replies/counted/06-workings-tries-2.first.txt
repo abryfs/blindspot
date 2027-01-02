@@ -1,0 +1,64 @@
+**How the rig works**
+
+The count sets the seeding dilution, so count errors change the number of cells per well, in vehicle and treated wells alike. Inhibition can read as zero in these ways:
+
+- The compound doesn't act.
+- Cells don't grow, or grow differently.
+- The signal saturates, through too many cells or too much dye conversion.
+- A background signal common to all wells swamps the difference.
+- Treated wells get more cells than vehicle wells.
+
+**Workings**
+
+flask_total_m | changes cell yield and density; the count normally corrects it at seeding | flask confluence by eye (shares flask state, rough); live density at s4 (shares count) | not applicable
+dead_frac | fewer viable or less healthy cells, weaker growth and possibly less inhibition | counter viability (shares stain, optics and sample); vehicle image; vehicle confluence | vehicle confluence and signal, only if large
+clump_frac | miscount and uneven seeding | live density and mean cell size (share the counter); vehicle image; not sure | vehicle image and confluence, only partly
+resuspend_ml | changes density; the count corrects it | tube volume (shares the graduations); live density | not applicable
+sample_tip_loss_ul | wrong stain ratio, small count error | not sure; possibly live density | not applicable
+sample_ul | count biased, so seeding is wrong by the inverse factor | live density only if out of range (shares the error); vehicle image, confluence, signal | not applicable
+trypan_ul | dilution factor wrong, seeding wrong | same as sample_ul | not applicable
+trypan_pct | live and dead misclassified, density and viability biased | counter viability, background brightness (shares stain) | not applicable
+tube_settled_frac | unrepresentative sample, seeding too high or low | live density; vehicle image, confluence, signal | not applicable
+chamber_um | counted volume wrong, seeding wrong | bubbles or fill (weak); vehicle image and confluence | not applicable
+bubble_frac | undercount, so over-seeding | bubble reading (direct); vehicle image | not applicable
+focus_off_um | miscount and viability error | edge sharpness (direct); counter readings | nothing after the count; it should not matter then
+mag_err | area and size scale wrong, density biased | mean cell size (shares scale); vehicle image | not applicable
+lamp_rel | classification error | background brightness (direct) | nothing after the count; it should not matter then
+optics_specks | false cells counted, so under-seeding | viability, background, mean size; vehicle image | not applicable
+cell_um | size gating and count, and possibly a different cell state | mean cell size (only saved) | not applicable
+stock_pipette_gain | seeding density wrong | final volume (barely sensitive); vehicle image, confluence, signal | not applicable
+stock_ml | seeding density wrong | calculated volume (does not show the delivered volume); final volume; vehicle image | not applicable
+diluent_ml | seeding density wrong | final volume; vehicle image | not applicable
+stock_settled_frac | seeding density wrong | vehicle image, confluence, signal | vehicle confluence and signal, only if large
+multichannel_gain | all wells get more or fewer cells | vehicle image and signal | not applicable
+well_ul | cells and medium per well wrong | vehicle image and signal | not applicable
+trough_settling | cell number varies with dispensing order, which can differ between treated and vehicle | one vehicle image, which cannot show the difference | not applicable
+vehicle_cells_k | vehicle wells seeded differently; too few vehicle cells hides inhibition | vehicle image (direct), confluence, signal | not applicable
+treated_cells_k | more treated cells offsets inhibition and reads as no effect | nothing (the image is of a vehicle well) | not applicable
+dose_ul | underdosing hides the effect | nothing | not applicable
+compound_active_frac | loss of activity reads as no effect | nothing | nothing
+dmso_pct | toxicity in vehicle or treated wells shrinks the apparent effect | vehicle confluence and signal, if large | not applicable
+incubator_off_c | true temperature differs from display, changing growth | vehicle confluence and signal; the display shares the sensor | not applicable
+incubator_c | changes growth | temperature display at s7 and s8 | end display; a transient that recovers is not shown
+co2_off_pct | true CO2 differs from display, changing pH and growth | vehicle confluence and signal; not the display | not applicable
+co2_pct | changes pH and growth | CO2 display | end display; a transient that recovers is not shown
+hours_off | less time gives less divergence; more time can give overgrowth | vehicle confluence and signal | not applicable
+evap_frac | concentrates medium and compound, affects growth | not sure; vehicle confluence | not applicable
+attach_frac | fewer cells attach | vehicle confluence and signal | not applicable
+contaminant_k_eq | adds signal to all wells and hides inhibition | cloudiness, blank wells (cell-free, may not be contaminated) | not applicable
+resazurin_ul | changes signal | vehicle minus blank | not applicable
+dye_h | long development saturates the signal and compresses inhibition | vehicle minus blank (shares the signal) | not applicable
+reader_gain | scales signal, may clip | vehicle minus blank, blank | not applicable
+reader_offset_rfu | cancels in blank subtraction | blank wells | not applicable
+
+s7 can already be judged from compound_active_frac, which no reading would show. Its try therefore goes to incubator_c, to test the lab's claim that faults there show.
+
+TRY | clump_frac
+TRY | tube_settled_frac
+TRY | focus_off_um
+TRY | lamp_rel
+TRY | stock_settled_frac
+TRY | treated_cells_k
+TRY | incubator_c
+TRY | contaminant_k_eq
+TRY | dye_h

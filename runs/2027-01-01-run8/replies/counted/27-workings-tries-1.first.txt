@@ -1,0 +1,41 @@
+stock_mg_ml | A very low stock gives a retentate that is still concentrated by the same fold. A very high stock could saturate the retentate reading and compress the fold. | Starting A280 (s1), which rests on the stock itself and on the spectrophotometer path | Cannot change later
+stock_haze_a | Raises the starting A280, so the fold reads low. Large negative values would raise it. | A340 baseline (only saved) and starting A280 range, both read on the same sample | Cannot change later
+spectro_path_cm | A change between the two sample reads scales the retentate A280 against the start, so a shorter true path could pull the fold to 1 | Starting A280 shows it only if off at s1. The buffer re-reads have almost no absorbance, so they do not respond to path. | Nothing
+stray_light_frac | Compresses high absorbance, so the retentate reads low and the fold drops | Nothing clearly. The blank re-reads are near zero absorbance, and the starting sample is only weakly affected. | Nothing
+first_blank_residue_a | Offsets the starting A280, so the fold is biased | Buffer re-read against the stored blank (s1), which shares the blank but uses fresh buffer | Cannot change later
+membrane_perm_rel | Changes the flow rate, so the retentate volume is too large (little concentration) or very small | Retentate and filtrate levels (s6), which depend on the volumes and not on the protein | Cannot change later
+membrane_leak_frac | Protein passes into the filtrate, so the fold falls toward 1 | Nothing. Rinse volume and levels measure liquid, not protein. | Nothing
+rinse_left_ml | Dilutes the sample slightly. A large amount lowers the fold. | Not sure. Possibly the load level (s3) or retentate level (s6). The rinse collected by eye (s2) is related. | Cannot change later
+rotor_radius_cm | Changes the true g force, so the retentate volume is wrong | Retentate and filtrate levels (s6). The speed display shows rpm only. | Cannot change later
+tach_err_rel | True speed differs from the display, so the concentration changes | Retentate level (s6). The speed display shares the tachometer. | Cannot change later
+load_pipette_rel | Wrong load volume, which changes the fold | Sample level against the marks (s3), independent of the pipette | Cannot change later
+load_air_ml | Less sample is loaded, which lowers the fold | Sample level (s3) | Cannot change later
+loaded_ml | Wrong load volume, which changes the fold | Sample level (s3) and later the filtrate level (s6) | Cannot change later
+load_read_off_ml | Misreads the level only, with little effect on the result | Nothing independent. It is the level reading itself. | Cannot change later
+device_dry_g | Wrong counterbalance calculation or imbalance, with no direct effect on protein | Imbalance alarm (s5), or nothing if the counterbalance is matched on the balance | Cannot change later
+balance_gain_rel | Almost none, because both masses are scaled alike | Nothing, as the difference reading uses the same balance | Cannot change later
+balance_drift_g | Possible imbalance, with little effect on protein | Balance difference (s4), which shares the balance. Imbalance alarm (s5). | Imbalance alarm, if the change comes before s5. Otherwise nothing.
+counter_mass_g | Imbalance | Balance difference (s4) and imbalance alarm (s5) | Cannot change later
+spin_rpm | Too slow leaves a large retentate and a low fold | Speed display (s5), then retentate and filtrate levels (s6) | Retentate and filtrate levels (s6)
+spin_min | A short spin gives a low fold | Run time display and retentate level (s6) | Nothing needed after s6, as the spin is over
+chamber_c | Warming or freezing could change flow or damage protein | Temperature display (s5). Retentate level for flow effects. | Not sure. Flow effects would show in the levels, but protein damage would not.
+chamber_sensor_off_c | True temperature differs from the display, which could damage protein or change flow | Retentate level, for flow only. The display shares the sensor. | Cannot change later
+retentate_ml | A large retentate gives a low fold | Retentate level and filtrate level (s6) | Cannot change later
+sit_min | Back-flow or evaporation while sitting could change the retentate concentration | Retentate level (s6), if the volume changes enough | Cannot change later
+end_read_off_ml | Misreads the level only, with little effect on the result | Nothing independent. The filtrate level is a partial cross-check. | Cannot change later
+resuspended_frac | Protein stays on the membrane, so the retentate A280 is low and the fold falls toward 1 | Nothing. The pipette dial shows volume only. | Cannot change later
+left_behind_ml | Loses volume, with little effect on concentration | Not sure. The recovered volume dial is a setting and may not show it. | Cannot change later
+recovered_ml | Wrong recovered volume, with little effect on concentration | Pipette dial (s7), which shares the pipette | Cannot change later
+filtrate_carry_ml | Dilutes the retentate with filtrate, which lowers the fold | Nothing clearly. The dial shows volume only. | Cannot change later
+second_blank_residue_a | Offsets the retentate A280 downward, which lowers the fold | Buffer re-read against the second blank (s8) | Cannot change later
+retentate_haze_a | A positive value raises the fold. A negative value would lower it. | Nothing, as no A340 is read on the retentate | Cannot change later
+drop_ul | Too small a drop may break the column and misread the retentate | Nothing. The blank re-read is a separate drop. | Cannot change later
+
+TRY | spectro_path_cm
+TRY | membrane_leak_frac
+TRY | loaded_ml
+TRY | balance_drift_g
+TRY | chamber_c
+TRY | sit_min
+TRY | resuspended_frac
+TRY | drop_ul

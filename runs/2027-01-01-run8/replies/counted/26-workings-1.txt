@@ -1,0 +1,34 @@
+**Workings**
+
+animal_mass_g | scales mass-specific EE. A wrong mass can shrink or hide a drug difference. | balance display at s1 shares the mass. The 20 to 40 g window is wide, so an error of several g passes. | nothing
+balance_off_g | shifts the displayed and used mass. | balance display at s1 shares it. It only stops the run outside 20 to 40. | nothing
+balance_span_err | mass scaled by a percentage, up to about 20%. | balance display at s1 shares it. Anything that stays in the wide window passes. | nothing
+flow_true_lpm | scales VO2 directly. | inline flow meter at s2 shares it. Errors outside 0.45 to 0.55 stop the run, and those inside are at most about 10%. | nothing
+mfc_off_lpm | flow offset, scales VO2. | inline flow meter at s2 reads the true flow and shares it. | nothing
+mfc_gain_err | flow scaling, scales VO2. | inline flow meter at s2 shares it. | nothing
+leak_lpm | outside air leaks in and dilutes the drawdown. | seal test leak rate at s3 shares it, and larger leaks stop the run. | nothing
+chamber_temp_c | changes the mouse's metabolic rate, which can hide or distort a drug effect. | chamber temperature at s3 shares it. | nothing (no reading after s3)
+chamber_rh_frac | humidity changes the water vapor correction and the gas fractions. | not sure. No reading is about humidity. | nothing
+o2_sensor_gain_err | scales the O2 drawdown, which could hide an effect. | O2 zero offset at s4 does not see gain. Incurrent and excurrent O2 are in wide windows and both scale together. | nothing
+o2_sensor_off | O2 offset, mostly cancels in the difference. | O2 zero offset at s4 shares it. | nothing
+co2_sensor_gain_err | scales CO2 (RQ), not VO2 directly. | CO2 zero offset at s4 does not see gain. | nothing
+co2_sensor_off | CO2 offset. | CO2 zero offset at s4 shares it. | nothing
+span_gas_o2_true | a wrong span gas leaves the O2 scale wrong. | not sure. The zero offset does not test span. | nothing
+span_gas_co2_true | a wrong span gas leaves the CO2 scale wrong. | not sure. The zero offset does not test span. | nothing
+o2_ref_true | shifts the drawdown directly. | incurrent O2 at s5 shares it. The window is ±0.002, about half the drawdown, so errors within it pass. | nothing
+co2_ref_true | shifts the CO2 reference. | incurrent CO2 at s5 shares it. | nothing
+water_vapor_dilution | dilutes the gas fractions in the reference. | incurrent O2 at s5 partly shares it, and only coarsely. | nothing
+dose_delivered_frac | less drug delivered gives a smaller or absent effect. | excurrent trace plateau at s6 is about steady state, not dose. | nothing
+drug_absorb_frac | less drug absorbed gives a smaller or absent effect. | plateau at s6 does not measure absorption. | nothing
+acclimation_frac | an unsettled mouse adds or masks an EE change. | plateau at s6 shares a little, but only saves the number. | nothing
+o2_excurrent_true | shifts the drawdown directly. | excurrent O2 at s7 shares it. The window is ±0.003, comparable to the drawdown, so errors within it pass. | nothing (last step)
+co2_excurrent_true | shifts the CO2 and RQ result. | excurrent CO2 at s7 shares it, but the number is only saved. | nothing
+recording_stability | noisy or unstable recording blurs the result. | not sure. No reading measures stability. | nothing
+
+s1 | BLIND | A mass, offset or span error of several g still sits inside the wide 20 to 40 g window, so it can scale mass-specific EE enough to hide an effect unseen.
+s2 | WATCHED | The inline flow meter reads the flow that all three faults change, and any error large enough to matter falls outside 0.45 to 0.55 and stops the run.
+s3 | BLIND | Humidity has no reading, and chamber temperature can drift after its only reading at s3, so either can change metabolism unseen.
+s4 | BLIND | The zero-offset readings do not show gain or span-gas errors, which scale the drawdown, and later offset drift has no reading.
+s5 | BLIND | A reference O2 error within the ±0.002 window is about half the drawdown and passes, and the water vapor dilution is barely covered.
+s6 | BLIND | Dose, absorption and acclimation can cut or remove the drug effect while the plateau fraction looks normal.
+s7 | BLIND | An excurrent O2 error within the ±0.003 window is as large as the drawdown and passes, and recording stability has no reading, so the lab note is wrong.

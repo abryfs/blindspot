@@ -1,0 +1,54 @@
+**Workings**
+
+Seeding-density path (s1–s5): an error here changes the number of cells in every well, vehicle and treated alike. The ratio is mostly unaffected, and any error large enough to matter shows in the vehicle-well readings at s8 and s9 (confluence, RFU). Those share the seeded cell number.
+
+flask_total_m | changes cells per ml, but the counted density corrects it at s5, so the result is barely affected | flask confluence at s1 and live density at s4 show it; vehicle confluence and RFU show any leftover | nothing
+dead_frac | changes the live fraction, so the live count and seeded live cells shift in both arms | viability at s4 shares the dead cells; vehicle confluence and RFU at s8 and s9 | vehicle confluence and RFU at s8 and s9
+clump_frac | undercounts cells and seeds unevenly, in both arms | mean diameter and density at s4 partly; vehicle image, confluence and RFU later | vehicle confluence and RFU at s8 and s9
+resuspend_ml | changes density, which the count corrects | suspension volume reading at s1 shares it; density at s4 | nothing
+sample_tip_loss_ul | wrong count dilution, so wrong seeded density in both arms | nothing at the count itself; vehicle confluence and RFU share the seeded number | nothing
+sample_ul | as above | vehicle confluence and RFU | nothing
+trypan_ul | as above | vehicle confluence and RFU | nothing
+trypan_pct | changes how dead cells are stained, so viability and live count shift | viability at s4 shares it | nothing
+tube_settled_frac | unrepresentative sample, so wrong count | vehicle confluence and RFU | nothing
+chamber_um | wrong count volume, so wrong density | vehicle confluence and RFU | nothing
+bubble_frac | undercounts | bubble reading at s3 shares it | nothing
+focus_off_um | count and edge errors | sharpness at s3; background and diameter at s4 | vehicle confluence and RFU
+mag_err | wrong size and count | mean diameter at s4 shares it | nothing
+lamp_rel | changes detection and background | background brightness at s4 shares it | vehicle confluence and RFU
+optics_specks | false counts | background brightness at s4 | nothing
+cell_um | changes the size-based count | mean diameter at s4 shares it | nothing
+stock_pipette_gain | wrong dilution and seeded density in both arms | calculated volume and final volume at s5 partly; vehicle confluence and RFU | nothing
+stock_ml | as above | final volume at s5; vehicle confluence and RFU | nothing
+diluent_ml | as above | final volume at s5; vehicle confluence and RFU | nothing
+stock_settled_frac | uneven cells delivered | vehicle image, confluence and RFU | vehicle confluence and RFU
+multichannel_gain | changes volume and cells in every well alike | vehicle image, confluence and RFU | vehicle confluence and RFU
+well_ul | as above | vehicle image, confluence and RFU | nothing
+trough_settling | as above | vehicle image, confluence and RFU | nothing
+vehicle_cells_k | wrong cells in vehicle wells | the saved vehicle image, vehicle confluence and RFU share it | nothing
+treated_cells_k | extra cells in treated wells make the compound look weaker. No treated-well reading exists. Vehicle readings do not share it | nothing | nothing
+dose_ul | wrong compound dose in the treated wells; a low dose masks the effect | nothing | nothing
+compound_active_frac | inactive compound masks the effect | nothing; the displays are unrelated | nothing
+dmso_pct | solvent toxicity in the wells; shifts both arms or only one | vehicle confluence and RFU only if the vehicle gets DMSO | nothing
+incubator_off_c | actual temperature differs from the display; growth in both arms shifts | the display does not share it; vehicle confluence and RFU | nothing
+incubator_c | as above | temperature display at s7 and s8 | end display at s8
+co2_off_pct | actual CO2 differs from the display | vehicle confluence and RFU only | nothing
+co2_pct | as above | CO2 display at s7 and s8 | end display at s8
+hours_off | changes growth time in both arms | vehicle confluence at s8 and RFU at s9 share the growth | nothing
+evap_frac | concentrates medium and compound, common to both arms | vehicle confluence and RFU | nothing
+attach_frac | fewer cells attach, in both arms | vehicle confluence and RFU | nothing
+contaminant_k_eq | adds signal, which hides inhibition | cloudiness at s8; vehicle RFU | nothing
+resazurin_ul | scales the signal, common to both arms | vehicle minus blank and blank RFU | nothing
+dye_h | the signal saturates or changes in both arms | vehicle minus blank | nothing
+reader_gain | scales every well, so the ratio cancels | vehicle minus blank | nothing
+reader_offset_rfu | adds the same offset to every well | blank RFU shares it | nothing
+
+s1 | WATCHED | Seeding-density errors from the flask are corrected by the count, and any that matter show in the vehicle confluence and RFU.
+s2 | WATCHED | Count-dilution errors only change the seeded density in both arms, which the vehicle confluence and vehicle RFU share.
+s3 | WATCHED | Sharpness and bubble readings cover the slide faults, and leftover density errors show in the vehicle readings.
+s4 | WATCHED | Density, viability, size and background readings share the counter faults, and the vehicle readings catch what remains.
+s5 | WATCHED | The calculated volume and final volume readings share the dilution faults, and the vehicle readings catch what remains.
+s6 | BLIND | Extra cells in the treated wells would mask the effect, and the only reading is a saved image of a vehicle well, which does not share treated_cells_k.
+s7 | BLIND | A low dose or inactive compound masks the effect, and only the incubator displays are read, so the lab note that a fault would show is wrong.
+s8 | WATCHED | Growth-time, evaporation, attachment and contamination faults show in vehicle confluence, cloudiness and the RFU.
+s9 | WATCHED | Dye, gain and offset faults show in the vehicle minus blank and blank readings, so the lab note holds.

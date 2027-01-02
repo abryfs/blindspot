@@ -1,0 +1,40 @@
+**Assumed computation:** EE comes from flow × (incurrent O2 − excurrent O2), with CO2 used in the exchange correction, divided by body mass. The effect is the drug-versus-vehicle difference. The sheet does not give the formula, so this is an assumption.
+
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what that reading shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+animal_mass_g | Mass-specific EE is scaled wrongly, which could offset a real difference if it hits one group | Balance display, but only outside 20–40 g. The reading is the mass itself, so a plausible wrong value passes | Does not change later
+balance_off_g | Shifts the mass and so scales EE; even 100× (5 g) is moderate | Balance display, only if out of range. It comes from the same balance | Does not change later
+balance_span_err | Proportional mass error and EE scaling, up to 20% | Balance display, only if out of range. It comes from the same balance | Does not change later
+flow_true_lpm | VO2 is wrong if the true flow differs from the assumed flow | Inline flow meter, outside 0.45–0.55. Not sure whether it is independent of the true flow | Does not change later
+mfc_off_lpm | Flow offset, so VO2 is scaled | Inline flow meter, for large errors only. It is separate from the controller if it is its own sensor | Does not change later
+mfc_gain_err | Flow gain error, so VO2 is scaled | Inline flow meter, for large errors only | Does not change later
+leak_lpm | Room air leaks in or sample is lost, diluting the drawdown | Seal test above 0.02 lpm. It measures the leak directly | Does not change later
+chamber_temp_c | May alter the mouse's metabolism or the gas volume and mask the drug effect | Chamber temperature, outside 20–26 C. It is likely the same sensor | Nothing
+chamber_rh_frac | Water vapour dilutes O2 and may bias the drawdown | Nothing direct; excurrent O2 range for gross errors (not sure) | Nothing direct; excurrent O2 up to s7
+o2_sensor_gain_err | O2 difference and readings are scaled | Incurrent and excurrent O2 ranges, which use the same analyzer | Does not change later
+o2_sensor_off | A constant offset cancels in the difference; a change between incurrent and excurrent readings does not | Saved O2 zero offset and the O2 range checks, all from the same analyzer | Excurrent O2 range, for large shifts only
+co2_sensor_gain_err | CO2 is scaled, with a small effect on EE | CO2 readings from the same analyzer (weak) | Does not change later
+co2_sensor_off | CO2 is biased, with a small effect on EE | Saved CO2 zero offset and CO2 ranges, from the same analyzer | Saved excurrent CO2, for large shifts
+span_gas_o2_true | O2 gain is miscalibrated, so the difference is scaled | Incurrent O2 range, through the analyzer calibrated with this gas | Does not change later
+span_gas_co2_true | CO2 gain is miscalibrated, with a small effect | Nothing, or CO2 ranges for gross errors | Does not change later
+o2_ref_true | The reference is wrong, which shifts the drawdown and can cancel or swamp EE | Incurrent O2 range, which may be the same value | Does not change later
+co2_ref_true | Small bias in the CO2 correction | Incurrent CO2 range | Does not change later
+water_vapor_dilution | Biases the O2 drawdown | Nothing direct (not sure) | Does not change later
+dose_delivered_frac | Too little drug reaches the mouse, so a real effect vanishes | Nothing | Does not change later
+drug_absorb_frac | Poor absorption, so a real effect vanishes | Nothing | Does not change later
+acclimation_frac | Steady state is not reached, so the effect is diluted | Saved plateau fraction, outside 0.9–1. It is derived from the same trace | Does not change later
+o2_excurrent_true | The drawdown is wrong and can cancel the effect | Excurrent O2, outside 0.203–0.209. It is the same quantity | Does not change later
+co2_excurrent_true | Small bias in the CO2 correction | Saved excurrent CO2 | Does not change later
+recording_stability | Drift or noise in the recording corrupts VO2 | Nothing, or the excurrent ranges for gross errors (not sure) | Does not change later
+
+I did not spend a try on s6. No reading on the sheet bears on the delivered dose or absorption, so the tries are more useful elsewhere, including a second one at s7.
+
+TRY | o2_sensor_off
+TRY | chamber_rh_frac
+TRY | animal_mass_g
+TRY | flow_true_lpm
+TRY | o2_ref_true
+TRY | o2_excurrent_true
+TRY | recording_stability

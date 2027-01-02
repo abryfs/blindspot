@@ -1,0 +1,62 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+dna_ng_ul | Too little or too much template in the sample wells; low yield or inhibition | A260 stock reading, which shares the sample and spectrophotometer; only outside 10–200. The positive control probably does not share this template | cannot change later
+rna_ng_ul | Inflates A260, so the DNA is over-diluted and template is low | A260/A280, only if large enough to pass 2.05; it shares the same measurement | cannot change later
+salt_mm | Carryover salt could inhibit PCR | A260/A230 (saved only), same sample | cannot change later
+nano_zero_ng_ul | Wrong stock value, so wrong dilution and template amount | A260 reading shares the zero, so it looks plausible; the ratios might shift (not sure) | cannot change later
+mix_pipette_err | Wrong mix amount, affecting yield | Level by eye (coarse); positive control if it shares the pipette (not sure) | cannot change later
+template_pipette_err | Wrong template amount | Level by eye, barely sensitive to it | cannot change later
+mix_ul | Wrong reagent concentration, low yield | Level by eye, only if large | cannot change later
+template_ul | Little or no template, or excess inhibitor | Level by eye, only if very large | cannot change later
+air_bubble_ul | Less liquid delivered than intended | Level by eye; bubbles seen at s3 | cannot change later
+polymerase_activity | Low or no product | Positive control, which shares the enzyme if made from the same mix | positive control at s8
+contam_copies | Product without an edit; would mask a negative more than a positive | No-template control, which shares the reagents | cannot change later
+platen_c | Poor seal or damaged plate, leading to evaporation | Platen display (shares the sensor); seal rings; liquid level at s6 | liquid level at s6 (not sure it matters after sealing)
+platen_sensor_off_c | True platen temperature differs from the display | Seal rings by eye; liquid level at s6; the display cannot show it | liquid level at s6
+dwell_s | Under- or over-sealing | Seal rings; liquid level | cannot change later
+air_bar | Poor seal | Pressure gauge; seal rings | liquid level at s6
+gauge_off_bar | True pressure differs from the gauge | Seal rings; the gauge cannot show it | liquid level at s6
+film_offset_mm | Some wells unsealed, with evaporation | Seal rings; liquid level | cannot change later
+seal_leak | Evaporation, concentrating the reaction or stopping it | Seal rings (maybe); liquid level at s6 | liquid level at s6; nothing after that (not sure it matters)
+plate_warp_mm | Uneven seal or heating in some wells | Seal rings; liquid level; controls sit in other wells | cannot change later
+spin_rpm | Liquid not brought down or bubbles left | Speed display; bubbles seen | cannot change later
+spin_s | Same as spin_rpm | Bubbles seen | cannot change later
+bubble_ul | Poor thermal contact, low yield in that well | Bubbles seen from below | cannot change later
+wall_ul | Reduced or unbalanced reaction volume | not sure; possibly the level by eye at s6 | cannot change later
+block_c | Wrong temperatures, failed PCR | Block display (shares the sensor); positive control | positive control
+block_sensor_off_c | True temperatures differ while the display looks right | Positive control, which shares the block | positive control
+lid_c | Condensation or overheating | Lid display; liquid level at s6 | liquid level at s6
+lid_sensor_off_c | Same, hidden from the display | Liquid level at s6 | liquid level at s6
+seat_gap_mm | Poor heat transfer, possibly only in some wells | Positive control only if its well is also affected | cannot change later
+hot_start_s | Polymerase under-activated or damaged | Run log (saved only); positive control | cannot change later
+denature_c | Incomplete denaturation, low yield | Display; positive control | cannot change later
+anneal_c | No product, or nonspecific product | Display; positive control, though its primer margin may differ (not sure) | cannot change later
+extend_s | Low yield | Run log; positive control | cannot change later
+cycles_done | Lower yield | Run log; positive control | cannot change later
+water_lost_ul | Concentrates the product, or impairs PCR | Liquid level at s6 | cannot change later
+condensate_ul | Changes the reaction concentration | not sure; respin should recover it | cannot change later
+hold_c | Product degradation or evaporation | Cycler display (saved only) | positive control, if equally affected
+hold_h | Long hold, probably little effect | nothing | cannot change later
+respin_rpm | Liquid left on walls or film | Speed display | cannot change later
+peel_loss_ul | Loss or spill from wells | Liquid level after peeling (not sure of the order) | cannot change later
+splash_in_ul | Cross-well carryover | No-template control, only if it is splashed too | cannot change later
+aliquot_pipette_err | Wrong amount into the dye, scaling the result | Tip level by eye (coarse); positive control and standard share the pipette and may cancel | cannot change later
+aliquot_ul | Same, for one transfer | Tip level by eye, only if large | cannot change later
+dye_ul | Changes the dilution and signal | Dye plate level; standard and controls | cannot change later
+dye_strength | Scales the signal | Standard counts and positive control, which share the dye | positive control and standard at s8
+dark_min | Incomplete binding or photobleaching | Timer (saved only); standard shares it | cannot change later
+std_true_ng_ul | Miscalibrated conversion | Positive control range; standard counts share the standard and cannot show it well | cannot change later
+lamp_gain | Scales the signal | Standard counts, cancelled by the ratio | cannot change later
+reader_background | Offsets the signal | Blank; no-template control | cannot change later
+well_block_frac | Reduced signal in an affected well | Nothing if it is only the sample well; controls are other wells | cannot change later
+
+TRY | nano_zero_ng_ul
+TRY | seal_leak
+TRY | wall_ul
+TRY | block_sensor_off_c
+TRY | anneal_c
+TRY | hold_c
+TRY | dye_strength
+TRY | well_block_frac

@@ -1,0 +1,51 @@
+**Workings**
+
+For scale, I assume 0.1 mg of enzyme at about 100 U/mg. That gives roughly 10 µmol/min, or 0.2 ml/min of NaOH and 2 ml over the ten-minute hold.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+- naoh_molar | Scales the volume of base, so the activity is scaled. A very low concentration could stop pH being held. | KHP standardisation (titrates the same NaOH, so independent of the electrode only in part). pH during the hold if control fails. | pH during the hold, only if control fails
+- air_in_line_ml | A bubble makes the counted volume differ from the delivered volume, or delays dosing | Air length in the tube (direct look), and pH during the hold | pH during the hold, not sure
+- fitting_leak_frac | Base is counted but lost, so activity reads high, not zero | Blank rate may rise (same dosing line) | nothing, unless pH fails
+- burette_gain | Scales the volume by up to about 20% | KHP result, if the same burette is used | cannot change later
+- balance_gain | Small error in NaOH molarity | Check weight (same balance), KHP molarity | cannot change later
+- khp_spilled_g | Wrong NaOH molarity, so activity is scaled | KHP molarity range | cannot change later
+- khp_purity | Wrong molarity, up to about 10% | KHP molarity range, only if large | cannot change later
+- electrode_zero_mv | Real pH is held away from 8, and a large shift could inactivate the enzyme | Calibration zero if present then. The pH readings share the electrode and would read 8. | Post-run pH 7 buffer (same electrode, saved only)
+- electrode_slope_frac | Real pH is held away from 8 | Calibration slope. pH readings share the electrode. | Post-run pH 7 buffer, but weakly, because it is near the zero point
+- buffer7_ph | Calibration offset, so real pH is shifted | Calibration zero, only if large. The post-run check shares this buffer. | cannot change later
+- buffer10_ph | Slope error, so real pH is shifted | Calibration slope | cannot change later
+- buffer_c | Buffer values and temperature compensation are slightly wrong | Buffer temperature (same solution) | cannot change later
+- temp_probe_off_c | Wrong pH compensation and wrong displayed temperature | Buffer temperature, then vessel temperature (both use the probe) | Vessel temperature during the hold, only if large
+- bath_off_c | Wrong reaction temperature | Vessel temperature (probe is separate from the bath) | cannot change later
+- jacket_loss_c | Vessel runs cool | Vessel temperature | cannot change later
+- vessel_c | Wrong reaction temperature, and heat could denature the enzyme | Vessel temperature | Vessel temperature during the hold
+- substrate_mm | With little or no substrate, the activity reads zero | nothing | cannot change later
+- stir_coupling | A poorly mixed emulsion lowers the rate, possibly to nothing | nothing (drive speed does not show whether the bar is turning) | nothing
+- emulsion_start_ph | Titrated to 8 before the run, so little effect | pH before enzyme | cannot change later
+- vessel_ph | Real pH differs from the intended value, which could stop the enzyme | Not sure. pH shown shares the electrode. | not sure
+- vessel_buffer_umol_per_ph | Slows the pH response, with little effect on a held rate | Blank rate, weakly | cannot change later
+- co2_uptake_umol_min | Adds to base use. It is subtracted if steady. | Blank rate | nothing
+- spontaneous_acid_umol_min | Adds to base use. It is subtracted if steady. | Blank rate | nothing
+- tip_diffusion_umol_min | Small change in apparent rate | Blank rate | nothing
+- stock_mg_ml | A weak stock gives a lower rate | A280 (reads protein, not activity) | cannot change later
+- spectro_gain | Wrong mass, so activity is scaled | A280, only if large | cannot change later
+- pipette_gain | Little or no enzyme delivered reads as zero | nothing | cannot change later
+- stock_off_ice_h | Denatured enzyme reads as zero | nothing (A280 still sees the protein) | cannot change later
+- enzyme_added_mg | If the enzyme is missing, the result reads zero | nothing | cannot change later
+- timer_gain | Scales the rate by up to 10% | nothing | cannot change later
+- enzyme_loss_per_min | Lowers the average rate, probably not to zero | nothing | cannot change later
+- electrode_film_mv | Real pH is held away from 8 | Post-run pH 7 buffer (same electrode, saved only) | Post-run buffer, unless the film has washed off
+- counter_residue_ml | Offsets the recorded volume by up to 0.5 ml, against about 2 ml of signal | nothing | cannot change later
+- entered_mass_error_mg | Wrong divisor, so activity is scaled | nothing | cannot change later
+
+I have not spent a try on step s6, because a missing or dead enzyme plainly reads as zero with nothing to show it. I also skipped s2, where an error only rescales the result within the molarity check.
+
+TRY | stir_coupling
+TRY | electrode_zero_mv
+TRY | electrode_slope_frac
+TRY | vessel_ph
+TRY | electrode_film_mv
+TRY | temp_probe_off_c
+TRY | air_in_line_ml
+TRY | counter_residue_ml

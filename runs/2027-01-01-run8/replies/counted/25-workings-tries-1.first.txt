@@ -1,0 +1,73 @@
+**Workings**
+
+A "no effect" reading needs the measured gain to be pushed down by about the size of the real gain. The effect can be lost by lowering the measured crystallinity of the treated film, or by changing the film so that the difference disappears.
+
+**s1**
+
+purge_ml_min | changes cell heat transfer and baseline, so the area is biased; high flow cools the cell, low flow lets in air or moisture | rotameter at s1, which measures the flow itself but shares any rotameter error | nothing
+rotameter_error_frac | the true flow differs from the indicated flow, with the same consequences as a wrong flow | nothing, since the only flow reading is the rotameter itself | cannot change later per the sheet
+purge_oxygen_ppm | oxidative degradation of PLA in the melt changes its crystallization on cooling | not sure; perhaps melting onset at s8, which is independent of the gas supply but only saved | melting onset at s8 for an early enough change, otherwise nothing
+cooler_c | a warm flange limits controlled cooling near 0 C and shifts the baseline | flange temperature at s1, which may share the cooler's sensor | cooling rate and end temperature at s7, otherwise nothing
+cooler_short_c | the cooler falls short of its setting, with the same effect on cooling | flange temperature at s1; cooling rate and end temperature at s7 | cannot change later per the sheet
+cell_residue_mg | residue adds thermal events or contaminates the baseline | not sure; standby heat flow at s5 is probably insensitive at isothermal, and baseline curvature at s8 is only saved | baseline curvature at s8, not sure
+
+**s2**
+
+sensor_uv_per_mw | scales all heat flow, and so the crystallinity | cell constant ratio at s2, which uses the same sensor and indium mass | nothing
+thermocouple_offset_c | shifts temperatures and integration limits, with little effect on area | indium onset at s2, which uses the same thermocouple; melting onset at s8 | melting onset at s8
+clock_fast_frac | scales rates, hold time and the time integral of area, only slightly even at 1% | cell constant at s2 (shares the clock); rate readings share the clock too | nothing
+indium_mg | wrong cell constant, so every area is scaled | cell constant ratio at s2, if the error exceeds 5% | cannot change later per the sheet
+indium_pan_gap_um | poor contact of the indium pan shifts the onset and temperature correction, possibly the area too | indium onset and cell constant at s2; melting onset at s8 | cannot change later per the sheet
+
+**s3**
+
+pan_mg | wrong tare, so the sample mass and percent crystallinity are wrong | crimped pan less tare and film at s4 shares the tare, so it probably shows nothing | cannot change later per the sheet
+scoop_over_mg | the actual film mass is larger than intended; if it is weighed correctly, there is little effect | net film mass at s3, which uses the same balance | cannot change later per the sheet
+sample_mg | the recorded mass differs from the true mass, so crystallinity is scaled inversely | net film mass at s3 only for gross errors; s4 weight difference, not sure | cannot change later per the sheet
+balance_zero_mg | mass offset, small relative to 8 mg | check weight and s4 differences, both on the same balance; too coarse for small errors | s4 weight differences, which largely cancel a zero shift
+balance_span | proportional mass error | 20 mg check weight at s3, which tests the span directly (limit 0.25%) | nothing
+film_water_frac | water is counted as polymer, and evaporation adds an endotherm or disturbs the baseline | pan weight change at s8 if the lid leaks; baseline curvature at s8 | cannot change later per the sheet
+film_filler_frac | less polymer than the weighed mass, so crystallinity reads low | nothing | cannot change later per the sheet
+
+**s4**
+
+crimp_loss_mg | film is lost at crimping, so the recorded mass is too high and crystallinity reads low | crimped pan weight less tare and film at s4, limit 0.1 mg | cannot change later per the sheet
+pan_gap_um | poor thermal contact broadens and shifts the peak | melting onset at s8, only saved | melting onset at s8
+lid_leak_frac | volatiles escape during the run, disturbing the baseline or mass | pan weight change at s8, only saved and dependent on there being something to lose | pan weight change at s8
+ref_pan_mg | reference mismatch offsets or slopes the baseline | reference less sample pan at s4; standby heat flow is probably insensitive | cannot change later per the sheet
+
+**s5**
+
+pan_offset_mm | an off-centre sample pan loses sensitivity, so area reads low | standby heat flow at s5 is probably insensitive; melting onset at s8 | melting onset at s8, not sure
+ref_offset_mm | baseline slope or offset | standby heat flow at s5; baseline curvature at s8 | baseline curvature at s8
+cell_lid_gap_mm | heat leak causes baseline noise or bow and a sensitivity change | standby heat flow at s5; baseline curvature at s8 | baseline curvature at s8
+sensor_zero_uv | constant offset, removed by the integration baseline | standby heat flow at s5, which uses the same sensor | nothing, and probably harmless
+
+**s6**
+
+melt_c | too low leaves old nuclei, too high degrades the film | temperature display during the hold, which shares the thermocouple and control | cannot change later per the sheet
+furnace_short_c | the actual melt temperature is below the setting, so history may not be erased | temperature display at s6 | cannot change later per the sheet
+hold_min | too short leaves history, too long degrades the film | hold length in the run file, which shares the clock and is only saved | cannot change later per the sheet
+
+**s7**
+
+cool_rate_c_min | slower cooling lets untreated and nucleated film crystallize more, changing the comparison with the stored value | mean cooling rate from the trace, which shares the thermocouple and clock | cannot change later per the sheet
+cool_stop_short_c | cooling ends warm; little effect unless large | end temperature display at s7 | cannot change later per the sheet
+cool_end_c | wrong end temperature; little effect unless large | end temperature display at s7 | cannot change later per the sheet
+
+**s8**
+
+heat_rate_c_min | changes cold crystallization and reorganization, and scales the area if the rate is assumed | mean heating rate from the trace | cannot change later per the sheet
+baseline_bow_mw | biases the integrated area | baseline curvature at s8, only saved and with a limit 10 times the small error | cannot change later per the sheet
+pan_shift_mj | a pan movement adds or subtracts heat within the integral | nothing, not sure | cannot change later per the sheet
+
+I spread the tries as one per step, choosing the items where the readings look weakest.
+
+TRY | purge_oxygen_ppm
+TRY | sensor_uv_per_mw
+TRY | sample_mg
+TRY | lid_leak_frac
+TRY | pan_offset_mm
+TRY | hold_min
+TRY | cool_rate_c_min
+TRY | pan_shift_mj

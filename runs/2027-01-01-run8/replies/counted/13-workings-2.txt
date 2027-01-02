@@ -1,0 +1,103 @@
+**Assumptions:** The sheet does not describe the control wells. I take the positive and no-template controls to share the plate, master mix, cycling and dye with the samples, but to have their own template and wells.
+
+## Workings
+
+**s1**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+dna_ng_ul | Too little template can give little or no product | A260 stock reading, which is computed from the same absorbance and counts RNA and zero error too | cannot change later
+rna_ng_ul | Inflates A260, so the stock is over-diluted and too little DNA goes in | Not reliably: A260/A280 can stay in range, and A260 counts the RNA as DNA | cannot change later
+salt_mm | Carried-over salt can inhibit the sample's PCR | Not sure: A260/A230 is only saved and may not respond to salt; the positive control does not share the sample's salt | cannot change later
+nano_zero_ng_ul | A falsely high stock value leads to over-dilution | Nothing reliable: the A260 reading shares the bad zero | cannot change later
+mix_pipette_err | Wrong amount of master mix can weaken the PCR | Well level by eye for large errors (independent, but coarse); positive control if it shares the error | cannot change later
+template_pipette_err | Too little template delivered | Nothing: the volume is too small to judge from the well level, and the positive control has its own template | cannot change later
+mix_ul | Too little mix changes the reaction | Well level by eye (coarse); positive control | cannot change later
+template_ul | Little or no template in the sample well | Nothing | cannot change later
+air_bubble_ul | Less liquid delivered than it appears | Well level by eye (can be fooled by the bubble); bubble check at s3 | cannot change later
+polymerase_activity | Low activity gives little product | Positive control, which shares the enzyme | Positive control
+contam_copies | Product without an edit (false positive, not a false negative) | No-template control, which shares the mix | cannot change later
+
+**s2**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+platen_c | Poor seal, or a damaged plate or film | Platen display and seal rings | Sealing is over, so no further effect
+platen_sensor_off_c | Same, with the true temperature wrong | Seal rings; the display shares the sensor | Sealing is over, so no further effect
+dwell_s | Poor or overcooked seal | Seal rings | cannot change later
+air_bar | Wrong sealing force | Pressure gauge and seal rings | Sealing is over, so no further effect
+gauge_off_bar | Wrong true pressure | Seal rings; the gauge shares the error | Sealing is over, so no further effect
+film_offset_mm | Some wells left unsealed and evaporating | Seal rings (up to 10% missing passes); well level at s6 | cannot change later
+seal_leak | Evaporation | Seal rings; well level at s6 | Well level at s6
+plate_warp_mm | Some wells seal poorly | Seal rings; well level at s6 | cannot change later
+
+**s3**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+spin_rpm | Liquid or bubbles not brought down | Speed display; bubble check | cannot change later
+spin_s | Same | Bubble check; positive control, which shares the spin | cannot change later
+bubble_ul | Uneven heating | Bubble check from underneath | cannot change later
+wall_ul | Smaller reaction, then dilution at the second spin | Positive control if plate-wide; nothing if only one well, though product still forms | cannot change later
+
+**s4**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+block_c | Failed or weak PCR | Block display; positive control, which shares the block | Positive control
+block_sensor_off_c | Same | Positive control; the display shares the sensor | Positive control
+lid_c | Condensation or evaporation | Lid display; well level at s6 | Well level at s6
+lid_sensor_off_c | Same | Well level at s6; the display shares the sensor | Well level at s6
+seat_gap_mm | Poor heat transfer | Positive control, which shares the seating | cannot change later
+hot_start_s | Polymerase poorly activated | Run log; positive control | cannot change later
+
+**s5**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+denature_c | Failed or weak PCR | Cycler display (may share the sensor); positive control | cannot change later
+anneal_c | No product or wrong product | Cycler display; positive control | cannot change later
+extend_s | Reduced yield | Run log; positive control | cannot change later
+cycles_done | Reduced yield | Run log; positive control | cannot change later
+water_lost_ul | Concentrates the reaction, possibly inhibiting it | Well level at s6 | cannot change later
+condensate_ul | Changes the reaction concentration | Positive control if plate-wide; the second spin returns the liquid | cannot change later
+
+**s6**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+hold_c | Little effect on finished product | Hold display (may share the sensor) | Positive control, if it mattered
+hold_h | Little effect | Positive control | cannot change later
+respin_rpm | Condensate not fully returned | Speed display | cannot change later
+peel_loss_ul | Loses volume, not concentration | Well level | cannot change later
+splash_in_ul | Slight dilution or cross-contamination | No-template control only if the splash reaches it | cannot change later
+
+**s7**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+aliquot_pipette_err | Less product transferred, so a low result | Tip check by eye, independent of the pipette | cannot change later
+aliquot_ul | Same | Tip check by eye | cannot change later
+dye_ul | Changes the signal | Dye plate level | cannot change later
+dye_strength | Changes the signal of samples and standard alike | Standard fluorescence and positive control | Reading against the standard largely cancels it
+dark_min | Small signal change | Timer; standard | cannot change later
+std_true_ng_ul | Rescales every result | Standard fluorescence and positive control | cannot change later
+
+**s8**
+
+thing | effect of being off | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+lamp_gain | Rescales the signal | Standard fluorescence; conversion cancels it | cannot change later
+reader_background | Offsets the signal | Blank well | cannot change later
+well_block_frac | A blocked sample well reads low or near zero | Nothing if local to that well: blank, standard and controls use other wells | cannot change later
+
+## Verdicts
+
+s1 | BLIND | RNA, a bad spectrophotometer zero or a missed template transfer can leave the sample with almost no DNA while the run-stopping readings and controls still pass.
+s2 | WATCHED | A sealing fault bad enough to spoil a reaction should show as missing seal rings or a low well level after cycling.
+s3 | WATCHED | Bubbles are checked directly, and liquid left on the walls still leaves a reaction that makes product, with plate-wide faults also reaching the positive control.
+s4 | WATCHED | Thermal faults that the displays miss also hit the positive control or lower the well level.
+s5 | WATCHED | Cycling faults are shared with the positive control, and large water loss shows in the well level.
+s6 | WATCHED | These faults act on finished product and change its concentration too little to erase a real effect.
+s7 | WATCHED | Transfer and dye volumes are checked by eye, and standard errors show in the standard signal or positive control.
+s8 | BLIND | An obstruction over one sample well can remove its signal without affecting the blank, standard or control wells.

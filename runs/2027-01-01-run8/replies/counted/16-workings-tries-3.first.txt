@@ -1,0 +1,48 @@
+solvent_ml | Too little could leave the electrode or mixing poor; too much dilutes or slows the response. Little direct effect on the water found | Solvent level at s1 (shares the volume itself) | Nothing after s1, apart from possibly the vortex or endpoint if the change were large (not sure)
+fill_off_ml | Same as a wrong solvent volume | Solvent level against the marks, which reads the actual fill (not sure it is independent of the marks) | Not applicable
+solvent_water_mg | Extra water is titrated off in conditioning, so little effect | Drift and endpoint voltage at s2, only if it were not fully titrated | Not applicable
+burette_gain | Scales delivered volume. The titer from the same burette cancels most of it | Titer and tartrate recovery, which share the burette, so a pure gain cancels in recovery. Titer range shows only large errors | Not applicable
+burette_air_ml | Air makes the recorded volume differ from the delivered volume, and may shift between standard, tartrate and sample | Titer and recovery if present then (same burette) | Nothing if it appears after s4
+titrant_mg_ml | Titer absorbs an early error. A later change biases the sample: stronger titrant reads low | Titer at s3 and recovery at s4 | Nothing after s4
+room_temp_c | Changes titrant volume and strength slightly | Room logger (reads the temperature directly) | Nothing, as the logger is read only at s1
+cell_water_mg | Water released after conditioning would add to the result; a changed residual shifts it slightly | Drift and endpoint voltage at s2 | Drift after titration at s8 (only saved)
+seal_leak_ug_min | Moisture ingress adds to the result; drift over-correction could lower it | Drift at s2 (shares the leak) | Drift after titration at s8
+desiccant_spent_frac | Moisture enters and drift rises | Tube colour, drift | Drift at s8
+room_rh_pct | Changes powder uptake or loss during weighing and ingress | Humidity logger (only saved) | Drift at s8, partly
+electrode_offset_mv | Endpoint detected early or late; early reads low | Indicator voltage at s2 (read through the same electrode, so it may look normal) | Nothing, or not sure (titration time)
+stir_off_rpm | Poor mixing or dissolution | Vortex depth by eye, undissolved powder | Not applicable
+stir_rpm | Same, and poor extraction | Vortex depth at s2 | Undissolved powder at s7, partly
+balance_gain | Scales the standard and sample weighings; largely cancels | Titer and recovery share the balance | Nothing
+balance_shift_mg | Offset on differences or the sample mass; small relative effect | Standard mass and titer (same balance) | Boat back-weighing, partly (same balance)
+std_mass_g | Wrong titer, which biases the result | Titer range, tartrate recovery (independent standard) | Not applicable
+std_water_mg_g | Wrong titer | Titer range, tartrate recovery | Not applicable
+std_lost_mg | Titer too high, so the result reads high | Titer, recovery | Not applicable
+tart_mass_g | Affects only the check, not the result | Recovery, tartrate mass | Not applicable
+tart_water_frac | Check only | Recovery | Not applicable
+tart_undissolved_frac | Check only | Recovery | Not applicable
+tart_lost_mg | Check only | Recovery | Not applicable
+sample_mass_g | Wrong divisor for water content | Sample in the boat (same balance reading, so not independent) | Not applicable
+vial_loss_frac | Powder loses water before weighing and reads low | Nothing | Not applicable
+weigh_exposure_min | Powder takes up or loses water | Nothing | Not applicable
+sample_uptake_mg | Adds or removes water | Nothing | Not applicable
+static_mg | Mass or transfer error | Boat back-weighing, partly | Not applicable
+boat_residue_mg | Less powder in the cell than counted | Back-weighing (same residue) | Not applicable
+neck_stuck_mg | Powder never dissolves, so the result reads low | Neck by eye (only saved) | Not applicable
+port_open_s | Room moisture enters and the result reads high | Drift after titration, probably not | Not applicable
+port_water_mg | Adds water, so the result reads high | Nothing | Not applicable
+in_cell_g | Actual mass in the cell differs from the mass used | Not sure; back-weighing and neck check may not see it | Not applicable
+extract_min | Short stirring gives incomplete release and reads low | Timer, undissolved powder | Not applicable
+timer_off_min | Actual time differs from the displayed time | Timer shares the fault; undissolved powder by eye | Not applicable
+extract_rate_per_min | Slow release reads low | Undissolved powder by eye | Not applicable
+side_reaction_mg | Consumes or releases iodine and biases the result | Drift after titration (only saved) | Not applicable
+titration_min | Changes the drift correction and extraction time | Titration time | Not applicable
+tip_drop_ml | A volume error in the sample titration | Nothing | Not applicable
+
+TRY | burette_air_ml
+TRY | electrode_offset_mv
+TRY | seal_leak_ug_min
+TRY | balance_shift_mg
+TRY | neck_stuck_mg
+TRY | extract_rate_per_min
+TRY | side_reaction_mg
+TRY | titrant_mg_ml

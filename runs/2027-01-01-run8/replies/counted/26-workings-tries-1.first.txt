@@ -1,0 +1,32 @@
+animal_mass_g | Wrong mass scales mass-specific EE, and a large error in one arm could offset a real difference | Balance display (20 to 40 g), which is the same balance and number, so a wrong value inside the range looks normal | nothing
+balance_off_g | Shifts recorded mass and so scales EE; small even at 100 times (5 g at most) | Balance display, which carries the same offset and only catches values outside the range | nothing
+balance_span_err | Proportional mass error, scaling EE by up to about 20% | Balance display, which shares the span error and only catches values outside the range | nothing
+flow_true_lpm | Actual flow differs from the assumed flow, which changes the O2 drawdown and computed VO2 | Inline mass-flow meter (0.45 to 0.55), possibly independent of the controller (not sure). Excurrent O2 and CO2 also move with flow | nothing
+mfc_off_lpm | Flow offset that biases VO2 | Inline meter, if separate from the controller; large offsets stop the run | nothing
+mfc_gain_err | Proportional flow error that biases VO2 | Inline meter, if separate; large errors stop the run | nothing
+leak_lpm | Room air leaking in or sample gas leaking out lowers the measured gas exchange | Seal test leak rate (0 to 0.02), a direct test of the same leak, though leaks under 0.02 pass | nothing
+chamber_temp_c | Changes the mouse's thermoregulatory EE and could mask or swamp the drug effect | Chamber temperature (20 to 26), probably the same sensor or quantity | nothing
+chamber_rh_frac | Water vapour dilutes O2 and can affect the mouse, biasing VO2 | nothing | nothing
+o2_sensor_gain_err | Scales the O2 readings and so the drawdown | Incurrent and excurrent O2, which use the same analyzer; only large errors leave the range. The saved zero offset does not show gain | nothing
+o2_sensor_off | Offsets the O2 readings. It cancels if equal in incurrent and excurrent, but a change between them distorts the drawdown | Saved O2 zero offset, from the same analyzer at calibration; incurrent and excurrent O2 ranges | Excurrent O2 range, for large shifts only
+co2_sensor_gain_err | Scales CO2, with a minor effect on VO2 and EE | Incurrent and excurrent CO2, same analyzer | nothing
+co2_sensor_off | Offsets CO2, with a minor effect on EE | Saved CO2 zero offset; incurrent and excurrent CO2 | Excurrent CO2, saved only
+span_gas_o2_true | Miscalibrates O2 gain and scales the drawdown | Incurrent O2 range, read through the analyzer calibrated with this gas; only large errors show | nothing
+span_gas_co2_true | Miscalibrates CO2 gain, with a minor effect on EE | Excurrent CO2, through the same calibration; only large errors show | nothing
+o2_ref_true | True incurrent O2 differs from the reference used, which biases the drawdown and can cancel a real effect | Incurrent O2 (0.207 to 0.211), from the same gas through the same analyzer; errors inside the range pass | nothing
+co2_ref_true | Biases the CO2 difference, with a small effect on EE | Incurrent CO2 range | nothing
+water_vapor_dilution | Uncorrected dilution distorts the O2 difference and VO2 | not sure; possibly incurrent O2 for large values | nothing
+dose_delivered_frac | Underdosing removes the drug effect, so a real effect reads as none | nothing (the plateau fraction shows steady state, not dose) | nothing
+drug_absorb_frac | Poor absorption removes the drug effect | nothing | nothing
+acclimation_frac | Incomplete steady state dilutes or masks the effect | Excurrent trace plateau fraction (0.9 to 1), saved only and derived from the same trace | nothing
+o2_excurrent_true | Directly changes the drawdown and VO2, and can cancel a real effect | Excurrent O2 (0.203 to 0.209), which is the same quantity; errors inside the range pass | nothing
+co2_excurrent_true | Changes the CO2 output and RER, with a small effect on EE | Excurrent CO2, saved only and the same quantity | nothing
+recording_stability | Drift or unstable recording adds bias or noise that can hide the effect | not sure; the excurrent O2 and CO2 ranges catch only large excursions | nothing
+
+TRY | o2_sensor_off
+TRY | chamber_temp_c
+TRY | animal_mass_g
+TRY | flow_true_lpm
+TRY | o2_ref_true
+TRY | recording_stability
+TRY | o2_sensor_gain_err

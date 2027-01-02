@@ -1,0 +1,44 @@
+**Workings**
+
+strip_activity | scales every lactate reading, and a large loss makes a real effect read near zero | the s1 control reading and the s4 resting readings share the strip and meter, but only for a fault present by then | nothing after s4 (the s7 fill and temperature readings do not share the strip chemistry)
+control_true_mM | the control solution's true value changes only the s1 control check, not the sample readings | the s1 control reading | nothing needed, since it does not reach the result
+thermistor_off_c | wrong temperature compensation gives a modest gain error on all readings | meter temperature display against the room thermometer, but the 15–35 window is wide | nothing if it changes later
+meter_zero_mM | adds the same offset to rest and post readings, so it cancels in the rise | the control reading | nothing needed, since it cancels
+room_c | slightly changes the meter's compensation and sample temperature, a small gain effect | room thermometer (only saved), meter temperature display | the s7 meter temperature display, and only coarsely
+roller_mm | changes the true belt speed, so the workload and the lactate rise in both rats | tape-mark lap speed at s2, which is independent of the encoder | not sure
+encoder_gain | misstates the console speed only, and the true speed is unchanged | console speed against tape-mark speed at s2 | console speed during s5
+motor_rpm | changes the true belt speed and workload | console speed and tape-mark speed at s2 | console speed during s5, if the encoder follows the motor (not sure)
+bench_tilt_deg | shifts the true incline relative to the frame scale, and a lower workload shrinks the rise in both rats | nothing, because the frame scale is on the tilted frame and shares the tilt | nothing
+incline_deg | changes the workload, and a lower incline shrinks the rise in both rats | frame scale at s2 only | nothing
+grid_ma | changes the motivation to run, so rats rest on the grid | grid meter at s2, and lane time on the grid in s5 | lane times in s5
+balance_off_g | wrong mass gives a wrong dose per kg | 200 g check weight, which is tight (±1 g) | nothing needed (no effect once the check passes)
+treated_mass_g | wrong treated-rat mass gives a dose error of modest size | treated rat on the balance, but 250–350 is wide | nothing
+stock_mg_ml | a weak or absent stock means no drug is given, so the effect reads as none | nothing, because the syringe volume check does not test concentration | nothing
+vehicle_drug_mg_ml | drug in the vehicle shrinks the treated-versus-vehicle difference | nothing | nothing
+given_ml | wrong volume gives a wrong dose | syringe volume minus calculated volume, but the ±0.1 ml window is wide | nothing
+dose_lost_frac | a lost dose means no drug is given, so the effect reads as none | nothing | nothing
+rest_treated_mM | shifts the treated rat's resting value | treated resting reading, with the 0.6–2.5 window limiting how far it can pass | nothing
+rest_vehicle_mM | shifts the vehicle rat's resting value | vehicle resting reading, within the same window | nothing
+rest_tail_fluid_frac | dilutes the resting sample, which lowers the reading and inflates the rise | resting reading, and the 0.6 floor limits the shift to well under a typical exercise rise | nothing
+wait_min | shifts the timing of the drug effect | minutes since dosing by the wall clock, which reads it directly | nothing
+belt_slip_frac | the true belt speed under load falls below the console speed, so the workload and rise shrink in both rats | lane time, but only if the slip is large enough for rats to drift onto the grid. The console and the empty-belt tape check do not see slip under load | nothing
+run_min | changes the run duration | bench stopwatch, which reads it directly | nothing
+treated_rest_frac | the treated rat runs less, so its rise shrinks | treated lane time, which is capped at 180 s and so limits the fault to about 15% | nothing
+vehicle_rest_frac | the vehicle rat runs less, so its rise shrinks | vehicle lane time, which is capped at 180 s | nothing
+grid_shunt_frac | less shock leads to more resting on the grid | lane times, which share the grid, but a shunt might also mask the counter (not sure) | nothing (the run is over by then)
+delay_treated_min | shifts the treated rat's post value along the lactate time course | treated draw time from the timer (only saved) | nothing
+delay_vehicle_min | shifts the vehicle rat's post value along the lactate time course | vehicle draw time from the timer (only saved) | nothing
+post_tail_fluid_frac | dilutes the post sample, which lowers that rat's rise and can cancel the effect | nothing, because the fill line measures total volume, not blood fraction | nothing
+tube_ul | wrong tube volume changes the fill | blood level against the capillary fill line | nothing
+fluoride_frac | poorer lactate preservation lets lactate drift in the tube, which acts mostly on both rats alike | nothing directly; minutes from draw to strip bounds the drift | nothing
+tube_wait_min | lactate drifts more while the tube waits | minutes from draw to strip (only saved) | nothing
+strip_drop_ul | a wrong drop size gives a wrong reading | strip fill sensed by the fill electrode, which shares the drop | nothing
+sample_below_room_c | a cold sample gives a small compensation error | meter temperature display, though it is coarse | nothing
+
+s1 | BLIND | strip_activity can fall after the s4 resting readings, which scales the post-run readings toward zero with no later reading sharing the strip to show it.
+s2 | BLIND | bench_tilt_deg and a later change in incline_deg can cut the workload, and the frame scale cannot see either, so the rise shrinks in both rats unnoticed.
+s3 | BLIND | stock_mg_ml, vehicle_drug_mg_ml and dose_lost_frac can remove or cancel the drug and no reading checks concentration or retained dose.
+s4 | WATCHED | The resting readings measure both rats directly, the 0.6–2.5 window limits any dilution shift, and the wall-clock reading shows wait_min.
+s5 | BLIND | belt_slip_frac lowers the true speed under load while the console and the empty-belt tape check read normal, and lane time only catches severe slip.
+s6 | BLIND | post_tail_fluid_frac dilutes a post sample and the fill-line reading cannot see dilution, so it can cancel a real effect.
+s7 | WATCHED | The fill electrode, meter temperature display and draw-to-strip time cover strip_drop_ul, sample temperature and tube wait, and none of them can cancel the effect.

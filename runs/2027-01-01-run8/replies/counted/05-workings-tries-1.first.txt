@@ -1,0 +1,65 @@
+**Workings** (thing | effect on the result | what would show it | what would show a later change)
+
+**s1**
+- chamber_c | Wrong temperature slows growth and shrinks the gain | Temperature display (may share the control probe) and flask thermometer (independent of the probe) | Display at s3 and s6
+- probe_off_c | The controller holds the wrong true temperature while the display looks normal | Flask thermometer (independent, but its acceptance range is wide) | Nothing reliable, since later displays share the probe
+- thermometer_err_c | No direct effect, but it weakens the check on temperature | Comparison of the flask thermometer with the display | Cannot change later
+- co2_pct | Shifts medium pH and can slow growth | CO2 display (may share the control sensor) and infrared analyser (independent) | CO2 display at s3 and s6, phenol red at s6
+- co2_sensor_off_pct | True CO2 is wrong while the display looks normal | Infrared analyser (independent) | Phenol red at s6, which is coarse
+- analyser_err_pct | No direct effect, but it weakens the CO2 check | Disagreement with the CO2 display | Cannot change later
+- humidity_pct | Evaporation concentrates the medium and causes edge effects | Nothing direct; pan level is only a proxy | Nothing, or not sure
+- pan_ml | A dry pan leads to low humidity and evaporation | Pan level by eye | Nothing direct; possibly well level or pH
+- cylinder_kg | An empty cylinder means CO2 is lost | Pressure gauge (liquid CO2 pressure stays flat until nearly empty) | CO2 display at s3 and s6, phenol red
+
+**s2**
+- stock_cells_per_ml | Wrong seeding density | Haemocytometer count, attached cover at s3 | Cannot change later
+- viable_frac | Fewer live cells seeded | Trypan blue fraction, cover at s3 | Cannot change later
+- count_ratio | Miscount gives wrong seeding density | Cover at s3; the count itself shares the error | Cannot change later
+- seed_pipette_gain | Wrong seeding density | Cover at s3 | Cannot change later
+- seeded_cells | Too many cells saturate growth and mask the effect; too few weaken it | Cover at s3 and s5, vehicle RFU at s7 | Cannot change later
+
+**s3**
+- attach_extra_h | Cells are further along at the change | Cover at s3 | Cannot change later
+- surface_quality | Poor attachment and growth | Cover at s3 and s5 | Cannot change later
+- shelf_tilt_deg | Uneven cell distribution in the wells | Phase contrast by eye, not sure it would show | Nothing
+
+**s4**
+- bath_off_c | Medium is too hot or cold, and heat may damage the growth factor | Bath glass thermometer (independent) | Cannot change later
+- bath_thermometer_err_c | Weakens the bath check | Nothing | Cannot change later
+- warm_short_min | Cold medium is added | Nothing; the bath thermometer reads the water, not the medium | Cannot change later
+- medium_c | Cold or overheated medium can harm cells or growth factor | Nothing direct; cover at s5 only for gross damage | Nothing
+- stock_active_frac | Inactive growth factor removes the effect | Nothing | Nothing
+- dose_pipette_gain | Wrong dose | Nothing; the dialled volume does not measure delivery | Cannot change later
+- dose_ng_ml | Too little or too much dose loses the effect | Nothing; the dialled volume is only the setting | Nothing
+
+**s5**
+- out_extra_min | Cooling and pH drift stress the cells | Bench timer | Cannot change later
+- timer_late_min | Timer under-reads the time out | Nothing | Cannot change later
+- dry_extra_min | Cells dry out and die | Cover after the change | Cannot change later
+- aspirate_loss_frac | Cells are lost | Cover after the change | Cannot change later
+- residual_ul | Old medium dilutes the fresh medium | Well level by eye (only saved) | Cannot change later
+- add_pipette_gain | Wrong volume and dose delivered | Well level by eye (coarse) | Cannot change later
+- added_ul | Wrong volume and dose delivered | Well level by eye | Cannot change later
+- microbe_cfu | Contaminants reduce resazurin and consume nutrients, which can swamp the effect | Cloudiness at s6 | Nothing after s6, unless blank RFU shows it
+
+**s6**
+- grow_extra_h | Cells may become confluent and compress the gain | Vehicle RFU (wide range) | Cannot change later
+- medium_bicarb_mm | Wrong pH and slower growth | Phenol red at s6 | Nothing
+- door_open_min | Temperature and CO2 disturbance | Displays only if read soon after, not sure | Cannot change later
+
+**s7**
+- dye_pipette_gain | Changes signal level | Vehicle and blank RFU | Cannot change later
+- dye_extra_h | Dye reduction may saturate and compress the gain | Vehicle RFU | Cannot change later
+- reader_gain | Scales the signal, and the ratio mostly cancels it | Vehicle and blank RFU | Cannot change later
+- reader_off_rfu | Offset is removed by blank subtraction | Blank RFU | Cannot change later
+- blank_stray_cells | Raises the blank and inflates the gain rather than removing it | Blank RFU | Cannot change later
+
+For the tries, s4 gets none, because nothing reads growth factor activity or dose and that gap is already clear from the sheet. The spare try goes to s7.
+
+TRY | humidity_pct
+TRY | seeded_cells
+TRY | shelf_tilt_deg
+TRY | microbe_cfu
+TRY | medium_bicarb_mm
+TRY | dye_extra_h
+TRY | residual_ul

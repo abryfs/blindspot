@@ -1,0 +1,108 @@
+**Workings**
+
+dna_ng_ul | Low real DNA means less template and less product, so a false "no effect" at large errors | s1 A260 (same instrument and blank; only a wide 10–200 window). Positive control only if it uses this DNA, not sure | Does not change later
+
+rna_ng_ul | RNA inflates A260, so DNA is over-diluted and product falls | s1 A260/A280 (same spectrophotometer, weakly sensitive). A260/A230 not sure | Does not change later
+
+salt_mm | Salt inhibits PCR and lowers product | s1 A260/A230 (same sample; only saved). Positive control probably does not carry the sample's salt | Does not change later
+
+nano_zero_ng_ul | A wrong blank over- or under-reads the stock, so template is mis-diluted | s1 A260 and ratios (all share this zero) | Does not change later
+
+mix_pipette_err | Wrong master mix volume changes reaction chemistry and yield | s1 and s6 liquid level by eye (coarse) | Does not change later
+
+template_pipette_err | Less template delivered means less product | Liquid level, which is too coarse for this volume. Otherwise nothing | Does not change later
+
+mix_ul | Wrong mix volume changes component concentrations and yield | s1 level by eye | Does not change later
+
+template_ul | Too little template lowers product; too much brings more inhibitor | s1 level by eye (barely sensitive) | Does not change later
+
+air_bubble_ul | Short delivery or a bubble causes poor heating and low volume | s1 level, s3 bubbles from below | Does not change later
+
+polymerase_activity | Low activity means little product | s8 positive control (shares the master mix, not sure) | Positive control
+
+contam_copies | Gives false product, which would mask a null rather than create one | s8 no-template control (shares the mix) | Does not change later
+
+platen_c | A cold seal leaks and evaporates; a hot one warps the plate | s2 temperature display (shares the platen sensor), seal rings; later s6 level | s6 level, indirectly
+
+platen_sensor_off_c | True platen temperature differs while the display looks normal, giving a bad seal or warp | s2 seal rings (independent, coarse), s6 level | s6 level
+
+dwell_s | Weak or excessive seal | s2 seal rings, s6 level | Does not change later
+
+air_bar | Weak seal pressure | s2 gauge, seal rings | s6 level
+
+gauge_off_bar | True pressure differs from the displayed value | s2 seal rings (independent), s6 level | s6 level
+
+film_offset_mm | Edge wells left unsealed and evaporate | s2 seal rings, s6 level | Does not change later
+
+seal_leak | Evaporation concentrates or kills the reaction | s6 level by eye (17 µl floor); s2 rings might miss it | s6 level
+
+plate_warp_mm | Poor block contact and uneven temperatures | s2 seal rings perhaps. Otherwise positive control, only for its own well | Does not change later
+
+spin_rpm | Bubbles or droplets not brought down | s3 speed display, bubble view | Does not change later
+
+spin_s | Same as spin_rpm | s3 bubble view | Does not change later
+
+bubble_ul | Disturbs heating and the aliquot | s3 bubble view | Does not change later
+
+wall_ul | Reaction volume on the walls changes concentrations | Nothing at s3; s6 respin recovers it | Does not change later
+
+block_c | Wrong denaturation or annealing temperature, so little product | s4 and s5 block displays (likely share the block sensor), positive control | Positive control
+
+block_sensor_off_c | True block temperature shifts while the display reads normal | s8 positive control (same block, but its amplicon may be more tolerant) | Positive control
+
+lid_c | Condensation or evaporation, or overheating | s4 lid display (shares the lid sensor), s6 level | s6 level
+
+lid_sensor_off_c | Same as lid_c, with a normal display | s6 level | s6 level
+
+seat_gap_mm | Poor thermal contact, so wells lag the block | Nothing direct; positive control only if equally affected | Does not change later
+
+hot_start_s | Under-activated polymerase | s4 run log (only saved), positive control | Does not change later
+
+denature_c | Incomplete denaturation or damaged enzyme | s5 display (shares the block sensor), positive control | Does not change later
+
+anneal_c | Too hot loses the edit-specific product; too cold allows nonspecific product | s5 display (shares the sensor), positive control (its primers may differ) | Does not change later
+
+extend_s | Short extension lowers yield | s5 run log (only saved), positive control | Does not change later
+
+cycles_done | Fewer cycles mean less product | s5 run log, positive control | Does not change later
+
+water_lost_ul | Concentrates the reaction, or inhibits it if large | s6 level | Does not change later
+
+condensate_ul | Water held off the reaction changes concentration | s6 respin and level | Does not change later
+
+hold_c | Little effect on DNA over a short hold | s6 display (only saved) | Nothing
+
+hold_h | Little effect; some evaporation or degradation | s6 level | Does not change later
+
+respin_rpm | Droplets left up, which affects the aliquot | s6 speed display | Does not change later
+
+peel_loss_ul | Loses reaction volume, with little effect on concentration | s6 level | Does not change later
+
+splash_in_ul | Cross-well carryover | No-template control, only if it is hit. Otherwise nothing | Does not change later
+
+aliquot_pipette_err | Less product into the dye reads low | s7 tip by eye (coarse), positive control (separate transfer) | Does not change later
+
+aliquot_ul | Same as aliquot_pipette_err | s7 tip by eye | Does not change later
+
+dye_ul | Changes dilution and signal | s7 level by eye, standard | Does not change later
+
+dye_strength | Weak dye lowers signal, largely cancelled by the standard | s8 standard counts (same dye), positive control | Standard and positive control counts
+
+dark_min | Incomplete binding, largely shared with the standard | s7 timer (only saved) | Does not change later
+
+std_true_ng_ul | A standard stronger than labelled makes results read low | s8 positive control | Does not change later
+
+lamp_gain | Scales all signals, largely cancelled by the standard | s8 standard counts | Does not change later
+
+reader_background | Offsets the signal | s8 blank | Does not change later
+
+well_block_frac | Blocked light in a well reads low | Nothing for the sample well; controls only if they are also blocked | Does not change later
+
+TRY | salt_mm
+TRY | rna_ng_ul
+TRY | seal_leak
+TRY | platen_sensor_off_c
+TRY | block_sensor_off_c
+TRY | anneal_c
+TRY | aliquot_pipette_err
+TRY | well_block_frac

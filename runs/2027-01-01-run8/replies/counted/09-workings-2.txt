@@ -1,0 +1,50 @@
+room_c | Temperature far from normal shifts binding, elution and fluorescence; small shifts matter little | s1 room thermometer, which depends on the true room temperature and the thermometer (sound if only room_c is off) | nothing direct; s7 pellet surface or s9 standards might react to a large change, not sure
+room_thermometer_off_c | No direct effect on the result; it only misreports the room and can falsely stop or pass the run | nothing; the s1 room reading is the thing's own output | cannot change later
+bead_stand_error_min | Too short a stand leaves the beads cold, which may reduce or slow binding (size of effect not sure) | nothing; the room thermometer does not read the bottle | cannot change later
+bead_temp_c | Cold or overheated reagent may change binding and recovery | nothing; no reading takes the reagent's temperature | nothing
+bead_evenness | Uneven bottle gives the wrong amount of beads in the draw and can lower recovery | s1 bottle brownness by eye, which depends on the evenness itself but passes 0.7 to 1.3 | s3 mix brownness only partly, and s6 pellet if very few beads; both are coarse views of the same beads
+bead_capacity_rel | Low capacity leaves DNA unbound and lowers recovery, especially with high input | nothing; brown beads look the same whatever they can bind | cannot change later
+sample_ul | Less or more DNA goes in than the calculation assumes, so recovery is biased | s2 level by eye, which sees the volume but passes 40 to 60 ul (20 percent either way) | cannot change later
+p200_gain | Wrong sample volume, and probably wrong bead and other volumes if the same pipette is used | s2 and s3 levels by eye, which see volumes made by this pipette but have wide limits | s3 total level and s8 eluate level only for large errors, if this pipette is used there
+stock_ng_ul | The entered input is wrong, so the recovery percentage is biased in proportion | nothing; the input concentration is never measured in the run | cannot change later
+bead_ul | Changes the bead to sample ratio, so short fragments can be lost | s3 total level by eye, which includes the sample and passes 110 to 170 ul | cannot change later
+bead_draw_frac | Wrong amount drawn changes the ratio and recovery (exact meaning not sure) | s3 total level by eye, only for large errors | cannot change later
+bead_drawn_conc_rel | Wrong bead concentration in the draw changes binding capacity | s3 mix brownness and s6 pellet by eye, only if gross; both judge the beads' own colour | cannot change later
+mix_evenness | Poor mixing leaves DNA unbound | s3 mix brownness by eye, which depends on the evenness itself but passes 0.7 to 1.3 | cannot change later
+incubation_min | Very short binding lowers recovery; longer binding does little | s4 bench timer, which shares the timer's rate (sound if only this is off) | cannot change later
+incubation_late_min | A little extra binding time; little effect | nothing if the delay falls outside the timed interval, not sure | cannot change later
+timer_rate | Times run up to about 20 percent wrong, with little effect because the 5 min steps have margin | nothing; the timer readings use the same timer | cannot change later
+well_temp_c | A very hot well can evaporate liquid or denature DNA, so the dsDNA assay reads low; small shifts matter little | nothing; the s4 timer does not sense temperature | nothing reads it; s7 surface or s8 level might react, not sure
+magnet_min | Too short a capture loses beads and DNA with the supernatant | s5 timer and cloudiness; cloudiness is independent of the timer | cannot change later
+magnet_pull_rel | Weak pull leaves beads in the liquid, which are then lost | s5 cloudiness by eye, which responds directly to uncaptured beads (passes up to 0.15) | cannot change later
+plate_seat_gap_mm | Weakens capture, causing bead loss or carryover | s5 cloudiness, which responds directly to uncaptured beads | s6 pellet in place and s8 brown tint, both by eye on the beads; modest wash losses could pass
+supernatant_left_ul | Leftover PEG and salt dilute the first wash; modest amounts matter little after two washes | nothing reliable; the s6 ethanol-left reading comes after the washes | cannot change later
+pellet_lost_frac | DNA is lost with the beads in proportion | s6 pellet by eye, which sees the beads but passes 0.7 to 1 | cannot change later
+ethanol_frac | Weak ethanol elutes DNA during the washes and lowers recovery | nothing; the by-eye readings cannot tell ethanol strength | cannot change later
+ethanol_ul | Too little washes poorly; extra has little effect | nothing; the level is not read while the wash is in | cannot change later
+ethanol_left_ul | Carried ethanol can interfere with elution and dilutes the eluate | s6 ethanol level by eye (passes up to 8 ul) and s7 surface if still shiny | cannot change later
+dry_min | Under-drying carries ethanol; over-drying makes elution poor | s7 timer, and pellet surface, which is independent of the timer | cannot change later
+dry_late_min | Extra drying can crack the pellet and lower elution | s7 pellet surface, which responds to actual dryness | cannot change later
+airflow_rel | Pellet ends up too wet or too dry | s7 pellet surface, which responds to actual dryness | little effect expected once buffer is added; nothing direct
+elution_ul | Recovery is calculated with the set volume, so it is biased | s8 eluate level by eye, which passes 20 to 30 ul | cannot change later
+elute_resuspended_frac | Beads left unresuspended keep their DNA | nothing; no reading checks resuspension | cannot change later
+elute_min | Very short elution lowers recovery | s8 timer, which shares the timer's rate (sound if only this is off) | cannot change later
+buffer_ph | A badly wrong pH can impair elution or the assay | nothing | cannot change later
+eluate_bead_carry_frac | Beads in the eluate can disturb the fluorescence reading | s8 brown tint by eye, which sees the beads themselves (passes up to 0.1) | cannot change later
+assay_ul | Wrong eluate volume in the assay biases recovery | nothing; the standards do not use this draw as a check | cannot change later
+p20_gain | Biases the 2 ul eluate draw and so the recovery | nothing; the standard readings' wide limits would not reveal it | cannot change later
+dye_strength_rel | Largely cancels through calibration, since standards and sample share the dye | s9 standards, which share the dye and show only large errors | cannot change later
+qubit_gain | Largely cancels through calibration | s9 standards, read on the same instrument | cannot change later
+std_high_ng_ul | Calibration slope is wrong, so recovery is biased | nothing; RFU reflects the actual standard, and its wide range does not check the assigned value | cannot change later
+tube_background_rfu | Added signal in the tubes can distort the calibration and reading, mostly for dilute samples | s9 standard 1, which shares the background and shows only large shifts | cannot change later
+assay_tube_extra_rfu | Extra signal in the sample tube alone inflates the result | nothing; the standards are in other tubes | cannot change later
+
+s1 | BLIND | Beads with low binding capacity still look evenly brown and pass the room check, so lost DNA goes unflagged.
+s2 | BLIND | A wrong stock concentration is never measured, and sizeable sample volume errors pass the 40 to 60 ul check.
+s3 | BLIND | The wide total-level range lets a bead volume error large enough to change the ratio and lose short DNA pass.
+s4 | BLIND | The timer covers binding time, but nothing reads a badly wrong well temperature that could damage the DNA.
+s5 | WATCHED | Short or weak capture shows as a timer or cloudiness failure, and later gross bead movement shows in the pellet or tint, though small losses are a marginal gap.
+s6 | BLIND | Weak ethanol can wash DNA off the beads while the pellet and leftover volume look normal.
+s7 | WATCHED | Wrong drying time or airflow shows in the pellet surface, which responds to the actual dryness.
+s8 | BLIND | Incomplete resuspension or wrong buffer pH can leave DNA behind with normal time, level and tint.
+s9 | BLIND | A wrong high-standard value or extra signal in the sample tube biases the result while both standards pass.

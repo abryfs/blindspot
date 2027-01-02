@@ -1,0 +1,63 @@
+**How the rig works.** The yield is (final flask weight − empty flask weight) ÷ theoretical mass. Product lost lowers it. Solvent, water or other extra mass raises it. Either can hide a real effect if it offsets it.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- balance_span_err | scales the weighings; a change between tare and final weighing shifts the net mass on a roughly 200 g load | s1 check weight, read on the same balance | nothing (the s8 empty pan does not see span)
+- balance_zero_g | offsets a weighing; a shift between tare and final weighing biases the yield | s1 check weight (same balance, only if larger than 0.01 g); s8 empty pan | s8 empty pan
+- flask_g | not sure; if it means a wrong recorded tare, the yield shifts by the same amount | s1 notebook weight, which is the same number with a wide range and so shows almost nothing | cannot change later
+- flask_damp_g | tare too high, so yield reads low | nothing (the s1 weight range is too wide) | cannot change later
+
+**s2**
+- solution_ml | changes the amount of material charged, so yield moves | s2 level by eye (coarse); s6 distillate volume | cannot change later
+- transfer_left_frac | product left behind, so yield reads low | nothing (level and distillate barely move) | cannot change later
+- drying_agent_g | solid carried into the flask, so yield reads high | nothing | cannot change later
+
+**s3**
+- bath_c | changes the distillation rate; may leave solvent or cause bumping | s3 and s6 bath displays, which may share the bath probe | s6 bath display
+- bath_probe_off_c | true bath temperature differs from the display | possibly s6 vapour temperature or distillate; the bath displays share the probe | cannot change later
+- coolant_c | poorer condensation and solvent lost to the pump; little effect on yield | s3 chiller display (shares its probe); s6 distillate | s6 distillate
+- coolant_probe_off_c | same as coolant_c | s6 distillate; the chiller display shares the probe | cannot change later
+- bath_level_frac | less heating, so solvent may remain | s3 level by eye | not sure; possibly s6 distillate
+
+**s4**
+- rpm | slower evaporation or more bumping | s4 encoder display | s6 distillate and trap, if large enough
+- drive_slip_frac | flask turns slower than the motor, with the same risks | nothing direct (the encoder is on the motor) | cannot change later
+- joint_leak_mbar_l_s | raises pressure or lets in moist air; solvent or water may remain | s5 and s7 controller pressure, if the pump cannot compensate | s7 pressure, or nothing after drying
+- flask_immersion_frac | changes heating, so evaporation rate changes | s6 distillate | cannot change later
+
+**s5**
+- pressure_mbar | too high leaves solvent; too low risks bumping | s5 controller display; s6 distillate and trap | s6 distillate and trap
+- gauge_off_mbar | true pressure differs from the display, with the same risks | s6 vapour temperature, distillate and trap; the controller displays share the gauge | s6 readings, or nothing after s6
+- pump_ultimate_mbar | poorer drying, so solvent remains and yield reads high | s7 controller display (shares the gauge) | cannot change later
+- pump_speed_l_s | slower pumpdown, or a leak less well compensated | s5 and s7 pressure | cannot change later
+
+**s6**
+- distil_time_err_min | short time leaves solvent, which drying may remove | s6 distillate | cannot change later
+- vapour_c | not sure; probably only indicates conditions | s6 vapour thermometer | cannot change later
+- distillate_ml | not sure; symptom of incomplete distillation or vapour loss | s6 receiver volume | cannot change later
+- solvent_left_ml | extra mass unless drying removes it | s6 distillate (too coarse for small amounts) | cannot change later
+- bumped_frac | product lost, so yield reads low | s6 bump trap, if enough reaches it | cannot change later
+
+**s7**
+- dry_pressure_mbar | residual solvent, so yield reads high | s7 controller display (shares the gauge) | cannot change later
+- dry_time_err_min | short drying leaves solvent | nothing | cannot change later
+- solvent_left_g | yield reads high | nothing | cannot change later
+- occluded_solvent_g | yield reads high | nothing | cannot change later
+
+**s8**
+- bath_water_on_flask_g | yield reads high | nothing | cannot change later
+- flask_temp_c | a warm flask gives a false weight | nothing | cannot change later
+- balance_draft_g | noisy or biased final weight | s8 empty pan, only if the draft is present then | cannot change later
+- vent_blown_frac | product blown out, so yield reads low | nothing | cannot change later
+
+I've spread the tries as one per step, favouring things that can change later or whose visibility is uncertain.
+
+TRY | balance_span_err
+TRY | transfer_left_frac
+TRY | bath_level_frac
+TRY | joint_leak_mbar_l_s
+TRY | gauge_off_mbar
+TRY | bumped_frac
+TRY | solvent_left_g
+TRY | vent_blown_frac

@@ -1,0 +1,59 @@
+**Workings**
+
+air_c | Heat or cold changes anthocyanin in both trays and can suppress the response | s1 panel temperature (shares the panel probe) and shelf logger (own probe); both are read again at s5 | the s5 hold readings; after harvest it no longer matters
+air_probe_off_c | Panel reads wrong, and the chamber may regulate to the wrong temperature | shelf logger at s1 and s5, which shares nothing with the probe | not applicable (cannot change later)
+logger_off_c | Only the logged number is wrong | shelf logger disagrees with the panel | not applicable
+rh_pct | Extreme humidity stresses plants or alters spray uptake | s1 panel humidity (shares the humidity probe) | nothing direct; severe drying might show in s4 pot weight
+rh_probe_off_pct | Panel humidity is wrong, and the chamber may regulate wrongly | s1 panel humidity if the chamber does not regulate to this probe, otherwise not sure | not applicable
+lamp_umol_per_pct | Light at the trays is wrong | s1 handheld sensor (shares quantum_gain) | not applicable
+par_umol | Low light can nearly abolish anthocyanin induction | s1 handheld sensor | nothing if it fails during the hold; earlier loss might show in s4 rosette size
+quantum_gain | Light is misjudged, and may be set wrongly | s1 handheld reading if the light was not adjusted to it, otherwise nothing | not applicable
+soil_dry_g | Watering to weight gives the wrong amount of water | s2 seedling count and s4 rosette diameter, if severe (pot weight would look normal) | not applicable
+pot_scale_off_g | Water amount is wrong at sowing | s2 seedling count if severe (pot weight shares the scale) | not applicable
+pot_water_g | Pots are too wet or dry | s2 pot weight (shares the scale) and seedling count | not applicable
+germ_frac | Seedlings are missing | s2 seedling count | not applicable
+timer_err_h | Actual day length differs from the setting | s3 logger lights-on time (the panel setting would not show it) | not applicable
+day_h | Day length changes anthocyanin level | s3 panel and logger times | not sure; the logger file may record it, but no later reading is listed
+emitter_frac | Some pots are droughted or flooded, which raises background anthocyanin | s3 cylinder catch (may sample a good emitter) and s4 pot weight | not applicable
+irrigation_ml | Drought or flooding | s3 cylinder catch | s4 pot weight; a change during the hold has little time to act
+thrips_per_leaf | Feeding damage induces anthocyanin in both trays and can swamp the elicitor effect | s3 hand lens count | nothing
+stock_mm | Too little or too much elicitor, so the treatment may do nothing | nothing | not applicable
+pipette_gain | Dose is wrong; a large error can remove it | nothing (sprayer weight does not share or test the dilution) | not applicable
+spray_mm | Wrong elicitor concentration in the spray | nothing | not applicable
+nozzle_frac | Poor delivery to the leaves | s4 spray used, only if the flow changes the total | not applicable
+spray_ml | Wrong dose volume | s4 spray used (shares the sprayer) | not applicable
+spray_drift_frac | Control receives elicitor, shrinking the difference | nothing | not applicable
+swapped_frac | Treated and control plants are mixed, cancelling the difference | nothing | not applicable
+late_h | Hold starts late and timing relative to spraying shifts | s5 hold time, only if the written times capture it | not applicable
+hold_h | Sampling misses the anthocyanin peak | s5 hold time from written times | not applicable
+treated_light_rel | Shading of the treated tray can offset the induction | nothing | nothing
+washoff_frac | Elicitor is washed off the leaves | nothing | nothing
+disc_mg | Disc mass differs | s7 tissue weights; normalising by weight removes most of it | not applicable
+tissue_t_mg | Treated tissue amount differs | s7 treated weight; normalised out | not applicable
+tissue_c_mg | Control tissue amount differs | s7 control weight; normalised out | not applicable
+leaf_rank_off | Leaves of a different age respond differently | s6 recorded leaf position | not applicable
+bench_min | Some pigment changes before freezing | s6 written time | not applicable
+surface_water_mg | Fresh weight is inflated and the value per gram falls | s7 tissue weights, if large | not applicable
+balance_off_mg | Fresh weights are wrong | s7 check weight (same balance, independent mass) | not applicable
+dispenser_gain | Scales both extracts | s8 absorbances, only if extreme | not applicable
+solvent_ml | Scales both extracts | s8 absorbances, only if extreme | not applicable
+hcl_pct | Less colour in both extracts | s8 530 nm readings, if severe | not applicable
+extract_h | Incomplete extraction or some degradation in both | s8 530 nm readings, if severe | not applicable
+cold_c | Pigment degrades in both | s7 cold room display and s8 absorbances | s8 absorbances, if severe
+evaporated_ml | Concentrates the extracts | s8 absorbances, only if large | s8 absorbances, only if large
+blank_off_a | Offset on both, which largely cancels in the difference | s8 blank reread | not applicable
+wavelength_off_nm | Reads away from the anthocyanin peak, possibly measuring other pigments | s8 657 nm and 530 nm ranges for some shifts only (the blank shares the wavelength) | not applicable
+path_cm | Scales both absorbances | nothing for small or moderate errors | not applicable
+stray_frac | Compresses high absorbances but does not erase the difference | nothing | not applicable
+turbidity_a | Adds absorbance, which largely cancels if both tubes are alike | s8 657 nm readings | not applicable
+
+**Verdicts**
+
+s1 | BLIND | Light at tray height can fail during the hold, after its only reading, and suppress the induction unseen.
+s2 | WATCHED | A sowing or watering fault large enough to matter should show in the seedling count or later rosette size, and smaller ones are unlikely to erase the effect.
+s3 | BLIND | Thrips can build up after the only count and induce anthocyanin in both trays, masking the elicitor effect.
+s4 | BLIND | A badly wrong stock concentration or swapped plants would erase the difference while every reading stays normal.
+s5 | BLIND | Elicitor wash-off or shading of the treated tray is not measured by any reading.
+s6 | WATCHED | Tissue weights, leaf position and freezing time cover the faults large enough to hide an effect, assuming the written records are accurate.
+s7 | WATCHED | These faults mainly scale both extracts alike, so removing the difference would take an extreme error that should push absorbances out of range.
+s8 | BLIND | A wavelength error could move the reading off the anthocyanin peak onto other pigments while the blank and extracts stay within range, despite the lab's note.

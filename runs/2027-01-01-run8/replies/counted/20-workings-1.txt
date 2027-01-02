@@ -1,0 +1,47 @@
+**Workings**
+
+Assumptions: "no effect" means downstream minus upstream comes out near zero. "Nothing" includes the case where no reading, stopped or saved, would reveal the fault.
+
+air_mmhg | shifts the calibration gain and so scales both DO values; a later real pressure change alters stream DO only modestly | handset barometer and calibration gain at s1; the barometer reads the same air | nothing after s1
+barometer_off_mmhg | wrong calibration gain, which scales the difference but cannot remove it within the accepted gain | gain at s1; the barometer reading carries the offset, so only a gross error stops the run | nothing after s1, and the stored calibration is already set
+cup_temp_c | wrong calibration gain, scaling both DO values | cup temperature and gain at s1; the temperature comes from the sonde thermistor | nothing needed, as the stored calibration is already set
+thermistor_off_c | wrong saturation and mg/L conversion, mainly a scale error; a later jump shifts downstream DO | cup and water temperatures, which come from the same thermistor | downstream temperature, only if the jump is large or noticed against upstream
+cup_humidity | wrong calibration gain, scaling both DO values | gain at s1, for a large error only | cannot change later
+cap_sensitivity | a fall between the two logs lowers downstream DO and can cancel the gain from aeration | gain at s1, for its state at calibration only | nothing
+std_us | wrong cell constant, with a negligible effect on DO through salinity | cell constant at s2, which depends on the standard itself | cannot change later
+std_temp_c | small conductivity calibration error, with negligible effect on DO | cell constant and standard temperature at s2; the temperature comes from the sonde | cannot change later
+cell_k | wrong conductance, with negligible effect on DO | cell constant at s2 and both conductance readings, which use the same cell | downstream conductance, for a large change
+river_c | a real temperature change between stations alters DO | upstream temperature at s3, from the sonde thermistor | downstream temperature at s8, compared with upstream
+river_us | negligible effect on DO through salinity | upstream conductance at s3, from the same water and cell | downstream conductance
+depth_off_m | puts the sonde at a different true depth, with little effect on DO unless it leaves the water | conductance, if the sonde is in air; depth readings share the offset | downstream conductance, if in air; otherwise nothing
+up_depth_m | changes the upstream position, with little effect on DO | upstream depth at s3, from the depth sensor | nothing needed, as the upstream log follows and the effect is small
+river_do_mgl | a real fall in background DO before the downstream log cancels the aerator's gain | upstream DO at s4, which shows only the value at that time | nothing
+response_s | a slow sensor may not reach the true value | 30 s change and settling time, which use the same sensor signal | nothing after s4; a very slow downstream response may look stable
+up_cut_short_min | upstream is logged before it settles | 30 s change at s4; settling time from the log may share the timing (not sure) | cannot change later
+up_settle_min | upstream settling is too short or long | settling time and 30 s change at s4 | cannot change later
+up_bubble | pulls upstream DO toward air saturation, raising it and shrinking the difference | upstream DO range at s4, only if it exceeds 7.5; it is the same sensor | cannot change later
+air_lpm | less air means less effect | rotameter at s5 and at the end of the wait | nothing after the wait, though such a late change should barely reach the logged water
+rotameter_gain | the true flow differs from the set flow, so a high-reading meter weakens the effect | line pressure at s5, possibly (not sure); the rotameter itself shares the error | nothing after s5
+hose_leak | less air reaches the water, which can remove the effect | line pressure at s5; the rotameter upstream of the leak does not show it directly | nothing if the leak opens after s5 (the end rotameter reading would barely respond; not sure)
+wait_cut_short_min | downstream is logged before aerated water arrives | waiting time on the watch, if the watch records the cut (not sure) | cannot change later
+wait_min | too short a wait means aerated water has not arrived | waiting time at s6, from the watch | cannot change later
+stream_ms | slower flow means aerated water has not arrived | float speed at s6; the surface speed only approximates the bulk flow | nothing, though a change after the wait matters little
+reach_m | a longer reach means aerated water has not arrived, or has lost much of its gain | nothing | cannot change later
+down_depth_m | changes the downstream position | downstream depth at s7, from the depth sensor | depth during the downstream log
+down_lateral_m | the sonde sits outside the aerated plume | tape distance at s7 | nothing if it moves after the tape reading
+plume_half_m | a narrow or shifted plume could miss the sonde | nothing (not sure how the plume sits relative to the station line) | nothing
+down_cut_short_min | downstream is logged before it settles, biased toward the earlier value | settling time, if the log records the cut (not sure) | cannot change later
+down_settle_min | too short a settling time gives an unsettled value | downstream settling time at s8 | cannot change later
+sensor_film | fouling lowers downstream DO only and can cancel the effect | nothing | cannot change later
+down_bubble | raises downstream DO toward saturation, which tends not to hide a gain in undersaturated water | nothing | cannot change later
+
+**Decisions**
+
+s1 | BLIND | Cap sensitivity can fall after the upstream log and cancel the aerator's gain, with no post-calibration check or downstream DO limit to reveal it.
+s2 | WATCHED | Conductivity calibration faults reach DO only through a very small salinity correction, too small to hide a meaningful effect.
+s3 | WATCHED | Temperature changes show in the downstream temperature, and the conductance and position faults have little influence on DO or show if the sonde leaves the water.
+s4 | BLIND | Background stream DO can fall after the upstream log and offset the aeration gain, and upstream is never measured again, so the lab note does not hold.
+s5 | BLIND | A hose leak opening after the pressure reading can starve the aerator while the rotameter still reads within range.
+s6 | BLIND | A reach longer than believed can keep aerated water from arriving in time, and no reading measures the distance, so the lab note does not hold.
+s7 | BLIND | The sonde can move out of the plume after the tape reading, while its depth and conductance stay normal.
+s8 | BLIND | A film on the sensor can lower only the downstream DO, and none of the temperature, depth or settling-time readings would show it.

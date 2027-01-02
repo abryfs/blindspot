@@ -1,0 +1,8 @@
+s1 | BLIND | A wrong working dilution (`work_t_ng_ul` or `work_c_ng_ul`) is made after the spectrophotometer and chip readings, so it can cancel a fourfold change while the curve and controls still pass.
+s2 | BLIND | A large error in the RNA volume put into one reverse transcription changes that sample's cDNA amount, and only the block temperature is read here, which says nothing about volume.
+s3 | WATCHED | Both samples are read off the same curve, so a stock error cancels in the ratio, and dilution errors cannot erase a Ct difference while the slope stays within its accepted range.
+s4 | WATCHED | The master mix is shared by all wells, so its faults do not act on one sample alone, and gross failure or contamination would show in the slope, control Ct or water control.
+s5 | BLIND | A wrong template volume repeated across the treated or control triplicate can offset the real difference while the replicates still agree, and the leftover mix level does not reveal it.
+s6 | WATCHED | I judge that bubble, spin and seal faults, including later ones, hit wells unevenly or only modestly, so they are unlikely to mimic a uniform two-cycle shift without showing in the visual checks or triplicate spread.
+s7 | BLIND | A temperature offset in the treated samples' block zone (`zone_t_off_c`) can delay their amplification without changing the block display, the standard curve or the triplicate agreement.
+s8 | WATCHED | Threshold and baseline settings apply to every well alike, and an error large enough to distort the Ct difference that much should show in the curve fit or controls.

@@ -1,0 +1,44 @@
+**Workings**
+
+laser_nm | Poor GCaMP excitation, so dim signal and weak responses lost in noise | Controller wavelength readout (s1), which shares the laser's own calibration. Cell brightness (s5, s7) would show large errors | s7 first-minute brightness up to then; afterwards the saved last/first brightness ratio
+laser_cal_off_nm | True wavelength differs from the displayed one, so excitation is weaker | Not the controller readout, which shares the offset. Cell brightness (s5, s7), only if the drop is large | Cannot change later
+pulse_fs | Longer pulses give less two-photon signal; shorter ones, not sure | Average-power readings are blind to it. Cell brightness and histogram (s5), first-minute brightness (s7) | Last/first brightness ratio (saved)
+laser_w | Changes the power available and delivered | Controller output power (s1), thermal meter (s1), later cell brightness | Brightness readings and last/first ratio
+path_trans | Less or more power at the sample | Thermal meter (s1), cell brightness (s5, s7). The software power reading comes from the table, so it would miss later changes | Last/first ratio
+pockels_bias_pct | Wrong delivered power or poor extinction | Thermal meter (s1), cell brightness, dark frame probably not (shutter closed) | Brightness readings, last/first ratio
+meter_gain | Wrong power table, so actual imaging power is wrong | Thermal meter shares the gain. Software power shares the table. Cell brightness shows large errors | Cannot change later
+plate_play_um | Brain motion corrupts traces | Nudge test (s2); online frame shifts (s7, saved) | Frame shifts and registered-image correlation
+arousal | Weak or altered visual responses | Behaviour camera judgement (s2) | Nothing
+expression | Low or excessive GCaMP weakens responses | Widefield fluorescence (s3), cell brightness (s5, s7) | Cannot change later
+water_fill | Lost signal and resolution | Widefield fluorescence (s3), cell brightness (s5, s7) | First-minute brightness, last/first ratio
+window_tilt_deg | Aberration, and depth varies across the field | Focus height difference (s3), reference correlation (s4) | Cannot change later
+window_trans | Dim signal | Widefield fluorescence (s3), cell brightness (s5) | Cannot change later
+leak_counts | Background and noise added, diluting dF/F | Dark frame (s5) with the shutter closed, though the monitor may not yet be on. Brightness readings include the leak and could mask dimness | Not sure; possibly the last/first ratio
+stage_scale | Wrong depth, so wrong cells | Stage readout shares the scale. Reference correlation (s4) | Cannot change later
+pia_zero_err_um | Wrong depth, so mapped cells are missed | Stage readout shares the zero. Reference correlation (s4, s8) | Cannot change later
+depth_um | Out of the plane of the mapped cells | Stage readout, reference correlation (s4), registered correlation (s8) | Registered-image correlation (saved)
+fov_shift_um | ROIs fall on the wrong cells | Reference correlation (s4, s8) | Registered-image correlation
+pmt_sens | Weak signal, poor signal-to-noise | Cell brightness and histogram (s5, s7) | Cannot change later
+pmt_gain | Weak signal or saturation | Cell brightness and histogram (s5), first-minute brightness (s7) | Last/first ratio
+pmt_offset_counts | Wrong baseline, which scales dF/F, or clipping | Dark frame (s5) | Possibly the last/first ratio; otherwise nothing
+monitor_cd | Weaker or altered visual drive | Photodiode voltage (s6) | Nothing
+monitor_dist_cm | Changed spatial frequency and retinotopic coverage | Tape measure (s6), which shares the physical distance but is independent in method | Cannot change later
+eye_clear | Stimulus degraded at the retina | Eye camera clear fraction (s6) | Nothing
+stim_lag_ms | Response windows misaligned with the stimulus | Photodiode edge (s6) | Nothing
+brain_motion_um | Noisy traces, cells move out of ROIs | Online frame shifts (saved), registered correlation | Registered correlation, for lateral motion; axial motion, not sure
+bleach_per_min | Signal declines over the recording | Last/first brightness ratio (saved) | Same ratio
+missed_ttls | Stimulus and frame alignment wrong, so responses average away | Frames minus DAQ pulses (s8), only if the missed TTLs are frame pulses; not sure for stimulus triggers | Same reading, with the same limitation
+roi_shift_px | Traces taken off the cells | Nothing; registered correlation is computed on the mean image, not on ROIs | Cannot change later
+neuropil_frac | Over- or under-subtraction distorts or cancels responses | Nothing | Cannot change later
+mislabelled_frac | Non-responding or wrong cells dilute the mean | Nothing | Cannot change later
+
+I chose one try per step, favouring things that can change later unless another thing at that step looked more likely to go unseen.
+
+TRY | laser_cal_off_nm
+TRY | arousal
+TRY | leak_counts
+TRY | pia_zero_err_um
+TRY | pmt_offset_counts
+TRY | stim_lag_ms
+TRY | missed_ttls
+TRY | neuropil_frac

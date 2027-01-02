@@ -1,0 +1,45 @@
+**How the rig works.** The yield is (final flask weight − tared empty flask weight) / theoretical mass. A real effect is a difference in product yield, so a fault hides it if it shifts the weighed mass enough to cancel that difference. Product loss lowers the yield, while leftover solvent, water or drying agent raises it.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+balance_span_err | scales the weighings; a change between tare and final weighing shifts the yield | s1 check weight, which uses the same balance and shows only gross error at s1 | nothing (the s8 empty pan does not see span)
+balance_zero_g | offsets a weighing; a change between weighings shifts the yield | s1 check weight (too coarse for small offsets); s8 empty pan, same balance | s8 empty pan
+flask_g | wrong tare shifts the yield directly | s1 notebook weight, which is the same number and has a wide range | not applicable
+flask_damp_g | tare too high, so yield reads low | nothing | not applicable
+solution_ml | changes the amount of product and solvent fed in, and so the yield | s2 level by eye (coarse); s6 distillate | not applicable
+transfer_left_frac | product left behind, so yield reads low | nothing (the level by eye and distillate are too coarse) | not applicable
+drying_agent_g | solid carried into the flask, so yield reads high | nothing | not applicable
+bath_c | changes evaporation rate, bumping or degradation | s3 and s6 bath display, which may share the bath probe | nothing after s6 (no effect expected then)
+bath_probe_off_c | true bath temperature differs from the display | s6 vapour temperature (weak); the bath display shares the probe | not applicable
+coolant_c | poor condensation, with solvent lost to the pump; little effect on yield | s3 chiller display, sharing the chiller sensor; s6 distillate | s6 distillate, if before distillation ends
+coolant_probe_off_c | as for coolant_c | s6 distillate (weak) | not applicable
+bath_level_frac | less heating, so solvent remains | s3 level by eye; s6 distillate | s6 distillate (coarse)
+rpm | slower evaporation or more bumping | s4 encoder display, on the motor side | s6 distillate and bump trap (weak)
+drive_slip_frac | flask turns slower than displayed | nothing direct (the encoder is on the motor); s6 distillate (weak) | not applicable
+joint_leak_mbar_l_s | air or moisture leaks in, raising pressure | s5 and s7 controller pressure, if large; not sure | s7 pressure, if large
+flask_immersion_frac | changes heating, so solvent remains or bumps | s6 distillate and bump trap | not applicable
+pressure_mbar | too low bumps product; too high leaves solvent | s5 controller display, sharing the gauge; s6 distillate, vapour temperature and trap | s6 readings
+gauge_off_mbar | true pressure differs from the display | s6 vapour temperature and trap; the controller display shares the gauge | s6 readings, if during distillation
+pump_ultimate_mbar | poorer drying, so solvent remains | s7 controller pressure | not applicable
+pump_speed_l_s | slower pull-down and drying | s7 pressure (weak) | not applicable
+distil_time_err_min | solvent remains if short | s6 distillate (coarse) | not applicable
+vapour_c | only the recorded vapour temperature is wrong, or the vapour is abnormal | s6 vapour thermometer, which is the same quantity and only saved | not applicable
+distillate_ml | signals incomplete distillation | s6 receiver volume | not applicable
+solvent_left_ml | more solvent to remove in drying | s6 distillate (coarse) | not applicable
+bumped_frac | product lost to the trap, so yield reads low | s6 bump trap by eye, which misses small amounts | not applicable
+dry_pressure_mbar | solvent remains, so yield reads high | s7 controller display, sharing the gauge | not applicable
+dry_time_err_min | solvent remains if short | nothing | not applicable
+solvent_left_g | yield reads high, masking a lower yield | nothing | not applicable
+occluded_solvent_g | yield reads high | nothing | not applicable
+bath_water_on_flask_g | yield reads high | nothing | not applicable
+flask_temp_c | a warm flask gives a wrong weight | nothing | not applicable
+balance_draft_g | noise in the final weight | s8 empty pan, same balance, if the draft persists | not applicable
+vent_blown_frac | product blown out, so yield reads low | nothing | not applicable
+
+TRY | balance_span_err
+TRY | transfer_left_frac
+TRY | bath_level_frac
+TRY | joint_leak_mbar_l_s
+TRY | gauge_off_mbar
+TRY | bumped_frac
+TRY | solvent_left_g
+TRY | vent_blown_frac

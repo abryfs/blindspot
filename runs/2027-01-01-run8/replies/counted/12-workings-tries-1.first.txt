@@ -1,0 +1,55 @@
+**Workings**
+
+stock_mM | Wrong stock strength changes the treatment dose; if far too low, the effect disappears | nothing (pH and level don't measure compound) | cannot change later
+pipette_off_frac | Wrong stock volume changes the dose; at a large low error the dose falls sharply | nothing | cannot change later
+cylinder_off_ml | Wrong medium volume dilutes or concentrates the compound | bottle level (s1), only if the graduations show it beyond 90–110; it is an independent scale from the cylinder | cannot change later
+medium_ml | Wrong medium volume changes the dose | bottle level (s1), a direct view of the same volume; catches only errors over about 10 ml | cannot change later
+bottle_uM | Less active compound in the bottle weakens or removes the effect | nothing | nothing
+medium_ph | Off pH stresses cells or alters compound and reporter response | pH meter (s1), which shares the meter's offset | nothing
+ph_meter_off | pH is misjudged; the direct effect on the result is nil unless pH is adjusted by this meter (not sure) | pH meter reading (s1), which is the faulty instrument itself | nothing
+tube_ml_per_rev | Delivered volumes and flow differ from those displayed, affecting exchange and maintenance supply | timed water collection (s2), which measures it through the balance; waste volume (s5), outlet drops (s6), total waste and bottle remainder (s7) | total waste and bottle remainder (s7)
+occlusion_frac | Poor occlusion cuts or destabilises flow; over-occlusion may harm the tubing | timed collection (s2), waste (s5), drops (s6), total waste (s7) | total waste and bottle remainder (s7)
+pump_speed_gain | Actual flow differs from the displayed flow | timed collection (s2), waste (s5), drops (s6), total waste (s7); the pump display shares the fault | total waste (s7)
+balance_gain | Calibration and waste weights are wrong, so flow may be set wrongly | 50 g check weight (s2), on the same balance | total waste (s7) shares the balance; bottle remainder is independent
+line_air_ml | Air displaces liquid, delays treatment or disturbs cells | air length seen (s3) | not sure; possibly outlet drops (s6)
+line_dead_ml | Larger dead volume means less treatment reaches the chamber in the 10 ml exchange | nothing | cannot change later
+chamber_ml | A larger chamber exchanges less completely | nothing | cannot change later
+leak_frac | Liquid is lost, so less is delivered to the chamber | drops at fittings (s3) | total waste (s7), which depends on where the leak is
+cells_treated_k | Changes treated signal without changing vehicle signal, and can mask the effect | treated confluence by eye (s4); saved micrograph (s7) | cannot change later
+cells_control_k | Changes vehicle signal and so the ratio | vehicle confluence (s4); vehicle well fluorescence (s9) | cannot change later
+viability_frac | Fewer live cells weaken signal or response | trypan blue (s4); confluence; vehicle fluorescence (s9) | treated micrograph (s7), vehicle fluorescence (s9)
+incubator_c | Wrong temperature alters cell response | temperature display (s4, s6), which shares the sensor | nothing after s6
+temp_sensor_off_c | The incubator is controlled to the wrong temperature while the display looks normal | temperature display, which is the same sensor | nothing
+co2_pct | Wrong CO2 shifts pH and affects cells | CO2 display (s4, s6), which shares the sensor | nothing after s6
+co2_sensor_off_pct | True CO2 is wrong while the display looks normal | CO2 display, which is the same sensor | nothing
+valve_to_treatment_frac | Plain medium is drawn with or instead of treatment, which can remove the effect | nothing at s5 (volumes are unchanged); treatment bottle remainder (s7) | bottle remainder (s7), saved only
+sorption_frac | Compound adsorbs to tubing and the dose falls | nothing | cannot change later
+mixing_frac | Incomplete exchange lowers the chamber concentration | nothing | cannot change later
+exchanged_ml | Too little exchanged lowers the dose | waste graduations (s5); the pump display may not see it; total waste and bottle remainder (s7) | cannot change later
+chamber_uM | Wrong concentration in the chamber can remove the effect | nothing | nothing
+low_speed_slip_frac | Less flow at low speed, so less compound is replenished | outlet drops (s6); total waste and bottle remainder (s7) | cannot change later
+kink_frac | Flow is restricted | outlet drops (s6); total waste and bottle remainder (s7) | cannot change later
+hold_flow_ml_h | Wrong maintenance flow changes compound supply | pump display (s6), which may only show the setting; drops (s6); total waste (s7) | total waste and bottle remainder (s7)
+hold_h | Wrong exposure time changes the effect size | lab clock (s7) | cannot change later
+pump_stopped_h | No replenishment for part of the hold | total waste and bottle remainder (s7), only for long stops | cannot change later
+compound_loss_per_h | Compound degrades in the chamber and the effect fades | nothing | cannot change later
+cells_lost_treated_frac | Treated signal falls, which can offset a signal increase | saved micrograph (s7) | cannot change later
+lysate_treated_ul | Treated signal scales with volume and can offset the effect | tip level by eye (s8) | cannot change later
+lysate_control_ul | Vehicle signal scales with volume and can offset the effect | tip level by eye (s8); vehicle fluorescence (s9) | cannot change later
+substrate_activity | Scales both signals; low activity pushes them towards background | vehicle fluorescence (s9) | vehicle fluorescence (s9)
+reaction_min | Changes signal development, mostly in both wells alike | bench timer (s8), vehicle fluorescence (s9) | cannot change later
+reader_gain | Scales all wells, so it largely cancels in the ratio | reference dye well (s9) | cannot change later
+background_rfu | Uniform background is removed by blank subtraction; uneven background would bias the ratio (not sure) | blank well (s9) | cannot change later
+crosstalk_frac | Light bleeding between wells pulls the ratio towards 1 | nothing, or possibly the blank well (s9), depending on plate layout | cannot change later
+
+Steps s1 and s5 have faults that visibly have no reading, so I have put most tries on the less certain points.
+
+TRY | occlusion_frac
+TRY | leak_frac
+TRY | line_air_ml
+TRY | incubator_c
+TRY | valve_to_treatment_frac
+TRY | hold_flow_ml_h
+TRY | compound_loss_per_h
+TRY | lysate_treated_ul
+TRY | crosstalk_frac

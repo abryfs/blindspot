@@ -1,0 +1,76 @@
+**Workings**
+
+The result is the treated signal divided by the vehicle signal, each blank-subtracted. "No effect" means a ratio near 1. This can happen if the compound doesn't reach the treated cells at an active level, or if something distorts the two signals enough to cancel the real difference.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+stock_mM | wrong dose; if very low, no effect | nothing (pH and level don't measure compound) | cannot change later
+pipette_off_frac | wrong dose; if far under, no effect | nothing | cannot change later
+cylinder_off_ml | changes dilution and dose | not sure; the bottle graduation reading might show a large volume error, and is independent of the cylinder | cannot change later
+medium_ml | changes dilution and dose | s1 bottle level, which reads that volume directly; s7 medium left | cannot change later
+bottle_uM | low active compound gives no effect | nothing | nothing
+medium_ph | affects cell response or reporter | s1 pH meter, which shares ph_meter_off | nothing
+ph_meter_off | hides a true pH error | nothing (the pH reading comes from this meter) | nothing
+
+**s2**
+tube_ml_per_rev | wrong delivered volume and flow | s2 water collection, which is the calibration itself; s5 waste tube and s7 waste weight, which are independent of the pump | s5 waste, s7 waste weight, s7 medium left
+occlusion_frac | under-pumping or backflow | s2 water weight; s5 waste; s6 drops; s7 waste | s7 waste and medium left
+pump_speed_gain | wrong flow | s2 water weight; s5 waste; s7 waste (the pump display shares the fault) | s7 waste
+balance_gain | miscalibrates the flow slightly | s2 check weight, on the same balance | s7 waste weight shares the balance; nothing else certain
+
+**s3**
+line_air_ml | bubbles block flow or starve the chamber | s3 air length; s6 drops | s6 drops, s7 waste, and possibly the micrograph
+line_dead_ml | treatment arrives diluted or short if the dead volume is large relative to 10 ml | nothing | cannot change later
+chamber_ml | changes exchange completeness | nothing | cannot change later
+leak_frac | loses flow | s3 drops at fittings; s7 waste weight | s7 waste weight
+
+**s4**
+cells_treated_k | shifts treated signal, which could cancel the effect | s4 treated confluence by eye; s7 micrograph | cannot change later
+cells_control_k | shifts vehicle signal, which could cancel the effect | s4 vehicle confluence by eye; s9 vehicle fluorescence | cannot change later
+viability_frac | unhealthy cells may not respond | s4 trypan blue; confluence | s7 micrograph (treated chamber only), s9 vehicle fluorescence
+incubator_c | alters cell response | s4 and s6 display, which shares temp_sensor_off_c | nothing certain; micrograph if severe
+temp_sensor_off_c | real temperature differs from the display | nothing | micrograph if severe
+co2_pct | alters pH and response | s4 and s6 display, which shares co2_sensor_off_pct | nothing certain
+co2_sensor_off_pct | real CO2 differs from the display | nothing | nothing certain
+
+**s5**
+valve_to_treatment_frac | vehicle or a mixture delivered to the treated chamber, giving no effect | nothing (display and waste measure volume only); s7 medium left might show it | s7 medium left, not sure
+sorption_frac | compound lost to tubing, giving no effect | nothing | cannot change later
+mixing_frac | incomplete exchange lowers dose | nothing | cannot change later
+exchanged_ml | under-exchange lowers dose | s5 display and waste tube | cannot change later
+chamber_uM | low dose in chamber gives no effect | nothing | nothing
+
+**s6**
+low_speed_slip_frac | less maintenance flow | s6 drops; s7 waste and medium left | cannot change later
+kink_frac | less flow to the cells | s6 drops; s7 waste | cannot change later
+hold_flow_ml_h | wrong supply of compound | s6 display and drops; s7 waste weight | s7 waste weight and medium left
+
+**s7**
+hold_h | wrong exposure time | s7 lab clock | cannot change later
+pump_stopped_h | compound not renewed for that time | not sure; s7 waste weight if the stop is long | cannot change later
+compound_loss_per_h | compound degrades, giving no effect | nothing | cannot change later
+cells_lost_treated_frac | lowers treated signal, which could cancel an increase | s7 micrograph | cannot change later
+
+**s8**
+lysate_treated_ul | scales treated signal, which could cancel the effect | s8 level by eye | cannot change later
+lysate_control_ul | scales vehicle signal | s8 level by eye; s9 vehicle fluorescence | cannot change later
+substrate_activity | weak substrate lowers both signals, so background error matters more | s9 vehicle fluorescence | nothing after s9
+reaction_min | changes signal, equally if both wells share the timing | s8 timer | cannot change later
+
+**s9**
+reader_gain | scales both wells and mostly cancels | s9 reference dye | cannot change later
+background_rfu | unsubtracted background pulls the ratio toward 1 | s9 blank well, if the background also affects the blank | cannot change later
+crosstalk_frac | mixes neighbouring wells and pulls the ratio toward 1 | nothing certain | cannot change later
+
+**Tries**
+
+TRY | bottle_uM
+TRY | occlusion_frac
+TRY | leak_frac
+TRY | cells_treated_k
+TRY | valve_to_treatment_frac
+TRY | hold_flow_ml_h
+TRY | cells_lost_treated_frac
+TRY | substrate_activity
+TRY | background_rfu

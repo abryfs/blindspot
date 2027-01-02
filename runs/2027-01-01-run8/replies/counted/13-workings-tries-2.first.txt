@@ -1,0 +1,58 @@
+dna_ng_ul | Very low DNA in the sample gives weak or no product; moderate errors are hidden by end-point saturation | A260 stock reading (shares the spectrophotometer, its zero and the stock); positive control only if it uses this DNA (not sure) | cannot change later
+rna_ng_ul | RNA inflates A260, so less DNA is loaded than believed and product may be weak | A260/A280, which shifts only with a large RNA share (shares the same sample and instrument); A260 itself is inflated by the fault | cannot change later
+salt_mm | Carried-over salt can inhibit PCR in the sample, giving no product | A260/A230 (same stock, saved only); positive control probably does not share the salt | cannot change later
+nano_zero_ng_ul | A wrong zero misstates the stock, so the dilution loads too little or too much DNA | A260 stock and ratios, which share the zero; may stay in range | cannot change later
+mix_pipette_err | Wrong mix volume changes reagent concentrations and may weaken PCR | liquid level by eye at s1 (coarse); positive control if pipetted the same way | cannot change later
+template_pipette_err | Too little or too much template or carried inhibitor | liquid level by eye (very coarse for a small volume) | cannot change later
+mix_ul | Too little mix gives poor PCR; too much dilutes the template | liquid level by eye; positive control if it shares the setting | cannot change later
+template_ul | Little or no template gives no product; excess adds inhibitor | liquid level by eye (may stay in range) | cannot change later
+air_bubble_ul | A bubble in the tip or well means less liquid is delivered | level by eye at s1; bubble view at s3 | cannot change later
+polymerase_activity | Low activity gives little or no product | positive control (shares master mix and enzyme) | positive control, which is read at the end
+contam_copies | Adds product, pushing towards a false effect rather than no effect | no-template control (shares the mix) | cannot change later
+platen_c | Poor seal or damaged plate, leading to evaporation | platen display (shares the sensor); seal rings; level at s6 | level at s6
+platen_sensor_off_c | True seal temperature differs from the display, giving a bad seal | seal rings by eye; level at s6; the display shares the sensor | level at s6
+dwell_s | Weak or excessive seal | seal rings; level at s6 | cannot change later
+air_bar | Weak or excessive sealing force | pressure gauge; seal rings; level at s6 | level at s6
+gauge_off_bar | True pressure differs from the reading | seal rings; level at s6; the gauge shares the fault | level at s6
+film_offset_mm | Some wells are left unsealed and dry out | seal rings; level at s6 | cannot change later
+seal_leak | Evaporation concentrates the reaction or dries it, possibly giving no product | level at s6 (by eye, possibly only the wells looked at) | nothing after s6, though the film is peeled there
+plate_warp_mm | Uneven seal or block contact in some wells | seal rings; level at s6; controls only if in affected wells | cannot change later
+spin_rpm | Bubbles or droplets are not brought down | speed display; bubble view | cannot change later
+spin_s | Same as spin_rpm | bubble view | cannot change later
+bubble_ul | Bubble disturbs heating in that well and may reduce product | bubble view from under the plate | cannot change later
+wall_ul | Liquid left on the wall reduces and unbalances the reaction | nothing at s3; level at s6 is after a respin | cannot change later
+block_c | Wrong temperatures reduce or abolish product | block and cycle displays (share the sensor); positive control (shares the block) | positive control
+block_sensor_off_c | True temperature differs while the display looks right, so PCR may fail | positive control (shares the block and may have a different tolerance); displays share the sensor | positive control
+lid_c | Condensation or evaporation, changing the reaction volume | lid display; level at s6 | level at s6
+lid_sensor_off_c | Same, with a display that looks right | level at s6; the display shares the sensor | level at s6
+seat_gap_mm | Poor thermal contact, possibly in some wells only | positive control only if it is affected too | cannot change later
+hot_start_s | Short hold leaves enzyme inactive; long hold damages it | run log time; positive control | cannot change later
+denature_c | Incomplete melting or enzyme loss, giving no product | cycler display (may share the sensor); positive control | cannot change later
+anneal_c | Too hot gives no product; too cold gives nonspecific product that the dye also counts | cycler display; positive control (its primers or margin may differ, not sure) | cannot change later
+extend_s | Short extension lowers yield | run log; positive control | cannot change later
+cycles_done | Too few cycles lowers yield | run log; positive control | cannot change later
+water_lost_ul | Concentrates the reaction; a large loss can stop PCR | level at s6 | cannot change later
+condensate_ul | Water held away from the reaction changes its concentration | not sure; nothing clear after the respin | cannot change later
+hold_c | Warm hold may degrade product slightly | cold hold display (saved); positive control | positive control
+hold_h | Long hold has little effect, or some evaporation | level at s6 | cannot change later
+respin_rpm | Droplets not recovered, or product left on film | speed display; level at s6 | cannot change later
+peel_loss_ul | Liquid is lost; little effect on concentration unless the well is nearly empty | level at s6; tip check at s7 | cannot change later
+splash_in_ul | Cross-well carryover, mostly towards a false positive | no-template control, if splashed | cannot change later
+aliquot_pipette_err | Less product goes into the dye, so the reading is low; the standard may cancel it | tip view; standard fluorescence; positive control | cannot change later
+aliquot_ul | Same as aliquot_pipette_err | tip view; standard; positive control | cannot change later
+dye_ul | Changes signal, largely cancelled by the standard | dye plate level; standard fluorescence | cannot change later
+dye_strength | Weak dye lowers signal, largely cancelled in the ratio but squeezed into the background | standard fluorescence; positive control (both share the dye) | standard and positive control at s8
+dark_min | Small signal change, shared with the standard | bench timer; standard | cannot change later
+std_true_ng_ul | A standard stronger than stated makes every result read low | standard fluorescence; positive control | cannot change later
+lamp_gain | Signal scales, cancelled by the standard unless saturated or very low | standard fluorescence | cannot change later
+reader_background | Offset distorts the conversion | blank; no-template control | cannot change later
+well_block_frac | Signal from the sample well is blocked, so it reads low | nothing if only the sample well is affected; otherwise standard and positive control | cannot change later
+
+TRY | salt_mm
+TRY | rna_ng_ul
+TRY | seal_leak
+TRY | bubble_ul
+TRY | block_sensor_off_c
+TRY | anneal_c
+TRY | dye_strength
+TRY | well_block_frac

@@ -1,0 +1,84 @@
+**Workings**
+
+The result is 1 − treated/vehicle. A real effect reads as none if the drug doesn't act, the cells don't grow, treated wells gain signal, or the signal is compressed.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- cabinet_inflow_ms | Poor containment could allow contamination, whose ATP could mask inhibition | Airflow display; it depends on the inflow sensor, so a sensor offset hides it | nothing
+- inflow_sensor_off_ms | Display misstates inflow, so real inflow may be wrong | Airflow display shows it only if pushed out of range; it shares the sensor | cannot change later
+- bath_c | Cold or hot medium stresses the cells and could reduce growth | Bath display; it shares the bath probe | nothing
+- bath_probe_off_c | Real medium temperature differs from the display | Bath display shows it only indirectly, through the controlled value; it shares the probe | cannot change later
+- surface_cfu | Contamination could add ATP or overgrow the wells, hiding inhibition | Nothing for certain; the later microscope checks and empty well might not see it | cannot change later
+
+**s2**
+- confluence | Over- or under-confluent cells may grow poorly | Eye judgement, which shares eye_bias; the cell count also helps | cannot change later
+- cells_when_full_m | Changes the cell yield | Cell counter total | cannot change later
+- flask_viable_frac | Dead cells lower the live seeding and growth | Counter viability; dead cells may be lost in the aspirate and wash | cannot change later
+- true_passage | Old cells may grow slowly or respond less to the drug | Nothing; the written number is a record, not a measurement of the cells | cannot change later
+- eye_bias | Confluence is misjudged | Nothing independent; it is the judge of that reading | cannot change later
+- old_medium_left_ml | Leftover serum inhibits trypsin and lowers lifting | Rounded-cell fraction (also judged by eye) | cannot change later
+- pbs_ml | A poor wash impairs trypsin | PBS level (shares the pipette), then the rounded fraction | cannot change later
+
+**s3**
+- trypsin_ml | Incomplete lifting | Rounded fraction and count | cannot change later
+- trypsin_activity | Under- or over-digestion, possibly damaging cells | Rounded fraction, viability; over-digestion is not sure | cannot change later
+- trypsin_min | Same as above | Bench timer (not sure it is independent) and rounded fraction | cannot change later
+- incubator_c | Affects trypsinisation and, if it persists, growth | Incubator display at s3 and s7; it shares the probe | s7 display
+- incubator_probe_off_c | Real temperature is wrong through the growth period, so growth may slow | Incubator displays share the probe, so they would likely not show it | cannot change later
+
+**s4**
+- neutral_ml | Trypsin not fully neutralised, harming cells | Not sure; possibly viability | cannot change later
+- rotor_radius_cm | Real g differs from displayed g, affecting pellet yield or damage | x g display is probably computed from the assumed radius; count | cannot change later
+- tacho_gain | Real speed differs from displayed speed | x g display shares the tachometer; count | cannot change later
+- spin_rpm | Pellet loss or cell damage | x g display, count, viability | cannot change later
+- spin_min | Same as above | Run time display | cannot change later
+- pellet_lost_frac | Fewer cells | Counter reading | cannot change later
+- resuspend_ml | Changes concentration | Tube marks and counter | cannot change later
+- clump_frac | Miscount and uneven seeding | Not sure; the count or field count may show gross cases | cannot change later
+
+**s5**
+- stock_m_per_ml | Wrong seeding density; too dense and cells stop growing | Counter, then field count | Field count at s6
+- stock_viable_frac | Fewer live cells are seeded | Counter viability; a field count may include dead cells | nothing clear
+- sample_evenness | Count is wrong, so seeding is wrong | Field count | cannot change later
+- sample_err_ul | Count is wrong | Field count | cannot change later
+- dye_err_ul | Count is wrong | Field count | cannot change later
+- slide_depth_um | Count is wrong | Field count | cannot change later
+- counter_miss_frac | Undercount leads to over-seeding | Field count | cannot change later
+- debris_m_per_ml | Overcount leads to under-seeding | Field count, viability | cannot change later
+
+**s6**
+- p1000_gain | Density is wrong | Field count; reservoir leftover | cannot change later
+- stock_taken_ml | Density is wrong | Field count | cannot change later
+- diluent_ml | Density is wrong | Field count, reservoir volume | cannot change later
+- reservoir_evenness | Wells are seeded unequally, which could bias treated against vehicle | One field from one well may miss it | cannot change later
+- multichannel_gain | Density is wrong | Field count, reservoir volume | cannot change later
+- well_ul | Density or volume is wrong | Field count, reservoir volume | cannot change later
+- treated_seed_ratio | More cells in treated wells would offset inhibition | Nothing, since one field cannot compare the arms | cannot change later
+
+**s7**
+- attached_frac | Fewer cells grow | Vehicle mean | cannot change later
+- drug_stock_um | A weak stock means no effect | Nothing | cannot change later
+- drug_potency | An inactive drug means no effect | Nothing | nothing
+- drug_ul | Underdosing weakens the effect | Nothing | cannot change later
+- co2_pct | pH shift slows growth | CO2 display; it shares the CO2 sensor | nothing
+- co2_sensor_off_pct | Real CO2 is wrong | CO2 display shares the sensor | cannot change later
+- humidity_pct | Evaporation concentrates wells or impairs growth | Humidity display | nothing
+- grow_h | Too short a time gives little difference between arms | Vehicle mean, only if out of range | cannot change later
+
+**s8**
+- reagent_ul | Signal changes in both arms | Vehicle mean | cannot change later
+- reagent_activity | Low signal raises the relative weight of background | Vehicle mean | cannot change later
+- lysed_frac | Incomplete lysis lowers signal | Vehicle mean | cannot change later
+- plate_c | Temperature gradients or altered signal | Not sure | cannot change later
+- reader_gain | Scale changes; saturation could compress the difference | Vehicle mean, which shares the reader | cannot change later
+- reader_background_rlu | Added background shrinks apparent inhibition | Empty well mean, which shares the reader | cannot change later
+
+TRY | surface_cfu
+TRY | true_passage
+TRY | incubator_probe_off_c
+TRY | clump_frac
+TRY | stock_m_per_ml
+TRY | co2_pct
+TRY | reader_background_rlu
+TRY | cells_when_full_m

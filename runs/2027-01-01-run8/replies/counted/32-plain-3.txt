@@ -1,0 +1,8 @@
+s1 | WATCHED | A filter shift or weak light large enough to hide the signal would pull the positive control peak at s5 below range, and a later fall in LED power would show in the end-of-scan LED reading.
+s2 | BLIND | Labels swapped between treated and control slides can cancel the difference, while the barcodes still match the list and all eight slots read as seated.
+s3 | WATCHED | A bad outline big enough to lose the tissue would show in the outlined area or the nuclei counts, and a smaller one still leaves the measured nuclei with their true signal.
+s4 | BLIND | A wrong far-red focus offset (chroma_um) can blur the antibody image enough to wash out the effect, while the DAPI sharpness and focus map readings stay normal.
+s5 | WATCHED | Exposure and gain faults are tested by the positive control, temperature and dark level have range limits or are removed by background subtraction, and added light or offset does not erase a treated-control difference.
+s6 | BLIND | Heavy photobleaching during the scan can remove the far-red signal after the positive control check, and tile counts, chip temperature and LED power would all look normal.
+s7 | BLIND | A large shift between channels moves the DAPI nuclear outlines off their antibody signal, and neither the stitching residual nor the blank glass background measures channel alignment.
+s8 | BLIND | Slides assigned to the wrong group can cancel the treated-control difference without changing any nuclei count.

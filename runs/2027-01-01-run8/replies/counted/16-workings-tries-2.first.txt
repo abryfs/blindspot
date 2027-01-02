@@ -1,0 +1,56 @@
+**How the rig works**
+
+The result is (titrant volume × stored titer − drift correction) ÷ sample mass, minus the dry control. A real effect is hidden if the water found comes out too low or the sample mass too high.
+
+I have assumed that the titrator subtracts the drift measured in s2 and reuses the titer stored in s3. The sheet does not state the first.
+
+thing | effect of being off | what would show it, and what it shares | what would show a later change
+--- | --- | --- | ---
+solvent_ml | Little direct effect. Too little could expose the electrode; too much could dilute or slow mixing | Level against cell marks (direct, coarse); vortex depth | Vortex depth covers only up to s2; otherwise nothing
+fill_off_ml | Same as solvent_ml | Level against cell marks | Does not change later
+solvent_water_mg | Titrated away in conditioning, so little effect | Drift and indicator voltage, if conditioning is incomplete | Does not change later
+burette_gain | Scales volume in both titer and sample, so it largely cancels | Tartrate recovery also largely cancels it, so nothing | Does not change later
+burette_air_ml | Counted volume differs from delivered volume, usually reading high; erratic values are possible | Titer and tartrate recovery, which use the same burette | Nothing after s4
+titrant_mg_ml | Stable error is absorbed by the titer. A change after s3 biases the result; stronger titrant reads low | Tartrate recovery, if changed before s4; it uses the same titrant and stored titer | Nothing after s4
+room_temp_c | Shifts titrant strength and volume, a small bias | Room logger (direct); tartrate recovery | Nothing after s4
+cell_water_mg | Water left or released in the cell affects drift and endpoint | Indicator voltage and drift | Drift after titration (only saved)
+seal_leak_ug_min | Moisture gets in. A change after s2 makes the drift correction wrong; a reduced leak reads low | Drift at s2, measured by the same electrode and titrant | Drift after titration (only saved)
+desiccant_spent_frac | Moisture ingress raises drift | Tube colour (direct); drift | Drift after titration
+room_rh_pct | Changes moisture uptake and ingress | Humidity logger (direct); drift | Nothing for sample handling
+electrode_offset_mv | Shifts the endpoint, so under- or over-titration | Indicator voltage, which comes from the same electrode and may read normal; tartrate recovery before s4 | Nothing after s4, except perhaps drift
+stir_off_rpm | Poor mixing or splashing | Vortex depth | Does not change later
+stir_rpm | Same, and affects dissolution | Vortex depth at s2 | Undissolved powder by eye (coarse)
+balance_gain | Proportional mass error in standard, tartrate and sample, partly cancelling | Nothing independent, since every weighing uses the same balance | Nothing
+balance_shift_mg | Offset mostly cancels by difference; a shift between two weighings biases mass | Nothing independent | Nothing
+std_mass_g | Wrong titer | Tartrate recovery; the syringe weight shares the error | Does not change later
+std_water_mg_g | Wrong titer | Titer range; tartrate recovery (independent) | Does not change later
+std_lost_mg | Titer reads high, so the result reads high | Titer range; tartrate recovery | Does not change later
+tart_mass_g | Affects only the check | Tartrate recovery | Does not change later
+tart_water_frac | Affects only the check | Tartrate recovery | Does not change later
+tart_undissolved_frac | Affects only the check | Tartrate recovery | Does not change later
+tart_lost_mg | Affects only the check | Tartrate recovery | Does not change later
+sample_mass_g | Wrong mass used; too high reads low | Boat weight, which shares the error | Does not change later
+vial_loss_frac | Sample dries before analysis and reads low | Nothing | Does not change later
+weigh_exposure_min | Powder picks up water and reads high | Nothing | Does not change later
+sample_uptake_mg | Changes sample water; negative values read low | Nothing | Does not change later
+static_mg | Mass error in the boat | Boat weight and back-weigh share the balance, so possibly nothing | Does not change later
+boat_residue_mg | Powder stays in the boat | Back-weigh, which corrects the mass | Does not change later
+neck_stuck_mg | Powder is counted in the mass but not titrated, so reads low | Neck by eye (only saved) | Does not change later
+port_open_s | Room moisture gets in and reads high | Nothing, or drift after titration | Does not change later
+port_water_mg | Adds or removes water | Nothing | Does not change later
+in_cell_g | Less powder in the cell than recorded reads low | Nothing, unless visible on the neck | Does not change later
+extract_min | Incomplete water release reads low | Timer; undissolved powder by eye | Does not change later
+timer_off_min | Actual time differs from displayed time | Timer shares the error; undissolved powder by eye | Does not change later
+extract_rate_per_min | Slow release reads low | Undissolved powder by eye | Does not change later
+side_reaction_mg | False water gain or loss | Drift after titration, or nothing | Does not change later
+titration_min | Changes drift correction and extraction time | Titration time | Does not change later
+tip_drop_ml | Volume counted but not delivered, or the reverse | Nothing for the sample | Does not change later
+
+TRY | titrant_mg_ml
+TRY | electrode_offset_mv
+TRY | balance_shift_mg
+TRY | vial_loss_frac
+TRY | neck_stuck_mg
+TRY | extract_rate_per_min
+TRY | tip_drop_ml
+TRY | seal_leak_ug_min

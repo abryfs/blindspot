@@ -1,0 +1,48 @@
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+balance_off_g | Wrong solute mass changes the cutting solution's osmolality and composition, which could harm slices | s1 osmometer (independent of the balance); pH only weakly | not applicable (stays as made)
+water_off_ml | Dilutes or concentrates the cutting solution, which could harm slices | s1 osmometer (independent of the volume measure) | not applicable
+cut_osm | Osmotic stress or swelling gives unhealthy slices and a weaker response to the drug | s1 osmometer, which shares the osmometer's calibration (osmometer_off) but not the solution fault | nothing direct; s7 baseline slope perhaps
+osmometer_off | Misreads osmolality; alone it does not change the slices | not sure; the s1 osmometer reading is the faulty instrument itself | nothing; it has no later use on the sheet
+gas_co2_pct | Shifts the pH of the bubbled solutions and stresses slices | s1 pH meter (shares the gas, but measures its effect; depends on the meter's calibration) | not sure; s7 baseline slope or drift perhaps
+ph_meter_off | Misreads pH; alone it does not change the slices | nothing independent; the s1 pH reading is the faulty instrument | nothing
+rotameter_off_l_min | Misreads gas flow, so true flow could be low without being seen | nothing independent; the s1 and s6 rotameters may be this same instrument (not sure) | nothing
+carbogen_l_min | Low flow gives hypoxia and wrong pH, injuring slices | s1 rotameter (shares any rotameter offset); s1 pH | s6 holding line rotameter if the same supply (not sure); s7 baseline slope
+chamber_c | Warm cutting solution injures tissue | s2 thermocouple (shares probe_off_c); s5 thermocouple during cutting | nothing after s5
+ice_fill | Too little ice lets the chamber warm during cutting | s2 and s5 thermocouple (shares probe_off_c) | nothing after s5
+probe_off_c | Thermocouple misreads, so the chamber could be warm while reading in range | nothing independent; the thermocouple readings are the faulty probe | nothing
+blade_dull | Crushes surface tissue, giving fewer viable fibres and possibly a lost effect | nothing direct (deflection check does not measure sharpness); s5 whole slice count, s7 baseline slope indirectly | s7 baseline slope perhaps
+z_deflect_um | Blade vibrates vertically and damages the slice surface | s3 blade checker (shares vibrocheck_off_um) | s7 baseline slope perhaps
+vibrocheck_off_um | Checker misreads, hiding vertical deflection | nothing; the s3 reading is the checker itself | not applicable
+amp_off_mm | Wrong cutting amplitude gives poorer slices | s3 controller amplitude (shows the setting, not the true motion; not sure) | s5 whole slice count perhaps
+dissect_s | Slow dissection causes hypoxic injury | s4 stopwatch (measures the time itself); s7 baseline slope | not applicable
+block_tilt_deg | Slices cut obliquely, severing fibres | s4 tilt by eye (coarse); s7 baseline slope | not applicable
+glue_hold | Block moves during cutting, giving damaged or uneven slices | s4 nudge test; s5 whole slice count | s5 whole slice count
+stage_gain | Slice thickness is wrong | nothing independent; s5 controller thickness shares the stage command | not applicable
+advance_gain | Advance too fast compresses and damages tissue | nothing direct; s5 slice count, s7 baseline slope indirectly | not applicable
+slice_um | Thin slices have few intact fibres; thick slices are hypoxic | s5 controller thickness (shows the setting, may not show true thickness); s7 baseline slope | not applicable
+dead_um | A thicker dead layer leaves less live tissue and may blunt the effect | nothing direct; s7 baseline slope indirectly | not applicable
+recover_bath_off_c | Recovery at the wrong temperature gives poor slice health or plasticity | s6 bath display (probably shares the bath's sensor) | not applicable
+recover_cool_c | Bath cools or differs from the display, so recovery is impaired | s6 bath display (not sure it sees this) | not applicable
+recover_min_err | Too short or long a recovery | s6 notebook time (shares the timing, not sure) | not applicable
+recover_frit_open | Blocked frit starves slices of oxygen | s6 holding line rotameter (reads flow in the line, may not show bubbling at the frit); s7 baseline | not applicable
+pump_gain | Wrong perfusion rate changes oxygen and drug delivery | s7 cylinder collection (independent) | not applicable
+perf_ml_min | Low flow gives hypoxia and slow drug wash-in | s7 cylinder collection | nothing
+rec_c | Wrong recording temperature changes slice health and drug action | s7 and s8 thermistor (shares rec_probe_off_c) | s8 thermistor
+rec_probe_off_c | Thermistor misreads, so the true temperature could be wrong | nothing independent; both readings use this probe | nothing
+elec_off_um | Poorly placed electrodes record a weak or wrong pathway | s7 baseline slope | nothing if it moves after baseline
+stim_gain | Stimulus too strong saturates the response and hides potentiation | s7 baseline slope (shares the stimulus) | nothing
+amp_gain | Scales the slope equally, so percent change is unaffected unless it changes mid-run | s7 baseline slope (too coarse) | nothing
+creep_pct | Slow drift adds to or cancels the drug effect | s7 baseline drift over 20 minutes | nothing
+stock_mm | Weak stock gives too low a dose and no effect | nothing | not applicable
+pipette_off_ul | Too little drug added gives no effect | nothing | not applicable
+reservoir_off_ml | Changes the drug dilution | s8 volume against graduations (shares the graduations, not sure) | not applicable
+wash_min_err | Too short a wash-in misses the effect | s8 time on recording file | not applicable
+
+TRY | carbogen_l_min
+TRY | probe_off_c
+TRY | blade_dull
+TRY | glue_hold
+TRY | dead_um
+TRY | recover_frit_open
+TRY | stim_gain
+TRY | rec_probe_off_c

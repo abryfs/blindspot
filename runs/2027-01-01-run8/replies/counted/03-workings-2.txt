@@ -1,0 +1,67 @@
+**Workings**
+
+s1
+bal_sens | scales every weighing; even 100x is about 2%, so it cannot erase an effect | 20 g check weight at s1, which shares the balance scale; nothing after s1 | nothing
+bal_tilt_deg | a cosine-type mass error of about 1.5% at most | level bubble at s1, which shares the tilt | nothing
+int_weight_err_mg | miscalibrated scale, about 0.25% at most | 20 g check weight, which shares the calibration | stays as it is
+check_weight_err_mg | only makes the check read off, with no effect on the powder | 20 g check reading, which shares the check weight | stays as it is
+
+s2
+powder_mg | the actual amount of powder differs from the display, so stock concentration shifts | the UV absorbance at s6 shares the dissolved amount | stays as it is
+powder_active_frac | less of the powder is active, so the effective dose falls, down to nothing | not sure; no reading measures activity, and UV sees only the absorbing solute, so nothing | stays as it is
+static_mg | false display on the boat | the emptied-boat display and mass by difference at s3, plus UV at s6 | stays as it is
+bal_zero_mg | zero offset of up to about 5 mg | the emptied-boat display at s3 shares the zero | nothing after s3, though the effect is at most about 20%
+
+s3
+left_on_boat_mg | the mass by difference overstates the flask contents | emptied-boat display at s3, and UV at s6 | stays as it is
+spilled_mg | less powder reaches the flask than the difference reports | UV at s6 shares the amount in the flask | stays as it is
+flask_powder_mg | the flask holds a different mass than the difference reports | UV at s6 | stays as it is
+
+s4
+flask_cap_err_ml | the volume differs, so the concentration shifts | UV at s6 shares the volume | stays as it is
+meniscus_err_ml | the volume differs, so the concentration shifts | meniscus reading at s4, and UV at s6 | stays as it is
+stock_ml | the volume differs, so the concentration shifts | UV at s6 | stays as it is
+solvent_c | a small volume change of a few percent at most | bench thermometer at s4 shares the solvent temperature | nothing
+dmso_water_frac | absorbed water may lower solubility and lose compound, not sure of the mechanism | the undissolved-solid reading at s5 and UV at s6 share the solvent, but only up to their own step | nothing
+
+s5
+bath_c | incomplete dissolution | bath display, undissolved solid, and UV at s6 | nothing, and it no longer matters after sonication
+bath_probe_off_c | the display misreports the real bath temperature | the undissolved-solid reading and UV at s6 share the dissolution outcome | stays as it is
+sonic_power | incomplete dissolution | undissolved-solid reading, and UV | stays as it is
+sonic_min | incomplete dissolution | undissolved-solid reading, and UV | stays as it is
+stock_mM | the true stock concentration can change, even to zero | UV at s6 shows only changes made before s6 | nothing after s6
+
+s6
+qc_pip_rel | the dilution is off, so the UV number is off | the UV reading itself | stays as it is
+spec_blank_off | the absorbance is offset | the UV reading | stays as it is
+freezer_c | a warm freezer could degrade the stock | the freezer display at s6 only | nothing after s6
+
+s7
+store_days | longer storage degrades the stock | nothing; the UV was taken before storage and the s7 readings are pipette settings and a volume | nothing
+thaw_mix_frac | the aliquot is not mixed, so the concentration taken is wrong | nothing; the set volume and liquid level do not share it | nothing
+take_pip_rel | the delivered volume is wrong | the set volume is only a dial setting, and 10 ul in 1000 ul is a 1% level change that cannot be seen | nothing
+buffer_rel | the dilution is wrong | the liquid level is coarse (±10%), so it would show only a large error | nothing
+work_uM | the working concentration changes | nothing | nothing
+
+s8
+well_pip_rel | the wrong amount of inhibitor reaches the well | nothing; incubator temperature and timer do not share it | nothing
+plate_c | changes the reaction rate | incubator display at s8 | nothing later, though it affects vehicle wells equally
+incub_min | changes the reaction time | timer at s8 | stays as it is
+enzyme_act | changes the signal in all wells | vehicle wells at s9 share the enzyme | vehicle wells at s9
+well_uM | the well concentration is wrong | nothing | nothing
+
+s9
+bg_rfu | background offset | blank wells | blank wells
+treated_glow_rfu | treated wells glow, so inhibition reads lower, even as none | nothing; blank and vehicle wells contain no treated compound, so they do not share it | nothing
+reader_gain | scales all wells | blank and vehicle wells | blank and vehicle wells
+substrate_rel | scales the signal | vehicle wells | vehicle wells
+
+s1 | WATCHED | The level bubble and the 20 g check weight catch the real faults, and later sensitivity or tilt drift is too small (about 2% at most) to erase an effect.
+s2 | BLIND | A low powder_active_frac can cut the effective dose to nothing while the balance readings and UV, which see only mass and absorbing solute, stay normal.
+s3 | WATCHED | Spill, residue and flask-mass faults change the amount dissolved, so the UV absorbance at s6 and the emptied-boat reading show them.
+s4 | BLIND | Water absorbed by the DMSO after the s5 solid check could lose compound, and no later reading would show it, though this mechanism is uncertain. The volume faults are watched by UV.
+s5 | BLIND | stock_mM can change after the s6 UV reading, for example by loss or degradation, and nothing later reads it.
+s6 | BLIND | A freezer warming after the s6 display check could degrade the stock, and no later reading shares it.
+s7 | BLIND | Storage time, incomplete thaw mixing and pipetting errors are not shown by a dial setting or a coarse liquid level, despite the lab note.
+s8 | BLIND | A wrong volume added to the well or a wrong well concentration is not shown by the incubator temperature or the timer.
+s9 | BLIND | treated_glow_rfu adds signal only in treated wells, which are not read, so inhibition can vanish while blank and vehicle wells look normal, despite the lab note.

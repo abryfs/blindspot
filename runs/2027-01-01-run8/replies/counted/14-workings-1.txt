@@ -1,0 +1,64 @@
+**Workings**
+
+These rest on three readings of the sheet:
+- The result is the amended-minus-control sensor difference, converted with the s4 slope.
+- "g away from target" comes from the bench balance and the recorded pot weights.
+- The control pot is read by the sensor before the amended pot. The sheet does not state this order.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+bal_zero_g | Shifts weighed masses; a change between pots gives unequal water | Empty pan and 2 kg re-read, both on the same balance (a re-tare would hide a shift) | Nothing, but later weighings do not enter the sensor difference
+bal_span_err | Scales all masses; a change between pots gives unequal water | 2 kg span check and re-read, sharing the balance and calibration weight | Nothing, but it no longer affects the result
+bal_tilt_deg | Makes the balance read low | Level bubble, and 2 kg re-read on the same balance | Nothing, but it no longer affects the result
+cal_weight_err_g | Small common scale error in all masses | Nothing: both 2 kg readings use this same weight | Cannot change later
+oven_c | Wrong starting moisture, common to both pots | Oven display (the oven's own indication); moisture range if large | Nothing, but the oven is no longer used
+oven_offset_c | True temperature differs from display; wrong moisture in both pots | Moisture range if large; the display may share the error | Nothing, but the oven is no longer used
+oven_lost_h | Incomplete drying, common error | 22 to 24 h mass change, same sample and balance, if large | Cannot change later
+airdry_gg | Wrong soil moisture; shifts or scales water contents in common | Moisture range, from the same subsample, if large | Cannot change later
+sample_regain_g | Dry mass reads high, moisture low; common error | Moisture range, same weighing, if large | Cannot change later
+soil_ctl_g | Wrong control soil mass and water content | Control soil g from target (same weighing) and ruler | Cannot change later
+soil_amd_g | Wrong amended soil mass and water content | Amended g from target (same weighing) and ruler | Cannot change later
+spill_ctl_g | Less soil in control after weighing | Ruler, independent of balance, only if large; control sensor check partly | Cannot change later
+spill_amd_g | Less soil or amendment in amended pot | Ruler, only if large | Cannot change later
+pot_ctl_g | Wrong control water, since watering is to a total weight | Control sensor-minus-weighing may not: it uses the same pot weight (not sure) | Cannot change later
+pot_amd_g | Amended pot can get less water, cancelling its extra | Nothing: the target and its check use the same wrong pot weight | Cannot change later
+amend_g | Too little amendment shrinks or removes the effect being tested | Nothing for small masses: ±10 g and the ruler are too coarse | Cannot change later
+amend_err_g | Amendment weighed wrongly, so the dose is wrong | Nothing: the reading shares the weighing | Cannot change later
+amend_mix | Uneven amendment; sensor may sample a poor patch | Nothing | Cannot change later
+vol_ctl_l | Control bulk density and water content differ | Ruler, if large; control sensor check partly | Cannot change later
+vol_amd_l | Amended packing differs, changing its water content | Ruler, only if large | Cannot change later
+cal_vol_l | Wrong calibration water content, scaling the difference | Slope range, fitted from the same volume | Cannot change later
+cal_uneven | Wrong calibration points, scaling the difference | Slope range, same pots, if large | Cannot change later
+cal_contact | Wrong calibration mV and slope | Slope and air-dry mV, same insertion, if large | Cannot change later
+sensor_gain | A drop between the two pot readings lowers the amended value | Slope and control sensor check, same sensor | Nothing after the control pot is read
+sensor_offset_mv | A drop between pot readings can cancel the difference | Air output and control sensor check, same sensor | Nothing after the control pot is read
+supply_v | Changes sensor output; a change between pots biases the difference | Supply reading and control sensor check | Nothing after the control pot is read
+lab_c | Temperature shifts sensor output, mostly in common | Thermometer (saved) and control sensor check | Nothing after the control pot is read
+cal_ec | Salinity biases calibration slope | Slope range, same soil water, if large | Cannot change later
+water_ctl_g | Wrong control water | Control after-drain weight, same balance | Cannot change later
+water_amd_g | Wrong amended water | Amended after-drain weight, same balance | Cannot change later
+drain_ctl_g | Wrong retained water in control | Control after-drain weight | Cannot change later
+drain_amd_g | Wrong retained water in amended pot | Amended after-drain weight | Cannot change later
+irrig_ec | Raises sensor output in both pots; does not remove a water difference | Control sensor check, if large | Cannot change later
+chamber_c | Changes drying of both pots | Temperature display; control weight loss | Nothing, but drying is over by s7
+chamber_c_offset | True temperature differs from display, for both pots | Control weight loss (independent balance weighing), if large | Nothing, but drying is over
+chamber_rh | Changes drying of both pots | Humidity display; control weight loss | Nothing, but drying is over
+chamber_rh_offset | True humidity differs from display, for both pots | Control weight loss, if large | Nothing, but drying is over
+fan_ms | Changes drying rate of both pots | Control weight loss, if large | Nothing, but drying is over
+chamber_lost_h | Less drying for both pots | Control weight loss, if large | Cannot change later
+bench_pos_ctl | Control dries differently | Control weight loss, same pot and position | Cannot change later
+bench_pos_amd | Amended pot dries faster, cancelling its extra water | Nothing: no amended weight is taken after drying | Cannot change later
+contact_ctl | Biases control reading | Control sensor-minus-weighing, same insertion | Cannot change later
+contact_amd | Air gap lowers amended reading, cancelling the effect | Nothing | Cannot change later
+uneven_ctl | Control sensor volume differs from pot average | Control sensor-minus-weighing | Cannot change later
+uneven_amd | Amended sensor volume drier than pot average | Nothing | Cannot change later
+pot_warm_c | Temperature biases sensor output | Control sensor check only if the control is affected (not sure) | Cannot change later
+
+**Steps**
+
+s1 | WATCHED | Fixed balance errors are either shown by the s1 checks or affect both pots nearly equally, and later shifts large enough to matter should show in the 2 kg re-read.
+s2 | WATCHED | A wrong starting moisture is shared by both pots and the calibration, so it can shift or rescale results but not erase a real difference.
+s3 | BLIND | A wrong amended-pot tare (or too little amendment) can remove the extra water while every weight and height reading stays acceptable.
+s4 | BLIND | The sensor can shift between the control and amended readings, after its last check, and cancel the difference unseen, although fixed calibration errors only rescale it.
+s5 | WATCHED | A watering or draining error large enough to cancel the effect would show in that pot's after-drain weight.
+s6 | BLIND | A bench position that dries the amended pot faster can cancel its extra water, and only the control's weight loss is recorded.
+s7 | BLIND | Poor contact or a dry patch in the amended pot lowers only its reading, and the end-of-run checks cover only the balance and control pot, despite the lab note.

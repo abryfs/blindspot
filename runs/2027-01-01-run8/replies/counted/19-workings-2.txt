@@ -1,0 +1,49 @@
+Assumption: a "real effect" here means one larger than the few percent the run's acceptance limits let through. Smaller effects could be masked in more places than marked below.
+
+organic_ml | shifts retention; does not by itself cancel a difference | s1 organic cylinder (measures the same volume); s6 and s8 retention times | s7 saved retention time, s8 closing retention time
+buffer_ml | changes mobile phase ratio and retention | s1 buffer cylinder (same volume); s6 retention time | cannot change later
+buffer_ph | may shift retention or peak shape | s1 pH meter (relies on the meter, a separate item); s6 retention time | cannot change later
+ph_meter_offset | none if the buffer is not adjusted to this meter (not sure); otherwise shifts pH and possibly retention | s1 pH meter (shares the offset, so it shows it only if the buffer was not adjusted to it); s6 retention time | cannot change later
+dissolved_air_frac | noise, bubbles, unsteady flow | s2 pressure; s6 retention time and area | s7 pressure alarm, s8 closing standard and retention time
+pump_delivery_frac | changes retention and peak area | s6 retention time; s6 area (saved) | s8 closing retention time and ratio
+column_temp_c | shifts retention | s2 oven display (shares the oven sensor); s6 retention time | s7 oven display, s8 closing retention time
+oven_sensor_offset_c | true temperature moves while the display can still read 35 C | s6 retention time, independent of the sensor | s8 closing retention time
+column_resistance | raises or lowers pressure; little effect on area | s2 pressure (shares the pressure sensor) | s7 pressure alarm (wide limits), otherwise nothing; harmless to the result unless severe
+pressure_sensor_offset_bar | none on the result | s2 pressure (shares the sensor) | s7 pressure alarm, for large offsets only
+column_plates | broadens peaks; area largely preserved | s6 plate count | s8 closing ratio, only if broadening upsets integration (not sure)
+column_volumes_run | poor equilibration, retention drift | s6 retention time | cannot change later
+lamp_output_frac | more noise; little effect on area | s3 lamp energy | s8 closing ratio, for severe loss
+wavelength_offset_nm | changes sensitivity | s3 deuterium line | s8 closing ratio
+background_mau | constant offset, removed by autozero or integration | s3 baseline only partly, since autozero uses the same signal | nothing, but a constant offset does not affect peak areas much
+std_mass_mg | scales both concentrations | s4 standard balance display (shares the balance) | cannot change later
+balance_gain | scales both concentrations slightly | s4 check weight (same balance, known mass) | cannot change later
+std_flask_ml | scales both concentrations | nothing; s6 area is only saved, though it would move | cannot change later
+std_purity_frac | scales both concentrations | nothing | nothing; a scale error does not turn a difference into zero
+pipette_gain | scales pipetted volumes | s5 fill levels, for gross errors only | cannot change later
+control_extract_ul | changes control alone, so can cancel the difference | nothing; fill by eye is far too coarse | cannot change later
+treated_extract_ul | changes treated alone, so can cancel the difference | nothing; fill by eye is far too coarse | cannot change later
+diluent_ul | changes dilution; if common to both vials, scales the result | s5 fill levels, for gross errors only | cannot change later
+filter_recovery_frac | scales both concentrations | nothing | cannot change later
+control_in_treated_frac | shrinks the difference in proportion, without removing it at this range | nothing | cannot change later
+tray_temp_c | possible degradation or evaporation in the vials | s5 tray display (shares the tray sensor) | s7 logged tray temperature
+tray_sensor_offset_c | true tray temperature moves while the display can read normal | nothing | nothing; mainly a common effect on both samples (not sure how stable the analyte is)
+syringe_delivery_frac | changes injected volume | s6 area (saved) | s8 closing ratio
+needle_height_error_mm | short or missed injections | s6 area (saved) | s8 closing ratio, though it uses a different vial from the samples
+std_bubble_ul | lowers the response factor, scaling both results | s6 area (saved) | cannot change later; s8 closing ratio also shows it
+carryover_frac | adds a few percent of the preceding injection | s6 blank | nothing for a later change, but the bias is small
+start_delay_min | shifts retention times | s6 retention time | cannot change later
+control_bubble_ul | lowers control alone, so can cancel the difference | nothing; retention time does not depend on injected volume | cannot change later
+treated_bubble_ul | lowers treated alone, so can cancel the difference | nothing | cannot change later
+queue_delay_h | samples wait longer and may degrade or evaporate | nothing (not sure about stability) | cannot change later
+closing_bubble_ul | affects only the check, not the sample results | s8 closing ratio | cannot change later
+control_baseline_error_mau | biases the control area alone, so can cancel the difference | nothing | cannot change later
+treated_baseline_error_mau | biases the treated area alone, so can cancel the difference | nothing | cannot change later
+
+s1 | WATCHED | Large mixing, pH or air faults trip the cylinder, pH or retention checks, and small ones do not remove a difference.
+s2 | WATCHED | Faults large enough to matter show in retention time, pressure, plate count or the closing standard, although plate loss late in the run is the least certain.
+s3 | WATCHED | Lamp and wavelength faults are caught by the self-test or closing standard, and a constant background does not cancel a difference.
+s4 | WATCHED | Errors in the standard only rescale both concentrations, so a real difference does not become zero.
+s5 | BLIND | A wrong control or treated extract volume can offset the real difference, and the fill check by eye cannot see it.
+s6 | WATCHED | Standard and injector faults either rescale both samples, trip the blank or closing checks, or cause only a small bias.
+s7 | BLIND | A bubble in just the control or treated injection can cancel the difference with no reading affected.
+s8 | BLIND | A baseline error on one sample peak can cancel the difference, and the closing standard does not test sample integration.

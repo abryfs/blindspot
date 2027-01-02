@@ -1,0 +1,48 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+fish_t | Changes density and ration per fish in the scheduled tank, which shifts growth | s1 eye count of that tank (direct, by eye); s7 netted count (accepts 11) | cannot change later
+fish_c | A different ration per fish in the control tank biases the difference | s1 eye count of the control tank; no later control count | cannot change later
+start_t_mm | Scheduled fish start larger or smaller, which biases growth or the difference in growth | s2 start length difference (uses the same camera and measuring method) | cannot change later
+start_c_mm | Same as start_t_mm, with the opposite sign | s2 start length difference | cannot change later
+start_cam_mm | Changes the scale of the start images | s2 ruler scale, which corrects it if the ruler is at the fish's distance; shares the image | cannot change later
+start_gap_mm | Ruler and fish at different depths, so all start lengths are mis-scaled and growth is shifted in both groups | s2 scale only partly, since it reads the ruler and not the fish; the difference largely cancels | cannot change later
+start_tilt_t_deg | Foreshortens the scheduled fish at the start, which inflates their growth | s2 start difference, only if large | cannot change later
+start_click_t_mm | Biases the scheduled start lengths | s2 start difference (made from the same clicks), only above 0.8 | cannot change later
+water_c | Alters growth and appetite in both tanks and may mask the effect | s3 display (probably shares the control probe) and glass thermometer (independent, saved); s6 display | s6 display during the run, which shares the probe
+probe_off_c | The controller holds the wrong true temperature | s3 glass thermometer (independent, saved, wide range); display would not show it | cannot change later
+ph | Stresses the fish and reduces growth | s3 controller pH (shares the probe) and test strip (independent, coarse) | nothing
+ph_probe_off | The true pH is wrong by the offset | s3 test strip (coarse); display would not show it | cannot change later
+flow_lph | Poor water quality or strong current reduces growth | s3 rotameter | s6 ammonia kit, partly
+mg_per_turn | The scheduled ration differs from the control ration, so growth shifts | s4 20-turn weighing (uses the balance and catch); s7 feed left (saved) | s7 feed left in the hopper
+cal_balance_off_mg | The turns per meal are set wrongly, so the ration is wrong | s4 check weight (same balance) | cannot change later
+cal_catch_frac | Feed missed during calibration, so the fish are overfed | s4 20-turn weight (made with the same catch), only if large; s7 feed left | cannot change later
+hopper_g | Too little feed could run out; otherwise it mainly confuses the feed-left figure | s5 bench balance; s7 feed left (same balance) | cannot change later
+feed_quality | Poor feed suppresses growth and can hide the benefit | nothing (tin age is only a proxy) | nothing
+feed_moisture_pct | Changes nutrient per mg and how the auger flows | nothing direct; s7 feed left, weakly | s7 feed left, weakly
+nozzle_off_mm | Feed misses the tank, so the scheduled fish are underfed | nothing | nothing
+clock_off_h | Meals fall at the wrong times, possibly in the dark | s5 clock minus wall clock (direct) | nothing
+light_off_h | Meals fall partly outside the light period | nothing | nothing
+slip_frac | The auger delivers less than commanded | s6 log does not show it, as it counts motor commands; s7 feed left (saved) | s7 feed left
+chute_stuck_frac | Feed sticks in the chute, so the fish are underfed | nothing at the log; feed left would not show it, since the feed has left the hopper | nothing
+control_mg_day | The control ration differs, which can cancel the difference | s6 weekly scoop weighing (saved); shares the scoop | cannot change later (not marked)
+dead_t | Fewer fish get more food each and survivor means are biased | s6 dead fish count (accepts 1); s7 netted count | cannot change later
+ammonia_mg_l | Suppresses growth | s6 ammonia kit (coarse colour card) | nothing
+anaes_mg_l | Affects fish handling and posture, with little effect on length | s7 stopwatch time | cannot change later
+mixed_frac | Fish swapped between groups dilutes the difference | s7 netted count shows only the number, not which group; otherwise nothing | cannot change later
+end_cam_mm | Changes the scale of the end images | s8 ruler scale, which corrects it | cannot change later
+end_gap_mm | Mis-scales the end lengths in both groups, mostly cancelling in the difference | s8 scale only partly | cannot change later
+end_tilt_t_deg | Foreshortens the scheduled fish, which hides their growth | nothing | cannot change later
+end_click_t_mm | Biases the scheduled end lengths and can cancel the effect | nothing | cannot change later
+
+I spent one try on each step, favouring things that can change later and cases where the readings' coverage is uncertain.
+
+TRY | start_t_mm
+TRY | start_click_t_mm
+TRY | water_c
+TRY | mg_per_turn
+TRY | feed_quality
+TRY | slip_frac
+TRY | mixed_frac
+TRY | end_tilt_t_deg

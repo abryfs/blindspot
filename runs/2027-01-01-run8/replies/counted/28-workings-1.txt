@@ -1,0 +1,65 @@
+**Workings**
+
+rna_t_ng_ul | Little effect if the stock is measured and then diluted from that reading; a very low stock could not reach 100 ng/ul and would under-load treated | treated spectrophotometer ng/ul, which is the measurement of this quantity (same instrument, blank and path) | fixed
+rna_c_ng_ul | Same as above, for control | control spectrophotometer ng/ul, same instrument, blank and path | fixed
+phenol_t_ng_ul | Inflates treated A260, so treated is under-loaded and the ratio falls | A260/A230 and A260/A280, treated, which use the same A260 and aliquot | fixed
+phenol_c_ng_ul | Inflates control A260, so control is under-loaded and the ratio rises | A260/A230 and A260/A280, control, same A260 and aliquot | fixed
+blank_residue_ng_ul | Biases both concentrations, unequally if the stocks differ | not sure: a large residue might push the absorbance ratios or ng/ul out of range, but they share the blank | fixed
+spec_path_rel | Scales both concentrations alike, so it cancels in the ratio | nothing (the ng/ul readings share the path) | fixed
+gdna_copies_per_ng | Adds a DNA background that compresses the ratio if it is large compared with the cDNA | no-RT control Ct, which uses the same RNA (not sure which sample, and its limit of 33 may allow some background) | fixed
+rna_intact_t | Degraded treated RNA loses target and lowers the ratio | treated RIN, same RNA, only for damage present at the chip run | nothing
+rna_intact_c | Degraded control RNA raises the ratio | control RIN, same RNA, only for damage present at the chip run | nothing
+work_t_ng_ul | Too little treated RNA can cancel a fourfold rise | nothing (no reading after dilution; treated SD is unaffected) | fixed
+work_c_ng_ul | Too much control RNA can cancel the rise | nothing (the wide control Ct range would accept a 2-cycle shift) | fixed
+p10_gain_rel | Scales both RNA volumes alike, so it largely cancels | nothing | fixed
+rna_in_err_t_ul | Too little treated RNA into RT can erase the effect | nothing | fixed
+rna_in_err_c_ul | Too much control RNA into RT can erase the effect | nothing | fixed
+rt_off_c | Changes the RT yield of both samples, so it mostly cancels | RT block display, which probably shares the block's own sensor | fixed
+rt_short_c | Lowers the temperature in the RT reactions, affecting both alike | not sure: the display may not show the true temperature | fixed
+rt_enzyme_rel | Changes both yields alike; total failure leaves no signal | control sample Ct, made with the same enzyme | fixed
+cdna_t_ng_ul | Over-dilution or loss of treated cDNA can erase the effect | nothing | nothing
+cdna_c_ng_ul | A more concentrated control cDNA can erase the effect | nothing | nothing
+std_stock_copies_ul | Shifts both calculated quantities alike, so it cancels | nothing | fixed
+std_transfer_ul | Changes the dilution factor and slope, rescaling the ratio moderately | standard curve slope, fitted from these tubes | fixed
+std_diluent_ul | Changes the dilution factor and slope, rescaling the ratio moderately | slope, same tubes; last-tube level by eye is very coarse | fixed
+std_mix_frac | Poor mixing distorts the curve | slope and R squared, same tubes | fixed
+std_wall_loss_frac | Loss along the series changes the slope | slope, same tubes | fixed
+primer_stock_um | Changes efficiency in all wells; severe shortage kills amplification | slope and control Ct, same mix | fixed
+primer_add_ul | Same as above | slope and control Ct, same mix | fixed
+probe_add_ul | Changes signal in all wells alike | control Ct and R squared, same mix | fixed
+probe_intact_frac | Changes background and signal in all wells alike | control Ct and slope, same probe | same curve and control Ct readings, which are taken at the last step
+mix_enzyme_rel | Delays all wells alike; severe loss gives no signal | control Ct and slope, same mix | same readings at the last step
+rox_rel | Rescales normalised signal in all wells, so it cancels | raw reference dye counts, which measure this dye | fixed
+mix_contam_copies | A large contamination swamps both samples and reads as no effect | water control Ct, same mix | fixed
+mix_well_ul | Changes all reaction volumes alike | leftover mix by eye, coarse | fixed
+tmpl_t_ul | Too little treated template can erase the effect | nothing (a consistent error leaves SD low) | fixed
+tmpl_c_ul | Too much control template can erase the effect | nothing | fixed
+tmpl_s_ul | Shifts the curve; a consistent volume error cancels between samples | slope and R squared show only unequal errors | fixed
+tmpl_t_scatter_ul | Makes the treated replicates uneven | treated SD, from the same wells | fixed
+mixup_t_frac | Control loaded as treated reads as no effect | treated SD shows a partial mix-up; nothing shows a complete one | fixed
+bubble_start_frac | Matters only if bubbles survive the spin | bubbles seen from below | fixed
+spin_short_rpm | Leaves more bubbles | spinner speed display and bubble view | fixed
+bubble_left_frac | Disturbs scattered wells | bubble view; treated SD | treated SD and R squared, from the affected wells
+seal_gap_frac | Evaporation in scattered or edge wells | film edge view; treated SD | treated SD and R squared; not sure about a uniform shift across a triplicate
+seal_haze_frac | Dims signal, largely cancelled by the reference dye | raw reference dye counts, same light path, with a wide range | fixed
+block_hi_off_c | Alters denaturation in all wells | denaturation display, which probably shares the block sensor; slope and control Ct | fixed
+block_lo_off_c | Alters annealing efficiency in all wells | annealing display (probably same sensor); slope and control Ct | fixed
+block_short_c | Lowers block temperature in all wells | slope and control Ct; the display may share the fault | fixed
+zone_t_off_c | The treated wells run at the wrong temperature and can amplify late or poorly, erasing the effect | nothing (the display is not a treated-zone reading, the standards need not share the zone, and replicates shift together) | fixed
+lid_short_c | Condensation or evaporation in wells | heated lid display (may share its sensor); treated SD | fixed
+lamp_rel | Scales reporter and reference alike, so it cancels | raw reference dye counts, same lamp | same counts, read each cycle
+optic_t_rel | Scales treated-well reporter and reference alike, so it cancels | reference dye counts, same optics | fixed
+block_bg_counts | Adds background that can distort normalisation in all wells | raw reference counts, which include it; slope | fixed
+thresh_off_drn | Shifts all Ct values, mostly cancelling | slope, R squared and control Ct, using the same threshold | fixed
+baseline_slope_drn | Distorts Ct, more for late wells | slope, R squared and water control, using the same baseline | fixed
+
+**Steps**
+
+s1 | BLIND | A wrong treated or control working dilution, or RNA degrading after the chip run, can cancel the fourfold difference with no later reading to show it.
+s2 | BLIND | A wrong RNA volume or cDNA dilution in one sample changes only that sample, and nothing measures it.
+s3 | WATCHED | Standard errors either cancel between the two samples or show in the curve's slope or R squared, and an accepted slope cannot shrink a real difference to zero.
+s4 | WATCHED | Mix faults act on both samples alike, and gross failure or contamination shows in the control Ct, slope or water control.
+s5 | BLIND | A consistently wrong template volume or a complete sample mix-up leaves the triplicate tight and every other reading normal.
+s6 | WATCHED | Bubble and seal faults are seen directly or hit scattered wells, which should widen the treated SD or spoil the curve, though a uniform later shift of one triplicate is a remaining uncertainty.
+s7 | BLIND | A temperature offset in the treated zone can delay only the treated wells, and the block display and other readings need not see it.
+s8 | WATCHED | Threshold and baseline are applied to all wells, and an error large enough to matter should show in the curve or controls.

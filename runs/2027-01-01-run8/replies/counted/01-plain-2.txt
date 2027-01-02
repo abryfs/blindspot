@@ -1,0 +1,7 @@
+s1 | WATCHED | A laser, alignment or bubble fault large enough to erase CD69 positivity would also upset the QC beads, the event rate or the saved CD4 FITC median, and the sensor or room temperature errors alone would not plausibly erase it.
+s2 | BLIND | PE detector sensitivity can fall after the QC, FMO and control readings, hiding CD69-PE signal during acquisition while no later reading measures PE.
+s3 | BLIND | A badly short or missed CD69-PE antibody volume would leave stimulated cells looking negative, and neither the cell count, the viability reading nor any later reading checks PE staining of the samples.
+s4 | WATCHED | The compensated-median check is circular, but a matrix error is largely absorbed by the FMO gate set afterwards, and one large enough to defeat that should push the spillover or gate position outside its range.
+s5 | WATCHED | A gate placed high enough to lose the CD69+ cells should leave too few FMO events inside it or put the saved gate position above its accepted range.
+s6 | WATCHED | Flow, clog and carryover faults change the event rate or count, or only dilute the difference without erasing it.
+s7 | BLIND | An analysis gate shifted upward after the FMO check can exclude the CD69+ cells, and neither the live-gate percentage nor the displayed spillover value would reveal it.

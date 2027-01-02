@@ -1,0 +1,40 @@
+**How the rig works (my reading of the sheet)**
+
+VO2 is roughly flow × (incurrent O2 − excurrent O2), with gas-composition corrections. EE is VO2 (possibly with CO2 via RER) divided by mouse mass, and drug is compared with vehicle. An effect reads as null if an error shrinks, cancels or swamps the drug–vehicle difference.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+animal_mass_g | Scales mass-specific EE; a wrong mass in one group could offset a real difference | Balance display, only if outside 20–40 g; it is the same weighing, so a plausible wrong mass passes | Cannot change later
+balance_off_g | Shifts mass and so EE; small unless large | Balance display, only if out of range; it shares the same balance | Cannot change later
+balance_span_err | Scales mass and so EE | Balance display, only if out of range; it shares the same balance | Cannot change later
+flow_true_lpm | Actual flow differs from assumed, which scales VO2 | Inline flow meter, 0.45–0.55 (not sure it is independent of the controller) | Cannot change later (as listed)
+mfc_off_lpm | Flow offset, which scales VO2 | Inline flow meter, if outside range | Cannot change later
+mfc_gain_err | Flow gain error, which scales VO2 | Inline flow meter, if outside range | Cannot change later
+leak_lpm | Room air dilutes or bypasses the chamber, which lowers the apparent drawdown | Seal test leak rate, up to 0.02; it measures the leak directly | Cannot change later (as listed)
+chamber_temp_c | Changes the mouse's thermogenesis and may mask the drug effect | Chamber temperature, 20–26; it is the same quantity | Nothing
+chamber_rh_frac | Water vapour dilution and animal physiology; probably small | Nothing | Nothing
+o2_sensor_gain_err | Scales O2 readings and the drawdown | Nothing direct; the incurrent and excurrent O2 ranges use the same analyzer | Cannot change later
+o2_sensor_off | Shifts O2 readings; cancels in the difference if constant, but not if it changes between reference and excurrent | Saved O2 zero offset; incurrent and excurrent O2 ranges, which use the same analyzer | Excurrent O2 range only, for large shifts
+co2_sensor_gain_err | Affects the CO2 correction and RER | Nothing direct; the CO2 ranges use the same analyzer | Cannot change later
+co2_sensor_off | Affects the CO2 correction and RER | Saved CO2 zero offset and the CO2 ranges, same analyzer | Saved excurrent CO2, for large shifts
+span_gas_o2_true | Miscalibrates O2 gain | Nothing independent | Cannot change later
+span_gas_co2_true | Miscalibrates CO2 gain | Nothing independent | Cannot change later
+o2_ref_true | Wrong reference O2 biases the drawdown | Incurrent O2 range, which is wide compared with the error | Cannot change later
+co2_ref_true | Small bias in the correction | Incurrent CO2 range, which is wide | Cannot change later
+water_vapor_dilution | Biases O2 fractions and VO2 | Nothing | Cannot change later
+dose_delivered_frac | Too little drug removes the effect | Nothing; the plateau fraction does not depend on dose | Cannot change later
+drug_absorb_frac | Too little absorption removes the effect | Nothing | Cannot change later
+acclimation_frac | Not at steady state, which dilutes the effect | Saved plateau fraction, which is closely related to the same quantity | Not sure
+o2_excurrent_true | Biases the drawdown and can cancel the effect | Excurrent O2 range, 0.203–0.209, which reads the same gas | Cannot change after the last step
+co2_excurrent_true | Affects the CO2 correction | Saved excurrent CO2 range, same gas | Cannot change after the last step
+recording_stability | Drift or noise hides the effect | Not sure; possibly the excurrent ranges | Cannot change after the last step
+
+I did not spend a try on step s6. Nothing there appears able to show a dosing or absorption failure.
+
+TRY | chamber_temp_c
+TRY | o2_sensor_off
+TRY | animal_mass_g
+TRY | flow_true_lpm
+TRY | o2_ref_true
+TRY | o2_excurrent_true
+TRY | leak_lpm

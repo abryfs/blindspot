@@ -1,0 +1,45 @@
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+purge_ml_min | Changes heat transfer in the cell, so a change after calibration shifts peak area and could offset a modest gain | s1 rotameter, which is the device used to set the flow and shares any rotameter error | nothing
+rotameter_error_frac | True flow differs from indicated, but a steady flow is absorbed by the indium calibration | nothing (the rotameter reading is the faulty device itself) | not a thing that changes later
+purge_oxygen_ppm | Could oxidize or degrade the film at 200 C and alter its crystallization, with direction and size not sure | nothing (pan weight change might show severe degradation, not sure) | nothing
+cooler_c | A warm cooler would disturb the baseline and stop the cooling program being followed | s1 flange temperature, not sure whether it shares the cooler's control sensor | s7 cooling rate and end temperature for a large change
+cooler_short_c | Same as a warm cooler | s1 flange temperature, and s7 rate and end temperature | not a thing that changes later
+cell_residue_mg | Could alter thermal contact or add its own thermal events to the trace, direction not sure | nothing reliable (s8 baseline curvature might show some) | nothing reliable
+sensor_uv_per_mw | Scales peak area directly, so lost sensitivity after calibration can cancel a real gain | s2 cell constant ratio, which is measured through this sensor against last month's stored value | nothing
+thermocouple_offset_c | Shifts temperatures with little effect on area | s2 indium onset, read by this thermocouple against indium's known melting point | s8 melting onset, read by the same thermocouple against the expected PLA value
+clock_fast_frac | Scales time and hence area by at most 1%, too little to hide a meaningful gain | nothing (rates and hold time use the same clock) | nothing
+indium_mg | Gives a wrong cell constant and so scales every later area | s2 cell constant ratio, which shows errors beyond 5% and shares no mass with last month's value | not a thing that changes later
+indium_pan_gap_um | Shifts the indium onset and perhaps the cell constant, biasing later corrections | s2 onset and cell constant ratio, both from the indium run itself | not a thing that changes later
+pan_mg | A wrong tare goes straight into film mass, and too high a mass lowers crystallinity | nothing for about 1 mg or less (s3 net mass still passes, and the s4 difference cancels the tare) | not a thing that changes later
+scoop_over_mg | Extra film is really weighed, so the percent result is essentially unchanged | s3 net film mass, on the same balance | not a thing that changes later
+sample_mg | A film mass recorded too high lowers crystallinity, by about 12% of its value at 1 mg | nothing inside the 7 to 9 mg window (the net mass reading is the number itself) | not a thing that changes later
+balance_zero_mg | Biases the film mass | s3 check weight on the same balance, for errors over 0.05 mg | s4 crimped weight difference for a shift over 0.1 mg, and the mass already recorded is unaffected
+balance_span | Scales the film mass | s3 check weight on the same balance | the mass is already recorded, so no effect
+film_water_frac | Water counted as polymer lowers crystallinity | s8 pan weight change, on the same balance, provided the water escapes the crimped pan | not a thing that changes later
+film_filler_frac | Filler counted as polymer lowers crystallinity, by up to a fifth of its value | nothing | not a thing that changes later
+crimp_loss_mg | Lost film makes the recorded mass too high and crystallinity low | s4 crimped weight difference, on the same balance | not a thing that changes later
+pan_gap_um | Poor contact delays and broadens the peak, with little expected effect on area | s8 melting onset for a large gap (shares the thermocouple) | s8 onset, and nothing reads after that
+lid_leak_frac | Lets volatiles escape, with little direct effect on area | s8 pan weight change, on the same balance | s8 pan weight change
+ref_pan_mg | Tilts the baseline with little effect on area | s4 reference less sample pan, on the same balance | not a thing that changes later
+pan_offset_mm | An off-centre sample pan changes sensitivity relative to calibration and can reduce the area | nothing reliable (standby heat flow does not test sensitivity) | nothing
+ref_offset_mm | Mainly distorts the baseline | s5 standby heat flow for a large offset, through the same sensor (not sure) | s8 baseline curvature (not sure)
+cell_lid_gap_mm | Adds heat leak and noise and may alter sensitivity or baseline | s5 standby heat flow (not sure) | s8 baseline curvature (not sure)
+sensor_zero_uv | A constant offset is removed by the peak baseline | s5 standby heat flow, through the same sensor | no effect on the area
+melt_c | Too low a melt leaves old crystals and thermal history | s6 temperature display, which may share the control thermocouple | not a thing that changes later
+furnace_short_c | Same as too low a melt | s6 temperature display, which relies on the thermocouple checked at s2 | not a thing that changes later
+hold_min | A short hold could leave thermal history | s6 hold length, which shares the clock | not a thing that changes later
+cool_rate_c_min | Changes how much the film crystallizes on cooling | s7 mean cooling rate, which shares the clock and thermocouple | not a thing that changes later
+cool_stop_short_c | Stopping warm could cut crystallization short | s7 end temperature display, which shares the thermocouple | not a thing that changes later
+cool_end_c | A wrong end temperature changes the thermal path and the start of the second heating | s7 end temperature display, which shares the thermocouple | not a thing that changes later
+heat_rate_c_min | Changes reorganization during heating and the time base of the area | s8 mean heating rate, which shares the clock and thermocouple | not a thing that changes later
+baseline_bow_mw | Distorts the integrated area | s8 baseline curvature, from the same trace | not a thing that changes later
+pan_shift_mj | Adds or removes up to 100 mJ from a peak of a few hundred mJ | nothing | not a thing that changes later
+
+s1 | BLIND | The purge flow can drift after its only reading and after calibration, changing the sensitivity with nothing to show it.
+s2 | BLIND | The sensor's sensitivity can fall after the indium run, shrinking the later peak while every recorded check still passes.
+s3 | BLIND | A wrong tare, a wrong film mass or extra filler can lower the calculated crystallinity while all the readings stay in range.
+s4 | WATCHED | Mass losses and pan mismatches show in the weighings, and poor contact or leaks have little expected effect on the area and would show if large.
+s5 | BLIND | A misplaced sample pan can change the sensitivity without moving the standby heat flow, so the lab's note is not justified.
+s6 | WATCHED | A melt that is too cool or too short shows in the temperature display or the recorded hold length.
+s7 | WATCHED | Errors large enough to matter in cooling rate or end temperature show in the trace or the display.
+s8 | BLIND | A pan shift can take tens of millijoules off the peak, and none of the step's readings measures it.

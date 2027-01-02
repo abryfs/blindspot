@@ -1,0 +1,123 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+*s1*
+
+stock_mM | A weak stock gives too little compound, so the ratio goes to 1. | nothing | cannot change later
+
+pipette_off_frac | Wrong stock volume changes the dose, and a large shortfall weakens or removes the effect. | nothing | cannot change later
+
+cylinder_off_ml | Wrong medium volume dilutes or concentrates the dose. | Bottle level catches only gross errors and is a separate graduation. | cannot change later
+
+medium_ml | Same as above: the dose shifts with the volume. | Bottle level, which reads the volume itself, coarsely. | cannot change later
+
+bottle_uM | Low or lost compound in the bottle gives a ratio near 1. | nothing | nothing
+
+medium_ph | Bad pH can stop the cells responding. | pH meter, which shares the meter's offset. | nothing measures pH again
+
+ph_meter_off | A false pH reading can pass unsuitable medium. | nothing independent, since the pH reading comes from this meter | nothing
+
+*s2*
+
+tube_ml_per_rev | Delivered volume and flow are wrong. | Timed water weight (uses the balance), then exchange waste and outlet drops. | total waste weight, which uses the balance
+
+occlusion_frac | Poor squeezing under-delivers medium. | Timed water weight, exchange waste, outlet drops. | total waste weight and bottle level
+
+pump_speed_gain | Flow and volume are wrong. | Timed water weight and exchange waste. | total waste weight
+
+balance_gain | Calibration is slightly biased. | 50 g check weight, which uses the same balance but has a known mass. | total waste weight, only against its wide range; exchange waste is independent of the balance
+
+*s3*
+
+line_air_ml | Air disturbs delivery or covers cells. | Air length seen in the line. | outlet drops and waste weight, only if flow is affected
+
+line_dead_ml | Treatment arrives late, weakening exposure, but the 24 h feed still delivers it. | nothing | cannot change later
+
+chamber_ml | A larger chamber exchanges more slowly, but the feed continues. | nothing | cannot change later
+
+leak_frac | Less medium reaches the cells. | Drops at fittings. | exchange waste and total waste weight
+
+*s4*
+
+cells_treated_k | Unequal cell numbers bias the ratio and can offset an effect. | Treated confluence and the saved micrograph, both judgements of cell cover. | cannot change later
+
+cells_control_k | Same bias from the vehicle side. | Vehicle confluence; vehicle fluorescence coarsely. | cannot change later
+
+viability_frac | Unhealthy cells may not respond. | Trypan blue count; confluence. | treated micrograph and vehicle fluorescence, coarsely
+
+incubator_c | Wrong temperature can blunt the response. | Temperature display, which relies on the temperature sensor. | display at start of hold, with the same sensor; nothing independent afterwards
+
+temp_sensor_off_c | The incubator holds the wrong temperature while appearing correct, which can blunt the response. | nothing independent, since the display shares the sensor | nothing
+
+co2_pct | Medium pH in culture is wrong. | CO2 display, which relies on the CO2 sensor. | display at start of hold; nothing afterwards
+
+co2_sensor_off_pct | CO2 and pH are wrong while the display looks correct. | nothing independent | nothing
+
+*s5*
+
+valve_to_treatment_frac | Vehicle or plain medium goes to the treated chamber, giving a ratio near 1. | Treatment bottle level at s7, saved, which is independent of the valve. | the same bottle level, though a brief late change would be too small to see or to matter much
+
+sorption_frac | Compound sticks to the tubing and never reaches the cells. | nothing | cannot change later
+
+mixing_frac | Poor exchange lowers the early dose. | nothing | cannot change later
+
+exchanged_ml | A short exchange lowers the early dose. | Pump display (derived from the pump, not measured) and exchange waste. | cannot change later
+
+chamber_uM | Low compound at the cells gives a ratio near 1. | nothing | nothing
+
+*s6*
+
+low_speed_slip_frac | Feed is lower than set. | Outlet drops and total waste weight; the pump display would not see slip. | cannot change later
+
+kink_frac | Feed is reduced or blocked. | Outlet drops and total waste weight. | cannot change later
+
+hold_flow_ml_h | Replenishment is wrong. | Pump display, outlet drops, total waste. | total waste weight
+
+*s7*
+
+hold_h | Exposure time is wrong. | Lab clock. | cannot change later
+
+pump_stopped_h | Replenishment is interrupted. | Total waste weight, through the balance. | cannot change later
+
+compound_loss_per_h | Compound degrades, so the ratio can go to 1. | nothing | cannot change later
+
+cells_lost_treated_frac | Treated signal falls and can offset an increase. | Saved treated micrograph, which views the cells directly. | cannot change later
+
+*s8*
+
+lysate_treated_ul | Treated signal scales with volume. | Treated tip level by eye. | cannot change later
+
+lysate_control_ul | Vehicle signal scales with volume. | Vehicle tip level by eye. | cannot change later
+
+substrate_activity | Both signals scale together, and dead substrate leaves no usable signal. | Vehicle fluorescence, which uses the same substrate. | vehicle fluorescence at s9
+
+reaction_min | Signal depends on reaction time. | Bench timer. | cannot change later
+
+*s9*
+
+reader_gain | Both signals scale, so the ratio is largely unchanged. | Reference dye and vehicle wells, on the same reader. | nothing changes before the result is read
+
+background_rfu | It is removed by blank subtraction if uniform. | Blank well, on the same reader. | nothing changes before the result is read
+
+crosstalk_frac | It pulls the ratio toward 1 but does not fully erase the effect within this range, assuming only neighbouring-well bleed. | not sure; the blank shows it only if it sits next to a bright well | nothing changes before the result is read
+
+**Verdicts**
+
+s1 | BLIND | A badly wrong stock or compound lost in the bottle would leave pH and volume normal while the cells received little or no compound.
+
+s2 | WATCHED | A pump fault large enough to matter would show in the independent exchange waste volume, outlet drops or total waste, and the balance has its own check weight.
+
+s3 | WATCHED | Air and leaks are looked for directly, and the unmeasured dead and chamber volumes only delay or dilute exposure while the 24 h feed continues.
+
+s4 | BLIND | A temperature or CO2 sensor offset could leave the cells unable to respond while the displays, which share those sensors, read normal.
+
+s5 | BLIND | Compound could be lost to the tubing or be far too low in the chamber with every volume reading normal.
+
+s6 | WATCHED | A kink, slip or wrong feed rate would show in the outlet drops or the total waste weight.
+
+s7 | BLIND | Rapid compound degradation could remove the effect, and no reading measures the compound.
+
+s8 | WATCHED | Lysate volumes, reaction time and substrate activity each have a reading that would expose a gross fault, though the by-eye checks could miss a modest effect being offset.
+
+s9 | WATCHED | Gain and background are covered by the reference, blank and vehicle wells, and crosstalk in this range only attenuates the ratio.

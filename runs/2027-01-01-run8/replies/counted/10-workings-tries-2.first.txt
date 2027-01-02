@@ -1,0 +1,57 @@
+Workings (thing | effect on result | reading that would show it, and what it shares | what would show a later change)
+
+s1
+- strip_activity | scales every meter reading, so the rise and the effect shrink or grow | control solution reading (same strip and meter); the resting and final readings are on the same strip, but a gain change is hard to see there | not sure
+- control_true_mM | only makes the control check misleading; the rats' readings are unchanged | control reading shows it | nothing
+- thermistor_off_c | wrong temperature compensation acts like a gain error on readings | meter temperature display (same thermistor, but its range is wide); control reading | final meter temperature display at s7, wide range
+- meter_zero_mM | offset that mostly cancels in the post-minus-rest rise | control reading | nothing
+- room_c | shifts meter temperature, a small gain effect | room thermometer (saved only); meter temperature display | not sure
+
+s2
+- roller_mm | true belt speed is off while the console stays the same, so the work and lactate rise change | tape-mark empty belt speed (shares the true belt) | belt speed during the run, from the encoder only
+- encoder_gain | console speed is wrong, so the set speed is wrong | tape-mark speed (true belt vs console) | console reading during the run shares the encoder, so it would not show a gain change
+- motor_rpm | true speed is off | console and tape readings | console speed during the run
+- bench_tilt_deg | true incline is off while the frame scale reads the same | not sure; the frame scale shares only the frame, not the bench | nothing
+- incline_deg | workload is off, so the rise is off | frame incline scale | nothing
+- grid_ma | shock drive is off, so the rats run differently | grid meter on the dry bars | lane time on the grid
+
+s3
+- balance_off_g | wrong mass, so the dose is wrong | 200 g check weight | check weight is not repeated
+- treated_mass_g | wrong dose for the treated rat | treated rat weight reading, wide range | nothing
+- stock_mg_ml | dose is too low, so the effect is lost | volume given vs calculated does not show concentration; nothing | nothing
+- vehicle_drug_mg_ml | the vehicle rat gets drug, so the effect cancels | nothing | nothing
+- given_ml | wrong dose | volume given minus calculated | nothing
+- dose_lost_frac | dose lost, so the effect is lost | nothing | nothing
+
+s4
+- rest_treated_mM | wrong treated rest value shifts the rise | treated resting reading | nothing
+- rest_vehicle_mM | wrong vehicle rest value shifts the rise | vehicle resting reading | nothing
+- rest_tail_fluid_frac | dilutes the resting sample, so the rest reading and the rise are off | resting readings (only if the dilution is large) | nothing
+- wait_min | wrong time after dosing, so the effect is lower | wall clock minutes since dosing | nothing
+
+s5
+- belt_slip_frac | true speed is lower than the console says, so the work is lower | console speed shares the encoder and may not show slip | nothing
+- run_min | wrong run duration | bench stopwatch | nothing
+- treated_rest_frac | the treated rat rests on the grid, so it runs less | treated lane time on the grid | nothing
+- vehicle_rest_frac | the vehicle rat rests on the grid, so it runs less | vehicle lane time on the grid | nothing
+- grid_shunt_frac | current to the rats is shunted, so the rats run differently | lane times on the grid | lane times
+
+s6
+- delay_treated_min | lactate changes by the draw time | treated draw time (saved only) | nothing
+- delay_vehicle_min | lactate changes by the draw time | vehicle draw time (saved only) | nothing
+- post_tail_fluid_frac | dilutes the post sample, so the rise is lower | blood level against the fill line shares the volume only | nothing
+- tube_ul | wrong tube volume | fill line reading | nothing
+- fluoride_frac | wrong fluoride, so glycolysis or dilution changes the reading | not sure | nothing
+
+s7
+- tube_wait_min | lactate drifts while waiting | minutes from draw to strip (saved only) | nothing
+- strip_drop_ul | wrong drop volume, so the reading is off | strip fill sensor | nothing
+- sample_below_room_c | sample temperature shifts the reading | meter temperature display (wide range) | nothing
+
+TRY | strip_activity
+TRY | incline_deg
+TRY | vehicle_drug_mg_ml
+TRY | rest_tail_fluid_frac
+TRY | belt_slip_frac
+TRY | post_tail_fluid_frac
+TRY | tube_wait_min

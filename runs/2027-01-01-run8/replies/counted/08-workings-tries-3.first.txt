@@ -1,0 +1,55 @@
+Workings (thing | effect on result | reading that would show it | what would show a later change):
+
+source_mM | low stock means less compound and less inhibition, so a real effect can look like none | nothing | nothing
+source_vol_ul | a low volume could starve the aspirate, but the level by eye (30 to 90) is coarse | source well level by eye, which shares the volume | nothing
+source_undissolved_frac | undissolved compound means less in solution and less inhibition | precipitate by eye, which shares the solid, but it is coarse | nothing
+source_turned | the plate is rotated, so wells map to the wrong compounds | barcode match, which shares the plate identity, may not show a rotation | nothing
+source_swapped | wrong plate, wrong compounds | barcode match, which shares the plate identity | nothing
+bench_c | warm thaw could degrade compound or cause precipitation | room thermometer, which shares the temperature | room thermometer, only if it is read again later
+source_c | warm source plate could degrade compound | not sure | nothing
+buffer_ul | excess buffer dilutes compound and reduces inhibition | buffer mass in one plate, which shares the volume | nothing after the weighing
+buffer_cassette_gain | wrong buffer volume, diluting compound | buffer mass, which shares the volume | nothing
+nozzle_blocked_frac | some wells are under-filled, so compound is less diluted in those wells | buffer mass in one plate, which may not show a single blocked nozzle | nothing
+balance_zero_g | the balance zero is off, so the mass reading hides a volume error | buffer mass, which shares the balance | nothing
+tips_missing_frac | wells get no compound, so less inhibition | tip presence count, which shares the tips | nothing
+tip_leak_frac | leaking tips lose compound | not sure | nothing
+head_x_off_mm | the head is off-centre, so the dispense misses the wells | tip centring by eye, which shares the offset | nothing
+head_z_lost_mm | the head has drifted in Z, so the aspirate or dispense height is wrong | Z encoder, which shares the drift | nothing
+source_nest_z_mm | the aspirate height is wrong, so a partial or air aspirate occurs | fill height by eye, which is coarse | nothing
+plunger_gain | wrong aspirated volume | plunger encoder, which shares the plunger | nothing
+plunger_stall_ul | the plunger stalls and under-aspirates | the encoder may read the commanded volume, so not sure | nothing
+tip_clog_frac | a clog means less compound is aspirated | fill height by eye, which is coarse | nothing
+bubble_ul | a bubble displaces liquid, so less compound is taken | the encoder cannot see a bubble, but fill height by eye may | nothing
+aspirated_ul | the true aspirated volume is off | plunger encoder, which may share the volume | nothing
+dest_nest_z_mm | the dispense depth is wrong, so the compound lands above the buffer | the run log and barcodes do not show it | nothing
+dest_turned_plates | plates rotated, so the wells are mismatched | plate barcodes, which share the plate identity, may not show a rotation | nothing
+droplet_hang_frac | droplets are retained on the tips, so less compound is delivered | the run log does not show it | nothing
+transferred_ul | less compound is delivered, so less inhibition | nothing | nothing
+enzyme_activity | higher activity could read as less inhibition, though the controls scale it | the uninhibited control OD, which shares the activity | the control OD, only if it is read after the change
+enzyme_hold_c | a warm enzyme loses activity | the chiller probe, which shares the temperature | the chiller probe, only while it is being held
+reagent_cassette_gain | wrong reagent volume | reagent mass, which is only saved, and shares the volume | nothing
+substrate_stock_mM | wrong substrate concentration | control OD, which shares the substrate | nothing
+enzyme_well_rel | wrong enzyme in the well, which changes the inhibition balance | the uninhibited control OD, which shares the enzyme | the control OD
+substrate_well_mM | wrong substrate in the well | the control OD, which shares the substrate | the control OD
+well_ul | wrong well volume, which changes concentrations | NIR well volume, which is only saved, and shares the volume | NIR volume
+incub_c | wrong incubation temperature changes the rate | incubator display, which shares the temperature | control ODs
+incub_offset_c | the display is offset from the true temperature | incubator display, which shares the offset and is therefore blind to it | nothing
+seal_gap_frac | evaporation | NIR well volume, which shares the volume | NIR volume
+pickup_late_min | the reaction runs longer | scheduler log, which may not include the lateness | nothing
+incub_min | the time in the incubator is wrong | scheduler log, which shares the time | nothing
+stop_pump_gain | wrong stop volume | stop dispenser volume, which shares the pump and is only saved | nothing
+stop_ul | wrong stop volume, so the stop is incomplete or the wells are diluted | the stop volume reading, which may not share the true volume | NIR volume
+lamp_rel | the lamp is off, but the controls scale it out | lamp self-test, which shares the lamp | nothing
+stray_light_frac | stray light compresses the OD range | the control ODs, which share the optics | nothing
+reader_zero_od | the zero offset is cancelled by the controls | the no-enzyme control, which shares the zero | nothing
+wavelength_off_nm | the wavelength is off, which is cancelled by the scaling | the control ODs, which share the wavelength | nothing
+
+TRY | source_mM
+TRY | buffer_ul
+TRY | tip_leak_frac
+TRY | tip_clog_frac
+TRY | transferred_ul
+TRY | enzyme_activity
+TRY | incub_offset_c
+TRY | stop_ul
+TRY | stray_light_frac

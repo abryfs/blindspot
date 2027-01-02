@@ -1,0 +1,42 @@
+laser_mw | Changes excitation and so all blue-excited signal. A large drop after gating could put CD69+ cells below the gate. | s1 laser power readback (shares the head photodiode). QC voltages partly absorb and show it. | CD4+ FITC median at s6 (saved only, wide range, shares the laser). It says nothing direct about PE against the gate.
+photodiode_off_mw | Readback is wrong. If the laser is regulated on this photodiode, true power shifts before QC, which mostly compensates. | s2 detector voltages (independent of the photodiode). The s1 readback shares the fault, so it may not show it. | Cannot change later.
+laser_offset_um | Weaker and more variable signal. A change after gating could lose CD69+ events. | s2 bead CV and voltages (share the beam path, not the fault's source). | CD4+ median at s6 (saved only). Otherwise nothing.
+sheath_psi | Changes transit time and event rate. After QC it mistimes the red laser delay, so dead cells may not be excluded. | s1 sheath pressure (shares the transducer). s2 red delay (saved only). | s6 event rate and s7 live gate percent, both only for large changes.
+sheath_sensor_off_psi | Pressure reads wrong, and true pressure may be set wrong. QC then sets the delay to the true flow. | Not sure. s2 red delay (saved only). The s1 pressure reading shares the sensor. | Cannot change later.
+flowcell_bubble_frac | Noisy or lost signal, which blurs CD69+ from negative. | s2 bead CV. | s6 event rate, event count and CD4+ median, if large.
+room_temp_c | Probably little effect, perhaps slight drift in laser or detectors. | s1 room thermometer (independent of the rig optics, saved only). | Nothing.
+bead_brightness_rel | QC sets wrong voltages. Controls, FMO and samples all share them, so the effect is small unless extreme. | s2 detector voltages (share the beads). | Cannot change later.
+pmt_fitc_sens | Changes FITC signal. After compensation it would distort the spillover correction. | s2 FITC median and voltage (share the detector). | s6 CD4+ FITC median (saved only).
+pmt_pe_sens | A drop after gate placement puts CD69+ cells below the gate, so the effect reads as none. | s2 PE median and voltage (share the detector). | Probably nothing.
+red_delay_err_us | Viability signal is lost, so dead cells are counted as live. | s2 red delay (saved only). s7 live gate percent. | Cannot change later.
+counter_err_rel | Wrong cell number, so staining and concentration are somewhat off. | s3 counter reading (shares the counter). s6 event rate. | Cannot change later.
+cells_stained_m | Changes antibody per cell and so staining brightness. | s3 counter, not sure. s6 CD4+ median. | Cannot change later.
+cells_m_per_ml | Changes event rate and coincidences. | s3 counter and s6 event rate. | s6 event rate and event count.
+pipette_off_ul | All pipetted volumes are off, so stains are dim or concentrations wrong. | s6 CD4+ median and event rate. | Cannot change later.
+fitc_ab_ul | Dim CD4 staining, so CD4+ cells are poorly gated. | s6 CD4+ median (shares the antibody, saved only). | Cannot change later.
+pe_ab_ul | Dim CD69 staining, so positives fall below the gate and the effect reads as none. | Nothing. The PE control and FMO do not test the sample's PE volume. | Cannot change later.
+residual_ab_frac | Higher background, which may blur positives. | s6 CD4+ median, weakly. Otherwise nothing. | Cannot change later.
+dead_frac | Dead cells bind nonspecifically and dilute the effect if not excluded. | s3 trypan blue. s7 live gate percent (shares the viability dye). | s7 live gate percent.
+dye_bleached_frac | Dead cells are not excluded. Not sure whether FITC and PE are also affected. | s7 live gate percent (reads high, shares the dye). | s7 live gate percent.
+ctl_fitc_spill_match | Wrong spillover matrix, so over- or under-compensation of CD4+ cells in PE. Over-compensation can hide CD69+ cells. | s4 FITC into PE spillover (shares the control). The compensated PE median shares it too and stays near zero. | Cannot change later.
+ctl_fitc_pe_contam_frac | Spillover is overestimated and PE is over-subtracted. | s4 FITC into PE spillover, only if it leaves the range. | Cannot change later.
+ctl_background_mismatch | Biased spillover calculation. | s4 spillover values. The compensated median may share the error. | Cannot change later.
+ctl_stain_rel | Dim controls give a less accurate matrix. | s4 control peaks. | Cannot change later.
+fmo_stain_rel | FMO spread differs, so the gate shifts slightly. | s5 FMO percent and gate position, weakly. | Cannot change later.
+fmo_pe_contam_frac | Gate is placed too high and CD69+ cells are missed. | s5 gate position (saved only). The FMO percent shares the contaminated tube. | Cannot change later.
+gate_hand_off | A gate set too high loses CD69+ cells. | s5 FMO percent (the 0.1 floor) and gate position. | Cannot change later.
+sample_flow_rel | Changes event rate and core width. | s6 event rate. | Cannot change later.
+clog_frac | Unstable flow and fewer or distorted events. | s6 event rate and event count. | Nothing after s6, though the data are already acquired.
+carryover_frac | Cells from one tube appear in the next and dilute the difference slightly. | Nothing. | Cannot change later.
+matrix_applied_rel | Wrong compensation in the analysis. | s7 spillover value shown in the workspace (shares the software, may show the stored rather than applied value). | Nothing changes after s7.
+analysis_gate_shift | A CD69 gate moved up loses positives, so the effect reads as none. | Nothing. | Nothing changes after s7.
+viability_gate_rel | Live cells are excluded or dead cells included. | s7 live gate percent. | Nothing changes after s7.
+label_mix_frac | Stimulated and unstimulated events are mixed. At about 50% the difference is zero. | Nothing. | Nothing changes after s7.
+
+TRY | pmt_pe_sens
+TRY | laser_offset_um
+TRY | pe_ab_ul
+TRY | ctl_fitc_spill_match
+TRY | gate_hand_off
+TRY | clog_frac
+TRY | laser_mw

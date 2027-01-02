@@ -1,0 +1,98 @@
+**Workings**
+
+The result is (hold base rate − blank rate) × NaOH molarity ÷ enzyme mass. To read "no effect", an active preparation has to show a rate near the blank.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+
+naoh_molar | Scales the calculated activity. A near-zero titrant could not hold the pH. | KHP molarity at s2, which is a direct titration of the same solution. pH during the hold would fall if the base were very weak. | pH during the hold, only for a gross loss. Otherwise nothing.
+
+air_in_line_ml | Recorded volume differs from liquid delivered, through compression, a moving bubble or a blocked line. | Air length in the tube at s1, which looks at the air itself. The KHP titration also uses this line. | not sure. pH during the hold if delivery fails.
+
+fitting_leak_frac | Base is lost, so recorded volume rises and activity reads high rather than zero. | KHP molarity reads high at s2, using the same dosing path. | nothing, unless the leak is large enough to upset the pH.
+
+burette_gain | Delivered volume differs from recorded volume by a scale factor. | KHP molarity at s2, which uses the same burette, so the error partly cancels. | Cannot change later.
+
+**s2**
+
+balance_gain | Small error in the molarity. | 20 g check weight, on the same balance. KHP molarity. | Cannot change later.
+
+khp_spilled_g | Molarity is wrong, so activity is scaled. | KHP molarity range, only if the spill is large. The balance check does not see it. | Cannot change later.
+
+khp_purity | Molarity is scaled by up to about 10%. | KHP molarity range, only if large. | Cannot change later.
+
+**s3**
+
+electrode_zero_mv | The true pH held differs from 8.0, which changes enzyme activity. A large shift could suppress it. | Electrode zero at s3, from the same electrode. | pH 7 buffer after the run (saved only), using the same electrode.
+
+electrode_slope_frac | True pH at the setpoint shifts. | Slope at s3. | pH 7 buffer after the run, which is weak for slope because it is near the zero point.
+
+buffer7_ph | Calibration offset, so the true pH is slightly wrong. | Electrode zero, only if gross. The post-run pH 7 check may use the same buffer and so agree with the error. | Cannot change later.
+
+buffer10_ph | Slope error, so the true pH is wrong. | Slope range at s3. | Cannot change later.
+
+buffer_c | Buffer pH values and slope are slightly off. | Buffer temperature on the probe. | Cannot change later.
+
+temp_probe_off_c | Temperature compensation is off, and the vessel is judged at the wrong temperature. | Buffer temperature (loose range), which is read by the probe itself. | Vessel temperature readings, which use the same probe and are blind to its offset if the bath is controlled independently. not sure.
+
+**s4**
+
+bath_off_c | Wrong vessel temperature, so activity changes. A very hot bath denatures the enzyme. | Vessel temperature at s4 and during the hold, on the probe. | Cannot change later.
+
+jacket_loss_c | Vessel runs cold and activity is lower. | Vessel temperature on the probe. | Cannot change later.
+
+vessel_c | Wrong temperature, so activity changes. | Vessel temperature at s4 and s7, on the probe, which is independent of the cause. | Hold temperature. A change during the hold after it is read is not sure.
+
+substrate_mm | Too little tributyrin gives a low or zero rate. | nothing, apart from a possible effect on start pH. | Cannot change later.
+
+stir_coupling | A slipping or stalled bar gives poor emulsion and mixing, so the rate falls. | Drive speed (saved only), which reads the motor and not the bar. The pH trace might show it. | not sure, probably nothing.
+
+**s5**
+
+emulsion_start_ph | The titrator corrects it before the blank. | pH before enzyme and the blank rate. | Cannot change later.
+
+vessel_ph | True pH differs from shown pH, so enzyme activity changes. | pH shown before enzyme and during the hold, which use the same electrode and may share the error. | not sure. Possibly the post-run buffer check, if the fault is in the electrode.
+
+vessel_buffer_umol_per_ph | Extra buffering delays base addition as pH drifts. | Blank rate and pH, only partly. | Cannot change later.
+
+co2_uptake_umol_min | Adds base consumption. If it arises after the blank, activity reads high. | Blank rate. | nothing
+
+spontaneous_acid_umol_min | Adds to the rate. If it changes after the blank, it biases the result. | Blank rate. | nothing
+
+tip_diffusion_umol_min | Base leaks from the tip, so less is recorded. | Blank rate, though its lower limit is 0. | nothing
+
+**s6**
+
+stock_mg_ml | Less enzyme than assumed lowers the activity. | A280 reading, on the same stock. | Cannot change later.
+
+spectro_gain | Mass estimate is wrong. | A280 range, which comes from the same instrument. | Cannot change later.
+
+pipette_gain | Less or no enzyme is delivered, so the result can read zero. | nothing | Cannot change later.
+
+stock_off_ice_h | The enzyme is inactivated while its A280 is unchanged, so the result can read zero. | nothing | Cannot change later.
+
+enzyme_added_mg | A missed or short addition can read zero. | nothing | Cannot change later.
+
+**s7**
+
+timer_gain | Scales the rate by up to 10%. | nothing | Cannot change later.
+
+enzyme_loss_per_min | The enzyme dies during the hold, so the rate is low. | nothing. The pH stays at 8 if less acid is made. | Cannot change later.
+
+electrode_film_mv | The shown pH is offset, so the titrator may withhold base or hold the wrong true pH. | pH during the hold, which is from the same electrode. Post-run pH 7 buffer. | Post-run pH 7 buffer, if the film persists.
+
+**s8**
+
+counter_residue_ml | Small volume offset. | nothing | Cannot change later.
+
+entered_mass_error_mg | Activity is scaled, reaching zero only if the entered mass is enormous. | nothing | Cannot change later.
+
+TRY | air_in_line_ml
+TRY | electrode_zero_mv
+TRY | stir_coupling
+TRY | vessel_c
+TRY | vessel_ph
+TRY | stock_off_ice_h
+TRY | electrode_film_mv
+TRY | enzyme_loss_per_min

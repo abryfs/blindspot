@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong fish count stops the run, and a start-size mismatch large enough to matter should trip the start-length difference check at s2, while a smaller one barely changes growth.
+s2 | BLIND | A clicking error that overstates the scheduled fish's start length by under 0.8 mm passes the difference check and is subtracted from their growth, which can cancel a real gain.
+s3 | BLIND | pH can drift after its only readings and stunt growth in both tanks without necessarily killing fish, erasing the difference between them.
+s4 | BLIND | A calibration catch error that overstates feed per turn by up to about 20% passes the weighing check and underfeeds the scheduled tank, with the leftover feed still able to fall within range.
+s5 | BLIND | A light timer that is off can put programmed meals in the dark, and the clock check compares the controller only with the wall clock, not with the lights.
+s6 | BLIND | Feed sticking in the chute never reaches the fish, yet the log counts motor commands and the hopper empties normally.
+s7 | BLIND | Fish from the two tanks can be mixed up at netting, pulling the group means together while the scheduled tank's count still looks right.
+s8 | BLIND | A tilt or clicking error that shortens the scheduled fish's final lengths cancels their extra growth, and the ruler scale check does not reveal it.

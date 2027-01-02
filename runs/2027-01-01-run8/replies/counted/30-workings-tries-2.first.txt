@@ -1,0 +1,120 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+
+air_c | Wrong growth or hold temperature alters anthocyanin in both trays and could mask induction | Panel temperature (may share the control probe) and logger temperature (independent), at s1 and s5 | Nothing during growth. The s5 readings show it only if it persists into the hold
+
+air_probe_off_c | The controller holds the wrong true temperature | Logger at s1 and s5 (independent). The panel probably reads through the faulty probe | Fixed
+
+logger_off_c | No effect on the plants, only on the saved number | Logger against panel | Fixed
+
+rh_pct | Changes water stress and spray drying or uptake | Panel humidity at s1 (may share the probe) | Nothing
+
+rh_probe_off_pct | True humidity is wrong while the panel looks normal | Nothing (the panel shares the probe) | Fixed
+
+lamp_umol_per_pct | Light differs from the setting | Handheld sensor at s1 (independent) | Fixed
+
+par_umol | Too little or too much light changes anthocyanin induction and background | Handheld sensor at s1 | Nothing
+
+quantum_gain | The handheld sensor misreads. It matters only if light is adjusted to it | Not sure; nothing independent | Fixed
+
+**s2**
+
+soil_dry_g | Watering to a target weight gives the wrong water amount, so drought or waterlogging could raise control anthocyanin | Pot weight shares the target and would look normal. Rosette diameter at s4 shows gross effects | Fixed
+
+pot_scale_off_g | Wrong water amount | Bench pot weight shares the scale. The s4 pot weight may share it too; rosette diameter is independent | Fixed
+
+pot_water_g | Pots are under- or over-watered | Pot weight at s2, rosette diameter at s4 | Fixed
+
+germ_frac | Fewer plants | Seedling count | Fixed
+
+**s3**
+
+timer_err_h | Day length differs from the programmed value | Logger lights-on time (independent). The panel shows only the programme | Fixed
+
+day_h | Day length is wrong, changing growth and anthocyanin | Panel and logger day length at s3 | Nothing
+
+emitter_frac | Water delivery is wrong or uneven | Drip cylinder (may sample only some emitters), s4 pot weight and rosette | Fixed
+
+irrigation_ml | Drought or excess water raises or lowers background anthocyanin | Drip volume at s3 | s4 pot weight and rosette, both partial
+
+thrips_per_leaf | Damage induces anthocyanin in both trays and could mask the elicitor effect | Hand lens count at s3 | Nothing
+
+**s4**
+
+stock_mm | Wrong elicitor dose, possibly none effective | Nothing | Fixed
+
+pipette_gain | Wrong dose | Nothing | Fixed
+
+spray_mm | Wrong delivered concentration | Nothing | Fixed
+
+nozzle_frac | Less or uneven deposition on the leaves | Spray used by weight, if the total flow changes | Fixed
+
+spray_ml | Wrong volume applied | Spray used by weight | Fixed
+
+spray_drift_frac | Elicitor reaches the control tray and shrinks the difference | Nothing | Fixed
+
+swapped_frac | Mixed-up pots dilute or reverse the difference | Nothing | Fixed
+
+**s5**
+
+late_h | Sampling time shifts relative to the response | Hold time from written times, which may share the error | Fixed
+
+hold_h | The response is not yet developed or has declined | Written hold time | Fixed
+
+treated_light_rel | Less light on the treated tray lowers its anthocyanin and can cancel the effect | Nothing | Nothing
+
+washoff_frac | Elicitor is removed, so there is no response | Nothing | Nothing
+
+**s6**
+
+disc_mg | Disc mass differs | Tissue weights at s7 | Fixed
+
+tissue_t_mg | Treated mass is wrong; the result is normalised by weight | Treated weight at s7, on the same balance | Fixed
+
+tissue_c_mg | Same for the control | Control weight at s7 | Fixed
+
+leaf_rank_off | The sampled leaves respond differently | Leaf position, if honestly recorded (saved only) | Fixed
+
+bench_min | Anthocyanin or mass changes before freezing | Time on the sheet (written by the operator) | Fixed
+
+surface_water_mg | Inflated fresh weight lowers the content | Tissue weights at s7 | Fixed
+
+**s7**
+
+balance_off_mg | Fresh weight is wrong | Check weight (same balance) | Fixed
+
+dispenser_gain | Solvent volume is wrong, scaling absorbance | Nothing | Fixed
+
+solvent_ml | Same, since the calculation assumes the nominal volume | 530 nm absorbances, only if gross | Fixed
+
+hcl_pct | Pigment colour at 530 nm is reduced if acid is low | 530 nm absorbances, if gross | Fixed
+
+extract_h | Incomplete extraction or degradation | 530 nm absorbances, if gross | Fixed
+
+cold_c | Warm extraction degrades pigment | Cold room display (saved only) | Nothing, apart from low 530 nm readings
+
+evaporated_ml | Concentrates the extract, unequally if tubes differ | Nothing specific; 530 nm range if gross | 530 nm range if gross
+
+**s8**
+
+blank_off_a | Shifts both readings, largely cancelling in the difference | Blank reread (same cuvette and instrument) | Fixed
+
+wavelength_off_nm | Reading off the peak shrinks the signal | 530 nm absorbances, if below range | Fixed
+
+path_cm | Scales absorbance | 530 nm ranges, if gross | Fixed
+
+stray_frac | Compresses high absorbances | Nothing, unless gross | Fixed
+
+turbidity_a | Adds absorbance, partly removed by the 657 nm correction | 657 nm readings (saved only) | Fixed
+
+TRY | par_umol
+TRY | soil_dry_g
+TRY | thrips_per_leaf
+TRY | washoff_frac
+TRY | bench_min
+TRY | cold_c
+TRY | wavelength_off_nm
+TRY | leaf_rank_off

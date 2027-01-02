@@ -1,0 +1,38 @@
+**Workings**
+
+The result is reinforcers per minute, from logged pellet counts and the session clock.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+balance_zero_g | Shifts the rat's weight, which could admit a rat outside the deprivation window and change its motivation | Tare zero (same balance, direct) and standard reading; only errors beyond the limits show | Cannot change later
+balance_gain | Scales the rat's weight, with the same effect on deprivation | Standard reading (same balance, depends on the calibration mass); small gain errors pass | Cannot change later
+cal_mass_true_g | Misleads the check of the balance; no direct effect on the rate | Standard reading, which shares the mass itself; only large errors show | Cannot change later
+animal_mass_g | The rat is heavier or lighter than intended, so motivation and response rate change and could mask an effect | Animal body weight (direct), only if outside 320 to 360 | Cannot change later
+pan_residue_g | Weight reads high, so the true rat is lighter than recorded | Body weight shares the pan and includes the residue; tare was taken before, at s1 | Cannot change later
+weigh_drift_g | Weight reads wrong, with a possible deprivation error | Body weight shares the drift; nothing independent | Cannot change later
+pellet_mass_mg | Changes reward size and satiation, and so the rate | Mean test pellet mass, only if outside 40 to 50; it may share the balance (not sure) | Cannot change later
+dispense_reliability | Earned pellets are missed or doubled, changing reinforcement and the counted rate | Nothing clearly; the pellet mass and hopper count do not test dispensing | Cannot change later
+hopper_fill | The hopper could run out mid-session and cap reinforcers | Hopper pellet count (saved only, not a stop) | Cannot change later
+lever_spring_n | Changes the effort per response, and so the rate | Lever actuation force (direct), only if outside 0.1 to 0.3 | Cannot change later
+switch_offset_n | Changes the force at which a press registers | Lever actuation force, probably sharing the switch (not sure) | Cannot change later
+house_lux | May change the rat's behaviour | House light reading (direct), only if outside 30 to 80 | Cannot change later
+clock_rate | Scales session time, and so the rate per minute | Nothing | Cannot change later
+timer_drift_s | Changes the session duration used in the rate | Nothing | Cannot change later
+applied_force_n | Changes the effort needed during the session, and so the rate | Nothing; the s4 force check comes before this step | Cannot change later
+chamber_temp_c | Changes the rat's activity and appetite | Chamber temperature (direct), only if outside 18 to 26 | Nothing
+beam_gain | Miscounts reinforcers | Beam gain with test pellets (same beam), only if outside 0.9 to 1.1 | Cannot change later
+count_offset | Adds or subtracts counts, and so shifts the rate | Not sure; the dark reading may share it but is saved only | Cannot change later
+beam_baseline | Causes false or missed counts | Dark reading (same beam, saved only) | Cannot change later
+analyzer_gain | Scales the computed rate | Analyzer gain check (same analyzer), only if outside 0.95 to 1.05 | Cannot change later
+analyzer_offset | Shifts the computed rate and could cancel an effect | Nothing clearly; a gain check may not see an offset | Cannot change later
+recorder_slope | Distorts the cumulative record, and the rate if it is read from the record (not sure) | Recorder slope, cal pulse (saved only) | Cannot change later
+
+I've skipped a try at s1. The balance only affects the result through the rat's weight, so the try is better spent on a second s5 item that has no reading.
+
+TRY | chamber_temp_c
+TRY | applied_force_n
+TRY | dispense_reliability
+TRY | count_offset
+TRY | analyzer_offset
+TRY | animal_mass_g
+TRY | switch_offset_n

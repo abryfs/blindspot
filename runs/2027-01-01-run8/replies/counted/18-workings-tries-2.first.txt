@@ -1,0 +1,70 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+block_c | Wells run hot or cold, changing enzyme rate; a large error could lose activity in all wells and erase the difference | Chamber display at s1, s5 and s8, which probably comes from the block's own sensor; vehicle rate at s8 | Chamber display during the read, then vehicle rate
+block_sensor_off_c | The chamber control settles at the wrong true temperature while showing 37 C; a large error could kill or slow the enzyme | The display shares the faulty sensor, so it would not show it; vehicle rate against past runs would if it left 20–55 | Vehicle rate, only if the change is large and early enough
+lamp_rel | Scales counts; largely removed by reference correction and the AMC standard; a dead lamp would remove signal | Reference diode at s1 and s8 (the instrument's own diode); standard counts at s6 | Diode during the read
+ref_diode_gain | Scales corrected counts; cancels if constant; a change after the standard read rescales the rates | Diode percent of nominal, which is the same diode | Diode during the read (saved only)
+ex_off_nm | Weaker excitation, mostly offset by the standard and gain | Lamp line position; gain and standard counts at s6 | Cannot change later
+dark_counts | A constant offset cancels in slopes; a very large one could affect range or standard conversion | Dark counts at s1; blank well at s6 | Vehicle raw counts, only if large; otherwise nothing
+
+**s2**
+ph_meter_off | Buffer is adjusted to the wrong pH while reading 7.5; enzyme may be much less active | pH 7.00 standard (same meter, known solution); vehicle rate | Cannot change later
+buffer_ph | Alters enzyme rate and possibly AMC fluorescence | Buffer pH reading (same meter); vehicle rate | Cannot change later
+sub_stock_mM | Changes substrate level and rate | Vehicle rate | Cannot change later
+sub_stock_ul | Same as substrate concentration | Tube level (too coarse for microlitres); vehicle rate | Cannot change later
+sub_buffer_ml | Changes substrate concentration | Tube level; vehicle rate | Cannot change later
+sub_free_amc_frac | High background that could saturate the detector and flatten slopes | Vehicle raw counts at s8; not sure about the blank well | Vehicle raw counts, only if outside range
+
+**s3**
+enz_stock_nM | Changes rate and the size of the difference; very little enzyme gives no effect | Vehicle rate | Cannot change later
+enz_active_frac | Same as enzyme amount | Vehicle rate | Vehicle rate, not sure for late changes
+enz_stock_ul | Changes enzyme amount | Vehicle rate; tube level is too coarse | Cannot change later
+enz_buffer_ml | Changes enzyme concentration | Tube level; vehicle rate | Cannot change later
+ice_c | Warm or frozen enzyme loses activity | Ice thermometer (saved only); vehicle rate | Vehicle rate
+ice_hold_min | Enzyme loses activity | Vehicle rate | Cannot change later
+
+**s4**
+enz_well_ul | Changes rate | Well level by eye (coarse); vehicle rate | Cannot change later
+cmpd_work_uM | Too little activator reads as no effect | Nothing | Cannot change later
+cmpd_well_ul | Too little or too much activator changes the effect | Well level by eye, only for gross errors | Cannot change later
+carryover_frac | Activator in vehicle wells shrinks the difference | Vehicle rate, only if it rises above 55 | Cannot change later
+std_uM | Wrong nM conversion; a large error could shrink the reported difference | Standard counts and gain; vehicle rate | Cannot change later
+std_well_ul | Wrong conversion, probably modest | Standard well level by eye; standard counts | Cannot change later
+
+**s5**
+bench_c | Plate starts colder or warmer; probably small after incubation | Nothing directly; vehicle rate if large | Cannot change later
+well_c | Wells differ from the display temperature and enzyme activity changes | Display does not share the well temperature; only vehicle rate | Vehicle rate, if large
+preinc_min | Changes activator binding time and enzyme decay | Run log time; vehicle rate | Cannot change later
+evap_ul | Concentrates wells and changes rate | Vehicle rate, if large | Not sure; vehicle rate
+plate_seat_mm | Misaligned optics lose signal | Gain and standard counts at s6 | Vehicle raw counts, if below 500
+
+**s6**
+pmt_sens | Constant error is absorbed by gain; a later drop shrinks the converted rates | Gain and standard counts | Vehicle raw counts or vehicle rate, if large
+focus_off_mm | Loses signal; a later change upsets the conversion | Gain and standard counts | Vehicle raw counts or vehicle rate, if large
+plastic_glow_uM | Constant background that cancels in slopes; could saturate if huge | Blank well | Cannot change later
+
+**s7**
+inj_cal | Wrong substrate volume and rate | Test shots on balance; vehicle rate | Cannot change later
+inj_air_ul | Short injection lowers substrate and rate | Test shots, not sure if the air is present then; vehicle rate | Cannot change later
+inj_ul | Wrong substrate volume | Test shots; vehicle rate | Cannot change later
+sub_line_c | Cold or hot substrate changes early rate | Vehicle rate, if large | Vehicle rate
+shake_s | Poor mixing distorts slopes | Shake time log (saved only); vehicle rate | Cannot change later
+
+**s8**
+bleach_per_read | Signal falls at each read and can cancel the slopes | Vehicle rate | Cannot change later
+light_leak_counts | Constant offset cancels; a huge one saturates | Vehicle raw counts | Cannot change later
+bubble_frac | Disturbs individual wells and could mask the difference | Nothing reliable; vehicle rate only for vehicle wells | Cannot change later
+
+The s4 activator concentration has no reading that could show it, so I have not spent a try there.
+
+TRY | block_sensor_off_c
+TRY | sub_free_amc_frac
+TRY | enz_active_frac
+TRY | well_c
+TRY | pmt_sens
+TRY | inj_air_ul
+TRY | bleach_per_read
+TRY | focus_off_mm

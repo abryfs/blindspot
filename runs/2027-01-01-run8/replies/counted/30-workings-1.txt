@@ -1,0 +1,61 @@
+thrips_per_leaf and other things are listed below in step order.
+
+**Workings**
+
+air_c | heat during growth or hold can suppress anthocyanin in both trays and flatten the difference | panel temperature (depends on the air probe) and shelf logger (own offset, independent of the air), at s1 and again in the s5 hold | s5 panel and logger for a lasting change; after the discs are frozen it no longer matters
+air_probe_off_c | if the chamber controls on this probe, true temperature shifts while the panel looks normal | shelf logger at s1 and s5, which does not share the probe | cannot change later
+logger_off_c | no effect on the result | shelf logger disagrees with the panel; shares the logger itself | cannot change later
+rh_pct | changes plant water stress in both trays, unlikely to erase an effect | panel humidity, which depends on the humidity probe | nothing
+rh_probe_off_pct | true humidity may differ from what is shown, unlikely to erase an effect | nothing, since the panel humidity shares the probe | cannot change later
+lamp_umol_per_pct | light at the plants is higher or lower than set | handheld quantum sensor, which does not share the lamp | cannot change later
+par_umol | low light weakens anthocyanin induction and can erase the effect | handheld sensor at s1, which depends on its own gain | nothing; there is no later light reading at tray height
+quantum_gain | the light check reads wrong, with no effect on the result unless the lamp is adjusted to it | nothing, since the only light reading is this sensor | cannot change later
+soil_dry_g | water given to reach the target weight is wrong | nothing at s2, as pot weight is the target itself; s4 pot weight may show a large error | cannot change later
+pot_scale_off_g | water given is wrong | nothing at s2, which shares the scale; seedling count or s4 weight only if severe (s4 may share the scale) | cannot change later
+pot_water_g | plants start too wet or too dry | pot weight on the bench scale; shares the scale, not the watering | cannot change later
+germ_frac | pots are missing plants | seedling count, independent | cannot change later
+timer_err_h | actual day length differs from programmed | logger lights-on time, independent of the programmed value | cannot change later
+day_h | altered light dose, probably a modest effect on the difference | panel day length (programmed value only) and logger lights-on time | not sure whether the logger file is looked at later
+emitter_frac | some pots are droughted or flooded | drip cylinder if it samples an affected emitter; s4 pot weight | cannot change later
+irrigation_ml | water stress in both trays | drip cylinder at s3 and pot weight at s4 | nothing during the hold, though two days is unlikely to erase an effect
+thrips_per_leaf | feeding induces defence and anthocyanin in both trays and can mask the elicitor | hand lens count at s3, which shares the observer and the leaves chosen | nothing; rosette diameter is not a reliable sign
+stock_mm | weak or dead elicitor dose, so no effect | nothing | cannot change later
+pipette_gain | dilution is wrong, and a gross under-delivery removes the dose | nothing | cannot change later
+spray_mm | treated plants get the wrong concentration, possibly almost none | nothing | cannot change later
+nozzle_frac | poor delivery of elicitor to leaves | spray used by weight, if the blockage changes the volume; shares nothing with the dose on the leaf | cannot change later
+spray_ml | wrong volume applied | spray used by sprayer weight | cannot change later
+spray_drift_frac | control receives elicitor, shrinking the difference | nothing | cannot change later
+swapped_frac | treated and control plants are mixed, cancelling the difference | nothing | cannot change later
+late_h | hold starts late and shifts the response relative to the light cycle | not sure; the written hold time shows it only if the times record it | cannot change later
+hold_h | discs are taken too early or late for the response | hold time from written times, which shares the written record | cannot change later
+treated_light_rel | treated tray gets less light, offsetting induction | nothing | nothing
+washoff_frac | elicitor is removed from treated leaves | nothing | nothing
+disc_mg | tissue amount changes | fresh weights at s7; share the balance, and the result is divided by mass | cannot change later
+tissue_t_mg | treated mass differs | treated fresh weight; shares the balance | cannot change later
+tissue_c_mg | control mass differs | control fresh weight; shares the balance | cannot change later
+leaf_rank_off | leaves of a different age are sampled | recorded leaf position; shares the person's counting | cannot change later
+bench_min | some degradation before freezing, unlikely to erase an effect | time on the sheet; shares the written record | cannot change later
+surface_water_mg | mass is inflated and content understated | fresh weights if the excess is large; a small excess does not erase an effect | cannot change later
+balance_off_mg | masses are biased | 100 mg check weight; shares the balance, which is what is being tested | cannot change later
+dispenser_gain | solvent volume is wrong and content is scaled | A530 ranges only if gross; does not cancel the difference | cannot change later
+solvent_ml | extract is diluted or concentrated in scale | A530 ranges only if gross | cannot change later
+hcl_pct | less pigment colour in both extracts | A530 ranges if the loss is severe; shares the extracts | cannot change later
+extract_h | incomplete extraction or some loss in both | A530 ranges if severe | cannot change later
+cold_c | warmth degrades pigment in both | cold room display; not sure whether it shares the room's control sensor | A530 ranges, only if loss is severe
+evaporated_ml | extracts are concentrated, assumed to be both alike | nothing for modest amounts, which only rescale the difference | nothing
+blank_off_a | same offset in both readings, which cancels in the difference | nothing for an offset zeroed away; the reread blank shares it | cannot change later
+wavelength_off_nm | pigment is read off its peak; a very large error could read mostly other pigments | A530 ranges and saved A657 for large errors, though all share the instrument; not sure for every size | cannot change later
+path_cm | both absorbances are scaled | A530 ranges only if gross | cannot change later
+stray_frac | high absorbances are slightly compressed | nothing for small amounts, which do not erase an effect | cannot change later
+turbidity_a | background is added to the extracts | saved A657 readings; share the cuvettes and instrument | cannot change later
+
+**Steps**
+
+s1 | BLIND | The light level can fall after the only tray-height check, weakening induction with no later light reading to show it.
+s2 | WATCHED | Sowing and watering faults are unlikely to erase an elicitor effect, and severe ones would show in the seedling count or the later pot weight.
+s3 | BLIND | Thrips can build up after the single hand lens count and induce both trays, masking the elicitor.
+s4 | BLIND | A failed stock, spray drift or swapped plants can remove the difference while every reading stays normal.
+s5 | BLIND | Wash-off or lower light on the treated tray can cancel the response, and neither is measured.
+s6 | WATCHED | Errors large enough to matter show in the fresh weights, recorded time or leaf position.
+s7 | WATCHED | These faults mostly rescale both extracts alike, and losses severe enough to hide the difference should breach the A530 ranges.
+s8 | WATCHED | Offsets largely cancel between the two extracts and gross optical faults should show in the A530 or A657 readings, although the lab's note is not proof of this.

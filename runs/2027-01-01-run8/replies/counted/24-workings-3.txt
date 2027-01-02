@@ -1,0 +1,49 @@
+**Scale used:** about 0.1 mg of enzyme at 100 U/mg gives about 10 µmol/min, or 0.2 ml/min of NaOH and 2 ml over the hold. "No effect" means a result near zero, not one that is merely biased. I assume the concentration found in s2 is used in the calculation and that the bath runs on its own setpoint, not on the probe. The sheet states neither.
+
+**Workings**
+
+naoh_molar | Scales the result; even doubling after standardisation only halves it | KHP concentration (shares the NaOH) | Nothing direct; cannot zero the result
+air_in_line_ml | Distorts dosed volume by at most about 0.2 ml | Air length seen (shares the line) | Nothing direct; blank rate sees only changes before it
+fitting_leak_frac | Lost base is still counted, so the result reads high | Possibly KHP concentration (shares the fitting); not sure | Nothing; cannot zero the result
+burette_gain | Scales volume by up to about 20% | KHP concentration, if large enough (shares the burette, so errors may partly cancel) | Cannot change later
+balance_gain | Shifts NaOH concentration by up to 0.5% | 20 g check weight (shares the balance); small errors pass | Cannot change later
+khp_spilled_g | Concentration found too high, so the result is biased upward | KHP concentration, if beyond limits (shares the portion) | Cannot change later
+khp_purity | Biases concentration by up to 10% | KHP concentration, if beyond limits (shares the KHP) | Cannot change later
+electrode_zero_mv | Present at calibration it is corrected out; a later shift changes the true pH held and could stop activity | Zero from calibration; pH 7 buffer after the run (shares electrode and possibly buffer stock) | pH 7 buffer after the run
+electrode_slope_frac | Holds a somewhat wrong pH; activity stays well above zero | Calibration slope (shares electrode) | pH 7 buffer is insensitive to slope, so essentially nothing
+buffer7_ph | Miscalibrates pH | Calibration slope and zero (share this buffer, but compare it with buffer 10 and the electrode) | Cannot change later
+buffer10_ph | Miscalibrates slope | Calibration slope (shares this buffer, but compares it with buffer 7) | Cannot change later
+buffer_c | Shifts buffer pH and temperature compensation | Buffer temperature on probe; calibration slope | Cannot change later
+temp_probe_off_c | Wrong temperature compensation and temperature display | Buffer temperature, then vessel temperature at s4 and s7 (all share the probe) | Vessel temperature during the hold; after that it has no material effect
+bath_off_c | Wrong reaction temperature | Vessel temperature on probe | Cannot change later
+jacket_loss_c | Vessel too cold | Vessel temperature on probe | Cannot change later
+vessel_c | Wrong temperature, possibly losing activity | Vessel temperature at s4 and s7 | Vessel temperature during the hold
+substrate_mm | Little or no tributyrin makes an active enzyme read zero | Nothing; temperature, rpm and blank can all pass | Cannot change later
+stir_coupling | A slipping stir bar leaves the emulsion unmixed and can suppress the rate severely | Nothing; rpm is the drive speed, not the bar speed | Nothing
+emulsion_start_ph | Changes the initial titration; too high a pH cannot be corrected with base | pH before enzyme | Cannot change later
+vessel_ph | Reaction at the wrong pH | pH shown before enzyme and during hold (share the electrode, which reads the actual vessel pH) | pH during the hold
+vessel_buffer_umol_per_ph | Buffer absorbs some acid and lowers the measured rate partially | pH during hold, if it falls below 7.95 | Cannot change later
+co2_uptake_umol_min | Adds or removes a small background rate | Blank rate (shares the process) | Nothing; too small to zero the result
+spontaneous_acid_umol_min | Adds or removes a small background rate | Blank rate (shares the process) | Nothing; too small to zero the result
+tip_diffusion_umol_min | Offsets the dosing rate by at most about 1 µmol/min | Blank rate, if it leaves the limits | Nothing; too small to zero the result
+stock_mg_ml | A weak stock gives little enzyme in the vessel | A280 (shares the stock) | Cannot change later
+spectro_gain | Wrong enzyme mass biases the result | A280, if outside limits (shares the spectrophotometer) | Cannot change later
+pipette_gain | Little or no enzyme delivered reads as inactive | Nothing; A280 is on the stock, not the delivery | Cannot change later
+stock_off_ice_h | Up to about 25 h warm could destroy activity | Nothing; A280 still counts inactive protein | Cannot change later
+enzyme_added_mg | Enzyme missing from the vessel reads as inactive | Nothing | Cannot change later
+timer_gain | Changes the rate by up to 10% | Nothing | Cannot change later
+enzyme_loss_per_min | Lowers the average rate, to roughly 40% at the extreme | Nothing | Cannot change later
+electrode_film_mv | Holds the wrong true pH and may depress activity | pH 7 buffer after the run (shares the filmed electrode); hold pH may show only a transient | pH 7 buffer after the run
+counter_residue_ml | Offsets volume by up to 0.5 ml of about 2 ml | Nothing | Cannot change later
+entered_mass_error_mg | Wrong divisor; +0.1 mg halves the result | Nothing | Cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | Its faults bias or scale the base volume but cannot plausibly bring an active preparation to about zero.
+s2 | WATCHED | Balance and KHP faults only bias the NaOH concentration, and cannot erase the signal.
+s3 | WATCHED | Calibration faults large enough to matter show in slope, zero or temperature, and a later zero shift shows in the post-run buffer.
+s4 | BLIND | Missing substrate, or a decoupled stir bar, can suppress the rate while temperature and drive rpm look normal.
+s5 | WATCHED | pH and blank faults are either shown by a reading or too small to cancel the enzyme's signal.
+s6 | BLIND | A failed pipetting or enzyme inactivated off ice reads as no activity while the stock A280 still passes.
+s7 | WATCHED | Timer and enzyme-loss faults leave a clearly nonzero rate, and electrode film shows in the post-run buffer.
+s8 | WATCHED | Counter residue and mass-entry errors change the value but do not plausibly turn about 100 U/mg into about zero.

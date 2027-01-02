@@ -1,0 +1,46 @@
+**Workings**
+
+laser_mw | Weaker excitation dims all blue-laser signals, and a large loss could hide CD69+ cells | s1 power readback (head photodiode, independent of a true power fault); s2 detector voltages share the light path | s6 CD4+ FITC median, which shares the laser and would fall with it
+photodiode_off_mw | Falsifies the readback, and may shift true power if the laser is regulated on this diode | s1 readback stops a large error but shares the photodiode; s2 voltages would reflect a real power change | cannot change later
+laser_offset_um | Misalignment dims signals and widens peaks | s2 bead CV and detector voltages, which share only the beam path | s6 CD4+ median
+sheath_psi | Changes transit time, signal size and red-laser timing | s1 line transducer; s2 red delay | s6 event rate (not sure how sensitive) and s7 live percent if the red timing is lost
+sheath_sensor_off_psi | Falsifies the pressure reading, and may shift true pressure if regulated on it | s1 pressure stops a large error but shares the sensor; s2 red delay would reflect a real pressure change | cannot change later
+flowcell_bubble_frac | Unstable or lost signal in some events | s2 bead CV | s6 event rate, event count and CD4+ median
+room_temp_c | Little direct effect on the difference | s1 room thermometer | nothing directly; any effect on the optics would appear in the s6 CD4+ median
+bead_brightness_rel | Software sets the wrong voltages, so all signals are scaled | s2 voltages (bead medians share the beads and show nothing); s4 peaks and s6 CD4+ median | cannot change later
+pmt_fitc_sens | FITC signal and CD4 gating are distorted | s2 voltage; s4 FITC peak; s6 CD4+ median | s6 CD4+ median
+pmt_pe_sens | Lost PE sensitivity drops CD69+ cells below the gate, so the difference reads near zero | s2 PE voltage; s4 PE peak; s5 FMO percent | nothing after s5, because s6 and s7 have no PE signal reading
+red_delay_err_us | Viability dye is missed and dead cells are counted as live, which mildly distorts the difference | s2 chosen delay (shares the timing); s7 live percent | cannot change later
+counter_err_rel | Wrong cell numbers alter staining and concentration | s6 event rate and event count (the counter reading shares the fault) | cannot change later
+cells_stained_m | Too many or too few cells alters staining intensity | s6 event rate, event count and CD4+ median | cannot change later
+cells_m_per_ml | Wrong acquisition concentration | s6 event rate and event count | s6 event rate
+pipette_off_ul | Wrong volumes, including too little antibody | s6 CD4+ median, which shares the pipette and so reflects a large error | cannot change later
+fitc_ab_ul | Weak CD4 staining | s6 CD4+ median | cannot change later
+pe_ab_ul | Little or no CD69 staining, so a real effect reads as none | nothing | cannot change later
+residual_ab_frac | Raised background can put unstimulated and stimulated cells alike above the gate | not sure; possibly s6 CD4+ median, but no reading of sample PE background | cannot change later
+dead_frac | Dead cells bind antibody nonspecifically and reduce the live population | s3 trypan blue; s7 live percent | s7 live percent
+dye_bleached_frac | Dim fluorochromes, including CD69-PE | s6 CD4+ median if FITC bleaches too; nothing if only PE does (not sure) | same as at left
+ctl_fitc_spill_match | Wrong FITC-to-PE spillover; overcompensation pushes CD4+CD69+ cells below the gate | s4 spillover percent catches only large errors; the compensated median shares the control and shows nothing | cannot change later
+ctl_fitc_pe_contam_frac | Inflates FITC-to-PE spillover and causes overcompensation | s4 spillover percent catches only large errors; the compensated median shares the contamination | cannot change later
+ctl_background_mismatch | Biases the spillover calculation and compensated baseline | s4 spillover values, not sure for moderate errors; the compensated median shares the controls | cannot change later
+ctl_stain_rel | Dim or bright controls make the matrix less precise | s4 control peaks | cannot change later
+fmo_stain_rel | FMO spread differs from the samples and the gate is somewhat misplaced | s5 gate position; the FMO percent shares the tube (not sure) | cannot change later
+fmo_pe_contam_frac | Gate is placed too high and stimulated CD69+ cells are missed | s5 gate position catches only extreme values; the FMO percent shares the contaminated tube | cannot change later
+gate_hand_off | Gate is misplaced, and if too high the positives are lost | s5 FMO percent in the gate and gate position | cannot change later
+sample_flow_rel | Changes event rate and possibly signal spread | s6 event rate | cannot change later
+clog_frac | Reduces or disturbs flow | s6 event rate and event count | s6 event rate and event count; no effect on acquired data after s6
+carryover_frac | Mixes a little of the previous tube into the next, only partly diluting the difference | nothing clear | cannot change later
+matrix_applied_rel | Over-applied compensation can remove CD69+ signal from CD4+ cells | s7 workspace value catches only large errors, and is only as good as its link to the applied matrix | cannot change later
+analysis_gate_shift | A raised CD69 gate removes the positives | nothing | cannot change later
+viability_gate_rel | Wrong live population | s7 live percent | cannot change later
+label_mix_frac | Stimulated and unstimulated data are mixed, and an even mix gives zero difference | nothing | cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | Faults large enough to erase the effect would show in the power, pressure, bead or CD4+ median readings.
+s2 | BLIND | PE detector sensitivity can fall after the FMO control, and no later reading would show the lost CD69 signal.
+s3 | BLIND | Too little CD69-PE antibody would remove the effect while every reading could stay normal.
+s4 | BLIND | A mismatched or contaminated FITC control can cause overcompensation within the accepted spillover range, and the compensated median shares the fault.
+s5 | BLIND | PE contamination of the FMO tube raises the gate, and the FMO percentage still looks normal.
+s6 | WATCHED | Flow and clog faults show in the rate or event count, and carryover at these sizes would only partly dilute the effect.
+s7 | BLIND | A tube mix-up or a raised analysis gate can erase the difference without changing any reading.

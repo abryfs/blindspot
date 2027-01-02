@@ -1,0 +1,50 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+led_output_err | LED delivers a different power from nominal, which scales the antibody signal. A large drop shrinks the effect. | LED power at s1 and at end of scan (photodiode, shares the light source and the photodiode calibration); positive control peak at s5 (shares LED, filters, camera) | not applicable
+led_power_mw | Excitation is wrong, so signal is scaled down or saturates | LED power at s1 (stops the run) and at s6 end (saved), both from the same photodiode; positive control peak at s5 | End-of-scan LED reading, unless the change reverts before then
+photodiode_err | Power reading is biased. If the LED is set by it, the real power shifts. Otherwise only the reading is wrong. | Positive control peak (independent of the photodiode); the LED readings share the faulty sensor | not applicable
+filter_shift_nm | Far-red excitation or emission is cut, or bleed-through and background rise, so the effect is diluted or lost | Positive control peak if signal falls far enough; blank background at s7 (saved). The LED photodiode may not see it. | not applicable
+label_swap_frac | Treated and control are mixed; about half swapped gives no effect | Nothing: barcodes are read from the swapped labels and still match the list | not applicable
+slide_tilt_um | Defocus across the slide, so signal is blurred | Focus map residual and DAPI sharpness (share the DAPI focus path); a smooth tilt may be fitted and corrected | not applicable
+coverslip_dev_um | Spherical aberration and focus offset, so signal is lower | DAPI sharpness (DAPI channel only); positive control does not share these slides | not applicable
+coverslip_dirt_frac | Local blocking or scatter, so signal is lost or background added | DAPI sharpness, nuclei count, possibly blank background; not sure | not applicable
+bubble_frac | Patches of tissue are lost or distorted | DAPI sharpness, outlined area, nuclei count; not sure for small fractions | not applicable
+stain_left_frac | Residue left on the slides adds or masks signal; not sure of direction | Blank background (only if residue is also on blank glass); otherwise nothing | not applicable
+preview_lamp_rel | Preview is too dim or bright, so the tissue outline is wrong | Outlined area; barcode read (same lamp and camera) | not applicable
+preview_off_mm | Outline is displaced from the tissue, so blank glass is scanned and tissue is missed | Nothing from the area, which is unchanged by a shift; nuclei count (saved) if the loss is large | not applicable
+on_tissue_frac | Less of the outline lies on tissue, so glass dilutes the mean | Outlined area (same outline; may stay in range); nuclei count | not applicable
+tissue_area_mm2 | Wrong amount of tissue is outlined | Outlined area (the same outline); tiles written; nuclei count | not applicable
+autofocus_bias_um | All focus is offset, so signal is blurred | DAPI sharpness, if measured on images at the biased position; the residual would not show a constant bias | not applicable
+focus_err_um | Defocus, so signal is blurred and lowered | DAPI sharpness; residual only if the error is uneven | not applicable
+chroma_um | Stored far-red offset is wrong, so only the antibody channel is defocused | Nothing at s4 (DAPI only); positive control at s5, if it is imaged with the same offset | not applicable
+objective_dirt_frac | Signal is lost and blurred | DAPI sharpness; positive control peak | not applicable
+stage_z_drift_um | Defocus that grows after the map is built | DAPI sharpness and residual, only for drift before they are read | Nothing; not sure whether scan images are checked
+exposure_err | Actual exposure differs from set, which scales signal | Positive control peak (same camera and exposure) | not applicable
+exposure_ms | Wrong fixed exposure, so signal is weak or saturated | Positive control peak, which has a wide accepted range | not applicable
+camera_gain_rel | Counts and the effect are scaled | Positive control peak | not applicable
+camera_offset_cts | Constant added to all counts; cancels in background subtraction unless it clips | Dark frame (same camera) | Blank background (saved)
+room_leak_cts | Added background; mostly subtracted, though uneven leak could bias the result | Dark frame only if the leak reaches it; not sure | Blank background (saved)
+chip_temp_c | Dark current and noise change, with little effect on the mean | Dark frame; chip temperature at s6 | Nothing after the s6 temperature reading
+pos_ctrl_rel | Control slide is brighter or dimmer than believed. It does not change the sample result, but can mislead the exposure check. | Positive control peak | not applicable
+bleach_frac | Antibody signal fades, shrinking the effect, completely if the fraction is large | Nothing direct; LED power does not see bleaching, and the positive control is read earlier | not applicable
+tiles_dropped_frac | Tissue data are missing | Tiles written; stitching residual | not applicable
+stage_step_err_frac | Tiles are misplaced, with gaps or overlaps | Stitching residual (uses the tile overlaps) | not applicable
+vignette_frac | Uneven illumination, partly removed by flat-field; the effect is only slightly distorted | Stitching residual might not show it; not sure | not applicable
+channel_shift_px | DAPI masks miss the antibody signal, diluting the effect | Nothing; the stitching residual concerns tile overlaps | not applicable
+stitch_err_px | Local mask and signal errors | Stitching residual | not applicable
+bg_debris_cts | Background is overestimated and over-subtracted. An equal shift cancels in the difference; one confined to one group biases it. | Blank background on treated slides (saved; the same measurement) | not applicable
+seg_miss_frac | Nuclei are missed, which adds noise and loses data | Nuclei count (same segmentation) | not applicable
+group_mix_frac | Treated and control are mixed in analysis, so the effect can vanish | Nothing | not applicable
+mask_grow_px | Masks include surroundings, diluting the signal | Nothing; nuclei count does not change with mask size | not applicable
+
+s2 and s8 already have clear unseen routes (label_swap_frac and group_mix_frac), so I have spent their tries on less certain steps.
+
+TRY | filter_shift_nm
+TRY | preview_off_mm
+TRY | on_tissue_frac
+TRY | chroma_um
+TRY | stage_z_drift_um
+TRY | room_leak_cts
+TRY | bleach_frac
+TRY | channel_shift_px

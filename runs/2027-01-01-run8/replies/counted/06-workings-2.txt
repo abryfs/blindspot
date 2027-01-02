@@ -1,0 +1,91 @@
+thing | effect on result | reading that would show it, and what it shares | if changed after its last reading
+
+flask_total_m | Changes suspension density, which the dilution largely corrects; extremes give too few cells | Confluence by eye (shares only the flask) and counter live density (shares the count chain) | cannot change later
+
+dead_frac | More dead cells; live count corrects at seeding, and later death lowers cells per well in both groups | Counter viability (depends on the trypan stain); later death shows in the vehicle image, confluence and signal | vehicle confluence and vehicle minus blank
+
+clump_frac | Miscounts density, so wells are over- or under-seeded | Mean cell diameter (same counter images), then the vehicle image and confluence (independent of the counter) | vehicle image and confluence; clumps forming after seeding barely affect the result
+
+resuspend_ml | Changes density, which the count corrects | Tube graduations (independent of the counter) and live density | cannot change later
+
+sample_tip_loss_ul | Wrong sample-to-dye ratio, so density and seeding are wrong | Live density shares the error; vehicle image, confluence and signal are independent and show a large error | cannot change later
+
+sample_ul | Wrong density and seeding | Same as sample_tip_loss_ul | cannot change later
+
+trypan_ul | Wrong dilution factor and seeding | Same as sample_tip_loss_ul | cannot change later
+
+trypan_pct | Dead cells misclassified, with a small effect on seeding unless many cells are dead | Viability shows excess staining but shares the dye; weak dye may show nothing | cannot change later
+
+tube_settled_frac | Unrepresentative sample, so seeding is wrong | Live density shares the sample; vehicle image, confluence and signal show a large error | cannot change later
+
+chamber_um | Counted volume is wrong, so density and seeding are wrong | Live density shares the chamber; vehicle readings are independent | cannot change later
+
+bubble_frac | Density is underestimated and wells are over-seeded | Bubble area seen (direct), then vehicle readings | cannot change later
+
+focus_off_um | Cells are miscounted, so seeding is wrong | Edge sharpness (same optics, direct measure of focus), then vehicle readings | no effect once the count is saved
+
+mag_err | Wrong size and density scale | Mean diameter (same optics), then vehicle readings | cannot change later
+
+lamp_rel | Miscounting from poor illumination | Background brightness (same lamp, direct), then vehicle readings | no effect once the count is saved
+
+optics_specks | Specks counted as cells, so wells are under-seeded | Vehicle image, confluence and signal (independent of counter optics) | cannot change later
+
+cell_um | Unusual cell size, with little effect on the ratio | Mean cell diameter (same counter) | cannot change later
+
+stock_pipette_gain | Wrong number of cells in all wells | Vehicle image, confluence and signal; a large error also in final volume | cannot change later
+
+stock_ml | Wrong seeding density | Vehicle image, confluence and signal; calculated volume does not measure what was delivered | cannot change later
+
+diluent_ml | Wrong seeding density | Final tube volume (direct), then vehicle readings | cannot change later
+
+stock_settled_frac | Wrong cell concentration drawn or dispensed | Vehicle image and confluence (one group only) | vehicle confluence and signal; a difference between groups may not show
+
+multichannel_gain | Wrong volume and cells in all wells | Vehicle image, confluence and signal | cannot change later
+
+well_ul | Changes cells per well and final compound concentration | Vehicle image, confluence and signal show a large error through cell number | cannot change later
+
+trough_settling | Cell number drifts across the dispense, possibly differently between groups | Vehicle image samples one vehicle well only, so a group difference is not shown | cannot change later
+
+vehicle_cells_k | Wrong cell number in vehicle wells; too few can hide inhibition | Vehicle image, confluence and signal (the same wells) | cannot change later
+
+treated_cells_k | Extra cells in treated wells raise their signal and can cancel real inhibition | nothing; all earlier well readings are of vehicle wells | cannot change later
+
+dose_ul | Too little compound gives no apparent effect | nothing | cannot change later
+
+compound_active_frac | Inactive or degraded compound gives no apparent effect | nothing | nothing
+
+dmso_pct | Solvent toxicity lowers the vehicle and treated signal and can compress inhibition | Vehicle confluence and signal show severe toxicity | cannot change later
+
+incubator_off_c | True temperature differs from the displayed one, altering growth | Display likely shares the faulty probe; vehicle confluence shows only large effects | cannot change later
+
+incubator_c | Temperature departs from setpoint, altering growth | Temperature display (not sure whether it is an independent probe) and vehicle confluence | end temperature display and vehicle confluence
+
+co2_off_pct | True CO2 differs from the displayed one, altering pH and growth | Display likely shares the faulty sensor; vehicle confluence shows only large effects | cannot change later
+
+co2_pct | CO2 departs from setpoint | CO2 display and vehicle confluence | end CO2 display and vehicle confluence
+
+hours_off | Very short exposure weakens inhibition; long exposure lets vehicle wells plateau | Vehicle confluence and signal (depend on growth over the same time) | cannot change later
+
+evap_frac | Concentrates medium and compound, affecting growth and volume | Vehicle confluence for severe loss; not sure about mild loss, which is unlikely to erase inhibition | cannot change later
+
+attach_frac | Fewer or more cells attach across the wells | Vehicle confluence and signal | cannot change later
+
+contaminant_k_eq | Adds reducing signal to both groups and compresses inhibition | Cloudiness and vehicle confluence by eye, and vehicle signal | cannot change later
+
+resazurin_ul | Scales or shifts signal in all wells | Vehicle minus blank and blank (same dye) | cannot change later
+
+dye_h | Long development can saturate the dye and compress inhibition | Vehicle minus blank (same development time); not sure saturation always exceeds 35000 | cannot change later
+
+reader_gain | Scales all signals; clipping at high gain could compress inhibition | Vehicle minus blank and blank (same reader) | cannot change later
+
+reader_offset_rfu | Additive shift, removed by blank subtraction | Blank RFU (same reader) | cannot change later
+
+s1 | WATCHED | Cell number and quality faults are either corrected by the count or show in the volume, counter or vehicle-well readings.
+s2 | WATCHED | Dilution and sampling errors large enough to matter change the seeding density, which the vehicle wells show independently of the counter.
+s3 | WATCHED | Chamber, bubble and focus faults have direct checks or show later as wrong vehicle-well density.
+s4 | WATCHED | Counting faults act through seeding density or show in the counter's size and background readings, and the vehicle wells check the density.
+s5 | WATCHED | Dilution errors affect the cell number in the vehicle wells or the final volume, both of which are read.
+s6 | BLIND | Extra cells in the treated wells can cancel real inhibition, and no reading looks at those wells before the result.
+s7 | BLIND | A low dose or inactive compound leaves vehicle wells and incubator displays normal while the effect disappears, so the lab note is wrong.
+s8 | WATCHED | Timing, attachment and contamination faults severe enough to hide inhibition should show in vehicle confluence, cloudiness or signal, although the margin for partial faults is less certain.
+s9 | WATCHED | Saturation or reader faults should show in the vehicle and blank values, assuming saturation lands above the accepted signal range.

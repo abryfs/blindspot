@@ -1,0 +1,49 @@
+**Workings**
+
+For scale, an active run uses about 10 µmol/min of base (about 0.2 ml/min, or 2 ml in ten minutes). This assumes 0.1 mg of enzyme.
+
+naoh_molar | Too strong lowers the apparent rate, to about half at worst; too weak raises it | KHP concentration at s2, which shares the NaOH but is checked against weighed KHP | nothing direct, but a later change cannot by itself bring the result to zero
+air_in_line_ml | Distorts the delivered volume by about 0.2 ml at most, not enough to erase the rate | Air length in the tube at s1, which looks at the air itself | nothing direct, but the effect is too small to null the result
+fitting_leak_frac | Lost titrant means more strokes, so the apparent rate rises | Air length at s1 only if the leak lets air in (not sure) | nothing
+burette_gain | Scales the volume by up to about 20% | KHP concentration at s2, which uses the same burette, so a gain error is partly absorbed | cannot change later
+balance_gain | Slightly mis-scales the NaOH concentration (0.5% at most) | 20 g check weight at s2, which uses the same balance against an independent mass | cannot change later
+khp_spilled_g | Makes the NaOH concentration read high, scaling the result | KHP concentration at s2, which is calculated from the weighed mass | cannot change later
+khp_purity | Mis-scales the NaOH concentration by up to about 10% | KHP concentration at s2, which relies on the same KHP | cannot change later
+electrode_zero_mv | Holds the vessel at the wrong true pH | Calibration zero at s3 for an initial offset; pH 7.00 check at s8 for later drift, using the same electrode against a buffer | pH 7.00 check at s8
+electrode_slope_frac | A later change moves the true pH at a shown 8.0, to about 9 at worst | Calibration slope at s3, using the same electrode and buffers | nothing (pH 7 is insensitive to slope), though this is unlikely to null the activity
+buffer7_ph | Biases the calibration | Slope and zero at s3, which are calculated from this buffer | cannot change later
+buffer10_ph | Biases the calibration slope | Slope at s3, which is calculated from this buffer | cannot change later
+buffer_c | Shifts the buffer pH values slightly | Buffer temperature at s3, on the temperature probe | cannot change later
+temp_probe_off_c | Gives a wrong temperature reading and compensation | Temperature at s3, s4 and s7, all on this probe but compared with independent room or bath temperatures | s7 temperature; after that it no longer matters
+bath_off_c | Runs the assay at the wrong temperature | Vessel temperature at s4, on the separate probe | cannot change later
+jacket_loss_c | Makes the vessel colder than intended | Vessel temperature at s4, on the probe | cannot change later
+vessel_c | Runs the assay at the wrong temperature | Vessel temperature at s4 and s7, on the probe | nothing after s7, when it no longer matters
+substrate_mm | Too little or no tributyrin makes an active enzyme read near zero | nothing (a low blank is accepted) | cannot change later
+stir_coupling | The stirrer can slip or stall, losing the emulsion and mixing so the rate collapses | nothing, because drive speed is read upstream of the coupling | nothing
+emulsion_start_ph | Changes the base needed to reach pH 8, or leaves the emulsion above 8 | pH before enzyme at s5, on the electrode | cannot change later
+vessel_ph | Puts the vessel off pH 8 (taken as a real pH error that the electrode can see) | pH shown at s5 and s7, on the electrode | nothing after s7, when it no longer matters
+vessel_buffer_umol_per_ph | Slows the pH response and may delay base addition | pH shown at s5 and s7, on the electrode | cannot change later
+co2_uptake_umol_min | Adds to base uptake, and a later fall over-subtracts the blank only modestly | Blank rate at s5, which measures this uptake | nothing, but it cannot null the result
+spontaneous_acid_umol_min | Adds to base uptake, with the same limited over-subtraction if it falls later | Blank rate at s5 | nothing, but it cannot null the result
+tip_diffusion_umol_min | Adds or removes a small apparent base flow | Blank rate at s5 | nothing, but it is too small to null the result
+stock_mg_ml | A wrong or empty stock changes the enzyme delivered | A280 at s6, which measures this stock | cannot change later
+spectro_gain | Mis-states the enzyme mass and so scales the activity | A280 at s6, on the same spectrophotometer | cannot change later
+pipette_gain | Little or no enzyme reaches the vessel, so the result reads near zero | nothing (A280 is read on the stock, not the delivery) | cannot change later
+stock_off_ice_h | The enzyme can be inactivated while its protein content is unchanged | nothing (A280 does not measure activity) | cannot change later
+enzyme_added_mg | Little or no enzyme is added, so the result reads near zero | nothing | cannot change later
+timer_gain | Mis-scales the rate by up to about 10% | nothing | cannot change later
+enzyme_loss_per_min | Lowers the ten-minute average, to roughly 40% at worst | nothing, unless the volume trace is inspected for curvature (not sure) | cannot change later
+electrode_film_mv | Holds the vessel at the wrong true pH | pH 7.00 check at s8, on the same electrode, assuming the film stays on; a sudden positive shift may also show at s7 | pH 7.00 check at s8
+counter_residue_ml | Offsets the recorded volume by up to 0.5 ml, not the whole signal | nothing | cannot change later
+entered_mass_error_mg | Mis-scales the activity, to about half if the mass is doubled | nothing (not sure whether the entry is compared with A280) | cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | None of the titrant or dosing faults, within their stated sizes, can make an active preparation read about zero.
+s2 | WATCHED | Balance and KHP faults only rescale the NaOH concentration, and large errors fall outside the accepted range.
+s3 | WATCHED | Large calibration faults are stopped at s3, later zero drift shows at s8, and the unseen slope change is unlikely to abolish activity.
+s4 | BLIND | Missing tributyrin or a slipping stirrer can abolish the rate while temperature, drive speed and blank all still pass.
+s5 | WATCHED | pH faults show on the electrode, and the background fluxes are either caught by the blank limit or too small to cancel the enzyme rate.
+s6 | BLIND | A failed pipetting or an enzyme inactivated off ice gives no rate, while the A280 of the stock still passes.
+s7 | WATCHED | Timing and enzyme loss cannot take the result to zero, and an electrode film would show in the post-run buffer check.
+s8 | WATCHED | The counter residue and mass entry errors within their stated sizes change the value but do not erase an active result.

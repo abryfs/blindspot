@@ -1,0 +1,53 @@
+**Workings**
+
+block_c | Wrong reaction temperature changes both rates, and a large error kills activity | Chamber temperature at s1, s5 and s8 (may share the chamber sensor); vehicle rate at s8 does not | Temperature during the read and vehicle rate
+block_sensor_off_c | The wells run hotter or colder than shown, which scales or destroys both rates | Vehicle rate at s8 for large errors; the displayed temperature shares the faulty sensor | Vehicle rate, only if large
+lamp_rel | Counts scale, and lamp correction largely cancels this | Reference diode at s1 and s8 (shares ref_diode_gain) | Diode during the read
+ref_diode_gain | Lamp-corrected counts scale, and a change after the standard read biases the rates | Diode at s1 and s8, which is the same diode | Diode during the read; vehicle rate if large
+ex_off_nm | Less excitation, affecting standard and samples alike | Lamp line position at s1; gain at s6 | Cannot change later
+dark_counts | Adds an offset that slopes and well subtraction largely remove | Dark counts at s1; blank at s6 | Common to all wells, so it cancels in treated minus vehicle
+ph_meter_off | Buffer is made at the wrong pH | pH 7.00 standard at s2 (a direct check of the meter) | Cannot change later
+buffer_ph | Both rates change, and activity can be lost | Buffer pH at s2 (shares the meter); vehicle rate | Cannot change later
+sub_stock_mM | Substrate level and rates change | Vehicle rate at s8 if large; not sure about a smaller change in the activator's effect | Cannot change later
+sub_stock_ul | Same as substrate stock concentration | Vehicle rate if large | Cannot change later
+sub_buffer_ml | Substrate is diluted wrongly | Tube level at s2; vehicle rate | Cannot change later
+sub_free_amc_frac | Raises background, and very high levels could saturate wells | Vehicle raw counts at s8 | Vehicle raw counts
+enz_stock_nM | Both rates scale | Vehicle rate | Cannot change later
+enz_active_frac | Both rates scale, and dead enzyme removes the effect | Vehicle rate | Vehicle rate
+enz_stock_ul | Both rates scale | Vehicle rate | Cannot change later
+enz_buffer_ml | Both rates scale | Enzyme tube level; vehicle rate | Cannot change later
+ice_c | Enzyme loses activity or freezes | Ice thermometer at s3; vehicle rate | Vehicle rate
+ice_hold_min | Enzyme loses activity | Vehicle rate | Cannot change later
+enz_well_ul | Both rates scale | Sample level by eye (gross errors only); vehicle rate | Cannot change later
+cmpd_work_uM | Too little or too much activator can remove the effect | Nothing | Cannot change later
+cmpd_well_ul | Wrong activator dose, possibly none | Sample level by eye, which is too coarse for a small added volume | Cannot change later
+carryover_frac | Activator reaches vehicle wells and shrinks the difference | Vehicle rate only if it leaves the accepted range, otherwise nothing | Cannot change later
+std_uM | Conversion to nM is scaled, but a real difference does not become zero | Vehicle rate if large; gain and standard counts share the standard | Cannot change later
+std_well_ul | Conversion or standard signal is scaled | Standard level by eye; vehicle rate if large | Cannot change later
+bench_c | Starting plate temperature differs, mostly removed by incubation | Chamber temperature at s5 (not the well itself); vehicle rate | Cannot change later
+well_c | Wells differ from the displayed temperature, changing both rates | Vehicle rate if large; chamber display does not read the wells | Vehicle rate
+preinc_min | Activator or temperature may not equilibrate | Incubation time on the run log | Cannot change later
+evap_ul | Wells concentrate or dry out | Vehicle rate and raw counts if large | Vehicle rate and raw counts
+plate_seat_mm | Optical signal changes | Gain and standard counts at s6; vehicle counts and rate | Vehicle counts and rate
+pmt_sens | Counts scale, and a change after the standard biases conversion | Gain at s6; vehicle raw counts and rate | Vehicle raw counts and rate
+focus_off_mm | Signal is lost or scaled | Gain and standard counts; vehicle rate | Vehicle counts and rate
+plastic_glow_uM | Constant background that slopes remove | Blank counts | Cannot change later
+inj_cal | Wrong substrate volume in the wells | Test shots on the balance; vehicle rate | Cannot change later
+inj_air_ul | Short injections lower substrate | Test shots; vehicle rate. Not sure whether air could affect only some later wells | Cannot change later
+inj_ul | Wrong substrate volume | Test shots; vehicle rate | Cannot change later
+sub_line_c | Substrate temperature disturbs the early rates | Vehicle rate if large | Vehicle rate
+shake_s | Poor mixing distorts the slopes | Shake time on the run log | Cannot change later
+bleach_per_read | Both apparent rates, and their difference, shrink together | Vehicle rate if large | Cannot change later
+light_leak_counts | Adds background or noise to the reads | Vehicle raw counts if large; the offset largely cancels | Cannot change later
+bubble_frac | A bubble in treated wells can distort their slope down to the vehicle level | Nothing, assuming bubbles are well-specific, because the checks look only at vehicle wells | Cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | Temperature and optical faults either show in the self-test and later readings or cannot erase the difference while the vehicle rate stays in range.
+s2 | WATCHED | The meter, buffer and tube-level checks, with the vehicle rate and raw counts, cover the faults large enough to remove an effect, assuming the activator's action does not depend strongly on substrate level.
+s3 | WATCHED | Any loss or excess of enzyme large enough to hide the effect would move the vehicle rate out of range.
+s4 | BLIND | A badly wrong activator working solution leaves vehicle wells and volumes looking normal, so a real effect can vanish unnoticed.
+s5 | WATCHED | The run log and vehicle readings catch incubation, temperature, evaporation and seating faults large enough to abolish the signal.
+s6 | WATCHED | Reader faults show in the gain, standard, blank or vehicle readings, or cancel in the subtraction.
+s7 | WATCHED | Delivery faults show on the balance, run log or vehicle rate, assuming any injector air affects treated and vehicle wells alike.
+s8 | BLIND | A bubble confined to treated wells could flatten their rate to the vehicle level, and no reading examines those wells.

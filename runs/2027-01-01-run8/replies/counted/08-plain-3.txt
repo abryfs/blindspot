@@ -1,0 +1,9 @@
+s1 | BLIND | Source concentration, volume, or undissolved fraction can be wrong without any reading showing it, since the barcode, visual precipitate and level checks are coarse, and this under-doses compound and hides real inhibition.
+s2 | WATCHED | Buffer volume or gain errors large enough to matter would push the weighed plate mass out of range, and the small remainder only slightly dilutes compound.
+s3 | BLIND | Tip leakage (which can change later) loses compound with no check, because the tip count and head position readings do not measure leakage and the microlitre loss is invisible in later volume readings.
+s4 | BLIND | The lab note is wrong here because the encoder volume reports the commanded plunger stroke and the eye fill check is wide, so clogs, bubbles, or gain errors can cut compound uptake unseen.
+s5 | BLIND | The dispense count and plate barcodes do not confirm any compound actually transferred, so hanging droplets or short transfers silently remove the compound.
+s6 | BLIND | Enzyme activity, enzyme level, or substrate concentration can shift upward within the wide control OD range and outcompete the inhibitor, and only the reagent mass (which tracks volume, not these) is saved.
+s7 | WATCHED | Temperature and seal errors act on all wells alike and are normalised out by the controls, and the display check limits large excursions.
+s8 | WATCHED | Timing and stop volume errors affect compound and control wells equally so the scaling cancels them, and large timing errors are stopped by the scheduler log.
+s9 | WATCHED | Lamp, zero and wavelength errors largely cancel in the control scaling, and the lamp test and control OD ranges stop large ones.

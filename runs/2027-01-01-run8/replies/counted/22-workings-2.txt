@@ -1,0 +1,47 @@
+**Workings**
+
+thing | what being off would do to the result | which reading shows it, and what it shares with the thing | what would show it if it changed after its last reading
+fish_t | More fish means less food each, which can hide the extra growth. | The s1 eye count, accepted only at 12, shows it; it shares the eye and hand that stocked the tank. The s7 netted count also helps. | Cannot change (deaths are covered under dead_t).
+fish_c | Fewer control fish means more food each, which can hide the effect. | The s1 eye count of the control tank shows it; it shares the eye that stocked the tank. | Cannot change.
+start_t_mm | A size mismatch at stocking changes how fast the group grows. | The s2 start-length difference shows a mismatch over 0.8 mm; it shares the camera, ruler and measuring. | Cannot change.
+start_c_mm | Same as start_t_mm, for the control group. | The s2 start-length difference, as above. | Cannot change.
+start_cam_mm | Changes image size, which the ruler largely corrects. | The s2 pixels-per-mm reading shows a large shift; it uses the same image. | Cannot change.
+start_gap_mm | Mis-scales both starting groups alike, which nearly cancels between matched groups. | Nothing, because the ruler scale does not see the gap. | Cannot change.
+start_tilt_t_deg | Mainly foreshortens the scheduled fish, which would inflate the effect rather than erase it. | The s2 start difference shows a large tilt; it uses the same image. | Cannot change.
+start_click_t_mm | A long reading of the scheduled fish lowers their apparent growth. | The s2 start difference shows a bias over 0.8 mm; it is built from the same clicks, but the control clicks give a comparison. | Cannot change.
+water_c | Poor temperature in the shared water can suppress growth in both tanks. | The s3 display (shares the control probe), the s3 glass thermometer (independent) and the s6 display show it. | The s6 display covers the run.
+probe_off_c | The controller holds the water at the wrong temperature while its display looks right. | The s3 glass thermometer shows a large offset and shares nothing with the probe. | Cannot change.
+ph | Poor pH can suppress growth in both tanks and remove the difference. | The s3 display (shares the pH probe) and test strip (independent). | Nothing. Only severe harm would show, as deaths.
+ph_probe_off | The controller doses the water to the wrong pH. | The s3 test strip shows a large offset and shares nothing with the probe. | Cannot change.
+flow_lph | Low flow fouls the water and slows growth. | The s3 rotameter reads the flow directly. | The s6 ammonia kit should show fouling that matters.
+mg_per_turn | Less feed per turn starves the scheduled tank. | The s4 feed weight shows it; it shares the calibration balance. | The s7 feed left, on the bench balance.
+cal_balance_off_mg | Sets the wrong number of turns per meal. | The s4 check weight shows it; it uses the same balance against a known mass. | Cannot change.
+cal_catch_frac | Feed missed at calibration distorts the turns setting. | The s4 feed weight and s5 turns per meal show a large error; both depend on the catch. The s7 feed left also shows it. | Cannot change.
+hopper_g | Too little feed could run out. | The s5 bench balance shows it; it is the loading weighing itself. | Cannot change.
+feed_quality | Poor feed can flatten growth and hide the benefit. | Nothing. The tin's age on its label does not measure quality. | Nothing.
+feed_moisture_pct | Damp feed carries less nutrient and can clump. | The s7 feed left shows a large delivery failure but not dilution. | Nothing for dilution.
+nozzle_off_mm | Feed misses the tank, so the scheduled fish go short. | Nothing. | Nothing.
+clock_off_h | Meals arrive at the wrong time, possibly in the dark. | The s5 clock comparison shows it; it relies on the wall clock. | Nothing, since the log counts commands.
+light_off_h | Meals can fall outside the lit period and go uneaten. | Nothing. | Nothing.
+slip_frac | The auger under-delivers. | The s7 feed left shows a large slip; the s6 log does not, as it counts commands. | The s7 feed left.
+chute_stuck_frac | Feed leaves the hopper but never reaches the fish. | Nothing. Feed left and the log both look normal. | Nothing.
+control_mg_day | Overfeeding the control can close the growth gap. | The s6 weekly scoop weighing shows it; it shares the scoop. | Cannot change.
+dead_t | Fewer fish get more food each and the surviving sample shifts. | The s6 dead count and s7 netted count show it. | Cannot change.
+ammonia_mg_l | High ammonia suppresses growth. | The s6 test kit against the colour card. | Any later change comes after the growth period and matters little.
+anaes_mg_l | A wrong dose affects handling and survival, not true length. | The s7 stopwatch time shows it and depends directly on the dose. | Cannot change.
+mixed_frac | Swapping fish between groups dilutes the difference, and about half mixed erases it. | Nothing, since counts can stay unchanged. | Cannot change.
+end_cam_mm | Changes image size, which the ruler largely corrects. | The s8 pixels-per-mm reading shows a large shift; it uses the same image. | Cannot change.
+end_gap_mm | Rescales both final groups, which shrinks or stretches the difference without removing a real effect at plausible gaps. | Nothing. | Cannot change.
+end_tilt_t_deg | Foreshortens the scheduled fish and can cancel their extra growth. | Nothing reliable, as a moderate tilt can leave the s8 scale in range. | Cannot change.
+end_click_t_mm | A short reading of the scheduled fish cancels their extra growth. | Nothing. | Cannot change.
+
+**Verdicts**
+
+s1 | WATCHED | A wrong fish count stops the run, and a material size mismatch appears in the s2 start-length difference.
+s2 | WATCHED | Harmful scheduled-group measuring errors show in the start difference (assuming the real effect exceeds its 0.8 mm allowance), and shared scale errors largely cancel or are corrected by the ruler.
+s3 | BLIND | pH can drift after its only readings and suppress growth in both tanks without necessarily killing fish.
+s4 | WATCHED | The check weight, calibration weight and later leftover feed expose errors large enough to matter.
+s5 | BLIND | A misaimed nozzle, poor feed or a shifted light period can remove the benefit with no reading to show it.
+s6 | BLIND | Feed stuck in the chute never reaches the fish, while the meal log and leftover hopper feed look normal.
+s7 | BLIND | Fish mixed between groups dilute or erase the difference without changing the counts.
+s8 | BLIND | A tilt or measuring bias in the scheduled tank's final photo can cancel the growth, and no final-length check exists.

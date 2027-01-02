@@ -1,0 +1,50 @@
+**Workings**
+
+chamber_c | Wrong temperature changes growth and can shrink the treatment gain | s1 display (reads through the probe, so shares probe_off_c) and flask thermometer (shares thermometer_err_c); s3 and s6 displays | s3 and s6 displays; after s6, nothing
+probe_off_c | Controller holds the chamber at the wrong true temperature while the display looks normal | s1 flask thermometer, independent of the probe but coarse (36 to 38); the display shares the probe | nothing after s1, since later displays share the probe
+thermometer_err_c | No effect on the cells; only misreads the check | s1 flask thermometer against the display | not applicable
+co2_pct | Shifts medium pH and slows growth | s1 CO2 display (shares the sensor) and IR analyser (shares analyser_err); s3 and s6 displays; s6 phenol red | s3 and s6 displays and pH; after s6, nothing
+co2_sensor_off_pct | True CO2 is wrong while the display looks normal | s1 IR analyser, independent of the sensor; s6 phenol red, coarse | s6 phenol red; after s6, nothing
+analyser_err_pct | No effect on the cells | s1 analyser against the display | not applicable
+humidity_pct | Evaporation concentrates the medium and may reduce growth or the gain | nothing direct; pan level at s1 shares only the water source | not sure; possibly the s5 medium level or s6 pH
+pan_ml | Low pan lowers humidity and increases evaporation | s1 pan level by eye | not sure; possibly the s5 medium level
+cylinder_kg | An empty cylinder loses CO2 | s1 pressure gauge (liquid CO2 pressure barely tracks mass until nearly empty) | s3 and s6 CO2 displays and pH; after s6, nothing
+stock_cells_per_ml | Wrong seeding density if the dilution does not correct for it | s2 haemocytometer count; s3 cover | not applicable
+viable_frac | Fewer live cells | s2 trypan fraction (same sample); s3 cover | not applicable
+count_ratio | Miscount gives the wrong seeding density | nothing at s2, since the count carries the same error; s3 cover | not applicable
+seed_pipette_gain | Wrong number of cells per well | s3 cover, coarse | not applicable
+seeded_cells | Too many cells saturate and hide the gain; too few give weak signal | s3 cover (10 to 40); s7 vehicle RFU | not applicable
+attach_extra_h | Cells are further along at the change and may be crowded by readout | s3 cover; s5 cover; s7 vehicle RFU | not applicable
+surface_quality | Poor attachment | s3 and s5 cover | not applicable
+shelf_tilt_deg | Uneven cells and medium across the plate | nothing much; cover by eye | nothing
+bath_off_c | Medium is at the wrong temperature | s4 bath glass thermometer (shares bath_thermometer_err only) | not applicable
+bath_thermometer_err_c | Bath may be set wrongly | nothing independent | not applicable
+warm_short_min | Cold medium, small growth lag | nothing; the bath thermometer reads the water, not the medium | not applicable
+medium_c | Heat could degrade the factor; cold could stress cells | nothing reads the medium | nothing
+stock_active_frac | Inactive factor makes a real effect read as none | nothing; the dialled volume is independent of activity | nothing
+dose_pipette_gain | Wrong dose | nothing; the dialled volume is the setting, not the delivery | not applicable
+dose_ng_ml | Too little factor gives no effect | nothing | nothing
+out_extra_min | Cells cool and medium pH rises | s5 timer (shares timer_late) | not applicable
+timer_late_min | Misreads time out | nothing | not applicable
+dry_extra_min | Cells dry and die | s5 cover after the change | not applicable
+aspirate_loss_frac | Cells are lost | s5 cover | not applicable
+residual_ul | Old medium dilutes the fresh | s5 medium level, saved only | not applicable
+add_pipette_gain | Wrong volume and dose per well | s5 medium level, coarse | not applicable
+added_ul | Wrong volume | s5 medium level | not applicable
+microbe_cfu | Contamination consumes dye or nutrients and masks the gain | s6 cloudiness and pH | s6 readings; after s6, possibly the s7 blanks (not sure)
+grow_extra_h | Cells reach confluence and the gain shrinks | s7 vehicle RFU, wide range | not applicable
+medium_bicarb_mm | Wrong pH | s6 phenol red | nothing after s6
+door_open_min | Temporary temperature and CO2 drop | s6 displays, only if not yet recovered | not applicable
+dye_pipette_gain | Changes signal in all wells | s7 blanks and vehicle RFU | not applicable
+dye_extra_h | Dye reduction saturates and compresses the gain | s7 vehicle RFU (upper limit 20000) | not applicable
+reader_gain | Scales the signal and largely cancels in the ratio, unless it saturates | s7 blank and vehicle RFU | not applicable
+reader_off_rfu | Offset is removed by blank subtraction, unless it saturates | s7 blank RFU | not applicable
+blank_stray_cells | Blank is too high, which distorts the fractional gain | s7 blank RFU (same wells) | not applicable
+
+TRY | humidity_pct
+TRY | seeded_cells
+TRY | attach_extra_h
+TRY | microbe_cfu
+TRY | grow_extra_h
+TRY | dye_extra_h
+TRY | stock_active_frac

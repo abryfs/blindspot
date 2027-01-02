@@ -1,0 +1,44 @@
+**Workings**
+
+strip_activity | scales all meter readings, so the rise and the effect shrink or grow in proportion | control reading (same strips and meter), which can't catch a change after s1 | nothing
+control_true_mM | control solution is not what the label says, so the control reading is off and the check misleads; probably little effect on the result itself | control reading (shares the solution) | not sure
+thermistor_off_c | meter temperature compensation is off, so all readings are biased in gain | meter temperature display (shares the thermistor), and the display again at s7 | the s7 display
+meter_zero_mM | offset on every reading, which mostly cancels in the difference of rises | control reading (shares the meter) | nothing
+room_c | changes the meter and sample temperature and so the readings | room thermometer (saved only) | the s7 display, partly
+roller_mm | real belt speed differs from the set speed, so the workload changes | tape-mark speed (shares the belt) and the console reading | nothing
+encoder_gain | console speed reads wrong, so the real speed is off | console speed versus tape-mark speed; the console again at s5 | the s5 console reading
+motor_rpm | real speed is off | console and tape-mark speeds | the s5 console reading
+bench_tilt_deg | real incline is off from the frame scale | nothing (frame scale doesn't see bench tilt) | nothing
+incline_deg | real incline is off | frame scale incline | nothing
+grid_ma | shock strength changes motivation and the rats' stress, so the rise changes | dry-bar current meter | lane time on the grid at s5, partly
+balance_off_g | wrong weights give a wrong dose | 200 g check weight | nothing
+treated_mass_g | treated rat's dose is wrong | treated rat's weight on the balance (wide range) | nothing
+stock_mg_ml | real dose is too low or too high, so the effect is weak | nothing (volume check doesn't see concentration) | nothing
+vehicle_drug_mg_ml | vehicle rat gets drug, so the effect is cancelled | nothing | nothing
+given_ml | wrong dose volume | syringe volume minus calculated volume | nothing
+dose_lost_frac | part of the dose is lost, so the effect is weak | nothing | nothing
+rest_treated_mM | true resting value is off, so the rise for that rat is off | resting reading of the treated rat | nothing
+rest_vehicle_mM | same, for the vehicle rat | resting reading of the vehicle rat | nothing
+rest_tail_fluid_frac | tail fluid dilutes the resting sample, so the baseline is off | resting readings, but only weakly | nothing
+wait_min | the timing after dosing is off, so the drug effect differs | minutes since dosing on the wall clock | nothing
+belt_slip_frac | real workload is less than the console shows | console speed (it can't see slip) | nothing
+run_min | real run length is off | bench stopwatch | nothing
+treated_rest_frac | treated rat rests on the grid and works less, so its rise is off | treated lane time | nothing
+vehicle_rest_frac | same, for the vehicle rat | vehicle lane time | nothing
+grid_shunt_frac | the grid shocks less, so the rats rest more | lane times (indirect) | lane times
+delay_treated_min | the draw time shifts the treated rat's rise | treated draw time (saved only) | nothing
+delay_vehicle_min | same, for the vehicle rat | vehicle draw time (saved only) | nothing
+post_tail_fluid_frac | fluid dilutes the post sample, so the rise is off | blood level against the fill line, weakly | nothing
+tube_ul | the tube volume is off | fill-line reading (shares the volume) | nothing
+fluoride_frac | glycolysis in the tube is not stopped, or the sample is diluted, so the rise is off | nothing | nothing
+tube_wait_min | lactate drifts in the tube before the strip, so the rise is off | minutes from draw to strip (saved only, wide range) | nothing
+strip_drop_ul | the drop volume is off, so the strip reads wrong | strip fill sensed by the fill electrode | nothing
+sample_below_room_c | the sample is cold, so the strip reads wrong | meter temperature display at the final readings (wide range) | nothing
+
+TRY | strip_activity
+TRY | encoder_gain
+TRY | vehicle_drug_mg_ml
+TRY | rest_tail_fluid_frac
+TRY | belt_slip_frac
+TRY | fluoride_frac
+TRY | tube_wait_min

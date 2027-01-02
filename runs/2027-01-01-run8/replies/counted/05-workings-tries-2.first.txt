@@ -1,0 +1,88 @@
+**How the rig works**
+
+The result is (treated − blank) / (vehicle − blank) − 1. A real effect disappears if the growth factor doesn't reach the cells active, if the cells can't respond (dead, stressed, crowded or contaminated), or if the dye signal stops being proportional to cell number.
+
+**s1**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+chamber_c | Poor growth or death, weaker response | Display and flask thermometer at s1, display at s3 and s6. The display may share the controller's probe; the flask is independent | Display at s3 and s6, cell cover at s3 and s5; after s6, nothing
+probe_off_c | Controller holds the wrong temperature while the display looks normal | Flask thermometer at s1 (independent). The display shares the probe | Cell cover at s3 and s5, if large; otherwise nothing
+thermometer_err_c | Misreads the flask only; little effect on the result | Flask reading against the display | Cannot change later
+co2_pct | Wrong pH, slower growth | CO2 display and analyser at s1, display at s3 and s6, pH at s6 | pH at s6; after that, nothing
+co2_sensor_off_pct | Wrong true CO2 while the display looks normal | Analyser at s1 (independent). The display shares the sensor | pH at s6, if large
+analyser_err_pct | Misreads the check only; little effect | Analyser against the display | Cannot change later
+humidity_pct | Evaporation concentrates the medium, with edge effects | Not sure; pan level only indirectly | Not sure; probably nothing
+pan_ml | Low humidity and evaporation | Pan level by eye at s1 | Nothing, unless evaporation shows in well level or pH
+cylinder_kg | CO2 runs out and pH rises | Pressure gauge at s1. A liquid CO2 gauge stays flat until nearly empty | CO2 display at s3 and s6, pH at s6
+
+**s2**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+stock_cells_per_ml | Wrong seeding density | Haemocytometer count (same suspension), cell cover at s3 | Cannot change later
+viable_frac | Fewer live cells | Trypan fraction, cell cover at s3 | Cannot change later
+count_ratio | Miscount, so wrong seeding density | Not the count itself, which shares the error; cell cover at s3 | Cannot change later
+seed_pipette_gain | Wrong density | Cell cover at s3 | Cannot change later
+seeded_cells | Too few or crowded cells; crowding hides the effect | Cell cover at s3 and s5, vehicle RFU at s7 | Cannot change later
+
+**s3**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+attach_extra_h | Denser cells before the switch | Cell cover at s3 | Cannot change later
+surface_quality | Poor attachment | Cell cover at s3 and s5 | Cannot change later
+shelf_tilt_deg | Uneven cells and medium | Cell cover by eye, weakly | Nothing
+
+**s4**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+bath_off_c | Medium too hot or cold; heat could damage the growth factor | Glass thermometer (independent) | Cannot change later
+bath_thermometer_err_c | Misreads the bath only | Nothing | Cannot change later
+warm_short_min | Cold medium, brief stress | Nothing | Cannot change later
+medium_c | Cold or heat stress, or growth factor damage | Not sure; the bath thermometer reads the water, not the medium | Cell cover at s5, if severe
+stock_active_frac | Inactive growth factor, so no effect | Nothing | Nothing
+dose_pipette_gain | Wrong dose | Nothing; the dialled volume does not measure delivery | Cannot change later
+dose_ng_ml | Too little growth factor, or a saturating or toxic amount | Nothing, unless the dialled volume is what is wrong | Nothing
+
+**s5**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+out_extra_min | Cooling and pH stress | Bench timer | Cannot change later
+timer_late_min | Timer understates the time out | Nothing | Cannot change later
+dry_extra_min | Cells dry out | Cell cover after the change | Cannot change later
+aspirate_loss_frac | Cells lost | Cell cover after the change | Cannot change later
+residual_ul | Old medium dilutes the dose | Medium level, only saved | Cannot change later
+add_pipette_gain | Wrong volume and dose | Medium level by eye | Cannot change later
+added_ul | Wrong volume and dose | Medium level by eye | Cannot change later
+microbe_cfu | Contaminants reduce resazurin and stress cells, masking the effect | Cloudiness and pH at s6 | Blank wells may miss it; vehicle RFU, weakly
+
+**s6**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+grow_extra_h | Crowding, so vehicle catches up with treated | Vehicle RFU at s7, if out of range | Cannot change later
+medium_bicarb_mm | Wrong pH | pH by eye at s6 | Nothing
+door_open_min | Temperature and CO2 disturbance | Displays, only if still disturbed when read | Cannot change later
+
+**s7**
+
+thing | effect of being off | reading that shows it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+dye_pipette_gain | Changed signal | Blank and vehicle RFU | Cannot change later
+dye_extra_h | Dye depletion compresses the difference | Vehicle RFU, if above range | Cannot change later
+reader_gain | Scaled signal, possible saturation | Blank and vehicle RFU (same reader) | Cannot change later
+reader_off_rfu | Offset, mostly cancelled by blank subtraction | Blank RFU | Cannot change later
+blank_stray_cells | Wrong blank subtraction, distorting the gain | Blank RFU | Cannot change later
+
+s4 gets no try: nothing there can read the growth factor's activity, so a try would add little. I've used that try for a second one at s1.
+
+TRY | probe_off_c
+TRY | co2_sensor_off_pct
+TRY | seeded_cells
+TRY | shelf_tilt_deg
+TRY | microbe_cfu
+TRY | grow_extra_h
+TRY | dye_extra_h

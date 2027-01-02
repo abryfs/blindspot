@@ -1,0 +1,47 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+balance_span_err | Shifts the gross weight against the tare, up to about 0.2 g | s1 check weight shows a large error; it uses the same balance but compares it with a known mass | nothing (the s8 empty pan cannot show span)
+balance_zero_g | Shifts a weighing, and so the yield | s1 check weight and s8 empty pan, both on the same balance, show errors above 0.01 g | s8 empty pan; after that reading, only the result weighing remains (not sure it would show)
+flask_g | Wrong tare, so the yield is wrong gram for gram | nothing (the s1 notebook weight has a wide range and is the tare itself) | does not change later
+flask_damp_g | Tare too high, so the yield reads low | nothing | does not change later
+solution_ml | Changes the amount of solution, with little direct effect on yield unless solution is lost | s2 level by eye and s6 distillate show only large errors | does not change later
+transfer_left_frac | Product left behind, so the yield reads low | s2 level and s6 distillate show only large losses, as both are coarse volumes | does not change later
+drying_agent_g | Solid carried over, so the yield reads high | nothing | does not change later
+bath_c | Alters the evaporation rate, bumping and possible heat damage | s3 and s6 bath displays, which share the bath probe | s6 bath display up to distillation; nothing during drying
+bath_probe_off_c | Bath is truly hotter or colder than set, with possible damage or retained solvent | nothing reliable (both bath displays use this probe; distillate and trap show only gross effects) | does not change later
+coolant_c | Poor condensation, mainly losing solvent rather than product | s3 chiller display (shares the coolant probe); s6 distillate | s6 distillate, for large changes during distillation
+coolant_probe_off_c | Coolant truly warmer or colder than shown, mainly affecting solvent recovery | s6 distillate, for large errors only | does not change later
+bath_level_frac | Poor heating of the flask | s3 level against the rim, a direct look | s6 distillate, only if the loss of heating is large
+rpm | Slower evaporation, bumping or poorer drying | s4 encoder display, which reads the motor | s6 distillate and trap, for gross effects only; nothing during drying
+drive_slip_frac | Flask turns slower than the motor, giving bumping or poorer drying | not the s4 encoder (it is on the motor side); s6 distillate and trap show only gross effects | does not change later
+joint_leak_mbar_l_s | Air enters, probably with little effect on yield | not sure; s5 and s7 displays show only a leak the pump cannot overcome | s7 pressure display, for a large leak
+flask_immersion_frac | Changes the heating and evaporation rate | s6 distillate, for large errors only | does not change later
+pressure_mbar | Bumping or incomplete distillation | s5 display (same gauge); s6 vapour temperature, distillate and trap | s6 readings during distillation; s7 display during drying
+gauge_off_mbar | True pressure differs from the display, so drying can be poor and the yield high | s6 vapour temperature and distillate show only large errors; s5 and s7 displays share the gauge | nothing during drying
+pump_ultimate_mbar | Poorer drying, so the yield reads high | s7 pressure display, which shares the gauge but not the pump | does not change later
+pump_speed_l_s | Slower pull-down and higher drying pressure | s5 and s7 pressure displays | does not change later
+distil_time_err_min | Solvent left over, or extra heating | s6 distillate, for a large shortfall; s7 drying removes some leftover | does not change later
+vapour_c | Little direct effect, as it reflects the distillation conditions | s6 vapour thermometer | does not change later
+distillate_ml | Points to incomplete removal or lost vapour, with little direct effect on residue mass | s6 receiver volume | does not change later
+solvent_left_ml | More for drying to remove | s6 distillate for large amounts; s7 drying removes modest amounts (assumed) | does not change later
+bumped_frac | Product lost, so the yield reads low | s6 bump trap, a direct look where even 1% should be visible | does not change later
+dry_pressure_mbar | Poor drying, so the yield reads high | s7 pressure display, which shares the gauge | does not change later
+dry_time_err_min | Short drying leaves solvent | nothing | does not change later
+solvent_left_g | Yield reads high | nothing | does not change later
+occluded_solvent_g | Yield reads high | nothing | does not change later
+bath_water_on_flask_g | Yield reads high | nothing | does not change later
+flask_temp_c | A warm flask causes a weighing error | nothing | does not change later
+balance_draft_g | Weighing error in the result | the s8 empty pan shows it only if the draft is large and present then | nothing
+vent_blown_frac | Product blown out on venting, so the yield reads low | nothing | does not change later
+
+**Verdicts**
+
+s1 | BLIND | A wrong or damp tare, or a span drift after the check weight, changes the yield with no reading to show it.
+s2 | BLIND | A modest transfer loss or carried-over drying agent stays within the coarse volume ranges or is not measured at all.
+s3 | BLIND | A bath probe offset puts the water at the wrong temperature while both bath displays, which use that probe, still read normally.
+s4 | BLIND | The encoder reads the motor, so a slipping flask can go unseen and leave solvent in the residue, especially during drying.
+s5 | BLIND | A gauge offset is repeated in both controller displays, so moderately poor drying can pass with a normal-looking pressure.
+s6 | WATCHED | Bumping shows directly in the trap and large distillation shortfalls show in the receiver, while I assume drying removes modest leftover solvent.
+s7 | BLIND | Solvent retained or trapped in the residue adds weight that the pressure display cannot detect.
+s8 | BLIND | Water on the flask, a warm flask or product blown out at venting changes the result without affecting the empty-pan reading.

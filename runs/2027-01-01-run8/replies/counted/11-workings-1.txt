@@ -1,0 +1,73 @@
+**Workings**
+
+"Plate out" means a later change cannot matter, because the treated plate has left the chamber by s8.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+n2_cyl_bar | Cylinder runs out during the hold, O2 rises and induction is lost | s1 cylinder gauge; s7 end O2 and after-hold gauge (the gauge is the cylinder's own) | plate out
+co2_cyl_kg | CO2 runs out and pH rises, which could disturb the response | s7 end CO2 analyser and pH; the s1 pressure gauge is blind to mass while liquid remains | plate out
+n2_supply_bar | Starved N2 flow raises O2 | s1 line gauge; s4 flow display and O2; s6 and s7 O2 | plate out
+co2_supply_bar | Wrong CO2 delivery | s1 line gauge; s4, s6 and s7 CO2 | plate out
+air_supply_bar | Wrong air delivery changes O2 | s1 line gauge; s4, s6 and s7 O2 | plate out
+n2_gauge_off_bar | Regulator is set to the wrong pressure, possibly starving N2 | s4 N2 display and O2, independent of the gauge; s7 O2 | a gauge-only change does not move the gas
+co2_gauge_off_bar | Same for CO2 | s4 CO2 display and analyser; s7 CO2 | a gauge-only change does not move the gas
+air_gauge_off_bar | Same for air | s4 air display and O2; s7 O2 | a gauge-only change does not move the gas
+n2_mfc_zero_sccm | Wrong N2 flow shifts O2 | s2 stored correction; s4, s6 and s7 O2 (the display shares the flow sensor) | s7 end O2
+co2_mfc_zero_sccm | Wrong CO2 level | s2 stored correction; s4, s6 and s7 CO2 | s7 end CO2
+air_mfc_zero_sccm | Wrong O2 level | s2 stored correction; s4, s6 and s7 O2 | s7 end O2
+n2_mfc_gain | Wrong N2 flow shifts O2 | s4, s6 and s7 O2 (the display shares the gain and would not show it) | s7 end O2
+co2_mfc_gain | Wrong CO2 level | s4, s6 and s7 CO2 analyser | s7 end CO2
+air_mfc_gain | Wrong O2 level, possibly weakening hypoxia | s4, s6 and s7 O2 analyser | s7 end O2
+n2_shutoff_leak_sccm | Leak is absorbed into the N2 zero, shifting the flow | s2 stored correction; s4 O2 | s7 end O2; an open valve makes a later leak irrelevant
+n2_cyl_o2_pct | Slight O2 error in blend and calibration, too small to remove hypoxia | nothing reliable (the s3 nitrogen mV may stay in range) | cannot change later
+room_kpa | Biases the analyser percentage but not the gas | s3 air mV if very large, otherwise not sure | does not move the gas
+o2_cell_mv_per_kpa | Analyser misreads, gas unchanged | s3 air mV if large (same cell) | s4, s6 or s7 O2 out of range if large; gas unaffected
+o2_cell_zero_mv | Analyser offset, gas unchanged | s3 nitrogen mV (same cell) | s4, s6 or s7 O2 if large; gas unaffected
+co2_ir_gain | Analyser misreads CO2, gas unchanged | s3 span factor (same analyser) | s4, s6 or s7 CO2 if large; gas unaffected
+span_gas_co2_pct | Analyser is miscalibrated, gas unchanged | s3 span factor if large; s4 CO2 (same calibration) | cannot change later
+co2_cyl_purity | Slightly low CO2 and slightly altered O2, hypoxia remains | s4 CO2 analyser if large | cannot change later
+air_line_o2_pct | Blend O2 shifts | s4, s6 and s7 O2 analyser | s7 end O2
+sample_line_air_frac | Analyser reads air-contaminated gas, chamber unchanged | s4 O2 and CO2 (they use this line) | s6 and s7 analyser readings; chamber gas unaffected
+bath_c | Wrong humidification, causing drying or condensation | s5 bath display (uses the probe, not at fault here); s7 humidity | s7 bath effect on humidity sensor
+bath_probe_off_c | Bath is at the wrong temperature while the display looks right | s7 humidity sensor for a cold bath; not sure for a hot one, which is unlikely to remove hypoxia | s7 humidity sensor, same limit
+bottle_ml | Low water gives dry gas and medium evaporation | s5 bottle scale; s7 humidity | s7 humidity sensor
+gas_train_leak_frac | Less gas reaches the chamber, so air may get in | s5 rotameter; s6 and s7 O2 | s7 end O2
+rotameter_gain | Misreads flow, gas unchanged | s5 rotameter if large (same instrument) | does not move the gas
+chamber_c | Wrong cell temperature can suppress induction | s6 and s7 temperature display | s7 display
+chamber_probe_off_c | Chamber runs far from 37 °C while showing 37; a cold chamber can abolish induction | **nothing** for a cold chamber (the display uses the faulty probe, and humidity stays in range) | nothing
+seal_leak_sccm | Room air raises chamber O2 | s6 and s7 outlet O2 | s7 end O2
+purge_min | Short purge leaves O2 high for longer | s6 purge timer | cannot change later
+chamber_o2_pct | Hypoxia is weakened or lost | s6 and s7 outlet O2 | s7 end O2
+chamber_co2_pct | Wrong pH | s6 and s7 outlet CO2; s7 pH | s7 end CO2
+cell_counter_gain | Both plates are mis-seeded | s6 cover; s8 control wells | cannot change later
+cells_treated_k | Too few treated cells lowers the fold towards 1 | s6 cover of the treated plate, judged independently of the counter | cannot change later
+cells_control_k | Too many control cells lowers the fold | s8 control wells if large (shares the cells and reader) | cannot change later
+medium_ml | Changes oxygen diffusion and cell condition | not sure; s7 pH is unlikely to show it | not sure
+medium_bicarb_mm | Wrong pH can blunt the response | s7 pH | nothing after s7; plate out
+hold_h | Too short or long a hold changes induction | s7 hold timer | cannot change later
+chamber_rh_pct | Evaporation stresses cells | s7 humidity sensor | plate out
+rh_sensor_off_pct | Humidity is misread, cells unchanged | s7 humidity sensor if large (same sensor) | does not affect the plate
+reox_min | Reporter decays after hypoxia ends, lowering the fold | s8 bench timer | cannot change later
+read_gap_min | If the treated plate is read well after the control, signal decay can bring the fold to 1 | **nothing** (blanks and control wells do not show the treated plate's delay) | cannot change later
+reagent_ul | Alters signal, probably on both plates | s8 control wells if large; not sure if only one plate is affected | cannot change later
+dispenser_off_ul | Delivers the wrong volume, probably to both plates | s8 control wells if large; not sure if only one plate is affected | cannot change later
+lumi_gain | Scales both plates, so the fold is largely unchanged | s8 control wells if large (same reader) | cannot change later
+lumi_background_rlu | Background is removed by blank subtraction | s8 blank wells if large | cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | Any supply fault that changes the gas shows in the line gauges, flow displays or outlet analysers, including the end-of-hold readings.
+
+s2 | WATCHED | Zero, gain and leak faults either appear in the saved corrections or change a gas composition that the analysers measure independently.
+
+s3 | WATCHED | These faults affect calibration or only slightly affect the nitrogen, and with one fault at a time none can remove the hypoxia.
+
+s4 | WATCHED | Gas-composition faults are either too small to remove hypoxia or show on the analysers, and a sample-line leak does not change the chamber gas.
+
+s5 | WATCHED | Leaks and water faults that matter show on the rotameter, level scale, humidity sensor or outlet analysers, and I see no route from a hot bath to losing hypoxia.
+
+s6 | BLIND | A chamber temperature probe reading high makes the controller run the chamber cold, which can abolish induction while the display still shows 37 °C.
+
+s7 | WATCHED | A wrong hold time shows on the timer and a real humidity fault shows on the saved humidity reading.
+
+s8 | BLIND | On my reading of `read_gap_min` as a delay between reading the control and treated plates, signal decay could erase the fold with nothing recording the delay.

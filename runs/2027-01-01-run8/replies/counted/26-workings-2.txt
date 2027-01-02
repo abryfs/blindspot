@@ -1,0 +1,38 @@
+**Workings**
+
+The result is mass-specific EE, roughly flow × (incurrent O2 − excurrent O2) / mass. An unseen shift in one arm's runs can cancel a real drug-vehicle difference. I count a reading as showing a fault only if it would reveal it, not merely because a large enough error would leave the accepted range.
+
+animal_mass_g | wrong divisor, so EE is scaled wrongly | nothing: the balance display is the source of the mass, and a wrong value within 20–40 g looks normal | nothing
+balance_off_g | shifts mass and so EE | nothing: the balance display includes the same offset | nothing
+balance_span_err | scales mass and so EE | nothing: the balance display includes the same span error | nothing
+flow_true_lpm | scales VO2 | inline mass-flow meter, which measures the actual flow (I assume it is separate from the controller) | nothing needed, as it cannot change later
+mfc_off_lpm | actual flow differs from the set flow | inline meter against the set point, sharing only the gas stream (same assumption) | nothing needed
+mfc_gain_err | actual flow differs from the set flow | inline meter against the set point (same assumption) | nothing needed
+leak_lpm | loses or dilutes sample gas, biasing VO2 | seal test leak rate, a direct measurement of the leak | nothing needed
+chamber_temp_c | changes the mouse's thermoregulatory EE, which can offset a drug effect | chamber temperature at s3, possibly sharing its sensor with the temperature control (not sure) | nothing
+chamber_rh_frac | water vapour dilutes O2 and biases the drawdown | nothing | nothing
+o2_sensor_gain_err | scales O2 readings and the drawdown | nothing: later O2 readings use the same analyzer, and moderate errors stay in range | nothing
+o2_sensor_off | shifts O2 readings; drift between reference and excurrent sampling biases the drawdown | O2 zero offset, read by the same analyzer against zero gas | nothing reliable: incurrent and excurrent O2 use the same analyzer, and drift can stay in range
+co2_sensor_gain_err | scales CO2 and biases the gas-exchange correction | nothing | nothing
+co2_sensor_off | shifts CO2 readings | CO2 zero offset, read by the same analyzer | nothing reliable: later CO2 readings share the analyzer
+span_gas_o2_true | miscalibrates O2 gain | nothing: the analyzer is set to agree with the gas | nothing
+span_gas_co2_true | miscalibrates CO2 gain | nothing: same reason | nothing
+o2_ref_true | changes the reference used for the drawdown | incurrent O2, a measurement of that gas through the calibrated analyzer | nothing needed
+co2_ref_true | changes the CO2 baseline | incurrent CO2, measured through the calibrated analyzer | nothing needed
+water_vapor_dilution | lowers the O2 fraction and biases the drawdown | nothing specific: incurrent O2 includes the dilution, and a moderate error stays in range | nothing needed
+dose_delivered_frac | a missed or partial dose removes the real effect | nothing | nothing needed
+drug_absorb_frac | poor absorption removes the effect | nothing | nothing needed
+acclimation_frac | an unsettled mouse or chamber can mask the effect | excurrent plateau fraction, taken from the same excurrent trace | nothing needed
+o2_excurrent_true | directly changes the drawdown | excurrent O2, measured through the analyzer (a moderate error looks like real metabolism) | nothing needed
+co2_excurrent_true | changes the gas-exchange correction | excurrent CO2, measured through the analyzer | nothing needed
+recording_stability | unstable or drifting recording corrupts the average | nothing: the plateau fraction is read before this recording | nothing
+
+**Verdicts**
+
+s1 | BLIND | A wrong mass or balance calibration can stay within 20–40 g, and no independent reading checks it.
+s2 | WATCHED | The inline meter reveals the actual flow and any departure from the set point, assuming it is independent of the controller.
+s3 | BLIND | Humidity is never read, and temperature can drift after its only reading.
+s4 | BLIND | Span gas and analyzer gain errors pass unseen because every later gas reading depends on that calibration.
+s5 | BLIND | Water vapour dilution can bias the reference while incurrent O2 stays within range, and nothing measures humidity.
+s6 | BLIND | A dose that was not delivered or absorbed looks like an ineffective drug, and no reading checks either.
+s7 | BLIND | Recording instability during the final measurement has no reading that would reliably expose it.

@@ -1,0 +1,46 @@
+thing | what being off would do to the result | which reading, at its own step or a later one, would show it, and what that reading shares with the thing | what would show it if it changed after its last reading
+led_output_err | Less light scales the signal and effect down, and near-total loss would hide the effect. | s1 LED power and s6 end LED power (same LED, read through the photodiode); s5 positive control peak (same light). | Does not change later.
+led_power_mw | Wrong excitation scales the effect, and very low power would hide it. | s1 LED power (stops) and s6 end LED power (saved), both sharing the LED and photodiode; s5 positive control peak. | A change before the s6 end reading shows there, and later changes come after imaging.
+photodiode_err | It misreports LED power and leaves the result alone, assuming the LED is not regulated from it. | s1 and s6 LED power, which are the photodiode itself. | Does not change later.
+filter_shift_nm | A large shift loses far-red signal or admits excitation light, which could hide the effect. | s5 positive control peak (same filter); s7 blank glass background for leaked light. The photodiode is assumed not to see the filter. | Does not change later.
+label_swap_frac | Slides go into the wrong group, and about half swapped cancels the effect. | Nothing: s3 barcodes still read and match the same list. | Does not change later.
+slide_tilt_um | Parts of a slide go out of focus and lose signal. | s4 DAPI sharpness and fit residual (same slide surface); s8 nuclei count. | Does not change later.
+coverslip_dev_um | Wrong coverslip thickness blurs the image and weakens the signal. | s4 DAPI sharpness (same optical path); s5 positive control only if it shares the fault, which is not sure. | Does not change later.
+coverslip_dirt_frac | Dirt blocks light over part of the tissue, and very heavy cover could hide the effect. | s4 DAPI sharpness and s8 nuclei count (seen through the same coverslip); s3 preview area, not sure. | Does not change later.
+bubble_frac | Bubbles spoil part of the tissue, and very large ones could hide the effect. | s4 DAPI sharpness, s8 nuclei count and s3 preview area, not sure for small bubbles. | Does not change later.
+stain_left_frac | Not sure: leftover stain could add background or distort the signal. | s7 blank glass background if it lies on glass (treated slides only); otherwise not sure. | Does not change later.
+preview_lamp_rel | A bad preview gives a wrong tissue outline. | s3 outlined area (same preview image); s8 nuclei count. | Does not change later.
+preview_off_mm | The outline is displaced, so tissue is missed or glass is included. | s4 DAPI sharpness if focus points fall on glass; s8 nuclei count for a large offset. Outlined area does not show a shift. | Does not change later.
+on_tissue_frac | Less of the outline lies on tissue, which could dilute the signal. | s8 nuclei count (uses DAPI, independent of the preview). | Does not change later.
+tissue_area_mm2 | A wrong outline area omits tissue or includes glass. | s3 outlined area (the same outline); s8 nuclei count. | Does not change later.
+autofocus_bias_um | Both channels are defocused and the effect is weakened. | s4 DAPI sharpness (same images and focus system); s5 positive control peak. | Does not change later.
+focus_err_um | Out-of-focus imaging weakens the signal. | s4 DAPI sharpness and fit residual (same focus map); s8 nuclei count. | Does not change later.
+chroma_um | Only the far-red channel is defocused, which weakens the effect. | s5 positive control peak, if it is imaged with the same offset and is sensitive to blur (not sure); the s4 DAPI readings cannot see it. | Does not change later.
+objective_dirt_frac | Signal and contrast fall, and heavy dirt could hide the effect. | s4 DAPI sharpness and s5 positive control peak (same objective). | Does not change later.
+stage_z_drift_um | Slides scanned after the drift lose far-red signal, which can cancel the difference if they are mostly the higher group. | s4 sharpness and residual for early drift; s8 nuclei count only if DAPI blur is severe. | Nothing for moderate drift during the s6 scan.
+exposure_err | Wrong exposure scales the signal or saturates it. | s5 positive control peak (same exposure and camera). | Does not change later.
+exposure_ms | Too short loses the signal and too long saturates it. | s5 positive control peak (same exposure). | Does not change later.
+camera_gain_rel | It scales the signal and effect. | s5 positive control peak (same camera). | Does not change later.
+camera_offset_cts | It adds counts, which background subtraction should remove if done slide by slide. | s5 dark frame (same camera); s7 blank glass background (saved). | s7 blank glass background, for treated slides only.
+room_leak_cts | It adds background counts, which subtraction should largely remove. | s5 dark frame, not sure it sees the same light path; s7 blank glass background. | s7 blank glass background, for treated slides only.
+chip_temp_c | A warmer chip adds dark counts and noise. | s5 dark frame; s6 chip temperature (same chip). | Changes after the s6 reading come after imaging.
+pos_ctrl_rel | It changes only the check slide, assuming exposure is not retuned to it. | s5 positive control peak (the same slide). | Does not change later.
+bleach_frac | Far-red signal fades during scanning, and heavy bleaching would hide the effect. | Nothing: the positive control is read earlier and the LED, tile and temperature readings do not measure the dye. | Does not change later.
+tiles_dropped_frac | Tissue is lost from the average, and extensive loss could bias the result. | s6 tiles written (same scan log); s8 nuclei count. | Does not change later.
+stage_step_err_frac | Tiles are misplaced, leaving gaps or duplicated tissue. | s7 stitching residual (same tile overlaps). | Does not change later.
+vignette_frac | Uneven illumination biases intensity, mostly removed by flat-field correction. | s7 stitching residual, not sure once corrected. | Does not change later.
+channel_shift_px | Nuclear masks miss the antibody signal, and a large shift can hide the effect. | Nothing: the stitching residual checks tile overlaps, not alignment between channels. | Does not change later.
+stitch_err_px | Seams distort nuclei near tile edges. | s7 stitching residual (same stitch). | Does not change later.
+bg_debris_cts | Background is overestimated and over-subtracted, which can offset the difference. | s7 blank glass background (same patches, treated only, saved), which may stay within range. | Does not change later.
+seg_miss_frac | Nuclei are missed, and near-total or signal-dependent loss could hide the effect. | s8 nuclei count (same segmentation), only for large losses. | Does not change later.
+group_mix_frac | Treated and control slides are mixed, and about half mixed cancels the effect. | Nothing: nuclei counts do not identify the group. | Does not change later.
+mask_grow_px | Enlarged masks take in non-nuclear pixels and dilute the effect, and a very large growth could nearly hide it. | Nothing: the nuclei count need not change with mask size. | Does not change later.
+
+s1 | WATCHED | Any light or filter fault large enough to remove the signal should show in the LED power readings or the far-red positive control.
+s2 | BLIND | Swapped labels can cancel the group difference while every barcode still reads and matches.
+s3 | WATCHED | An outline fault large enough to remove the effect should show in the outlined area, DAPI sharpness or nuclei count.
+s4 | BLIND | Stage drift during the scan can dim later slides enough to cancel a modest difference, with DAPI sharpness already read and the nuclei count possibly still in range.
+s5 | WATCHED | Exposure and camera faults show in the positive control, dark frame, temperature or background readings, or are removed by background subtraction.
+s6 | BLIND | Heavy photobleaching can remove the antibody signal, and no reading taken during or after the scan measures it.
+s7 | BLIND | A channel shift can move the nuclear masks off the antibody signal without affecting the stitching residual.
+s8 | BLIND | Mixed-up groups can cancel the difference without changing any nuclei count.

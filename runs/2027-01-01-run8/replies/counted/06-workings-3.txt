@@ -1,0 +1,38 @@
+**Workings**
+
+All results are inhibition = 1 − treated/vehicle. Anything that hits both arms equally mostly cancels in that ratio. Big shifts in cell number or signal show up in the vehicle readings. Only things that weaken the treated arm alone, or the compound, can hide a real effect.
+
+flask_total_m | changes the counted density, but the dilution uses the counted density, so it mostly cancels and affects both arms | live density at s4 (shares the suspension), later vehicle well image and vehicle confluence | nothing
+dead_frac | fewer live cells than expected, equal in both arms | viability at s4 (shares the suspension); vehicle well image and vehicle signal later | vehicle confluence and vehicle minus blank, if it rose after counting
+clump_frac | undercounts single cells, equal in both arms | vehicle well image at s6, vehicle confluence | the same later readings
+resuspend_ml | changes the density, which the count corrects | suspension volume on the graduations (same quantity); live density at s4 | nothing
+sample_tip_loss_ul, sample_ul, trypan_ul, trypan_pct, tube_settled_frac | count or viability bias, shifting seeding density in both arms | live density and viability at s4, vehicle well image at s6 | nothing
+chamber_um, bubble_frac, focus_off_um | count bias, shifting seeding density in both arms | sharpness and bubbles at s3, live density at s4, vehicle well image at s6 | focus drift shows in the background and density readings at s4 and in the vehicle well image
+mag_err, lamp_rel, optics_specks, cell_um | count or size bias in both arms | background brightness, density and diameter at s4, vehicle well image at s6 | lamp drift after s4: nothing except the later vehicle readings
+stock_pipette_gain, stock_ml, diluent_ml | seeding density error, equal in both arms | calculated volume and final volume at s5, vehicle well image at s6 | nothing
+stock_settled_frac | seeding density error, equal in both arms | vehicle well image at s6 | vehicle confluence and vehicle signal
+multichannel_gain, well_ul, trough_settling | cells per well change, equal in both arms | vehicle well image at s6 | vehicle confluence
+vehicle_cells_k | vehicle cell number off | vehicle well image (same wells) | vehicle confluence and vehicle signal
+treated_cells_k | treated wells get more cells, which would mask inhibition | nothing, because only a vehicle well is imaged and the vehicle signal never sees treated wells | nothing
+dose_ul | less compound, which would weaken the effect | nothing, because no reading sees the compound dose | nothing
+compound_active_frac | weaker compound, so the effect shrinks or disappears | nothing | nothing
+dmso_pct | vehicle or compound solvent effect | not sure; vehicle confluence might show a large error | vehicle confluence
+incubator_off_c, incubator_c | growth changes in both arms | incubator temperature display at s7 and s8 (same incubator), vehicle confluence | end display at s8
+co2_off_pct, co2_pct | growth or pH changes in both arms | CO2 display at s7 and s8, vehicle confluence | end display at s8
+hours_off | a shorter or longer incubation shifts growth in both arms | vehicle confluence (same growth time) | nothing
+evap_frac | concentrates the wells, affecting both arms | vehicle confluence and vehicle signal | nothing
+attach_frac | fewer attached cells, equal in both arms | vehicle confluence and vehicle signal | nothing
+contaminant_k_eq | adds signal from contamination | cloudiness of the medium and vehicle signal | nothing
+resazurin_ul, dye_h | signal scale, equal in both arms | vehicle minus blank at s9 (same wells) | nothing
+reader_gain | signal scale, which cancels in the ratio | vehicle minus blank, blank wells | nothing
+reader_offset_rfu | additive offset, which is subtracted with the blank | blank wells (same offset) | nothing
+
+s1 | WATCHED | Every fault acts on both arms equally, and the count, the vehicle well image and the confluence reading would show any large change.
+s2 | WATCHED | Sampling and stain faults only bias the count, which s4 readings and the vehicle well image would show.
+s3 | WATCHED | Chamber, bubble and focus faults affect both arms equally, and the sharpness, bubble, density and vehicle well image readings would show them.
+s4 | WATCHED | Optics and size faults only change the count, and background, density, viability and diameter readings cover them.
+s5 | WATCHED | Dilution errors affect both arms equally and are caught by the volume readings and the vehicle well image.
+s6 | BLIND | treated_cells_k can load extra cells into the treated wells only, which would mask inhibition, and only a vehicle well is imaged.
+s7 | BLIND | A low dose, weak compound or DMSO fault would shrink the effect and no reading sees the compound, while the incubator displays only cover temperature and CO2, so the lab's "checked" note is wrong.
+s8 | WATCHED | Timing, evaporation, attachment and contamination faults would be seen in the vehicle confluence, cloudiness and incubator readings.
+s9 | WATCHED | Gain, dye and offset faults affect both arms alike, and the blank and vehicle-minus-blank readings share the same reader path, so the lab's note holds here.

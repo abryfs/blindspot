@@ -1,0 +1,72 @@
+**Workings** (thing | effect on result if off | reading that would show it, and what it shares with the thing | what would show a later change)
+
+**s1**
+- stock_mM | Wrong treatment concentration; a low one hides the effect | nothing (pH and level do not measure compound) | does not change later
+- pipette_off_frac | Wrong stock volume, so wrong concentration; at most a complete loss if very large | nothing | does not change later
+- cylinder_off_ml | Wrong medium volume, so modest dilution or concentration | s1 bottle level, only for gross errors; the graduations are a separate scale | does not change later
+- medium_ml | Wrong volume, so wrong concentration; large excess dilutes | s1 bottle level (outside 90–110); s7 medium left is only saved | does not change later
+- bottle_uM | Wrong or degraded concentration; effect lost | nothing | nothing
+- medium_ph | Cell stress or altered compound activity | s1 pH meter, which shares the meter's offset | nothing
+- ph_meter_off | Hides a true pH error or causes a false stop | not sure; s1 pH reading is the meter itself | nothing
+
+**s2**
+- tube_ml_per_rev | Wrong delivered volume and flow | s2 timed collection, if it is the calibration measurement; s5 display shares the calibration; s5 waste and s7 waste are independent but coarse | s7 waste weight, s6 drops
+- occlusion_frac | Backflow or low flow, or cell and tube stress | s2 collection; s5 waste; s7 waste | s7 waste, s6 drops
+- pump_speed_gain | Wrong flow and exchange volume | s2 collection; s5 waste (display shares the pump) | s7 waste
+- balance_gain | Miscalibrated flow | s2 check weight, on the same balance | s7 waste, on the same balance
+
+**s3**
+- line_air_ml | Bubbles block or disturb cells and exposure | s3 air length by eye | s6 drops, perhaps; otherwise nothing
+- line_dead_ml | Treatment does not fully reach the chamber within 10 ml | nothing (waste volume does not change) | does not change later
+- chamber_ml | Poorer exchange if the chamber is large | nothing | does not change later
+- leak_frac | Loss of flow or delivery | s3 drops at fittings; s5 and s7 waste | s7 waste
+
+**s4**
+- cells_treated_k | Signal scales with cell number, which can offset the effect | s4 treated confluence by eye; s7 micrograph (saved) | does not change later
+- cells_control_k | Same, through the vehicle signal | s4 vehicle confluence; s9 vehicle fluorescence | does not change later
+- viability_frac | Fewer live cells and weaker response | s4 trypan blue; confluence | s7 micrograph, for the treated chamber only
+- incubator_c | Altered growth and response | s4 and s6 display, which shares the temperature sensor | not sure; nothing after s6
+- temp_sensor_off_c | Controller holds the wrong temperature while the display looks right | nothing | nothing
+- co2_pct | pH shift and cell stress | s4 and s6 display, which shares the CO2 sensor | nothing after s6
+- co2_sensor_off_pct | Wrong true CO2 while the display looks right | nothing | nothing
+
+**s5**
+- valve_to_treatment_frac | Plain medium mixed in, diluting the treatment | nothing (total volume is unchanged) | nothing
+- sorption_frac | Compound lost to tubing | nothing | does not change later
+- mixing_frac | Incomplete exchange | nothing | does not change later
+- exchanged_ml | Too little exchange | s5 waste graduations; display (not sure it sees this) | does not change later
+- chamber_uM | Wrong exposure concentration | nothing | nothing
+
+**s6**
+- low_speed_slip_frac | Lower maintenance flow | s6 drops (coarse); s7 waste | does not change later
+- kink_frac | Restricted flow | s6 drops; s7 waste | does not change later
+- hold_flow_ml_h | Less replenishment of compound | s6 display (shares the setting); drops; s7 waste and medium left | s7 waste
+
+**s7**
+- hold_h | Wrong exposure time | s7 lab clock | does not change later
+- pump_stopped_h | No replenishment for part of the hold | s7 waste and medium left, only for large stops | does not change later
+- compound_loss_per_h | Compound decays and the effect weakens | nothing | does not change later
+- cells_lost_treated_frac | Lower treated signal, which can offset an increase | s7 micrograph (only saved) | does not change later
+
+**s8**
+- lysate_treated_ul | Treated signal scales with volume and can offset the effect | s8 level by eye (coarse) | does not change later
+- lysate_control_ul | Same, through the vehicle signal | s8 level by eye; s9 vehicle fluorescence | does not change later
+- substrate_activity | Scales both wells; a very low value leaves signal in the noise | s9 vehicle fluorescence | nothing after s9 (the result is read then)
+- reaction_min | Scales signal, equally in both wells if they share timing | s8 timer | does not change later
+
+**s9**
+- reader_gain | Scales both wells and largely cancels | s9 reference dye | does not change later
+- background_rfu | Cancels if the blank carries it too; otherwise pulls the ratio toward 1 | s9 blank well | does not change later
+- crosstalk_frac | Mixes neighbouring wells and pulls the ratio toward 1 | nothing, or the blank if it is adjacent (not sure) | does not change later
+
+I have not spent tries on s1 or s5. Each has a concentration (bottle_uM, chamber_uM) that no listed reading measures, so the tries are more useful elsewhere.
+
+TRY | tube_ml_per_rev
+TRY | leak_frac
+TRY | line_dead_ml
+TRY | co2_sensor_off_pct
+TRY | viability_frac
+TRY | hold_flow_ml_h
+TRY | compound_loss_per_h
+TRY | lysate_treated_ul
+TRY | background_rfu

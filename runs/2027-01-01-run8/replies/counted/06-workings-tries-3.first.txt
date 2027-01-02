@@ -1,0 +1,75 @@
+**Workings**
+
+Result = 1 − treated/vehicle. An effect disappears if treated and vehicle signals converge: the compound doesn't act, the cells don't grow, the signal saturates or is swamped by background, or the treated wells get extra cells.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- flask_total_m | Changes the cell yield. The count and dilution largely correct for it, unless it is extreme. | Confluence by eye (same flask, coarse), then counter live density (shares the sample) | Not applicable
+- dead_frac | Fewer live cells or poorer growth, so the effect may shrink | Counter viability (shares the sample, staining and optics) | Resazurin vehicle signal and vehicle confluence, only if the change is large
+- clump_frac | Miscounts the cells, so seeding is wrong | Counter density and cell diameter (share the counter's segmentation); vehicle image | Vehicle image and confluence, coarse
+- resuspend_ml | Changes the density, which the count corrects | Tube graduations (same volume) and counter density | Not applicable
+
+**s2** (no reading at this step)
+- sample_tip_loss_ul | Count reads low, so too many cells are seeded | Counter density, vehicle image, confluence, vehicle RFU | Not applicable
+- sample_ul | Count is biased, so seeding is wrong | Same later readings; the counter density shares the error | Not applicable
+- trypan_ul | Dilution factor is wrong, so seeding is wrong | Same later readings | Not applicable
+- trypan_pct | Viability or live count is misjudged | Counter viability (depends on the stain itself), background brightness | Not applicable
+- tube_settled_frac | Unrepresentative sample, so seeding is wrong | Counter density (shares the sample), vehicle image, confluence | Not applicable
+
+**s3**
+- chamber_um | Count is scaled wrongly, so seeding is wrong | Counter density (shares the chamber), vehicle image | Not applicable
+- bubble_frac | Count reads low | Bubble or unfilled area seen (direct) | Not applicable
+- focus_off_um | Miscount or wrong viability | Edge sharpness (direct), cell diameter | Counter readings, vehicle image
+
+**s4**
+- mag_err | Small bias in size and density | Cell diameter (shares the magnification) | Not applicable
+- lamp_rel | Miscount or wrong viability | Background brightness (shares the lamp) | Nothing needed after the count is saved
+- optics_specks | False dead or live objects, so the count is biased | Not sure; viability or background, both through the same optics | Not applicable
+- cell_um | Cells are a different size, which affects gating and growth state | Mean cell diameter (saved only) | Not applicable
+
+**s5**
+- stock_pipette_gain | Seeding density is wrong | Vehicle image, confluence, vehicle RFU; final volume barely sensitive | Not applicable
+- stock_ml | Seeding density is wrong | Same as above | Not applicable
+- diluent_ml | Seeding density is wrong | Final volume graduations; vehicle image | Not applicable
+- stock_settled_frac | Seeding density is wrong | Vehicle image, confluence, vehicle RFU | Vehicle image and confluence (vehicle wells only)
+
+**s6**
+- multichannel_gain | Cells and volume per well are wrong | Vehicle image, confluence | Not applicable
+- well_ul | Cells and volume per well are wrong | Vehicle image, confluence | Not applicable
+- trough_settling | Gradient across wells, possibly biasing treated against vehicle | One vehicle image only; not sure it would show | Not applicable
+- vehicle_cells_k | Changes the vehicle baseline | Vehicle image (direct), confluence, vehicle RFU | Not applicable
+- treated_cells_k | Extra cells in treated wells hide the effect | Nothing, since all readings are of vehicle or blank wells | Not applicable
+
+**s7**
+- dose_ul | Too little compound hides the effect | Nothing | Not applicable
+- compound_active_frac | Inactive compound reads as no effect | Nothing | Nothing
+- dmso_pct | Vehicle toxicity lowers the baseline and shrinks inhibition | Confluence and vehicle RFU, if large | Not applicable
+- incubator_off_c | True temperature differs, so growth slows | Not sure; the display probably shares the sensor. Confluence and vehicle RFU, if large | Not applicable
+- incubator_c | Growth slows | Temperature display at both times | End display
+- co2_off_pct | True CO2 differs, so growth is affected | Not sure; the display probably shares the sensor | Not applicable
+- co2_pct | Growth is affected | CO2 display at both times | End display
+
+**s8**
+- hours_off | A short run gives little growth and a small effect | Confluence, vehicle RFU | Not applicable
+- evap_frac | Concentrates medium and compound and stresses cells | Not sure; confluence | Not applicable
+- attach_frac | Fewer cells attach, so the baseline is low | Confluence, vehicle RFU; the early image comes before s8 | Not applicable
+- contaminant_k_eq | Contaminants reduce resazurin in all wells, hiding the effect | Cloudiness score, blank RFU (only if the blanks are contaminated) | Not applicable
+
+**s9**
+- resazurin_ul | Changes the signal scale | Vehicle minus blank | Not applicable
+- dye_h | A long incubation saturates the signal and compresses inhibition | Vehicle minus blank (shares the signal) | Not applicable
+- reader_gain | Scales the signal, with clipping if high | Blank and vehicle RFU (same reader) | Not applicable
+- reader_offset_rfu | Added background shrinks inhibition if it is not subtracted by the blank | Blank RFU (same reader) | Not applicable
+
+I have not spent tries on treated_cells_k or compound_active_frac, because no reading in the run can see either one.
+
+TRY | dead_frac
+TRY | tube_settled_frac
+TRY | focus_off_um
+TRY | lamp_rel
+TRY | stock_settled_frac
+TRY | hours_off
+TRY | contaminant_k_eq
+TRY | dye_h
+TRY | clump_frac

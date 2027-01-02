@@ -1,0 +1,45 @@
+led_output_err | Not sure. It reads as an error in LED output, so excitation and antibody signal scale with it. Low output shrinks the difference. | LED power at s1 and s6, through the photodiode, if output here means real emitted light. The positive control peak at s5 uses the same light and camera. | The end-of-scan LED power, saved only.
+led_power_mw | Low power shrinks the signal and the difference. High power could saturate it. | LED power at s1 (photodiode, shares any photodiode error), then the positive control at s5. | End-of-scan LED power, saved only. A change after that point matters little.
+photodiode_err | The LED power reading is wrong. It affects the result only if the power is set or corrected from it (not sure). | The LED power readings share the fault itself. The positive control peak is independent of the photodiode. | Nothing.
+filter_shift_nm | Less far-red excitation or collection, or more bleed-through and background. The difference could vanish. | Positive control peak at s5, only if the loss is large. The photodiode probably does not see the filter. | Does not change later.
+label_swap_frac | Treated and control slides are exchanged, pulling the difference towards zero (about half swapped gives zero). | Nothing: barcodes are on the swapped labels and still match the list. | Does not change later.
+slide_tilt_um | Parts of the section are out of focus, giving a weaker or blurred signal. | DAPI sharpness and focus map residual at s4. A fitted map can follow a plane tilt. | Does not change later.
+coverslip_dev_um | Spherical aberration lowers sharpness and signal. | DAPI sharpness at s4, which shares the optics. | Does not change later.
+coverslip_dirt_frac | Blocks or scatters light over part of the tissue. | DAPI sharpness, if focus points are hit. Nuclei count at s8, weakly. | Does not change later.
+bubble_frac | Local loss of signal or focus. | DAPI sharpness or residual, and nuclei count, all weakly. | Does not change later.
+stain_left_frac | Not sure. It seems to be leftover stain that adds background or nonspecific signal and dilutes the difference. | Blank glass background at s7 if it is on the glass (saved only). Otherwise nothing. | Does not change later.
+preview_lamp_rel | The preview is too dim or bright, so the tissue outline is wrong. | Outlined area at s3, which comes from the same preview. | Does not change later.
+preview_off_mm | The outline is displaced from the real tissue, so blank glass is averaged in or tissue is lost. | Nothing much: the area is unchanged by a shift. Nuclei count at s8, weakly. | Does not change later.
+on_tissue_frac | A lower fraction of the outline on tissue dilutes the signal. | Outlined area, possibly not. Nuclei count at s8, weakly. | Does not change later.
+tissue_area_mm2 | Not sure. It is a wrong outline area, so tissue is missed or glass included. | Outlined area at s3, from the same outline. Nuclei count at s8. | Does not change later.
+autofocus_bias_um | All planes are defocused, lowering or blurring the signal. | DAPI sharpness at s4, computed by the same focusing system. | Does not change later.
+focus_err_um | Defocus and loss of signal. | DAPI sharpness and focus residual. | Does not change later.
+chroma_um | The far-red offset is wrong, so the antibody channel is defocused while DAPI stays sharp. | Nothing at s4, since both readings are DAPI. Positive control peak at s5, weakly. | Does not change later.
+objective_dirt_frac | Signal is lost and haze added. | DAPI sharpness, and positive control peak at s5. | Does not change later.
+stage_z_drift_um | The scan goes out of focus after the map is built. | DAPI sharpness at s4, only if it is present then. | Nothing.
+exposure_err | Not sure. It is an error in the actual exposure, which scales the signal or saturates it. | Positive control peak at s5. | Does not change later.
+exposure_ms | A short exposure gives weak signal. A long one saturates and compresses the difference. | Positive control peak at s5, which shares the exposure. | Does not change later.
+camera_gain_rel | Scales the difference. | Positive control peak at s5, through the same camera. | Does not change later.
+camera_offset_cts | An additive offset cancels in the difference, unless it clips or is subtracted wrongly. | Dark frame at s5. Blank glass at s7. | Blank glass background, saved only.
+room_leak_cts | Additive background, mostly removed by background subtraction. Uneven leak adds noise or bias. | Dark frame at s5, if the shutter state lets it see room light. Blank glass at s7. | Blank glass background, saved only.
+chip_temp_c | Dark current and noise rise, with little effect on the mean difference. | Dark frame at s5 and chip temperature at s6. | Chip temperature at s6.
+pos_ctrl_rel | The control slide is off, which affects only the exposure check, not the samples, unless exposure is set from it. | Positive control peak, which shares the slide itself. | Does not change later.
+bleach_frac | Antibody signal fades and the difference shrinks. | Nothing: the positive control was read before the scan. | Does not change later.
+tiles_dropped_frac | Tissue data are missing, and a large loss biases the mean. | Tiles written at s6. Stitching residual at s7. | Does not change later.
+stage_step_err_frac | Tiles are misplaced, leaving gaps or double counting. | Stitching residual at s7. | Does not change later.
+vignette_frac | Uneven illumination, mostly removed by flat-field correction. | Stitching residual or blank background, weakly. | Does not change later.
+channel_shift_px | DAPI masks miss the antibody signal, diluting it. | Nothing listed: the stitching residual does not compare channels. | Does not change later.
+stitch_err_px | Seams misregister signal, a small effect unless large. | Stitching residual at s7, from the same stitching. | Does not change later.
+bg_debris_cts | Background is overestimated and over-subtracted, possibly clipping the signal. | Blank glass background at s7, which shares the measurement and is saved only. | Does not change later.
+seg_miss_frac | Fewer nuclei are measured, mainly adding noise. | Nuclei count at s8. | Does not change later.
+group_mix_frac | Slides are put in the wrong group, pulling the difference to zero. | Nothing. | Does not change later.
+mask_grow_px | Masks include surroundings and dilute the signal. | Nothing: the nuclei count is unchanged unless nuclei merge. | Does not change later.
+
+TRY | stage_z_drift_um
+TRY | filter_shift_nm
+TRY | preview_off_mm
+TRY | chroma_um
+TRY | bleach_frac
+TRY | exposure_ms
+TRY | channel_shift_px
+TRY | room_leak_cts

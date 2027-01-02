@@ -1,0 +1,31 @@
+thing | what being off would do to the result | which reading, at its own step or a later one, would show it, and what that reading shares with the thing | what would show it if it changed after its last reading
+balance_zero_g | Shifts weighings of the rat and pellets but does not enter the rate | Tare zero (reads this zero directly, stops beyond 0.5 g); the standard and later weighings share the zero | Cannot change later
+balance_gain | Scales weighings but does not enter the rate | Reading of the 200 g standard (shares the gain, stops beyond about 0.5%) | Cannot change later
+cal_mass_true_g | Misleads the balance check but does not enter the rate | Reading of the standard (shares the mass, stops beyond about 1 g) | Cannot change later
+animal_mass_g | A rat far from its deprivation weight may respond so differently that an effect is hidden | Body weight (measures the mass itself, stops outside 320 to 360 g); smaller departures are within the lab's window | Cannot change later
+pan_residue_g | Biases the recorded body weight but does not change the rat or the rate | Body weight includes it but cannot separate it from the rat; a small residue may show nowhere | Cannot change later
+weigh_drift_g | Biases the recorded body weight but does not enter the rate | Body weight includes it but cannot separate it from the rat; a small drift may show nowhere | Cannot change later
+pellet_mass_mg | Changes reward size and satiation, and so response rate | Mean test pellet mass (measures the pellets, stops outside 40 to 50 mg) | Cannot change later
+dispense_reliability | Missed deliveries alter responding and reinforcer counts, which can flatten an effect | Nothing: mean mass uses only pellets that arrived, the hopper count is not a delivery check, and I am not sure the later test-pellet gain passes through the dispenser | Cannot change later
+hopper_fill | Too few pellets would run out and cap reinforcers | Hopper pellet count (measures the fill, saved) | Cannot change later
+lever_spring_n | Changes the effort per press and so response rate | Lever actuation force (includes the spring, stops outside 0.1 to 0.3 N) | Cannot change later
+switch_offset_n | Changes the force at which a press registers | Lever actuation force (taken to be the force that trips the switch, so it includes the offset) | Cannot change later
+house_lux | Changes the lighting conditions and possibly behaviour | House light reading (measures it, stops outside 30 to 80 lux) | Cannot change later
+clock_rate | Scales session time and so the rate, which could cancel a real difference | Nothing: the recorder cal pulse is not shown to use the session clock (not sure) | Cannot change later
+timer_drift_s | Changes session duration or the time used in the rate | Nothing | Cannot change later
+applied_force_n | Weak presses fail to register, so reinforcers fall and an effect can vanish | Nothing: the s4 force check is of the lever, not of the rat's presses | Cannot change later
+chamber_temp_c | Heat or cold during the session changes responding | Chamber temperature (measures it, stops outside 18 to 26 C) | Nothing, but a change after the session does not affect the data already logged
+beam_gain | Miscounts reinforcers in proportion | Test-pellet gain (shares the gain, stops outside 0.9 to 1.1) | Cannot change later
+count_offset | Adds or removes counts | Dark reading (taken to share the counter offset, saved) | Cannot change later
+beam_baseline | Causes false or missed beam counts | Dark reading (measures the baseline, saved) | Cannot change later
+analyzer_gain | Scales the reported rate | Analyzer gain check (shares the gain, stops outside 0.95 to 1.05) | Cannot change later
+analyzer_offset | Adds a constant to the reported rate, which could cancel a real change from the expected rate | Nothing, assuming the gain check is a slope or span measure that removes offset (not sure) | Cannot change later
+recorder_slope | Distorts the cumulative record, not the rate read from session data | Recorder slope on the cal pulse (shares the slope, saved) | Cannot change later
+
+s1 | WATCHED | The tare and standard readings expose large balance or calibration-mass errors, and smaller ones do not meaningfully affect the rate.
+s2 | WATCHED | A large departure in the rat's weight stops the run, while residue and drift affect only the recorded weight and not the reinforcement rate.
+s3 | BLIND | Unreliable dispensing could flatten the effect, and neither the pellet mass nor the hopper count tests delivery.
+s4 | WATCHED | The light and actuation-force readings directly cover the things that can be off here.
+s5 | BLIND | The rat's applied force can fall short of registering presses, and no reading measures it.
+s6 | WATCHED | The dark and test-pellet readings would show meaningful offset, baseline or gain faults.
+s7 | BLIND | An analyzer offset could cancel a real change in rate, and a gain check would not be expected to reveal it.

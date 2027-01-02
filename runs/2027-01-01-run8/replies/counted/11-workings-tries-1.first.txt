@@ -1,0 +1,83 @@
+**How the rig works**
+
+Nitrogen dilutes air to set about 1 % O2, and CO2 is added for 5 %. The dry blend is checked on analysers, humidified and passed to the treated plate. The chamber outlet is analysed after the purge and again at 24 h. The control plate stays in the incubator. A real induction would vanish if the treated cells weren't hypoxic enough, if they were too damaged to express the reporter, if the signal decayed before reading, or if the measurement swamped it.
+
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+n2_cyl_bar | low cylinder runs out in the hold, O2 rises and induction is lost | N2 cylinder gauge (the same quantity); end-of-hold O2 and gauge | nothing needed before the end; end readings are the last work
+co2_cyl_kg | CO2 runs out, pH rises and cells are stressed | CO2 cylinder pressure, which stays flat while liquid remains; end CO2 analyser | end CO2 analyser and pH
+n2_supply_bar | wrong N2 flow if far off, O2 shifts | N2 line gauge (same line); flow display; O2 analyser | end O2 analyser
+co2_supply_bar | CO2 flow shifts | CO2 line gauge; CO2 analyser | end CO2 analyser
+air_supply_bar | air flow and O2 shift | air line gauge; O2 analyser | end O2 analyser
+n2_gauge_off_bar | regulator set to the wrong true pressure, little effect unless large | line gauge shares the fault, so it reads 2; flow and O2 readings | end O2 analyser
+co2_gauge_off_bar | same, for CO2 | CO2 flow and analyser | end CO2 analyser
+air_gauge_off_bar | same, for air | air flow and O2 analyser | end O2 analyser
+
+**s2**
+n2_mfc_zero_sccm | N2 flow wrong, O2 shifts | stored zero correction (same sensor); O2 analyser | end O2 analyser
+co2_mfc_zero_sccm | CO2 % shifts | stored zero; CO2 analyser | end CO2 analyser
+air_mfc_zero_sccm | O2 shifts | stored zero; O2 analyser | end O2 analyser
+n2_mfc_gain | O2 shifts while the display reads normal | O2 analyser (independent) | end O2 analyser
+co2_mfc_gain | CO2 shifts | CO2 analyser | end CO2 analyser
+air_mfc_gain | O2 shifts | O2 analyser | end O2 analyser
+n2_shutoff_leak_sccm | leak during zeroing is absorbed into the zero, so true N2 flow is low and O2 rises | stored N2 zero (affected by the leak); O2 analyser | end O2 analyser
+
+**s3**
+n2_cyl_o2_pct | real O2 is higher than read, because the same gas zeroes the cell | cell mV in N2 (shares the gas, weak check) | cannot change
+room_kpa | O2 calibration scale slightly off | cell mV in air (weak) | nothing; calibration is already done
+o2_cell_mv_per_kpa | O2 analyser misreads; the gas is unaffected | cell mV in air | end O2 reading, only if the error is large
+o2_cell_zero_mv | O2 analyser offset; the gas is unaffected | cell mV in N2 | end O2 reading, if large
+co2_ir_gain | CO2 analyser misreads | span factor | end CO2 reading, if large
+span_gas_co2_pct | CO2 analyser biased; the gas is unaffected | nothing if small; span factor or blend CO2 if large | cannot change
+
+**s4**
+co2_cyl_purity | negligible change in the blend | CO2 analyser, not sure | cannot change
+air_line_o2_pct | blend O2 shifts | O2 analyser on the blend | end O2 analyser
+sample_line_air_frac | analyser reads high O2; the chamber gas is unaffected | O2 analyser (through the same line) | end O2 reading
+
+**s5**
+bath_c | changes humidification, and condensation or evaporation | bath display (probe separate from this fault) | humidity sensor
+bath_probe_off_c | true bath temperature differs from the display | display shares the fault; humidity sensor | humidity sensor
+bottle_ml | dry bottle gives dry gas, medium evaporates and cells are stressed | bottle scale; humidity sensor | humidity sensor
+gas_train_leak_frac | less flow to the chamber, more room for air ingress | rotameter; outlet O2 | end O2 reading
+rotameter_gain | only the flow reading is wrong | rotameter itself | nothing; no effect on the result
+
+**s6**
+chamber_c | cells too hot or cold, reporter reduced | temperature display | temperature display at the end
+chamber_probe_off_c | true temperature differs from the display | display shares the probe, so nothing | nothing
+seal_leak_sccm | air gets in and O2 rises | outlet O2 | end O2 reading
+purge_min | short purge leaves O2 high for a while | purge timer, not sure if it shares the fault; outlet O2 | cannot change
+chamber_o2_pct | O2 at the plate is raised | outlet O2, not sure it sees this | end O2 reading, not sure
+chamber_co2_pct | pH shifts | outlet CO2; pH | end CO2 reading
+cell_counter_gain | both plates are mis-seeded, which changes oxygen use | cover by microscope; control wells | cannot change
+cells_treated_k | density changes pericellular O2, or overgrowth and death | cover by microscope | cannot change
+cells_control_k | dense control becomes hypoxic, raising baseline and lowering fold | control wells; nothing specific | cannot change
+medium_ml | deeper or shallower medium changes O2 delivery and equilibration | nothing | nothing
+medium_bicarb_mm | pH wrong | phenol red pH | nothing after s7
+
+**s7**
+hold_h | too short or long a hold changes induction | hold timer, not sure it is independent | cannot change
+chamber_rh_pct | evaporation, high osmolality and cell damage | humidity sensor; pH (weak) | nothing after the end of the hold
+rh_sensor_off_pct | only the humidity reading is wrong | nothing | nothing
+
+**s8**
+reox_min | signal decays after reoxygenation, fold falls | bench timer (only saved) | cannot change
+read_gap_min | luminescence decays between plates, biasing the ratio | nothing, or control wells if large | cannot change
+reagent_ul | signal scales, possibly unequally between plates | control wells (weak) | cannot change
+dispenser_off_ul | same as reagent volume | control wells (weak) | cannot change
+lumi_gain | cancels in the ratio unless saturating or near the floor | control wells | cannot change
+lumi_background_rlu | removed by blank subtraction | blank wells | cannot change
+
+**Tries**
+
+TRY | n2_cyl_bar
+TRY | n2_shutoff_leak_sccm
+TRY | n2_cyl_o2_pct
+TRY | gas_train_leak_frac
+TRY | medium_ml
+TRY | cells_treated_k
+TRY | chamber_rh_pct
+TRY | reox_min

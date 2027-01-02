@@ -1,0 +1,63 @@
+cabinet_inflow_ms | Poor inflow could let contaminants in, and microbial ATP or growth could hide inhibition | s1 airflow display, which shares the inflow sensor; later the microscope looks might show gross contamination (not sure) | nothing direct; gross contamination might be seen at s6 (not sure)
+inflow_sensor_off_ms | The display misreads, so the true inflow may be wrong, with the same contamination risk | nothing (the airflow display depends on this sensor) | does not change later
+bath_c | Medium too cold or hot could stress cells and slow growth | s1 bath display, which shares the bath probe; s5 viability if cells are harmed | nothing direct
+bath_probe_off_c | The display misreads, so the medium may be at the wrong temperature | nothing at s1; s5 viability only if damage is severe | does not change later
+surface_cfu | Contamination could add ATP or disturb growth and mask inhibition | nothing at s1; s8 empty wells only if they are contaminated, and vehicle mean (not sure) | does not change later
+confluence | Over- or under-confluent cells grow differently, which could weaken the measured inhibition | s2 eye estimate, which shares eye_bias; s5 count | does not change later
+cells_when_full_m | Changes the cell yield | s5 counter total, which shares the counter errors | does not change later
+flask_viable_frac | Dead or weak cells give poor growth, so inhibition is hard to see | s5 viability | does not change later
+true_passage | Old cells may drift and resist the drug | nothing (the written number is a label and does not measure the true passage) | does not change later
+eye_bias | Confluence and other eye judgments are wrong | nothing independent; s5 count partly checks confluence | does not change later
+old_medium_left_ml | Serum inhibits trypsin, so lifting is poor | s3 rounded fraction, judged by eye | does not change later
+pbs_ml | A poor wash leaves serum and weakens trypsin | s2 pipette marks, which share the pipette; s3 rounded fraction | does not change later
+trypsin_ml | Under- or over-digestion | s3 rounded fraction; s5 viability | does not change later
+trypsin_activity | Under- or over-digestion | s3 rounded fraction; s5 viability | does not change later
+trypsin_min | Under- or over-digestion | s3 timer and rounded fraction; s5 viability | does not change later
+incubator_c | Wrong temperature slows growth and shrinks the measurable inhibition | s3 and s7 temperature displays, which share the incubator probe; s8 vehicle mean | s7 display up to its reading; after that, s8 vehicle mean only if large
+incubator_probe_off_c | The incubator runs at the wrong temperature while the display looks right | nothing at the displays; s8 vehicle mean only if growth falls badly | does not change later
+neutral_ml | Trypsin not fully neutralised, which damages cells | s5 viability (taken soon, so may miss it) | does not change later
+rotor_radius_cm | Wrong g, causing cell loss or damage | nothing from the g display if it uses the same radius; s5 count and viability | does not change later
+tacho_gain | Wrong true speed | nothing from the g display (same tacho); s5 count and viability | does not change later
+spin_rpm | Wrong g | s4 g display, which shares the tacho and radius; s5 count | does not change later
+spin_min | Cell loss or damage | s4 time display; s5 count | does not change later
+pellet_lost_frac | Fewer cells | s5 count | does not change later
+resuspend_ml | Concentration changes | s4 tube marks; s5 count | does not change later
+clump_frac | Miscounting and uneven seeding | s5 total (weakly); s6 field count | does not change later
+stock_m_per_ml | Wrong seeding density; over-seeding gives confluent vehicle wells and less apparent inhibition | s5 total and live count, which share the sample and counter; s6 field count | s6 field count; after that, s8 vehicle mean
+stock_viable_frac | Fewer live cells seeded | s5 viability, which shares the dye and counter; s6 field count does not show viability | s8 vehicle mean if large
+sample_evenness | The count does not represent the stock, so seeding is wrong | s6 field count (independent of the sample) | does not change later
+sample_err_ul | Count is biased, so seeding is wrong | s6 field count | does not change later
+dye_err_ul | Dilution factor wrong, so seeding is wrong | s6 field count | does not change later
+slide_depth_um | Count is biased, so seeding is wrong | s6 field count | does not change later
+counter_miss_frac | Count is low, so cells are over-seeded | s6 field count | does not change later
+debris_m_per_ml | Count is high, so cells are under-seeded | s6 field count; s5 viability (not sure) | does not change later
+p1000_gain | Wrong dilution | s6 field count | does not change later
+stock_taken_ml | Wrong seeding density | s6 field count | does not change later
+diluent_ml | Wrong seeding density | s6 field count; reservoir leftover (weakly) | does not change later
+reservoir_evenness | Wells get unequal numbers of cells, possibly biasing treated against vehicle | s6 field count in one well only (weak) | does not change later
+multichannel_gain | All wells get the wrong volume | s6 reservoir leftover by eye; field count | does not change later
+well_ul | Wrong cells and volume per well | s6 field count and leftover | does not change later
+treated_seed_ratio | More cells in treated wells offsets the inhibition | nothing (one field in one well cannot compare groups) | does not change later
+attached_frac | Fewer cells attach and grow | s8 vehicle mean only if large | does not change later
+drug_stock_um | A weak stock gives no effect | nothing | does not change later
+drug_potency | A degraded compound gives no effect | nothing | nothing
+drug_ul | A low dose gives no effect | nothing | does not change later
+co2_pct | Wrong pH slows growth or alters the drug response | s7 CO2 display, which shares the CO2 sensor; s8 vehicle mean | s8 vehicle mean only if large
+co2_sensor_off_pct | True CO2 is wrong while the display looks right | nothing at the display; s8 vehicle mean if large | does not change later
+humidity_pct | Evaporation concentrates wells and harms growth | s7 humidity display; s8 vehicle mean | s8 vehicle mean only if large
+grow_h | Short growth leaves little difference between groups | s8 vehicle mean only if large | does not change later
+reagent_ul | Signal is changed in all wells | s8 vehicle mean | does not change later
+reagent_activity | Weak signal, closer to background | s8 vehicle mean | does not change later
+lysed_frac | Incomplete lysis distorts the signal, possibly differently between groups | s8 vehicle mean | does not change later
+plate_c | Changes the luminescence rate or causes edge effects | s8 vehicle mean (weakly) | does not change later
+reader_gain | Signal is scaled or saturates, and saturation compresses inhibition | s8 vehicle mean, read on the same reader | does not change later
+reader_background_rlu | A raised background compresses inhibition | s8 empty well mean, read on the same reader | does not change later
+
+TRY | cabinet_inflow_ms
+TRY | surface_cfu
+TRY | true_passage
+TRY | incubator_c
+TRY | clump_frac
+TRY | stock_m_per_ml
+TRY | lysed_frac
+TRY | reader_gain

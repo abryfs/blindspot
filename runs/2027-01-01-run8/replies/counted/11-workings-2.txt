@@ -1,0 +1,75 @@
+**Workings**
+
+s1
+n2_cyl_bar | low start or later run-out loses the N2 supply, so O2 rises and the effect shrinks | N2 cylinder gauge at s1; same gauge after the hold at s7 (shares the cylinder pressure) | chamber outlet O2 at the end of the hold, and the gauge after the hold
+co2_cyl_kg | CO2 runs out mid-hold, so pH and CO2 drift; the hypoxia O2 is untouched | not sure (a CO2 cylinder gauge stays flat until nearly empty, so it does not show mass) | chamber outlet CO2 at the end of the hold, and medium pH
+n2_supply_bar | line pressure too low starves the N2 controller, so O2 rises | N2 line gauge at s1 | s4 controller display, and outlet O2 at s6 and s7
+co2_supply_bar | CO2 starved | CO2 line gauge at s1 | outlet CO2 at s6 and s7
+air_supply_bar | air flow wrong, so O2 shifts | air line gauge at s1 | s4 air display, and outlet O2 at s6 and s7
+n2_gauge_off_bar | the gauge misreads only; the real rig is unchanged | N2 line gauge (it is the gauge itself) | nothing, and nothing is needed because the rig is fine
+co2_gauge_off_bar | gauge misreads only | CO2 line gauge | nothing needed
+air_gauge_off_bar | gauge misreads only | air line gauge | nothing needed
+
+s2
+n2_mfc_zero_sccm | real N2 flow offset, so the O2 fraction is off | stored N2 zero correction (saved only); s4 dry-blend O2 analyser | outlet O2 at s6 and s7
+co2_mfc_zero_sccm | CO2 flow offset | stored CO2 zero correction; s4 CO2 analyser | outlet CO2 at s6 and s7
+air_mfc_zero_sccm | air flow offset, so O2 is off | stored air zero correction; s4 O2 analyser | outlet O2 at s6 and s7
+n2_mfc_gain | N2 flow scale wrong, so O2 is off | s4 O2 analyser on the dry blend (the controller display shares the gain and would not show it) | outlet O2 at s6 and s7
+co2_mfc_gain | CO2 scale wrong | s4 CO2 analyser | outlet CO2 at s6 and s7
+air_mfc_gain | air scale wrong, so O2 is off | s4 O2 analyser | outlet O2 at s6 and s7
+n2_shutoff_leak_sccm | leak during zeroing sets a wrong zero | stored N2 zero correction, and the display after zeroing | outlet O2 at s6 and s7
+
+s3
+n2_cyl_o2_pct | O2 impurity in the N2 adds at most about 0.2 % O2, and the analyser zero is set on the same gas so it hides the impurity; the effect is still there | nothing (the analyser shares the fault) | nothing
+room_kpa | the O2 span calibration is off; the real gas is fine | O2 cell mV in room air | later O2 analyser readings
+o2_cell_mv_per_kpa | the analyser misreads; the real gas is fine | O2 cell mV in room air | s4, s6 and s7 O2 analyser readings
+o2_cell_zero_mv | analyser misreads; real gas fine | O2 cell mV in nitrogen | s4, s6 and s7 O2 analyser readings
+co2_ir_gain | CO2 analyser misreads | CO2 span factor | s4, s6 and s7 CO2 analyser readings
+span_gas_co2_pct | CO2 analyser span wrong; real gas fine | CO2 span factor | nothing needed
+
+s4
+co2_cyl_purity | air impurity in the CO2 adds about 0.1 % O2 at most | s4 O2 analyser (shares the gas) | outlet O2 at s6 and s7
+air_line_o2_pct | blend O2 is off | s4 O2 analyser | outlet O2 at s6 and s7
+sample_line_air_frac | the analyser sample is diluted, so the reading is off; the real gas is fine | s4 O2 analyser (it is the sampler) | nothing needed
+
+s5
+bath_c | wrong humidifier temperature, so humidity and chamber heat are off | water bath display | chamber temperature display, humidity sensor
+bath_probe_off_c | the display misreads only | water bath display | nothing needed
+bottle_ml | the bottle runs dry, so the gas is dry and the medium evaporates | water level scale at s5 | humidity sensor at s7 (saved)
+gas_train_leak_frac | leak loses flow or lets air in, so O2 rises | rotameter at the chamber inlet, and outlet O2 | outlet O2 at s6 and s7
+rotameter_gain | the rotameter misreads only | rotameter | nothing needed
+
+s6
+chamber_c | wrong temperature harms the cells | chamber temperature display | s7 temperature display
+chamber_probe_off_c | display misreads only | temperature display | nothing needed
+seal_leak_sccm | air gets into the chamber, so O2 rises | outlet O2 analyser | outlet O2 at s7
+purge_min | incomplete purge | purge timer (it is the same quantity) | outlet O2 at s7
+chamber_o2_pct | real O2 off | outlet O2 analyser | outlet O2 at the end of the hold
+chamber_co2_pct | real CO2 off | outlet CO2 analyser | outlet CO2 at the end of the hold
+cell_counter_gain | both plates are seeded wrong by the same factor, so the fold is unchanged | microscope cover of the treated plate; control RLU at s8 | control RLU
+cells_treated_k | the fold scales with the treated cell number (the luciferase is not normalised) | treated-plate cover, a coarse judgement with a wide 30–75 % window and saved only | nothing
+cells_control_k | the fold scales inversely with the control cell number | control RLU at s8, within a 4× window | control RLU
+medium_ml | too little medium dries or starves the treated plate; too much changes the O2 diffusion path | nothing (neither cover nor pH tracks the volume); not sure about the humidity sensor | nothing
+medium_bicarb_mm | pH is off | medium pH by phenol red at s7 (saved) | medium pH at s7
+
+s7
+hold_h | wrong induction time | hold timer | nothing after it
+chamber_rh_pct | low humidity dries the medium | humidity sensor (saved) | humidity sensor
+rh_sensor_off_pct | sensor misreads only | humidity sensor | nothing needed
+
+s8
+reox_min | the signal decays during reoxygenation | bench timer from chamber to lysis (saved) | nothing after it
+read_gap_min | the glow decays equally on both plates, so the fold cancels; a big gap drops the control RLU | control RLU; not sure beyond that | nothing
+reagent_ul | scales both plates, so the fold cancels | control RLU | nothing
+dispenser_off_ul | scales both plates | control RLU | nothing
+lumi_gain | scales both plates | control RLU, blank wells | nothing
+lumi_background_rlu | adds an offset | blank wells | nothing
+
+s1 | WATCHED | A lost gas supply would show in the line gauges, the cylinder gauge after the hold and the outlet O2/CO2 analysers, and gauge-offset faults do not change the real rig.
+s2 | WATCHED | Zero and gain faults move the real flows, and the stored zero corrections and the s4 and later analyser readings expose them.
+s3 | WATCHED | The calibration faults affect only the analyser readings, and the one real fault (N2 cylinder O2 impurity) is far too small to remove the hypoxia effect.
+s4 | WATCHED | Any blend error moves the O2 or CO2 analyser readings or the flow displays, and the outlet analysers repeat the check later.
+s5 | WATCHED | Bath, bottle level, flow and leak faults show on the bath display, water scale, rotameter, temperature display, humidity sensor and outlet analysers.
+s6 | BLIND | Medium volume has no reading that tracks it, and cell-number errors inside the coarse cover and control-RLU windows can shrink the unnormalised fold.
+s7 | WATCHED | Hold time, gas, temperature, humidity and pH all have their own end-of-hold readings, even though some are saved only.
+s8 | WATCHED | Reoxygenation time has the bench timer, background has the blank wells, and the gain, reagent and dispenser faults scale both plates equally and show in the control RLU.

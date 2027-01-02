@@ -1,0 +1,51 @@
+**Workings**
+
+thing | what being off would do | which reading would show it, and what it shares | what would show it if it changed after its last reading
+
+- balance_off_g | wrong sucrose mass, so the cutting solution osmolality is off and the slices are less healthy, with a smaller or absent drug effect | s1 osmometer, which measures the same solution | nothing, because it is fixed in the solution and the solution is used in s5
+- water_off_ml | wrong water volume, so the osmolality is off and slice health suffers | s1 osmometer, same solution | nothing
+- cut_osm | true osmolality is off and slice health suffers | s1 osmometer, same solution | later slice count and baseline slope would only partly show damage
+- osmometer_off | the osmometer misreads, but the solution itself is fine, so there is no effect on the result unless it causes a false stop | s1 osmometer | not applicable
+- gas_co2_pct | wrong CO2 fraction gives wrong pH and poorer slices | s1 pH meter, which measures the same bath | later baseline slope and slice count only partly
+- ph_meter_off | the operator adjusts to a misread pH, so the true pH is off while the reading looks fine | s1 pH meter, but it is the faulty instrument, so it shows nothing | slice count and baseline slope would only partly show damage
+- rotameter_off_l_min | the flow reading is wrong, so the true flow is off and oxygenation is poorer | s1 rotameter is the faulty instrument; the s6 rotameter is a different line | nothing
+- carbogen_l_min | true flow is off, poorer oxygenation | s1 rotameter, same flow | nothing after s1
+- chamber_c | warm cutting bath harms the slices | s2 and s5 thermocouple, same chamber | s5 thermocouple
+- ice_fill | the bath warms later | s2 and s5 thermocouple | s5 thermocouple
+- probe_off_c | the thermocouple misreads, but the true bath is fine | s2 and s5 thermocouple | not applicable
+- blade_dull | tissue damage and poorer slices | no direct reading; slices collected at s5 shares the cut quality | slices collected at s5
+- z_deflect_um | vertical vibration damages the tissue | s3 blade checker, same deflection | s5 slice count
+- vibrocheck_off_um | the checker is trimmed to a wrong zero, so the true deflection is off while the reading is fine | s3 checker is the faulty instrument | s5 slice count only
+- amp_off_mm | wrong amplitude, so cutting is poorer | s3 amplitude display, same quantity | s5 slice count
+- dissect_s | slow dissection worsens slice health | s4 stopwatch, same time | nothing
+- block_tilt_deg | tilted cut angle | s4 tilt by eye, same tilt | nothing
+- glue_hold | the block shifts during the cut | s4 brush nudge, same hold | s5 slice count and thickness
+- stage_gain | actual thickness is off | s5 thickness display, which is the setpoint and does not measure the real cut | nothing
+- advance_gain | actual thickness is off | s5 thickness display, same limit | nothing
+- slice_um | actual slice thickness is off, so the slices are too thin or too thick | s5 display shows only the setpoint; slice count does not measure thickness | nothing
+- dead_um | actual thickness is off | s5 display shows only the setpoint | nothing
+- recover_bath_off_c | the true recovery temperature is off while the display reads fine | s6 water bath display is the faulty instrument | nothing
+- recover_cool_c | the holding chamber is cooler than the bath | s6 bath display does not measure the chamber | nothing
+- recover_min_err | the recovery time is wrong | s6 notebook time, same quantity | nothing
+- recover_frit_open | the frit is partly blocked, so oxygenation is poor | s6 rotameter measures flow upstream of the frit | nothing
+- pump_gain | the perfusion rate is off | s7 cylinder volume, same flow | not sure
+- perf_ml_min | the flow changes later | s7 cylinder at that time | nothing
+- rec_c | the bath temperature is off | s7 thermistor, same bath, and the s8 end thermistor | s8 end thermistor
+- rec_probe_off_c | the operator sets the bath to a misread value, so the true temperature is off while the reading is fine | the thermistor is the faulty instrument, in s7 and s8 | nothing
+- elec_off_um | the electrode sits in the wrong place | s7 baseline slope, same electrode | nothing after baseline
+- stim_gain | the stimulation drifts after baseline, which scales the post-drug slope | baseline slope only before the change | nothing
+- amp_gain | the amplifier gain drifts after baseline, which scales the post-drug slope | baseline slope only before the change | nothing
+- creep_pct | the baseline drifts | s7 baseline change over 20 minutes | nothing after baseline
+- stock_mm | the drug concentration is wrong, so the dose is low | nothing | nothing
+- pipette_off_ul | the drug volume is wrong, so the dose is low | nothing | nothing
+- reservoir_off_ml | the reservoir volume is off, so the dose is diluted | s8 graduations, same volume, but only large errors leave the range | nothing
+- wash_min_err | the wash time is wrong | s8 wash time on the file, same quantity | nothing
+
+s1 | WATCHED | The osmometer, pH meter and rotameter each share the quantity that matters, and an instrument-only error leaves the true solution fine.
+s2 | WATCHED | The slicing chamber thermocouple is read at s2 and again at s5, so a change in chamber temperature would show.
+s3 | WATCHED | Blade checker and amplitude readings share the faults, and slice count at s5 would show cutting damage, including from a misread checker.
+s4 | WATCHED | The stopwatch, brush nudge and tilt readings each share their fault, and glue slipping later would show in the s5 slice count.
+s5 | BLIND | The controller thickness is a setpoint, so gain or thickness errors can change the real slice with no reading showing it.
+s6 | BLIND | The bath display does not show a true temperature error, and the rotameter does not show a blocked frit, so the lab note is wrong here.
+s7 | BLIND | A misset recording probe, or stimulation or amplifier gain drifting after baseline, can change the result with nothing in the readings showing it.
+s8 | BLIND | A wrong stock concentration or pipetted volume lowers the dose and no reading measures it.

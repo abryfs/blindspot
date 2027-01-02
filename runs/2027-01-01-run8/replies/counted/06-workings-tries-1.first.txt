@@ -1,0 +1,50 @@
+flask_total_m | changes cell yield and so suspension density; the count corrects for it unless density leaves the dilution's working range | live density (shares the counter and sample) and confluence by eye (independent, coarse) | not applicable
+dead_frac | fewer live cells or a poor culture; stain-based count corrects density if dead cells are stained, but unhealthy cells may grow poorly and blunt the inhibition | counter viability (shares stain, optics and sample); vehicle confluence and vehicle signal at s8 and s9 | vehicle confluence and vehicle minus blank, only if growth falls far
+clump_frac | miscounts live cells and gives uneven or wrong seeding density | counter mean diameter (saved only, not sure it registers clumps), live density; later the vehicle image and confluence | vehicle image and confluence, coarse
+resuspend_ml | changes density, which the count corrects | tube volume graduations (shares the volume itself), live density | not applicable
+sample_tip_loss_ul | wrong sample-to-dye ratio, so the density is misread and seeding is wrong | nothing at s2; live density, vehicle image, confluence and signal (density shares the error) | not applicable
+sample_ul | same as above: seeding density wrong | live density (shares the error); vehicle image, confluence and signal | not applicable
+trypan_ul | wrong dilution factor, so seeding density is wrong | counter background perhaps; vehicle image, confluence and signal | not applicable
+trypan_pct | misclassifies live and dead cells, so live density is wrong | viability and background brightness (share the stain); later vehicle growth readings | not applicable
+tube_settled_frac | unrepresentative sample, so seeding is too high or low | live density (shares the sample); vehicle image, confluence and signal | not applicable
+chamber_um | density scales with chamber depth, so seeding is wrong | nothing at s3; live density shares the error; vehicle image, confluence and signal | not applicable
+bubble_frac | less area is filled, so density is undercounted and wells are overseeded | bubbles seen in chamber (direct view); later vehicle growth readings | not applicable
+focus_off_um | miscounts cells and viability, so seeding is wrong | edge sharpness (shares the optics), viability, diameter; later vehicle growth readings | vehicle image, confluence and signal
+mag_err | wrong area and volume calibration, so density and diameter are biased | mean diameter (shares the magnification); later vehicle growth readings | not applicable
+lamp_rel | changes thresholding, so counts and viability are wrong | background brightness (direct), viability | nothing after the count matters, since the count is already saved
+optics_specks | debris is counted as live or dead cells, so density is wrong | viability, diameter, background (share the optics); vehicle growth readings | not applicable
+cell_um | changed cell size (cell state) may alter counter gating and growth | mean diameter (saved only) | not applicable
+stock_pipette_gain | wrong seeding density | final volume (too coarse); vehicle image, confluence and signal | not applicable
+stock_ml | wrong seeding density | calculated volume does not see it; final volume is coarse; vehicle growth readings | not applicable
+diluent_ml | wrong seeding density | final volume graduations (direct); vehicle growth readings | not applicable
+stock_settled_frac | transferred stock is richer or poorer than counted | nothing at s5; vehicle image, confluence and signal | vehicle image, confluence and signal
+multichannel_gain | wrong volume and cells per well, in all wells | vehicle image, confluence and signal | not applicable
+well_ul | wrong volume and cells per well | vehicle image, confluence and signal | not applicable
+trough_settling | cell number differs between wells dispensed first and last, which can bias treated against vehicle | one vehicle image (samples one position only) | not applicable
+vehicle_cells_k | vehicle signal is shifted; too few vehicle cells hides inhibition | vehicle image, confluence, vehicle minus blank | not applicable
+treated_cells_k | more treated cells offsets inhibition and reads as no effect | nothing (all later readings are on vehicle or blank wells) | not applicable
+dose_ul | less compound reduces the effect | nothing | not applicable
+compound_active_frac | inactive compound gives no effect | nothing | nothing
+dmso_pct | solvent toxicity or growth change compresses the inhibition | vehicle confluence and signal, if large and shared by vehicle | not applicable
+incubator_off_c | true temperature differs from the display, changing growth and effect | vehicle confluence and signal; the display shares the sensor and does not show it | not applicable
+incubator_c | temperature shift changes growth | temperature display at s7 and s8 | end display, but a transient excursion that recovers would show only through vehicle growth
+co2_off_pct | true CO2 differs from display, changing pH and growth | vehicle confluence and signal only | not applicable
+co2_pct | CO2 shift changes growth | CO2 display at s7 and s8 | end display, but a transient excursion shows only through vehicle growth
+hours_off | shorter incubation gives less growth difference and a smaller inhibition | vehicle confluence and signal | not applicable
+evap_frac | concentrates medium or compound, with edge effects | not sure; cloudiness no; vehicle confluence and signal weakly | not applicable
+attach_frac | fewer cells attach, changing growth and signal | vehicle confluence and signal | not applicable
+contaminant_k_eq | background metabolic signal in all wells dilutes the inhibition | cloudiness by eye; vehicle signal; blank wells if they are contaminated too (not sure) | not applicable
+resazurin_ul | changes signal scale, possibly non-linearity or toxicity | blank and vehicle minus blank | not applicable
+dye_h | too long saturates the dye and hides inhibition; too short lowers signal | vehicle minus blank | not applicable
+reader_gain | scales the signal, with possible clipping at high gain | blank and vehicle minus blank (share the reader) | not applicable
+reader_offset_rfu | additive offset cancels in blank subtraction unless clipping | blank RFU (saved only) | not applicable
+
+TRY | dead_frac
+TRY | tube_settled_frac
+TRY | focus_off_um
+TRY | lamp_rel
+TRY | stock_settled_frac
+TRY | contaminant_k_eq
+TRY | hours_off
+TRY | dye_h
+TRY | chamber_um

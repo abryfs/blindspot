@@ -1,0 +1,45 @@
+led_output_err | The LED gives more or less light than set. A large drop shrinks the antibody signal and the difference; a large rise could saturate it. | s1 LED power reading (photodiode, separate from the output error unless the loop uses it); s5 positive control peak; s6 end LED power | s6 end LED power (saved only) and s5 positive control
+led_power_mw | Less light shrinks the difference toward zero; more light may saturate. | s1 LED power, read by the built-in photodiode; s5 positive control peak, which shares the light path | s6 end LED power (saved only); a change after s6 does not matter
+photodiode_err | The power reading is wrong. If the LED is regulated from the photodiode, the real light is wrong too (not sure). | s1 and s6 power readings share the photodiode; s5 positive control would show a real light change | nothing
+filter_shift_nm | Excitation or emission misses the far-red dye, so signal is lost. | s5 positive control peak, if it uses the same dye and filter. The s1 photodiode is probably blind to it. | nothing
+label_swap_frac | Treated and control slides are exchanged; near half swapped gives no effect. | nothing (barcodes match the list whatever tissue is under the label) | nothing
+slide_tilt_um | Parts of the sections go out of focus and signal blurs. | s4 focus map residual and DAPI sharpness; the slot sensors may not show it | nothing
+coverslip_dev_um | Aberration or focus offset reduces signal and sharpness. | s4 DAPI sharpness (DAPI channel only) | nothing
+coverslip_dirt_frac | Light is blocked or scattered, lowering signal or raising background. | possibly s4 sharpness and s7 blank background (not sure) | nothing
+bubble_frac | Patches of tissue are imaged badly, diluting the signal. | possibly s3 outlined area, s4 sharpness or s8 nuclei count | nothing
+stain_left_frac | Wiping leaves or removes material on the slide; residue adds background or obscures signal (not sure). | possibly s7 blank background | nothing
+preview_lamp_rel | The preview is too dim or bright, so the tissue outline is wrong. | s3 outlined area and barcode reads | nothing
+preview_off_mm | The outline is displaced from the real tissue, so blank glass is averaged in and the difference is diluted. | nothing at s3 (area is unchanged by a shift); s8 nuclei count if nuclei are lost | nothing
+on_tissue_frac | Less of the outlined area is real tissue, diluting the signal. | s3 outlined area (only if the size changes); s8 nuclei count | nothing
+tissue_area_mm2 | The outlined area is wrong, so tissue is missed or glass included. | s3 outlined area, which is the same quantity; s8 nuclei count | nothing
+autofocus_bias_um | Both channels are defocused and the signal blurs. | s4 DAPI sharpness, which shares the camera and objective; the map residual would not show a constant bias | nothing
+focus_err_um | Images are defocused. | s4 DAPI sharpness and fit residual | nothing
+chroma_um | The far-red focus offset is wrong, so the antibody image alone is blurred. | nothing (the sharpness score is DAPI only) | nothing
+objective_dirt_frac | Signal is lost or scattered. | s4 DAPI sharpness; s5 positive control peak | nothing
+stage_z_drift_um | Focus drifts during the scan and the signal blurs. | s4 sharpness, only before the drift; s7 stitching residual probably would not show it | nothing
+exposure_err | The actual exposure differs from the set value, scaling the signal. | s5 positive control peak | nothing
+exposure_ms | Too short shrinks the difference; too long saturates it. | s5 positive control peak | nothing
+camera_gain_rel | Counts are scaled; low gain shrinks the difference and high gain clips it. | s5 positive control peak | nothing
+camera_offset_cts | Counts shift. Background subtraction mostly removes this, unless clipping at zero or full scale occurs. | s5 dark frame | s7 blank background (saved only)
+room_leak_cts | Stray light adds a pedestal, mostly subtracted. | s5 dark frame, if taken with the same light path (not sure) | s7 blank background
+chip_temp_c | Dark current and noise rise. | s5 dark frame; s6 chip temperature | s6 chip temperature; nothing after that
+pos_ctrl_rel | The control slide is brighter or dimmer than believed. It does not alter the samples, but the exposure check is misjudged. | s5 positive control peak, which is the same slide | nothing
+bleach_frac | The far-red signal fades, shrinking the difference, possibly unevenly by scan order. | nothing (the s6 LED power and tile count do not see the dye) | nothing
+tiles_dropped_frac | Tissue is missing from the average. | s6 tiles written; s7 stitching residual | nothing
+stage_step_err_frac | Tiles are misplaced, leaving gaps or overlaps. | s7 stitching residual | nothing
+vignette_frac | Uneven illumination; flat-field correction may not remove it. | possibly s7 stitching residual | nothing
+channel_shift_px | DAPI masks are misaligned with the antibody image, diluting the signal. | nothing (the stitching residual is not a between-channel check) | nothing
+stitch_err_px | Local misplacement near seams. | s7 stitching residual | nothing
+bg_debris_cts | Background is overestimated on some slides and over-subtracted, which could cancel the difference if it affects treated slides. | s7 blank background on treated slides (saved only); it does not cover control slides | nothing
+seg_miss_frac | Nuclei are missed, which biases or adds noise to the mean. | s8 nuclei count | nothing
+group_mix_frac | Slides are assigned to the wrong group; about half mixed gives no effect. | nothing | nothing
+mask_grow_px | Masks include surroundings or shrink, diluting the signal. | nothing (the nuclei count is unchanged) | nothing
+
+TRY | stage_z_drift_um
+TRY | led_power_mw
+TRY | chroma_um
+TRY | preview_off_mm
+TRY | bleach_frac
+TRY | exposure_ms
+TRY | bg_debris_cts
+TRY | filter_shift_nm

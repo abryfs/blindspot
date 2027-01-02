@@ -1,0 +1,41 @@
+air_mmhg | Pressure differing at calibration is absorbed if the barometer reads it correctly. A later change shifts both saturation readings roughly in proportion, so the difference changes slightly; only an extreme change would erase it. | Handset barometer at s1 (735 to 775), which reads this same pressure plus its own offset. Gain at s1 depends on it too. | Upstream DO range would show only a large shift; otherwise nothing.
+barometer_off_mmhg | Wrong calibration gain, so both DO readings are scaled; the difference is erased only if the scale collapses. | Barometer range and gain at s1. The barometer reading contains the offset itself, so a small offset passes. | Not sure whether the meter uses the barometer after calibration. If it does, only the upstream DO range, for large errors.
+cup_temp_c | Wrong saturation value or gain, scaling both readings slightly to moderately. | Cup temperature (10 to 30, from the sonde thermistor) and gain at s1. | Nothing needed once calibration is done; not sure a later change has any effect.
+thermistor_off_c | Wrong temperature compensation and mg/L conversion at calibration and in the river; a common offset largely cancels in the difference, but a later jump between the two logs would not. | Cup, standard and river temperatures, all from this same thermistor. | Downstream temperature range (8 to 24), which shares the thermistor, so only large errors.
+cup_humidity | Air in the cup not saturated, so the gain is wrong and both readings are scaled slightly. | Gain at s1 (0.85 to 1.15), insensitive to small errors. | Cannot change later.
+cap_sensitivity | At calibration it is compensated by the gain. A later loss lowers subsequent readings and a loss between the logs can cancel the effect. | Gain at s1 (same cap); upstream DO range for changes before s4. | Nothing after the upstream log, except possibly an implausible downstream value, which has no range.
+std_us | Wrong cell constant, so conductivity and the salinity correction are slightly off; negligible on the difference. | Cell constant (4.5 to 5.5); river conductance, which shares the calibration. | Cannot change later.
+std_temp_c | Wrong temperature compensation of the standard, giving a small cell constant error; negligible on DO. | Cell constant; standard temperature (saved, same thermistor). | Cannot change later.
+cell_k | Conductivity and salinity correction wrong; negligible unless huge. | Cell constant at s2; conductance upstream and downstream (300 to 500). | Downstream conductance, which uses the same cell.
+river_c | Changes DO saturation and solubility; a change between the logs could offset part of the effect. | Water temperature upstream (same water, via thermistor). | Downstream temperature range (8 to 24).
+river_us | Small salinity correction change; negligible. | Upstream conductance. | Downstream conductance.
+depth_off_m | Depth reading wrong, so the sonde sits at the wrong depth; little effect unless it is out of water or on the bed. | Depth upstream, which contains the offset and so cannot show it. | Downstream depth readings share the same offset; nothing.
+up_depth_m | Upstream sample taken from a different depth; little effect unless the stream is stratified or the sensor is exposed to air. | Depth upstream (same depth sensor). | Not sure; nothing after the upstream log.
+river_do_mgl | A background fall between the upstream and downstream logs cancels the real gain. | Upstream DO range and drift at s4, which see only the value at that time. | Nothing: there is no later upstream recheck.
+response_s | A slow sensor does not equilibrate, so a downstream value stays near its earlier value. | 30 s change at s4 (same sensor; a very slow response can look flat). Settling time is only saved. | Nothing reliable downstream; no downstream drift reading.
+up_cut_short_min | Upstream logged before settling, biasing the upstream value towards the previous reading, possibly high. | 30 s change; settling time from the log (saved); upstream DO range. | Cannot change later.
+up_settle_min | Same as above if settling is too short. | 30 s change; settling time; upstream DO range. | Cannot change later.
+up_bubble | A bubble pushes the upstream reading towards saturation and shrinks the difference. | Upstream DO range (4 to 7.5), same sensor; 30 s change may be flat. | Cannot change later.
+air_lpm | Less air reduces the true gain. | Rotameter at s5 and at the end of the wait (the latter only saved). | Nothing after s6.
+rotameter_gain | Rotameter misreads, so the operator sets the wrong true flow. | Rotameter readings, which share the fault; pressure gauge (saved) is independent. | Pressure gauge is not reread; nothing.
+hose_leak | Air is lost after the rotameter, so the aerator gets less and the effect shrinks. | Pressure gauge at s5 (saved); rotameter may not respond. | Nothing.
+wait_cut_short_min | Downstream logged before aerated water arrives, giving no effect. | Waiting time on the watch (25 to 45). | Cannot change later.
+wait_min | Same if the wait is too short. | Waiting time on the watch. | Cannot change later.
+stream_ms | Slow flow means aerated water has not arrived; fast flow changes dilution and gas exchange. | Float speed at s6 (saved, surface only). | Nothing.
+reach_m | A longer reach means late arrival or more loss of oxygen to air. | Nothing; float speed and watch do not measure distance. | Cannot change later.
+down_depth_m | Sonde above or below the aerated water. | Downstream depth at s7 and during the log at s8 (same depth sensor). | Depth during the log.
+down_lateral_m | Sonde outside the plume reads background water, giving no effect. | Tape distance (saved, -0.7 to 0.7). | Nothing.
+plume_half_m | A narrow or shifted plume misses the sonde, giving no effect. | Nothing; the tape measures the sonde, not the plume. | Nothing.
+down_cut_short_min | Downstream logged before settling, so it stays near the earlier value. | Downstream settling time (saved). | Cannot change later.
+down_settle_min | Same if settling is too short. | Downstream settling time (saved). | Cannot change later.
+sensor_film | A film consumes oxygen or blocks exchange, lowering or slowing the downstream reading and cancelling the effect. | Nothing; there is no post-run check. | Not sure it changes later; nothing.
+down_bubble | A bubble pushes the downstream reading towards saturation, which mostly inflates the difference unless the water is supersaturated. | Nothing. | Cannot change later.
+
+TRY | cap_sensitivity
+TRY | river_do_mgl
+TRY | response_s
+TRY | hose_leak
+TRY | stream_ms
+TRY | plume_half_m
+TRY | sensor_film
+TRY | up_bubble

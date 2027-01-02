@@ -1,0 +1,87 @@
+**Assumptions used throughout.** The sheet does not say where each fault sits, so I judged it from what the thing is. Pipetting, liquid, seating and optical faults can hit one well while the controls stay normal. Instrument settings and shared reagents hit the sample and control wells alike.
+
+## Workings
+
+**s1**
+
+dna_ng_ul | Too little DNA gives weak or no product. | A260 stock reading, which measures this stock but also counts RNA and any zero offset. It stops the run only below 10. | Cannot change later.
+rna_ng_ul | RNA inflates A260, so the stock is over-diluted and less DNA goes in. | A260/A280 and A260/A230 may move, but not reliably. The A260 concentration shares the fault and looks plausible. | Cannot change later.
+salt_mm | Carried-over salt can inhibit PCR in sample wells. | A260/A230 only partly, if the salt absorbs at 230 nm; otherwise nothing. The positive control probably does not share the sample's salt. | Cannot change later.
+nano_zero_ng_ul | A positive offset overstates the stock, so it is over-diluted. | Not sure. The A260 reading carries the offset itself and shows it only if it leaves 10–200. | Cannot change later.
+mix_pipette_err | A wrong mix volume can weaken amplification. | Liquid level by eye, for large errors only; it looks at the actual well. | Cannot change later.
+template_pipette_err | Little or no template in a sample well gives no product. | Nothing reliable, since the missing volume can leave the level within 18–32. | Cannot change later.
+mix_ul | Too little mix can make the reaction fail. | Liquid level by eye, for large shortfalls; smaller ones may pass. | Cannot change later.
+template_ul | A missed template gives a false negative. | Nothing, if the well level stays within range. The controls are other wells. | Cannot change later.
+air_bubble_ul | A bubble displaces liquid or disturbs heating. | Level by eye is not sure; the s3 bubble view shows bubbles that remain. | Cannot change later.
+polymerase_activity | Low activity gives less product. | Positive control, which shares the master mix. | Positive control, read at the end.
+contam_copies | Contamination gives false positives, not false negatives. | No-template control, which shares reagents but not necessarily the same well. | Not applicable to a false negative.
+
+**s2**
+
+platen_c | A poor or damaging seal leads to evaporation. | Platen display, seal rings by eye and the s6 level. The display shares the platen control. | s6 level, for large loss.
+platen_sensor_off_c | The true platen temperature is wrong, affecting the seal. | Seal rings and the s6 level. The display shares the sensor and would not show it. | s6 level.
+dwell_s | A short dwell gives a weak seal; a long one can deform it. | Seal rings and the s6 level. | Cannot change later.
+air_bar | Wrong pressure gives a poor seal. | Pressure gauge, seal rings and s6 level. | s6 level.
+gauge_off_bar | True pressure differs from the displayed value. | Seal rings and s6 level. The gauge shares the fault. | s6 level.
+film_offset_mm | Some wells are left unsealed and evaporate. | Seal rings (up to 10% unsealed can pass) and s6 level. | Cannot change later.
+seal_leak | Evaporation concentrates the reaction, and severe loss stops it. | s6 level, which looks at the remaining liquid. Small losses pass but are unlikely to erase product. | s6 level; the film is then removed.
+plate_warp_mm | Warp causes local sealing or heating problems. | Seal rings and s6 level for sealing. A heating effect is not sure. | Cannot change later.
+
+**s3**
+
+spin_rpm | A slow spin leaves liquid or bubbles out of place. | Speed display, which shares the centrifuge's speed sensing. | Cannot change later.
+spin_s | A short spin leaves liquid on the walls. | Bubble view covers bubbles only; nothing shows wall liquid. | Cannot change later.
+bubble_ul | Bubbles disturb the reaction. | Bubble view from under the plate. | Cannot change later.
+wall_ul | Template or much of the reaction stays on the wall and does not amplify. | Nothing. The s6 respin returns the liquid, so the level looks normal. | Cannot change later.
+
+**s4**
+
+block_c | Wrong temperature weakens PCR. | Block display and positive control; the control shares the block. | Positive control.
+block_sensor_off_c | True block temperature is wrong. | Positive control. The block display shares the sensor. | Positive control.
+lid_c | A cold lid causes condensation; a hot lid may stress the plate. | Lid display and positive control. | Positive control and s6 level.
+lid_sensor_off_c | Same effects, with the display looking normal. | Positive control and s6 level, for large effects. | Same.
+seat_gap_mm | A local or tilted gap leaves sample wells too cool to amplify. | Nothing if the positive control sits in a well that is seated properly. The block display measures the block, not the well. | Cannot change later.
+hot_start_s | Too short a hold leaves polymerase inactive. | Run log and positive control. | Cannot change later.
+
+**s5**
+
+denature_c | Poor denaturation reduces product. | Cycler display (shares the sensor) and positive control. | Cannot change later.
+anneal_c | Wrong annealing reduces product. | Cycler display and positive control. | Cannot change later.
+extend_s | Short extension reduces product. | Run log and positive control. | Cannot change later.
+cycles_done | Too few cycles reduce product. | Cycle log and positive control. | Cannot change later.
+water_lost_ul | Water loss concentrates the reaction, possibly stopping it. | s6 level, for large loss. | Cannot change later.
+condensate_ul | Water or reaction moves onto the film or walls, and the sample well can fail. | Nothing, because the respin returns it before the level check. | Cannot change later.
+
+**s6**
+
+hold_c | Little effect on finished product. | Hold display, which shares the sensor. | Nothing needed for a false negative.
+hold_h | Little effect on finished product. | Nothing. | Cannot change later.
+respin_rpm | Poor recovery changes volume, with little loss of concentration. | Speed display. | Cannot change later.
+peel_loss_ul | Volume is lost but concentration is unchanged. | Level by eye and the s7 tip check. | Cannot change later.
+splash_in_ul | Slight dilution or carry-over, not enough to erase a strong product. | Nothing for small amounts. | Cannot change later.
+
+**s7**
+
+aliquot_pipette_err | Too little sample lowers the reading. | Tip by eye, which looks at the actual liquid. | Cannot change later.
+aliquot_ul | A missing aliquot reads as no product. | Tip by eye. | Cannot change later.
+dye_ul | Wrong volume changes the signal. | Dye plate level, for large errors. | Cannot change later.
+dye_strength | Weak dye lowers all signals. | Standard and positive control, which share the dye. | The same wells, read together with the sample.
+dark_min | Minor signal change. | Bench timer. | Cannot change later.
+std_true_ng_ul | A stronger standard than labelled makes results read low. | Standard counts and positive control, for large errors. Both depend on this standard. | Cannot change later.
+
+**s8**
+
+lamp_gain | Signals scale together and largely cancel against the standard. | Standard and blank counts. | Read at the same time.
+reader_background | Shifted background biases the conversion. | Blank well, which shares the reader. | Read at the same time.
+well_block_frac | An obstructed sample well reads low or as zero. | Nothing, since the blank, standard and controls are other wells. | Nothing changes before the result is read.
+
+## Verdicts
+
+s1 | BLIND | A sample well can miss its template while its level stays in range and the control wells behave normally.
+s2 | WATCHED | A seal fault bad enough to stop a reaction should show as lost liquid at s6, and smaller losses should not erase the product.
+s3 | BLIND | Liquid left on a sample well's wall can prevent amplification, and the later respin hides it.
+s4 | BLIND | A local seating gap can stop sample wells amplifying while the block display and a properly seated positive control look normal (this depends on the gap being uneven).
+s5 | BLIND | Heavy condensation in a sample well can stop its reaction, then be spun back down before anyone checks the level.
+s6 | WATCHED | Faults here mostly change volume or dilute slightly, which should not turn real product into no effect.
+s7 | WATCHED | A missing aliquot is visible in the tip, and large dye or standard errors should show in the standard or positive control.
+s8 | BLIND | An obstruction over a sample well lowers only that well's signal, and no control reading shares it.

@@ -1,0 +1,51 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+organic_ml | Changes solvent strength and so retention. A large error could move the peaks out of the integration window, so both read near zero. | Cylinder organic reading, which is the same measurement that sets the volume. Standard, control and closing retention times are independent effects of composition. | Control and closing retention times (not treated directly)
+buffer_ml | Shifts composition and retention. | Cylinder buffer reading (same measure); retention times | cannot change later
+buffer_ph | Could shift analyte retention or response. | pH meter, which shares any meter offset; retention times | cannot change later
+ph_meter_offset | Buffer is at the wrong pH while the meter may read in range. | pH meter shares the fault. Retention times only if the analyte is pH-sensitive (not sure). | cannot change later
+dissolved_air_frac | Bubbles cause flow and baseline disturbance, possibly distorting a sample peak. | Pressure, baseline and retention readings (not sure how sensitive) | Overnight pressure alarm (wide range) and closing standard; a transient could be missed
+pump_delivery_frac | Changes retention and peak area (area varies inversely with flow). | Pressure, retention times, standard area | Control and closing retention times, closing standard percent
+column_temp_c | Shifts retention. | Oven display, which shares the oven sensor; retention times | Oven display, control and closing retention times
+oven_sensor_offset_c | True temperature is wrong while the display looks right. | Oven display shares the fault; retention times | Retention times
+column_resistance | Raises pressure, with little effect on the result. | Pump pressure, which shares the pressure sensor | Overnight pressure alarm
+pressure_sensor_offset_bar | No effect on concentration. | Pressure reading (shares the sensor) | nothing needed
+column_plates | Broadens peaks, which could lose the analyte into interference or poor integration. | Standard plate count | Closing standard percent and retention only; plate count is not re-read
+column_volumes_run | Not sure; probably poor equilibration and retention drift. | Standard retention time | cannot change later
+lamp_output_frac | Changes noise; area ratios are largely unaffected. | Lamp energy | Closing standard percent
+wavelength_offset_nm | Changes response, possibly losing sensitivity. | Deuterium line; standard area | Closing standard percent
+background_mau | Baseline offset, removed by autozero. | Baseline after autozero | nothing, or closing standard if large
+std_mass_mg | Scales the result; cannot easily make it zero. | Balance display (same balance); standard area | cannot change later
+balance_gain | Scales the result slightly. | Check weight (same balance) | cannot change later
+std_flask_ml | Scales the result. | Standard area, saved only | cannot change later
+std_purity_frac | Scales the result. | nothing at its step; standard area only for a large error | nothing (closing uses the same standard)
+pipette_gain | Scales both samples. At a large error it scales the difference. | Vial fill levels (coarse, by eye) | cannot change later
+control_extract_ul | Too much control extract raises the control and can cancel the effect. | Control fill level (insensitive to this) | cannot change later
+treated_extract_ul | Too little treated extract can cancel the effect. | Treated fill level (insensitive) | cannot change later
+diluent_ul | Scales concentrations. | Fill levels | cannot change later
+filter_recovery_frac | Loses analyte; large losses shrink the difference. | nothing | cannot change later
+control_in_treated_frac | Dilutes treated with control and shrinks the difference. | nothing | cannot change later
+tray_temp_c | Degradation or evaporation of samples over the queue. | Tray display (shares the sensor); run log | Run log tray display, saved only
+tray_sensor_offset_c | True tray temperature is wrong while the display looks right. | nothing independent | nothing
+syringe_delivery_frac | Common scaling that cancels against the standard. A change later scales the samples. | Standard area | Closing standard percent
+needle_height_error_mm | Could draw air or sediment and give a short injection. | Standard area and blank | Closing standard, which may use a different vial from the samples
+std_bubble_ul | Lowers standard area and inflates results. | Standard area, saved only; closing standard percent | cannot change later
+carryover_frac | Carries one sample into the next and can shrink or bias the difference. | Blank after the standard | nothing (not sure about closing)
+start_delay_min | Shifts apparent retention. | Standard retention time | cannot change later
+control_bubble_ul | Lowers control area, which inflates the effect for an increase or masks a decrease. | nothing (control retention unaffected) | cannot change later
+treated_bubble_ul | Lowers treated area and can cancel a real increase. | nothing | cannot change later
+queue_delay_h | Samples wait longer and may degrade. | nothing, unless retention or closing drifts | cannot change later
+closing_bubble_ul | Affects only the closing check, not the result. | Closing standard percent | cannot change later
+control_baseline_error_mau | Shifts the control area and can cancel the effect. | nothing | cannot change later
+treated_baseline_error_mau | Shifts the treated area and can cancel the effect. | nothing | cannot change later
+
+TRY | organic_ml
+TRY | column_plates
+TRY | wavelength_offset_nm
+TRY | tray_temp_c
+TRY | needle_height_error_mm
+TRY | treated_bubble_ul
+TRY | treated_baseline_error_mau
+TRY | pump_delivery_frac

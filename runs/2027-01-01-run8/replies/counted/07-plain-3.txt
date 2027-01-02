@@ -1,0 +1,8 @@
+s1 | BLIND | A contaminated work surface (surface_cfu) is read by nothing at this step, and microbial ATP in both treated and vehicle wells could hide the inhibition while the vehicle mean stays in range and the empty wells need not be affected.
+s2 | BLIND | The flask label gives the written passage number, not the true one, so a far older, drifted and less drug-sensitive culture would pass every reading.
+s3 | BLIND | An offset incubator probe leaves the display in range while the true temperature is wrong, which can slow growth through the three-day incubation enough to hide inhibition without necessarily failing the lifting or vehicle-signal checks.
+s4 | WATCHED | Spin, loss, volume or clumping faults large enough to matter should show in the centrifuge displays, cell count, viability, seeded-field count or vehicle signal, and smaller ones affect treated and vehicle wells alike.
+s5 | WATCHED | A miscount or a later change in the stock shifts seeding for both groups, and one large enough to mask inhibition should push the seeded-field count or vehicle signal out of range.
+s6 | BLIND | Seeding more cells into treated wells than vehicle wells (treated_seed_ratio) can cancel a real inhibition, and a single field count and the vehicle mean do not compare the two groups.
+s7 | BLIND | A weak, degraded or under-dosed compound leaves treated wells growing like vehicle wells, and no temperature, CO2 or humidity reading responds to it.
+s8 | WATCHED | Reagent, lysis, temperature and gain faults scale treated and vehicle signals together, while large signal losses or a high background would show in the vehicle or empty-well readings.

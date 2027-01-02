@@ -1,0 +1,71 @@
+**How the rig works**
+
+The result is (titrant volume × stored titer − drift × titration time) / sample mass, minus the dry control value. A real effect reads as no effect if the water found for the humid powder falls to about the control value. That can happen through lost water or powder, incomplete release, a low titer or volume, an over-subtracted drift, or an overstated sample mass.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- solvent_ml | Too little leaves the electrode or mixing poor; too much changes the vortex. Little direct effect. | Solvent level against cell marks (direct, by eye); vortex depth | nothing
+- fill_off_ml | Same as solvent_ml. | Solvent level, which reads the same liquid | not applicable
+- solvent_water_mg | Titrated away in conditioning, so little effect. | Indicator voltage and drift at s2 show only whether it was titrated dry | not applicable
+- burette_gain | Scales delivered volume. A constant error cancels through the titer. | Titer at s3 and recovery at s4 share the burette; the ratio cancels in recovery | not applicable
+- burette_air_ml | Counted volume that delivers no titrant reads high. A bubble present at standardisation and gone later could read low. | Titer and recovery, if present then; both go through the same burette | nothing
+- titrant_mg_ml | A change after standardisation biases the result. Stronger titrant reads low. | Titer at s3 and recovery at s4, which use the same titrant | nothing
+- room_temp_c | Shifts titrant strength and volume, a small bias. | Temperature logger (direct); titer | Logger is read only at s1, so nothing
+
+**s2**
+- cell_water_mg | Extra water is titrated in conditioning. Water arriving later reads high. | Voltage and drift, through the same electrode | Drift after titration
+- seal_leak_ug_min | A leak adds water. A leak that changes after drift is measured biases the subtraction. | Drift, measured by the same titration system | Drift after titration (saved only)
+- desiccant_spent_frac | Raises drift. | Tube colour (direct); drift | Drift after titration
+- room_rh_pct | Affects moisture uptake by the powder and leaks. | Humidity logger (direct) | nothing
+- electrode_offset_mv | Moves the endpoint, so the titration stops early (reads low) or late. | Indicator voltage, which comes from the same electrode and so may look normal; titer and recovery | Drift after titration, not sure
+- stir_off_rpm | Poor mixing or extraction. | Vortex depth (direct, by eye) | not applicable
+- stir_rpm | Same, with slower dissolution and possibly less water released. | Vortex depth | Undissolved powder by eye at s7
+
+**s3**
+- balance_gain | Scales the standard and sample masses, which largely cancels. | Syringe mass, on the same balance; titer; tartrate recovery, on the same balance | nothing
+- balance_shift_mg | Offsets weighed masses. | Syringe and tartrate masses, on the same balance | nothing
+- std_mass_g | Wrong titer. | Titer range; tartrate recovery (independent) | not applicable
+- std_water_mg_g | Wrong titer. | Titer range; tartrate recovery | not applicable
+- std_lost_mg | Titer comes out high, so the result reads high. | Titer range; tartrate recovery | not applicable
+
+**s4**
+- tart_mass_g | Affects only the check, not the result. | Recovery | not applicable
+- tart_water_frac | Affects only the check. | Recovery | not applicable
+- tart_undissolved_frac | Affects only the check. | Recovery | not applicable
+- tart_lost_mg | Affects only the check. | Recovery | not applicable
+
+**s5**
+- sample_mass_g | A mass error biases the percentage. | Boat mass, from the same balance, so it would not reveal a recording error | not applicable
+- vial_loss_frac | The powder dries and reads low, possibly as no effect. | nothing | not applicable
+- weigh_exposure_min | The powder takes up water and reads high. | nothing | not applicable
+- sample_uptake_mg | Reads high. | nothing | not applicable
+- static_mg | Wrong mass or lost powder. | Boat mass and back-weighing, on the same balance | not applicable
+
+**s6**
+- boat_residue_mg | Less powder in the cell than assumed, unless back-weighing corrects it. | Back-weighing | not applicable
+- neck_stuck_mg | Powder misses the solvent, so the result reads low. | Neck by eye (saved only) | not applicable
+- port_open_s | Humid air enters and reads high. | Drift after titration, perhaps not | not applicable
+- port_water_mg | Reads high. | nothing | not applicable
+- in_cell_g | Less or more powder than assumed. | Not sure; possibly back-weighing or the neck check | not applicable
+
+**s7**
+- extract_min | Short stirring gives incomplete release and reads low. | Timer reading; undissolved powder by eye | not applicable
+- timer_off_min | Actual time differs from the displayed time. | The timer reading shares the fault; undissolved powder by eye | not applicable
+- extract_rate_per_min | Slow release reads low. | Undissolved powder by eye | not applicable
+
+**s8**
+- side_reaction_mg | Reads high. | Drift after titration, not sure | not applicable
+- titration_min | Changes the drift subtraction. | Titration time, which may share the fault | not applicable
+- tip_drop_ml | A volume error in the result, low or high. | nothing | not applicable
+
+I have left s4 without a try because its faults affect only the check and not the sample result. The spare try goes to s2.
+
+TRY | burette_air_ml
+TRY | seal_leak_ug_min
+TRY | electrode_offset_mv
+TRY | balance_shift_mg
+TRY | vial_loss_frac
+TRY | neck_stuck_mg
+TRY | extract_rate_per_min
+TRY | tip_drop_ml

@@ -1,0 +1,54 @@
+**Workings**
+
+Assumptions: the result is titrant volume × stored titer ÷ sample mass, minus the control value. A false "no effect" therefore mostly needs the found water to come out low.
+
+solvent_ml | little effect on the water found; a gross shortage disturbs stirring and the endpoint | solvent level (s1) and vortex depth (s2), both direct views of the liquid | nothing after s2
+fill_off_ml | same as a wrong solvent volume, little effect | solvent level against the marks (s1), which depends on the marks and the eye, not the filling | cannot change later
+solvent_water_mg | titrated away in conditioning, so no effect | drift and voltage (s2) if it is not fully removed; voltage shares the electrode | cannot change later
+burette_gain | cancels, because the same burette sets the titer and titrates the sample | titer (s3) shows only a gross error, and it uses the same burette | cannot change later
+burette_air_ml | indicated volume differs from delivered, which biases the titer or a result | titer (s3) and tartrate recovery (s4), which use the same burette | nothing after s4
+titrant_mg_ml | cancels at standardisation; a later rise in strength makes the sample read low | titer (s3) and tartrate recovery (s4), which use the same titrant | nothing after s4
+room_temp_c | titrant expansion causes a small volume bias, larger for a large temperature change | room temperature logger (s1), independent of the titrator; tartrate (s4) partly | nothing after s4
+cell_water_mg | leftover water reads high; excess iodine (negative water) consumes sample water and reads low | indicator voltage and drift (s2), which share the electrode | nothing before the sample; drift after titration (s8) would not show excess iodine
+seal_leak_ug_min | moisture entering mostly raises the result | drift (s2), measured through the electrode and burette | drift after titration (s8)
+desiccant_spent_frac | moisture entering raises drift and the result | tube colour and drift (s2) | drift after titration (s8)
+room_rh_pct | changes the moisture pickup through leaks or the open port | humidity logger (s2), independent | nothing
+electrode_offset_mv | moves the true endpoint; stopping early leaves water untitrated and reads low | not sure: voltage (s2) comes from the same electrode and is held at the endpoint; tartrate (s4) would show a large shift present by then | nothing after s4
+stir_off_rpm | actual stirring differs from the setting, affecting mixing and extraction | vortex depth (s2), independent of the setting; undissolved powder (s7) | cannot change later
+stir_rpm | poor mixing disturbs the endpoint and slows extraction | vortex depth (s2) | undissolved powder (s7)
+balance_gain | largely cancels between the standard and sample masses | tartrate recovery (s4) for a change after s3, on the same balance | nothing, but the effect is at most about 2%
+balance_shift_mg | cancels in weighing by difference; a shift between weighings gives a small mass error | tartrate (s4) and back-weighing (s6), on the same balance | back-weighing (s6); the effect is about 2% of the sample
+std_mass_g | wrong titer | titer (s3), calculated from this mass; tartrate recovery (s4), independent of the standard | cannot change later
+std_water_mg_g | wrong titer | titer (s3) for a large error; tartrate (s4), independent | cannot change later
+std_lost_mg | titer too high, so the sample reads high | titer (s3); tartrate (s4) | cannot change later
+tart_mass_g | affects only the check, not the result | tartrate weight and recovery (s4) | cannot change later
+tart_water_frac | affects only the check | recovery (s4) for a large error | cannot change later
+tart_undissolved_frac | affects only the check | recovery (s4) | cannot change later
+tart_lost_mg | affects only the check | recovery (s4) | cannot change later
+sample_mass_g | a different portion size is weighed and recorded, so the percentage is unchanged | sample in the boat (s5), on the same balance | cannot change later
+vial_loss_frac | povidone loses its taken-up water and reads like the dry control | nothing | cannot change later
+weigh_exposure_min | powder takes up or exchanges water with room air | nothing | cannot change later
+sample_uptake_mg | extra water raises the result; a loss lowers it slightly | nothing | cannot change later
+static_mg | distorts the weighing or scatters powder | boat weight (s5) and back-weighing (s6) only partly, on the same balance | cannot change later
+boat_residue_mg | less powder reaches the cell than was weighed | back-weighing (s6), on the same balance | cannot change later
+neck_stuck_mg | powder does not dissolve, so the result is low | neck by eye (s6); a large amount exceeds the accepted range but does not stop the run | cannot change later
+port_open_s | room moisture enters and raises the result | nothing direct | cannot change later
+port_water_mg | extra water raises the result | nothing | cannot change later
+in_cell_g | powder in the cell differs from the recorded mass; a shortfall reads low | nothing: back-weighing sees only what stays in the boat | cannot change later
+extract_min | short stirring leaves water unreleased | timer (s7); undissolved powder (s7) | cannot change later
+timer_off_min | actual stirring differs from the displayed time | undissolved powder (s7), by eye; the timer shares the fault | cannot change later
+extract_rate_per_min | slow dissolution leaves water unreleased | undissolved powder (s7), by eye | cannot change later
+side_reaction_mg | consuming iodine reads high; releasing iodine reads low | drift after titration (s8) shows only a continuing iodine-consuming reaction | cannot change later
+titration_min | a changed duration alters the drift contribution or completeness | titration time (s8) | cannot change later
+tip_drop_ml | an uncounted drop entering the cell reads low; a counted drop left hanging reads high | nothing | cannot change later
+
+**Steps**
+
+s1 | BLIND | Titrant strength can rise after the tartrate check, making the sample read low with no later reading to reveal it.
+s2 | BLIND | The electrode offset can shift after the last check and end the sample titration early, despite the lab note.
+s3 | WATCHED | Meaningful titer errors show in the independent tartrate recovery, and the possible balance errors are small.
+s4 | WATCHED | Faults in the tartrate portion affect only the check and cannot hide water in the povidone result.
+s5 | BLIND | The stored povidone can lose its water from the opened vial and nothing in the run would show it.
+s6 | BLIND | Less powder can reach the cell than recorded without appearing in the boat on back-weighing.
+s7 | WATCHED | Extraction poor enough to hide a substantial effect should leave visibly undissolved powder, although this visual check is indirect.
+s8 | BLIND | An uncounted tip drop or an iodine-releasing side reaction can lower the result with no reading to show it.

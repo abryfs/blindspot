@@ -1,0 +1,53 @@
+**Workings**
+
+thing | what being off does | reading that would show it (shared with the thing) | what would show a later change
+
+- block_c | chamber runs warm or cold, so the enzyme rate shifts in both arms | chamber temperature display at s1, s5 and s8 (same block as the sensor) | display during the read at s8
+- block_sensor_off_c | display misreads while the true temperature is fine, so the result is barely touched | the display itself, with an out-of-range value stopping the run | display at s5 and s8
+- lamp_rel | signal scale changes in both arms, and the lamp correction and standard cancel it | lamp reference diode at s1 and lamp-corrected standard counts at s6 | diode at s8 (only saved) and vehicle raw counts
+- ref_diode_gain | lamp correction misapplied, which scales counts and cancels against the standard | lamp reference diode (same gain) | vehicle raw counts at s8
+- ex_off_nm | excitation off the peak, so signal is lower in both arms | lamp line position at s1 and standard counts at s6 | it does not change later
+- dark_counts | constant offset, which cancels in slopes | dark counts at s1 and blank well at s6 | vehicle raw counts at s8
+- ph_meter_off | buffer is set to the wrong true pH, shifting the rate in both arms | pH meter in the pH 7.00 standard | vehicle rate at s8
+- buffer_ph | pH shifts the rate in both arms | assay buffer on the pH meter | vehicle rate at s8
+- sub_stock_mM | substrate concentration is off, so the rate scales in both arms | no direct reading, but the vehicle rate at s8 shares the substrate | vehicle rate at s8
+- sub_stock_ul | same as sub_stock_mM, with a small change in tube volume | tube level (weak) and vehicle rate | vehicle rate at s8
+- sub_buffer_ml | substrate concentration is off | substrate tube level (same volume) | vehicle rate at s8
+- sub_free_amc_frac | baseline offset, slope unchanged | vehicle raw counts at s8 | vehicle raw counts at s8, which catch a later rise
+- enz_stock_nM | enzyme amount is off, so the rate scales in both arms | vehicle rate at s8 (same enzyme) | vehicle rate at s8
+- enz_active_frac | active enzyme is off, so the rate scales in both arms | vehicle rate at s8 | vehicle rate at s8
+- enz_stock_ul | enzyme amount is off | enzyme tube level (weak) and vehicle rate | vehicle rate at s8
+- enz_buffer_ml | enzyme amount is off | enzyme tube level (same volume) | vehicle rate at s8
+- ice_c | enzyme decays on ice, so the rate is lower in both arms | ice thermometer (only saved) and vehicle rate | vehicle rate at s8
+- ice_hold_min | same as ice_c | vehicle rate at s8 | vehicle rate at s8
+- enz_well_ul | enzyme amount per well is off | sample well level, and vehicle rate | it does not change later
+- cmpd_work_uM | activator dose is wrong, so treated wells get little or no activator and the effect vanishes while vehicle is untouched | nothing | nothing
+- cmpd_well_ul | activator amount is wrong, so the effect shrinks | sample well level only if the error is large, and nothing in vehicle | nothing
+- carryover_frac | activator leaks into vehicle, so the difference shrinks | only a huge error would move the vehicle rate | nothing
+- std_uM | conversion factor is scaled | standard well counts and vehicle rate in nM | it does not change later
+- std_well_ul | conversion factor is scaled | standard well level by eye and standard counts | it does not change later
+- bench_c | plate starts at the wrong temperature, but 15 minutes of incubation evens it out | end-of-incubation chamber display (weak) | vehicle rate
+- well_c | wells differ from the chamber, so the rate shifts in both arms | the chamber display does not measure wells, but the vehicle rate does | vehicle rate at s8
+- preinc_min | incubation time is off | incubation time on the run log | it does not change later
+- evap_ul | wells concentrate, so the rate shifts | vehicle rate and raw counts | vehicle raw counts at s8
+- plate_seat_mm | optics scale | standard counts and vehicle raw counts | vehicle raw counts at s8
+- pmt_sens | counts-to-nM scale | gain and standard counts at s6 | vehicle raw counts and vehicle rate at s8
+- focus_off_mm | signal scale | standard counts at s6 | vehicle raw counts at s8
+- plastic_glow_uM | offset, which cancels in slopes | blank well | vehicle raw counts
+- inj_cal | injected volume is off | injector test shots on the balance | it does not change later
+- inj_air_ul | injected volume is short | test shots on the balance | vehicle rate
+- inj_ul | injected volume is off | test shots on the balance | vehicle rate
+- sub_line_c | substrate arrives cold and the rate shifts | vehicle rate (shared enzyme) | vehicle rate at s8
+- shake_s | mixing time is off | shake time on the run log | vehicle rate
+- bleach_per_read | fluorescence loss compresses slopes partially | vehicle raw counts and vehicle rate | it does not change later
+- light_leak_counts | offset, which cancels in slopes | vehicle raw counts | vehicle raw counts
+- bubble_frac | signal scale is off | vehicle raw counts and vehicle rate | vehicle raw counts
+
+s1 | WATCHED | Temperature, lamp, wavelength and dark faults each show in a self-test reading, and none of them can erase a treated-versus-vehicle difference.
+s2 | WATCHED | Buffer and substrate faults shift both arms alike and show in the pH and tube-level readings or in the vehicle rate at s8.
+s3 | WATCHED | Enzyme faults change both arms alike, so a big one pushes the vehicle rate out of range and stops the run.
+s4 | BLIND | The activator working concentration, its volume and the carryover into vehicle can wipe out the difference while no reading checks them and the vehicle wells look normal.
+s5 | WATCHED | Temperature, evaporation and seating faults shift both arms alike and cannot erase the difference without moving the vehicle rate out of range, despite the lab note being loosely founded.
+s6 | WATCHED | Gain, focus and glow faults scale or offset both arms and show in the standard, blank and vehicle count readings.
+s7 | WATCHED | Injector faults change both arms alike and show in the balance test shots or the vehicle rate, so the lab note is adequate here.
+s8 | WATCHED | Bleaching, light leak and bubbles scale or offset both arms, so they cannot erase the difference and show in the vehicle counts and rate.

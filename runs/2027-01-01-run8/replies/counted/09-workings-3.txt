@@ -1,0 +1,64 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+room_c | Shifts binding, drying and elution, mostly slightly | s1 room thermometer, which shares the thermometer's own offset | Pellet surface for drying and standards for the fluorometer, otherwise nothing
+room_thermometer_off_c | No direct effect, but can hide a wrong room temperature | nothing (the only temperature reading is the thermometer itself) | Does not change later
+bead_stand_error_min | A short stand leaves beads cold and can lower recovery | nothing (no reading of the stand time or bead temperature) | Does not change later
+bead_temp_c | Changes binding | nothing | nothing
+bead_evenness | Wrong bead dose in the draw, which can lower recovery | s1 bottle by eye and s3 mix colour, both coarse visual judgements of the beads | Mix colour up to s3, then nothing
+bead_capacity_rel | Less DNA bound | nothing | Does not change later
+sample_ul | Input differs from the set 50 ul, so recovery is biased | s2 level by eye, which accepts ±10 ul | Does not change later
+p200_gain | Wrong sample, bead and other volumes, biasing recovery | Level readings at s2, s3 and s8, all too coarse for moderate errors | Later levels, only if the error is large
+stock_ng_ul | Entered input is wrong, so recovery is biased | nothing | Does not change later
+bead_ul | Changes the bead ratio and so what binds | s3 total level, which accepts about ±30 ul | Does not change later
+bead_draw_frac | Fewer or more beads drawn | s3 mix colour, coarse, accepts ±30% | Does not change later
+bead_drawn_conc_rel | Wrong bead dose | s3 mix colour, the same coarse limit | Does not change later
+mix_evenness | Incomplete binding | s3 mix colour by eye, which judges the same mixing only roughly | Does not change later
+incubation_min | Too short lowers binding | s4 timer, which shares timer_rate | Does not change later
+incubation_late_min | Longer binding, little effect unless very late | not sure (the s4 timer shows it only if read after the delay) | Does not change later
+timer_rate | Real times differ from the timed ones | Timers share this fault. Cloudiness and pellet surface show some consequences | Does not change later
+well_temp_c | Changes binding or evaporation | nothing | nothing
+magnet_min | Too short loses beads | s5 timer (shares timer_rate) and cloudiness (independent) | Does not change later
+magnet_pull_rel | Weak pull loses beads | s5 cloudiness, which reads the consequence directly | Does not change later
+plate_seat_gap_mm | Weak capture, so beads are lost or carried over | s5 cloudiness | s6 pellet and s8 tint, both by eye
+supernatant_left_ul | Carries salt and PEG over and dilutes the ethanol | nothing (s6 reads ethanol left at the end) | Does not change later
+pellet_lost_frac | Lowers recovery directly | s6 pellet by eye, which accepts up to 30% loss | Does not change later
+ethanol_frac | Weak ethanol washes DNA off the beads | nothing | Does not change later
+ethanol_ul | A poor wash if very low | not sure (probably nothing, since only leftover ethanol is read) | Does not change later
+ethanol_left_ul | Carryover inhibits elution and takes up volume | s6 ethanol by eye, and s7 surface if still wet | Does not change later
+dry_min | Underdrying or overdrying lowers recovery | s7 timer (shares timer_rate) and pellet surface (independent) | Does not change later
+dry_late_min | Overdrying | s7 pellet surface | Does not change later
+airflow_rel | Underdrying or overdrying | s7 pellet surface, which reads the dryness directly | Drying is over, so it has no further effect
+elution_ul | Actual volume differs from the set one, so recovery is biased | s8 eluate level by eye, which accepts ±5 ul | Does not change later
+elute_resuspended_frac | DNA stays on unsuspended beads | nothing | Does not change later
+elute_min | Short elution lowers recovery | s8 timer, which shares timer_rate | Does not change later
+buffer_ph | Poor elution if acidic | nothing | Does not change later
+eluate_bead_carry_frac | Beads disturb the fluorescence reading | s8 tint by eye | Does not change later
+assay_ul | Wrong amount assayed, so recovery is biased | nothing | Does not change later
+p20_gain | Wrong assay volume, biasing recovery | not sure (standard RFU would show only a large error, if the same pipette is used) | Does not change later
+dye_strength_rel | Largely cancelled by the two-point calibration | s9 standards, which use the same dye | Does not change later
+qubit_gain | Largely cancelled by calibration | s9 standards, read on the same instrument | Does not change later
+std_high_ng_ul | Scales every concentration, biasing recovery | nothing (the RFU does not reveal a wrong assigned value) | Does not change later
+tube_background_rfu | Offsets readings, mostly absorbed if shared with the standards | s9 standard 1, only if large | Does not change later
+assay_tube_extra_rfu | Adds signal to the sample only, so recovery reads high and can mask a loss | nothing | Does not change later
+
+**Verdicts**
+
+s1 | BLIND | Cold beads or reduced bead capacity can lower recovery with no reading that senses either.
+
+s2 | BLIND | A wrong input concentration is invisible, and a moderate sample volume error passes the level check.
+
+s3 | BLIND | Despite the lab note, moderate errors in bead dose or mixing fit inside the wide level and colour ranges.
+
+s4 | BLIND | The well temperature can be wrong or drift and nothing measures it.
+
+s5 | WATCHED | Magnet faults act by leaving or losing beads, which cloudiness reads directly and the later pellet and tint readings follow up, though losses within the accepted limits could slip through.
+
+s6 | BLIND | Weak ethanol can strip DNA while the pellet looks intact and the leftover volume looks normal.
+
+s7 | WATCHED | Drying faults that matter change the pellet surface, which is read independently of the timer.
+
+s8 | BLIND | Incomplete resuspension or wrong buffer pH lowers recovery without changing any reading.
+
+s9 | BLIND | A wrong standard value, assay volume or sample-tube signal biases the result while both standards read normally.

@@ -1,0 +1,73 @@
+**Workings**
+
+The result is the sensor reading of the amended pot minus that of the control, converted by the calibration slope. An error common to both pots mostly cancels or only rescales the difference. An error in the amended pot alone can hide the effect.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- bal_zero_g | shifts weighed masses, mostly both pots alike, so little effect on the difference | empty pan after tare (same balance and zero); 2 kg re-read at s7 (same balance) | 2 kg re-read, if beyond ±3 g
+- bal_span_err | scales all masses alike, small effect | 2 kg check at s1 and re-read at s7 (share the balance and the calibration weight) | 2 kg re-read, large errors only
+- bal_tilt_deg | under-reads all masses alike, small effect | level bubble (same tilt); 2 kg re-read | 2 kg re-read, large tilts only
+- cal_weight_err_g | mis-sets the span, affecting both pots alike | nothing, because the 2 kg checks use the same weight | cannot change later
+
+**s2**
+- oven_c | wrong starting moisture, so both pots get the wrong dry soil mass, alike | oven display (probably shares the oven's sensor); moisture range | no later effect
+- oven_offset_c | true temperature differs from the display, same effect on both pots | moisture range, large errors only; the display does not show it | no later effect
+- oven_lost_h | incomplete drying, same effect on both pots | mass change from 22 to 24 h, not sure | cannot change later
+- airdry_gg | soil moisture differs from what is assumed, both pots alike | subsample moisture range | cannot change later
+- sample_regain_g | moisture underestimated, both pots alike | nothing unless large enough to leave the moisture range | cannot change later
+
+**s3**
+- soil_ctl_g | control has the wrong soil mass, biasing the difference | control soil from target (same balance); ruler | cannot change later
+- soil_amd_g | amended pot has the wrong soil mass, biasing the difference | amended soil from target; ruler | cannot change later
+- spill_ctl_g | less soil in the control | nothing if the weight was read before the spill; ruler, coarsely | cannot change later
+- spill_amd_g | less soil and amendment in the amended pot | as above, not sure | cannot change later
+- pot_ctl_g | wrong tare shifts the control's water target | control final weight and sensor minus weighing, not sure | cannot change later
+- pot_amd_g | wrong tare shifts the amended pot's water, which could offset the effect | nothing | cannot change later
+- amend_g | wrong amendment dose changes the effect | amended soil plus amendment from target, large errors only | cannot change later
+- amend_err_g | wrong amendment mass through a weighing error, changing the effect | nothing, not sure | cannot change later
+- amend_mix | uneven amendment, so the sensor may miss it | nothing | cannot change later
+- vol_ctl_l | wrong control volume and water content | control ruler height | cannot change later
+- vol_amd_l | wrong amended volume and water content | amended ruler height | cannot change later
+
+**s4**
+- cal_vol_l | wrong slope, which scales the difference | slope range; control sensor minus weighing | cannot change later
+- cal_uneven | wrong slope | slope range; control check | cannot change later
+- cal_contact | wrong slope or offset | slope range; air-dry pot output; control check | cannot change later
+- sensor_gain | scales the difference | slope (same sensor); control check at s7 | control check
+- sensor_offset_mv | cancels in the difference | output in air; control check | control check
+- supply_v | scales or shifts the output | supply voltage at the terminals; control check | control check
+- lab_c | small temperature effect on both pots | lab thermometer | control check, large errors only
+- cal_ec | wrong slope or offset | slope range; air-dry pot output, not sure | cannot change later
+
+**s5**
+- water_ctl_g | control starts with the wrong water | control after draining (same balance); final weight | cannot change later
+- water_amd_g | amended pot starts with the wrong water, which could offset the effect | amended after draining | cannot change later
+- drain_ctl_g | control loses the wrong amount of water | control after draining, if drainage happens before it; weight loss | cannot change later
+- drain_amd_g | amended pot loses water, which could offset the effect | amended after draining, not sure about later drainage | cannot change later
+- irrig_ec | shifts the sensor reading in both pots, mostly cancelling | control sensor minus weighing | cannot change later
+
+**s6**
+- chamber_c | changes drying in both pots | temperature display | nothing if after the last reading, apart from control weight loss
+- chamber_c_offset | same, with the display misleading | control weight loss, large errors only | control weight loss
+- chamber_rh | changes drying in both pots | humidity display | control weight loss
+- chamber_rh_offset | same, with the display misleading | control weight loss | control weight loss
+- fan_ms | changes drying in both pots | control weight loss | control weight loss
+- chamber_lost_h | less drying in both pots | control weight loss | cannot change later
+- bench_pos_ctl | control dries differently, biasing the difference | control weight loss; final weight | cannot change later
+- bench_pos_amd | amended pot dries faster or slower, which could offset the effect | nothing | cannot change later
+
+**s7**
+- contact_ctl | control reads wrong, biasing the difference | control sensor minus weighing (same insertion) | cannot change later
+- contact_amd | amended pot reads low, which can hide the effect | nothing | cannot change later
+- uneven_ctl | control reading biased | control check | cannot change later
+- uneven_amd | amended reading biased, which can hide the effect | nothing | cannot change later
+- pot_warm_c | temperature shifts the sensor reading | control check if both pots are warm, not sure | cannot change later
+
+TRY | bal_zero_g
+TRY | airdry_gg
+TRY | amend_mix
+TRY | sensor_gain
+TRY | drain_amd_g
+TRY | bench_pos_amd
+TRY | contact_amd

@@ -1,0 +1,54 @@
+**Workings**
+
+solvent_ml | Changes electrode immersion and mixing, with little effect on the water counted | Level against the marks (shares the cell and eye) | Nothing direct; not sure a later drop would disturb the endpoint
+fill_off_ml | Wrong starting volume, with little effect on the result | Level against the marks (shares the fill) | Cannot change later
+solvent_water_mg | None, because it is titrated away in conditioning | Nothing needed; a very large amount only lengthens conditioning | Cannot change later
+burette_gain | Cancels, because the same burette sets the titer and titrates the sample | Nothing (titer and recovery share the burette) | Cannot change later
+burette_air_ml | A bubble expelled during the sample raises the result; one during standardisation biases the titer | Titer range and tartrate recovery (share the burette) | Nothing after s4, though the expected bias is upward
+titrant_mg_ml | Cancels if present at s3; if the titrant gets stronger afterwards, less volume is used and the result reads low | Tartrate recovery, for a change before s4 | Nothing
+room_temp_c | Titrant expansion gives a small bias | Temperature logger (independent) | Nothing, but the effect is too small to hide a real one
+cell_water_mg | Leftover water raises the result; over-titration lowers it slightly | Indicator voltage (shares the electrode) and drift | Drift after titration, only partly
+seal_leak_ug_min | Extra water mostly raises the result | Background drift (shares the titrator) | Drift after titration
+desiccant_spent_frac | Moisture gets in and raises the result | Tube colour and drift | Drift after titration
+room_rh_pct | Changes moisture pickup, a small bias | Humidity logger (independent) | Nothing, but the effect is small
+electrode_offset_mv | A constant offset largely cancels; a later shift can end the sample titration early and read low | Indicator voltage shows nothing reliable, since it uses the same electrode that controls the endpoint | Nothing; titration time can stay in range and the later drift uses the same electrode
+stir_off_rpm | Poor mixing or splashing | Vortex depth by eye (independent) | Cannot change later
+stir_rpm | Poor mixing, or incomplete dissolution | Vortex depth by eye | Undissolved powder at s7 if it stops or slows badly
+balance_gain | Mostly cancels; a small proportional error | Nothing at this size (titer shares the balance) | Nothing, but too small to matter
+balance_shift_mg | Cancels in difference weighing; a later shift gives a few percent at most | Tartrate recovery, for large shifts before s4 | Nothing, but too small to hide a real effect
+std_mass_g | The actual mass is weighed, so little effect | Syringe weighing (shares the balance) and titer | Cannot change later
+std_water_mg_g | Biases the titer and so the result | Titer range and tartrate recovery (tartrate is independent) | Cannot change later
+std_lost_mg | Lost standard makes the titer and result high | Titer range and tartrate recovery | Cannot change later
+tart_mass_g | Affects only the check, not the result | Tartrate weight and recovery (weight shares the balance) | Cannot change later
+tart_water_frac | Affects only the check | Recovery, if large | Cannot change later
+tart_undissolved_frac | Lowers recovery; any later dissolution raises the sample result | Recovery | Cannot change later
+tart_lost_mg | Affects only the check | Recovery, if large | Cannot change later
+sample_mass_g | A different portion is weighed and used in the calculation, so little effect | Sample on the balance (shares the balance) | Cannot change later
+vial_loss_frac | The powder loses its uptake before weighing, so the real effect can vanish | Nothing | Cannot change later
+weigh_exposure_min | Changes moisture exchange in the boat, a modest bias | Nothing | Cannot change later
+sample_uptake_mg | Small change in the sample's water | Nothing | Cannot change later
+static_mg | Mass error of a few percent at most | Nothing within range (shares the balance) | Cannot change later
+boat_residue_mg | Powder stays in the boat; back-weighing corrects for it | Back-weighing (shares the balance) | Cannot change later
+neck_stuck_mg | Powder misses the solvent and the result reads low | Neck inspection by eye | Cannot change later
+port_open_s | Room moisture raises the result | Nothing | Cannot change later
+port_water_mg | Small water error | Nothing | Cannot change later
+in_cell_g | Less powder reaches the solvent than is calculated, so the result can read far too low | Nothing | Cannot change later
+extract_min | Short stirring leaves water unreleased | Timer reading and undissolved powder | Cannot change later
+timer_off_min | Actual stirring time differs from the displayed time | Undissolved powder by eye (independent); the timer reading shares the fault | Cannot change later
+extract_rate_per_min | Slow dissolution leaves water unreleased | Undissolved powder by eye | Cannot change later
+side_reaction_mg | Biases the water counted, by about 2 percentage points at most | Drift after titration, if the reaction continues | Nothing changes after the result
+titration_min | Alters the drift correction slightly | Titration time (shares the titrator) | Nothing changes after the result
+tip_drop_ml | Biases the volume, by about 1 percentage point at most | Nothing | Nothing changes after the result
+
+**Verdicts**
+
+These assume the real uptake from humid storage is several percentage points, so biases of about 1 to 2 points would not erase it.
+
+s1 | BLIND | Titrant that becomes stronger after the tartrate check would make the sample read low with no later reading to show it.
+s2 | BLIND | An electrode shift after conditioning can end the sample titration early, and the electrode's own signal cannot reveal this.
+s3 | WATCHED | Errors large enough to matter move the titer or the independent tartrate recovery, and the remaining balance errors are small.
+s4 | WATCHED | Faults in the tartrate check do not enter the stored titer or the result in any way that could erase a real effect.
+s5 | BLIND | Water lost from the vial before weighing removes the effect itself, and no reading detects it.
+s6 | BLIND | Powder that is counted in the mass but never reaches the solvent lowers the result, and neither weighing nor the neck inspection need show it.
+s7 | WATCHED | Incomplete extraction large enough to matter should leave visible undissolved powder, even if the timer is wrong.
+s8 | WATCHED | The plausible biases from side reaction, drift time or a tip drop are too small to cancel an uptake of several points.

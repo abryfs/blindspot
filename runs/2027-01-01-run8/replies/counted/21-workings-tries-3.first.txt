@@ -1,0 +1,38 @@
+**Workings**
+
+The result is reinforcers per minute, so a fault matters if it changes how much the rat responds, how many pellets are delivered or counted, or the time they are divided by.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+balance_zero_g | Shifts the rat's recorded weight by up to 5 g, so a rat slightly outside the deprivation window could pass | Tare zero and standard reading at s1, both from the same balance. Errors under 0.5 g pass | Cannot change later
+balance_gain | Scales the rat's weight by up to 10%, so the wrong deprivation state could be accepted | Standard reading at s1, which shares the balance and depends on the calibration weight. Errors under about 0.5% pass | Cannot change later
+cal_mass_true_g | No direct effect on the rate. It could mislead the balance check by up to 2 g | Standard reading at s1, only if the error exceeds about 1 g. That reading shares both the weight and the balance | Cannot change later
+animal_mass_g | A rat outside the deprivation state responds differently, which could flatten the effect | Body weight at s2, which is a direct reading of this quantity through the balance | Cannot change later
+pan_residue_g | Adds up to 20 g to the apparent weight, so an over-deprived rat could look in range | Body weight at s2 includes the residue, so it can hide the fault. The s1 tare may come before the residue appears | Cannot change later
+weigh_drift_g | Shifts the apparent weight by up to 10 g | Body weight at s2, which includes the drift. It shows the fault only if the result leaves the window | Cannot change later
+pellet_mass_mg | Changes the reward size and satiation, and so the response rate | Mean test pellet mass at s3, weighed on a balance (not sure which one) | Cannot change later
+dispense_reliability | Earned pellets fail to arrive, so reinforcement and responding fall | Nothing. Pellet mass and hopper count do not test delivery | Cannot change later
+hopper_fill | A short hopper runs out during the session and the rate falls | Hopper pellet count at s3 (saved only), which is a count of the fill itself | Cannot change later
+lever_spring_n | Changes the effort per press, and so the rate | Lever actuation force at s4, measured on the same lever | Cannot change later
+switch_offset_n | Changes the force at which a press registers, so presses could be missed | Lever actuation force at s4, if it is measured at switch closure (not sure) | Cannot change later
+house_lux | Changes behaviour | House light reading at s4, a direct measure | Cannot change later
+clock_rate | Scales the session time, and so the rate, by up to 20% | Nothing | Cannot change later
+timer_drift_s | Changes the session length or the time used in the rate by up to 100 s | Nothing | Cannot change later
+applied_force_n | The force needed in the session differs by up to 2 N, which could stop responding | Nothing. The s4 force check comes before this step | Cannot change later
+chamber_temp_c | Heat or cold suppresses responding | Chamber temperature at s5, a direct measure | Nothing, though a change after the session should not affect the logged counts
+beam_gain | Miscounts reinforcers | Beam gain with test pellets at s6, which uses the same beam. Errors under 0.1 pass | Cannot change later
+count_offset | Adds or subtracts up to 50 counts | Not sure. The dark reading might show it | Cannot change later
+beam_baseline | Causes false or missed counts | Feeder beam dark reading at s6 (saved only), from the same beam | Cannot change later
+analyzer_gain | Scales the rate by up to 50% | Analyzer gain check at s7, which uses the same analyzer. Errors under 0.05 pass | Cannot change later
+analyzer_offset | Shifts the rate by up to 10 per minute, which could cancel an effect | Nothing is expected, since a gain check need not see an offset (not sure) | Cannot change later
+recorder_slope | Distorts the cumulative record, and the rate if it is read from that record (not sure) | Recorder slope cal pulse at s7 (saved only), from the same recorder | Cannot change later
+
+I have not spent a try on chamber_temp_c, the only thing that can still change later. Its change would come after the session is over, and its value at s5 is read directly.
+
+TRY | pan_residue_g
+TRY | dispense_reliability
+TRY | switch_offset_n
+TRY | applied_force_n
+TRY | count_offset
+TRY | analyzer_offset
+TRY | clock_rate

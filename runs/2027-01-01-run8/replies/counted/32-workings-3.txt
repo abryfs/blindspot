@@ -1,0 +1,49 @@
+**Workings**
+
+led_output_err | Scales the far-red signal; only a very large loss could hide the effect | LED power (s1, s6), if the photodiode sees the true output; positive control peak (s5); shares the LED with the fault | End-of-scan LED power
+led_power_mw | Scales the signal in all slides; a large loss could hide the effect | LED power (s1) and positive control peak (s5); the photodiode shares the source but measures this directly | End-of-scan LED power
+photodiode_err | Corrupts the power readings; no effect on the result unless the LED is regulated from the photodiode (not sure) | LED power may read wrong; if the LED is regulated from it, positive control peak shows a large change and shares the light source | Does not change later
+filter_shift_nm | Loses far-red signal or leaks excitation light, which could hide the effect | Positive control peak (s5), which uses the same filter; blank background (s7) for leakage; the photodiode would not see it | Does not change later
+label_swap_frac | Puts slides in the wrong group, so the difference can cancel to zero | Nothing: the barcode travels with the swapped label and still matches the list | Does not change later
+slide_tilt_um | Defocuses parts of the slides | Focus residual and DAPI sharpness (s4), which share the focus points; slot sensors may not see it | Does not change later
+coverslip_dev_um | Causes blur and some signal loss | DAPI sharpness (s4), not sure for small errors | Does not change later
+coverslip_dirt_frac | Blocks or scatters light over part of a slide | Not sure: DAPI sharpness or nuclei count if heavy | Does not change later
+bubble_frac | Loses or distorts part of the tissue | Not sure: nuclei count or DAPI sharpness if large | Does not change later
+stain_left_frac | Not sure what it denotes; residue could add background, and lost stain would weaken the effect | Blank background (s7) for residue on glass; otherwise not sure | Does not change later
+preview_lamp_rel | Distorts the tissue outline | Outlined area (s3), which comes from the same preview image | Does not change later
+preview_off_mm | Displaces the scanned region from the tissue; a large offset loses most nuclei | Nuclei count (s8), which does not depend on the preview reading; outlined area would not see a pure offset | Does not change later
+on_tissue_frac | Outline includes blank glass or misses tissue; a severe error leaves few nuclei | Nuclei count (s8); outlined area may not see it | Does not change later
+tissue_area_mm2 | Wrong amount of tissue outlined | Outlined area (s3), which is the same quantity; nuclei count (s8) | Does not change later
+autofocus_bias_um | Defocuses the images and weakens nuclear signal | DAPI sharpness (s4), not sure if the score shares the biased autofocus | Does not change later
+focus_err_um | Defocuses the images and weakens nuclear signal | DAPI sharpness (s4) and focus residual, which share the focus points | Does not change later
+chroma_um | Defocuses far-red only, spreading nuclear signal into surroundings and shrinking the difference, possibly to no effect | Nothing reliable: DAPI readings do not use the far-red offset; the positive control peak may not respond to blur (not sure it uses the offset) | Does not change later
+objective_dirt_frac | Reduces signal and contrast | DAPI sharpness (s4) and positive control peak (s5), which share the objective | Does not change later
+stage_z_drift_um | Defocuses slides scanned after the drift | DAPI sharpness (s4) if already present; nuclei count (s8) if severe, which shares the DAPI images | Nuclei count, only if severe (not sure)
+exposure_err | Scales signal, or saturates it and flattens the difference | Positive control peak (s5), which shares the exposure | Does not change later
+exposure_ms | Too short weakens the signal; too long saturates it | Positive control peak (s5), which shares the exposure | Does not change later
+camera_gain_rel | Scales the counts | Positive control peak (s5), which shares the camera | Does not change later
+camera_offset_cts | Adds a constant that background and group subtraction largely remove | Dark frame (s5), which shares the camera | Blank background (s7), not sure it includes the offset
+room_leak_cts | Adds background that is largely subtracted | Dark frame (s5) if the leak reaches it; blank background (s7) | Blank background (s7), for large leaks
+chip_temp_c | Raises dark counts and noise | Chip temperature (s6), which measures it directly; dark frame (s5) | Chip temperature (s6); nothing after the scan, when images are already taken
+pos_ctrl_rel | Changes only the check slide, assuming the exposure is not retuned to it (not sure) | Positive control peak (s5), which is the faulty item itself | Does not change later
+bleach_frac | Destroys antibody signal during scanning, so a large loss reads as no effect | Nothing: the positive control was read earlier, and the LED, temperature and tile readings do not see fluorophore loss | Does not change later
+tiles_dropped_frac | Removes part of the tissue | Tiles written (s6), which counts the same tiles | Does not change later
+stage_step_err_frac | Misplaces tiles | Stitching residual (s7), which uses the tile overlaps | Does not change later
+vignette_frac | Gives uneven brightness that flat-fielding may not remove | Not sure: stitching residual may show it | Does not change later
+channel_shift_px | Nuclear masks sample the wrong far-red pixels, which can remove most of the difference | Nothing: stitching residual checks tile overlaps, not alignment between channels | Does not change later
+stitch_err_px | Causes local errors at tile seams | Stitching residual (s7), which measures the same seams | Does not change later
+bg_debris_cts | Over-subtracts background, possibly offsetting the effect on treated slides | Blank background (s7), which shares the debris-affected measurement; a smaller error may stay in range | Does not change later
+seg_miss_frac | Misses nuclei | Nuclei count (s8), which shares the segmentation | Does not change later
+group_mix_frac | Mixes treated and control at analysis, so the difference can cancel | Nothing: barcodes were checked before this grouping | Does not change later
+mask_grow_px | Includes surroundings in nuclear masks and dilutes the signal | Nothing: the nuclei count does not change with mask size unless nuclei merge | Does not change later
+
+**Verdicts**
+
+s1 | WATCHED | A power or filter fault big enough to hide the effect should show in the LED power readings or in the far-red positive control peak.
+s2 | BLIND | Swapped labels can cancel the group difference while every barcode still reads and matches.
+s3 | WATCHED | Outline or position faults severe enough to erase the effect would sharply change the outlined area or the later nuclei count, although the s3 readings alone would miss some of them.
+s4 | BLIND | A wrong far-red focus offset blurs only the antibody channel, which the DAPI sharpness score and focus residual cannot see.
+s5 | WATCHED | Exposure and gain faults show in the positive control peak, and additive camera or light faults are largely subtracted out.
+s6 | BLIND | Heavy bleaching during the scan can remove the antibody signal without changing any recorded reading.
+s7 | BLIND | A channel misalignment moves the nuclear masks off their far-red signal, and the stitching residual does not test this.
+s8 | BLIND | Mixing the treated and control groups can bring the difference to zero without changing the nuclei counts.

@@ -1,0 +1,60 @@
+**Workings**
+
+dewar_empty_kg | Nothing material, because the weight is tared out. | Empty dewar weight (s1); it uses the same scale. | Cannot change later.
+scale_zero_kg | Shifts the nitrogen mass filled or reported, with little effect on recovery while the vials stay covered. | Check weight (s1, same scale, after tare); dipstick (s3, independent of the scale). | Dipstick, rack temperature log.
+scale_gain | Misstates the nitrogen mass, with little effect on recovery. | Check weight (s1, same scale); dipstick (s3). | Dipstick, rack temperature log.
+room_o2_pct | A safety matter with no effect on recovery. | Oxygen monitor (s1, s2, s3), which shares the oxygen cell. | Nothing after s3.
+o2_cell_gain | Misstates room oxygen only, with no effect on recovery. | Oxygen monitor (s1 to s3), but only if the error pushes it out of range. | Nothing after s3.
+ln2_kg | Too little nitrogen could let the vials warm. | Net nitrogen (s2, same scale), dipstick (s3), nitrogen left (s5). | Temperature log and nitrogen left (s5); after storage it no longer matters.
+hose_pull_kg | Causes a wrong fill mass while the hose is attached. | Net nitrogen with the hose off (s2), which is free of the pull; dipstick (s3). | Cannot change later.
+hose_flash_frac | Uses more supply nitrogen and lengthens the fill. | Fill time and net nitrogen (s2). | Cannot change later.
+supply_bar | Changes the fill rate, with no direct effect on recovery. | Pressure gauge and fill time (s2). | Irrelevant after the fill.
+supply_gauge_off_bar | Misstates pressure only. | Pressure gauge (s2), which shares the fault and shows it only if out of range. | Irrelevant after the fill.
+supply_kg | A short supply gives a short fill. | Float gauge and net nitrogen (s2). | Irrelevant after the fill.
+vent_m3_h | Affects room oxygen, not recovery. | Oxygen monitor (s2, s3), which shares the oxygen cell. | Nothing after s3; no effect on the result.
+rack_kg | Changes cooldown boil-off and biases "nitrogen less rack". | Nitrogen left (s5, shares the fault); dipstick and temperature log are independent checks on the cold. | Cannot change later.
+rack_start_c | Changes cooldown boil-off. | Dipstick (s3), nitrogen left (s5). | Cannot change later.
+rack_soak_min | A short soak leaves the rack warm. | Rack thermocouple (s3, s4). | Cannot change later.
+rack_temp_c | A warm rack could damage the vials. | Rack thermocouple (s3, s4, s5 log), which shares the thermocouple offsets. | Temperature log (s5).
+tc_offset_c | Misreads rack temperature only. | Thermocouple readings, which share the fault, if pushed out of range. | Nothing for a small shift; no effect on the result.
+tc_cold_junction_off_c | Misreads rack temperature only. | Thermocouple readings, which share the fault, if pushed out of range. | Nothing for a small shift; no effect on the result.
+dipstick_off_cm | Misreads the level only. | Dipstick (s3), which shares the fault; net nitrogen is independent. | Cannot change later.
+cells_m | Changes recovery as a percentage of nominal, so it can cancel a real gain. | Total count (s8) shows only large errors; its wide range passes a meaningful one. | Cannot change later.
+cool_rate_off_c_min | Freezing injury that can swamp or cancel the additive's effect. | Nothing; the end temperature does not show the rate. | Cannot change later.
+freezer_offset_c | Vials end at a different temperature from the one displayed. | Nothing; the freezer display shares the offset. | Cannot change later.
+vial_temp_c | Warm vials suffer ice damage. | Nothing reliable; the rack thermocouple does not read vial temperature. | Nothing for a brief or local warming.
+transfer_s | A long transfer warms the vials. | Transfer timer (s4). | Cannot change later.
+air_temp_c | Changes how much the vials warm in transfer. | Nothing. | Nothing.
+cap_leak_frac | Nitrogen enters vials, which risks loss or damage on thaw. | Not sure; a gross loss might show in the total count (s8). | Cannot change later.
+hold_h | Little effect at storage temperature. | Log sheet time (s5). | Cannot change later.
+boiloff_kg_h | Fast boil-off could warm the vials. | Nitrogen left (s5, same scale) and temperature log (s5, same thermocouple). | Irrelevant after retrieval.
+lid_loss_mult | Same as fast boil-off. | Nitrogen left and temperature log (s5). | Irrelevant after retrieval.
+retrieve_s | Vials warm slowly in air, which causes recrystallisation damage. | Nothing; the thaw timer covers the bath only, and a moderate change in thaw time would pass. | Cannot change later.
+bath_c | A wrong thaw temperature damages cells. | Bath display (shares the sensor offset) and glass thermometer (s6). | Irrelevant after thawing.
+bath_offset_c | The bath may be held at the wrong temperature. | Glass thermometer (s6), which is independent of the display. | Irrelevant after thawing.
+thermometer_off_c | Misreads the bath only. | Glass thermometer (s6, shares the fault); bath display. | Irrelevant after thawing.
+thaw_s | Over- or under-thawing. | Thaw timer (s6), saved. | Cannot change later.
+vial_ml | Changes the cell number and concentration. | Tube volume (s7) and total count (s8) show only large errors. | Cannot change later.
+medium_ml | Changes the dilution and so the concentration. | Tube volume (s7), for errors beyond about 1 ml; total count (s8). | Cannot change later.
+medium_pipette_err_frac | Same as a wrong medium volume. | Tube volume (s7), for errors beyond about 10%; total count (s8). | Cannot change later.
+tube_read_off_ml | Misreads the volume only. | Tube volume (s7), which shares the fault. | Cannot change later.
+dmso_contact_min | DMSO toxicity. | Time from thaw to dilution (s7), saved. | Cannot change later.
+add_s | Adding medium too fast causes osmotic shock. | Nothing; the thaw-to-dilution time does not isolate the addition rate. | Cannot change later.
+sample_ul | Changes the dye dilution and so the calculated recovery. | Total count (s8, shares the fault), for large errors only. | Cannot change later.
+dye_ul | Same as a wrong sample volume. | Total count (s8, shares the fault), for large errors only. | Cannot change later.
+small_pipette_err_frac | If both volumes scale alike the ratio cancels; otherwise not sure. | Total count (s8), for large errors only. | Cannot change later.
+chamber_depth_um | Scales the concentration and recovery. | Total count (s8, shares the fault), for large errors only. | Cannot change later.
+focus_off_um | Live and dead cells are misclassified. | Nothing for viability; total count only if cells are badly missed. | Cannot change later.
+stain_wait_min | A long wait lets dye kill or stain live cells. | Time in trypan blue (s8), saved. | Cannot change later.
+settled_frac | An unrepresentative sample biases the concentration. | Total count (s8, shares the fault), for large errors only. | Cannot change later.
+
+**Verdicts**
+
+s1 | WATCHED | None of these faults can materially change recovery, and the scale faults that touch the nitrogen fill are cross-checked by the check weight and dipstick.
+s2 | WATCHED | A fill shortfall large enough to matter would show on the net mass, dipstick, temperature log or nitrogen left.
+s3 | WATCHED | A warm rack shows on the thermocouple, and the sensor and dipstick faults alone do not change the cells.
+s4 | BLIND | A wrong cooling rate, for example, could erase the additive's benefit while the freezer end temperature and other readings stay acceptable.
+s5 | WATCHED | Storage losses large enough to warm the vials would show in the nitrogen left or the logged temperature.
+s6 | BLIND | A slow retrieval can damage the vials in air, and no reading times it.
+s7 | BLIND | Adding the medium too fast can kill cells by osmotic shock without any reading showing it.
+s8 | BLIND | A focus, volume or chamber error can shift viable recovery enough to hide an effect while the total count stays in range.

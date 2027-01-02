@@ -1,0 +1,75 @@
+**Workings**
+
+thing | effect on the result | reading that would show it | what would show it after its last reading
+
+s1
+- source_mM | low stock means less compound and less inhibition, so an effect can read as none | nothing; the barcode, precipitate, level and room readings do not measure concentration | nothing
+- source_vol_ul | a low volume changes what is aspirated; a large shortfall may show as an empty well | well level by eye (30–90 ul) shares volume with it, but only coarsely | nothing
+- source_undissolved_frac | less compound in solution, so less inhibition | precipitate by eye shares it, but a small fraction may be invisible | nothing
+- source_turned | a turned plate maps the wrong compounds | barcode match shares the plate orientation | nothing
+- source_swapped | the wrong plate is used | barcode match shares it | nothing
+- bench_c | thaw temperature; probably little effect | room thermometer shares it (saved only) | nothing
+- source_c | storage temperature; probably little effect | not sure | nothing
+
+s2
+- buffer_ul | more buffer dilutes the compound, and less buffer concentrates it | buffer mass in one plate shares it, with range ±6% | nothing
+- buffer_cassette_gain | scales buffer volume and so the dilution | buffer mass shares it | not applicable
+- nozzle_blocked_frac | some wells get no buffer, shifting the compound concentration | buffer mass in one plate shares it partly | not applicable
+- balance_zero_g | a false mass reading can hide a buffer error | the mass reading shares it | nothing
+- (balance zero can also drift after the reading) | not sure | nothing
+
+s3
+- tips_missing_frac | missing tips mean fewer wells get compound | tip presence count shares it | not applicable
+- tip_leak_frac | tips leak, so less compound is delivered and inhibition drops | nothing; the Z encoder and centring readings do not measure leakage | nothing
+- head_x_off_mm | tip misalignment | centring by eye shares it | nothing
+- head_z_lost_mm | Z offset | Z encoder shares it | nothing
+
+s4
+- source_nest_z_mm | wrong aspirate height | fill height by eye, coarsely | not applicable
+- plunger_gain | scales the aspirated volume | plunger encoder shares it, but only if the encoder is independent of the gain | nothing
+- plunger_stall_ul | a volume shortfall | plunger encoder, partly | not applicable
+- tip_clog_frac | less aspirated and dispensed, so less compound | nothing; the encoder reads the commanded plunger travel | nothing
+- bubble_ul | a bubble displaces liquid | fill height by eye, coarsely | not applicable
+- aspirated_ul | a volume error | encoder and fill height, coarsely | not applicable
+
+s5
+- dest_nest_z_mm | wrong dispense height, so the compound does not mix properly | nothing | not applicable
+- dest_turned_plates | plates turned, so the wrong wells | the barcode read may share it | not applicable
+- droplet_hang_frac | part of the dose stays on the tip, so less compound | nothing | not applicable
+- transferred_ul | directly scales the compound dose | nothing | not applicable
+
+s6
+- enzyme_activity | scales enzyme activity; controls are scaled the same way and partly normalise it out | the uninhibited control OD shares it | nothing
+- enzyme_hold_c | warm enzyme loses activity | the chiller probe shares it | nothing
+- reagent_cassette_gain | scales the reagent volume | reagent mass shares it (saved only) | not applicable
+- substrate_stock_mM | substrate concentration, which affects the inhibition of a competitive compound | the uninhibited control OD shares it loosely | not applicable
+- enzyme_well_rel | enzyme amount per well | the uninhibited control shares it | nothing
+- substrate_well_mM | substrate concentration in the well | the uninhibited control shares it | not applicable
+- well_ul | well volume, so dilution | the NIR well volume reading shares it (saved only) | nothing
+
+s7
+- incub_c | actual incubator temperature | the display shares it | nothing
+- incub_offset_c | display offset hides a real temperature error | nothing; the display is what is offset | nothing
+- seal_gap_frac | evaporation | the NIR well volume shares it (saved only) | the NIR volume at s9
+
+s8
+- pickup_late_min | late pickup lengthens the reaction | nothing; the scheduler log does not include the late pickup | not applicable
+- incub_min | incubation time | the scheduler log shares it | not applicable
+- stop_pump_gain | stop volume | the stop dispenser volume shares it (saved only) | not applicable
+- stop_ul | stop volume | the stop dispenser volume, partly | not applicable
+
+s9
+- lamp_rel | scales the OD | the lamp self-test and the control ODs share it; it is normalised by the controls | not applicable
+- stray_light_frac | compresses high ODs, which distorts inhibition | the uninhibited control OD shares it weakly | not applicable
+- reader_zero_od | OD offset | the no-enzyme control shares it | not applicable
+- wavelength_off_nm | shifts the absorbance | control ODs share it weakly | not applicable
+
+TRY | tip_leak_frac
+TRY | source_mM
+TRY | buffer_ul
+TRY | tip_clog_frac
+TRY | transferred_ul
+TRY | enzyme_activity
+TRY | incub_offset_c
+TRY | pickup_late_min
+TRY | stray_light_frac

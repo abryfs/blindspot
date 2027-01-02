@@ -1,0 +1,50 @@
+**Workings**
+
+bal_sens | mass scale off by up to 2%, so the label concentration is off by up to 2%, which is too small to erase an effect | 20 g check reading at s1 (shares the balance scale) shows it above about 0.05% | nothing
+bal_tilt_deg | small weighing error of about 1.5% at most | level bubble at s1 (shares tilt) | nothing
+int_weight_err_mg | calibration off by at most 0.25% | 20 g check reading at s1 (shares the calibration) | nothing
+check_weight_err_mg | changes only the check reading, not the result | 20 g check reading (shares the check weight) | nothing
+powder_mg | the true powder amount differs, but the mass by difference follows it, so the label stays consistent | display at s2 and mass by difference at s3 (both share the powder mass) | nothing
+powder_active_frac | less active inhibitor in the powder, so the effect can shrink toward none | UV absorbance at s6 (shares the amount of dissolved compound), not sure how the inactive part absorbs | nothing needed, since it does not change later
+static_mg | display off by up to 40% of the mass, so the label is wrong by a partial amount only | s2 display (shares the static offset); emptied-boat reading at s3 only partly | nothing
+bal_zero_mg | zero shift of up to 5 mg, a partial error | emptied-boat reading at s3 (shares the zero) | nothing, because no weighing happens after s3
+left_on_boat_mg | partial error in the mass by difference | mass by difference at s3 (shares the boat residue) | nothing
+spilled_mg | less powder in the flask than the mass by difference says, a partial error | UV at s6 (shares the amount in the flask) | nothing
+flask_powder_mg | partial error in the amount in the flask | UV at s6 (shares the amount in the flask) | nothing
+flask_cap_err_ml | volume off by up to 40%, a partial concentration error | UV at s6 (shares the concentration) | nothing
+meniscus_err_ml | volume error of up to 1 ml, a partial concentration error | meniscus reading at s4 (shares the meniscus) and UV at s6 | nothing
+solvent_c | a few percent volume change at most | bench thermometer at s4 (shares the solvent temperature) | nothing after s4
+dmso_water_frac | could lower solubility, but the sheet does not say how; not sure | undissolved-solid reading at s5 and UV at s6 (shares the dissolved amount) | nothing
+stock_ml | actual stock volume differs by up to 40%, a partial error | UV at s6 (shares the concentration) | nothing
+bath_c | warm bath, could affect dissolution; not sure | bath display at s5 (shares the bath temperature) | nothing after s5
+bath_probe_off_c | displayed bath temperature differs from the true one; not sure of the effect | bath display shares the probe, so it cannot show the offset | nothing
+sonic_power | incomplete dissolution | undissolved-solid reading at s5 (shares the dissolved fraction) | nothing
+sonic_min | incomplete dissolution | undissolved-solid reading at s5 (shares the dissolved fraction) | nothing
+stock_mM | stock concentration can fall by up to 10 mM, so the inhibitor can vanish and the effect reads as none | UV at s6 shows it only if the change happens before that reading | nothing
+qc_pip_rel | changes only the UV check reading, not the result, since the label comes from the weighing | UV at s6 (shares the QC dilution) | nothing
+spec_blank_off | changes only the UV reading | UV at s6 (shares the blank) | nothing
+freezer_c | stock stability; the sheet does not say how much; not sure | freezer display at s6 (shares the temperature) | nothing after s6
+store_days | stock stored longer, could degrade; not sure | nothing | nothing
+thaw_mix_frac | unmixed aliquot, so the pipetted stock concentration is off; not sure how far | nothing | nothing
+take_pip_rel | stock volume delivered differs by up to 100%, so none may be delivered | pipette set volume shows only the setting, not the delivery; liquid level is too coarse | nothing
+buffer_rel | buffer volume error of up to 100%, a partial error | liquid level at s7 (shares the total volume), if the error is over about 10% | nothing
+work_uM | working concentration can change later and drop by a large factor | nothing | nothing
+well_pip_rel | volume of working solution added to the well differs by up to 100%, so none may be added | nothing; the incubator display and timer do not share it | nothing
+plate_c | small effect on enzyme and binding | incubator display at s8 (shares the temperature) | nothing after s8
+incub_min | incubation time off | timer at s8 (shares the time) | nothing
+enzyme_act | enzyme activity can change later | vehicle wells at s9 (share the enzyme activity) | vehicle wells cover changes up to the reading
+well_uM | actual well concentration off by up to 30 uM, so it can drop to none | nothing | nothing
+bg_rfu | background added to the wells | blank wells at s9 (share the background) | nothing
+treated_glow_rfu | extra signal of up to 5000 RFU in treated wells only, which can cancel the inhibition | only blank and vehicle wells are read, and neither contains inhibitor | nothing
+reader_gain | scales all wells equally, so the ratio cancels | blank and vehicle wells (share the gain) | nothing
+substrate_rel | scales all wells equally, so the ratio cancels | vehicle wells (share the substrate) | nothing
+
+s1 | WATCHED | Every balance fault here gives at most about a 2% mass error, too small to erase an effect, and the bubble and check-weight readings catch the large ones.
+s2 | WATCHED | The faults are partial mass errors, except a low active fraction, which the UV absorbance at s6 would show.
+s3 | WATCHED | The faults are partial amount errors, shown by the emptied-boat reading, the mass by difference and the UV absorbance.
+s4 | WATCHED | Volume and temperature faults give only partial concentration errors, and the meniscus, thermometer and UV readings cover them.
+s5 | BLIND | stock_mM can fall by a large factor after the UV reading at s6 and nothing later shows it, so the effect can read as none.
+s6 | WATCHED | The UV and freezer readings cover the stock, and the QC pipetting and blank faults affect only the UV reading, not the result.
+s7 | BLIND | take_pip_rel can deliver little or no stock while the set-volume and level readings look normal, and the lab note is wrong.
+s8 | BLIND | well_pip_rel or well_uM can leave little or no inhibitor in the well while the incubator display and timer look fine.
+s9 | BLIND | treated_glow_rfu adds signal only to treated wells, which are never read, so it can cancel the inhibition unseen, and the lab note is wrong.

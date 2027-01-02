@@ -1,0 +1,41 @@
+air_mmhg (s1) | The true air pressure differs from what the calibration assumes, so the gain is wrong and both DO readings are scaled. It shrinks the difference but is unlikely to zero it unless very large. A later change has little effect if the optical sensor responds to partial pressure. | Calibration gain (s1) depends on this pressure but moves only with a large error. The barometer reading (s1) is the handset's own measure of it. | Nothing
+barometer_off_mmhg (s1) | A wrong pressure goes into the calibration gain and both DO readings are scaled. | Barometer range and gain (s1), only if large. The barometer reading shares the faulty sensor. | Nothing
+cup_temp_c (s1) | The cup is not at the temperature the calibration assumes, giving a gain error that scales the difference. | Sonde temperature in the cup and gain (s1), only if large. The temperature comes from the sonde's own thermistor. | Not sure. River temperature readings (s3, s8) would not isolate it.
+thermistor_off_c (s1) | Wrong saturation value in calibration and in conversion to mg/L. The errors partly cancel and scale the difference. | Temperature readings (s1, s3, s8), only if large. All share this thermistor. | Temperature ranges (s8), only if large
+cup_humidity (s1) | Air in the cup is not saturated, so there is a small gain error that scales the difference. | Gain (s1), only if large. It shares the calibration. | Does not change later
+cap_sensitivity (s1) | Sensor response is scaled. If it changes between the upstream and downstream logs, a drop could cancel the real rise. | Gain (s1) shows an error present at calibration. Upstream DO range (s4) shows a large one. | Nothing, unless it pushes upstream DO out of range before s4
+std_us (s2) | Wrong cell constant and so wrong salinity correction. The effect on DO is very small. | Cell constant (s2) and conductivity ranges (s3, s7), which share the calibration | Does not change later
+std_temp_c (s2) | Wrong temperature compensation of the standard, with a very small effect on DO. | Cell constant and standard temperature (s2). The temperature shares the sonde thermistor. | Does not change later
+cell_k (s2) | Conductivity is wrong, with a very small effect on DO. | Cell constant (s2) and conductivity (s3, s7), which share the cell | Conductivity downstream (s7), if large
+river_c (s3) | A temperature change between stations shifts mg/L and saturation. A large one could offset the aeration gain. | Water temperature (s3, s8), measured by the sonde thermistor | Temperature downstream (s8), range only
+river_us (s3) | Salinity correction changes very little. | Conductivity (s3, s7), which shares the cell | Conductivity downstream (s7)
+depth_off_m (s3) | The sonde sits at a different depth from the one shown. This matters only if DO varies with depth or the sensor leaves the water. | Nothing independent, since the depth readings share the offset | Nothing
+up_depth_m (s3) | The upstream sample is taken at a different depth, with little effect in a mixed stream. | Depth upstream (s3), from the sonde pressure sensor | Nothing
+river_do_mgl (s4) | If stream DO falls between the upstream and downstream logs, it cancels the real rise. | The upstream DO range (s4) catches only extremes, using the same sensor | Nothing
+response_s (s4) | A slow sensor under-reads the change. If it slows after the upstream log, the downstream value stays near the previous one. | 30 s change (s4), which uses the same sensor and can look flat if very slow | Nothing. Downstream settling time only records time.
+up_cut_short_min (s4) | Upstream is logged before settling, so the value is biased towards the earlier (air-saturated) state and the difference shrinks. | 30 s change and settling time (s4). The time comes from the log. | Does not change later
+up_settle_min (s4) | The settling time is shortened or lengthened, with the same bias if short. | 30 s change and settling time (s4) | Does not change later
+up_bubble (s4) | A bubble on the cap raises the upstream reading and can hide the rise. | Upstream DO range and 30 s change (s4), from the same sensor | Does not change later
+air_lpm (s5) | Less air means a smaller real effect, or none. | Rotameter (s5, s6) and pressure gauge (s5) | Rotameter at the end of the wait (s6). After that, nothing.
+rotameter_gain (s5) | The true flow differs from the indicated flow, so less air may be delivered. | Pressure gauge (s5), perhaps. The rotameter readings share the fault. | Nothing
+hose_leak (s5) | Air is lost before the diffuser, so there is less aeration. | Pressure gauge (s5), saved only. The rotameter may not show it, depending on where the leak is. | Not sure. Probably nothing after s6.
+wait_cut_short_min (s6) | Aerated water has not yet reached the downstream station. | Waiting time on the watch (s6), range only | Does not change later
+wait_min (s6) | A short wait has the same effect. | Waiting time (s6) | Does not change later
+stream_ms (s6) | A slow stream means aerated water has not arrived. | Float speed (s6), saved only and measured at the surface | Nothing
+reach_m (s6) | A longer reach means later arrival and more loss of the added oxygen. | Nothing direct. Float speed and wait do not measure distance. | Does not change later
+down_depth_m (s7) | The sonde may be above or below the aerated water. | Depth downstream (s7, s8) | Depth during the downstream log (s8)
+down_lateral_m (s7) | The sonde is outside the plume and reads unaerated water. | Tape distance (s7), saved only | Nothing
+plume_half_m (s7) | A narrow plume misses the sonde. | Nothing | Nothing
+down_cut_short_min (s8) | The downstream log is taken before the sensor responds, so it reads near the earlier value. | Downstream settling time (s8), saved only | Does not change later
+down_settle_min (s8) | A short settling time has the same effect. | Downstream settling time (s8) | Does not change later
+sensor_film (s8) | Fouling on the cap lowers or slows the downstream reading and can cancel the rise. | Nothing | Does not change later
+down_bubble (s8) | A bubble pulls the downstream reading towards air saturation. With upstream below saturation, this mostly inflates the result. | Nothing | Does not change later
+
+TRY | cap_sensitivity
+TRY | response_s
+TRY | up_bubble
+TRY | hose_leak
+TRY | stream_ms
+TRY | down_lateral_m
+TRY | sensor_film
+TRY | down_cut_short_min

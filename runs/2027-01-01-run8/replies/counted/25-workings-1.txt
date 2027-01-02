@@ -1,0 +1,75 @@
+**Workings**
+
+The result is the melt-peak heat divided by the weighed mass and scaled by the indium cell constant, minus the stored untreated value. Sizes of effect below are my judgement, since the sheet does not give them.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+
+purge_ml_min | shifts cell sensitivity and atmosphere, probably only slightly | rotameter at s1, which is the instrument used to set the flow | nothing
+rotameter_error_frac | true flow differs from indicated, but the indium run sees the same flow | nothing, because the rotameter reading carries this error | cannot change later
+purge_oxygen_ppm | slight PLA degradation, unlikely to cancel a gain | nothing | nothing
+cooler_c | may prevent controlled cooling | flange temperature at s1 (same cooler, its own sensor assumed); s7 rate and end temperature | s7 readings; little effect afterwards
+cooler_short_c | same as cooler_c | flange temperature; s7 rate and end temperature | cannot change later
+cell_residue_mg | small stray thermal signal or baseline change; I assume it is too little or unlikely to offset the peak (not sure) | nothing dependable; s8 curvature might show some | nothing dependable
+
+**s2**
+
+sensor_uv_per_mw | scales the peak area, so a loss can hide the gain | cell constant ratio, which uses this sensor | nothing
+thermocouple_offset_c | shifts temperatures | indium onset (same thermocouple, against indium's known melting point) | s8 melting onset
+clock_fast_frac | at most about 1% in rate and area | nothing dependable, as the trace rates use the same clock | nothing
+indium_mg | wrong cell constant | cell constant ratio, which limits it to about 5% | cannot change later
+indium_pan_gap_um | distorts the calibration | cell constant ratio and indium onset, from the same pan | cannot change later
+
+**s3**
+
+pan_mg | wrong tare gives a wrong film mass | reference less sample pan at s4, only if large (not sure); the s4 reweigh shares the tare | cannot change later
+scoop_over_mg | more film than intended, but it is weighed | net film mass (same balance) | cannot change later
+sample_mg | wrong mass scales the result | s4 crimped weight less tare and film (same balance, new weighing) | cannot change later
+balance_zero_mg | mass error | 20 mg check weight (same balance); s4 weight difference | s4 readings; later changes do not alter the recorded mass
+balance_span | at most 5% mass error | check weight (same balance) | later changes do not alter the recorded mass
+film_water_frac | water counted as polymer lowers the result by up to 10% | s8 pan weight change, only if the water escapes the pan | cannot change later
+film_filler_frac | filler counted as polymer lowers the result by up to 20% | nothing | cannot change later
+
+**s4**
+
+crimp_loss_mg | less film than recorded lowers the result | crimped weight less tare and film (same balance and tare) | cannot change later
+pan_gap_um | thermal lag and peak broadening, with little area change (assumed) | s8 melting onset, if the lag is large | s8 melting onset
+lid_leak_frac | loses volatiles, with little effect on the peak | s8 pan weight change | s8 pan weight change, if before the final weighing
+ref_pan_mg | baseline offset or slope, with little effect on area | reference less sample pan (same balance) | cannot change later
+
+**s5**
+
+pan_offset_mm | sensor catches a different fraction of the sample heat, which can hide the gain | nothing at moderate offsets, as standby has no peak; s8 onset only if gross | nothing at moderate offsets
+ref_offset_mm | baseline imbalance and curvature | standby heat flow, weakly; s8 curvature | s8 curvature
+cell_lid_gap_mm | heat leak changes sensitivity and baseline | standby heat flow, weakly (not sure) | nothing dependable
+sensor_zero_uv | constant offset, removed by the peak baseline | standby heat flow (same sensor) | not needed for the area
+
+**s6**
+
+melt_c | too low leaves crystals, too high degrades; neither is likely to hide a gain | hold temperature display (same thermocouple, itself checked with indium) | cannot change later
+furnace_short_c | incomplete erasure, which tends to raise crystallinity | hold temperature display, assuming it reads the actual shortfall | cannot change later
+hold_min | slight change in degradation or erasure | hold length in run file (same clock) | cannot change later
+
+**s7**
+
+cool_rate_c_min | changes how much the film crystallizes | mean cooling rate (same thermocouple and clock) | cannot change later
+cool_stop_short_c | cooling ends early | end temperature display (same thermocouple) | cannot change later
+cool_end_c | wrong end temperature | end temperature display (same thermocouple) | cannot change later
+
+**s8**
+
+heat_rate_c_min | changes peak shape and crystallization on heating | mean heating rate (same thermocouple and clock) | nothing needed
+baseline_bow_mw | biases the integration | baseline curvature (same trace) | nothing needed
+pan_shift_mj | adds or removes up to 100 mJ of apparent peak heat | nothing | nothing needed
+
+**Verdicts**
+
+s1 | WATCHED | The flow and cooler faults that matter are read or cancel through calibration, and I judge oxygen and residue too weak to hide a gain, though residue is the least certain.
+s2 | BLIND | Sensor sensitivity can fall after the indium run, shrinking the sample peak with no later reading to show it.
+s3 | BLIND | Excess filler inflates the polymer mass and lowers the calculated crystallinity without affecting any reading.
+s4 | WATCHED | Mass losses and reference mismatch are weighed, while pan gap and lid leak should have little effect on peak area.
+s5 | BLIND | An off-centre sample pan can reduce the measured heat while the standby heat flow stays normal, so the lab note does not hold.
+s6 | WATCHED | Temperature and hold errors are recorded, and their likely effects would not hide a gain.
+s7 | WATCHED | Cooling rate and end temperature, which control crystallization, are both read and can stop the run.
+s8 | BLIND | A pan shift during the heating run can cancel part of the melting peak, and none of the four readings measures it.

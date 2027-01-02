@@ -1,0 +1,45 @@
+led_output_err | Excitation differs from nominal, so signal is scaled down or pushed toward saturation (not sure where it acts relative to the photodiode) | s1 and s6 LED power, if the photodiode sees it (shares the LED and photodiode); s5 positive control peak (shares the whole light path) | cannot change later
+led_power_mw | Less light shrinks the difference, and much more light can saturate | s1 LED power (shares the photodiode); s5 positive control peak | s6 end-of-scan LED power
+photodiode_err | Misreports LED power but leaves the images unchanged | s1 LED power is the faulty reading itself; s5 positive control shows the light is normal | cannot change later
+filter_shift_nm | Far-red excitation or collection is lost, so the difference shrinks toward zero | s5 positive control peak (shares the filter set); the s1 photodiode would not show it | cannot change later
+label_swap_frac | Treated and control slides are exchanged, and about half swapped cancels the difference | nothing, because the s3 barcode match shares the swapped labels and all eight still match | cannot change later
+slide_tilt_um | Slides go out of focus across the section | s4 DAPI sharpness and focus residual (share the focus system) | cannot change later
+coverslip_dev_um | Aberration and defocus weaken and blur the signal | s4 DAPI sharpness (shares the coverslip and objective) | cannot change later
+coverslip_dirt_frac | Dirt blocks and scatters light over part of the tissue | s4 DAPI sharpness, only if focus points are affected (not sure); s8 nuclei count if DAPI is lost | cannot change later
+bubble_frac | Tissue under bubbles images badly and dilutes the signal | s4 DAPI sharpness or s8 nuclei count, for large bubbles (not sure) | cannot change later
+stain_left_frac | Not sure; leftover stain could add signal or background that masks the difference | s7 blank glass background, only if the stain is on blank glass (not sure) | cannot change later
+preview_lamp_rel | The tissue outline is drawn wrongly | s3 outlined area (shares the preview image); s8 nuclei count | cannot change later
+preview_off_mm | The outline is displaced from the tissue, so glass is scanned and tissue is missed | s8 nuclei count for a large offset (shares the scanned region); s3 area would not move | cannot change later
+on_tissue_frac | Glass inside the outline dilutes the average, or tissue is lost | s8 nuclei count when the loss is large (shares the outline) | cannot change later
+tissue_area_mm2 | The amount of tissue outlined is wrong, with little effect on the difference unless extreme | s3 outlined area (shares the outline); s8 nuclei count | cannot change later
+autofocus_bias_um | Images are taken out of focus | s4 DAPI sharpness (shares the focus position) | cannot change later
+focus_err_um | Images are taken out of focus | s4 DAPI sharpness and focus residual (share the focus map) | cannot change later
+chroma_um | Far-red alone is defocused, which blurs nuclear signal into its surroundings and shrinks the difference | nothing reliable: DAPI sharpness and residual do not use the offset, and blur barely moves a histogram peak | cannot change later
+objective_dirt_frac | Light is lost and contrast falls | s4 DAPI sharpness; s5 positive control peak (shares the objective) | cannot change later
+stage_z_drift_um | Both channels drift out of focus during the scan | s4 DAPI sharpness for drift already present; s8 nuclei count if blur is severe (not sure) | s8 nuclei count, only for severe blur; no focus reading is repeated
+exposure_err | Signal is scaled or saturated | s5 positive control peak (shares the exposure) | cannot change later
+exposure_ms | Signal is too weak or saturated | s5 positive control peak (shares the exposure) | cannot change later
+camera_gain_rel | Counts and the difference are scaled | s5 positive control peak (shares the camera) | cannot change later
+camera_offset_cts | Adds a constant that background subtraction removes | s5 dark frame (shares the camera) | s7 blank glass background (shares the offset)
+room_leak_cts | Adds background that is largely subtracted | s5 dark frame or positive control, if the leak reaches them (not sure) | s7 blank glass background
+chip_temp_c | A warmer chip adds dark counts and noise | s5 dark frame | s6 chip temperature
+pos_ctrl_rel | Only the check slide is wrong, not the sample result | s5 positive control peak is the faulty item itself | cannot change later
+bleach_frac | Far-red signal fades during scanning, and severe bleaching removes the difference | nothing, because the positive control was read before the scan and LED power does not see the dye | cannot change later
+tiles_dropped_frac | Some tissue is missing | s6 tiles written (shares the scan log) | cannot change later
+stage_step_err_frac | Tiles are misplaced | s7 stitching residual (shares the tile positions) | cannot change later
+vignette_frac | Uneven brightness remains after flat-field correction | s7 stitching residual, possibly (not sure) | cannot change later
+channel_shift_px | DAPI masks land off the nuclei in far-red, so the difference is diluted away | nothing, because stitching residual and nuclei count do not compare the channels | cannot change later
+stitch_err_px | Seams duplicate or misplace nuclei | s7 stitching residual (shares the stitching) | cannot change later
+bg_debris_cts | Background is over-subtracted on affected slides, which can offset the difference | s7 blank glass background for large values on treated slides; smaller values stay within range | cannot change later
+seg_miss_frac | Nuclei are left out of the average | s8 nuclei count for large losses (shares the segmentation) | cannot change later
+group_mix_frac | Slides are put in the wrong group, which cancels the difference | nothing | cannot change later
+mask_grow_px | Masks take in surrounding tissue and dilute the nuclear signal | nothing, because the nuclei count does not change with mask size | cannot change later
+
+s1 | WATCHED | A light or filter fault large enough to erase the effect would show in the LED power readings or the positive control peak.
+s2 | BLIND | Swapped slide labels still pass the barcode match and can cancel the treated minus control difference.
+s3 | WATCHED | Outline faults severe enough to erase the effect would show in the outlined area or the nuclei count.
+s4 | BLIND | A wrong far-red focus offset (chroma_um) leaves DAPI sharpness and the focus fit normal, despite the lab note.
+s5 | WATCHED | Exposure and camera faults show in the positive control, dark frame, chip temperature or blank background readings.
+s6 | BLIND | Bleaching during the scan can remove the far-red signal without changing any reading.
+s7 | BLIND | A shift between channels moves the nuclear masks off the far-red nuclei, and no reading compares the channels.
+s8 | BLIND | Mixed-up groups or overgrown masks can erase the difference while the nuclei count stays normal.

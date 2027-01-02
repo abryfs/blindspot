@@ -1,0 +1,53 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+bal_sens | Scales the weighed mass by at most about 2%, so a small shift in dose | 20 g check weight (same balance, independent mass); UV A, partly | Nothing at this size, except possibly UV if before s6
+bal_tilt_deg | Small mass error | Level bubble (reads tilt directly); 20 g check | Nothing after s1, though UV might show a large mass error
+int_weight_err_mg | Very small scale error (at most 50 mg in the internal weight) | 20 g check (independent of the internal weight, but the window is only ±10 mg) | Cannot change later
+check_weight_err_mg | No effect on the result, since it only checks | 20 g check (shares the weight itself) | Cannot change later
+powder_mg | Wrong amount of powder, so a wrong stock concentration if not captured by difference | Boat display and mass by difference (same balance); UV A | Cannot change later
+powder_active_frac | Less active inhibitor, possibly none, so a weak or null effect | UV A, only if the inactive material absorbs differently (not sure; saved only) | Cannot change later
+static_mg | Biased weighing (up to 10 mg), so a wrong label concentration | Emptied-boat display and boat display (same balance and charge); UV A | Cannot change later
+bal_zero_mg | Offset of up to 5 mg in a weighing; may cancel by difference | Boat and emptied-boat displays (same zero); UV A | UV A if before s6, otherwise nothing needed because weighing is over
+left_on_boat_mg | Less powder in the flask; the difference method accounts for it if weighed | Emptied-boat display (same balance) | Cannot change later
+spilled_mg | Less in the flask than the label says (up to 10 mg) | UV A (independent of the balance; saved only) | Cannot change later
+flask_powder_mg | Wrong amount actually in the flask | UV A | Cannot change later
+flask_cap_err_ml | Concentration off (up to 2 ml in 5 ml) | UV A; the meniscus reading shares the flask mark and would not show it | Cannot change later
+meniscus_err_ml | Concentration off (up to 1 ml) | Meniscus by eye (shares the same eye); UV A | Cannot change later
+solvent_c | Small volume error | Bench thermometer (beside the solvent, not in it); UV A | Nothing, but the effect is small
+dmso_water_frac | Wet DMSO may cause precipitation or degradation, so a lower active dose | Undissolved solid; UV A (not sure for precipitate) | Nothing
+stock_ml | Wrong volume, so wrong concentration | Meniscus; UV A | Cannot change later
+bath_c | Heat may degrade the inhibitor; cold may leave it undissolved | Bath display (may share the probe); solid inspection | Nothing, except UV if before s6
+bath_probe_off_c | True bath temperature differs from the display | Nothing from the display (shared probe); solid inspection or UV for large errors | Cannot change later
+sonic_power | Incomplete dissolution, or heating | Undissolved solid; UV A | Cannot change later
+sonic_min | Incomplete dissolution, or degradation | Undissolved solid; UV A | Cannot change later
+stock_mM | Stock differs from the label, possibly far lower | UV A (saved only) | Nothing after s6
+qc_pip_rel | Affects only the QC dilution | UV A (shares the pipette) | Cannot change later
+spec_blank_off | Affects only the QC reading | UV A (shares the blank) | Cannot change later
+freezer_c | Warm storage may degrade or precipitate the stock | Freezer display | Nothing
+store_days | Long storage may degrade the stock | Nothing | Cannot change later
+thaw_mix_frac | Poor mixing, so the aliquot taken may be dilute | Nothing | Cannot change later
+take_pip_rel | Wrong amount of stock taken, possibly almost none | Set volume (shows the setting, not the delivery) | Cannot change later
+buffer_rel | Wrong dilution | Tube graduations (coarse, saved only) | Cannot change later
+work_uM | Working solution differs from 100 uM, possibly far lower | Nothing | Nothing
+well_pip_rel | Wrong dose in the wells | Nothing | Cannot change later
+plate_c | Changes enzyme activity or binding | Incubator display; vehicle RFU | Nothing
+incub_min | Changes reaction or binding time | Timer; vehicle RFU | Cannot change later
+enzyme_act | Too much or too little enzyme may mask inhibition | Vehicle RFU (same enzyme) | Vehicle RFU at s9
+well_uM | Wrong inhibitor concentration in the wells, possibly near none | Nothing | Cannot change later
+bg_rfu | Background shift that can distort the calculated inhibition | Blank wells | Cannot change later
+treated_glow_rfu | Raises treated signal, so inhibition can read as zero | Nothing (blank and vehicle wells do not contain it) | Cannot change later
+reader_gain | Scales all signals | Vehicle and blank RFU | Cannot change later
+substrate_rel | Changes the signal level and possibly apparent inhibition | Vehicle RFU | Cannot change later
+
+I skipped a try at s1 because balance errors of these sizes look too small to erase an effect. That try went to a later step instead.
+
+TRY | powder_active_frac
+TRY | spilled_mg
+TRY | dmso_water_frac
+TRY | stock_mM
+TRY | freezer_c
+TRY | work_uM
+TRY | enzyme_act
+TRY | treated_glow_rfu
+TRY | take_pip_rel

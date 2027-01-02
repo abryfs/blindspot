@@ -1,0 +1,60 @@
+n2_cyl_bar | Cylinder runs out during the 24 h, gas supply fails and O2 rises or flow stops | Cylinder gauge at s1, end-of-hold O2 analyser, after-hold gauge (saved); the analyser is independent of the gauge | End-of-hold O2 and after-hold gauge; nothing is needed after the hold
+co2_cyl_kg | CO2 runs out, CO2 is lost and pH rises | Cylinder gauge (pressure stays flat while liquid remains, so it is weak); end-of-hold CO2 analyser and phenol red | End-of-hold CO2 analyser
+n2_supply_bar | N2 controller may be starved, O2 rises | N2 line gauge, N2 display, O2 analysers at s4, s6 and s7 | End-of-hold O2 analyser
+co2_supply_bar | CO2 flow falls or shifts | CO2 line gauge, CO2 display and analysers | End-of-hold CO2 analyser
+air_supply_bar | Air flow shifts, changing O2 | Air line gauge, air display and O2 analysers | End-of-hold O2 analyser
+n2_gauge_off_bar | Line set to the wrong pressure | Line gauge shares the fault; N2 display and O2 analyser are independent of it | End-of-hold O2 analyser
+co2_gauge_off_bar | Same, for CO2 | CO2 display and analyser; the line gauge shares the fault | End-of-hold CO2 analyser
+air_gauge_off_bar | Same, for air | Air display and O2 analyser; the line gauge shares the fault | End-of-hold O2 analyser
+n2_mfc_zero_sccm | N2 flow wrong, O2 shifts | Stored zero correction (saved); display shares the controller; O2 analyser is independent | End-of-hold O2 analyser
+co2_mfc_zero_sccm | CO2 % wrong | Stored zero (saved), CO2 analyser | End-of-hold CO2 analyser
+air_mfc_zero_sccm | Air flow wrong, O2 shifts | Stored zero (saved), O2 analyser | End-of-hold O2 analyser
+n2_mfc_gain | N2 flow wrong, O2 shifts | O2 analyser; the display shares the gain | End-of-hold O2 analyser
+co2_mfc_gain | CO2 % wrong | CO2 analyser; the display shares the gain | End-of-hold CO2 analyser
+air_mfc_gain | More air raises O2 and could remove the effect | O2 analyser; the display shares the gain | End-of-hold O2 analyser
+n2_shutoff_leak_sccm | Disturbs the N2 zero, so flow is wrong | N2 display after zeroing, stored zero, O2 analyser | End-of-hold O2 analyser
+n2_cyl_o2_pct | Blend O2 slightly higher, at most about 0.2 % | O2 analyser, whose zero uses the same gas and so hides it; O2 cell output in N2 is weak evidence. The effect is too small to matter | Cannot change later
+room_kpa | Skews the O2 calibration; the gas itself is unchanged | O2 cell output in room air (shares the pressure) | Gas unaffected
+o2_cell_mv_per_kpa | Analyser misreads; the gas is unchanged | Calibration output and analyser readings, which share the cell | Analyser readings may shift; no effect on the result
+o2_cell_zero_mv | Analyser misreads; the gas is unchanged | N2 output at s3, which shares the cell | Gas unaffected
+co2_ir_gain | Analyser misreads; the gas is unchanged | Span factor | Gas unaffected
+span_gas_co2_pct | CO2 calibration wrong; the gas is unchanged | Span factor, only if the error is large | Cannot change later
+co2_cyl_purity | Impurity slightly changes CO2 and O2 | CO2 and O2 analysers | Cannot change later
+air_line_o2_pct | Blend O2 changes | O2 analyser at s4, s6 and s7 | End-of-hold O2 analyser
+sample_line_air_frac | Air drawn into the sample reads falsely high; the gas is unchanged | O2 analyser | End-of-hold O2 analyser
+bath_c | Humidity changes, with evaporation or condensation | Bath display, humidity sensor (saved) | Humidity sensor
+bath_probe_off_c | True bath temperature is wrong while the display looks right; humidity and evaporation affected | Humidity sensor (saved, independent); the bath display shares the probe | Humidity sensor
+bottle_ml | Dry gas if the bottle is low, so medium evaporates | Bottle scale, humidity sensor | Humidity sensor
+gas_train_leak_frac | Less flow to the chamber, so more room air can get in | Rotameter, outlet analysers | End-of-hold analysers
+rotameter_gain | Misreads flow only | Rotameter, which shares the fault | No effect on the result
+chamber_c | Cells too hot or cold, which could kill them or blunt the response | Chamber temperature display | End-of-hold temperature display
+chamber_probe_off_c | True temperature is wrong while the display reads 37; cells could die | Nothing reliable (display shares the probe); not sure about humidity or pH | Nothing
+seal_leak_sccm | Room air gets in and O2 rises | Outlet O2 analyser; not sure it represents the gas at the plate | End-of-hold O2 analyser
+purge_min | Short purge leaves O2 high early on | Purge timer, outlet analyser | Cannot change later
+chamber_o2_pct | O2 at the cells is wrong | Outlet O2 analyser | End-of-hold O2 analyser
+chamber_co2_pct | CO2 and pH wrong | Outlet CO2 analyser, phenol red | End-of-hold CO2 analyser
+cell_counter_gain | Both plates seeded wrongly by the same factor | Microscope cover (saved), control wells | Cannot change later
+cells_treated_k | Too few or too many treated cells lowers the signal and fold induction | Microscope cover (saved); not sure it is sensitive enough | Cannot change later
+cells_control_k | Control signal shifts, changing fold induction | Control wells range | Cannot change later
+medium_ml | Changes O2 diffusion to cells and vulnerability to drying | Nothing at s6; phenol red perhaps | Not sure
+medium_bicarb_mm | pH wrong, cells stressed | Phenol red (saved) | Phenol red
+hold_h | Too short a hold gives weak induction | Hold timer | Cannot change later
+chamber_rh_pct | Evaporation harms cells | Humidity sensor (saved) | Nothing after the s7 reading
+rh_sensor_off_pct | Misreads humidity only | Sensor, which shares the fault | No effect on the result
+reox_min | Reporter decays during reoxygenation, shrinking the effect | Bench timer (saved) | Cannot change later
+read_gap_min | Luminescence decays between plate reads, biasing the ratio | Nothing, unless the control wells go out of range | Cannot change later
+reagent_ul | Signal changes, probably on both plates | Control wells | Cannot change later
+dispenser_off_ul | Wrong substrate volume, signal changes | Control wells; not sure whether the treated plate differs | Cannot change later
+lumi_gain | Scales both plates, so the ratio is unchanged | Control wells | Cannot change later
+lumi_background_rlu | Adds background, which blank subtraction should remove | Blank wells | Cannot change later
+
+I depart from one try per step because the gas faults in s1–s5 are mostly checked by independent analysers. The tries therefore go to the weakly monitored items.
+
+TRY | chamber_probe_off_c
+TRY | cells_treated_k
+TRY | medium_ml
+TRY | read_gap_min
+TRY | reox_min
+TRY | bath_probe_off_c
+TRY | dispenser_off_ul
+TRY | seal_leak_sccm

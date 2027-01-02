@@ -1,0 +1,84 @@
+**How the rig works.** The samples become concentrations through a standard curve run on the same plate. A fault that hits standards, QC pool and samples alike is largely cancelled, or shows in the top standard, blanks or QC. A fault that hits only the samples is the main risk. A real effect reads as no effect if treated and control signals collapse together, by falling to the floor, saturating, or being swamped by noise or background.
+
+I am assuming the QC pool is loaded like a sample but is not put through the sample dilution step. The sheet does not say this.
+
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+*s1*
+- p200_err | wrong volumes of coat, and possibly of later reagents and samples; could add error or scale the difference | QC and top standard, but they may be pipetted with the same P200 and so share the error; not sure | cannot change later
+- capture_stock_mg_ml | less or more capture antibody; low amounts flatten the signal | top standard, QC; they share the coated plate but are read against expected ranges | cannot change later
+- coat_ug_ml | same as capture stock | top standard, QC | cannot change later
+- coat_ul | small binding area changes; very low volume weakens signal | top standard, QC | cannot change later
+- ph_meter_off | buffer made at the wrong pH, so poorer coating | not the pH meter, which shares the fault; top standard, QC | cannot change later
+- coat_ph | poorer coating | pH meter (same meter, independent if the meter is right), top standard, QC | cannot change later
+- fridge_off_c | true temperature differs from display; coating changes | not the door display, which shares the fault; top standard, QC | cannot change later
+- fridge_c | coating changes or plate freezes | door display, top standard, QC | the plate has left the fridge, so probably no effect
+- coat_h | under-coating if very short | notebook time (may share the error), top standard, QC | cannot change later
+
+*s2*
+- balance_off_g | wrong BSA mass; high background or little effect | not the balance display, which shares the fault; blanks | cannot change later
+- block_bsa_pct | poor blocking gives high background; excess may mask capture | blanks, top standard, QC | cannot change later
+- block_ul | incomplete blocking above the coated area | blanks, maybe not if samples bind differently | cannot change later
+- block_min | under-blocking | bench timer, blanks | cannot change later
+
+*s3*
+- p1000_err | wrong reconstitution volume, so the curve is scaled | not the set volume, which shares the pipette; QC | cannot change later
+- std_vial_ng | curve scaled, so the difference is scaled | QC | cannot change later
+- std_recon_ml | curve scaled | P1000 setting (may not reflect actual delivery), QC | cannot change later
+- std_rest_min | incomplete dissolution, so the curve is scaled | bench timer, QC | cannot change later
+- serial_transfer_ul | distorted curve shape | top standard, QC (only one region of the curve) | cannot change later
+- serial_diluent_ul | distorted curve shape | top standard, QC | cannot change later
+
+*s4*
+- well_std_ul | standard signal shifts, so concentrations are biased | QC, fill level by eye | cannot change later
+- well_sample_ul | sample signal shifts | fill level (coarse); QC if pipetted the same way | cannot change later
+- sample_dilution | over-dilution puts samples at the floor, under-dilution saturates them; the difference vanishes | probably nothing, since standards and QC are not diluted this way | cannot change later
+- sample_lost_frac | less analyte in samples, so the difference shrinks towards zero | nothing | cannot change later
+- incub_off_c | binding rate changes on all wells | not the display, which shares the fault; QC, top standard | cannot change later
+- incub_c | same as incub_off_c | incubator display, including at s6; QC, top standard | s6 display; afterwards little effect
+- shaker_rpm | binding changes, or splashing between wells | speed display, QC, top standard | cannot change later
+- incub_min | less binding if short | bench timer, QC, top standard | cannot change later
+
+*s5*
+- washer_pump_err | poor washing, high or variable background | blanks, top standard, QC | cannot change later
+- nozzle_off_mm | scraped wells or poor aspiration, possibly in only some wells | blanks and QC only if their wells are affected; not sure | cannot change later
+- wash_ul | under-washing raises background | blanks | cannot change later
+- wash_residual_ul | leftover liquid dilutes reagents or carries unbound material | liquid by eye, blanks | cannot change later
+- wash_cycles_done | high background | washer screen (may share the count), blanks | cannot change later
+
+*s6*
+- detect_ab_ng_ml | weak signal or high background | top standard, blanks, QC | cannot change later
+- detect_ul | small signal change | top standard, QC | cannot change later
+- detect_min | signal change | bench timer, top standard, QC | cannot change later
+- hrp_dilution | weak or saturated signal | top standard, blanks, QC | cannot change later
+- hrp_activity | weak signal | top standard, QC | cannot change later
+- hrp_min | signal change | bench timer, top standard, QC | cannot change later
+
+*s7*
+- tmb_ul | signal change on all wells | top standard, QC | cannot change later
+- tmb_strength | weak signal | top standard, QC | cannot change later
+- tmb_preoxidised_od | raised background | trough tint by eye, blanks | cannot change later
+- room_off_c | development rate differs from thermometer reading | not the thermometer, which shares the fault; top standard, QC | cannot change later
+- room_c | development rate changes | wall thermometer, top standard, QC | top standard, QC
+- tmb_min | signal change | bench timer, top standard, QC | cannot change later
+
+*s8*
+- stop_ul | colour conversion or dilution changes | top standard, QC | cannot change later
+- read_delay_min | colour drifts or precipitates | minutes to read, top standard, QC | cannot change later
+- reader_gain_err | all ODs scaled and mostly cancelled by the curve | top standard, QC | cannot change later
+- filter_off_nm | slightly lower ODs | top standard, QC | cannot change later
+- stray_light_frac | high ODs compressed, which could hide differences near the top | top standard, possibly QC | cannot change later
+- plate_haze_od | added or uneven optical noise | empty plastic at 570 nm, blanks | cannot change later
+
+**Tries.** I am using one per step. At s4 I chose sample_dilution over incub_c, because incub_c acts on standards and QC as well, while a dilution fault probably does not.
+
+TRY | sample_dilution
+TRY | room_c
+TRY | coat_ug_ml
+TRY | block_bsa_pct
+TRY | serial_transfer_ul
+TRY | nozzle_off_mm
+TRY | hrp_activity
+TRY | stray_light_frac

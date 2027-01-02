@@ -1,0 +1,51 @@
+**Workings**
+
+thing | what being off would do | which reading shows it, and what it shares | what would show it after its last reading
+
+- balance_off_g | wrong sucrose mass, so cutting osmolality is off, with little effect on the drug result after recovery | osmometer (same solution) | nothing
+- water_off_ml | wrong volume, so osmolality is off | osmometer (same solution) | nothing
+- cut_osm | cutting solution osmolality is off, with little effect downstream | osmometer (same quantity) | nothing
+- osmometer_off | the reading is shifted while the solution is fine, or it hides a real osmolality error | none independent | nothing
+- gas_co2_pct | pH is off and the slice is stressed, which may blunt the effect | pH meter (same solution), though ph_meter_off can mask it | nothing
+- ph_meter_off | the pH reading is false and can mask a real pH error | none independent | nothing
+- rotameter_off_l_min | the flow reading is false and can mask a real flow error | carbogen_l_min (same flow) | nothing
+- carbogen_l_min | poor oxygenation and pH drift | rotameter (same flow), pH meter | nothing
+- chamber_c | the cut is warmer, so slices are less healthy | thermocouple in chamber at s2 and in s5 (shares with probe_off_c) | the s5 thermocouple, if it changes after s2
+- ice_fill | the chamber is too warm or too cold | s2 and s5 thermocouples | the s5 thermocouple
+- probe_off_c | the reading is false and can mask a real temperature error | none independent | nothing
+- blade_dull | poor slice quality | the optical deflection check is only loosely related, and the whole slices collected count at s5 | the slices collected count
+- z_deflect_um | vertical deflection damages slices | the optical checker (same quantity), but vibrocheck_off_um can mask it | the slices collected count
+- vibrocheck_off_um | the checker reading is false and can mask a real deflection | none independent | nothing
+- amp_off_mm | the amplitude is off and the slices are damaged | the controller amplitude (only saved) | the slices collected count
+- dissect_s | a long delay before chilling, so the tissue is less healthy | the stopwatch (same quantity, only saved) | nothing
+- block_tilt_deg | tilted cut slices | the tilt judged by eye | nothing
+- glue_hold | the block moves and the slices are poor | the brush nudge test | the slices collected count
+- stage_gain | the true thickness is off | the controller thickness (only saved, and possibly not independent) | nothing
+- advance_gain | the advance is off and the cut is poor | the controller thickness, slices collected | nothing
+- slice_um | the true thickness is off, and the readback may not show it | the controller thickness (only saved, shares the quantity) | nothing
+- dead_um | a thickness offset | the controller thickness | nothing
+- recover_bath_off_c | the true bath temperature differs from the display | the bath display (shares the quantity, but it is the faulty instrument) | nothing
+- recover_cool_c | the chamber is cooler than the display | the bath display (partly) | nothing
+- recover_min_err | the recovery time is off | the notebook time (only saved) | nothing
+- recover_frit_open | poor oxygenation in recovery, though the rotameter may read normal | the rotameter at the line (it may not share the frit state) | nothing
+- pump_gain | the true perfusion rate differs from the setting | the collected cylinder volume (same quantity) | perf_ml_min's reading, at s7 only
+- perf_ml_min | the perfusion rate is off | the cylinder volume at s7 only | nothing after s7
+- rec_c | the recording temperature is off, so the response is altered | the bath thermistor at s7 and s8 (shares with rec_probe_off_c) | the s8 thermistor
+- rec_probe_off_c | the thermistor is false | none independent | nothing
+- elec_off_um | the electrode position is off, so the slope is small or unstable | the baseline slope, the baseline slope change | nothing
+- stim_gain | the stimulus strength changes and the slope shifts | the baseline slope, but not if it changes after the baseline | nothing
+- amp_gain | the amplifier gain changes after baseline and scales the response | not sure | nothing
+- creep_pct | drift that is not caught after baseline | the baseline slope change (only before the end of baseline) | nothing
+- stock_mm | the drug concentration is low, so the effect is missed | no reading of concentration; the reservoir volume does not share it | nothing
+- pipette_off_ul | the drug volume is off, so the concentration is off | none; the reservoir volume is not the same quantity | nothing
+- reservoir_off_ml | the reservoir volume is off, so the concentration is off | the reservoir volume reading (same quantity) | nothing
+- wash_min_err | the wash is too short or too long | the wash time on the file (only saved) | nothing
+
+TRY | gas_co2_pct
+TRY | chamber_c
+TRY | blade_dull
+TRY | glue_hold
+TRY | slice_um
+TRY | recover_frit_open
+TRY | rec_c
+TRY | stock_mm

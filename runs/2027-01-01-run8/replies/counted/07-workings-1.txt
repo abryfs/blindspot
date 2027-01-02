@@ -1,0 +1,68 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+cabinet_inflow_ms | Poor containment could let microbes in, and their ATP could hide inhibition. | Airflow display at s1, which relies on the inflow sensor. | nothing
+inflow_sensor_off_ms | The true airflow could be wrong while the display looks acceptable, risking contamination. | nothing (the airflow display depends on this sensor) | cannot change later
+bath_c | Very hot medium could harm cells, and cold medium could slow them. | Bath display at s1, which relies on the bath probe; severe harm might also show in s5 viability. | nothing
+bath_probe_off_c | The medium could be at the wrong temperature while the display looks acceptable. | nothing at s1 (shared probe); severe harm might show in s5 viability or s8 vehicle RLU. | cannot change later
+surface_cfu | Contaminants could add ATP to all wells or stop cell growth, making treated and vehicle wells look alike. | nothing reliable; vehicle and empty well means need not move out of range. | cannot change later
+confluence | An overgrown or sparse flask changes cell condition and yield. | Eye confluence at s2, which shares the observer's eye; s5 count. | cannot change later
+cells_when_full_m | Changes the cell yield. | s5 total and live counts, and the s6 field count. | cannot change later
+flask_viable_frac | Dead cells would reduce growth. | s5 viability and s8 vehicle RLU. | cannot change later
+true_passage | Old or drifted cells could respond differently and hide the drug's effect. | nothing (the flask number is only what was written) | cannot change later
+eye_bias | Misjudges confluence and, later, cell rounding and reservoir volume. | nothing direct; s5 count partly checks the consequences. | cannot change later
+old_medium_left_ml | Leftover serum weakens trypsin and reduces lifting. | s3 rounded fraction (by eye) and s5 count. | cannot change later
+pbs_ml | A poor wash leaves serum that weakens trypsin. | PBS level at s2 (pipette marks) and s3 rounded fraction. | cannot change later
+trypsin_ml | Too little lifts poorly; too much may be incompletely neutralised. | s3 rounded fraction, s5 count and viability. | cannot change later
+trypsin_activity | Weak trypsin lifts poorly; strong trypsin damages cells. | s3 rounded fraction, s5 viability; sublethal damage is not sure. | cannot change later
+trypsin_min | Under- or over-digests the cells. | Bench timer, s3 rounded fraction and s5 viability. | cannot change later
+incubator_c | A wrong temperature slows growth and shrinks apparent inhibition. | Incubator display at s3 and s7, which relies on the incubator probe. | not sure (depends on how much of the remaining growth the display covers)
+incubator_probe_off_c | Cells could grow slowly at the wrong temperature for three days, hiding inhibition. | nothing (both temperature displays share the probe); vehicle RLU need not fall out of range. | cannot change later
+neutral_ml | Too little lets trypsin keep damaging cells; other errors change density. | s5 viability and count; sublethal damage is not sure. | cannot change later
+rotor_radius_cm | The true g differs from the displayed g, changing pellet recovery or damaging cells. | s5 count and viability (the centrifuge display shares the assumed radius). | cannot change later
+tacho_gain | The true speed differs from the displayed speed. | s5 count and viability (the display shares the tachometer). | cannot change later
+spin_rpm | Loses cells or damages them. | Centrifuge x g display, s5 count and viability. | cannot change later
+spin_min | Loses cells or stresses them. | Run time display and s5 count. | cannot change later
+pellet_lost_frac | Fewer cells are recovered. | s5 count. | cannot change later
+resuspend_ml | Changes the suspension density. | Tube marks, s5 count and s6 field count. | cannot change later
+clump_frac | Causes miscounting and uneven seeding. | s6 field count and partly s5 count. | cannot change later
+stock_m_per_ml | Wrong seeding density. | s5 counts and s6 field count. | s6 field count
+stock_viable_frac | Fewer live cells are seeded. | s5 viability; s8 vehicle RLU if the loss is large. | s8 vehicle RLU if the loss is large
+sample_evenness | The count is unrepresentative, so density is wrong. | s6 field count. | cannot change later
+sample_err_ul | Wrong count and density. | s6 field count. | cannot change later
+dye_err_ul | Wrong dilution factor and density. | s6 field count. | cannot change later
+slide_depth_um | Wrong count and density. | s6 field count (independent of the slide). | cannot change later
+counter_miss_frac | Undercount leads to overseeding. | s6 field count. | cannot change later
+debris_m_per_ml | Overcount leads to underseeding. | s6 field count and s8 vehicle RLU. | cannot change later
+p1000_gain | Wrong transfer volumes and density. | s6 field count. | cannot change later
+stock_taken_ml | Wrong density in all wells. | s6 field count and s8 vehicle RLU. | cannot change later
+diluent_ml | Wrong density in all wells. | s6 field count and reservoir volume. | cannot change later
+reservoir_evenness | Wells receive unequal cell numbers, which could offset inhibition. | nothing reliable (one field samples only one well) | cannot change later
+multichannel_gain | Wrong dispensed volume. | Reservoir volume and s6 field count. | cannot change later
+well_ul | Wrong cells and volume per well. | s6 field count and reservoir volume. | cannot change later
+treated_seed_ratio | Extra cells in treated wells offset real inhibition. | nothing (one field does not compare treated with vehicle) | cannot change later
+attached_frac | Poor attachment reduces growth. | s8 vehicle RLU if severe; milder loss is not sure. | cannot change later
+drug_stock_um | Too little drug gives no apparent effect. | nothing | cannot change later
+drug_potency | A degraded compound gives no apparent effect. | nothing | nothing
+drug_ul | Too little delivered drug gives no apparent effect. | nothing | cannot change later
+co2_pct | Wrong pH slows growth and shrinks inhibition. | CO2 display at s7, which relies on the CO2 sensor. | not sure (depends on display coverage)
+co2_sensor_off_pct | True CO2 and pH are wrong while the display looks normal. | nothing (shared sensor) | cannot change later
+humidity_pct | Evaporation concentrates medium and affects growth. | Humidity display at s7, which relies on the humidity sensor. | not sure (depends on display coverage)
+grow_h | A short growth period shrinks the difference between wells. | nothing for moderate errors; vehicle RLU only if extreme. | cannot change later
+reagent_ul | Changes signal strength and possibly lysis. | s8 vehicle RLU if large. | cannot change later
+reagent_activity | Changes signal strength. | s8 vehicle RLU if large. | cannot change later
+lysed_frac | Incomplete lysis scales down the signal. | s8 vehicle RLU if large. | cannot change later
+plate_c | Changes luminescence rate, mostly alike in all wells. | s8 vehicle RLU if large. | cannot change later
+reader_gain | Scales all signals, largely cancelling in the ratio. | s8 vehicle RLU. | cannot change later
+reader_background_rlu | Added background dilutes inhibition. | s8 empty well mean, which shares the reader but measures the background directly. | cannot change later
+
+**Verdicts**
+
+s1 | BLIND | Surface contamination could add ATP or disrupt growth enough to hide inhibition, and no reading checks for it.
+s2 | BLIND | The true passage number could be far from the written one, giving drifted cells that no longer show the effect.
+s3 | BLIND | An incubator probe offset could slow growth throughout while both temperature displays, which share the probe, read normally.
+s4 | WATCHED | Faults large enough to matter should show in the cell count, viability or seeded-well field count, although sublethal damage is less certain.
+s5 | WATCHED | Counting errors change seeding in both groups and are checked by the independent field count and vehicle signal.
+s6 | BLIND | Overseeding the treated wells relative to vehicle wells could cancel real inhibition, and one field from one well cannot reveal it.
+s7 | BLIND | Too little or degraded drug would read as no effect while every incubator display stayed normal.
+s8 | WATCHED | Large signal or background faults show in the vehicle or empty wells, and proportional signal changes largely cancel in the ratio.

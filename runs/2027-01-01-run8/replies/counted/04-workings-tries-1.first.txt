@@ -1,0 +1,120 @@
+**Workings**
+
+*s1*
+
+dewar_empty_kg | Shifts the dewar's true mass. Tare removes it, so there is little effect unless it reflects a wrong or damaged dewar | Empty dewar reading at s1, on the same scale | Nothing needed, as it cannot change later
+
+scale_zero_kg | A shifted zero after tare misstates the nitrogen filled and left, which matters only if the dewar runs low | 20 kg check at s1. Later, net nitrogen (s2) and nitrogen left (s5), all on the same scale | Nitrogen readings share the scale. The rack thermocouple would show a dry dewar
+
+scale_gain | Misstates the fill and remaining mass in proportion | 20 kg check at s1, on the same scale | Nitrogen left at s5 shares the scale. Dipstick at s3 is independent
+
+room_o2_pct | A safety matter, with no effect on recovery | Room O2 monitor, which shares its cell | Later O2 readings at s2 and s3
+
+o2_cell_gain | Misreads room O2, with no effect on recovery | O2 monitor, which is the faulty instrument itself (not sure it would leave the range) | Nothing independent
+
+*s2*
+
+ln2_kg | Too little nitrogen could let the vials warm in storage | Net nitrogen on the scale, dipstick, nitrogen left, logged temperature | Nitrogen left and warmest logged temperature
+
+hose_pull_kg | Biases the scale while the hose is on | Net nitrogen with the hose off, which does not include the pull | Cannot change later
+
+hose_flash_frac | More nitrogen flashes off, giving a longer fill and more supply used, but the fill still goes to the set mass | Fill time (saved only), float gauge | Cannot change later
+
+supply_bar | Changes fill rate and flashing | Pressure gauge, fill time | No effect after the fill
+
+supply_gauge_off_bar | Misreads the pressure, with little effect on the result | Pressure gauge, which is the faulty item | No effect after the fill
+
+supply_kg | A near-empty cylinder could underfill | Float gauge, net nitrogen | No effect after the fill
+
+vent_m3_h | Changes room O2, not recovery | O2 monitor after the fill, which uses the same cell | O2 monitor at s3
+
+*s3*
+
+rack_kg | Biases "nitrogen left, less the rack" | Nitrogen left at s5, on the same scale (not sure a small error shows) | Cannot change later
+
+rack_start_c | A warm rack boils off more nitrogen | Dipstick, nitrogen left | Cannot change later
+
+rack_soak_min | A short soak leaves the rack warm when vials are loaded | Rack thermocouple at s3 and s4 | Cannot change later
+
+rack_temp_c | A warm rack damages cells | Rack thermocouple, which shares the tc offsets | Warmest logged temperature, same thermocouple
+
+tc_offset_c | Misreads the rack temperature and could hide some warming | Thermocouple range only, which is itself | Logged temperature, same thermocouple
+
+tc_cold_junction_off_c | Same as tc_offset_c, but smaller | Thermocouple itself | Same thermocouple
+
+dipstick_off_cm | Misreads the level, with no direct effect on recovery | Dipstick itself; scale mass is independent | Cannot change later
+
+*s4*
+
+cells_m | Wrong number of cells frozen, which shifts recovery against the nominal count | Total count at s8, which also depends on the dilution and counter | Cannot change later
+
+cool_rate_off_c_min | Lowers viability | Nothing (the end temperature does not show the rate) | Cannot change later
+
+freezer_offset_c | Vials end warmer or colder than shown | Freezer display shares the sensor. Rack thermocouple is not sure | Cannot change later
+
+vial_temp_c | Warm vials lose viability | Rack thermocouple after loading (weakly, as it reads the rack and not the vial) | Logged rack temperature, not the vial itself
+
+transfer_s | Vials warm in air | Bench timer | Cannot change later
+
+air_temp_c | Changes warming during transfer | Nothing | Nothing
+
+cap_leak_frac | Nitrogen enters leaking vials, and cells are lost on thaw | Nothing (total count may be unaffected) | Cannot change later
+
+*s5*
+
+hold_h | Small effect on recovery; long storage uses more nitrogen | Log sheet time, nitrogen left | Cannot change later
+
+boiloff_kg_h | The dewar could run dry and warm the vials | Nitrogen left, logged temperature | Rack is emptied soon after, so little effect
+
+lid_loss_mult | Same as boiloff_kg_h | Nitrogen left, logged temperature | Same
+
+*s6*
+
+retrieve_s | Vials warm before thawing | Nothing | Cannot change later
+
+bath_c | A wrong thaw temperature lowers viability | Display and glass thermometer | Nothing after the last step that uses the bath
+
+bath_offset_c | The display misleads the control and the bath is off | Glass thermometer, independent; the display shares the fault | Nothing
+
+thermometer_off_c | Misreads the check, with no effect on the bath | Thermometer itself; display is independent | Nothing needed
+
+thaw_s | Under- or over-thawing lowers viability | Thaw timer (saved only) | Cannot change later
+
+*s7*
+
+vial_ml | Changes the cell number or concentration in the tube | Tube volume (coarse), total count | Cannot change later
+
+medium_ml | Changes the dilution | Tube volume, total count | Cannot change later
+
+medium_pipette_err_frac | Changes the dilution | Tube volume, total count | Cannot change later
+
+tube_read_off_ml | Misreads the volume only | Tube reading itself | Cannot change later
+
+dmso_contact_min | Toxicity lowers viability | Time from thaw to dilution (saved only; not sure it includes this) | Cannot change later
+
+add_s | Fast dilution causes osmotic shock | Nothing | Cannot change later
+
+*s8*
+
+sample_ul | Changes the dye ratio and so the concentration | Total count (wide range) | Cannot change later
+
+dye_ul | Same as sample_ul | Total count | Cannot change later
+
+small_pipette_err_frac | Same as sample_ul | Total count | Cannot change later
+
+chamber_depth_um | Scales the counted concentration | Total count, from the same slide and counter | Cannot change later
+
+focus_off_um | Misclassifies live and dead cells | Total count (not sure) | Cannot change later
+
+stain_wait_min | Dye toxicity lowers the viable fraction | Time in trypan blue (saved only) | Cannot change later
+
+settled_frac | A non-representative sample shifts the count | Total count | Cannot change later
+
+TRY | scale_gain
+TRY | ln2_kg
+TRY | tc_offset_c
+TRY | vial_temp_c
+TRY | lid_loss_mult
+TRY | bath_c
+TRY | dmso_contact_min
+TRY | settled_frac

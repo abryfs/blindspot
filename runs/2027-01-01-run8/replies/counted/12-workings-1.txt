@@ -1,0 +1,57 @@
+**Workings**
+
+These assume the usual reading of each instrument: the pump display comes from the set speed and stored calibration, and the incubator displays come from the same sensors that control it.
+
+stock_mM | wrong dose; a very low stock removes the effect | nothing | nothing (no later change listed)
+pipette_off_frac | wrong dose, possibly almost no compound | nothing | nothing (no later change listed)
+cylinder_off_ml | changes the dilution, so the dose | bottle level at s1 shows a gross error; it shares nothing with the cylinder | nothing (no later change listed)
+medium_ml | changes the dose | bottle level at s1; shares the bottle graduations | nothing (no later change listed)
+bottle_uM | wrong or no compound delivered | nothing | nothing
+medium_ph | stresses cells and can blunt the response | pH reading at s1; shares the pH meter | nothing
+ph_meter_off | misreports pH, and would mislead any pH adjustment | pH reading shows a large offset only if the medium wasn't adjusted to it; it shares the meter (not sure) | nothing
+tube_ml_per_rev | wrong delivered volume and flow | timed water collection at s2 (shares balance and pump); waste volume at s5 and outlet drops at s6 | total waste weight (shares balance) and bottle level at s7
+occlusion_frac | slip or backflow, so less delivery | water collection at s2; waste at s5; drops at s6 | total waste weight and bottle level at s7
+pump_speed_gain | wrong flow | water collection at s2; waste at s5; drops at s6; the pump display shares the fault | total waste weight and bottle level at s7
+balance_gain | biases the calibration | 50 g check weight; shares the balance | total waste weight shows only a gross change and shares the balance; bottle level shows its flow consequences
+line_air_ml | bubbles disturb flow or cover cells | air length at s3 | outlet drops at s6, then waste weight at s7, only if flow is disrupted
+line_dead_ml | delays arrival of treatment; the 24 h perfusion still delivers it | nothing direct | nothing (no later change listed)
+chamber_ml | less complete exchange, made up during perfusion | nothing direct | nothing (no later change listed)
+leak_frac | loses flow | drops at fittings at s3 | total waste weight at s7
+cells_treated_k | unequal cell number biases the ratio and can offset an effect | treated confluence at s4 (judged by eye) and micrograph at s7 | nothing (no later change listed)
+cells_control_k | same bias in the other direction | vehicle confluence at s4; vehicle signal at s9 | nothing (no later change listed)
+viability_frac | fewer healthy cells in both chambers | trypan blue and confluence at s4 | treated micrograph at s7 and vehicle signal at s9, for gross loss
+incubator_c | cold or hot cells may not respond | temperature display at s4 and s6; shares the temperature sensor | nothing reliable after the start of the hold
+temp_sensor_off_c | incubator controls to the wrong temperature and can blunt the response | nothing, because the display reads through the same sensor | nothing reliable
+co2_pct | wrong pH during culture | CO2 display at s4 and s6; shares the CO2 sensor | nothing after the start of the hold
+co2_sensor_off_pct | wrong true CO2 and pH while the display looks normal | nothing, because the display shares the sensor | nothing reliable
+valve_to_treatment_frac | treated chamber gets no or diluted treatment | treatment medium left at s7; independent of the valve | same bottle level
+sorption_frac | compound stuck to tubing, possibly leaving almost none for cells | nothing | nothing (no later change listed)
+mixing_frac | incomplete exchange, largely made up by perfusion | nothing direct | nothing (no later change listed)
+exchanged_ml | too little medium exchanged | waste volume at s5; the pump display may not see it | nothing (no later change listed)
+chamber_uM | wrong dose at the cells | nothing | nothing
+low_speed_slip_frac | less maintenance flow | outlet drops at s6; total waste and bottle level at s7 | nothing (no later change listed)
+kink_frac | restricted flow | outlet drops at s6; total waste and bottle level at s7 | nothing (no later change listed)
+hold_flow_ml_h | wrong perfusion rate | pump display and outlet drops at s6 | total waste weight and bottle level at s7
+hold_h | wrong exposure time | lab clock at s7; shares the clock | nothing (no later change listed)
+pump_stopped_h | perfusion stops for part of the hold | total waste weight and bottle level at s7 | nothing (no later change listed)
+compound_loss_per_h | compound degrades, so the effect can vanish | nothing | nothing (no later change listed)
+cells_lost_treated_frac | lowers treated signal and can offset an increase | treated micrograph at s7 | nothing (no later change listed)
+lysate_treated_ul | biases the ratio | treated tip level at s8, by eye | nothing (no later change listed)
+lysate_control_ul | biases the ratio | vehicle tip level at s8, by eye | nothing (no later change listed)
+substrate_activity | scales both signals; total failure removes the signal | vehicle well at s9 | vehicle well at s9
+reaction_min | scales both signals if they are timed together (not sure) | bench timer at s8; shares the timer | nothing (no later change listed)
+reader_gain | scales all wells, leaving the ratio largely unchanged | reference dye well at s9 | nothing (no later change listed)
+background_rfu | additive signal, removed by blank subtraction if the blank shares it | blank well at s9 | nothing (no later change listed)
+crosstalk_frac | pulls the ratio toward 1 but does not erase a clear effect at this size range | nothing direct | nothing (no later change listed)
+
+**Verdicts**
+
+s1 | BLIND | A wrong stock or pipetted volume can leave the treatment medium with almost no compound while pH and bottle level read normally.
+s2 | WATCHED | Calibration and flow faults large enough to matter show in independent volume, drop, waste or bottle-level readings.
+s3 | WATCHED | Air and leaks have readings, and dead-volume or chamber-volume errors only delay or dilute the exchange before 24 h of perfusion.
+s4 | BLIND | A faulty temperature or CO2 sensor can hold the cells in conditions that suppress the response while the display reads normally.
+s5 | BLIND | Sorption to the tubing or a wrong chamber concentration can remove the compound without changing any volume reading.
+s6 | WATCHED | Slip, kinks and wrong flow show in the outlet drop count, total waste weight or remaining bottle level.
+s7 | BLIND | Rapid compound loss during the hold can erase the effect, and no reading measures the compound.
+s8 | WATCHED | Gross lysate volume errors show in the tip level and substrate failure shows in the vehicle signal, although small volume imbalances could slip past the eye and hide a weak effect.
+s9 | WATCHED | Gain and background faults are covered by the reference and blank wells, and crosstalk in this range only weakens the ratio.

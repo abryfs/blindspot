@@ -1,0 +1,54 @@
+**How the rig works**
+
+The result is (treated area − control area) × response factor × dilution. A scale error common to both samples changes the size of the result but rarely makes it zero. To read as no effect, something must remove the difference between the samples, for example by acting on one sample only, merging or losing the analyte peak, or shrinking both signals to nothing.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+organic_ml | Shifts retention. It could move the analyte into a co-eluting or void region, or off the integration window | Cylinder volume (reads the measured volume itself), then retention times at s6, s7 and s8 | s7 control retention (saved only) and s8 closing retention. Evaporation late in the run may show only there
+buffer_ml | Changes the organic ratio and so retention | Buffer cylinder, same measurement. Retention at s6 to s8 | Cannot change later
+buffer_ph | Shifts retention or peak shape if the analyte is ionisable | pH meter, which shares the meter's offset. Retention times | Cannot change later
+ph_meter_offset | Buffer is set to the wrong pH, with the same effects as buffer_ph | pH reading cannot show it because it shares the meter. Retention times might | Cannot change later
+dissolved_air_frac | Bubbles cause flow or baseline disturbance and noisy or wrong areas | Pressure, baseline and retention, all only indirectly | s7 pressure limits (wide) and s8 closing standard. Not sure
+pump_delivery_frac | Scales areas and shifts retention | Retention at s6 to s8. Pressure, which is coarse | s8 closing area and retention
+column_temp_c | Shifts retention | Oven display, which shares the oven sensor. Retention | s7 oven display and retention, s8 retention
+oven_sensor_offset_c | True temperature differs from the display, shifting retention | Oven display cannot show it (same sensor). Retention | s7 and s8 retention
+column_resistance | Raises pressure, with little effect on the result | Pressure display | s7 pressure alarm (wide)
+pressure_sensor_offset_bar | No effect on the result | Pressure display (same sensor) | s7 pressure (same sensor)
+column_plates | Broadens the peak, which could merge it with interferents in the extracts | s6 plate count, on the standard | Nothing reliable. s8 reads closing area and retention but not plates
+column_volumes_run | Equilibration is incomplete or longer, so retention drifts | Retention at s6 to s8 | Cannot change later
+lamp_output_frac | More noise. Little effect on ratios | Lamp energy (same light path) | s8 closing standard, if the response changes
+wavelength_offset_nm | Changes the response, possibly differently for analyte and matrix | Deuterium line at self-test (same monochromator) | s8 closing standard, for changes in analyte response
+background_mau | Baseline offset, removed by autozero or integration | Baseline reading | Nothing, though it probably has little effect
+std_mass_mg | Scales both concentrations | Balance display, which shares the balance | Cannot change later
+balance_gain | Scales both concentrations | 100 mg check weight, coarse | Cannot change later
+std_flask_ml | Scales both concentrations | s6 standard area (saved only) | Cannot change later
+std_purity_frac | Scales both concentrations | s6 area, weakly | Nothing, because the closing standard is the same solution
+pipette_gain | Scales both samples | Fill level by eye, coarse | Cannot change later
+control_extract_ul | Biases the control, and a high volume could cancel a positive effect | Control fill level, too coarse | Cannot change later
+treated_extract_ul | Biases the treated sample, and a low volume could cancel the effect | Treated fill level, too coarse | Cannot change later
+diluent_ul | Scales concentration. Not sure whether it applies to one vial or both | Fill levels, coarse | Cannot change later
+filter_recovery_frac | Loses analyte, scaling both | nothing | Cannot change later
+control_in_treated_frac | Shrinks the difference | nothing | Cannot change later
+tray_temp_c | Analyte degrades while queued, unequally between samples | Tray display (shares the tray sensor) | s7 tray log (saved only)
+tray_sensor_offset_c | Same as tray_temp_c, but hidden | nothing, as the display shares the sensor | nothing
+syringe_delivery_frac | Scales injections. A change after the standard biases both samples | s6 standard area (saved only) | s8 closing standard
+needle_height_error_mm | Short or air injection from vials, possibly losing the sample peaks | s6 area and blank | s8 closing standard, if its vial is affected in the same way
+std_bubble_ul | Biases the response factor | s6 area, and s8 closing against opening | Cannot change later
+carryover_frac | Control picks up treated sample or the reverse, shrinking the difference | s6 blank | nothing
+start_delay_min | Shifts apparent retention | s6 retention | Cannot change later
+control_bubble_ul | Control area reads low, which enlarges a positive effect | nothing (control retention is unaffected) | Cannot change later
+treated_bubble_ul | Treated area reads low and could cancel the effect | nothing | Cannot change later
+queue_delay_h | Longer wait allows degradation | nothing direct. Not sure whether the run log shows it | Cannot change later
+closing_bubble_ul | No effect on the result; it only affects the check | s8 closing percent | Cannot change later
+control_baseline_error_mau | Biases the control area | nothing | Read at the final step
+treated_baseline_error_mau | Biases the treated area and could cancel the effect | nothing | Read at the final step
+
+I've used one try per step except s4, where errors only rescale both samples. s5 gets two because it has several ways to act on one sample only.
+
+TRY | organic_ml
+TRY | column_plates
+TRY | wavelength_offset_nm
+TRY | treated_extract_ul
+TRY | tray_temp_c
+TRY | needle_height_error_mm
+TRY | treated_bubble_ul
+TRY | treated_baseline_error_mau

@@ -1,0 +1,86 @@
+**Basis for the workings.** Standards, QC pool and samples share one plate, so a uniform change in signal largely cancels on the curve. It can still flatten the result if the signal gets too weak or saturates. The QC pool (read at s8) checks the curve, but it does not share anything that happens only to the samples. I assume the QC pool is not diluted or handled with the samples.
+
+**s1**
+
+p200_err | wrong small volumes, including capture antibody (weaker or stronger coat) | top standard and QC at s8, only if gross; any s4 or later pipetting with it is not sure | nothing needed
+capture_stock_mg_ml | coat concentration wrong, low signal if far too low | top standard, QC (same plate, same coat) | nothing needed
+coat_ug_ml | too little capture gives a compressed or low curve | top standard, QC | nothing needed
+coat_ul | small coated area, weaker or uneven capture | top standard, QC | nothing needed
+ph_meter_off | buffer pH wrong while the meter reads in range | pH reading shares the meter and is blind; top standard and QC if binding is badly hit | nothing needed
+coat_ph | poorer adsorption, low signal | pH meter (shares meter offset), top standard, QC | nothing needed
+fridge_off_c | true temperature differs from display | door display shares the offset; top standard and QC if gross | nothing needed
+fridge_c | freezing or warm coating changes capture | door display, top standard, QC | top standard, QC
+coat_h | short coat gives less capture | notebook time (saved only), top standard, QC | nothing needed
+
+**s2**
+
+balance_off_g | BSA mass wrong, blocking altered | balance display shares the offset; blanks at s8 if background rises | nothing needed
+block_bsa_pct | poor blocking gives high background and less sensitivity | blanks, top standard, QC | nothing needed
+block_ul | wells partly unblocked, background above the block line | blanks, if they share the under-blocking; not sure | nothing needed
+block_min | short block gives background | bench timer, blanks | nothing needed
+
+**s3**
+
+p1000_err | standard reconstitution volume wrong, curve scaled | volume setting does not show it; QC does | nothing needed
+std_vial_ng | curve scaled, concentrations biased | QC (independent of the vial) | nothing needed
+std_recon_ml | curve scaled | P1000 setting, QC | nothing needed
+std_rest_min | undissolved standard, curve biased | bench timer, QC | nothing needed
+serial_transfer_ul | curve shape distorted, could flatten the sample range | QC at one level only, top standard | nothing needed
+serial_diluent_ul | curve shape distorted | QC at one level, top standard | nothing needed
+
+**s4**
+
+well_std_ul | standard signal differs from samples | QC if loaded like samples, fill by eye (saved only) | nothing needed
+well_sample_ul | sample signal low, difference shrinks | fill by eye (saved only); QC not sure | nothing needed
+sample_dilution | over-dilution drives both groups to the floor, or saturation | nothing | nothing
+sample_lost_frac | analyte lost from samples, treated and control both near zero | nothing | nothing
+incub_off_c | binding changes on all wells | display shares the offset; QC and top standard if gross | nothing needed
+incub_c | binding changes, possible edge effects | display, top standard, QC | top standard, QC
+shaker_rpm | less binding, or splashing between wells | speed display; top standard; splashing not sure | nothing needed
+incub_min | less binding on all wells | timer, top standard | nothing needed
+
+**s5**
+
+washer_pump_err | poor wash gives high background, or wells stripped | blanks, top standard, QC | nothing needed
+nozzle_off_mm | scraping the coat or leaving liquid | residual by eye, blanks, QC; patchy damage not sure | nothing needed
+wash_ul | under-washing, carried-over analyte or background | blanks, QC | nothing needed
+wash_residual_ul | carry-over dilutes the detection antibody or raises background | eye reading, blanks, top standard | nothing needed
+wash_cycles_done | too few washes, high background or saturation | washer screen, blanks, QC | nothing needed
+
+**s6**
+
+detect_ab_ng_ml | weak signal or high background | top standard, blanks | nothing needed
+detect_ul | less signal | top standard | nothing needed
+detect_min | less signal | timer, top standard | nothing needed
+hrp_dilution | weak signal or saturation | top standard, blanks, QC | nothing needed
+hrp_activity | weak signal | top standard, QC | nothing needed
+hrp_min | signal changes | timer, top standard | nothing needed
+
+**s7**
+
+tmb_ul | signal changes | top standard, QC | nothing needed
+tmb_strength | weak colour | top standard | nothing needed
+tmb_preoxidised_od | raised background | trough tint by eye, blanks | nothing needed
+room_off_c | development rate differs from the thermometer | thermometer shares the offset; top standard | nothing needed
+room_c | development rate changes | thermometer (saved only), top standard | top standard, blanks
+tmb_min | over- or under-development | timer, top standard | nothing needed
+
+**s8**
+
+stop_ul | incomplete stop or a changed path length | top standard, QC; not sure | nothing needed
+read_delay_min | colour drifts | saved delay, QC | nothing needed
+reader_gain_err | all OD values scaled, cancels on the curve | top standard if gross | nothing needed
+filter_off_nm | lower absorbance | top standard | nothing needed
+stray_light_frac | high OD compressed, high samples read alike | top standard, only if pushed out of range; QC may sit below the compressed region | nothing needed
+plate_haze_od | offset or scatter in wells | blanks, empty plastic at 570 nm (saved only); uneven haze not sure | nothing needed
+
+I spent no try on sample_lost_frac, because nothing in the run reads it. That already settles s4, which frees a second try for s5.
+
+TRY | fridge_c
+TRY | block_bsa_pct
+TRY | serial_transfer_ul
+TRY | wash_ul
+TRY | wash_residual_ul
+TRY | hrp_activity
+TRY | room_c
+TRY | stray_light_frac

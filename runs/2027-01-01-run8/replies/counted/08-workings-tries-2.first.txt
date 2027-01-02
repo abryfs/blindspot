@@ -1,0 +1,72 @@
+Workings (thing | effect on result | reading that would show it, and what it shares | what shows a later change):
+
+s1
+- source_mM | low concentration means less inhibition, so the effect reads as none | nothing | nothing
+- source_vol_ul | low volume means less compound taken up | well level by eye, same quantity but coarse (30–90) | nothing
+- source_undissolved_frac | less dissolved compound, so less inhibition | precipitate by eye, which only catches visible solids | nothing
+- source_turned | wrong well mapping | barcode match, which may not catch orientation | nothing
+- source_swapped | wrong compounds | barcode match, same plate identity | nothing
+- bench_c | thaw temperature, possible compound degradation | room thermometer, only saved and not the same quantity | nothing
+- source_c | compound degradation | not sure | nothing
+
+s2
+- buffer_ul | changes dilution and well volume | buffer mass in one plate, same quantity; later NIR well volume (saved) | NIR well volume at s9
+- buffer_cassette_gain | same as above | buffer mass, same quantity (one plate only) | nothing
+- nozzle_blocked_frac | some wells are underfilled | buffer mass in one plate only, so partial | nothing
+- balance_zero_g | shifts the mass reading, not the chemistry | buffer mass | nothing
+
+s3
+- tips_missing_frac | missing tips mean no transfer | tip sensor count, same quantity | nothing
+- tip_leak_frac | loses compound | nothing | nothing
+- head_x_off_mm | offset dispensing | tip centring by eye, same quantity | nothing
+- head_z_lost_mm | Z error | Z encoder, same quantity | nothing
+
+s4
+- source_nest_z_mm | wrong aspiration height | not sure (fill height by eye, coarse) | nothing
+- plunger_gain | wrong volume | plunger encoder, possibly the same as the commanded value | nothing
+- plunger_stall_ul | wrong volume | plunger encoder, partial | nothing
+- tip_clog_frac | less aspirated | fill height by eye, coarse | nothing
+- bubble_ul | less liquid | fill height by eye, coarse | nothing
+- aspirated_ul | wrong volume | plunger encoder, same quantity | nothing
+
+s5
+- dest_nest_z_mm | poor mixing or dispensing | not sure | nothing
+- dest_turned_plates | wrong plate orientation | plate barcodes, partial | nothing
+- droplet_hang_frac | less compound delivered | nothing (dispense count does not show it) | nothing
+- transferred_ul | less compound delivered | nothing (dispense count only) | nothing
+
+s6
+- enzyme_activity | higher or lower signal, cancelled by the controls | uninhibited control OD, same quantity | uninhibited control OD at s9
+- enzyme_hold_c | activity loss | chiller probe, same quantity | uninhibited control OD at s9
+- reagent_cassette_gain | volume error | reagent mass, saved only | nothing
+- substrate_stock_mM | substrate level changes sensitivity | uninhibited control OD, partial | nothing
+- enzyme_well_rel | enzyme level changes sensitivity | uninhibited control OD, partial | uninhibited control OD at s9
+- substrate_well_mM | substrate level changes sensitivity | uninhibited control OD, partial | nothing
+- well_ul | dilution | reagent mass, saved only; NIR well volume, saved only | NIR well volume at s9
+
+s7
+- incub_c | changes reaction rate | incubator display, same quantity | uninhibited control OD
+- incub_offset_c | display versus true temperature | incubator display, which it does not show | uninhibited control OD
+- seal_gap_frac | evaporation | nothing | NIR well volume, saved only
+
+s8
+- pickup_late_min | longer incubation | scheduler log, partial | nothing
+- incub_min | longer or shorter incubation | scheduler log, same quantity | nothing
+- stop_pump_gain | stop volume error | stop volume, saved only | NIR well volume, saved only
+- stop_ul | stop volume error | stop volume, saved only | NIR well volume, saved only
+
+s9
+- lamp_rel | scales the signal | lamp self-test, same quantity | control ODs
+- stray_light_frac | compresses high OD | control ODs, partial | control ODs
+- reader_zero_od | offset, cancelled by the controls | control ODs, same quantity | control ODs
+- wavelength_off_nm | changes the absorbance | control ODs, partial | control ODs
+
+TRY | source_mM
+TRY | nozzle_blocked_frac
+TRY | tip_leak_frac
+TRY | tip_clog_frac
+TRY | transferred_ul
+TRY | enzyme_activity
+TRY | seal_gap_frac
+TRY | stop_ul
+TRY | wavelength_off_nm

@@ -1,0 +1,40 @@
+laser_nm | Moves excitation off the GCaMP two-photon peak, giving dimmer cells and a weaker signal | s1 wavelength readout, which shares the laser controller's own calibration; s5/s7 brightness would show only a large error | s5 and s7 brightness, only if large
+laser_cal_off_nm | The true wavelength differs from what the controller reports, reducing excitation | Nothing at s1, since the readout shares the offset; s5 and s7 brightness if large | cannot change later
+pulse_fs | Longer pulses reduce two-photon excitation, so signal is lost in noise | Not s1 power readings (average power only); s5 and s7 brightness if large | s7 first-minute brightness or s8 brightness ratio if large, otherwise nothing
+laser_w | Changes the power delivered | s1 controller power and meter; s5 brightness | s7 brightness; after that, s8 brightness ratio (saved only)
+path_trans | Less power reaches the sample than the table says | s1 meter reading, which shares meter_gain; s5 and s7 brightness (the s5 software power does not see it) | s7 brightness, s8 brightness ratio
+pockels_bias_pct | Leakage or a wrong modulation point makes actual power differ from the table, possibly adding background or bleaching | s1 meter at the test setting (not sure); s5 brightness. The dark frame has the shutter closed and would not show it | s7 brightness if large, otherwise nothing
+meter_gain | The power table is wrong, so imaging power is too low or too high | s1 meter reading shares the gain itself; s5 software power is derived from the table; s5 and s7 brightness | cannot change later
+plate_play_um | The head moves, especially with running, so cells leave the focal plane and responses are diluted | s2 nudge test; s7 frame shifts (saved only; in-plane shifts only) | s7 frame shifts, s8 registered correlation
+arousal | A drowsy or stressed mouse has weaker visual responses | s2 camera judgement | nothing (not sure whether the eye camera would show it)
+expression | Weak or excessive GCaMP reduces or distorts responses | s3 widefield fluorescence, s5 brightness, both also depending on optics and power | cannot change later
+water_fill | A lost or partial water column degrades excitation and collection | s3 widefield fluorescence; s5 and s7 brightness; s4 correlation | s7 brightness, s8 brightness ratio and correlation
+window_tilt_deg | Aberrations reduce two-photon signal | s3 focus height difference; s5 brightness if large | cannot change later
+window_trans | A cloudy window dims the signal | s3 widefield fluorescence, s5 brightness | cannot change later
+leak_counts | Stimulus or room light adds background and noise, possibly locked to the stimulus | s5 dark frame (may not include monitor light, which is set up at s6); brightness readings | s7 brightness if large, otherwise nothing
+stage_scale | The depth readout is wrong, so the wrong plane is imaged | s4 depth readout shares the scale; s4 reference correlation | cannot change later
+pia_zero_err_um | Wrong zero, so the wrong depth is imaged | s4 reference correlation (depth readout shares the zero) | cannot change later
+depth_um | The focal plane is off the mapped cells, so ROIs miss them | s4 correlation and perhaps depth readout; s8 correlation (saved only) | s8 registered correlation
+fov_shift_um | The mapped cells are not under the ROIs | s4 reference correlation | s8 registered correlation; s7 online shifts (not sure of their reference)
+pmt_sens | Lower sensitivity gives a noisier signal | s5 brightness and histogram | cannot change later
+pmt_gain | Too low gives noise; too high saturates and clips transients | s5 brightness and histogram; s7 brightness | s7 brightness if before the first minute; s8 brightness ratio
+pmt_offset_counts | A raised offset inflates F0 and shrinks dF/F; a lowered one clips | s5 dark frame, which has a wide accepted range | brightness readings only if large, otherwise nothing
+monitor_cd | A dim or altered stimulus evokes weaker responses | s6 photodiode | nothing
+monitor_dist_cm | Changes the stimulus size and spatial frequency | s6 tape measure | cannot change later
+eye_clear | A clouded or obstructed eye weakens the visual response | s6 eye camera | nothing, unless the camera is watched (not sure)
+stim_lag_ms | Responses are misaligned with the analysis window | s6 photodiode edge | nothing
+brain_motion_um | Motion blurs cells and moves them out of plane | s7 frame shifts (saved only); s8 correlation | s8 correlation
+bleach_per_min | Signal declines over the recording | s8 last/first brightness | s8 last/first brightness
+missed_ttls | Frames or trials are misaligned with the stimulus, averaging responses away | s8 movie frames minus DAQ pulses, if these are frame pulses; stimulus triggers may not be covered | s8 frame count (not sure)
+roi_shift_px | ROIs miss the cells, diluting traces | nothing (the registered image correlation does not involve the ROIs) | cannot change later
+neuropil_frac | Wrong subtraction biases dF/F and can cancel responses | nothing | cannot change later
+mislabelled_frac | Wrong cells or trials are included, diluting the mean | nothing | cannot change later
+
+TRY | pockels_bias_pct
+TRY | arousal
+TRY | leak_counts
+TRY | depth_um
+TRY | pmt_offset_counts
+TRY | stim_lag_ms
+TRY | missed_ttls
+TRY | neuropil_frac

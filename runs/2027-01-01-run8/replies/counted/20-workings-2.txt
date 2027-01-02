@@ -1,0 +1,51 @@
+**How the rig works**
+
+The result is the downstream mg/L minus the upstream mg/L. One calibration serves both, so a fixed gain error only scales the difference. A false "no effect" mainly needs something that acts on one side only, or that stops the aerated water or air from reaching where it should.
+
+**Workings**
+
+thing | what being off would do to the result | which reading, at its own step or a later one, would show it, and what that reading shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+air_mmhg | Calibration uses the measured pressure, so little effect; a later change could slightly shift real stream oxygen | Handset barometer (it measures this pressure, through the barometer) | nothing
+barometer_off_mmhg | Wrong calibration gain, which scales both readings and the difference but does not erase it | Barometer range and calibration gain, for large errors only; both use the barometer | No effect once calibration is stored
+cup_temp_c | At most a small common gain error if the cup is not at equilibrium | Cup temperature (same thermistor) and calibration gain | No effect after calibration
+thermistor_off_c | Wrong temperature conversion; a shift between stations would bias the difference | Cup, upstream and downstream temperatures (all use this thermistor); a shift between stations shows as a temperature difference | nothing after the downstream temperature
+cup_humidity | Small common gain error | Calibration gain, which is too coarse for a small error | Does not change later
+cap_sensitivity | At calibration, gain absorbs it; a fall between the two logs lowers only the downstream value and can cancel the effect | Calibration gain (made from the cap's signal) | nothing
+std_us | Wrong cell constant, with a negligible effect on mg/L | Cell constant, for large errors (derived from the assumed standard) | Does not change later
+std_temp_c | Same negligible effect through conductivity | Standard temperature (same thermistor) and cell constant | Does not change later
+cell_k | Conductivity error, with a negligible effect on mg/L | Cell constant and both stream conductivities (same cell) | Negligible effect on the result
+river_c | A temperature change between stations changes real oxygen | Upstream and downstream temperatures (same thermistor) | nothing after the downstream temperature, just before the result
+river_us | Negligible effect on mg/L | Upstream and downstream conductivity (same cell) | Negligible effect
+depth_off_m | Sonde sits at a different depth from the one shown; little effect in a mixed small stream (not sure near the bed) | Conductivity, if the sonde is out of the water; the depth readings share the fault | nothing for a modest offset
+up_depth_m | Wrong upstream depth, with little effect on oxygen | Upstream depth (depth sensor) | Upstream oxygen is already logged by then, apart from any movement during the log (not sure)
+river_do_mgl | A fall in background oxygen after the upstream log can cancel the aerator's gain | Logged upstream oxygen shows only the earlier value | nothing
+response_s | A slow sensor can leave a reading short of its true value, including downstream | 30 s change and settling time upstream (same sensor) | nothing
+up_cut_short_min | Unsettled upstream value, possibly too high | Settling time and 30 s change (same log) | Does not change later
+up_settle_min | Same as above | Settling time and 30 s change | Does not change later
+up_bubble | Raises the upstream value and can cancel the effect | Range and 30 s change catch only some cases (same sensor); a moderate, steady bubble passes | nothing
+air_lpm | Less air gives less aeration | Rotameter at both times; pressure gauge | nothing after the end-of-wait flow
+rotameter_gain | Flow is set wrongly while the rotameter looks normal, so aeration may be weak | Pressure gauge, independent but only saved (not sure how sensitive) | Flow is already set; a later gain change alters only the indication
+hose_leak | Air is lost before the diffuser and the aerator's effect can vanish | Pressure gauge at s5; end-of-wait rotameter shares the air line and may barely respond | nothing
+wait_cut_short_min | Aerated water may not have arrived | Watch time, only if outside 25–45 min | Does not change later
+wait_min | A short wait means the water may not have arrived | Watch time, against a broad range | Does not change later
+stream_ms | Slower flow means the water may not arrive in time | Float speed (surface speed of the same stream) | nothing
+reach_m | A longer reach means the water may not arrive in time | nothing | Does not change later
+down_depth_m | Wrong downstream depth | Both downstream depth readings (depth sensor) | Depth during the log
+down_lateral_m | Sonde can miss the plume | Tape distance, independent of the sonde | nothing
+plume_half_m | A narrow plume can pass beside the sonde | nothing | nothing
+down_cut_short_min | Downstream value not settled | Downstream settling time (same log) | Does not change later
+down_settle_min | Same as above | Downstream settling time | Does not change later
+sensor_film | Film acting on the downstream log can lower or hold back the value and cancel the effect | nothing | Does not change later
+down_bubble | Pulls the reading toward air saturation, which here would mostly raise the difference | nothing | Does not change later
+
+**Verdicts**
+
+s1 | BLIND | A change in cap sensitivity after calibration can lower the downstream reading alone, and no later check of the oxygen sensor exists.
+s2 | WATCHED | Conductivity calibration errors have too little influence on dissolved oxygen in this fresh water to erase a real effect.
+s3 | WATCHED | Temperature and conductivity changes show downstream, and I judge that a depth error would not erase the effect in a mixed small stream, though near-bed conditions are uncertain.
+s4 | BLIND | Despite the lab note, a moderate upstream bubble or a later fall in background oxygen can cancel the gain without showing.
+s5 | BLIND | A hose leak that starts after the pressure gauge is read can remove the aeration while the rotameter stays in range.
+s6 | BLIND | Despite the lab note, a longer reach can keep the aerated water from arriving even though the watch, float and flow readings look normal.
+s7 | BLIND | A narrowed plume can miss a correctly placed sonde, and nothing measures the plume's width.
+s8 | BLIND | A film on the sensor during the downstream log can cancel the rise, and no reading checks for it.

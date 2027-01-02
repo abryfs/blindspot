@@ -1,0 +1,58 @@
+n2_cyl_bar | A low cylinder runs out during the hold, O2 rises and induction is lost. | Cylinder gauge at s1 (is the measure of it); outlet O2 at end of hold and the saved gauge after the hold, the O2 reading sharing nothing with it. | The same end-of-hold O2 and gauge readings.
+co2_cyl_kg | Too little liquid CO2 runs out during the hold and CO2 and pH go wrong. | Cylinder pressure at s1 would not show it while liquid remains; outlet CO2 at end of hold would, sharing nothing. | Outlet CO2 at end of hold.
+n2_supply_bar | Low pressure starves the N2 controller and O2 rises. | N2 line gauge; N2 display and O2 analysers later, which do not share the pressure. | Outlet O2 and CO2 at end of hold.
+co2_supply_bar | Low pressure starves CO2 flow. | CO2 line gauge; CO2 display and CO2 analysers. | Outlet CO2 at end of hold.
+air_supply_bar | Low pressure lowers O2 (still hypoxic); a high one is absorbed by the controller. | Air line gauge; air display and O2 analyser. | Outlet O2 at end of hold.
+n2_gauge_off_bar | The regulator is set to the wrong true pressure, which can starve N2 flow. | N2 line gauge shares the offset; N2 display and O2 analysers would show starvation. | A later gauge shift moves only the reading; real starvation would show in outlet O2.
+co2_gauge_off_bar | The wrong true pressure can starve CO2 flow. | CO2 line gauge shares the offset; CO2 display and analysers would show it. | Outlet CO2 at end of hold for any real flow fault.
+air_gauge_off_bar | The wrong true pressure can reduce air flow, giving lower O2. | Air line gauge shares the offset; air display and O2 analyser would show it. | Outlet O2 at end of hold for any real flow fault.
+n2_mfc_zero_sccm | N2 flow is wrong, shifting O2 and CO2. | Stored correction and zeroed display share the zero; O2 and CO2 analysers are independent. | Outlet O2 and CO2 at end of hold.
+co2_mfc_zero_sccm | CO2 flow is wrong. | Stored correction shares the zero; CO2 analyser does not. | Outlet CO2 at end of hold.
+air_mfc_zero_sccm | Air flow and so O2 are wrong. | Stored correction shares the zero; O2 analyser does not. | Outlet O2 at end of hold.
+n2_mfc_gain | N2 flow is scaled, shifting O2 and CO2. | Controller display shares the gain; O2 and CO2 analysers do not. | Outlet O2 and CO2 at end of hold.
+co2_mfc_gain | CO2 percentage is wrong. | Controller display shares the gain; CO2 analyser does not. | Outlet CO2 at end of hold.
+air_mfc_gain | O2 percentage is wrong. | Controller display shares the gain; O2 analyser does not. | Outlet O2 at end of hold.
+n2_shutoff_leak_sccm | A leak during zeroing is zeroed out, so extra N2 flows later and dilutes O2 and CO2. | Stored N2 correction (shares the leak, flags only large values); CO2 analyser does not share it. | Outlet CO2 and O2 at end of hold.
+n2_cyl_o2_pct | Chamber O2 is slightly higher (about 1.2 % at most), still hypoxic. | Cell output in N2, only coarsely; the O2 analyser is zeroed on this gas and shares the fault. | Cannot change later.
+room_kpa | It biases O2 calibration only, not the gas. | Room-air cell output and later O2 readings, which share the calibration. | Nothing, but the gas is unaffected.
+o2_cell_mv_per_kpa | It biases O2 readings only. | Room-air output and O2 analyser readings, which share the cell. | O2 readings at end of hold, if the shift is large.
+o2_cell_zero_mv | It biases O2 readings only. | N2 output and O2 analyser readings, which share the cell. | O2 readings at end of hold, if the shift is large.
+co2_ir_gain | It biases CO2 readings only. | Span factor and CO2 analyser readings, which share the analyser. | CO2 readings at end of hold, if the shift is large.
+span_gas_co2_pct | It biases CO2 calibration only. | Span factor, only coarsely; CO2 readings share the span gas. | Cannot change later.
+co2_cyl_purity | Less CO2, and at most slightly more O2, so hypoxia remains. | CO2 analyser, which depends on span gas rather than this cylinder. | Cannot change later.
+air_line_o2_pct | Chamber O2 is wrong. | O2 analyser, calibrated on room air rather than line air. | Outlet O2 at end of hold.
+sample_line_air_frac | It raises analyser O2 readings without changing the gas. | Dry-blend and outlet O2 readings, which pass through this line. | Outlet O2 at end of hold.
+bath_c | A cold bath dries the cells; a hot one causes condensation or heating. | Bath display (shares the probe, not this fault); chamber humidity. | Humidity sensor and chamber temperature at end of hold.
+bath_probe_off_c | The true bath temperature is wrong, with the same consequences. | Bath display shares the probe; humidity sensor and chamber temperature do not. | Humidity sensor and chamber temperature.
+bottle_ml | A dry bottle dries the gas and the medium. | Level on the bottle scale; humidity sensor later. | Humidity sensor at end of hold.
+gas_train_leak_frac | Less gas reaches the chamber, and a large loss lets O2 rise. | Rotameter; outlet O2, neither sharing the leak. | Outlet O2 at end of hold.
+rotameter_gain | It changes only the flow reading. | Rotameter, which shares it; no effect on the result. | Nothing, and it does not matter.
+chamber_c | Cold or hot cells respond poorly. | Chamber temperature display, sharing the probe but not this fault. | Temperature display at end of hold.
+chamber_probe_off_c | The chamber is held cold while showing 37 C, so the reporter is barely made and reads as no induction. | Temperature display shares the probe; humidity would stay high in a cold chamber and remain in range. | Nothing.
+seal_leak_sccm | Room air enters and weakens hypoxia. | Outlet O2, sharing nothing. | Outlet O2 at end of hold.
+purge_min | A short purge delays hypoxia. | Purge timer and outlet O2. | Cannot change later.
+chamber_o2_pct | Lost hypoxia gives no induction. | Outlet O2 analyser, independent of the fault. | Outlet O2 at end of hold.
+chamber_co2_pct | Medium pH is wrong. | Outlet CO2 analyser. | Outlet CO2 at end of hold.
+cell_counter_gain | Both plates are mis-seeded, largely cancelling in the ratio unless extreme. | Microscope cover and control wells, neither using the counter. | Cannot change later.
+cells_treated_k | Too few treated cells lowers the apparent fold. | Microscope cover of the treated plate, independent of the count. | Cannot change later.
+cells_control_k | Too many control cells lowers the fold. | Control plate wells, independent of the count. | Cannot change later.
+medium_ml | It changes oxygen diffusion to the cells and their condition. | Not sure; pH or cover might show a gross error, but cover is read only at the start. | Not sure; possibly nothing.
+medium_bicarb_mm | Wrong pH can suppress the reporter. | Phenol red pH, sharing the medium but reading its result. | Phenol red pH at end of hold.
+hold_h | A short hold gives little induction. | Hold timer. | Cannot change later.
+chamber_rh_pct | Dry air concentrates the medium and harms cells. | Chamber humidity sensor. | Same sensor at end of hold.
+rh_sensor_off_pct | It changes only the humidity reading. | Humidity sensor, which shares it; no effect on the result. | Nothing, and it does not matter.
+reox_min | A long delay lets the reporter signal fall. | Bench timer, independent of the signal. | Cannot change later.
+read_gap_min | If the treated plate is read much later than the control, its signal decays and the fold can approach 1 (I am not sure which gap is meant). | Nothing; the control range does not cover the treated plate's delay. | Cannot change later.
+reagent_ul | Too little substrate in the treated wells can lower their signal. | Control wells show it only if the control is affected too; otherwise nothing. | Cannot change later.
+dispenser_off_ul | Wrong substrate volume changes signal, largely equally in both plates. | Control wells, which share the dispenser; only a large error leaves the range. | Cannot change later.
+lumi_gain | It scales both plates and cancels in the ratio. | Control wells share the reader. | Cannot change later.
+lumi_background_rlu | Background is removed by blank subtraction. | Blank wells, which share the reader. | Cannot change later.
+
+s1 | WATCHED | Any supply fault big enough to lose hypoxia shows in the flow or gas analyser readings, including a cylinder that empties during the hold.
+s2 | WATCHED | Zero, gain and leak faults that alter the blend are seen by the O2 and CO2 analysers, which do not depend on the controllers.
+s3 | WATCHED | Calibration faults bias the analysers without changing the flows, and the nitrogen impurity is too small to remove hypoxia.
+s4 | WATCHED | Gas impurities that matter reach the analysers, and a sample-line leak changes only what they read.
+s5 | WATCHED | Humidification and leak faults that could harm the result show in the humidity, temperature, level, flow or outlet O2 readings.
+s6 | BLIND | A chamber temperature probe offset can keep the cells cold enough to abolish induction while the display reads normal and no other reading need leave its range.
+s7 | WATCHED | A short hold shows on the timer and real dryness shows on the humidity sensor.
+s8 | BLIND | A long delay before the treated plate is read can erase its signal while the blank and control wells stay in range and no reading records the delay.

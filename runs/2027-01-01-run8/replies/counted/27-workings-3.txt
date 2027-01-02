@@ -1,0 +1,49 @@
+**Workings**
+
+I take the expected fold to be about 8 to 10 (3.8 ml down to about 0.4 ml). The microvolume path length and the way faults act physically are my assumptions, since the sheet doesn't give them.
+
+thing | what being off would do to the result | which reading shows it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+stock_mg_ml | Changes both A280 values, with little effect on the fold | s1 starting A280 stops a large error; it uses the same spectrophotometer | Cannot change later
+stock_haze_a | Raises the starting A280 and lowers the fold somewhat | s1 starting A280 and saved A340; both use the same sample and instrument | Cannot change later
+spectro_path_cm | A much shorter path at s8 makes the retentate read low, so the fold can fall to about 1 | s1 starting A280 shows an error present then; it uses the same path | Nothing, because buffer against a buffer blank reads zero at any path
+stray_light_frac | Compresses high absorbance, but at a short path not enough to bring the fold near 1 | nothing (a blanked buffer reads zero) | nothing
+first_blank_residue_a | Offsets the readings made against the first blank | s1 buffer re-read; it uses the stored blank but a fresh buffer drop | Cannot change later
+membrane_perm_rel | Low permeability leaves too much retentate | s2 rinse volume and s6 retentate level; both depend on flow through the membrane | Cannot change later
+membrane_leak_frac | Protein passes into the filtrate, so the fold can read about 1 | nothing (the volume readings don't detect protein) | nothing
+rinse_left_ml | Extra buffer dilutes the sample | s3 sample level stops a large amount; it reads the same liquid | Cannot change later
+rotor_radius_cm | A smaller radius gives less g and less concentration | s6 retentate level, which depends on the g actually applied | Cannot change later
+tach_err_rel | True speed differs from the displayed speed, changing concentration | s6 retentate level; the s5 speed display shares the tachometer | Cannot change later
+load_pipette_rel | A wrong load volume changes the final concentration | s3 sample level, independent of the pipette | Cannot change later
+load_air_ml | Less sample is loaded | s3 sample level, independent of the pipette | Cannot change later
+loaded_ml | A wrong load volume changes the fold | s3 sample level against the device marks | Cannot change later
+load_read_off_ml | Only misreads the level and leaves the A280 result unchanged | s3 sample level is the affected reading; a large error stops the run | Cannot change later
+device_dry_g | No effect, because the counterbalance is matched to the loaded device | nothing needed; s4 difference shares the device mass | Cannot change later
+balance_gain_rel | Scales both weighings alike, with negligible effect | nothing (same balance for both) | Cannot change later
+balance_drift_g | Could unbalance the rotor, which does not give a false fold | s5 imbalance alarm, independent of the balance | The alarm during the spin; after the spin it has no effect
+counter_mass_g | Unbalances the rotor | s4 mass difference and s5 alarm; the first shares the balance | Cannot change later
+spin_rpm | A low speed leaves too much retentate | s5 speed display (shares the tachometer) and s6 retentate level | s6 retentate level
+spin_min | A short spin leaves too much retentate | s6 run time and retentate level | s6 readings; after the spin it has no effect
+chamber_c | Changes viscosity and flow; severe cold prevents concentration | s5 temperature display (shares the chamber sensor) and s6 retentate level | s6 retentate level for flow effects; not sure about heat damage to the protein
+chamber_sensor_off_c | The true temperature differs from the displayed one, changing flow | s6 retentate level for a large flow effect; the s5 display shares the faulty sensor | Cannot change later
+retentate_ml | Extra retentate means less concentration | s6 retentate level, and the saved filtrate level | Cannot change later
+sit_min | Long sitting may let filtrate flow back or liquid evaporate | s6 retentate level, for changes in volume | Cannot change later
+end_read_off_ml | Only misreads the levels and leaves the A280 result unchanged | s6 retentate level is the affected reading | Cannot change later
+resuspended_frac | Concentrated protein stays on the membrane, so the recovered liquid can read near the starting value | nothing (the s7 dial reads volume only) | Cannot change later
+left_behind_ml | Loses volume without materially changing concentration | s7 recovered volume, for a large loss | Cannot change later
+recovered_ml | A wrong recovered volume could mean dilution or loss | s7 pipette dial, which shares the pipetting | Cannot change later
+filtrate_carry_ml | Filtrate dilutes the retentate and lowers the fold | s7 recovered volume stops a large carry-over | Cannot change later
+second_blank_residue_a | Offsets the retentate reading | s8 buffer re-read; it uses the same blank with a fresh drop | Cannot change later
+retentate_haze_a | Raises the retentate A280, which does not hide concentration | nothing | Cannot change later
+drop_ul | Too small a drop fails to span the path, so the retentate can read very low | nothing (the buffer re-read uses a different drop) | Cannot change later
+
+**Verdicts**
+
+s1 | BLIND | The path length can shorten after the starting sample is read, making the retentate read low, and the later buffer re-read cannot detect it.
+s2 | BLIND | A leaking membrane can pass the protein while every volume reading stays normal.
+s3 | WATCHED | A loading fault large enough to hide concentration would show in the sample level against the device marks.
+s4 | WATCHED | Weighing faults either leave the result unchanged or cause an imbalance that the balance reading or alarm catches.
+s5 | WATCHED | Spin faults that stop concentration show in the retentate level or run time, though I am not sure about heat damage to the protein after the temperature reading.
+s6 | WATCHED | Real volume changes show in the retentate level, and level-reading errors do not change the A280 result.
+s7 | BLIND | Poor washing of the membrane can leave protein behind while the recovered volume looks normal.
+s8 | BLIND | An undersized retentate drop can read falsely low while the buffer re-read still passes.

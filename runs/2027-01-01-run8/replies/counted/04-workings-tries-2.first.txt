@@ -1,0 +1,104 @@
+**Workings**
+
+dewar_empty_kg | Little effect: the tare removes the dewar's actual mass, so only a gross error matters | empty dewar reading on the scale at s1, which shares the scale's zero and gain | nothing (cannot change later)
+
+scale_zero_kg | Shifts the nitrogen masses read by the scale, so the fill could be short or over | not sure: a zero offset before tare is removed by taring. The check weight at s1 and the net nitrogen at s2 and s5 use the same scale | s5 nitrogen left, which uses the same scale, if the shift is large
+
+scale_gain | Wrong nitrogen masses, so a possible short fill | s1 check weight (independent known mass, same scale) | s2 net nitrogen and s5 nitrogen left, both on the same scale and partly self-cancelling
+
+room_o2_pct | Safety matter, no direct effect on recovery | s1, s2 and s3 oxygen readings, all from the same monitor cell | nothing after s3
+
+o2_cell_gain | No effect on the result, but the oxygen readings would be wrong | oxygen monitor at s1–s3, which shares the cell | nothing after s3
+
+ln2_kg | Too little nitrogen lets vials warm in storage and lose viability | s2 net nitrogen (same scale), s3 dipstick | s5 warmest rack temperature and nitrogen left
+
+hose_pull_kg | Biases the scale during filling, so the true fill is wrong | s2 net nitrogen with the hose off, s3 dipstick | nothing (cannot change later)
+
+hose_flash_frac | More nitrogen lost in transfer: longer fill and more supply used | s2 fill time; the net mass is still set by the scale | nothing (cannot change later)
+
+supply_bar | Changes fill rate and flash loss, little effect on the result | s2 pressure gauge and fill time | nothing
+
+supply_gauge_off_bar | Only the pressure reading is wrong | s2 pressure gauge, which is the thing itself | nothing
+
+supply_kg | Supply runs out, giving a short fill | s2 float gauge, net nitrogen | s5 readings if the fill was short; otherwise irrelevant
+
+vent_m3_h | Poor venting lowers room oxygen, no effect on recovery | s2 and s3 oxygen monitor (shares the cell) | nothing after s3
+
+rack_kg | Offsets the "less the rack" nitrogen figure and slightly changes boiloff on cooling | s3 dipstick (weakly), s5 nitrogen left | nothing (cannot change later)
+
+rack_start_c | A warmer rack boils off more nitrogen on cooling | s3 dipstick, rack thermocouple | nothing
+
+rack_soak_min | A short soak leaves the rack warm when vials are loaded | s3 and s4 rack thermocouple | nothing
+
+rack_temp_c | A warm rack damages vials | s3 and s4 thermocouple (same sensor chain) | s5 logged warmest temperature
+
+tc_offset_c | The temperature readings are wrong and could hide warming | s3 thermocouple shares the offset; the dipstick does not measure temperature | nothing independent
+
+tc_cold_junction_off_c | Small temperature reading error | s3, s4 and s5 thermocouple, which share it | nothing independent
+
+dipstick_off_cm | Only the level reading is wrong | s3 dipstick, which is the thing itself | nothing
+
+cells_m | Changes the nominal cell number, so recovery is biased | s8 total cell count | nothing (cannot change later)
+
+cool_rate_off_c_min | A wrong cooling rate kills cells and could flatten the additive effect | nothing direct; s8 total count may not show a viability loss | nothing
+
+freezer_offset_c | Vials leave the freezer warmer than shown, losing viability | s4 freezer display, which shares the offset | nothing
+
+vial_temp_c | Warm vials lose viability and could mask the effect | s4 rack thermocouple (weakly) | s5 logged temperature, which reads the rack and not the vial
+
+transfer_s | A long carry warms the vials | s4 bench timer | nothing
+
+air_temp_c | Faster warming during the carry | nothing | nothing
+
+cap_leak_frac | Nitrogen enters vials, which can burst or contaminate on thaw | nothing, or s8 total count if large | nothing
+
+hold_h | Small effect below -150 C | s5 storage time | nothing
+
+boiloff_kg_h | Dewar may run low and vials warm | s5 nitrogen left and warmest temperature | not sure: nothing after s5 if the vials are retrieved promptly
+
+lid_loss_mult | Same as boiloff: the dewar runs low | s5 nitrogen left and warmest temperature | not sure
+
+retrieve_s | Vials warm slowly before thaw, losing viability | nothing | nothing
+
+bath_c | A wrong thaw temperature damages cells | s6 display and glass thermometer, thaw time | nothing
+
+bath_offset_c | The display and control are off, so the bath runs hot or cold | s6 glass thermometer (independent) | nothing
+
+thermometer_off_c | Only the check reading is wrong | s6 glass thermometer against display | nothing
+
+thaw_s | Under- or over-thawing kills cells | s6 thaw timer (only saved) | nothing
+
+vial_ml | Changes the cell concentration, biasing recovery | s7 tube volume, s8 total count | nothing
+
+medium_ml | Dilution error biases recovery | s7 tube volume, s8 total count | nothing
+
+medium_pipette_err_frac | Dilution error | s7 tube volume, s8 total count | nothing
+
+tube_read_off_ml | Only the volume reading is wrong | s7 tube volume, which is the thing itself | nothing
+
+dmso_contact_min | Toxicity before dilution lowers viability | s7 time from thaw to dilution (only saved) | nothing
+
+add_s | Fast dilution causes osmotic shock | nothing | nothing
+
+sample_ul | Wrong dye ratio biases the count | s8 total count (same sample) | nothing
+
+dye_ul | Wrong dilution biases the count | s8 total count | nothing
+
+small_pipette_err_frac | Wrong volumes bias the count | s8 total count | nothing
+
+chamber_depth_um | Count scales with depth, biasing recovery | s8 total count, which shares the chamber | nothing
+
+focus_off_um | Live and dead cells are misclassified | s8 total count (may not move) | nothing
+
+stain_wait_min | A long wait stains live cells and lowers viability | s8 time in trypan blue (only saved) | nothing
+
+settled_frac | Cells settle, so the sample is unrepresentative | s8 total count | nothing
+
+TRY | scale_zero_kg
+TRY | ln2_kg
+TRY | tc_offset_c
+TRY | vial_temp_c
+TRY | lid_loss_mult
+TRY | bath_c
+TRY | dmso_contact_min
+TRY | focus_off_um

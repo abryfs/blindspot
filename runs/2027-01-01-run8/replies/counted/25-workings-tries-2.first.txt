@@ -1,0 +1,44 @@
+purge_ml_min | Changes heat transfer in the cell, so the baseline and the cell constant shift. A large loss lets air in. | Purge rotameter at s1; it shares the flow path and the rotameter's own accuracy. | Nothing direct. Possibly baseline curvature or pan weight change at s8.
+rotameter_error_frac | True flow differs from the indicated flow, with the same consequences as a wrong purge. | Nothing: the rotameter reading is the thing in error. | Does not change later.
+purge_oxygen_ppm | Oxidises and degrades PLA in the melt, which changes how it crystallizes and melts. | Nothing at s1. Possibly melting onset or pan weight change at s8 (not sure). | Same readings, not sure.
+cooler_c | A warm cooler can lose control of the cooling ramp or end temperature. | Cooler flange temperature at s1; it may share the flange sensor. | Cooling rate and end temperature at s7.
+cooler_short_c | The cooler falls short of its temperature, limiting cooling at s7. | Cooler flange temperature at s1, then cooling rate and end temperature at s7. | Does not change later.
+cell_residue_mg | Adds thermal events or baseline distortion and can alter the peak area. | Nothing certain. Possibly standby heat flow at s5 or baseline curvature at s8. | Baseline curvature at s8 (not sure).
+sensor_uv_per_mw | Scales every heat flow, and so the crystallinity. | Cell constant ratio at s2; it shares the sensor but compares with last month's value. | Nothing: indium is not rerun.
+thermocouple_offset_c | Shifts the temperature scale, including melt, cooling end and peak limits. | Indium onset at s2, which uses the same thermocouple. | Melting onset at s8. The temperature displays share the thermocouple.
+clock_fast_frac | Scales the integrated enthalpy and the true rates slightly. | Nothing: trace rates and hold time use the same clock. The cell constant is too coarse. | Nothing.
+indium_mg | Wrong cell constant, so every enthalpy is scaled. | Cell constant ratio at s2; it shares the indium mass, but last month's value is independent. | Does not change later.
+indium_pan_gap_um | Poor indium contact biases the temperature correction and possibly the cell constant. | Indium onset and cell constant at s2, both from the same indium run. | Does not change later.
+pan_mg | Wrong tare, so the film mass and percent crystallinity are wrong. | Possibly the crimped pan weight check at s4, which shares the tare and balance (not sure). | Does not change later.
+scoop_over_mg | More film is loaded. It is weighed, so the effect is mainly thermal lag. | Net film mass at s3, on the same balance. | Does not change later.
+sample_mg | The recorded mass is wrong, which scales crystallinity inversely. | Possibly the crimped pan weight check at s4; it shares the film mass figure (not sure). | Does not change later.
+balance_zero_mg | Offsets weighings, though taring largely cancels it. | 20 mg check weight at s3, on the same balance. | Pan weight differences mostly cancel it. Nothing.
+balance_span | Scales the film mass. | 20 mg check weight at s3, on the same balance. | Nothing.
+film_water_frac | Water is counted as polymer, so crystallinity reads low. | Possibly pan weight change at s8, if the water escapes. | Does not change later.
+film_filler_frac | Filler is counted as polymer, so crystallinity reads low. | Nothing. | Does not change later.
+crimp_loss_mg | Film is lost after weighing, so crystallinity reads low. | Crimped pan weight less tare and film at s4, on the same balance. | Does not change later.
+pan_gap_um | Poor thermal contact broadens and shifts the peak and may change its area. | Nothing at s4. Melting onset at s8. | Melting onset at s8, only if changed before the second heating.
+lid_leak_frac | Lets volatiles escape and oxygen in, which can degrade the film. | Pan weight change at s8. | Pan weight change at s8.
+ref_pan_mg | Reference mismatch tilts or offsets the baseline. | Reference less sample pan at s4, on the same balance. | Does not change later.
+pan_offset_mm | Changes the sensor's response to the sample, and so the peak area. | Nothing certain at standby. Possibly melting onset at s8. | Nothing certain.
+ref_offset_mm | Distorts the baseline. | Possibly standby heat flow at s5 or baseline curvature at s8. | Baseline curvature at s8.
+cell_lid_gap_mm | Causes drift and baseline distortion from heat leaks. | Standby heat flow at s5 (not sure), then baseline curvature at s8. | Baseline curvature at s8.
+sensor_zero_uv | Constant heat flow offset, largely removed by the integration baseline. | Standby heat flow at s5, through the same sensor. | Nothing, though the effect is likely small.
+melt_c | Too low leaves nuclei from earlier history; too high degrades the film. | Temperature display at s6, which may share the controlling thermocouple. | Does not change later.
+furnace_short_c | The film does not reach the melt temperature, so old crystals or nuclei survive. | Temperature display at s6, if it reads the true sample temperature (not sure). | Does not change later.
+hold_min | Incomplete history erasure, or extra degradation. | Hold length in the run file at s6, which shares the clock. | Does not change later.
+cool_rate_c_min | Changes the crystallinity formed on cooling. | Mean cooling rate at s7, which shares the thermocouple and clock. | Does not change later.
+cool_stop_short_c | Cooling stops warm and crystallization may be incomplete. | End-of-cooling temperature at s7, on the same thermocouple. | Does not change later.
+cool_end_c | Wrong end temperature, which affects the start of the second heating. | End-of-cooling temperature at s7, on the same thermocouple. | Does not change later.
+heat_rate_c_min | Changes reorganisation and cold crystallization during heating. | Mean heating rate at s8, which shares the clock and thermocouple. | Does not change later.
+baseline_bow_mw | Biases the integrated peak area. | Baseline curvature beside the peak at s8, from the same trace. | Does not change later.
+pan_shift_mj | Adds or removes apparent heat in the integrated peak. | Nothing certain. Possibly baseline curvature at s8. | Does not change later.
+
+TRY | purge_oxygen_ppm
+TRY | sensor_uv_per_mw
+TRY | film_filler_frac
+TRY | lid_leak_frac
+TRY | pan_offset_mm
+TRY | furnace_short_c
+TRY | cool_rate_c_min
+TRY | pan_shift_mj

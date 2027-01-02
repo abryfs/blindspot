@@ -1,0 +1,68 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- balance_off_g | wrong solute mass, so wrong osmolality or ions and poorer slice health | s1 osmometer, independent of the balance (small ion errors may pass) | does not change later
+- water_off_ml | solution diluted or concentrated, harming slices | s1 osmometer, independent of the cylinder | does not change later
+- cut_osm | swelling or shrinking of cells, damaged slices | s1 osmometer, direct and independent unless the osmometer is also off | not sure; nothing reads osmolality again
+- osmometer_off | misreads the solution; harmless to slices unless used to adjust it | s1 osmometer, which is the faulty instrument, so a large offset goes out of range | nothing, but it has no effect after use
+- gas_co2_pct | wrong pH and possibly poor oxygenation | s1 pH meter, independent of the gas | not sure; nothing reads pH again
+- ph_meter_off | false pH reading | s1 pH meter, which is the faulty instrument | nothing, probably harmless
+- rotameter_off_l_min | false gas flow reading | s1 rotameter, which is the faulty instrument | nothing, probably harmless
+- carbogen_l_min | hypoxia or pH shift, damaging slices | s1 rotameter (shares the rotameter), pH meter | possibly the s7 baseline slope; otherwise nothing
+
+**s2**
+- chamber_c | warm cutting damages slices | s2 and s5 thermocouple, which may share the probe | s5 thermocouple during cutting; nothing after that
+- ice_fill | chamber warms | s2 and s5 thermocouple | nothing after cutting
+- probe_off_c | thermocouple misreads, so the true temperature may be wrong | s2 and s5 thermocouple, which is the faulty probe | nothing
+
+**s3**
+- blade_dull | damaged slice surface, weak responses or plasticity | nothing direct; possibly s5 slice count or s7 baseline slope | the same
+- z_deflect_um | blade chatter damages cells | s3 blade checker, independent unless the checker is off | possibly s7 baseline
+- vibrocheck_off_um | true deflection hidden or falsely high | s3 blade checker, which is the faulty instrument | does not change later
+- amp_off_mm | poorer cutting | s3 amplitude display, which likely shares the controller setting | nothing
+
+**s4**
+- dissect_s | long hypoxia, unhealthy tissue | s4 stopwatch (saved only) | does not change later
+- block_tilt_deg | oblique slices with cut axons | s4 tilt by eye | does not change later
+- glue_hold | block moves, uneven slices | s4 brush nudge | s5 slice count
+
+**s5**
+- stage_gain | wrong slice thickness | nothing independent; the controller display shares the stage | does not change later
+- advance_gain | faster advance compresses and damages tissue | nothing direct; possibly slice count | does not change later
+- slice_um | slices too thick (hypoxic) or too thin (damaged) | s5 controller thickness (shares the setting, may show a set error) | does not change later
+- dead_um | thicker dead layer, less live tissue | nothing direct; possibly s7 baseline slope | does not change later
+
+**s6**
+- recover_bath_off_c | true bath temperature wrong while the display looks right | s6 bath display, which likely shares the sensor | does not change later
+- recover_cool_c | bath temperature wrong, poorer recovery | s6 bath display | does not change later
+- recover_min_err | too short or long recovery | s6 notebook time (saved only) | does not change later
+- recover_frit_open | poor bubbling, hypoxic slices | s6 rotameter, which reads line flow and not delivery through the frit | does not change later
+
+**s7**
+- pump_gain | wrong perfusion rate | s7 cylinder collection, independent | does not change later
+- perf_ml_min | hypoxia or slow drug delivery | s7 cylinder collection | nothing
+- rec_c | wrong recording temperature, altered plasticity | s7 and s8 thermistor | s8 thermistor
+- rec_probe_off_c | true temperature wrong while the reading looks right | s7 and s8 thermistor, which is the faulty probe | nothing
+- elec_off_um | small or poor fEPSP | s7 baseline slope | not sure; nothing after baseline except the result
+- stim_gain | response too small or near saturation, which can mask potentiation | s7 baseline slope | nothing
+- amp_gain | scales the slope, which mostly cancels in percent change | s7 baseline slope | nothing
+- creep_pct | drifting baseline that can offset potentiation | s7 baseline drift | nothing
+
+**s8**
+- stock_mm | wrong drug dose, so a real effect can vanish | nothing | does not change later
+- pipette_off_ul | wrong dose | nothing | does not change later
+- reservoir_off_ml | wrong drug concentration | s8 reservoir graduations | does not change later
+- wash_min_err | read before the drug has acted | s8 wash-in time (saved only) | does not change later
+
+s8 has no reading of drug dose, so I have spent no try there and used two on s7.
+
+TRY | carbogen_l_min
+TRY | probe_off_c
+TRY | blade_dull
+TRY | glue_hold
+TRY | dead_um
+TRY | recover_frit_open
+TRY | rec_probe_off_c
+TRY | creep_pct

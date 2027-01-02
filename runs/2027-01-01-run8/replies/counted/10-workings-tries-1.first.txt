@@ -1,0 +1,58 @@
+Workings (thing | effect on result | reading that would show it | what would show a later change):
+
+s1
+- strip_activity | scales both rises, shrinking the difference toward 0 if very low | control solution reading, which shares the strip gain | nothing
+- control_true_mM | the control reads off its label, so a reading miscalibration could be hidden or falsely flagged | control reading, though the offset is confounded with strip gain | nothing
+- thermistor_off_c | temperature compensation is off, biasing the readings | meter temperature display, which shares the thermistor | nothing
+- meter_zero_mM | offset that cancels in the rise | control reading | nothing
+- room_c | shifts strip temperature response and the tube sample | room thermometer, which is only saved | nothing
+- (shared) | not sure how much compensation error survives into the final readings | s7 meter temperature display | nothing
+
+s2
+- roller_mm | true belt speed differs from the console | tape-mark empty-belt speed shares the roller | nothing
+- encoder_gain | the console reads wrongly while the true speed is unchanged | console speed versus tape speed | nothing
+- motor_rpm | true speed changes, so the work load and the rise change | console speed and tape speed, at s2 only | s5 console speed, if the encoder follows the motor
+- bench_tilt_deg | changes the effective incline | incline frame scale, which does not see bench tilt | nothing
+- incline_deg | changes the workload | frame scale | nothing
+- grid_ma | changes the shock motivation to run | dry-bar grid meter | s5 lane times, weakly
+
+s3
+- balance_off_g | wrong dose per kg | 200 g check weight | nothing
+- treated_mass_g | wrong dose | treated rat on the balance, which is a coarse range | nothing
+- stock_mg_ml | wrong concentration, so the dose is wrong and the effect can be lost | nothing | nothing
+- vehicle_drug_mg_ml | the vehicle rat gets drug, so the effect is lost | nothing | nothing
+- given_ml | wrong volume | syringe minus calculated | nothing
+- dose_lost_frac | dose lost, so the effect is lost | nothing | nothing
+
+s4
+- rest_treated_mM | baseline offset | treated resting reading | nothing
+- rest_vehicle_mM | baseline offset | vehicle resting reading | nothing
+- rest_tail_fluid_frac | dilutes the resting sample | resting readings, weakly | nothing
+- wait_min | timing of peak drug effect | wall clock reading | nothing
+
+s5
+- belt_slip_frac | true speed is lower than the console shows | console speed, which does not see slip | nothing
+- run_min | workload duration | bench stopwatch | nothing
+- treated_rest_frac | the treated rat rests instead of running | treated lane time on the grid | nothing
+- vehicle_rest_frac | the vehicle rat rests instead of running | vehicle lane time on the grid | nothing
+- grid_shunt_frac | less shock, so the rats run less | lane times, possibly | nothing
+
+s6
+- delay_treated_min | lactate changes with draw time | treated draw time, only saved | nothing
+- delay_vehicle_min | lactate changes with draw time | vehicle draw time, only saved | nothing
+- post_tail_fluid_frac | dilutes the post-run sample | not sure | nothing
+- tube_ul | fill volume | blood fill line | nothing
+- fluoride_frac | glycolysis is inhibited wrongly | nothing | nothing
+
+s7
+- tube_wait_min | lactate drift in the tube | minutes from draw to strip, only saved | nothing
+- strip_drop_ul | strip fill | fill electrode | nothing
+- sample_below_room_c | temperature effect on the strip | meter temperature display, weakly | nothing
+
+TRY | strip_activity
+TRY | motor_rpm
+TRY | dose_lost_frac
+TRY | wait_min
+TRY | grid_shunt_frac
+TRY | fluoride_frac
+TRY | tube_wait_min

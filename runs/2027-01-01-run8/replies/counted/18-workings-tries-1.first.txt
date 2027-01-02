@@ -1,0 +1,53 @@
+**Workings**
+
+block_c | Wrong chamber temperature changes the enzyme rate. Cold lowers both rates and shrinks the difference; heat could denature the enzyme. | Chamber temperature at s1, s5 and s8, read through the block sensor, which is independent of a true block error unless the sensor is also off. The vehicle rate at s8 shares the enzyme and substrate. | The s8 temperature and vehicle rate. A change after the last read has no effect.
+block_sensor_off_c | The control loop drives the block to the wrong true temperature while the display looks normal, so the rate and difference change. | The display temperature shares this sensor, so it shows nothing. The vehicle rate at s8 would show a large error. | Vehicle rate at s8, only if the shift is large.
+lamp_rel | Changes excitation and therefore counts. Lamp correction and the AMC standard should largely cancel it. | Reference diode at s1 (shares the diode gain) and s8. Gain and standard counts at s6. | Diode at s8 (saved only) and raw counts at s8.
+ref_diode_gain | Lamp correction is wrong. If it changes after the standard is read, the conversion of rates is scaled. | Reference diode at s1 and s8, which is the faulty part itself. Standard counts at s6. | Diode at s8 (saved only), and vehicle rate if the error is large.
+ex_off_nm | Less efficient excitation gives lower signal. The standard sees the same shift, so it largely cancels. | Wavelength self-test at s1. Gain and standard counts at s6. | Cannot change later.
+dark_counts | Adds an offset, which cancels in slopes. It could affect the standard minus blank conversion. | Dark counts at s1 and blank at s6. | Raw vehicle counts at s8, only if large.
+ph_meter_off | The buffer is adjusted to the wrong true pH, which changes enzyme activity and possibly the activator effect. | pH 7.00 standard check at s2, which uses the same meter and catches offsets over 0.1. The buffer reading shares the meter. Vehicle rate at s8. | Cannot change later.
+buffer_ph | Changes the rate and possibly the activation. | Buffer pH reading at s2 (shares the meter). Vehicle rate at s8. | Cannot change later.
+sub_stock_mM | Changes substrate concentration, so the rate changes. High substrate could mask an activator that acts on Km. | Vehicle rate at s8. | Cannot change later.
+sub_stock_ul | Same as sub_stock_mM. | Tube level at s2 (too coarse for µl). Vehicle rate at s8. | Cannot change later.
+sub_buffer_ml | Changes substrate concentration. | Tube level at s2 and vehicle rate at s8. | Cannot change later.
+sub_free_amc_frac | High background, possibly pushing wells towards saturation and flattening the slopes. | Blank at s6 (not sure whether the blank contains substrate). Raw vehicle counts at s8. | Raw counts at s8.
+enz_stock_nM | Changes the rate and difference in both arms. | Vehicle rate at s8. | Cannot change later.
+enz_active_frac | Low activity shrinks both rates and the difference. | Vehicle rate at s8, which shares the enzyme. | Vehicle rate at s8.
+enz_stock_ul | Same as enz_stock_nM. | Enzyme tube level (coarse) and vehicle rate. | Cannot change later.
+enz_buffer_ml | Changes enzyme concentration. | Tube level at s3 and vehicle rate. | Cannot change later.
+ice_c | Warm holding causes enzyme loss or autolysis. | Ice thermometer at s3 (saved only) and vehicle rate. | Vehicle rate at s8.
+ice_hold_min | Enzyme loses activity. | Vehicle rate at s8. | Cannot change later.
+enz_well_ul | Changes the rate in the wells. | Level by eye at s4 (coarse) and vehicle rate. | Cannot change later.
+cmpd_work_uM | Too little or too much activator can abolish the treated-vehicle difference. | Nothing. Vehicle wells do not contain it. | Cannot change later.
+cmpd_well_ul | Wrong activator dose, possibly no effect. | Level by eye, which only catches gross errors. Otherwise nothing. | Cannot change later.
+carryover_frac | Activator carried into vehicle wells raises the vehicle rate and shrinks the difference. | Vehicle rate at s8, only if the shift leaves the range. | Cannot change later.
+std_uM | Conversion factor is wrong, so all rates are scaled. | Standard counts and gain at s6. Vehicle rate at s8. | Cannot change later.
+std_well_ul | Conversion is slightly wrong through path length or volume. | Standard level by eye, standard counts and vehicle rate. | Cannot change later.
+bench_c | Affects the starting temperature of the plate, which incubation mostly removes. | Not sure. The chamber display does not read the bench. | Cannot change later.
+well_c | Wells are off temperature, so the rate and difference change. | Display temperature does not measure the wells. Vehicle rate at s8. | Vehicle rate at s8.
+preinc_min | Changes temperature equilibration and activator pre-binding, so the effect could be missed if too short. | Run log time at s5 (accepts 13 to 20). Vehicle rate. | Cannot change later.
+evap_ul | Concentrates wells, possibly unevenly between arms. | Vehicle rate at s8. Nothing for the treated wells. | Vehicle rate.
+plate_seat_mm | Optics are misaligned, giving low or noisy signal. | Standard counts and gain at s6. | Raw counts and vehicle rate at s8.
+pmt_sens | Before gain setting, the gain compensates. After it, counts and rates are scaled. | Gain and standard counts at s6. | Raw counts and vehicle rate at s8.
+focus_off_mm | Signal is lower. The standard shares the optics. | Gain and standard counts at s6. | Raw counts and vehicle rate at s8.
+plastic_glow_uM | Constant background that cancels in slopes. | Blank at s6. | Cannot change later.
+inj_cal | Substrate volume is wrong. | Balance test shots at s7. Vehicle rate. | Cannot change later.
+inj_air_ul | Less substrate is delivered, possibly unevenly between wells. | Balance test shots, if the air is present then. Vehicle rate. | Cannot change later.
+inj_ul | Substrate volume is wrong. | Balance shots and vehicle rate. | Cannot change later.
+sub_line_c | Cold or hot substrate disturbs the early kinetics. | Vehicle rate at s8. | Vehicle rate.
+shake_s | Poor mixing distorts the slopes. | Shake time log (saved only) and vehicle rate. | Cannot change later.
+bleach_per_read | Slopes are reduced as AMC bleaches, shrinking both rates and the difference. | Vehicle rate at s8. | Cannot change later.
+light_leak_counts | Offset or noise. A constant offset cancels in slopes. | Raw vehicle counts at s8. | Cannot change later.
+bubble_frac | Erratic signal in affected wells, which could distort either arm. | Vehicle rate, for vehicle wells only. Nothing for the treated wells. | Cannot change later.
+
+I'm not spending a try on s4. An activator stock that is far too weak plainly removes the effect, and no reading touches it. That try goes to a second look at s5 instead.
+
+TRY | block_sensor_off_c
+TRY | sub_free_amc_frac
+TRY | enz_active_frac
+TRY | well_c
+TRY | evap_ul
+TRY | pmt_sens
+TRY | sub_line_c
+TRY | bubble_frac

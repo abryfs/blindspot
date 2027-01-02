@@ -1,0 +1,41 @@
+air_mmhg | True pressure differs from calibration time. A change at s1 is read by the barometer and calibrated out. A later change alters true oxygen partial pressure and saturation, mostly a small shift between the two logs | handset barometer at s1, which senses this same pressure; calibration gain barely moves if the barometer follows it | nothing
+barometer_off_mmhg | Wrong pressure goes into calibration, scaling both DO values and so the difference slightly. A later change matters only if the meter keeps using the barometer (not sure) | barometer range and calibration gain at s1. The barometer reading shares the fault and the gain absorbs it, so only a very large error shows | nothing
+cup_temp_c | Cup temperature differs from what the sensor reads, giving a wrong gain that scales both logs | sonde temperature in cup and calibration gain at s1, both only for large errors | not sure; the cup is no longer used after calibration, so probably no effect
+thermistor_off_c | Wrong temperature in the calibration and mg/L conversion, shifting DO by a few percent per degree. A change between logs could offset part or all of the effect | cup temperature (shares the thermistor), gain, and water temperatures at s3 and s8 (same thermistor, wide ranges) | water temperature downstream at s8, only if large
+cup_humidity | Cup air not saturated, giving a wrong gain that scales both logs | calibration gain, only if large | does not change later
+cap_sensitivity | At s1 it is absorbed by the gain. A later drop lowers the downstream DO and can cancel the gain from aeration | calibration gain at s1, which sees only the fault present then | nothing
+std_us | Wrong cell constant, so conductivity and salinity correction are slightly wrong, with a negligible effect on DO | cell constant at s2 (computed from the standard), conductance ranges at s3 and s7 | does not change later
+std_temp_c | Temperature compensation error in the cell constant, negligible effect on DO | sonde temperature in standard (same thermistor or not sure), cell constant | does not change later
+cell_k | Wrong conductivity, negligible salinity effect on DO | cell constant at s2, conductance at s3 and s7 | conductance downstream at s7, then nothing
+river_c | Real water temperature change alters saturation and DO. A change between logs could mask the effect | water temperature at s3 and s8, which only check a wide range | nothing after s8
+river_us | Real conductance change, negligible effect on DO | conductance at s3 and s7 | nothing
+depth_off_m | Depth sensor offset puts the sonde at the wrong real depth at both stations, possibly out of the plume or water | depth readings at s3, s7 and s8, all from the same sensor, so a constant offset is hidden | depth at s7 and s8 shares the fault, so nothing
+up_depth_m | Upstream sonde at a different depth, little effect if the stream is mixed | depth upstream at s3 | nothing; the upstream log is already taken by s4, so little effect
+river_do_mgl | A real fall in background DO between the logs subtracts from the effect and can read as zero | upstream DO at s4, taken before the change | nothing
+response_s | A slow sensor leaves a log short of equilibrium. Slow downstream, it stays near the upstream value and hides the effect | 30 s change and settling time at s4; a very slow sensor can look stable | downstream settling time, which is only a clock time and does not show sensor response
+up_cut_short_min | Upstream logged before settling, likely high from the cup or air, shrinking the difference | 30 s change and upstream DO at s4, settling time (saved) | does not change later
+up_settle_min | Real settling needed or taken differs, possibly leaving the upstream value unsettled | 30 s change, settling time | does not change later
+up_bubble | A bubble raises the upstream DO, which cancels the effect | upstream DO range and 30 s change; a steady bubble within range would not show | does not change later
+air_lpm | Less air means less or no aeration | rotameter at s5 and s6 (the s6 value is only saved), pressure gauge | nothing after s6
+rotameter_gain | Rotameter reads wrong, so the operator sets the wrong true flow | pressure gauge (saved, independent); the rotameter shares the fault | pressure gauge is not re-read, so nothing; the s6 rotameter shares the fault
+hose_leak | Air is lost before the diffuser, weakening the effect | pressure gauge at s5 (saved); the rotameter may not show it | s6 rotameter, probably not sensitive; otherwise nothing
+wait_cut_short_min | Logging before the aerated water arrives reads no effect | waiting time on the watch at s6 | does not change later
+wait_min | Wait differs from what is needed, so the water may not have arrived | waiting time on the watch | does not change later
+stream_ms | A slower stream means the aerated water has not arrived | float speed at s6 (saved, surface only) | nothing
+reach_m | A longer reach means the water has not arrived, or more oxygen is lost on the way | nothing | does not change later
+down_depth_m | Sonde at a different depth, possibly outside the aerated water | depth at s7 and s8 | depth during the downstream log at s8
+down_lateral_m | Sonde beside the plume reads background water | tape distance (saved); conductance does not show it | nothing
+plume_half_m | A narrower plume leaves the sonde in unaerated water | nothing | nothing
+down_cut_short_min | Downstream logged before settling, possibly near the old value | settling time downstream (saved) | does not change later
+down_settle_min | Settling differs, possibly leaving the value unsettled | settling time downstream (saved); no 30 s change check here | does not change later
+sensor_film | Fouling lowers or damps the downstream DO and hides the effect | nothing | nothing
+down_bubble | A bubble raises the downstream DO, which exaggerates rather than hides a positive effect | nothing | does not change later
+
+TRY | cap_sensitivity
+TRY | depth_off_m
+TRY | response_s
+TRY | hose_leak
+TRY | stream_ms
+TRY | down_lateral_m
+TRY | down_cut_short_min
+TRY | up_bubble

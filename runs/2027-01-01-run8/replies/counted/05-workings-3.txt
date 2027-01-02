@@ -1,0 +1,54 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+chamber_c | Wrong temperature slows or stresses cells and can flatten the response | s1 flask thermometer and display, and the s3 and s6 display; these share only the chamber itself | After s6, nothing direct; vehicle RFU only if the change is gross
+probe_off_c | The controller holds the chamber at the wrong temperature while appearing correct | s1 flask thermometer, which is independent; the display shares the probe and would not show it | Nothing reliable; cover or vehicle RFU only if growth collapses
+thermometer_err_c | No effect on the cells | s1 thermometer against display | Cannot change later
+co2_pct | Wrong medium pH, poorer growth | s1 display and analyser, s3 and s6 display, s6 pH | After s6, nothing direct; little time remains to affect the result
+co2_sensor_off_pct | The controller holds the wrong CO2 level while displaying 5 percent | s1 analyser, which is independent; the display shares the sensor | s6 pH by eye, for large errors
+analyser_err_pct | No effect on the cells | s1 analyser against display | Cannot change later
+humidity_pct | Evaporation, and possibly a shifted CO2 sensor response | s1 pan level, indirectly; not sure about the CO2 readings | s6 pH or medium appearance, not sure
+pan_ml | Low humidity and evaporation | s1 pan level by eye, which reads the pan itself | Nothing direct
+cylinder_kg | CO2 supply runs out | s1 pressure gauge, shares the cylinder | s3 and s6 CO2 display, s6 pH
+stock_cells_per_ml | Wrong number of cells seeded | s2 count; s3 cover | Cannot change later
+viable_frac | Fewer live cells | s2 trypan blue; s3 cover | Cannot change later
+count_ratio | Miscount leads to wrong dilution | s3 cover; the s2 count shares the error | Cannot change later
+seed_pipette_gain | Wrong number of cells seeded | s3 cover, independent of the pipette | Cannot change later
+seeded_cells | Too few or too many cells; crowding compresses the effect | s3 and s5 cover, independent but coarse; s7 vehicle RFU | Cannot change later
+attach_extra_h | Cells under-attached or overgrown at the change | s3 cover | Cannot change later
+surface_quality | Poor attachment | s3 cover | Cannot change later
+shelf_tilt_deg | Uneven cells across wells; treated and vehicle response largely preserved | s3 cover, only if severe | Nothing
+bath_off_c | Medium too hot or cold; heat could damage proteins | s4 bath thermometer, independent of the bath control | Cannot change later
+bath_thermometer_err_c | No effect on the medium | s4 thermometer shows only large errors | Cannot change later
+warm_short_min | Medium added cool, a brief stress | nothing; the thermometer reads the bath, not the medium | Cannot change later
+medium_c | Brief thermal stress, or heat damage if very hot | nothing direct; the thermometer reads the bath water | Nothing
+stock_active_frac | Inactive growth factor, so no effect is seen | nothing | Nothing
+dose_pipette_gain | Wrong dose | nothing; the dialled volume is a setting, not the delivered volume | Cannot change later
+dose_ng_ml | Too little growth factor, so no effect is seen | nothing; the dialled volume does not measure the dose | Nothing
+out_extra_min | Cells cool and medium turns alkaline | s5 bench timer, shares the timer but not the delay | Cannot change later
+timer_late_min | Misrecords the time out; no effect by itself | nothing | Cannot change later
+dry_extra_min | Cells dry and are damaged or die | s5 cover if they detach; s7 vehicle RFU if losses are large | Cannot change later
+aspirate_loss_frac | Cells are sucked off | s5 cover, independent | Cannot change later
+residual_ul | Old medium dilutes the growth factor | s5 level by eye, for large volumes | Cannot change later
+add_pipette_gain | Wrong medium volume | s5 level by eye | Cannot change later
+added_ul | Wrong medium volume | s5 level by eye | Cannot change later
+microbe_cfu | Contamination damages cells and reduces the dye | s6 cloudiness, independent | s7 blank wells, if they are contaminated too
+grow_extra_h | Too short for the effect to develop, or so long that both groups become crowded | nothing direct; s7 vehicle RFU has a wide range | Cannot change later
+medium_bicarb_mm | Wrong pH | s6 phenol red | Nothing, though little time remains
+door_open_min | Temporary loss of heat and CO2 | s6 displays and pH, only if not yet recovered | Cannot change later
+dye_pipette_gain | Changes the signal scale, little change to the ratio | s7 vehicle and blank, for large errors | Cannot change later
+dye_extra_h | Long incubation raises signal and can saturate it, compressing the difference | s7 vehicle RFU upper limit; not sure where saturation falls | Cannot change later
+reader_gain | Scales all wells, so the ratio holds unless the reader saturates | s7 blank and vehicle, which share the reader | Cannot change later
+reader_off_rfu | Offset removed by blank subtraction | s7 blank, which shares the offset | Cannot change later
+blank_stray_cells | Blank too high, which inflates the gain rather than removing it | s7 blank | Cannot change later
+
+**Verdicts**
+
+s1 | BLIND | The temperature probe can drift after the only independent thermometer check, leaving the display normal while the chamber is cold enough to suppress the response.
+s2 | WATCHED | Seeding errors large enough to matter should show in the count, trypan blue or later cover readings, although the cover judgement is coarse near its upper limit.
+s3 | WATCHED | Attachment time and surface faults show in the cover reading, and tilt is unlikely to erase a treatment difference.
+s4 | BLIND | Inactive growth factor or a missing dose leaves the bath temperature and dialled volume normal, so the lab note is wrong.
+s5 | WATCHED | Serious cell loss, volume errors, delay and contamination each have a cover, level, timer, cloudiness or vehicle-signal check.
+s6 | BLIND | A much shortened growth period can prevent the effect from developing while temperature, CO2, pH, cloudiness and vehicle signal stay in range.
+s7 | WATCHED | Reader faults mostly cancel or show in the blank and vehicle wells, and I assume an incubation long enough to saturate the dye would push vehicle signal above its limit.

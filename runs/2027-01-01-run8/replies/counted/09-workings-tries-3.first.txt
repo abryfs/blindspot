@@ -1,0 +1,78 @@
+**How the rig works:** DNA binds to the beads, stays with them on the magnet through the washes, and is eluted into 25 ul. The fluorometer reads the eluate, and recovery is calculated from that reading, the entered input concentration and the set volumes. Anything that lowers DNA capture, retention, elution or signal can hide a real effect. Errors that inflate or add signal could also mask a difference.
+
+**s1**
+
+room_c | shifts binding and dye reading; probably modest unless large | room thermometer (18 to 26), which depends on the thermometer's own accuracy | nothing after s1
+room_thermometer_off_c | misreports room temperature, so a wrong temperature passes | nothing, since the only temperature reading is this thermometer | nothing
+bead_stand_error_min | short standing leaves beads cold, with weaker or slower binding | nothing; the room thermometer does not read bead temperature | nothing (fixed)
+bead_temp_c | changes binding efficiency | nothing | nothing
+bead_evenness | uneven bottle gives the wrong bead dose and lower or variable capture | bottle brown by eye (coarse, reads the same property); later mix tint and pellet | pellet by eye, coarse; otherwise nothing
+bead_capacity_rel | low capacity means DNA is not bound and recovery is low | nothing; brown colour does not show capacity | nothing (fixed)
+
+**s2**
+
+sample_ul | wrong DNA mass and PEG ratio, so recovery is biased | sample level by eye (40 to 60, coarse) | nothing (fixed)
+p200_gain | scales sample, bead and other p200 volumes | levels by eye, coarse | later eluate level only if the p200 is used there; not sure
+stock_ng_ul | actual input differs from the entered value, so the percentage is wrong | nothing | nothing (fixed)
+
+**s3**
+
+bead_ul | changes the PEG ratio; too little loses DNA | total level by eye (110 to 170) | nothing (fixed)
+bead_draw_frac | less reagent or fewer beads delivered | total level by eye, only if the error is large | nothing
+bead_drawn_conc_rel | wrong bead concentration changes capture capacity | mix tint by eye, which may not track concentration well; pellet later | nothing
+mix_evenness | poor mixing gives incomplete binding | mix brown by eye, which reads the same property coarsely | nothing (fixed)
+
+**s4**
+
+incubation_min | short binding lowers recovery | bench timer, which shares timer_rate | nothing (fixed)
+incubation_late_min | actual incubation differs from nominal | bench timer, if it records the late stop (not sure) | nothing
+timer_rate | all timed steps are scaled | nothing, since the timer readings use the same timer | nothing
+well_temp_c | changes binding and elution; evaporation if hot | nothing | nothing
+
+**s5**
+
+magnet_min | short capture loses beads with the supernatant | timer; cloudiness by eye | pellet by eye
+magnet_pull_rel | weak pull leaves beads in the liquid, which are lost | cloudiness by eye; later pellet | pellet by eye, coarse
+plate_seat_gap_mm | weaker pull, with bead loss at wash or carryover at transfer | cloudiness at s5; later pellet and eluate tint | eluate tint, only for a late change affecting s8
+
+**s6**
+
+supernatant_left_ul | PEG, salt and contaminants carry over | ethanol-left reading does not measure it; nothing | nothing
+pellet_lost_frac | DNA is lost with the beads | pellet by eye (accepts down to 0.7) | nothing
+ethanol_frac | weak ethanol washes DNA off the beads | nothing | nothing
+ethanol_ul | too little gives a poor wash; large volumes risk overflow or disturbance | nothing; ethanol left does not reflect wash volume | nothing
+ethanol_left_ul | ethanol inhibits elution | ethanol left by eye (0 to 8) | nothing
+
+**s7**
+
+dry_min | under-drying carries ethanol; over-drying impairs elution | timer; pellet surface by eye | nothing
+dry_late_min | same as dry_min | timer (not sure whether it records lateness); pellet surface | nothing
+airflow_rel | over- or under-drying | pellet surface by eye, which reads dryness directly but coarsely | nothing
+
+**s8**
+
+elution_ul | concentration differs from the set volume, so recovery is biased | eluate level by eye (20 to 30) | nothing (fixed)
+elute_resuspended_frac | DNA stays on unresuspended beads | nothing | nothing
+elute_min | incomplete elution | timer | nothing
+buffer_ph | low pH reduces elution and affects the dye | nothing | nothing
+eluate_bead_carry_frac | beads disturb the fluorescence reading | eluate tint by eye | nothing
+
+**s9**
+
+assay_ul | signal scales with the volume assayed | nothing | nothing
+p20_gain | the assayed volume is wrong | nothing; not sure whether the standards use the p20 | nothing
+dye_strength_rel | signal changes, largely cancelled by calibration | standards' RFU ranges | nothing
+qubit_gain | signal is scaled, largely cancelled by calibration | standards' RFU | nothing
+std_high_ng_ul | calibration is biased, so results are scaled | nothing; RFU does not reveal true concentration | nothing
+tube_background_rfu | offsets the standards and sample | standard 1 RFU | nothing
+assay_tube_extra_rfu | adds signal to the sample tube only, which can mask low recovery | nothing; the standards use other tubes | nothing
+
+TRY | bead_evenness
+TRY | p200_gain
+TRY | bead_drawn_conc_rel
+TRY | well_temp_c
+TRY | plate_seat_gap_mm
+TRY | ethanol_frac
+TRY | airflow_rel
+TRY | elute_resuspended_frac
+TRY | assay_tube_extra_rfu

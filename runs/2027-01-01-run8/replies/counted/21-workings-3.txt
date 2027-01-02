@@ -1,0 +1,57 @@
+**Workings**
+
+balance_zero_g | shifts the weights used to gate the rat and pellets, with no direct effect on counts or time | tare zero at s1, which is the same balance's zero and flags errors beyond 0.5 g (smaller ones matter little for a rat of about 340 g) | cannot change later
+
+balance_gain | scales the weights and so could mis-gate deprivation | standard reading at s1, which shares the balance and depends on the calibration mass | cannot change later
+
+cal_mass_true_g | makes the balance check slightly wrong but does not itself change any weight or the rate | standard reading at s1 for errors beyond about 1 g, sharing the balance gain; smaller errors are not shown | cannot change later
+
+animal_mass_g | wrong deprivation level changes motivation and could hide an effect on rate | body weight at s2, which is the quantity itself but flags only values outside 320–360 g | cannot change later
+
+pan_residue_g | biases the rat's weight, so a rat outside the window can read inside it | nothing (the body weight includes the residue, and the tare was taken earlier) | cannot change later
+
+weigh_drift_g | biases the rat's weight in the same way | nothing (the body weight includes the drift) | cannot change later
+
+pellet_mass_mg | changes reward size and satiation, and so the rate | mean test pellet mass at s3, which measures the pellets on the s1 balance | cannot change later
+
+dispense_reliability | missed pellets change the reinforcement the rat gets and can flatten a real difference in rate | nothing (neither pellet mass nor hopper count tests dispensing) | cannot change later
+
+hopper_fill | too few pellets could cut off reinforcement | hopper pellet count at s3, which is a saved count of the fill itself | cannot change later
+
+lever_spring_n | changes response effort and so the rate | lever actuation force at s4, which includes the spring | cannot change later
+
+switch_offset_n | changes the force needed to register a press | lever actuation force at s4, assuming it is measured at switch closure | cannot change later
+
+house_lux | changes the rat's conditions and perhaps its responding | house light reading at s4, which is the quantity itself (not sure how independent the meter is) | cannot change later
+
+clock_rate | misstates session length or rate | nothing (not sure whether the s7 recorder pulse uses this clock, but it is not a check against an independent time) | cannot change later
+
+timer_drift_s | changes the session duration and so the rate | nothing | cannot change later
+
+applied_force_n | weak presses fail to register and lower the reinforcement rate | nothing (the s4 force reading is of the lever, not the rat's presses) | cannot change later
+
+chamber_temp_c | heat or cold alters responding | chamber temperature at s5, which is the quantity itself | nothing
+
+beam_gain | miscounts reinforcers | test-pellet gain at s6, which uses the same beam | cannot change later
+
+count_offset | adds or removes counts | dark reading at s6, assuming it passes through the same counter (saved only) | cannot change later
+
+beam_baseline | can cause false or missed detections | dark reading at s6, which is the baseline of the same beam (saved only) | cannot change later
+
+analyzer_gain | scales the reported rate | analyzer gain check at s7, which uses the same analyzer | cannot change later
+
+analyzer_offset | shifts the reported rate | nothing (a gain check does not establish the zero) | cannot change later
+
+recorder_slope | distorts the cumulative record | recorder slope cal pulse at s7, which uses the same recorder (saved only) | cannot change later
+
+**Verdicts**
+
+These treat a directly measured value inside its accepted range as tolerable. They also count saved-only readings as showing a fault.
+
+s1 | WATCHED | Balance faults large enough to matter show in the tare or standard readings, and an error in the calibration mass does not itself change the result.
+s2 | BLIND | Pan residue or weighing drift can make a rat outside the deprivation window read inside it, so the lab note is wrong.
+s3 | BLIND | Unreliable dispensing can alter reinforcement without changing the pellet mass or hopper count, so the lab note is wrong.
+s4 | WATCHED | Lever force and house light are each read directly after the step.
+s5 | BLIND | Clock, timer or response-force errors can change the rate with no reading that would reveal them.
+s6 | WATCHED | The dark and test-pellet readings cover the baseline, offset and gain, assuming the dark reading includes the count offset.
+s7 | BLIND | An analyzer offset can shift the reported rate while the gain check and recorder pulse still look normal.

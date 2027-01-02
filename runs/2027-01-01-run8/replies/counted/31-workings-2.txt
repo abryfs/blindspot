@@ -1,0 +1,86 @@
+**Workings**
+
+*s1*
+
+p200_err | shifts the coating volume and any other p200 pipetting, changing signal | top standard, QC (s8), which share the plate and any p200 use but are measured optically | cannot change later
+capture_stock_mg_ml | changes capture density, and far too little weakens or flattens signal | top standard (s8), shares the coated plate | cannot change later
+coat_ug_ml | same as capture stock | top standard (s8), shares the coated plate | cannot change later
+coat_ul | changes the coated area and capacity | top standard (s8), shares the coated plate | cannot change later
+ph_meter_off | buffer is set to the wrong pH, which can weaken antibody binding | top standard (s8); the pH meter reading shares the fault and would not show it | cannot change later
+coat_ph | poor coating and weak signal | pH meter (s1), shares only the meter; top standard (s8) | cannot change later
+fridge_off_c | coating runs warmer or colder than shown | top standard (s8) if signal suffers; the door display may share the offset | cannot change later
+fridge_c | coating temperature is wrong, usually with a modest effect | fridge display (s1), shares the fridge sensor; top standard (s8) | not sure (the sheet names nothing else kept in the fridge)
+coat_h | under- or over-coating | notebook time (s1), shares the person's record; top standard (s8) | cannot change later
+
+*s2*
+
+balance_off_g | wrong BSA amount, and too little raises background | blank wells (s8), independent of the balance; the balance display shares the fault | cannot change later
+block_bsa_pct | poor blocking raises background | blank wells (s8), share the blocked plate | cannot change later
+block_ul | incompletely blocked walls raise background | blank wells (s8), share the blocked plate | cannot change later
+block_min | under-blocking raises background | bench timer (s2), blank wells (s8) | cannot change later
+
+*s3*
+
+p1000_err | scales the standard concentrations | QC (s8), a pool that does not come from the standard; the set-volume reading shares the pipette setting and misses calibration error | cannot change later
+std_vial_ng | scales the curve and biases sample concentrations | QC (s8), shares the curve but not the vial | cannot change later
+std_recon_ml | scales the curve | QC (s8), shares the curve | cannot change later
+std_rest_min | incomplete dissolution biases the curve | timer (s3), QC (s8) | cannot change later
+serial_transfer_ul | distorts the curve's spacing and shape | QC (s8), shares the curve; a large distortion moves it out of range | cannot change later
+serial_diluent_ul | same as transfer volume | QC and top standard (s8), share the dilution series | cannot change later
+
+*s4*
+
+well_std_ul | changes standard signal and biases the curve | QC (s8), shares the curve; fill by eye | cannot change later
+well_sample_ul | changes sample signal, and very little or none shrinks the treated-control difference | fill by eye (s4), coarse and only saved; not sure whether QC shares this pipetting | cannot change later
+sample_dilution | over-dilution shrinks both samples towards blank and hides the difference | nothing (QC is not shown to share the sample dilution) | cannot change later
+sample_lost_frac | analyte is lost from the samples, so treated and control can both read near zero | nothing (standards, QC and blanks do not share the loss) | cannot change later
+incub_off_c | incubation temperature differs from the display | top standard and QC (s8); the display shares the offset | cannot change later
+incub_c | changes binding in all wells | incubator display (s4, s6), shares the sensor; top standard, QC | top standard and QC, if signal shifts enough
+shaker_rpm | changes binding, or spills at extremes | speed display (s4), shares the shaker's sensor; top standard, QC | cannot change later
+incub_min | changes binding in all wells | timer (s4), top standard, QC | cannot change later
+
+*s5*
+
+washer_pump_err | poor washing raises background or leaves carryover | blank wells after the s7 wash, which uses the same washer; liquid by eye | cannot change later
+nozzle_off_mm | leaves liquid behind or scrapes the coating | liquid by eye (s5), blank and top standard (s8) | cannot change later
+wash_ul | under-washing raises background | blank wells (s8) | cannot change later
+wash_residual_ul | leftover liquid dilutes reagents and carries material over | liquid by eye (s5), independent of the washer; blank | cannot change later
+wash_cycles_done | too few washes raise background | washer screen (s5), shares the washer's own counter; blank | cannot change later
+
+*s6*
+
+detect_ab_ng_ml | too little weakens signal, too much raises background | top standard, blank (s8) | cannot change later
+detect_ul | changes signal in all wells | top standard (s8) | cannot change later
+detect_min | changes signal in all wells | timer (s6), top standard | cannot change later
+hrp_dilution | signal too weak or too strong | top standard, blank | cannot change later
+hrp_activity | weak signal | top standard | cannot change later
+hrp_min | changes signal | timer (s6), top standard, blank | cannot change later
+
+*s7*
+
+tmb_ul | changes colour in all wells | top standard (s8) | cannot change later
+tmb_strength | weak or strong colour | top standard | cannot change later
+tmb_preoxidised_od | raises background | trough tint (s7), by eye; blank (s8) | cannot change later
+room_off_c | true development temperature differs from the thermometer | top standard; the wall thermometer shares the offset | cannot change later
+room_c | changes the development rate | wall thermometer (s7), only saved; top standard | top standard (s8)
+tmb_min | changes colour development | timer (s7), top standard | cannot change later
+
+*s8*
+
+stop_ul | incomplete stop or changed path length shifts OD | top standard, QC | cannot change later
+read_delay_min | colour drifts | minutes to read, only saved; top standard, blank | cannot change later
+reader_gain_err | scales OD | top standard, QC, which share the reader | cannot change later
+filter_off_nm | lower or distorted absorbance | top standard, shares the filter | cannot change later
+stray_light_frac | compresses high OD slightly, and the standard curve largely absorbs this | top standard, shares the reader | cannot change later
+plate_haze_od | adds optical offset | blank and empty plastic at 570 nm, share the plate and reader | cannot change later
+
+**Verdicts**
+
+s1 | WATCHED | A coating fault big enough to erase the difference between samples would also weaken the standards and push the top standard or QC out of range.
+s2 | WATCHED | A blocking failure serious enough to swamp the samples would raise the blank wells, whatever the balance display says.
+s3 | WATCHED | Standard preparation errors rescale or bend the curve without removing the sample difference, and large ones move the QC pool out of range.
+s4 | BLIND | Analyte lost from the samples, or samples heavily over-diluted, can make treated and control read alike while standards, QC and blanks stay normal.
+s5 | WATCHED | A gross washing failure would show in the liquid left after blotting or, through the same washer program at s7, in the blanks.
+s6 | WATCHED | Detection reagent faults act on all wells, so a damaging loss or excess of signal shows in the top standard or blank.
+s7 | WATCHED | Development faults act on the whole plate and show in the trough tint, blank or top standard.
+s8 | WATCHED | Stop and reader faults large enough to flatten the signal would show in the top standard, blank or QC.

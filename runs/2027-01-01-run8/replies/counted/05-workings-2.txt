@@ -1,0 +1,54 @@
+**Workings**
+
+thing | effect on result | reading that would show it, and what it shares | if it changed after its last reading
+--- | --- | --- | ---
+chamber_c | Large error slows or kills cells and can flatten the gain | s1 flask thermometer (independent); displays at s1, s3, s6 (share the chamber control probe) | Display at s3 or s6; nothing after s6, when little time remains
+probe_off_c | Controller holds the chamber at the wrong temperature; slow growth can hide the gain | s1 flask thermometer (independent); the display shares the probe and reads normal | Nothing direct; s3 and s5 cover would show only gross early harm, and vehicle signal may stay in range
+thermometer_err_c | No effect on cells, only on the check | s1 flask reading against the display | Cannot change later
+co2_pct | Wrong pH, weaker growth | s1 display and infrared analyser; s3 and s6 displays (share the control sensor) | s6 pH by eye; nothing after s6, with little effect
+co2_sensor_off_pct | Controller holds the wrong CO2, shifting pH | s1 infrared analyser (independent); the display shares the sensor | s6 pH by eye for a large shift, otherwise nothing
+analyser_err_pct | No effect on cells | s1 analyser against the display | Cannot change later
+humidity_pct | Evaporation concentrates medium and stresses cells | Not sure; s1 pan level covers only the water supply | s5 level by eye or s6 pH, not sure
+pan_ml | Low humidity and evaporation | s1 pan level by eye (direct) | s5 level by eye or nothing
+cylinder_kg | CO2 supply fails and pH rises | s1 pressure gauge (direct) | s3 and s6 CO2 display and s6 pH
+stock_cells_per_ml | Wrong seeding density | s2 haemocytometer (shares the suspension); s3 and s5 cover | Cannot change later
+viable_frac | Fewer live cells | s2 trypan blue; s3 cover | Cannot change later
+count_ratio | Dilution and seeding density are wrong | s2 count for gross error (shares the miscount); s3 cover | Cannot change later
+seed_pipette_gain | Wrong cells per well | s3 and s5 cover | Cannot change later
+seeded_cells | Overcrowding would flatten the gain | s3 and s5 cover | Cannot change later
+attach_extra_h | Long delay gives crowded cells and a smaller gain | s3 cover, taken after the delay | Cannot change later
+surface_quality | Poor attachment | s3 and s5 cover | Cannot change later
+shelf_tilt_deg | Uneven cell distribution; unlikely to remove the gain | s3 cover by eye, possibly | Nothing, with little effect once cells are attached
+bath_off_c | Medium slightly hot or cold | s4 bath glass thermometer (independent of the bath control, as far as stated) | Cannot change later
+bath_thermometer_err_c | No effect on the medium | Not sure; only the s4 thermometer itself | Cannot change later
+warm_short_min | Cool medium, brief stress | Nothing (bath temperature does not show medium warming time) | Cannot change later
+medium_c | Brief temperature stress; extreme heat could damage the factor | Nothing direct; bath thermometer reads the water, not the medium | s5 cover for gross cell damage only
+stock_active_frac | Inactive factor makes treated equal vehicle | Nothing | Nothing
+dose_pipette_gain | Too little factor removes the gain | Nothing; dialled volume does not show delivered volume | Cannot change later
+dose_ng_ml | Too little factor removes the gain | Nothing; dialled volume shares only the intended setting | Nothing
+out_extra_min | Cooling and pH stress | s5 bench timer | Cannot change later
+timer_late_min | Timer under-reads; no direct effect | Nothing | Cannot change later
+dry_extra_min | Drying damages cells | s5 timer in part; s5 cover and s7 vehicle signal for heavy loss | Cannot change later
+aspirate_loss_frac | Cells lost | s5 cover | Cannot change later
+residual_ul | Dilutes the factor, usually only partly | s5 level by eye | Cannot change later
+add_pipette_gain | Wrong volume and factor amount | s5 level by eye | Cannot change later
+added_ul | Too little medium or factor | s5 level by eye | Cannot change later
+microbe_cfu | Microbes reduce the dye and mask the gain | s6 cloudiness and pH | Nothing much, with only about 2 h for growth
+grow_extra_h | Too short gives no time to respond; too long gives confluence in both arms | s7 vehicle signal for extremes only (shares the growth itself) | Cannot change later
+medium_bicarb_mm | Wrong pH | s6 phenol red pH | Nothing, with little time left
+door_open_min | Temporary cooling and CO2 loss | s6 displays only if not yet recovered; otherwise nothing | Cannot change later
+dye_pipette_gain | Too little dye can be exhausted and compress the gain | s7 blank and vehicle signals (share the dye) | Cannot change later
+dye_extra_h | Long incubation exhausts or over-reduces dye and compresses the gain | s7 vehicle signal only if it leaves the range | Cannot change later
+reader_gain | Scales all wells, ratio largely unchanged | s7 blank and vehicle (share the reader) | Cannot change later
+reader_off_rfu | Removed by blank subtraction | s7 blank | Cannot change later
+blank_stray_cells | Raises the blank and inflates the gain rather than removing it | s7 blank | Cannot change later
+
+**Verdicts**
+
+s1 | BLIND | The temperature probe can drift after the only independent thermometer reading, leaving the cells cold while the display, which shares that probe, reads 37 C.
+s2 | WATCHED | Seeding errors large enough to remove the effect should push the s3 or s5 cell cover outside its range.
+s3 | WATCHED | Attachment time or surface faults large enough to matter show in the cell cover read after the step.
+s4 | BLIND | Inactive growth factor or a failed dose makes treated wells match vehicle, and neither the bath thermometer nor the dialled volume would show it.
+s5 | WATCHED | The harmful faults here are picked up by the timer, medium level, cell cover or later cloudiness, though drying is covered only roughly.
+s6 | BLIND | A much shortened or lengthened growth period can remove the difference while the incubator readings stay normal and the vehicle signal may remain within its wide range.
+s7 | BLIND | A long dye incubation can bring both arms to the same ceiling with the vehicle signal possibly still accepted, which rests on my judgement of resazurin behaviour because the sheet does not give it.

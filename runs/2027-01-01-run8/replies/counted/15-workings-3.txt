@@ -1,0 +1,44 @@
+**Workings**
+
+laser_nm | Poor or calcium-insensitive GCaMP excitation, so responses shrink or vanish | s1 wavelength readout, which shares the controller's calibration but does show a mistuning from the set value; s5 and s7 brightness | s5 and s7 brightness, and s8 last/first ratio, if the change dims the cells (not sure for every wavelength)
+laser_cal_off_nm | True wavelength differs from the readout; far towards 820 nm the calcium response can vanish while the cells stay visible | nothing reliable: the s1 readout shares the calibration, and brightness need not leave its wide range (not sure of the spectrum, as the sheet does not give it) | cannot change later
+pulse_fs | Longer pulses weaken excitation and bury responses in noise | s5 and s7 cell brightness, which depends on two-photon excitation | s8 last/first ratio
+laser_w | Less or more power at the sample | s1 controller power (internal sensor) and power meter; s5 brightness | s7 brightness and s8 ratio
+path_trans | Less power reaches the cells | s1 power meter; s5 brightness | s7 brightness and s8 ratio
+pockels_bias_pct | Wrong delivered power | s1 power meter; s5 brightness | s7 brightness and s8 ratio
+meter_gain | Power table is wrong, so imaging power is wrong | s5 brightness; the s1 meter and s5 software power both share the error | cannot change later
+plate_play_um | Cells move in and out of the ROIs or focal plane | s2 nudge reading, although its range accepts up to 50 um; s7 registration shifts and s8 mean-image correlation show large movement | s7 shifts and s8 correlation
+arousal | A drowsy or asleep mouse gives weak or absent visual responses | s2 behaviour camera, a direct judgement | nothing
+expression | Dim or unhealthy cells with weak responses | s5 and s7 brightness | cannot change later
+water_fill | Loss of excitation and collection | s3 widefield fluorescence; s5 brightness | s7 brightness and s8 ratio
+window_tilt_deg | Aberrated, uneven focal plane | s3 focus height difference; s4 reference correlation | cannot change later
+window_trans | Dim signal and more noise | s3 widefield fluorescence; s5 brightness | cannot change later
+leak_counts | Added background dilutes dF/F, only partly at these sizes | s5 dark frame, which shares the PMT offset | s7 brightness and s8 ratio, for large changes only; a partial dilution would not null the result
+stage_scale | Wrong depth and so wrong cells | s4 reference correlation, independent of the stage (the depth readout shares the scale) | cannot change later
+pia_zero_err_um | Wrong depth | s4 reference correlation (the depth readout shares the zero) | cannot change later
+depth_um | Mapped cells are out of the focal plane | s4 depth readout and reference correlation | s8 mean-image correlation and ratio
+fov_shift_um | ROIs sample other tissue | s4 reference correlation | s7 shifts and s8 mean-image correlation
+pmt_sens | Weaker signal and more noise | s5 cell brightness | cannot change later
+pmt_gain | Dim signal or saturation | s5 brightness and brightest pixels | s7 brightness and s8 ratio
+pmt_offset_counts | Clipping, or diluted dF/F | s5 dark frame | s8 ratio for large changes; small ones would not null the result
+monitor_cd | A dark or very dim screen evokes no response | s6 photodiode | nothing
+monitor_dist_cm | Wrong visual angle and focus of the stimulus | s6 tape measure | cannot change later
+eye_clear | A clouded or closed eye cannot see the gratings | s6 eye camera | nothing
+stim_lag_ms | Responses are averaged in the wrong time window | s6 photodiode edge, independent of the software's trigger time | nothing
+brain_motion_um | Noisy or lost cell signals | s7 registration shifts, from the movie itself | s7 shifts and s8 mean-image correlation (axial motion is only partly visible)
+bleach_per_min | Signal fades during the recording | s8 last/first brightness ratio | s8 ratio
+missed_ttls | Frames and stimuli are misaligned | s8 movie frames minus DAQ pulses | s8 frame count
+roi_shift_px | Traces come from neuropil or background, not cells | nothing: the s8 readings do not use the ROIs | nothing changes after s8
+neuropil_frac | Over-subtraction or under-subtraction distorts or cancels responses | nothing | nothing changes after s8
+mislabelled_frac | Wrongly labelled trials dilute the evoked mean | nothing | nothing changes after s8
+
+**Verdicts**
+
+s1 | BLIND | A wavelength calibration offset leaves the controller readout looking correct and could remove the calcium response while brightness stays in range.
+s2 | BLIND | The mouse can become drowsy or fall asleep after the only alertness check, abolishing responses without any later reading showing it.
+s3 | WATCHED | Water, window and tilt faults show in fluorescence, focus or brightness readings, and a light leak of this size is either detected or only dilutes the response.
+s4 | WATCHED | The reference-image correlation checks position and depth independently of the stage, and later drift shows in the registration and mean-image readings.
+s5 | WATCHED | PMT faults large enough to hide a response show in the dark frame, the brightness readings or the last/first ratio.
+s6 | BLIND | The screen can dim or the eye can cloud or close after the s6 tests, and nothing read during the recording would show it.
+s7 | WATCHED | Motion, bleaching and missed pulses each show in the registration shifts, brightness ratio or frame count.
+s8 | BLIND | Misplaced ROIs, wrong neuropil subtraction or mislabelled trials can flatten the result, and no reading in the run tests them.

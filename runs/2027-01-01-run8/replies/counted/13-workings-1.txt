@@ -1,0 +1,62 @@
+```
+dna_ng_ul | less DNA than believed means less template and a weak or absent product | A260 stock reading (same A260 signal, which RNA and zero offset also feed), and dilution from that reading corrects a true change in stock | cannot change
+rna_ng_ul | inflates A260, so the DNA is over-diluted and an edit can be missed | nothing (A260/A280 for RNA still sits near the accepted range, A260/A230 barely responds, positive control has its own template) | cannot change
+salt_mm | inhibits PCR in the sample wells | nothing sure (A260/A230 is only saved and many salts do not absorb there; positive control does not carry the sample's salt) | cannot change
+nano_zero_ng_ul | a positive zero offset overstates DNA, so the template is over-diluted | nothing (the A260 reading comes from the same zero) | cannot change
+mix_pipette_err | wrong amount of enzyme, primers and buffer, which can weaken product | liquid level by eye if large (coarse), positive control if pipetted the same way | cannot change
+template_pipette_err | too little template in the sample wells | nothing for moderate errors (template is too small a volume to move the level out of range) | cannot change
+mix_ul | wrong reaction composition | liquid level by eye if large, positive control (shares the mix) | cannot change
+template_ul | too little template gives a false negative | nothing for moderate errors (level by eye is too coarse, positive control has its own template) | cannot change
+air_bubble_ul | short delivery into a well, possibly of template | liquid level only if large; nothing if the short volume is template | cannot change
+polymerase_activity | weak or no product | positive control (same enzyme, but its template may tolerate a partial loss) | positive control, which goes through the same later steps
+contam_copies | false product, which does not hide an effect | no-template control (shares the mix and plate) | cannot change
+platen_c | cold gives a weak seal and evaporation, hot distorts film or plate | platen display (same sensor as the control loop), seal ring, liquid level at s6 | liquid level at s6
+platen_sensor_off_c | same as platen_c with a normal display | seal ring by eye, liquid level at s6 (neither uses the sensor) | liquid level at s6
+dwell_s | short dwell gives a weak seal | seal ring by eye, liquid level at s6 | cannot change
+air_bar | wrong sealing force and a poor seal | pressure gauge, seal ring, liquid level at s6 | liquid level at s6
+gauge_off_bar | true pressure wrong while the gauge looks normal | seal ring by eye, liquid level at s6 | liquid level at s6
+film_offset_mm | edge wells left unsealed and drying | seal ring by eye, liquid level at s6 | cannot change
+seal_leak | evaporation during cycling | liquid level at s6 for a loss large enough to stop the reaction (seal ring may miss a fine leak) | liquid level at s6
+plate_warp_mm | uneven seal, and possibly poor block contact in some wells | seal ring by eye, liquid level at s6; contact loss that does not affect the seal is not sure | cannot change
+spin_rpm | liquid or bubbles not brought down | centrifuge display, bubble view | cannot change
+spin_s | short spin leaves drops or bubbles | bubble view for bubbles; nothing for drops on the wall | cannot change
+bubble_ul | poor heat transfer in that well | bubbles seen from under the plate | cannot change
+wall_ul | liquid or template stays out of the reaction, then rejoins at the second spin, so product reads low | nothing (level after the second spin looks normal, positive control is another well) | cannot change
+block_c | wrong temperatures and failed amplification | block display (same block sensor), positive control | positive control
+block_sensor_off_c | true temperature wrong while the display looks normal | positive control (may miss a marginal failure) | positive control
+lid_c | condensation if cold, little effect on product otherwise | lid display (same lid sensor), liquid level, positive control | positive control, liquid level at s6
+lid_sensor_off_c | same as lid_c with a normal display | liquid level at s6, positive control | positive control, liquid level at s6
+seat_gap_mm | wells lifted off the block run at wrong temperatures and give no product | nothing if local or tilted (block display does not see the wells, positive control may be well seated) | cannot change
+hot_start_s | short hold under-activates the enzyme | run-log time, positive control | cannot change
+denature_c | incomplete denaturation and low product | cycler display (same sensor chain), positive control | cannot change
+anneal_c | poor priming and low product | cycler display (same sensor chain), positive control | cannot change
+extend_s | incomplete product | run-log time, positive control | cannot change
+cycles_done | too few cycles gives low product | run-log cycle count, positive control | cannot change
+water_lost_ul | concentrates the reaction and, if severe, stops it | liquid level at s6, positive control if plate-wide | cannot change
+condensate_ul | reaction concentrated during cycling, restored by the second spin; severe cases may inhibit | positive control if plate-wide; not sure for one well, though large condensation is unlikely without a lid or seating fault | cannot change
+hold_c | little effect on finished double-stranded product | cold-hold display | little effect expected
+hold_h | little effect on finished product | nothing | cannot change
+respin_rpm | droplets not recovered, with concentration little changed | second centrifuge display, liquid level | cannot change
+peel_loss_ul | less volume, same concentration | liquid level left in wells | cannot change
+splash_in_ul | carry-over creates false signal or slight dilution, not a lost effect | no-template control, if it is splashed | cannot change
+aliquot_pipette_err | less sample in the dye reads low, but a shared error cancels against the standard | tip by eye for large errors, standard and positive control | cannot change
+aliquot_ul | same as above | tip by eye | cannot change
+dye_ul | changes the signal in all wells alike | dye plate level, standard fluorescence | cannot change
+dye_strength | weak dye lowers all signals, which largely cancels in the conversion | standard fluorescence, positive control | standard and positive control at s8
+dark_min | small signal shift shared with the standard | bench timer, standard fluorescence | cannot change
+std_true_ng_ul | a standard stronger than labelled makes samples read low | standard fluorescence and positive control, for errors large enough to erase an effect | cannot change
+lamp_gain | scales all signals, which cancels against the standard | standard fluorescence | cannot change
+reader_background | offsets the readings | blank well, no-template control | cannot change
+well_block_frac | a blocked sample well reads low or zero | nothing (blank, standard and controls are other wells) | cannot change
+```
+
+```
+s1 | BLIND | RNA or a spectrophotometer zero offset can make the sample DNA be over-diluted while every reading passes and the positive control still amplifies.
+s2 | WATCHED | A seal fault bad enough to kill a reaction should show as missing seal rings or lost liquid at s6, assuming plate warp does not disturb block contact without affecting the seal.
+s3 | BLIND | Liquid or template left on a well wall is not seen by the bubble check and rejoins at the second spin, so the product just reads low or absent.
+s4 | BLIND | A tilted or local seating gap can stop amplification in sample wells while the block and lid displays and the positive control look normal.
+s5 | WATCHED | Cycling faults act across the plate and show in the displays, run log, liquid level or positive control.
+s6 | WATCHED | Hold, spin, peel and splash faults do not materially remove product concentration from a well in a way that would hide an effect.
+s7 | WATCHED | Large transfer errors are visible by eye, and dye, timing and standard errors large enough to erase an effect would show in the standard or positive control.
+s8 | BLIND | A single sample well with a blocked light path reads as no product while the blank, standard and control wells read normally.
+```

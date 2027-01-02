@@ -1,0 +1,67 @@
+**Workings**
+
+dewar_empty_kg | A slightly different dewar mass is tared out, so there is little or no effect | Empty-dewar reading before tare; shares the scale | Cannot change later
+scale_zero_kg | At s1 it is tared out. A later shift misleads the fill mass and the nitrogen-left figure, possibly leaving less LN2 than shown | Net nitrogen at s2 and nitrogen left at s5, both on the same scale; dipstick at s3 is independent | Dipstick covers only up to s3; after the s5 scale reading, nothing
+scale_gain | Wrong fill mass; matters only if large enough to leave the dewar short | 20 kg check weight (same scale); dipstick at s3 | Net and left-over readings share the scale; warmest logged temperature shows a dry dewar
+room_o2_pct | Safety matter, with no effect on the cells | Room O2 monitor; shares the O2 cell | O2 readings at s2 and s3; after that, nothing
+o2_cell_gain | Misreads room O2, with no effect on the result | O2 monitor range, though that is the faulty instrument itself | Nothing needed for the result
+
+ln2_kg | Too little LN2 could let vials warm in storage and lose viability in both arms | Net nitrogen, dipstick, nitrogen left | Nitrogen left and warmest logged temperature at s5; after s5, nothing
+hose_pull_kg | Scale reads the hose force, so the true fill differs from the set mass | Net nitrogen with hose off, which does not share the hose | Cannot change later
+hose_flash_frac | More flash loss and a longer fill; the scale-based fill largely compensates | Fill time (saved only), float gauge | Cannot change later
+supply_bar | Changes fill speed and flash, with little effect on the cells | Pressure gauge (shares the gauge offset), fill time | No effect on the result once filled
+supply_gauge_off_bar | Misreads supply pressure only | Pressure gauge is the faulty item; fill time is indirect | No effect on the result
+supply_kg | A near-empty supply could underfill the dewar | Float gauge, net nitrogen, dipstick | No effect after the fill
+vent_m3_h | Room O2 safety only | O2 monitor | No effect on the result
+
+rack_kg | Skews nitrogen left "less the rack"; slightly changes cooling boiloff | Nitrogen left at s5 (not sure it resolves this) | Cannot change later
+rack_start_c | Extra boiloff on cooling, which is small | Dipstick, nitrogen left | Cannot change later
+rack_soak_min | A short soak leaves the rack warm at loading | Rack thermocouple at s3 and s4; shares the TC errors | Cannot change later
+rack_temp_c | A warm rack could damage vials | Rack thermocouple, warmest logged temperature; both use the same TC | Logged temperature through s5; after that, nothing
+tc_offset_c | Misreads rack temperature, with no direct effect on the cells | Thermocouple range, only if large | Same thermocouple only
+tc_cold_junction_off_c | Same as tc_offset_c | Same thermocouple only | Same thermocouple only
+dipstick_off_cm | Misreads the level only | Disagreement with the scale (range check only) | Cannot change later
+
+cells_m | Wrong nominal number scales the recovery in that run | Total cell count, which shares the counting chain | Cannot change later
+cool_rate_off_c_min | Freezing injury could lower or flatten recovery | Nothing, as the end temperature does not show the rate | Cannot change later
+freezer_offset_c | Vials end warmer or colder than displayed | Display shares the offset; not sure anything else shows it | Cannot change later
+vial_temp_c | Warm vials can recrystallise and lose viability in both arms | Rack thermocouple after loading, which senses the rack and not the vials | Nothing
+transfer_s | Warming in transit | Bench timer | Cannot change later
+air_temp_c | Faster warming in transit | Nothing | Nothing
+cap_leak_frac | LN2 enters vials, causing cell loss or contamination | Total count, perhaps | Cannot change later
+
+hold_h | Small effect on recovery | Storage time log (saved only) | Cannot change later
+boiloff_kg_h | Dewar could run low and warm the vials | Nitrogen left, warmest logged temperature | After s5, vials are retrieved, so there is little effect
+lid_loss_mult | Same as boiloff_kg_h | Nitrogen left, warmest logged temperature | Same as boiloff_kg_h
+
+retrieve_s | Warming before the thaw | Nothing | Cannot change later
+bath_c | Under- or overheating at thaw | Display and glass thermometer | Nothing after the s6 readings, if the change precedes the thaw (not sure)
+bath_offset_c | Display misreads, and the bath may be controlled to the wrong temperature | Glass thermometer, which is independent | Not sure
+thermometer_off_c | Misreads the check only | Disagreement with the display | No effect on the cells
+thaw_s | Incomplete thaw or overheating | Bench timer (saved only) | Cannot change later
+
+vial_ml | Changes cell number and concentration | Total count, tube volume (weakly) | Cannot change later
+medium_ml | Changes dilution | Tube volume, total count | Cannot change later
+medium_pipette_err_frac | Changes dilution | Tube volume | Cannot change later
+tube_read_off_ml | Misreads volume; affects the result only if the volume is used in the calculation (not sure) | Nothing independent | Cannot change later
+dmso_contact_min | Toxicity lowers viability | Time from thaw to dilution (saved only) | Cannot change later
+add_s | Fast dilution causes osmotic shock | Nothing | Cannot change later
+
+sample_ul | Changes the dye ratio and count | Total count | Cannot change later
+dye_ul | Changes the dye ratio and count | Total count | Cannot change later
+small_pipette_err_frac | Changes the count | Total count | Cannot change later
+chamber_depth_um | Scales the count and recovery | Total count, which shares the chamber | Cannot change later
+focus_off_um | Live and dead cells may be misclassified, which could erase a difference | Total count, only if counting also suffers | Cannot change later
+stain_wait_min | A short wait leaves dead cells unstained; a long wait kills cells | Time in trypan blue (saved only) | Cannot change later
+settled_frac | Unrepresentative sample biases the count | Total count | Cannot change later
+
+No try goes to s1, because its faults reach the cells only through the fill, which the ln2_kg try covers. s8 gets two tries.
+
+TRY | ln2_kg
+TRY | rack_temp_c
+TRY | vial_temp_c
+TRY | lid_loss_mult
+TRY | bath_c
+TRY | dmso_contact_min
+TRY | focus_off_um
+TRY | stain_wait_min
