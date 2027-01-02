@@ -1,6 +1,6 @@
 # Ninth run: practice runs, scored by degree
 
-**Status: third draft, after two rounds of review and three trials. Nothing counted has been made or run.**
+**Status: final. Pushed before any counted rig was made. Six review passes and three trials came first.**
 
 ## The question
 
@@ -55,7 +55,7 @@ A bench scientist read the six new rigs of the second trial by hand and ran faul
 
 A practice run is more than one run. The machine tries each moment at which the fault could come in, about 14 of them, and reports the worst. A lab would have to guess the moment. By the second code review's count on the second trial, the moments give different losses at 14% of sizes for a fault at the thing's own step and at 58% for a later change.
 
-A TRY line that cannot be read for certain is not run and is counted. TRY lines beyond the allowance are dropped. A size past the thing's limits, a size outside 1 to 100 and a name not on the sheet are not run and still use up a practice run. The allowance is the number of steps times the arm's factor, rounded. A reply without a MARK or LEAVE line for every thing is asked again once. After that a thing with no line counts as LEAVE.
+A TRY line that cannot be read for certain is not run and is counted. TRY lines beyond the allowance are dropped. A size that the thing's limits allow at no moment, a size outside 1 to 100 and a name not on the sheet are not run and still use up a practice run. A first reply with no readable TRY line gets no practice run and is not asked again. The allowance is the number of steps times the arm's factor, rounded. A reply without a MARK or LEAVE line for every thing is asked again once. After that a thing with no line counts as LEAVE. If a reply has two lines for one thing, the last counts.
 
 ## Kept apart
 
@@ -109,7 +109,7 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 
 - **What to expect.** Claim 1: in the third trial asking plainly had a lift of 0.53 against 0.46 for the rule with three runs a step, which uses about 24 practice runs a rig where asking plainly uses none. It may come out "no clear difference". Claim 2: practice runs added about 0.04, mostly by clearing needless marks. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
 - **The four outcomes, thing by thing:** marked and holding silent loss (catch), unmarked and holding some (miss), marked and holding none (false alarm), unmarked and holding none (right). Holding means 0.01 or more.
-- **Two other answers**, read beside the rule and never in its place: one that counts only faults at the thing's own step and none later, and one that counts only sizes up to 30 times the small error. In the first trial the gain was mostly on things that change after their last reading.
+- **Two other answers**, read beside both claims and never in their place: one that counts only faults at the thing's own step and none later, and one that counts only sizes up to 30 times the small error. In the first trial the gain was mostly on things that change after their last reading.
 - The smaller budget (`runs`) against asking plainly and against the rule with its runs.
 - The larger budget against the smaller, and against the rule with the same runs.
 - Practice runs on top against the mapper's own runs with no reasoning.
@@ -120,15 +120,15 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 
 ## The order
 
-Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the eighth run; the keep rule still uses the eighth run's yes-or-no answer, as a filter only; a rig without limits is sent back; a rig in which no single fault ever makes the result read higher is sent back; a rig in which no thing holds a silent loss of 0.01 is set aside) → rigs, sheets and answers pushed → first calls pushed → practice runs pushed → deciding calls pushed → a reply without a line for every thing is set aside and asked again once → score once → one independent recount.
+Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the eighth run; the keep rule still uses the eighth run's yes-or-no answer, as a filter only; a rig without limits is sent back; a rig in which no single fault ever makes the result read higher is sent back (a sound rig whose result is capped at its clean value would be sent back too); a rig in which no thing holds a silent loss of 0.01 is set aside) → rigs, sheets and answers pushed → first calls pushed → practice runs pushed → deciding calls made; a reply without a line for every thing is set aside and asked again once; every reply pushed → score once → one independent recount.
 
 ## Small print
 
 - A rig counts as higher or lower in lift when the difference is over 0.0005.
 - A practice run shows a reading to 4 significant figures.
-- A rig that runs for more than 900 seconds in the machine is sent back.
+- A rig is sent back if the machine needs more than 900 seconds for the eighth run's answer, or more than 900 seconds again for the checks added here.
 - The resampling uses the fixed seed "run9 range".
-- If a call fails, it is sent again. If a reply is still missing after two more sends, the score stops and says which. No reply is made up.
+- A failed call is sent again, up to six times in all. If a reply is still missing, the run stops before the score and says which. No reply is made up.
 - Limits are checked at the start and end of a clean run.
 
 ## What is assumed
@@ -158,7 +158,7 @@ Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the e
 | Asking plainly | 68% | 33% | 0.34 | 16 | 33 |
 | One run a step | 78% | 37% | 0.41 | 6 | 18 |
 | Three runs a step | 87% | 38% | 0.49 | 1 | 11 |
-| The rule, three runs a step | 66% | 38% | 0.28 | 30 | 35 |
+| The rule, three runs a step | 67% | 38% | 0.28 | 30 | 35 |
 | Best possible with 38% marked | 94% | 38% | 0.56 | 0 | 10 |
 
 **Second trial**, after the mends. Six new rigs of the same six kinds, written under the new brief, with limits. 207 things, 86 holding silent loss.
@@ -167,14 +167,14 @@ Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the e
 |---|---|---|---|---|---|
 | Asking plainly | 82% | 32% | 0.50 | 8 | 23 |
 | One run a step | 91% | 35% | 0.56 | 3 | 17 |
-| Three runs a step | 92% | 36% | 0.55 | 1 | 13 |
+| Three runs a step | 91% | 36% | 0.55 | 1 | 13 |
 | The rule, three runs a step | 83% | 36% | 0.47 | 22 | 30 |
 | Best possible with 36% marked | 95% | 36% | 0.59 | 0 | 12 |
 
 What changed between them, checked by hand and by count:
 
 - **Asking plainly rose only on faults that come in later.** Of the silent loss that exists only through a later change, it covered 42% on the old rigs and 80% on the new. On faults at the thing's own step it covered 85% both times. The old rigs coded a logger as one glance, so only a run could tell that a later change was silent. The new brief puts such a reading where its period ends.
-- **One new rig was miscoded** (the metabolic cage, rig 05): its result scored closeness to an expected value. It held four fifths of what practice runs caught and asking plainly left. Without it asking plainly covers 94% marking 37%, and three runs a step 96% marking 35%: lift 0.57 against 0.61.
+- **One new rig was miscoded** (the metabolic cage, rig 05): its result scored closeness to an expected value. It held most of what practice runs caught and asking plainly left. Without it, and taking the other five rigs as one, asking plainly covers 94% marking 37%, and three runs a step 96% marking 35%. By rig the lift is 0.57 against 0.61.
 - **What practice runs still add on the other five rigs:** three small catches (air entering a line after its check, a seeping tip, an overfilled flask), and 8 needless marks down to 1.
 
 **Third trial**, after the second review. The five sound rigs of the second trial and the sixth kind written again. Practice-run results told in words. 214 things, 88 holding silent loss.
@@ -182,11 +182,11 @@ What changed between them, checked by hand and by count:
 | | Covered | Marked | Lift | Catch | Miss | False alarm | Right |
 |---|---|---|---|---|---|---|---|
 | Marking at random | 35% | 35% | 0 | | | | |
-| The rule, three runs a step | 82% | 36% | 0.46 | 55 | 33 | 25 | 101 |
-| Asking plainly | 88% | 35% | 0.53 | 68 | 20 | 7 | 119 |
+| The rule, three runs a step | 81% | 35% | 0.46 | 55 | 33 | 25 | 101 |
+| Asking plainly | 89% | 35% | 0.53 | 68 | 20 | 7 | 119 |
 | One run a step on top | 89% | 32% | 0.57 | 67 | 21 | 3 | 123 |
 | Three runs a step on top | 92% | 34% | 0.58 | 72 | 16 | 2 | 124 |
-| Best possible with 34% marked | 95% | 34% | 0.61 | 74 | 14 | 0 | 126 |
+| Best possible with 34% marked | 95% | 34% | 0.60 | 74 | 14 | 0 | 126 |
 
 Asking plainly had the higher lift than the rule in 4 rigs of 6 and the lower in 1. Three runs a step on top had the higher lift than asking plainly in 5 and the lower in 1, a gain of 0.04.
 

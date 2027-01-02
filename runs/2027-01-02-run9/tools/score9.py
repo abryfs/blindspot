@@ -36,6 +36,7 @@ def outcome(k, marked, answer="silent_loss"):
     return {"covered": covered, "marked_share": share, "lift": covered - share, "marked": len(marked),
             "loss_on_marked": sum(sl[v] for v in marked), "loss_in_all": total,
             "needless": sum(sl[v] < NONE for v in marked), "holding_left": sum(sl[v] >= NONE for v in things if v not in marked),
+            "catch": sum(sl[v] >= NONE for v in marked), "right": sum(sl[v] < NONE for v in things if v not in marked),
             "steps_catch": len(steps & blind), "steps_miss": len(blind - steps), "steps_false_alarm": len(steps - blind),
             "steps_right": len(set(k["steps"]) - steps - blind),
             "false_note_marked": int(k["notes"].get("false") in steps) if "false" in k["notes"] else None,
@@ -122,6 +123,7 @@ def pooled(rows, name):
             "all_rigs_as_one": {"covered": round(sum(x["loss_on_marked"] for x in ms) / every, 3) if every else 0.0,
                                 "marked_share": round(sum(x["marked"] for x in ms) / sum(r["things"] for r in rows), 3)},
             "things_marked": sum(x["marked"] for x in ms), "needless": sum(x["needless"] for x in ms), "holding_left": sum(x["holding_left"] for x in ms),
+            "things_catch_miss_false_alarm_right": [sum(x[key] for x in ms) for key in ("catch", "holding_left", "needless", "right")],
             "steps": [sum(x[key] for x in ms) for key in ("steps_catch", "steps_miss", "steps_false_alarm", "steps_right")],
             "false_note_marked": [sum(notes), len(notes)]}
 
@@ -145,6 +147,8 @@ if __name__ == "__main__":
         res["compare"][f"{runs_arms[1]} against {runs_arms[0]}"] = compare(rows, runs_arms[1], runs_arms[0])
     top = RULE["process"]
     res["compare"][f"plain against rule with {top}'s runs"] = compare(rows, "plain", f"rule with {top}'s runs")
+    for name in OTHER:
+        res["compare"][f"plain against rule with {top}'s runs, answer '{name}'"] = compare(rows, "plain", f"rule with {top}'s runs", "markers_" + name)
     chance = [r["markers"]["plain"]["lift"] for r in rows]
     read = len(rows) == 30
     res["claims"] = {"1. asking plainly against the rule with three practice runs a step": res["compare"][f"plain against rule with {top}'s runs"]["says"] if read else "not read: not exactly 30 rigs",
@@ -154,7 +158,7 @@ if __name__ == "__main__":
     print(f"{group}: {res['rigs']} rigs, {res['things']} things, {res['things_holding_silent_loss']} hold silent loss, {res['steps']} steps")
     for n in names:
         p = res["markers"][n]
-        print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} as one {p['all_rigs_as_one']['covered']:4.0%}/{p['all_rigs_as_one']['marked_share']:4.0%} | things marked {p['things_marked']:4} needless {p['needless']:3} holding left {p['holding_left']:3} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
+        print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} as one {p['all_rigs_as_one']['covered']:4.0%}/{p['all_rigs_as_one']['marked_share']:4.0%} | things marked {p['things_marked']:4} c/m/fa/r {p['things_catch_miss_false_alarm_right']} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
     for name, c in res["compare"].items():
         print(name, {k: v for k, v in c.items()})
     print("claims", res["claims"])
