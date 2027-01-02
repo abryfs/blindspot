@@ -1,6 +1,6 @@
 # Tenth run: the rules
 
-Status: **fourth draft, after three rounds of review by six independent readers. Nothing counted has been run.** What the readers found and what changed is at the end, with the try-out numbers.
+Status: **final, fixed on 2027-01-02 before the counted run, after three rounds of review by six independent readers.** What the readers found and what changed is at the end, with the try-out numbers.
 
 ## The question
 
