@@ -1,0 +1,72 @@
+RIG: Agar plate colony counter
+A bacterial suspension is exposed to an antibacterial agent or left untreated, then both arms are serially diluted, spread on agar plates and incubated. A camera-based colony counter images the plates under a light stage and counts the colonies. The result is the log10 reduction in CFU per ml of the treated arm against the control arm.
+
+STEPS, IN ORDER
+s1. Weigh the medium powder, make the agar, pour the plates and dry them
+   Can be off here: balance_off_g. Normally 0. A small error is 0.02. It cannot go below -20 or above 20.
+   Can be off here: powder_g. Normally 20. A small error is 0.1. It cannot go below 0 or above 200.
+   Can be off here: pourer_off_ml. Normally 0. A small error is 0.5. It cannot go below -20 or above 60.
+   Can be off here: agar_ml. Normally 20. A small error is 0.5. It cannot go below 0 or above 80.
+   Can be off here: surface_water_ul. Normally 10. A small error is 5. It cannot go below 0 or above 2000. It can still change later.
+   Can be off here: contaminant_cfu. Normally 0.1. A small error is 0.5. It cannot go below 0 or above 5000. It can still change later.
+   Reading: balance display for the medium powder, g. Accepted from 19.8 to 20.2. The run stops if it is outside.
+   Reading: balance display for one poured plate with its dish, g. Accepted from 33.4 to 37.4. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Adjust the bacterial suspension on the densitometer, split it into two arms and bring the water bath to temperature
+   Can be off here: densitometer_off_od. Normally 0. A small error is 0.004. It cannot go below -1 or above 1.
+   Can be off here: suspension_od. Normally 0.1. A small error is 0.005. It cannot go below 0 or above 5.
+   Can be off here: cfu_per_ml_per_od. Normally 2e+08. A small error is 2e+07. It cannot go below 0 or above 2e+09. It can still change later.
+   Can be off here: cells_per_clump. Normally 1. A small error is 0.1. It cannot go below 1 or above 1000. It can still change later.
+   Can be off here: bath_probe_off_c. Normally 0. A small error is 0.3. It cannot go below -30 or above 30.
+   Can be off here: bath_c. Normally 25. A small error is 0.3. It cannot go below 5 or above 100. It can still change later.
+   Reading: densitometer reading of the suspension, OD. Accepted from 0.09 to 0.11. The run stops if it is outside.
+   Reading: water bath display, C. Accepted from 24 to 26. The run stops if it is outside.
+s3. Add the agent to the treated arm, hold both arms in the bath for ten minutes and neutralise
+   Can be off here: agent_stock_mg_ml. Normally 10. A small error is 0.3. It cannot go below 0 or above 100.
+   Can be off here: agent_pipette_off_ul. Normally 0. A small error is 0.7. It cannot go below -50 or above 150.
+   Can be off here: contact_late_min. Normally 0. A small error is 0.2. It cannot go below -10 or above 240.
+   Can be off here: neutraliser_active_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: water bath display during the hold, C. Accepted from 24 to 26. The run stops if it is outside.
+   Reading: bench timer when the neutraliser goes in, min. Accepted from 9.5 to 10.5. The number is only saved.
+s4. Dilute both arms through four tenfold steps
+   Can be off here: transfer_off_ul. Normally 0. A small error is 1. It cannot go below -100 or above 100.
+   Can be off here: diluent_off_ul. Normally 0. A small error is 9. It cannot go below -900 or above 600.
+   Can be off here: settled_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: control_dilution. Normally 0.0001. A small error is 5e-06. It cannot go below 0 or above 1.
+   Can be off here: treated_dilution. Normally 0.0001. A small error is 5e-06. It cannot go below 0 or above 1.
+   Reading: weighed water from the transfer pipette, mg. Accepted from 97 to 103. The run stops if it is outside.
+s5. Spread 0.1 ml of each arm on a plate and load the plates into the incubator
+   Can be off here: spread_pipette_off_ul. Normally 0. A small error is 1.5. It cannot go below -100 or above 100.
+   Can be off here: control_plated_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: treated_plated_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: spreader_c. Normally 25. A small error is 3. It cannot go below 4 or above 600.
+   Can be off here: spread_cover_frac. Normally 0.9. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: incubator_probe_off_c. Normally 0. A small error is 0.3. It cannot go below -30 or above 30.
+   Can be off here: incubator_c. Normally 37. A small error is 0.4. It cannot go below 15 or above 80. It can still change later.
+   Reading: incubator display at loading, C. Accepted from 36 to 38. The run stops if it is outside.
+s6. Incubate for 24 hours and take the plates out
+   Can be off here: incubation_off_h. Normally 0. A small error is 0.5. It cannot go below -24 or above 120.
+   Can be off here: agar_loss_frac. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: condensate_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: colony_mm. Normally 2. A small error is 0.15. It cannot go below 0 or above 30. It can still change later.
+   Reading: incubator chart over the incubation, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: glass thermometer on the incubator shelf, C. Accepted from 36 to 38. The number is only saved.
+   Reading: incubation time from the log sheet, h. Accepted from 20 to 28. The run stops if it is outside.
+s7. Set up the colony counter with the scale target, a blank plate and the printed dot plate
+   Can be off here: lamp_rel. Normally 1. A small error is 0.03. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: stray_light_gl. Normally 3. A small error is 2. It cannot go below 0 or above 255. It can still change later.
+   Can be off here: camera_height_off_mm. Normally 0. A small error is 2. It cannot go below -300 or above 600. It can still change later.
+   Can be off here: focus_off_mm. Normally 0. A small error is 0.5. It cannot go below -50 or above 50. It can still change later.
+   Can be off here: scale_target_mm. Normally 50. A small error is 0.1. It cannot go below 10 or above 90.
+   Can be off here: stage_specks. Normally 0.5. A small error is 0.5. It cannot go below 0 or above 2000. It can still change later.
+   Reading: scale from the calibration target, px per mm. Accepted from 11.5 to 12.5. The run stops if it is outside.
+   Reading: mean grey level of the blank plate. Accepted from 25 to 45. The run stops if it is outside.
+   Reading: objects counted on the blank plate. Accepted from 0 to 3. The run stops if it is outside.
+   Reading: dots counted on the printed 100 dot plate. Accepted from 97 to 103. The run stops if it is outside.
+s8. Image and count both plates and read the log10 reduction
+   Can be off here: plate_offset_mm. Normally 0. A small error is 0.5. It cannot go below -90 or above 90.
+   Can be off here: lens_smear_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: marker_spots. Normally 0. A small error is 0.5. It cannot go below 0 or above 200.
+   Reading: mean grey level of the agar in the control plate image. Accepted from 23 to 50. The run stops if it is outside.
+   Reading: colonies counted on the control plate. Accepted from 30 to 300. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

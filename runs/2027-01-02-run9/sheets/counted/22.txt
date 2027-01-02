@@ -1,0 +1,82 @@
+RIG: LC-MS/MS calibration and sample run
+A triple quadrupole mass spectrometer with a liquid chromatograph is tuned, calibrated with plasma standards and an isotope-labelled internal standard, and used to measure a metabolite in treated and control plasma. The result is the reported rise of the metabolite in treated over control samples, in ng/ml.
+
+STEPS, IN ORDER
+s1. Bring the source to temperature and spray voltage, turn the gases on and confirm the vacuum
+   Can be off here: pressure_utorr. Normally 18. A small error is 2. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: gauge_gain. Normally 1. A small error is 0.1. It cannot go below 0 or above 5.
+   Can be off here: source_c. Normally 350. A small error is 5. It cannot go below 15 or above 550. It can still change later.
+   Can be off here: source_tc_off_c. Normally 0. A small error is 5. It cannot go below -200 or above 200.
+   Can be off here: spray_kv. Normally 4.5. A small error is 0.1. It cannot go below 0 or above 6. It can still change later.
+   Can be off here: spray_off_kv. Normally 0. A small error is 0.05. It cannot go below -3 or above 1.5.
+   Can be off here: source_clean. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.2. It can still change later.
+   Reading: analyser ion gauge, microtorr. Accepted from 8 to 35. The run stops if it is outside.
+   Reading: source heater thermocouple, C. Accepted from 340 to 360. The run stops if it is outside.
+   Reading: spray supply voltage readback, kV. Accepted from 4.3 to 4.7. The run stops if it is outside.
+s2. Infuse the tuning calibrant and calibrate the mass axis and peak width
+   Can be off here: calibrant_mass_off_da. Normally 0. A small error is 0.02. It cannot go below -2 or above 2.
+   Can be off here: mass_shift_da. Normally -0. A small error is 0.03. It cannot go below -3 or above 3. It can still change later.
+   Can be off here: peak_width_da. Normally 0.7. A small error is 0.05. It cannot go below 0.1 or above 4. It can still change later.
+   Can be off here: infusion_delivery. Normally 1. A small error is 0.05. It cannot go below 0 or above 2.
+   Can be off here: multiplier_gain. Normally 1. A small error is 0.05. It cannot go below 0 or above 5. It can still change later.
+   Reading: calibrant peak minus table mass, Da. Accepted from -0.1 to 0.1. The run stops if it is outside.
+   Reading: calibrant peak width at half height, Da. Accepted from 0.55 to 0.85. The run stops if it is outside.
+   Reading: calibrant ion intensity, percent of reference tune. Accepted from 60 to 160. The run stops if it is outside.
+s3. Start the mobile phase and equilibrate the column
+   Can be off here: organic_frac. Normally 0.45. A small error is 0.005. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: pump_flow_ml_min. Normally 0.4. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: leak_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: column_c. Normally 40. A small error is 1. It cannot go below 10 or above 90. It can still change later.
+   Can be off here: column_tc_off_c. Normally 0. A small error is 1. It cannot go below -25 or above 40.
+   Can be off here: column_block. Normally 1. A small error is 0.05. It cannot go below 0.2 or above 4. It can still change later.
+   Reading: pump pressure at equilibrium, bar. Accepted from 220 to 340. The run stops if it is outside.
+   Reading: column oven sensor, C. Accepted from 38 to 42. The run stops if it is outside.
+s4. Spike the calibration standards from the stock, thaw the QC pool and add internal standard
+   Can be off here: stock_ng_ml. Normally 10000. A small error is 200. It cannot go below 0 or above 50000.
+   Can be off here: cal_pipette_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: balance_gain. Normally 1. A small error is 0.001. It cannot go below 0.5 or above 1.5.
+   Can be off here: cal_is_ul. Normally 20. A small error is 0.4. It cannot go below 0 or above 100.
+   Can be off here: qc_ng_ml. Normally 50. A small error is 1.5. It cannot go below 0 or above 500.
+   Reading: balance reading of 100 mg check weight, mg. Accepted from 99.5 to 100.5. The run stops if it is outside.
+   Reading: weighed water from 100 ul standards pipette, mg. Accepted from 97 to 103. The run stops if it is outside.
+s5. Thaw, aliquot and extract the study samples with internal standard and reconstitute them
+   Can be off here: sample_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: sample_is_ul. Normally 20. A small error is 0.4. It cannot go below 0 or above 100.
+   Can be off here: sample_dilution. Normally 1. A small error is 0.02. It cannot go below 1 or above 20.
+   Can be off here: sample_intact_frac. Normally 0.98. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: sample_recovery. Normally 0.85. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: recon_ul. Normally 100. A small error is 3. It cannot go below 0 or above 500.
+   Reading: plasma level in extraction tubes by eye, ul. Accepted from 70 to 130. The run stops if it is outside.
+   Reading: liquid level in autosampler vials by eye, ul. Accepted from 60 to 150. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Cool the autosampler, run the calibrators, blank and opening QC, and fit the curve
+   Can be off here: carryover_frac. Normally 0.0005. A small error is 0.0005. It cannot go below 0 or above 1.
+   Can be off here: inject_delivery. Normally 1. A small error is 0.02. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: is_impurity_frac. Normally 0.002. A small error is 0.001. It cannot go below 0 or above 1.
+   Can be off here: background_area. Normally 100. A small error is 50. It cannot go below 0 or above 1e+06. It can still change later.
+   Can be off here: autosampler_c. Normally 6. A small error is 1. It cannot go below 2 or above 45. It can still change later.
+   Can be off here: autosampler_tc_off_c. Normally 0. A small error is 1. It cannot go below -4 or above 30.
+   Reading: worst calibrator back-calculation error, percent. Accepted from 0 to 15. The run stops if it is outside.
+   Reading: blank after top calibrator, percent of lowest calibrator area. Accepted from 0 to 20. The run stops if it is outside.
+   Reading: internal standard area in calibrators, counts. Accepted from 20000 to 120000. The run stops if it is outside.
+   Reading: calibrator retention time, min. Accepted from 2.8 to 3.2. The run stops if it is outside.
+   Reading: opening QC found, ng/ml. Accepted from 42.5 to 57.5. The run stops if it is outside.
+   Reading: autosampler tray sensor, C. Accepted from 2 to 10. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Run the queue of treated and control samples and the closing QC
+   Can be off here: swap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: matrix_suppression. Normally 0.2. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: queue_hours. Normally 6. A small error is 1. It cannot go below 0 or above 96.
+   Reading: pump pressure trace over the queue, bar. Accepted from 200 to 360. The run stops if it is outside.
+   Reading: analyser ion gauge log over the queue, microtorr. Accepted from 8 to 35. The run stops if it is outside.
+   Reading: source heater thermocouple log, C. Accepted from 340 to 360. The run stops if it is outside.
+   Reading: spray supply voltage log, kV. Accepted from 4.3 to 4.7. The run stops if it is outside.
+   Reading: column oven log, C. Accepted from 38 to 42. The number is only saved.
+   Reading: autosampler tray log, C. Accepted from 2 to 10. The number is only saved.
+   Reading: closing QC found, ng/ml. Accepted from 42.5 to 57.5. The run stops if it is outside.
+s8. Integrate the sample peaks and read the reported rise of treated over control
+   Can be off here: window_off_min. Normally 0. A small error is 0.05. It cannot go below -3 or above 3.
+   Can be off here: analyte_cut_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: is_cut_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: sample internal standard area, percent of calibrator mean. Accepted from 50 to 150. The run stops if it is outside.
+   Reading: sample retention time, min. Accepted from 2.8 to 3.2. The run stops if it is outside.

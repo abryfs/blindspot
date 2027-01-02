@@ -1,0 +1,69 @@
+RIG: Microplate shaker bead assay
+Candidate catalytic beads and blank beads are incubated with p-nitrophenyl phosphate in a sealed 96-well plate on a heated orbital shaker. Aliquots are taken at 5, 15 and 30 minutes into sodium hydroxide, cleared by centrifugation and read at 405 nm against a p-nitrophenol standard. The result is the product release rate in the candidate wells minus that in the blank wells, in micromolar per minute.
+
+STEPS, IN ORDER
+s1. Set the heated shaker to 37 C, let the block warm and check it with a handheld probe
+   Can be off here: block_c. Normally 37. A small error is 0.3. It cannot go below 10 or above 70. It can still change later.
+   Can be off here: block_sensor_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20.
+   Can be off here: probe_off_c. Normally 0. A small error is 0.3. It cannot go below -10 or above 10.
+   Reading: shaker block temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: handheld probe in the block, C. Accepted from 36 to 38. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Weigh the substrate, dissolve it in buffer and adjust the pH to 9.0
+   Can be off here: pnpp_mg. Normally 74.2. A small error is 0.5. It cannot go below 0 or above 1000.
+   Can be off here: balance_off_mg. Normally 0. A small error is 0.2. It cannot go below -50 or above 50.
+   Can be off here: flask_ml. Normally 50. A small error is 0.2. It cannot go below 0 or above 100.
+   Can be off here: buffer_ph. Normally 9. A small error is 0.05. It cannot go below 0 or above 14.
+   Can be off here: ph_meter_off. Normally 0. A small error is 0.05. It cannot go below -3 or above 3.
+   Can be off here: free_pnp_frac. Normally 0.002. A small error is 0.001. It cannot go below 0 or above 1. It can still change later.
+   Reading: balance display, mg. Accepted from 72.7 to 75.7. The run stops if it is outside.
+   Reading: pH meter display. Accepted from 8.9 to 9.1. The run stops if it is outside.
+s3. Dispense 100 ul of candidate or blank bead suspension into the wells
+   Can be off here: bead_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: bead_mg_ml. Normally 1. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: bead_settled_frac. Normally 0.03. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: carryover_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: bead suspension level in the wells by eye, ul. Accepted from 75 to 125. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Add 100 ul of substrate to each well, start the timer and seal the plate
+   Can be off here: substrate_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: start_lag_s. Normally 5. A small error is 5. It cannot go below 0 or above 1800.
+   Can be off here: seal_open_frac. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Reading: filled well level by eye, ul. Accepted from 160 to 240. The run stops if it is outside.
+s5. Clamp the plate on the block and start shaking at 700 rpm
+   Can be off here: shake_rpm. Normally 700. A small error is 10. It cannot go below 0 or above 1500. It can still change later.
+   Can be off here: tach_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: clamp_grip. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: well_contact. Normally 0.95. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: room_c. Normally 22. A small error is 1. It cannot go below 10 or above 40. It can still change later.
+   Reading: shaker speed display, rpm. Accepted from 680 to 720. The run stops if it is outside.
+s6. Take 20 ul aliquots at 5, 15 and 30 minutes into 180 ul of sodium hydroxide, ending the incubation
+   Can be off here: t1_slip_s. Normally 0. A small error is 5. It cannot go below -300 or above 1800.
+   Can be off here: t2_slip_s. Normally 0. A small error is 5. It cannot go below -600 or above 1800.
+   Can be off here: t3_slip_s. Normally 0. A small error is 5. It cannot go below -900 or above 3600.
+   Can be off here: aliquot_ul. Normally 20. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: stop_ul. Normally 180. A small error is 3. It cannot go below 0 or above 300.
+   Can be off here: stop_m. Normally 0.2. A small error is 0.01. It cannot go below 0 or above 5.
+   Reading: shaker block temperature display at the end, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: shaker speed display at the end, rpm. Accepted from 680 to 720. The run stops if it is outside.
+   Reading: timer at first sample, min. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: timer at second sample, min. Accepted from 14.5 to 15.5. The run stops if it is outside.
+   Reading: timer at third sample, min. Accepted from 29.5 to 30.5. The run stops if it is outside.
+   Reading: stop plate level by eye, ul. Accepted from 160 to 240. The run stops if it is outside.
+s7. Spin the stop plate to pellet the beads and transfer 150 ul of supernatant to a clear plate
+   Can be off here: spin_rcf. Normally 500. A small error is 10. It cannot go below 0 or above 3000.
+   Can be off here: spin_min. Normally 3. A small error is 0.1. It cannot go below 0 or above 60.
+   Can be off here: pellet_disturbed_frac. Normally 0.01. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: transfer_ul. Normally 150. A small error is 2. It cannot go below 0 or above 300.
+   Reading: centrifuge display from rotor speed, g. Accepted from 450 to 550. The run stops if it is outside.
+   Reading: centrifuge run time, min. Accepted from 2.5 to 3.5. The run stops if it is outside.
+   Reading: read plate level by eye, ul. Accepted from 115 to 185. The run stops if it is outside.
+s8. Add the p-nitrophenol standard, read the plate at 405 nm and calculate the rate difference
+   Can be off here: std_um. Normally 30. A small error is 0.6. It cannot go below 0 or above 1000.
+   Can be off here: std_ul. Normally 150. A small error is 2. It cannot go below 0 or above 300.
+   Can be off here: reader_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Can be off here: reader_off_a. Normally 0. A small error is 0.003. It cannot go below -1 or above 1.
+   Can be off here: wavelength_off_nm. Normally 0. A small error is 1. It cannot go below -100 or above 100.
+   Can be off here: stray_frac. Normally 0.0005. A small error is 0.0003. It cannot go below 0 or above 1.
+   Reading: absorbance of the stop solution blank at 405 nm. Accepted from 0.01 to 0.08. The run stops if it is outside.
+   Reading: absorbance of the standard less blank at 405 nm. Accepted from 0.215 to 0.29. The run stops if it is outside.

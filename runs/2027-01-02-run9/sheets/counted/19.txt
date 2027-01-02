@@ -1,0 +1,79 @@
+RIG: Flow-through tablet dissolution rig (open loop, UV finish)
+A tablet sits in a heated flow-through cell while fresh degassed buffer is pumped past it for 30 minutes and the eluate is pooled. The pool is weighed and its drug concentration is read by UV absorbance against a weighed reference standard. The result is the percent of the label claim dissolved in 30 minutes, which is high if the fast-release formulation works and low if it does not.
+
+STEPS, IN ORDER
+s1. Prepare the phosphate buffer, adjust it to pH 6.8 and degas it under vacuum
+   Can be off here: medium_ph. Normally 6.8. A small error is 0.02. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: ph_meter_off. Normally 0. A small error is 0.02. It cannot go below -7 or above 7.
+   Can be off here: medium_gas_mg_l. Normally 3.4. A small error is 0.4. It cannot go below 0 or above 15. It can still change later.
+   Can be off here: vacuum_left_frac. Normally 0.4. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: o2_meter_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: medium_ml. Normally 1000. A small error is 10. It cannot go below 0 or above 2000. It can still change later.
+   Reading: pH meter in the pH 7.00 check buffer. Accepted from 6.95 to 7.05. The run stops if it is outside.
+   Reading: pH meter in the finished medium. Accepted from 6.75 to 6.85. The run stops if it is outside.
+   Reading: dissolved oxygen meter in the degassed medium, mg/l. Accepted from 0 to 5. The run stops if it is outside.
+   Reading: medium level against the bottle graduations, ml. Accepted from 900 to 1100. The run stops if it is outside.
+s2. Weigh the reference standard, dissolve it and dilute it to the working concentration
+   Can be off here: std_mg. Normally 20. A small error is 0.05. It cannot go below 0 or above 200.
+   Can be off here: balance_off_mg. Normally 0. A small error is 0.03. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: std_purity. Normally 0.995. A small error is 0.003. It cannot go below 0 or above 1.
+   Can be off here: std_flask_ml. Normally 100. A small error is 0.1. It cannot go below 50 or above 110.
+   Can be off here: std_pipette_ml. Normally 5. A small error is 0.015. It cannot go below 0 or above 10.
+   Can be off here: std_flask2_ml. Normally 50. A small error is 0.06. It cannot go below 25 or above 60.
+   Can be off here: std_dissolved_frac. Normally 1. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: std_conc_mg_ml. Normally 0.0199. A small error is 0.0001. It cannot go below 0 or above 2. It can still change later.
+   Reading: analytical balance with the 100 mg check weight, mg. Accepted from 99.9 to 100.1. The run stops if it is outside.
+   Reading: analytical balance printout for the standard, mg. Accepted from 19.5 to 20.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Heat the water bath and bring the empty cell to 37 C
+   Can be off here: bath_c. Normally 37.5. A small error is 0.15. It cannot go below 15 or above 80. It can still change later.
+   Can be off here: bath_sensor_off_c. Normally 0. A small error is 0.15. It cannot go below -20 or above 20.
+   Can be off here: line_loss_c. Normally 0.5. A small error is 0.1. It cannot go below 0 or above 20. It can still change later.
+   Can be off here: probe_off_c. Normally 0. A small error is 0.1. It cannot go below -10 or above 10. It can still change later.
+   Reading: bath controller display, C. Accepted from 37.2 to 37.8. The run stops if it is outside.
+   Reading: thermometer probe in the cell, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+s4. Start the piston pump and verify the flow by a timed, weighed collection through the empty cell
+   Can be off here: stroke_ml. Normally 0.16. A small error is 0.002. It cannot go below 0 or above 0.4. It can still change later.
+   Can be off here: pump_speed_ratio. Normally 1. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: valve_backflow_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: top_balance_gain. Normally 1. A small error is 0.001. It cannot go below 0.5 or above 1.5. It can still change later.
+   Can be off here: stopwatch_ratio. Normally 1. A small error is 0.003. It cannot go below 0.5 or above 1.5.
+   Reading: flow from the timed and weighed collection, ml/min. Accepted from 15.2 to 16.8. The run stops if it is outside.
+s5. Load the glass beads, the weighed tablet and the filter, and close the cell
+   Can be off here: tablet_mg. Normally 200. A small error is 2. It cannot go below 0 or above 500.
+   Can be off here: tablet_drug_frac. Normally 0.05. A small error is 0.0007. It cannot go below 0 or above 1.
+   Can be off here: beads_g. Normally 1. A small error is 0.03. It cannot go below 0 or above 5.
+   Can be off here: seal_leak_frac. Normally 0. A small error is 0.003. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: filter_resist_bar_min_ml. Normally 0.05. A small error is 0.01. It cannot go below 0 or above 20. It can still change later.
+   Can be off here: cell_residue_mg. Normally 0. A small error is 0.02. It cannot go below 0 or above 10.
+   Reading: analytical balance reading for the tablet, mg. Accepted from 190 to 210. The run stops if it is outside.
+   Reading: bead mass on the top-pan balance, g. Accepted from 0.9 to 1.1. The number is only saved.
+s6. Pump buffer through the cell for 30 minutes and pool all the eluate
+   Can be off here: run_min. Normally 30. A small error is 0.1. It cannot go below 0 or above 120.
+   Can be off here: timer_ratio. Normally 1. A small error is 0.002. It cannot go below 0 or above 3.
+   Can be off here: pool_spilled_ml. Normally 0. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: pool_ml. Normally 480. A small error is 1. It cannot go below 0 or above 1000. It can still change later.
+   Reading: pump pressure gauge over the run, bar. Accepted from 0.2 to 3. The run stops if it is outside.
+   Reading: logged probe temperature at the cell over the run, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: run length by the wall clock, min. Accepted from 29 to 31. The number is only saved.
+   Reading: pool level against the bottle graduations, ml. Accepted from 440 to 520. The number is only saved.
+s7. Weigh the pooled eluate, then blank the spectrophotometer and read the standard
+   Can be off here: pool_tare_off_g. Normally 0. A small error is 0.3. It cannot go below -300 or above 300.
+   Can be off here: lamp_counts. Normally 50000. A small error is 150. It cannot go below 0 or above 65000. It can still change later.
+   Can be off here: dark_counts. Normally 100. A small error is 10. It cannot go below 0 or above 10000. It can still change later.
+   Can be off here: stray_frac. Normally 0.0005. A small error is 0.0003. It cannot go below 0 or above 1.
+   Can be off here: wavelength_off_nm. Normally 0. A small error is 0.3. It cannot go below -50 or above 50. It can still change later.
+   Can be off here: cuvette_cm. Normally 1. A small error is 0.005. It cannot go below 0.1 or above 2.
+   Reading: top-pan balance reading of the pooled eluate, as ml. Accepted from 450 to 510. The run stops if it is outside.
+   Reading: lamp energy from the self test, counts. Accepted from 25000 to 65000. The run stops if it is outside.
+   Reading: deuterium line position from the self test, nm. Accepted from 655.1 to 657.1. The run stops if it is outside.
+   Reading: absorbance of the blank read again. Accepted from -0.005 to 0.005. The run stops if it is outside.
+   Reading: absorbance of the standard. Accepted from 0.47 to 0.53. The run stops if it is outside.
+s8. Rinse and fill the cuvette with the pooled sample, read its absorbance and calculate percent dissolved
+   Can be off here: rinse_left_frac. Normally 0.1. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: carryover_frac. Normally 0.001. A small error is 0.003. It cannot go below 0 or above 1.
+   Can be off here: cuvette_smear_abs. Normally 0. A small error is 0.002. It cannot go below 0 or above 3.
+   Can be off here: sample_haze_abs. Normally 0. A small error is 0.003. It cannot go below 0 or above 3.
+   Reading: sample absorbance at 400 nm, where the drug does not absorb. Accepted from -0.01 to 0.02. The number is only saved.
+   Reading: closing standard as percent of the opening standard. Accepted from 98 to 102. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

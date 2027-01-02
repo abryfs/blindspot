@@ -1,0 +1,70 @@
+RIG: Sucrose gradient sedimentation with fraction collection
+A treated enzyme sample is layered on a 5 to 20 percent sucrose gradient, spun in a swinging bucket ultracentrifuge rotor and pumped out from the top into 24 fractions. Each fraction is assayed for enzyme activity in a plate reader. The result is the percentage of the recovered activity found in the heavy fractions 17 to 22, where the assembled 19S complex runs, as opposed to the free 7S enzyme.
+
+STEPS, IN ORDER
+s1. Weigh out and dissolve the 5 and 20 percent sucrose solutions and check them on the refractometer
+   Can be off here: balance_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 3.
+   Can be off here: light_pct. Normally 5. A small error is 0.1. It cannot go below 0 or above 66.
+   Can be off here: heavy_pct. Normally 20. A small error is 0.2. It cannot go below 0 or above 66.
+   Can be off here: refract_off_pct. Normally 0. A small error is 0.1. It cannot go below -20 or above 20. It can still change later.
+   Reading: refractometer on the light solution, percent sucrose. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: refractometer on the heavy solution, percent sucrose. Accepted from 19.3 to 20.7. The run stops if it is outside.
+s2. Pour the linear gradient into the centrifuge tube and chill it in the cold room
+   Can be off here: gradient_ml. Normally 11.6. A small error is 0.1. It cannot go below 0 or above 13.2.
+   Can be off here: mixed_frac. Normally 0.03. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: gradient_c. Normally 4. A small error is 1. It cannot go below 0 or above 40. It can still change later.
+   Reading: ruler, liquid surface below the tube rim, mm. Accepted from 11 to 16.5. The run stops if it is outside.
+s3. Measure the protein in the treated sample and layer 300 ul on top of the gradient
+   Can be off here: sample_mg_ml. Normally 2. A small error is 0.1. It cannot go below 0 or above 100.
+   Can be off here: nano_off_mg_ml. Normally 0. A small error is 0.05. It cannot go below -20 or above 20.
+   Can be off here: sample_glycerol_pct. Normally 2. A small error is 0.3. It cannot go below 0 or above 100.
+   Can be off here: pipette_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: sample_ul. Normally 300. A small error is 6. It cannot go below 0 or above 1000.
+   Can be off here: layer_mix_mm. Normally 0.5. A small error is 0.5. It cannot go below 0 or above 80.
+   Reading: microvolume spectrophotometer A280 protein, mg/ml. Accepted from 1.5 to 2.5. The run stops if it is outside.
+s4. Balance the opposite tubes and load the buckets on the chilled rotor
+   Can be off here: imbalance_g. Normally 0. A small error is 0.02. It cannot go below -15 or above 15.
+   Can be off here: pan_off_g. Normally 0. A small error is 0.01. It cannot go below -5 or above 5.
+   Can be off here: rotor_start_c. Normally 4. A small error is 1. It cannot go below 0 or above 40. It can still change later.
+   Reading: pan balance, difference between opposite buckets, g. Accepted from -0.1 to 0.1. The run stops if it is outside.
+s5. Start the ultracentrifuge at 40000 rpm and 4 C and check it once it is at speed
+   Can be off here: rotor_krpm. Normally 40. A small error is 0.05. It cannot go below 0 or above 41. It can still change later.
+   Can be off here: speed_off_krpm. Normally 0. A small error is 0.05. It cannot go below -40 or above 1.
+   Can be off here: rotor_c. Normally 4. A small error is 0.5. It cannot go below 0 or above 45. It can still change later.
+   Can be off here: ir_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: vacuum_um. Normally 10. A small error is 5. It cannot go below 0 or above 760000. It can still change later.
+   Reading: centrifuge display, speed, thousand rpm. Accepted from 39.8 to 40.2. The run stops if it is outside.
+   Reading: centrifuge display, rotor temperature by infrared sensor, C. Accepted from 2 to 6. The run stops if it is outside.
+   Reading: centrifuge display, chamber vacuum, micron. Accepted from 0 to 50. The run stops if it is outside.
+s6. Let the 12 hour run finish, slow down without hard braking, read the run log and take the tubes out
+   Can be off here: timer_off_h. Normally 0. A small error is 0.02. It cannot go below -12 or above 72.
+   Can be off here: stop_jolt_mm. Normally 0.5. A small error is 0.5. It cannot go below 0 or above 80.
+   Can be off here: stand_h. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 72.
+   Reading: run log, speed, thousand rpm. Accepted from 39.8 to 40.2. The run stops if it is outside.
+   Reading: run log, rotor temperature, C. Accepted from 2 to 6. The run stops if it is outside.
+   Reading: run log, chamber vacuum, micron. Accepted from 0 to 50. The run stops if it is outside.
+   Reading: start and stop times written in the rotor logbook, h. Accepted from 11.5 to 12.5. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Pump the gradient out from the top into 0.5 ml fractions and check some of them on the refractometer
+   Can be off here: pump_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: fraction_ml. Normally 0.5. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: dead_ml. Normally 0.15. A small error is 0.05. It cannot go below 0 or above 3.
+   Can be off here: collect_mix_ml. Normally 0.1. A small error is 0.05. It cannot go below 0 or above 10.
+   Reading: graduations on a collection tube, ml. Accepted from 0.44 to 0.56. The run stops if it is outside.
+   Reading: number of fractions until air comes through. Accepted from 22 to 26. The run stops if it is outside.
+   Reading: refractometer on fraction 2, percent sucrose. Accepted from 4.5 to 7.5. The run stops if it is outside.
+   Reading: refractometer on fraction 22, percent sucrose. Accepted from 16.5 to 20. The run stops if it is outside.
+s8. Pipette each fraction into the assay plate, add substrate and start the incubation at 37 C
+   Can be off here: assay_ul. Normally 20. A small error is 0.4. It cannot go below 0 or above 200.
+   Can be off here: plate_c. Normally 37. A small error is 0.5. It cannot go below 4 or above 70. It can still change later.
+   Can be off here: plate_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20.
+   Can be off here: substrate_od. Normally 3. A small error is 0.15. It cannot go below 0 or above 10.
+   Can be off here: blank_extra_od. Normally 0. A small error is 0.01. It cannot go below 0 or above 4.
+   Reading: plate incubator display, C. Accepted from 36 to 38. The run stops if it is outside.
+s9. Stop the reaction after 30 minutes, read the plate and calculate the percentage of activity in the heavy fractions
+   Can be off here: read_late_min. Normally 0. A small error is 1. It cannot go below -30 or above 600.
+   Can be off here: reader_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: reader_off_od. Normally 0. A small error is 0.005. It cannot go below -1 or above 1.
+   Reading: plate reader, blank wells, OD. Accepted from 0.02 to 0.12. The run stops if it is outside.
+   Reading: plate reader, positive control well, OD. Accepted from 0.5 to 0.95. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

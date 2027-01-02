@@ -1,0 +1,74 @@
+RIG: Hydrogel tensile test
+A methacrylated alginate gel is cast, UV cured and soaked overnight in a calcium bath that is meant to stiffen it. A strip is punched out, measured, clamped in a small tensile frame with a 10 N load cell and pulled at constant speed. The result is the Young's modulus in kPa, from the slope of the stress-strain trace between 5 and 15 percent strain.
+
+STEPS, IN ORDER
+s1. Weigh the polymer powder, dissolve it in buffer and add the photoinitiator stock
+   Can be off here: balance_off_g. Normally 0. A small error is 0.01. It cannot go below -5 or above 5.
+   Can be off here: polymer_g. Normally 2. A small error is 0.02. It cannot go below 0 or above 20.
+   Can be off here: water_ml. Normally 18. A small error is 0.2. It cannot go below 0 or above 100.
+   Can be off here: initiator_ml. Normally 0.2. A small error is 0.005. It cannot go below 0 or above 5.
+   Reading: balance display for the polymer, g. Accepted from 1.95 to 2.05. The run stops if it is outside.
+   Reading: buffer level in the measuring cylinder, ml. Accepted from 17.5 to 18.5. The run stops if it is outside.
+s2. Cast the solution between glass plates with a 2 mm spacer and cure it under the UV lamp
+   Can be off here: spacer_mm. Normally 2. A small error is 0.05. It cannot go below 0.1 or above 10.
+   Can be off here: lamp_mw_cm2. Normally 10. A small error is 0.5. It cannot go below 0 or above 50.
+   Can be off here: radiometer_gain. Normally 1. A small error is 0.05. It cannot go below 0 or above 3.
+   Can be off here: cure_s. Normally 300. A small error is 5. It cannot go below 0 or above 7200.
+   Can be off here: bubble_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: UV radiometer at the plate, mW/cm2. Accepted from 8.5 to 11.5. The run stops if it is outside.
+   Reading: lamp exposure timer, s. Accepted from 290 to 310. The run stops if it is outside.
+   Reading: bubbles seen in the sheet, fraction of area. Accepted from 0 to 0.05. The run stops if it is outside.
+s3. Put the gel sheet in the calcium bath in the incubator at 25 C overnight
+   Can be off here: bath_ca_mm. Normally 100. A small error is 3. It cannot go below 0 or above 5000.
+   Can be off here: incubator_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 35.
+   Can be off here: bath_c. Normally 25. A small error is 0.5. It cannot go below 4 or above 60. It can still change later.
+   Can be off here: soak_h. Normally 16. A small error is 0.5. It cannot go below 0 or above 200.
+   Reading: incubator display at loading, C. Accepted from 24 to 26. The run stops if it is outside.
+s4. Take the sheet out, blot it and punch a 10 mm wide strip
+   Can be off here: strip_w_mm. Normally 10. A small error is 0.15. It cannot go below 0 or above 30.
+   Can be off here: strip_t_mm. Normally 2. A small error is 0.05. It cannot go below 0 or above 12.
+   Can be off here: nick_mm. Normally 0. A small error is 0.1. It cannot go below 0 or above 10.
+   Can be off here: film_mm. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: incubator display at unloading, C. Accepted from 24 to 26. The run stops if it is outside.
+   Reading: soak time from the notebook clock times, h. Accepted from 14 to 20. The run stops if it is outside.
+   Reading: edge nicks seen on the strip, mm. Accepted from 0 to 0.5. The run stops if it is outside.
+s5. Measure strip width, and thickness between two glass slides, with digital calipers and enter them
+   Can be off here: caliper_off_mm. Normally 0. A small error is 0.01. It cannot go below -10 or above 10.
+   Can be off here: slide_pair_mm. Normally 2. A small error is 0.02. It cannot go below 0.2 or above 6.
+   Can be off here: press_frac. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: calipers closed, mm. Accepted from -0.03 to 0.03. The run stops if it is outside.
+   Reading: strip width by calipers, mm. Accepted from 9.5 to 10.5. The run stops if it is outside.
+   Reading: strip thickness, slides subtracted, mm. Accepted from 1.8 to 2.2. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Tare the warmed-up load cell and hang the 50 g check weight
+   Can be off here: cell_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 3.
+   Can be off here: cell_zero_n. Normally 0.03. A small error is 0.003. It cannot go below -10 or above 10. It can still change later.
+   Can be off here: check_mass_g. Normally 50. A small error is 0.05. It cannot go below 0 or above 500.
+   Reading: load readout with the 50 g weight, N. Accepted from 0.48 to 0.5. The run stops if it is outside.
+s7. Set the grip separation to 30 mm and clamp the strip in the pneumatic grips
+   Can be off here: gap_off_mm. Normally 0. A small error is 0.2. It cannot go below -25 or above 100.
+   Can be off here: grip_gap_mm. Normally 30. A small error is 0.3. It cannot go below 1 or above 300.
+   Can be off here: tilt_deg. Normally 0.5. A small error is 1. It cannot go below 0 or above 45.
+   Can be off here: regulator_off_bar. Normally 0. A small error is 0.05. It cannot go below -1 or above 7.
+   Can be off here: grip_bar. Normally 1. A small error is 0.05. It cannot go below 0 or above 8. It can still change later.
+   Can be off here: bench_min. Normally 6. A small error is 2. It cannot go below 0 or above 600.
+   Reading: software grip separation, mm. Accepted from 29.5 to 30.5. The run stops if it is outside.
+   Reading: grip separation by steel ruler, mm. Accepted from 29 to 31. The run stops if it is outside.
+   Reading: grip air gauge, bar. Accepted from 0.8 to 1.2. The run stops if it is outside.
+   Reading: strip alignment by eye, degrees. Accepted from 0 to 4. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Raise the crosshead to a 0.01 N preload and zero the extension
+   Can be off here: slack_mm. Normally 0. A small error is 0.1. It cannot go below 0 or above 20. It can still change later.
+   Can be off here: preload_n. Normally 0.01. A small error is 0.003. It cannot go below 0 or above 10.
+   Can be off here: room_rh. Normally 45. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Reading: load readout at preload, N. Accepted from 0.005 to 0.02. The run stops if it is outside.
+   Reading: room hygrometer, percent. Accepted from 30 to 65. The number is only saved.
+s9. Pull at 10 mm/min to 20 percent strain while recording, and read the fitted modulus
+   Can be off here: room_c. Normally 22. A small error is 1. It cannot go below 5 or above 45.
+   Can be off here: speed_mm_min. Normally 10. A small error is 0.05. It cannot go below 0 or above 500.
+   Can be off here: travel_gain. Normally 1. A small error is 0.003. It cannot go below 0 or above 2.
+   Can be off here: cell_drift_n_min. Normally 0. A small error is 0.002. It cannot go below -5 or above 5.
+   Reading: crosshead speed from the encoder, mm/min. Accepted from 9.8 to 10.2. The run stops if it is outside.
+   Reading: room thermometer, C. Accepted from 19 to 25. The number is only saved.
+   Reading: grip air gauge at the end, bar. Accepted from 0.8 to 1.2. The number is only saved.
+   Reading: load readout with the strip removed, N. Accepted from -0.02 to 0.02. The number is only saved.

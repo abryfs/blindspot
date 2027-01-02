@@ -1,0 +1,73 @@
+RIG: Contact angle goniometer on a silane-coated slide
+A glass slide is cleaned, dip-coated with a hydrophobic silane and cured, then a small water drop is placed on it and photographed from the side on a goniometer. The software fits the drop outline against a baseline and gives the static water contact angle in degrees. A high angle means the coating has made the glass water-repellent, and a low angle means it has not.
+
+STEPS, IN ORDER
+s1. Wash the glass slide in solvent, dry it and clean it for 15 minutes under the UV-ozone lamp
+   Can be off here: soil_start_frac. Normally 0.3. A small error is 0.1. It cannot go below 0 or above 1.
+   Can be off here: uv_lamp_rel. Normally 1. A small error is 0.1. It cannot go below 0 or above 1.5.
+   Can be off here: uv_extra_min. Normally 0. A small error is 0.5. It cannot go below -15 or above 120.
+   Can be off here: soil_frac. Normally 0.00705532. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: UV-ozone elapsed timer, min. Accepted from 14 to 17. The run stops if it is outside.
+   Reading: water-break test, fraction of slide holding an even film. Accepted from 0.9 to 1. The run stops if it is outside.
+s2. Mix 1 ml of silane into 50 ml of dry toluene and dip the slide for 10 minutes
+   Can be off here: silane_ml. Normally 1. A small error is 0.03. It cannot go below 0 or above 10.
+   Can be off here: stock_active_frac. Normally 0.95. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: bath_water_ppm. Normally 100. A small error is 50. It cannot go below 0 or above 10000.
+   Can be off here: dip_extra_min. Normally 0. A small error is 0.3. It cannot go below -10 or above 1000.
+   Reading: silane volume on the glass syringe scale, ml. Accepted from 0.9 to 1.1. The run stops if it is outside.
+   Reading: bath haze by eye, grade 0 to 3. Accepted from 0 to 1. The run stops if it is outside.
+   Reading: dip timer, min. Accepted from 9 to 12. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Rinse off loose silane and put the slide in the oven at 110 C
+   Can be off here: oven_c. Normally 110. A small error is 2. It cannot go below 15 or above 250. It can still change later.
+   Can be off here: oven_sensor_off_c. Normally 0. A small error is 2. It cannot go below -80 or above 80.
+   Can be off here: loose_silane_ug. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 50.
+   Reading: oven display after loading, C. Accepted from 106 to 114. The run stops if it is outside.
+s4. Take the slide out after 30 minutes of curing and let it cool in a covered dish
+   Can be off here: cure_extra_min. Normally 0. A small error is 1. It cannot go below -30 or above 1000.
+   Can be off here: air_film_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: oven display at the end of the cure, C. Accepted from 106 to 114. The run stops if it is outside.
+   Reading: cure timer, min. Accepted from 28 to 40. The run stops if it is outside.
+s5. Focus the goniometer camera, set the backlight, and calibrate on the 4 mm ball and the 90 degree standard
+   Can be off here: mm_per_px. Normally 0.01. A small error is 0.0001. It cannot go below 0.002 or above 0.05. It can still change later.
+   Can be off here: ball_true_mm. Normally 4. A small error is 0.005. It cannot go below 3 or above 5.
+   Can be off here: pixel_aspect. Normally 1. A small error is 0.005. It cannot go below 0.5 or above 2.
+   Can be off here: camera_roll_deg. Normally 0. A small error is 0.2. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: blur_px. Normally 1. A small error is 0.3. It cannot go below 0.5 or above 60. It can still change later.
+   Can be off here: backlight_rel. Normally 1. A small error is 0.05. It cannot go below 0 or above 2. It can still change later.
+   Reading: scale from the calibration ball, mm per pixel. Accepted from 0.0095 to 0.0105. The run stops if it is outside.
+   Reading: angle read on the 90 degree standard, deg. Accepted from 88.5 to 91.5. The run stops if it is outside.
+   Reading: lean of the needle in the image, deg. Accepted from -1 to 1. The run stops if it is outside.
+   Reading: edge width on the ball, pixels. Accepted from 0 to 3. The run stops if it is outside.
+   Reading: backlight grey level, 0 to 255. Accepted from 170 to 245. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Mount the slide on the stage, level it with the bubble level and note the room conditions
+   Can be off here: level_err_deg. Normally 0. A small error is 0.1. It cannot go below -10 or above 10.
+   Can be off here: stage_tilt_deg. Normally -0. A small error is 0.1. It cannot go below -15 or above 15. It can still change later.
+   Can be off here: finger_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: humidity_pct. Normally 45. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: room_c. Normally 22. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Reading: bubble level on the stage, deg. Accepted from -0.3 to 0.3. The run stops if it is outside.
+   Reading: room hygrometer, percent RH. Accepted from 30 to 65. The number is only saved.
+   Reading: room thermometer, C. Accepted from 19 to 25. The number is only saved.
+s7. Fill the syringe with pure water and hang a 5 microlitre drop from the needle
+   Can be off here: water_tension_mn_m. Normally 72.4. A small error is 0.5. It cannot go below 20 or above 76. It can still change later.
+   Can be off here: syringe_air_ul. Normally 0. A small error is 0.1. It cannot go below 0 or above 50.
+   Can be off here: pump_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: drop_ul. Normally 5. A small error is 0.1. It cannot go below 0 or above 15. It can still change later.
+   Reading: surface tension from the hanging drop shape, mN/m. Accepted from 70.5 to 74. The run stops if it is outside.
+   Reading: hanging drop volume from the image, ul. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s8. Lower the needle to set the drop on the slide, wait 10 seconds and capture the image
+   Can be off here: settle_extra_s. Normally 0. A small error is 1. It cannot go below -10 or above 1800.
+   Can be off here: fall_mm. Normally 0. A small error is 0.2. It cannot go below 0 or above 30.
+   Can be off here: drop_offset_mm. Normally 0. A small error is 0.5. It cannot go below -12.5 or above 12.5.
+   Reading: drop volume from the captured image, ul. Accepted from 4.3 to 5.6. The run stops if it is outside.
+   Reading: drop edge width in the image, pixels. Accepted from 0 to 4. The run stops if it is outside.
+   Reading: image background grey level, 0 to 255. Accepted from 170 to 245. The run stops if it is outside.
+   Reading: image time after the drop touched, s. Accepted from 7 to 20. The number is only saved.
+s9. Place the baseline, fit the drop outline and read the mean contact angle
+   Can be off here: baseline_off_px. Normally 0. A small error is 1. It cannot go below -100 or above 100.
+   Can be off here: baseline_rot_deg. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: threshold_off_frac. Normally 0. A small error is 0.05. It cannot go below -0.5 or above 0.5.
+   Reading: left minus right contact angle, deg. Accepted from -4 to 4. The run stops if it is outside.
+   Reading: outline fit residual, pixels. Accepted from 0 to 1.5. The number is only saved.

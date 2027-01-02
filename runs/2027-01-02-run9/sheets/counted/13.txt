@@ -1,0 +1,48 @@
+RIG: DO optode respirometry rig
+A luminescence-quenching dissolved-oxygen optode is zero-calibrated in sodium-sulfite solution and span-calibrated in air-saturated water, then an organism is sealed in a stirred chamber and the oxygen draw-down is logged. The run reports the mass-specific oxygen consumption rate in micromoles of O2 per gram per hour.
+
+STEPS, IN ORDER
+s1. Fill the chamber with test water, equilibrate to the bath, and record water temperature, salinity and barometric pressure
+   Can be off here: water_temp_c. Normally 20. A small error is 0.2. It cannot go below -2 or above 40. It can still change later.
+   Can be off here: salinity_psu. Normally 0. A small error is 0.2. It cannot go below 0 or above 40.
+   Can be off here: baro_kpa. Normally 101.3. A small error is 0.3. It cannot go below 80 or above 110. It can still change later.
+   Reading: water bath temperature, C. Accepted from 18 to 22. The run stops if it is outside.
+   Reading: prepared salinity, PSU. Accepted from 0 to 5. The run stops if it is outside.
+   Reading: barometer, kPa. Accepted from 98 to 104. The run stops if it is outside.
+s2. Zero-calibrate the optode in oxygen-free sodium-sulfite solution and store the zero phase
+   Can be off here: dye_ksv. Normally 0.0483. A small error is 0.001. It cannot go below 0 or above 1.
+   Can be off here: phase_offset_deg. Normally 0. A small error is 0.3. It cannot go below -30 or above 30.
+   Can be off here: optode_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Can be off here: zero_residual_sat. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: zero-point phase, deg. Accepted from 55 to 65. The run stops if it is outside.
+s3. Span-calibrate the optode in air-saturated water and store the 100% phase
+   Can be off here: air_sat_true. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: air_cal_temp_c. Normally 20. A small error is 0.3. It cannot go below -2 or above 40.
+   Can be off here: humidity_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: air-saturation phase, deg. Accepted from 26 to 34. The run stops if it is outside.
+   Reading: air-cal temperature, C. Accepted from 18 to 22. The number is only saved.
+s4. Introduce the organism, seal the chamber, start the stirrer and run a leak test
+   Can be off here: chamber_vol_ml. Normally 500. A small error is 3. It cannot go below 0 or above 2000.
+   Can be off here: seal_leak_umol_per_h. Normally 0. A small error is 0.3. It cannot go below 0 or above 50.
+   Can be off here: stir_mix. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: chamber fill volume, ml. Accepted from 480 to 520. The run stops if it is outside.
+   Reading: stirrer mixing, fraction. Accepted from 0.9 to 1. The run stops if it is outside.
+   Reading: leak test, umol/h. Accepted from 0 to 2. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Measure and store the baseline oxygen concentration and start the logger
+   Can be off here: baseline_sat_true. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: sensor_temp_offset_c. Normally 0. A small error is 0.2. It cannot go below -10 or above 10.
+   Can be off here: baseline_lag_sat. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Reading: baseline O2 saturation, %. Accepted from 95 to 105. The run stops if it is outside.
+   Reading: baseline O2, umol/L. Accepted from 200 to 260. The number is only saved.
+s6. Run the closed incubation while the optode logs the oxygen decline, and store the elapsed time
+   Can be off here: incubation_h. Normally 4. A small error is 0.05. It cannot go below 0 or above 48.
+   Can be off here: microbial_umol_per_h. Normally 0. A small error is 0.5. It cannot go below 0 or above 50.
+   Can be off here: logger_clock_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Reading: logger water temperature, C. Accepted from 18 to 22. The run stops if it is outside.
+   Reading: logged incubation time, h. Accepted from 3.5 to 4.5. The number is only saved.
+s7. Read the oxygen end-point from the logged trace and report the consumption rate
+   Can be off here: optode_drift_sat. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Can be off here: end_read_offset_sat. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Reading: reported run time, h. Accepted from 3.5 to 4.5. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

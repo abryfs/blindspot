@@ -1,0 +1,62 @@
+RIG: Patch pipette puller and resistance check
+Borosilicate capillaries are pulled on a heated-filament puller, one set with the standard program and one with a test program that uses a higher final pull velocity. Both sets are filled with internal solution and their resistance is read in the bath from the current during a 5 mV test pulse. The result is how much higher the resistance of the test set is than that of the standard set, in megaohms.
+
+STEPS, IN ORDER
+s1. Measure the capillary glass, load it in the puller and centre it in the filament
+   Can be off here: glass_od_mm. Normally 1.5. A small error is 0.02. It cannot go below 0.5 or above 3.
+   Can be off here: glass_id_mm. Normally 0.86. A small error is 0.02. It cannot go below 0 or above 2.9.
+   Can be off here: filament_offcentre_mm. Normally 0. A small error is 0.1. It cannot go below 0 or above 1.5.
+   Reading: caliper outer diameter of the glass, mm. Accepted from 1.45 to 1.55. The run stops if it is outside.
+   Reading: glass off centre in the filament by eye, mm. Accepted from -0.3 to 0.3. The run stops if it is outside.
+s2. Run a ramp test to find the softening heat and set the program heat from it
+   Can be off here: filament_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: ramp_trip_off_units. Normally 0. A small error is 2. It cannot go below -200 or above 200.
+   Reading: ramp value on the puller display, units. Accepted from 480 to 560. The run stops if it is outside.
+s3. Pull set A with the standard program
+   Can be off here: heat_shift_a_units. Normally 0. A small error is 2. It cannot go below -500 or above 300.
+   Can be off here: velocity_off_units. Normally 0. A small error is 1. It cannot go below -60 or above 60.
+   Can be off here: tip_a_um. Normally 1.5. A small error is 0.08. It cannot go below 0 or above 100.
+   Can be off here: cone_a_deg. Normally 5. A small error is 0.2. It cannot go below 0 or above 45.
+   Reading: heat-on time on the puller display, set A, s. Accepted from 5 to 7. The run stops if it is outside.
+s4. Pull set B with the test program, which has a higher final pull velocity
+   Can be off here: heat_shift_b_units. Normally 0. A small error is 2. It cannot go below -500 or above 300.
+   Can be off here: velocity_shift_b_units. Normally 0. A small error is 1. It cannot go below -60 or above 60.
+   Can be off here: tip_b_um. Normally 1.5. A small error is 0.08. It cannot go below 0 or above 100.
+   Can be off here: cone_b_deg. Normally 5. A small error is 0.2. It cannot go below 0 or above 45.
+   Reading: heat-on time on the puller display, set B, s. Accepted from 5 to 7. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Inspect the tips under the microscope and store them in a covered box
+   Can be off here: scope_scale. Normally 1. A small error is 0.03. It cannot go below 0.2 or above 5.
+   Can be off here: tip_chip_a_um. Normally 0. A small error is 0.1. It cannot go below 0 or above 500. It can still change later.
+   Can be off here: tip_chip_b_um. Normally 0. A small error is 0.1. It cannot go below 0 or above 500. It can still change later.
+   Can be off here: dust_a_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: dust_b_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: tip width of set A on the eyepiece graticule, um. Accepted from 1 to 2.2. The run stops if it is outside.
+   Reading: taper half angle of set B in the saved image, deg. Accepted from 3.5 to 6.5. The number is only saved.
+s6. Check the internal solution on the osmometer, then filter it and backfill the pipettes
+   Can be off here: internal_mM. Normally 145. A small error is 3. It cannot go below 0 or above 3000.
+   Can be off here: osmometer_off_mosm. Normally 0. A small error is 3. It cannot go below -200 or above 200.
+   Can be off here: fill_height_mm. Normally 20. A small error is 2. It cannot go below 0 or above 60.
+   Can be off here: bubble_a_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: bubble_b_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: osmometer reading of the internal solution, mOsm. Accepted from 280 to 300. The run stops if it is outside.
+   Reading: height of solution in the pipette by eye, mm. Accepted from 14 to 30. The run stops if it is outside.
+s7. Mount set A in the holder, enter the bath, null the offset and measure resistance with the test pulse
+   Can be off here: bath_temp_c. Normally 23. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: wire_kohm. Normally 10. A small error is 5. It cannot go below 0 or above 1e+06. It can still change later.
+   Can be off here: ground_kohm. Normally 5. A small error is 3. It cannot go below 0 or above 1e+06. It can still change later.
+   Can be off here: holder_leak_ns. Normally 0. A small error is 2. It cannot go below 0 or above 100000. It can still change later.
+   Can be off here: pulse_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Can be off here: current_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3. It can still change later.
+   Can be off here: electrode_offset_mv. Normally 5. A small error is 1. It cannot go below -250 or above 250. It can still change later.
+   Can be off here: clog_a_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: bath thermometer, C. Accepted from 20 to 26. The number is only saved.
+   Reading: offset dialled in to null the electrode, mV. Accepted from -40 to 40. The run stops if it is outside.
+   Reading: seal test resistance of set A, Mohm. Accepted from 2.5 to 5.5. The run stops if it is outside.
+s8. Mount set B, enter the bath, measure resistance the same way and read the difference from set A
+   Can be off here: clog_b_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: tip_depth_b_mm. Normally 1. A small error is 0.2. It cannot go below 0 or above 5.
+   Reading: bath thermometer, C. Accepted from 20 to 26. The number is only saved.
+   Reading: offset left since the null, mV. Accepted from -3 to 3. The number is only saved.
+   Reading: depth of the tip in the bath on the manipulator, mm. Accepted from 0.3 to 2.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

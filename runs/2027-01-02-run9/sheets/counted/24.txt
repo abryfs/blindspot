@@ -1,0 +1,41 @@
+RIG: Sealed-plate O2 consumption rig
+Cells are seeded in a microplate well, an oxygen-sensitive phosphorescent probe is added, and the well is sealed under mineral oil so room air cannot get back in. As the cells respire the dissolved oxygen falls and the probe glows brighter; a plate reader takes a baseline read, then a read after a timed incubation, and reports the oxygen consumption rate as the rise in phosphorescence per minute.
+
+STEPS, IN ORDER
+s1. Seed the counted cell suspension into the well
+   Can be off here: cells_per_well. Normally 20000. A small error is 500. It cannot go below 0 or above 1e+07.
+   Can be off here: seed_pipette_off_ul. Normally 0. A small error is 1. It cannot go below -50 or above 50.
+   Can be off here: media_depth_mm. Normally 3. A small error is 0.2. It cannot go below 0 or above 20.
+   Reading: coulter counter cells per well. Accepted from 12000 to 28000. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Dispense the oxygen-sensitive phosphorescent probe
+   Can be off here: probe_vol_ul. Normally 10. A small error is 0.3. It cannot go below 0 or above 1000.
+   Can be off here: probe_conc. Normally 1. A small error is 0.02. It cannot go below 0 or above 100.
+   Can be off here: probe_pipette_off_ul. Normally 0. A small error is 0.3. It cannot go below -50 or above 50.
+   Reading: pipette dispensed probe volume, ul. Accepted from 8 to 12. The number is only saved.
+s3. Seal the well surface under mineral oil
+   Can be off here: oil_vol_ul. Normally 100. A small error is 3. It cannot go below 0 or above 1000.
+   Can be off here: seal_gap_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: oil_pipette_off_ul. Normally 0. A small error is 2. It cannot go below -50 or above 50.
+   Reading: overlay oil volume, ul. Accepted from 80 to 120. The run stops if it is outside.
+s4. Warm the plate in the reader to 37 C and let it equilibrate
+   Can be off here: plate_c. Normally 37. A small error is 0.3. It cannot go below 4 or above 50. It can still change later.
+   Can be off here: thermostat_off_c. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: temp_gradient_c. Normally 0. A small error is 0.2. It cannot go below -10 or above 10.
+   Reading: reader block temperature, C. Accepted from 36 to 38. The run stops if it is outside.
+s5. Take the baseline phosphorescence read
+   Can be off here: reader_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 10.
+   Can be off here: lamp_intensity. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: dark_offset. Normally 0. A small error is 0.02. It cannot go below -5 or above 50.
+   Reading: baseline phosphorescence, counts. Accepted from 1.5 to 3.5. The number is only saved.
+s6. Incubate sealed for 180 min while the logger runs
+   Can be off here: elapsed_min. Normally 180. A small error is 1. It cannot go below 0 or above 1440.
+   Can be off here: o2_start_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: photobleach_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: logged well temperature during incubation, C. Accepted from 36 to 38. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Take the endpoint read and report the oxygen consumption rate
+   Can be off here: refocus_off. Normally 0. A small error is 0.02. It cannot go below -10 or above 10.
+   Can be off here: stray_light. Normally 0. A small error is 0.02. It cannot go below 0 or above 50.
+   Can be off here: endpoint_gain_drift. Normally 1. A small error is 0.02. It cannot go below 0 or above 10.
+   Reading: endpoint well temperature, C. Accepted from 36 to 38. The run stops if it is outside.

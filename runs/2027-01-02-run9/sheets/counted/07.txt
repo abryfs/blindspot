@@ -1,0 +1,93 @@
+RIG: Headspace GC-FID ethanol assay
+Culture broth is sealed in headspace vials with salt and an n-propanol internal standard, heated, and the vapour is injected onto a gas chromatograph with a flame ionisation detector. The ethanol peak is compared with the internal standard and with a weighed ethanol standard run in the same sequence. The result is the reported ethanol concentration in the treated culture, in mg/L.
+
+STEPS, IN ORDER
+s1. Set carrier pressure, inlet temperature and detector gases, light the flame and leak test the inlet
+   Can be off here: head_pressure_kpa. Normally 50. A small error is 0.5. It cannot go below 0 or above 600. It can still change later.
+   Can be off here: pressure_sensor_error_kpa. Normally 0. A small error is 0.5. It cannot go below -100 or above 100.
+   Can be off here: column_length_m. Normally 30. A small error is 0.3. It cannot go below 0.5 or above 60.
+   Can be off here: inlet_leak_ml_min. Normally 0. A small error is 0.2. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: inlet_c. Normally 200. A small error is 1. It cannot go below 15 or above 400. It can still change later.
+   Can be off here: inlet_sensor_error_c. Normally 0. A small error is 2. It cannot go below -150 or above 150.
+   Can be off here: hydrogen_ml_min. Normally 35. A small error is 1. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: air_ml_min. Normally 350. A small error is 10. It cannot go below 0 or above 800. It can still change later.
+   Can be off here: fid_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: fid_background_pa. Normally 8. A small error is 1. It cannot go below 0 or above 10000. It can still change later.
+   Reading: column flow calculated from head pressure and entered column length, ml/min. Accepted from 4.8 to 5.2. The run stops if it is outside.
+   Reading: inlet leak test, flow needed to hold pressure with the split closed, ml/min. Accepted from 4 to 6.5. The run stops if it is outside.
+   Reading: inlet temperature display, C. Accepted from 195 to 205. The run stops if it is outside.
+   Reading: hydrogen flow display, ml/min. Accepted from 31 to 39. The run stops if it is outside.
+   Reading: air flow display, ml/min. Accepted from 315 to 385. The run stops if it is outside.
+   Reading: detector baseline with the flame lit, pA. Accepted from 3 to 20. The run stops if it is outside.
+s2. Weigh ethanol, make up the stock and dilute it to the standard, and make the n-propanol internal standard
+   Can be off here: ethanol_weighed_mg. Normally 1000. A small error is 2. It cannot go below 0 or above 20000.
+   Can be off here: balance_error_mg. Normally 0. A small error is 0.3. It cannot go below -1000 or above 1000.
+   Can be off here: ethanol_purity_frac. Normally 0.998. A small error is 0.002. It cannot go below 0 or above 1.
+   Can be off here: stock_flask_ml. Normally 100. A small error is 0.1. It cannot go below 0 or above 110.
+   Can be off here: std_aliquot_ml. Normally 1. A small error is 0.01. It cannot go below 0 or above 10.
+   Can be off here: is_conc_mg_l. Normally 1000. A small error is 10. It cannot go below 0 or above 800000.
+   Reading: balance reading of a 1000 mg check weight, mg. Accepted from 998.5 to 1001.5. The run stops if it is outside.
+   Reading: balance reading of the ethanol, mg. Accepted from 980 to 1020. The run stops if it is outside.
+   Reading: stock level against the flask mark by eye, ml. Accepted from 99 to 101. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Pipette sample and standard into vials with salt and internal standard, and enter the standard concentration from the balance printout
+   Can be off here: pipette_error_frac. Normally 0. A small error is 0.006. It cannot go below -1 or above 1.
+   Can be off here: sample_ml. Normally 5. A small error is 0.04. It cannot go below 0 or above 20.
+   Can be off here: std_ml. Normally 5. A small error is 0.04. It cannot go below 0 or above 20.
+   Can be off here: is_in_sample_ml. Normally 0.5. A small error is 0.005. It cannot go below 0 or above 20.
+   Can be off here: is_in_std_ml. Normally 0.5. A small error is 0.005. It cannot go below 0 or above 20.
+   Can be off here: sample_salt_g. Normally 2. A small error is 0.05. It cannot go below 0 or above 20.
+   Reading: top-pan balance reading of salt for the sample vial, g. Accepted from 1.8 to 2.2. The run stops if it is outside.
+   Reading: liquid level in the sample vial by eye, ml. Accepted from 4.5 to 6.5. The number is only saved.
+   Reading: liquid level in the standard vial by eye, ml. Accepted from 4.5 to 6.5. The number is only saved.
+s4. Crimp the caps onto the vials and load the tray
+   Can be off here: sample_cap_slack_mm. Normally 0. A small error is 0.03. It cannot go below 0 or above 5.
+   Can be off here: std_cap_slack_mm. Normally 0. A small error is 0.03. It cannot go below 0 or above 5.
+   Can be off here: sample_uncapped_min. Normally 2. A small error is 1. It cannot go below 0 or above 2880.
+   Can be off here: stray_ethanol_mg_l. Normally 0. A small error is 0.5. It cannot go below 0 or above 100000.
+   Reading: sample cap turns under the fingers, 1 is yes. Accepted from 0 to 0.5. The run stops if it is outside.
+   Reading: standard cap turns under the fingers, 1 is yes. Accepted from 0 to 0.5. The run stops if it is outside.
+s5. Heat and shake the vials in the headspace oven
+   Can be off here: hs_oven_c. Normally 80. A small error is 0.5. It cannot go below 15 or above 210. It can still change later.
+   Can be off here: hs_sensor_error_c. Normally 0. A small error is 0.5. It cannot go below -60 or above 60.
+   Can be off here: hs_time_min. Normally 30. A small error is 0.2. It cannot go below 0 or above 999.
+   Can be off here: shake_rpm. Normally 250. A small error is 10. It cannot go below 0 or above 500.
+   Reading: headspace oven display, C. Accepted from 78 to 82. The run stops if it is outside.
+s6. End the equilibration, pressurise each vial and fill the sample loop through the needle
+   Can be off here: vial_pressure_kpa. Normally 100. A small error is 1.5. It cannot go below 0 or above 500.
+   Can be off here: vial_gauge_error_kpa. Normally 0. A small error is 1.5. It cannot go below -100 or above 100.
+   Can be off here: loop_ml. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: needle_block_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: carryover_frac. Normally 0.001. A small error is 0.001. It cannot go below 0 or above 1.
+   Can be off here: transfer_line_c. Normally 110. A small error is 1. It cannot go below 15 or above 250. It can still change later.
+   Can be off here: transfer_sensor_error_c. Normally 0. A small error is 1.5. It cannot go below -100 or above 100.
+   Reading: headspace oven temperature in the sampler log at the end of heating, C. Accepted from 78 to 82. The run stops if it is outside.
+   Reading: vial heating time in the sampler log, min. Accepted from 29 to 31. The number is only saved.
+   Reading: sampler pressure sensor while holding the sample vial, kPa. Accepted from 85 to 115. The run stops if it is outside.
+   Reading: sampler pressure sensor while holding the standard vial, kPa. Accepted from 85 to 115. The run stops if it is outside.
+   Reading: transfer line temperature display, C. Accepted from 106 to 114. The run stops if it is outside.
+s7. Switch the loop onto the column through the transfer line and split inlet, and run the separation
+   Can be off here: col_oven_c. Normally 60. A small error is 0.3. It cannot go below 15 or above 350. It can still change later.
+   Can be off here: col_oven_sensor_error_c. Normally 0. A small error is 0.5. It cannot go below -50 or above 50.
+   Can be off here: split_vent_ml_min. Normally 50. A small error is 1. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: split_sensor_error_ml_min. Normally 0. A small error is 1. It cannot go below -200 or above 200.
+   Can be off here: phase_retention_rel. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.5.
+   Can be off here: start_signal_delay_min. Normally 0. A small error is 0.01. It cannot go below 0 or above 30.
+   Reading: column oven display, C. Accepted from 59 to 61. The run stops if it is outside.
+   Reading: split vent flow display, ml/min. Accepted from 46 to 54. The run stops if it is outside.
+   Reading: head pressure display at injection, kPa. Accepted from 48 to 52. The run stops if it is outside.
+s8. End the acquisition, integrate the peaks and read the ethanol concentration
+   Can be off here: baseline_draw_error_pa. Normally 0. A small error is 0.5. It cannot go below -1000 or above 1000.
+   Can be off here: peak_cut_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: detector_noise_pa. Normally 0.1. A small error is 0.03. It cannot go below 0 or above 1000.
+   Reading: column oven temperature in the run log, C. Accepted from 59 to 61. The number is only saved.
+   Reading: head pressure in the run log, kPa. Accepted from 48 to 52. The number is only saved.
+   Reading: detector baseline at the end of the run, pA. Accepted from 3 to 20. The number is only saved.
+   Reading: baseline noise reported by the software, pA. Accepted from 0 to 0.5. The number is only saved.
+   Reading: retention time of ethanol in the standard, min. Accepted from 2.35 to 2.65. The run stops if it is outside.
+   Reading: retention time of the internal standard, min. Accepted from 3.45 to 3.75. The run stops if it is outside.
+   Reading: ethanol area in the standard, pA s. Accepted from 300 to 600. The run stops if it is outside.
+   Reading: internal standard area in the standard, pA s. Accepted from 480 to 960. The run stops if it is outside.
+   Reading: internal standard area in the sample, pA s. Accepted from 480 to 960. The run stops if it is outside.
+   Reading: ethanol area in the blank run after a standard, pA s. Accepted from 0 to 5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

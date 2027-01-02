@@ -1,0 +1,46 @@
+RIG: MultiWellPatchClamp
+An automated planar patch clamp station fills a multi-well chip, catches and seals a cell on each aperture by suction, breaks into whole-cell, dispenses a test compound, and steps the command voltage while a feedback amplifier records the membrane current. The reported outcome is the peak compound-evoked current, in picoamps, read from the digitised trace.
+
+STEPS, IN ORDER
+s1. Fill the well with external and internal solution, set bath temperature, and null the electrode offset
+   Can be off here: ext_fill_ul. Normally 100. A small error is 2. It cannot go below 0 or above 500.
+   Can be off here: int_fill_ul. Normally 100. A small error is 2. It cannot go below 0 or above 500.
+   Can be off here: electrode_offset_v. Normally 0. A small error is 0.001. It cannot go below -0.5 or above 0.5. It can still change later.
+   Can be off here: temp_c. Normally 25. A small error is 0.3. It cannot go below 0 or above 60. It can still change later.
+   Reading: bath thermistor, C. Accepted from 22 to 28. The run stops if it is outside.
+   Reading: well fill optical level, uL. Accepted from 80 to 120. The number is only saved.
+   Reading: electrode offset after null, mV. Accepted from -5 to 5. The run stops if it is outside.
+s2. Apply the holding potential and record the zero-current electrode offset
+   Can be off here: holding_v. Normally -0.08. A small error is 0.001. It cannot go below -0.5 or above 0.5.
+   Can be off here: amp_offset_i_pa. Normally 0. A small error is 5. It cannot go below -1000 or above 1000.
+   Can be off here: dac_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 2.
+   Reading: zero-current offset, pA. Accepted from -50 to 50. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Seed cells and apply capture suction to draw one onto the aperture
+   Can be off here: cell_count. Normally 5. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: capture_suction_mbar. Normally 70. A small error is 3. It cannot go below 0 or above 1000.
+   Can be off here: aperture_res_mohm. Normally 2. A small error is 0.2. It cannot go below 0 or above 1000.
+   Reading: open aperture resistance, MOhm. Accepted from 1 to 4. The run stops if it is outside.
+s4. Apply seal-forming suction and measure the seal resistance
+   Can be off here: seal_suction_mbar. Normally 200. A small error is 5. It cannot go below 0 or above 1000.
+   Can be off here: seal_res_gohm. Normally 1.5. A small error is 0.1. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: leak_offset_pa. Normally 0. A small error is 10. It cannot go below -5000 or above 5000.
+   Reading: seal resistance, GOhm. Accepted from 0.5 to 1000. The run stops if it is outside.
+s5. Break in to whole-cell and measure series resistance and membrane capacitance
+   Can be off here: breakin_suction_mbar. Normally 300. A small error is 5. It cannot go below 0 or above 1000.
+   Can be off here: series_res_mohm. Normally 8. A small error is 0.5. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: membrane_cap_pf. Normally 15. A small error is 1. It cannot go below 0 or above 500.
+   Reading: series resistance, MOhm. Accepted from 2 to 15. The run stops if it is outside.
+   Reading: membrane capacitance, pF. Accepted from 5 to 40. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Dispense the test compound into the well and let it mix
+   Can be off here: compound_conc_um. Normally 10. A small error is 0.2. It cannot go below 0 or above 10000.
+   Can be off here: dispense_volume_ul. Normally 50. A small error is 1. It cannot go below 0 or above 500.
+   Can be off here: mix_fraction. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: compound dispense, uL. Accepted from 40 to 60. The number is only saved.
+s7. Step the command voltage, record the current trace, and read the peak response
+   Can be off here: command_step_v. Normally 0.04. A small error is 0.001. It cannot go below -0.5 or above 0.5.
+   Can be off here: amp_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: filter_fraction. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: adc_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Reading: seal during recording, GOhm. Accepted from 0.5 to 1000. The run stops if it is outside.

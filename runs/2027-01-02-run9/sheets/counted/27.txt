@@ -1,0 +1,104 @@
+RIG: Hydroponic nutrient dosing run
+Two recirculating reservoirs are filled, dosed with the same base nutrients to a conductivity set point and brought to the same pH, and one also receives an iron chelate supplement. Lettuce is grown on both for 21 days under lamps, then cut and weighed. The result is the mean fresh shoot mass of the supplemented plants minus that of the control plants, in grams per plant.
+
+STEPS, IN ORDER
+s1. Calibrate the conductivity probe in a 1.413 mS/cm standard and the pH probe in pH 7.00 and 4.01 buffers
+   Can be off here: ec_cell_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3. It can still change later.
+   Can be off here: ec_std_ms. Normally 1.413. A small error is 0.014. It cannot go below 0 or above 20.
+   Can be off here: std_temp_c. Normally 22. A small error is 1. It cannot go below 5 or above 40.
+   Can be off here: probe_temp_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: ph_slope_mv. Normally 58. A small error is 1. It cannot go below 0 or above 62. It can still change later.
+   Can be off here: ph_offset_mv. Normally 0. A small error is 3. It cannot go below -400 or above 400. It can still change later.
+   Can be off here: ph_buffer7. Normally 7. A small error is 0.02. It cannot go below 0 or above 14.
+   Can be off here: ph_buffer4. Normally 4.01. A small error is 0.02. It cannot go below 0 or above 14.
+   Reading: conductivity cell factor found by calibration. Accepted from 0.85 to 1.15. The run stops if it is outside.
+   Reading: pH electrode slope, percent of 59.16 mV. Accepted from 92 to 103. The run stops if it is outside.
+   Reading: pH electrode offset in pH 7 buffer, mV. Accepted from -30 to 30. The run stops if it is outside.
+   Reading: standard temperature on the meter, C. Accepted from 18 to 28. The number is only saved.
+s2. Fill the control and treated reservoirs with 100 L of reverse osmosis water each through the flow meter and bring them to 20 C with the chiller
+   Can be off here: fill_meter_gain. Normally 1. A small error is 0.015. It cannot go below 0 or above 3.
+   Can be off here: ctrl_water_l. Normally 100. A small error is 1.5. It cannot go below 0 or above 120. It can still change later.
+   Can be off here: treat_water_l. Normally 100. A small error is 1.5. It cannot go below 0 or above 120. It can still change later.
+   Can be off here: source_ec_ms. Normally 0.02. A small error is 0.01. It cannot go below 0 or above 5.
+   Can be off here: chiller_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: water_c. Normally 20. A small error is 0.5. It cannot go below 4 or above 35. It can still change later.
+   Reading: control reservoir sight tube, L. Accepted from 94 to 106. The run stops if it is outside.
+   Reading: treated reservoir sight tube, L. Accepted from 94 to 106. The run stops if it is outside.
+   Reading: source water conductivity on the meter, mS/cm. Accepted from 0 to 0.08. The run stops if it is outside.
+   Reading: chiller display, C. Accepted from 19 to 21. The run stops if it is outside.
+   Reading: water temperature on the meter probe, C. Accepted from 18 to 22. The number is only saved.
+s3. Run the stock A and stock B peristaltic pumps into each reservoir until the controller reads 1.6 mS/cm
+   Can be off here: stock_a_g_l. Normally 200. A small error is 4. It cannot go below 0 or above 600.
+   Can be off here: stock_b_g_l. Normally 200. A small error is 4. It cannot go below 0 or above 600.
+   Can be off here: pump_a_ml_s. Normally 2. A small error is 0.06. It cannot go below 0 or above 5.
+   Can be off here: pump_b_ml_s. Normally 2. A small error is 0.06. It cannot go below 0 or above 5.
+   Can be off here: ctrl_salt_a_g. Normally 65.8333. A small error is 2. It cannot go below 0 or above 1200. It can still change later.
+   Can be off here: ctrl_salt_b_g. Normally 65.8333. A small error is 2. It cannot go below 0 or above 1200. It can still change later.
+   Can be off here: treat_salt_a_g. Normally 65.8333. A small error is 2. It cannot go below 0 or above 1200. It can still change later.
+   Can be off here: treat_salt_b_g. Normally 65.8333. A small error is 2. It cannot go below 0 or above 1200. It can still change later.
+   Reading: control reservoir conductivity on the controller, mS/cm. Accepted from 1.5 to 1.7. The run stops if it is outside.
+   Reading: control reservoir stock pump run time, s. Accepted from 130 to 200. The number is only saved.
+   Reading: treated reservoir conductivity on the controller, mS/cm. Accepted from 1.5 to 1.7. The run stops if it is outside.
+   Reading: treated reservoir stock pump run time, s. Accepted from 130 to 200. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Dose acid into each reservoir until the controller reads pH 5.8
+   Can be off here: raw_ph. Normally 6.6. A small error is 0.1. It cannot go below 0 or above 14.
+   Can be off here: acid_mol_l. Normally 1. A small error is 0.03. It cannot go below 0 or above 15.
+   Can be off here: ctrl_ph. Normally 5.8. A small error is 0.1. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: treat_ph. Normally 5.8. A small error is 0.1. It cannot go below 0 or above 14. It can still change later.
+   Reading: control reservoir pH on the controller. Accepted from 5.6 to 6. The run stops if it is outside.
+   Reading: control reservoir acid pump total, ml. Accepted from 20 to 70. The number is only saved.
+   Reading: treated reservoir pH on the controller. Accepted from 5.6 to 6. The run stops if it is outside.
+   Reading: treated reservoir acid pump total, ml. Accepted from 20 to 70. The number is only saved.
+s5. Measure out the iron chelate stock and add it to the treated reservoir only
+   Can be off here: supp_cylinder_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: supp_stock_mg_ml. Normally 10. A small error is 0.2. It cannot go below 0 or above 100.
+   Can be off here: supp_active_frac. Normally 0.98. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: treat_supp_mg. Normally 500. A small error is 10. It cannot go below 0 or above 10000. It can still change later.
+   Can be off here: ctrl_supp_mg. Normally 0. A small error is 2. It cannot go below 0 or above 10000. It can still change later.
+   Reading: chelate stock level in the measuring cylinder, ml. Accepted from 49 to 51. The run stops if it is outside.
+s6. Transplant 12 seedlings to each channel, set the flow, lamps, lamp timer, aeration and room temperature
+   Can be off here: ctrl_seedling_g. Normally 2. A small error is 0.05. It cannot go below 0 or above 10.
+   Can be off here: treat_seedling_g. Normally 2. A small error is 0.05. It cannot go below 0 or above 10.
+   Can be off here: ctrl_flow_l_min. Normally 2. A small error is 0.1. It cannot go below 0 or above 6. It can still change later.
+   Can be off here: treat_flow_l_min. Normally 2. A small error is 0.1. It cannot go below 0 or above 6. It can still change later.
+   Can be off here: quantum_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: ctrl_ppfd. Normally 200. A small error is 6. It cannot go below 0 or above 600. It can still change later.
+   Can be off here: treat_ppfd. Normally 200. A small error is 6. It cannot go below 0 or above 600. It can still change later.
+   Can be off here: air_sensor_off_c. Normally 0. A small error is 0.4. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: air_c. Normally 22. A small error is 0.7. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: oxygen_mg_l. Normally 8. A small error is 0.3. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: photoperiod_h. Normally 16. A small error is 0.1. It cannot go below 0 or above 24. It can still change later.
+   Reading: control seedling mean mass, g. Accepted from 1.8 to 2.2. The number is only saved.
+   Reading: treated seedling mean mass, g. Accepted from 1.8 to 2.2. The number is only saved.
+   Reading: control channel rotameter, L/min. Accepted from 1.6 to 2.4. The run stops if it is outside.
+   Reading: treated channel rotameter, L/min. Accepted from 1.6 to 2.4. The run stops if it is outside.
+   Reading: control canopy light on the quantum sensor, umol/m2/s. Accepted from 180 to 220. The run stops if it is outside.
+   Reading: treated canopy light on the quantum sensor, umol/m2/s. Accepted from 180 to 220. The run stops if it is outside.
+   Reading: room controller display, C. Accepted from 20.5 to 23.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Grow for 21 days with the loggers running, then cut and blot the shoots
+   Can be off here: harvest_slip_days. Normally 0. A small error is 0.1. It cannot go below -21 or above 30.
+   Can be off here: ctrl_wet_g. Normally 1. A small error is 0.4. It cannot go below 0 or above 40. It can still change later.
+   Can be off here: treat_wet_g. Normally 1. A small error is 0.4. It cannot go below 0 or above 40. It can still change later.
+   Reading: control reservoir logged conductivity, mS/cm. Accepted from 1.35 to 1.85. The run stops if it is outside.
+   Reading: control reservoir logged pH. Accepted from 5.4 to 6.3. The run stops if it is outside.
+   Reading: control reservoir sight tube during growth, L. Accepted from 85 to 110. The number is only saved.
+   Reading: control channel rotameter during growth, L/min. Accepted from 1.5 to 2.5. The number is only saved.
+   Reading: treated reservoir logged conductivity, mS/cm. Accepted from 1.35 to 1.85. The run stops if it is outside.
+   Reading: treated reservoir logged pH. Accepted from 5.4 to 6.3. The run stops if it is outside.
+   Reading: treated reservoir sight tube during growth, L. Accepted from 85 to 110. The number is only saved.
+   Reading: treated channel rotameter during growth, L/min. Accepted from 1.5 to 2.5. The number is only saved.
+   Reading: logged water temperature, C. Accepted from 17.5 to 22.5. The run stops if it is outside.
+   Reading: logged room temperature, C. Accepted from 20 to 24. The run stops if it is outside.
+   Reading: dissolved oxygen on the handheld meter, mg/L. Accepted from 6 to 10. The number is only saved.
+   Reading: lamp hours per day from the light logger. Accepted from 15.5 to 16.5. The number is only saved.
+   Reading: days from transplant to harvest in the log. Accepted from 20.5 to 21.5. The number is only saved.
+s8. Tare the tub, weigh the 12 shoots of each group and read the difference in mean fresh mass
+   Can be off here: balance_gain. Normally 1. A small error is 0.0005. It cannot go below 0 or above 2.
+   Can be off here: balance_zero_g. Normally 0. A small error is 0.3. It cannot go below -500 or above 500.
+   Can be off here: tub_g. Normally 300. A small error is 1. It cannot go below 0 or above 2000.
+   Can be off here: ctrl_wilt_frac. Normally 0.01. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: treat_wilt_frac. Normally 0.01. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: 1000 g check weight in the tared tub, g. Accepted from 997 to 1003. The run stops if it is outside.
+   Reading: empty tub mass before taring, g. Accepted from 280 to 320. The number is only saved.

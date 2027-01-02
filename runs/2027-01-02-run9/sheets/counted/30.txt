@@ -1,0 +1,87 @@
+RIG: Western blot transfer and imaging run
+Control and treated lysates are matched by BCA assay, separated by SDS-PAGE, wet-transferred to PVDF, probed for a target protein and a loading control, and imaged by chemiluminescence on a cooled CCD. The result is the fold change of the target band in the treated lane over the control lane, each normalised to its loading control band.
+
+STEPS, IN ORDER
+s1. Measure both lysates by BCA on the plate reader, mix each to equal protein in sample buffer and heat at 95 C
+   Can be off here: lysate_ctrl_mg_ml. Normally 2.4. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: lysate_treat_mg_ml. Normally 2.1. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: bca_std_ratio. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: bca_interf_treat_abs. Normally 0. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: heat_block_off_c. Normally 0. A small error is 1. It cannot go below -75 or above 15.
+   Can be off here: mix_ctrl_ug_ul. Normally 1.333. A small error is 0.05. It cannot go below 0 or above 15.
+   Can be off here: mix_treat_ug_ul. Normally 1.333. A small error is 0.05. It cannot go below 0 or above 15.
+   Reading: BCA standard curve slope, A562 per mg/ml. Accepted from 0.28 to 0.42. The run stops if it is outside.
+   Reading: BCA control lysate, mg/ml. Accepted from 1.78 to 8. The run stops if it is outside.
+   Reading: BCA treated lysate, mg/ml. Accepted from 1.78 to 8. The run stops if it is outside.
+   Reading: heat block display, C. Accepted from 93 to 97. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Load equal volumes of both samples on the gel and run at 120 V for 90 minutes
+   Can be off here: load_pipette_ratio. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.5.
+   Can be off here: load_ctrl_ul. Normally 15. A small error is 0.5. It cannot go below 0 or above 40.
+   Can be off here: load_treat_ul. Normally 15. A small error is 0.5. It cannot go below 0 or above 40.
+   Can be off here: running_buffer_x. Normally 1. A small error is 0.05. It cannot go below 0 or above 10.
+   Can be off here: gel_volts_off. Normally 0. A small error is 2. It cannot go below -120 or above 180.
+   Can be off here: dye_front_mm. Normally 70. A small error is 2. It cannot go below 0 or above 85.
+   Reading: gel power supply display, V. Accepted from 115 to 125. The run stops if it is outside.
+   Reading: gel power supply current, mA. Accepted from 20 to 60. The run stops if it is outside.
+   Reading: dye front by ruler, mm. Accepted from 58 to 80. The run stops if it is outside.
+s3. Assemble the gel and PVDF sandwich and transfer in the cooled wet tank at 100 V for 60 minutes
+   Can be off here: transfer_buffer_x. Normally 1. A small error is 0.05. It cannot go below 0 or above 10.
+   Can be off here: methanol_frac. Normally 0.2. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: transfer_volts_off. Normally 0. A small error is 2. It cannot go below -100 or above 100.
+   Can be off here: tank_c. Normally 8. A small error is 3. It cannot go below 0 or above 80. It can still change later.
+   Can be off here: bubble_target_ctrl_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: bubble_target_treat_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: pvdf_wetted_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: memb_ctrl_ug. Normally 17.7795. A small error is 0.7. It cannot go below 0 or above 600.
+   Can be off here: memb_treat_ug. Normally 17.7795. A small error is 0.7. It cannot go below 0 or above 600.
+   Reading: transfer power supply display, V. Accepted from 95 to 105. The run stops if it is outside.
+   Reading: transfer power supply current, mA. Accepted from 200 to 400. The run stops if it is outside.
+   Reading: prestained ladder on membrane by eye, fraction. Accepted from 0.5 to 1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Stain with Ponceau S to see the lanes, destain, and block in 5 percent milk for an hour
+   Can be off here: ponceau_strength. Normally 1. A small error is 0.1. It cannot go below 0 or above 2.
+   Can be off here: milk_pct. Normally 5. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: block_time_off_min. Normally 0. A small error is 5. It cannot go below -60 or above 600.
+   Can be off here: membrane_moist_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Reading: Ponceau control lane by eye, relative density. Accepted from 0.15 to 1.2. The run stops if it is outside.
+   Reading: Ponceau treated over control lane by eye. Accepted from 0.6 to 1.6. The run stops if it is outside.
+s5. Cut the membrane into target and loading control strips and start the primary antibodies overnight on the cold room rocker
+   Can be off here: target_ab_ug_ml. Normally 1. A small error is 0.05. It cannot go below 0 or above 100.
+   Can be off here: ref_ab_ug_ml. Normally 0.2. A small error is 0.01. It cannot go below 0 or above 100.
+   Can be off here: target_ab_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: ref_ab_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: cold_room_c. Normally 4. A small error is 1. It cannot go below -5 or above 30. It can still change later.
+   Can be off here: cold_room_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -10 or above 10. It can still change later.
+   Can be off here: tray_cover_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: cold room door display, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: strip area under liquid on rocker by eye, fraction. Accepted from 0.8 to 1. The run stops if it is outside.
+s6. Take the strips out of primary, wash, incubate with HRP secondary and wash again
+   Can be off here: secondary_ug_ml. Normally 0.1. A small error is 0.005. It cannot go below 0 or above 50.
+   Can be off here: wash_tween_pct. Normally 0.1. A small error is 0.01. It cannot go below 0 or above 5.
+   Can be off here: wash_time_off_min. Normally 0. A small error is 2. It cannot go below -30 or above 120.
+   Can be off here: azide_mm. Normally 0. A small error is 0.01. It cannot go below 0 or above 20.
+   Can be off here: hrp_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5. It can still change later.
+   Reading: cold room overnight logger, furthest temperature, C. Accepted from 1 to 9. The run stops if it is outside.
+   Reading: total wash time on bench timer, min. Accepted from 20 to 60. The number is only saved.
+s7. Mix the two ECL reagents, cover the strips and wait two minutes
+   Can be off here: peroxide_frac. Normally 0.5. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: ecl_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: ecl_ml. Normally 2. A small error is 0.1. It cannot go below 0 or above 10.
+   Can be off here: ecl_wait_min. Normally 2. A small error is 0.5. It cannot go below 0 or above 240. It can still change later.
+   Can be off here: ecl_cover_target_treat_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: ECL volume against tube graduations, ml. Accepted from 1.5 to 3. The run stops if it is outside.
+   Reading: time since ECL added on bench timer, min. Accepted from 0.5 to 6. The number is only saved.
+s8. Expose the strips in the CCD imager for 60 seconds, box the bands and read the normalised fold change
+   Can be off here: ccd_c. Normally -25. A small error is 0.5. It cannot go below -40 or above 40.
+   Can be off here: ccd_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: focus_off_mm. Normally 0. A small error is 0.3. It cannot go below -30 or above 30.
+   Can be off here: flat_field_target_treat_ratio. Normally 1. A small error is 0.03. It cannot go below 0 or above 2.
+   Can be off here: stray_light_cps. Normally 0. A small error is 1. It cannot go below 0 or above 5000.
+   Can be off here: roi_target_treat_shift_mm. Normally 0. A small error is 0.3. It cannot go below -30 or above 30.
+   Can be off here: shutter_time_ratio. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Reading: imager CCD temperature display, C. Accepted from -28 to -22. The run stops if it is outside.
+   Reading: empty membrane background, counts. Accepted from 0 to 6000. The run stops if it is outside.
+   Reading: loading control band in control lane, peak counts. Accepted from 5000 to 60000. The run stops if it is outside.
+   Reading: loading control band in treated lane, peak counts. Accepted from 5000 to 60000. The run stops if it is outside.
+   Reading: loading control treated over control. Accepted from 0.5 to 2. The number is only saved.
