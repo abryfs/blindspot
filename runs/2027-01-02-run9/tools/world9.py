@@ -73,6 +73,9 @@ def verdict(source):
         return "SET ASIDE: " + ("every step came out watched" if not a["blind"] else "every step came out blind")
     signal.alarm(900)
     try:
+        if not lab9.can_rise(rig):
+            return ("No error in any number of w ever makes the result read higher than a run with nothing wrong. result() must return the number "
+                    "the instrument reports, which an error can push up as well as down. It must not be a score of how close the run came to an expected value.")
         if max(lab9.silent_loss(rig)["all"].values()) < 0.01:
             return "SET ASIDE: no thing holds a silent loss"
     except TimeoutError:

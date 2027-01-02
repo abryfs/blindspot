@@ -575,6 +575,29 @@
     -0.031,
     0.014
    ]
+  },
+  "plain against rule with runs3's runs": {
+   "says": "no clear difference",
+   "lift": [
+    0.495,
+    0.434
+   ],
+   "covered": [
+    0.817,
+    0.792
+   ],
+   "marked_share": [
+    0.322,
+    0.358
+   ],
+   "rigs_higher_lift": 4,
+   "rigs_lower_lift": 2,
+   "by_luck_better": 0.2188,
+   "covers_less": false,
+   "lift_gain_likely_range": [
+    -0.037,
+    0.152
+   ]
   }
  },
  "per_rig": [
@@ -8427,10 +8450,16 @@
    }
   }
  ],
- "rule": {
-  "process": "runs3",
-  "against_plain_asking": "no clear difference",
-  "against_the_rule_with_the_same_runs": "clear improvement",
-  "verdict": "not read: not exactly 30 rigs"
+ "claims": {
+  "1. asking plainly against the rule with three practice runs a step": "not read: not exactly 30 rigs",
+  "2. practice runs on top against asking plainly": "not read: not exactly 30 rigs",
+  "asking plainly against marking at random (lift 0)": {
+   "lift": 0.495,
+   "by_luck": 0.0156,
+   "likely_range": [
+    0.361,
+    0.617
+   ]
+  }
  }
 }

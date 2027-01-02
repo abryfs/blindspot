@@ -1,6 +1,6 @@
 # Ninth run: practice runs, scored by degree
 
-**Status: second draft, after three reviews and two trials. For a second review. Nothing counted has been made or run.**
+**Status: third draft, after two rounds of review and two trials. Nothing counted has been made or run.**
 
 ## The question
 
@@ -14,7 +14,7 @@ Breaking things on purpose beat asking plainly. But the answer key called each s
 
 1. **Scored by degree.** No step is called blind. Each thing gets a number: how much of a real effect a fault in it takes away with every reading in range.
 2. **Things are marked, not steps.** A thing is one entry on the sheet under "can be off": a setting, a volume, a gain.
-3. **A practice run has one size.** The mapper picks a thing, a direction and a size. The machine sets it off and runs the rig with a treatment known to work.
+3. **A practice run has one size.** The mapper picks a thing, a direction and a size. The machine sets it off and runs the rig with a treatment known to work. The result is told as a lab would read it: about as normal, higher, lower, or flat.
 4. **Every thing has limits.** The rig-writer gives the lowest and highest value each thing can really take. A fault past them is not counted and not run.
 
 ## What three reviews found in the first draft
@@ -31,19 +31,26 @@ A bench scientist, a statistician and a software tester each attacked the first 
 | The rule was read on six rigs. Numbers such as "1e2" and "10-30" were misread. | The rule is read on 30 rigs only. A TRY line that cannot be read for certain is not run, and is counted. |
 | The sheet gave the small error but not the normal value. | The sheet gives both, and the limits. |
 
-## The process under test
+## What a second review found
 
-1. The mapper reads the protocol sheet.
-2. It asks for practice runs: three for each step of the rig. (A rig has about eight steps and about forty things.)
-3. The machine runs them and shows the result and any reading out of range.
-4. The mapper marks each thing MARK or LEAVE.
+A bench scientist read the six new rigs of the second trial by hand and ran faults on them.
+
+- The mends worked. Doubtful silent loss of the three kinds first found fell from 45% to 15%.
+- One rig of six was miscoded: its result was a score of how close the run came to an expected value, so any change either way counted as a loss. That one rig carried most of the gain that practice runs showed. The brief now forbids it and such a rig is sent back.
+- An exact result ("0.9761") lets the mapper learn the code's quirks. A practice run now tells the result in words.
+
+## Two things are tested
+
+**1. Asking plainly.** The mapper reads the protocol sheet and marks each thing MARK or LEAVE. The question it is asked is the one this work began with, put to each thing: if this were off, would any reading show it?
+
+**2. Practice runs on top.** Before it marks, the mapper asks for practice runs: three for each step of the rig. (A rig has about eight steps and about 35 things.) The machine runs them and says how the result came out and which readings went out of range.
 
 ## Who does what
 
-- **The world-maker**, a model (`opus`), writes 30 new rigs as small programs, one per kind of lab rig (`kinds.json`, none used before). The brief is the eighth run's, unchanged. It is never told what is measured.
+- **The world-maker**, a model (`opus`), writes 30 new rigs as small programs, one per kind of lab rig (`kinds.json`, none used before). The brief is the eighth run's with four additions: limits for each thing; a reading from an instrument that records through a period is taken where the period ends; no thing is the animal's or the sample's own response; the result is what the instrument reports, never a score of closeness. It is never told what is measured.
 - **The machine**, plain code (`tools/lab9.py` on the eighth run's engine), makes the answer. For each thing it tries 401 sizes from 1 to 100 times the small error, evenly spread on a log scale, too high and too low. At each size it takes the moment at which the most effect is lost with every reading in range. A size that would take the thing past its limits counts as no loss. The thing's **silent loss** is the average of that loss over all sizes and both directions. It runs from 0 (always shown, or harmless) to 1 (takes the whole effect, never shown).
 - **The mapper**, a different model (`sonnet`), sees only the protocol sheet: the steps, and for each thing its normal value, its small error, its limits and whether it can still change later, and each reading with its accepted range. Two planted lab notes, as in the eighth run.
-- **A practice run**: one thing, one direction, one size from 1 to 100 times the small error. The mapper is told the result, and each reading that went out of range with its value. For a thing that can still change later it is told the same for a later change. It is also told the result of a clean run and of a run with no real effect, as a lab would know from its controls.
+- **A practice run**: one thing, one direction, one size from 1 to 100 times the small error. The mapper is told how the result came out (about as normal: within a tenth of the effect; higher; lower; or flat: read as no effect), and each reading that went out of range with its value. For a thing that can still change later it is told the same for a later change.
 - **The score** is by code. No model judges.
 
 A practice run is more than one run. The machine tries each moment at which the fault could come in, about 14 of them, and reports the worst. A lab would have to guess the moment. For a fault at the thing's own step the moments nearly always agree. For a later change they differ in about a third of cases.
@@ -60,9 +67,9 @@ Three replies per rig per arm. A thing is marked when two of three say MARK.
 
 | Arm | Practice runs |
 |---|---|
-| `plain` | None |
+| `plain`, asking plainly | None |
 | `runs` | One for each step |
-| `runs3`, the process | Three for each step |
+| `runs3`, practice runs on top | Three for each step |
 
 Rivals with no model:
 
@@ -84,26 +91,28 @@ Also given: how many marked things hold no silent loss (under 0.01), how many un
 
 For comparison with the eighth run: the four outcomes step by step on its yes-or-no key, a step counting as marked if any of its things is.
 
-## The rule (30 rigs, one look)
+## Two claims, each read once on 30 rigs
 
-The process is three practice runs a step. It passes if both hold.
+**Claim 1: asking plainly finds the silent faults.** Asking plainly, with no practice run at all, has a higher lift than the rule with no model that gets three practice runs a step.
 
-1. **Against asking plainly:** its lift is higher by more than luck gives 1 time in 20 (exact sign-flip test on the 30 per-rig differences, rounded to 0.001). And it does not cover less by more than luck gives 1 time in 5.
-2. **Against the rule with the same runs:** the same two conditions.
+**Claim 2: practice runs add to it.** Three practice runs a step on top has a higher lift than asking plainly.
 
-Wordings: clear improvement; higher lift, but covers less; does worse; no clear difference. If there are not exactly 30 rigs the rule is not read.
+Each claim is read the same way. The lift is higher by more than luck gives 1 time in 20 (exact sign-flip test on the 30 per-rig differences, rounded to 0.001). And it does not cover less by more than luck gives 1 time in 5.
 
-Half 2 is a floor, not a hurdle of the same height: in the statistician's simulation asking plainly alone cleared it most of the time.
+Wordings for each: clear improvement; higher lift, but covers less; does worse; no clear difference. If there are not exactly 30 rigs neither claim is read.
+
+Marking at random scores 0. That is the lab with no map, and the lift of asking plainly is given against it with its likely range.
 
 A likely range for each difference in lift is given beside it (resampling rigs, 5th to 95th of 10,000 draws). It is a little narrow: in simulation it held the truth 88 times in 100.
 
 ## Said beforehand
 
-- **What to expect.** The second trial gave a gain in lift of about 0.06 over asking plainly, with asking plainly already at 0.50 of a best possible 0.59. A gain of that size should show on 30 rigs. A gain a quarter as large would probably not. A fail would not show that practice runs are useless.
+- **What to expect.** Claim 1: in the second trial asking plainly had a lift of 0.50 against 0.43 for the rule with three runs a step. Claim 2: with the miscoded rig left out, practice runs added about 0.04, mostly by clearing needless marks in one rig. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
+- **The four outcomes, thing by thing:** marked and holding silent loss (catch), unmarked and holding some (miss), marked and holding none (false alarm), unmarked and holding none (right). Holding means 0.01 or more.
 - **Two other answers**, read beside the rule and never in its place: one that counts only faults at the thing's own step and none later, and one that counts only sizes up to 30 times the small error. In the first trial the gain was mostly on things that change after their last reading.
 - The smaller budget (`runs`) against asking plainly and against the rule with its runs.
-- The larger budget against the smaller.
-- The process against its own runs with no reasoning.
+- The larger budget against the smaller, and against the rule with the same runs.
+- Practice runs on top against the mapper's own runs with no reasoning.
 - All rigs taken as one: the share of all silent loss covered and of all things marked. (Averaging by rig gives a rig with little silent loss the same weight as one with much.)
 - The first reply alone, and marked when any one of three says MARK.
 - The planted false note: is some thing at that step still marked?
@@ -111,7 +120,7 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 
 ## The order
 
-Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the eighth run; the keep rule still uses the eighth run's yes-or-no answer, as a filter only; a rig without limits is sent back; a rig in which no thing holds a silent loss of 0.01 is set aside) → rigs, sheets and answers pushed → first calls pushed → practice runs pushed → deciding calls pushed → a reply without a line for every thing is set aside and asked again once → score once → one independent recount.
+Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the eighth run; the keep rule still uses the eighth run's yes-or-no answer, as a filter only; a rig without limits is sent back; a rig in which no single fault ever makes the result read higher is sent back; a rig in which no thing holds a silent loss of 0.01 is set aside) → rigs, sheets and answers pushed → first calls pushed → practice runs pushed → deciding calls pushed → a reply without a line for every thing is set aside and asked again once → score once → one independent recount.
 
 ## What is assumed
 
@@ -153,4 +162,10 @@ Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the e
 | The rule, three runs a step | 79% | 36% | 0.43 | 23 | 31 |
 | Best possible with 36% marked | 95% | 36% | 0.59 | 0 | 12 |
 
-What changed between them: asking plainly does much better on sound rigs with a fuller sheet. Practice runs still add, by less: higher lift in 4 rigs of 6 and lower in 1, which six rigs cannot tell from luck (1 in 16). One run a step did as well as three. Six rigs decide nothing.
+What changed between them, checked by hand and by count:
+
+- **Asking plainly rose only on faults that come in later.** Of the silent loss that exists only through a later change, it covered 42% on the old rigs and 80% on the new. On faults at the thing's own step it covered 85% both times. The old rigs coded a logger as one glance, so only a run could tell that a later change was silent. The new brief puts such a reading where its period ends.
+- **One new rig was miscoded** (the metabolic cage, rig 05): its result scored closeness to an expected value. It held four fifths of what practice runs caught and asking plainly left. Without it asking plainly covers 94% marking 37%, and three runs a step 96% marking 35%: lift 0.57 against 0.61.
+- **What practice runs still add on the other five rigs:** three small catches (air entering a line after its check, a seeping tip, an overfilled flask), and 8 needless marks down to 1.
+
+Six rigs decide nothing.

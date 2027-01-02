@@ -210,11 +210,43 @@ def practice(rig, tries):
                 lines.append(f"  Set {num(abs(amount))} too {'high' if sign > 0 else 'low'} {label}: it cannot go that far. Nothing was run.")
                 continue
             out = "; ".join(f"{x['name']} read {num(x['value'])}, accepted {num(x['low'])} to {num(x['high'])}" for x in pick[1])
-            lines.append(f"  Set {num(abs(amount))} too {'high' if sign > 0 else 'low'} {label}: the result was {num(pick[2])}. "
+            lines.append(f"  Set {num(abs(amount))} too {'high' if sign > 0 else 'low'} {label}: the result was {read_as(ns, pick, clean, zero)}. "
                          + (f"Out of range: {out}." if out else "Every reading was in range."))
         shown.append((v, best))
-    text = "\n".join(lines)
-    return (text + f"\nFor comparison: a run with nothing off gives {num(clean)}. A run with no real effect gives {num(zero)}.\n" if lines else "No practice run was asked for.\n"), shown
+    return ("\n".join(lines) + "\n" if lines else "No practice run was asked for.\n"), shown
+
+
+def read_as(ns, run, clean, zero):
+    """A practice run's result as a lab would read it, not as an exact number."""
+    lost, res = (clean - run[2]) / (clean - zero), run[2]
+    if res < ns["FLAT"]:
+        return "flat: read as no effect"
+    if lost > SHOWN:
+        return "lower than normal, still read as an effect"
+    return "higher than normal" if lost < -SHOWN else "about as normal"
+
+
+RISE_SIZES = (1, 3, 10, 30, 100)
+
+
+def can_rise(rig):
+    """True if some single fault makes the result read higher than a clean run. In a rig where none can, the result
+    is a score of closeness to what was expected, not what an instrument reports."""
+    ns = cr.fresh(rig)
+    clean, zero = ends(rig)
+    for v in ns["start"]()[0]:
+        own, later = moments(ns, v)
+        for sign in (1, -1):
+            for m in RISE_SIZES:
+                for moment in own + later:
+                    try:
+                        if cr.run(rig, (v, moment, sign * m * ns["TYPICAL"][v]), limits=limits(ns, v))[0] > clean + 1e-9 * abs(clean - zero):
+                            return True
+                    except TimeoutError:
+                        raise
+                    except Exception:
+                        continue
+    return False
 
 
 def rule_marks(rig, k, limit, rule):

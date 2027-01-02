@@ -140,10 +140,13 @@ if __name__ == "__main__":
             res["compare"][f"{a} against plain, answer '{name}'"] = compare(rows, a, "plain", "markers_" + name)
     if len(runs_arms) == 2:
         res["compare"][f"{runs_arms[1]} against {runs_arms[0]}"] = compare(rows, runs_arms[1], runs_arms[0])
-    process = json.loads((RUN / "rule.json").read_text())["process"]
-    halves = [res["compare"][f"{process} against plain"]["says"], res["compare"][f"{process} against rule with {process}'s runs"]["says"]]
-    res["rule"] = {"process": process, "against_plain_asking": halves[0], "against_the_rule_with_the_same_runs": halves[1],
-                   "verdict": ("pass" if halves == ["clear improvement"] * 2 else "fail") if len(rows) == 30 else "not read: not exactly 30 rigs"}
+    top = RULE["process"]
+    res["compare"][f"plain against rule with {top}'s runs"] = compare(rows, "plain", f"rule with {top}'s runs")
+    chance = [r["markers"]["plain"]["lift"] for r in rows]
+    read = len(rows) == 30
+    res["claims"] = {"1. asking plainly against the rule with three practice runs a step": res["compare"][f"plain against rule with {top}'s runs"]["says"] if read else "not read: not exactly 30 rigs",
+                     "2. practice runs on top against asking plainly": res["compare"][f"{top} against plain"]["says"] if read else "not read: not exactly 30 rigs",
+                     "asking plainly against marking at random (lift 0)": {"lift": round(statistics.mean(chance), 3), "by_luck": round(by_luck(chance), 4), "likely_range": likely_range(chance)}}
     (RUN / f"results-{group}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(f"{group}: {res['rigs']} rigs, {res['things']} things, {res['things_holding_silent_loss']} hold silent loss, {res['steps']} steps")
     for n in names:
@@ -151,5 +154,5 @@ if __name__ == "__main__":
         print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} as one {p['all_rigs_as_one']['covered']:4.0%}/{p['all_rigs_as_one']['marked_share']:4.0%} | things marked {p['things_marked']:4} needless {p['needless']:3} holding left {p['holding_left']:3} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
     for name, c in res["compare"].items():
         print(name, {k: v for k, v in c.items()})
-    print("rule", res["rule"])
+    print("claims", res["claims"])
     print("lines missing", res["lines_missing"], "try lines unread", res["try_lines_unread"])

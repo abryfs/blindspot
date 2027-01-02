@@ -52,14 +52,15 @@ assert k["later"] == ["drift"] and k["owner"]["loose"] == "s3"
 # A practice run: one size, and what came out.
 text, shown = lab9.practice(rig, [("loose", 1, 5), ("loose", 1, 50), ("drift", 1, 40), ("tight", -1, 3), ("nope", 1, 3), ("idle", 1, 500), ("drift", 1, 41)])
 assert [round(x, 3) for _, x in shown] == [0.05, 0.0, 0.4, 0.0, 0.0, 0.0, 0.0], shown
-assert "Set 5 too high at its own step: the result was 95. Every reading was in range." in text
-assert "Set 50 too high at its own step: the result was 50. Out of range: loose read 50, accepted -30 to 30." in text
-assert "Set 40 too high later, after the readings at its step: the result was 60. Every reading was in range." in text
-assert "Set 3 too low at its own step: the result was 100. Out of range: tight read -3, accepted -0.5 to 0.5." in text   # a run in which the fault took hold
+assert "Set 5 too high at its own step: the result was about as normal. Every reading was in range." in text
+assert "Set 50 too high at its own step: the result was lower than normal, still read as an effect. Out of range: loose read 50, accepted -30 to 30." in text
+assert "Set 40 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range." in text
+assert "Set 3 too low at its own step: the result was about as normal. Out of range: tight read -3, accepted -0.5 to 0.5." in text   # a run in which the fault took hold
 assert "Set 41 too high at its own step: it cannot go that far. Nothing was run." in text
 assert "Normally 0. A small error is 1. It cannot go below -1000 or above 40. It can still change later." in lab9.sheet(rig)
 assert "There is no such thing on the sheet" in text and "The size must be from 1 to 100" in text
-assert "a run with nothing off gives 100. A run with no real effect gives 0." in text
+assert "flat: read as no effect" in lab9.practice(rig, [("unread", 1, 60)])[0] and "For comparison" not in text
+assert not lab9.can_rise(rig) and lab9.can_rise(cr.load(RIG.replace("* keep(w[\"drift\"])", "* keep(w[\"drift\"]) * (1.0 + w[\"last\"] / 1000.0)")))
 
 # Reading the mapper's lines.
 assert lab9.asked("1. TRY | loose | up | 30\n**TRY | `seen\\_x` | Down | 5.5 times**\nTRY | x | sideways | 3\nTRY | name | up | 3\n| TRY | b | higher | 40x |\nTRY | a | up | 2", 3) == [("loose", 1, 30.0), ("seen_x", -1, 5.5), ("b", 1, 40.0)]
