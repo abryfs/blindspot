@@ -93,7 +93,8 @@ elif mode == "check":
                     f.rename(short)
                     pf = work / (f"{tag}.decide.prompt.txt" if "tries" in arm else f"{group}-{path.stem}-{arm}.first.prompt.txt")
                     jobs.append({"id": tag + ".again", "model": MODEL, "prompt_file": str(pf), "out_file": str(f)})
-    (work / f"{group}.again.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs))
+    if jobs or not (work / f"{group}.again.jsonl").exists():
+        (work / f"{group}.again.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(len(jobs), "replies set aside and to ask again:", [j["id"] for j in jobs])
 else:
     dest = RUN / "replies" / group

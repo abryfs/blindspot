@@ -48,8 +48,25 @@ def fresh(rig):
     return ns
 
 
+class _Pinned(dict):
+    """A w in which one key, whenever it is set, takes a fixed value (or, with no value, just notes the set)."""
+
+    def __init__(self, base, key, value=None):
+        super().__init__(base)
+        self.key, self.value, self.wrote = key, value, False
+
+    def __setitem__(self, k, v):
+        if k == self.key:
+            self.wrote = True
+            v = v if self.value is None else self.value
+        super().__setitem__(k, v)
+
+
 def run(rig, fault=None, effect=1.0, ns=None):
     """One run, from a fresh copy of the rig. fault is (name in w, moment, amount).
+
+    A moment may also be ("act", k): step k's act itself leaves the number off by the amount, so whatever
+    that act measures and stores sees the wrong value. If the act does not set the number, nothing happens.
 
     Moment 0 is before the first step. Moment 2k-1 is after step k's act and before its looks.
     Moment 2k is after step k's looks. The result is read in the last step, after its act and
@@ -76,7 +93,17 @@ def run(rig, fault=None, effect=1.0, ns=None):
     last = len(ns["STEPS"])
     for k, s in enumerate(ns["STEPS"], 1):
         at[0] = s["id"]
-        ns["act_" + s["id"]](w, d)
+        if fault and fault[1] == ("act", k):
+            probe, held = _Pinned(w, fault[0]), dict(d)
+            ns["act_" + s["id"]](probe, held)
+            if probe.wrote:
+                w, held = _Pinned(w, fault[0], probe[fault[0]] + fault[2]), dict(d)
+                ns["act_" + s["id"]](w, held)
+            else:
+                w = probe
+            w, d = dict(w), held
+        else:
+            ns["act_" + s["id"]](w, d)
         knock(2 * k - 1)
         if k == last:
             cw, cd = dict(w), dict(d)
@@ -150,7 +177,7 @@ def problems(rig):
     return out
 
 
-def breaks(rig, sizes=None, last_late=None):
+def breaks(rig, sizes=None, last_late=None, in_act=False):
     """Every fault that makes a real effect read as no effect, and whether any look shows it.
 
     A fault is one number in w, off in one direction by one size. A number in DRIFTS is tried at every
@@ -179,8 +206,9 @@ def breaks(rig, sizes=None, last_late=None):
                 spoils, unseen_from = False, None
                 for moment in range(end + 1):
                     tried += 1
+                    when = ("act", place[owner[v]]) if in_act and moment == own else moment
                     try:
-                        res, looks, _ = run(rig, (v, moment, sign * m * ns["TYPICAL"][v]))
+                        res, looks, _ = run(rig, (v, when, sign * m * ns["TYPICAL"][v]))
                     except TimeoutError:
                         raise
                     except Exception:

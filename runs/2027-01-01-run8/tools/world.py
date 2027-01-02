@@ -81,7 +81,7 @@ else:
     declined, calls = {}, work.parent / "calls.jsonl"
     for line in calls.read_text().splitlines() if calls.exists() else []:
         x = json.loads(line)
-        if "'stop_reason': 'refusal'" in x.get("error", ""):
+        if "refusal" in x.get("error", ""):
             declined[x["id"]] = declined.get(x["id"], 0) + 1
     for n, kind in enumerate(names, 1):
         tag = f"{GROUP}-{n:02d}"

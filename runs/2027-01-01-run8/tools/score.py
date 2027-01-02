@@ -27,7 +27,7 @@ def one_try_a_step(ns, ids, hidden):
     try finds a size that spoils unseen. Returns, for each step, the exact chance that it is marked."""
     out = {}
     for s in ids:
-        things = [v for v in ns["OWNS"][s] if v in ns["DRIFTS"]] or list(ns["OWNS"][s])
+        things = [v for v in ns["OWNS"][s] if v in lab.later_things(ns)] or list(ns["OWNS"][s])
         out[s] = Fraction(sum(v in hidden for v in things), len(things)) if things else Fraction(0)
     return out
 

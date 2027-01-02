@@ -60,9 +60,29 @@ assert lab.unread_tries("TRY bath_c\nTRY | 9\nI would try | x\nTRY | ok") == ["T
 # A window narrower than the grid's step is still found (trial rig 07, s7, near 29.65 times).
 rig07 = cr.load((RUN / "rigs" / "trial" / "07.py").read_text())
 assert "s7" in lab.answer(rig07)["blind"] and "still in range" in lab.try_it(rig07, ["tip_off_mm"])
-# Nothing changes between the last act and the reading of the result.
-for name in ("story.py", "later.py"):
-    rig = cr.load((KNOWN / name).read_text())
-    n = len(cr.fresh(rig)["STEPS"])
-    assert all(r["unseen_from"] is None or r["unseen_from"] <= 2 * n - 1 for r in lab.answer(rig)["rows"])
+# A thing left off by its own step's act is seen by what that act measures and stores (trial rig 01: the
+# last act sets the clipped beam and reads the control wells; the controls show a clipped beam).
+rig01 = cr.load((RUN / "rigs" / "trial" / "01.py").read_text())
+n = len(cr.fresh(rig01)["STEPS"])
+res, looks, _ = cr.run(rig01, ("beam_clipped", ("act", n), 0.9))
+assert res < cr.fresh(rig01)["FLAT"] and not all(x["ok"] for x in looks)
+res, looks, _ = cr.run(rig01, ("beam_clipped", 2 * n - 1, 0.9))          # the old way: after the act, unseen
+assert res < cr.fresh(rig01)["FLAT"] and all(x["ok"] for x in looks)
+assert f"s{n}" not in lab.answer(rig01)["blind"]
+# An act that does not set the number is left alone by that moment.
+assert cr.run(rig01, ("lamp_counts", ("act", n), 9e9))[0] == cr.run(rig01)[0]
+# The too-long alarm is not swallowed.
+import signal  # noqa: E402
+def late(*_):
+    raise TimeoutError
+signal.signal(signal.SIGALRM, late)
+signal.alarm(1)
+try:
+    rig04 = cr.load((RUN / "rigs" / "trial" / "04.py").read_text())
+    lab.answer(rig04)
+    raise SystemExit("the alarm was swallowed")
+except TimeoutError:
+    pass
+finally:
+    signal.alarm(0)
 print("selftest passed")

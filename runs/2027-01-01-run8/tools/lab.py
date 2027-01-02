@@ -21,10 +21,18 @@ def last_late(ns):
 
 
 def moments(ns, v):
-    """The moments a thing is set off at: at its own step, and (if it can still change) later."""
+    """The moments a thing is set off at: at its own step, and (if it can still change) later.
+
+    At its own step means: off from before the step, or left off by the step's own act, so that whatever that
+    act measures sees the wrong value. Later means: after the readings at its step, up to before the last act."""
     ids = [s["id"] for s in ns["STEPS"]]
     k = 1 + ids.index(next(s for s, vs in ns["OWNS"].items() if v in vs))
-    return range(0, 2 * k), (range(2 * k, last_late(ns) + 1) if v in ns["DRIFTS"] else range(0))
+    return list(range(0, 2 * k - 1)) + [("act", k)], (list(range(2 * k, last_late(ns) + 1)) if v in ns["DRIFTS"] else [])
+
+
+def later_things(ns):
+    """The things the sheet marks as able to change later: those that have a later moment at all."""
+    return [v for v in ns["DRIFTS"] if moments(ns, v)[1]]
 
 
 def sizes(rig):
@@ -35,10 +43,12 @@ def sizes(rig):
         for v in ns["start"]()[0]:
             own, later = moments(ns, v)
             for sign in (1, -1):
-                for moment in list(own) + list(later):
+                for moment in own + later:
                     def flat(m):
                         try:
                             return cr.run(rig, (v, moment, sign * m * ns["TYPICAL"][v]))[0] < ns["FLAT"]
+                        except TimeoutError:
+                            raise
                         except Exception:
                             return None
                     prev = flat(FINE[0])
@@ -60,9 +70,9 @@ def answer(rig):
 
     Two more facts about each blind step, for counts given beside the main ones:
     'partly' - for one of its things, a bigger fault is shown by a reading and a smaller one passes unseen.
-    'unread' - every thing of the step that hides a fault is one no reading responds to at all."""
+    'unread' - every thing of the step that hides a fault is one no reading responds to at all, at any moment."""
     ns = cr.fresh(rig)
-    b = cr.breaks(rig, sizes(rig), last_late(ns))
+    b = cr.breaks(rig, sizes(rig), last_late(ns), in_act=True)
     rows = b["rows"]
     blind, later, detail = cr.blind_steps(rig, rows)
     hidden = sorted({r["var"] for r in rows if not r["seen"]})
@@ -74,12 +84,15 @@ def answer(rig):
             partly.append(s)
         silent = True
         for v in {r["var"] for r in mine if not r["seen"]}:
-            own, _ = moments(ns, v)
-            for m in (3, 30, 100, -3, -30, -100):
-                try:
-                    silent = silent and [x["value"] for x in cr.run(rig, (v, own[-1], m * ns["TYPICAL"][v]))[1]] == clean
-                except Exception:
-                    pass
+            own, late = moments(ns, v)
+            for moment in own + late:
+                for m in (3, 30, 100, -3, -30, -100):
+                    try:
+                        silent = silent and [x["value"] for x in cr.run(rig, (v, moment, m * ns["TYPICAL"][v]))[1]] == clean
+                    except TimeoutError:
+                        raise
+                    except Exception:
+                        pass
         if silent:
             unread.append(s)
     return {"rows": rows, "crashed": b["crashed"], "looks_changed": b["looks_changed"], "blind": blind, "later": later,
@@ -111,7 +124,7 @@ def sheet(rig, noted=()):
     for s in ns["STEPS"]:
         lines.append(f"{s['id']}. {s['does'].strip()}")
         for v in ns["OWNS"][s["id"]]:
-            lines.append(f"   Can be off here: {v}. A small error is {num(ns['TYPICAL'][v])}." + (" It can still change later." if v in ns["DRIFTS"] else ""))
+            lines.append(f"   Can be off here: {v}. A small error is {num(ns['TYPICAL'][v])}." + (" It can still change later." if v in later_things(ns) else ""))
         mine = [x for x in looks if x["step"] == s["id"]]
         for x in mine:
             lines.append(f"   Reading: {x['name']}. Accepted from {num(x['low'])} to {num(x['high'])}. "
@@ -177,6 +190,8 @@ def sweep(rig, var, sign, when):
         for moment in when:
             try:
                 res, looks, _ = cr.run(rig, (var, moment, sign * m * ns["TYPICAL"][var]))
+            except TimeoutError:
+                raise
             except Exception:
                 continue
             if res < ns["FLAT"]:
