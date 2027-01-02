@@ -1,0 +1,41 @@
+TRY led_power_mw
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. Every time, a reading is out of range (LED power from the built-in photodiode, mW; positive control slide histogram peak, counts; LED power from the photodiode at end of scan, mW).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts; LED power from the photodiode at end of scan, mW).
+TRY filter_shift_nm
+  Set off at its own step:
+    too high: the result comes out as no effect from 10.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts).
+    too low: the result comes out as no effect from 10.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts).
+TRY on_tissue_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 23.1 to 100 times its small error. Every time, a reading is out of range (outlined area per slide in the preview image, mm2).
+TRY tissue_area_mm2
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY stage_z_drift_um
+  Set off at its own step:
+    too high: the result comes out as no effect from 4.54 to 100 times its small error. Every time, a reading is out of range (DAPI sharpness score at the focus points; nuclei counted per slide).
+    too low: the result comes out as no effect from 6.54 to 100 times its small error. Every time, a reading is out of range (DAPI sharpness score at the focus points; nuclei counted per slide).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 4.54 to 100 times its small error. From 4.54 to 5.37 times, every reading is still in range. At the other sizes a reading is out of range (nuclei counted per slide).
+    too low: the result comes out as no effect from 6.54 to 100 times its small error. From 6.54 to 7.33 times, every reading is still in range. At the other sizes a reading is out of range (nuclei counted per slide).
+TRY camera_offset_cts
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY exposure_ms
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 48.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts).
+TRY bleach_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 23.3 to 100 times its small error. From 23.3 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.

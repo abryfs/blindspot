@@ -1,0 +1,43 @@
+TRY bal_zero_g
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY sensor_gain
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 50 to 100 times its small error. Every time, a reading is out of range (sensor output in air-dry calibration pot, mV; calibration slope, mV per m3/m3; control pot water content, sensor minus weighing, m3/m3).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (control pot water content, sensor minus weighing, m3/m3).
+TRY water_amd_g
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 13.7 to 100 times its small error. Every time, a reading is out of range (amended pot after draining, g away from target).
+TRY chamber_rh_offset
+  Set off at its own step:
+    too high: the result comes out as no effect from 11.8 to 100 times its small error. Every time, a reading is out of range (control pot weight lost over the dry-down, g; control pot final weight, g; chamber humidity display, percent).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY fan_ms
+  Set off at its own step:
+    too high: the result comes out as no effect from 49.9 to 100 times its small error. Every time, a reading is out of range (control pot weight lost over the dry-down, g; control pot final weight, g).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY amend_g
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 21.3 to 100 times its small error. From 21.3 to 33.1 times, every reading is still in range. At the other sizes a reading is out of range (amended pot soil and amendment, g away from target).
+TRY oven_c
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.

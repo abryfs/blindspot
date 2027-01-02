@@ -1,0 +1,50 @@
+TRY cap_sensitivity
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 49.9 to 100 times its small error. Every time, a reading is out of range (oxygen calibration gain shown by the handset; logged upstream dissolved oxygen, mg/L; oxygen change over the last 30 s, % saturation).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 10.3 to 100 times its small error. From 10.3 to 100 times, every reading is still in range.
+TRY response_s
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY hose_leak
+  Set off at its own step:
+    too high: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (air line pressure gauge, kPa).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 24.4 to 100 times its small error. From 24.4 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY stream_ms
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 7.44 to 100 times its small error. Every time, a reading is out of range (float speed at the surface, m/s).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY plume_half_m
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY down_cut_short_min
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY down_bubble
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY river_do_mgl
+  Set off at its own step:
+    too high: the result comes out as no effect from 17.8 to 100 times its small error. Every time, a reading is out of range (logged upstream dissolved oxygen, mg/L).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 30.6 to 100 times its small error. From 30.6 to 100 times, every reading is still in range.

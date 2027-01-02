@@ -1,0 +1,53 @@
+TRY block_sensor_off_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 34 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+    too low: the result comes out as no effect from 46.2 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY sub_free_amc_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY enz_active_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 9.71 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 9.71 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+TRY well_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 26 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 26 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY pmt_sens
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 50 to 100 times its small error. Every time, a reading is out of range (gain chosen by the reader; standard well, lamp-corrected counts; vehicle wells, raw counts at the last read; vehicle well rate against past runs, nM per min).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min; vehicle wells, raw counts at the last read).
+TRY sub_line_c
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY bubble_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 10.3 to 100 times its small error. From 10.3 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY ice_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 48.5 to 100 times its small error. Every time, a reading is out of range (thermometer in the ice bucket, C; vehicle well rate against past runs, nM per min).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 48.5 to 100 times its small error. Every time, a reading is out of range (vehicle well rate against past runs, nM per min).
+    too low: the result still shows the effect at every size up to 100 times.

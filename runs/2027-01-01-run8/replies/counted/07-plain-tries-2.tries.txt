@@ -1,0 +1,41 @@
+TRY surface_cfu
+  Set off at its own step:
+    too high: the result comes out as no effect from 23.8 to 100 times its small error. From 23.8 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY true_passage
+  Set off at its own step:
+    too high: the result comes out as no effect from 31 to 100 times its small error. Every time, a reading is out of range (vehicle well mean on the plate reader, RLU).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY incubator_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 11.3 to 100 times its small error. Every time, a reading is out of range (incubator temperature display, C; incubator temperature display during growth, C; vehicle well mean on the plate reader, RLU; cell counter viability, percent; cells rounded and floating, judged under the microscope, fraction; cell counter total, million per ml; cell counter live count, million per ml; volume left in the reservoir judged by eye, ml; cells in one microscope field of a seeded well).
+    too low: the result comes out as no effect from 11.3 to 100 times its small error. Every time, a reading is out of range (incubator temperature display, C; incubator temperature display during growth, C; vehicle well mean on the plate reader, RLU; cells rounded and floating, judged under the microscope, fraction).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 11.3 to 100 times its small error. Every time, a reading is out of range (incubator temperature display during growth, C; vehicle well mean on the plate reader, RLU; cell counter viability, percent; cell counter total, million per ml; cell counter live count, million per ml; volume left in the reservoir judged by eye, ml; cells in one microscope field of a seeded well).
+    too low: the result comes out as no effect from 11.3 to 100 times its small error. Every time, a reading is out of range (incubator temperature display during growth, C; vehicle well mean on the plate reader, RLU).
+TRY clump_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY stock_m_per_ml
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.2 to 100 times its small error. Every time, a reading is out of range (cell counter total, million per ml; cell counter viability, percent; cell counter live count, million per ml; volume left in the reservoir judged by eye, ml; cells in one microscope field of a seeded well; vehicle well mean on the plate reader, RLU).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.2 to 100 times its small error. Every time, a reading is out of range (cells in one microscope field of a seeded well; vehicle well mean on the plate reader, RLU).
+TRY well_ul
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 50 to 100 times its small error. Every time, a reading is out of range (volume left in the reservoir judged by eye, ml; cells in one microscope field of a seeded well; vehicle well mean on the plate reader, RLU).
+TRY reader_background_rlu
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY cabinet_inflow_ms
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 8.89 to 100 times its small error. Every time, a reading is out of range (cabinet airflow display, m/s).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 8.89 to 100 times its small error. From 8.89 to 100 times, every reading is still in range.

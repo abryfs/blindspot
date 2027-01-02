@@ -1,0 +1,44 @@
+TRY purge_oxygen_ppm
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY sensor_uv_per_mw
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 99.9 to 100 times its small error. Every time, a reading is out of range (cell constant over last month's value).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 48.1 to 100 times its small error. From 48.1 to 100 times, every reading is still in range.
+TRY sample_mg
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY lid_leak_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY pan_offset_mm
+  Set off at its own step:
+    too high: the result comes out as no effect from 21.5 to 100 times its small error. Every time, a reading is out of range (standby heat flow with pans loaded, mW).
+    too low: the result comes out as no effect from 21.5 to 100 times its small error. Every time, a reading is out of range (standby heat flow with pans loaded, mW).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 21.5 to 100 times its small error. From 21.5 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 21.5 to 100 times its small error. From 21.5 to 100 times, every reading is still in range.
+TRY furnace_short_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 94.9 to 100 times its small error. Every time, a reading is out of range (sample temperature display during the hold, C).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY cool_rate_c_min
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY baseline_bow_mw
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 60.5 to 100 times its small error. Every time, a reading is out of range (baseline curvature beside the peak, mW).

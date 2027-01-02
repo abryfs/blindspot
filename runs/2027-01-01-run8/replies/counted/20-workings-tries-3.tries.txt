@@ -1,0 +1,47 @@
+TRY cap_sensitivity
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 49.9 to 100 times its small error. Every time, a reading is out of range (oxygen calibration gain shown by the handset; logged upstream dissolved oxygen, mg/L; oxygen change over the last 30 s, % saturation).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 10.3 to 100 times its small error. From 10.3 to 100 times, every reading is still in range.
+TRY response_s
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY up_bubble
+  Set off at its own step:
+    too high: the result comes out as no effect from 39.7 to 100 times its small error. From 39.7 to 46.8 times, every reading is still in range. At the other sizes a reading is out of range (logged upstream dissolved oxygen, mg/L).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY hose_leak
+  Set off at its own step:
+    too high: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (air line pressure gauge, kPa).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 24.4 to 100 times its small error. From 24.4 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY stream_ms
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 7.44 to 100 times its small error. Every time, a reading is out of range (float speed at the surface, m/s).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY down_lateral_m
+  Set off at its own step:
+    too high: the result comes out as no effect from 9.94 to 100 times its small error. Every time, a reading is out of range (tape distance from the station line, m).
+    too low: the result comes out as no effect from 9.94 to 100 times its small error. Every time, a reading is out of range (tape distance from the station line, m).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 9.94 to 100 times its small error. From 9.94 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 9.94 to 100 times its small error. From 9.94 to 100 times, every reading is still in range.
+TRY sensor_film
+  Set off at its own step:
+    too high: the result comes out as no effect from 20.6 to 100 times its small error. From 20.6 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY down_cut_short_min
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.

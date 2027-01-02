@@ -1,0 +1,34 @@
+TRY bal_zero_g
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY airdry_gg
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY amend_mix
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 8.77 to 100 times its small error. From 8.77 to 100 times, every reading is still in range.
+TRY sensor_gain
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 50 to 100 times its small error. Every time, a reading is out of range (sensor output in air-dry calibration pot, mV; calibration slope, mV per m3/m3; control pot water content, sensor minus weighing, m3/m3).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.4 to 100 times its small error. Every time, a reading is out of range (control pot water content, sensor minus weighing, m3/m3).
+TRY drain_amd_g
+  Set off at its own step:
+    too high: the result comes out as no effect from 18.3 to 100 times its small error. Every time, a reading is out of range (amended pot after draining, g away from target).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY bench_pos_amd
+  Set off at its own step:
+    too high: the result comes out as no effect from 7.31 to 100 times its small error. From 7.31 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY contact_amd
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 4.74 to 100 times its small error. From 4.74 to 100 times, every reading is still in range.

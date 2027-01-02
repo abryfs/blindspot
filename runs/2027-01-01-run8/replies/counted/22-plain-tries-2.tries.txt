@@ -1,0 +1,44 @@
+TRY start_t_mm
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY start_gap_mm
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY water_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 6.66 to 100 times its small error. Every time, a reading is out of range (controller temperature display, C; glass thermometer in the sump, C; controller temperature display during the run, C).
+    too low: the result comes out as no effect from 6.66 to 100 times its small error. Every time, a reading is out of range (controller temperature display, C; glass thermometer in the sump, C; controller temperature display during the run, C).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 6.66 to 100 times its small error. From 6.66 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 6.66 to 100 times its small error. From 6.66 to 100 times, every reading is still in range.
+TRY mg_per_turn
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 19.3 to 100 times its small error. Every time, a reading is out of range (feed weighed from 20 turns, mg; turns per meal on the controller screen; feed left in the hopper, bench balance, g).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 8.18 to 100 times its small error. Every time, a reading is out of range (feed left in the hopper, bench balance, g).
+TRY feed_quality
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 15 to 100 times its small error. From 15 to 100 times, every reading is still in range.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 15 to 100 times its small error. From 15 to 100 times, every reading is still in range.
+TRY chute_stuck_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 10.2 to 100 times its small error. From 10.2 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 10.2 to 100 times its small error. From 10.2 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY mixed_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 6.25 to 100 times its small error. From 6.25 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY end_gap_mm
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.

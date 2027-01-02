@@ -1,0 +1,40 @@
+TRY sheath_psi
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY pmt_pe_sens
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 50 to 100 times its small error. Every time, a reading is out of range (QC bead median, PE detector; PE detector voltage chosen by the software, V; PE control positive peak, PE detector; FITC spillover into PE, percent; PE spillover into FITC, percent; CD69 gate position, PE channel; FITC into PE value shown in the analysis workspace, percent).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 6.41 to 100 times its small error. From 6.41 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 32.7 to 100 times its small error. From 32.7 to 100 times, every reading is still in range.
+TRY laser_offset_um
+  Set off at its own step:
+    too high: the result comes out as no effect from 27.3 to 100 times its small error. Every time, a reading is out of range (QC bead median, FITC detector; QC bead median, PE detector; QC bead CV, percent; FITC detector voltage chosen by the software, V; PE detector voltage chosen by the software, V; FITC control positive peak, FITC detector; PE control positive peak, PE detector; CD69 gate position, PE channel; CD4+ peak median, FITC detector; FITC spillover into PE, percent; FITC into PE value shown in the analysis workspace, percent).
+    too low: the result comes out as no effect from 27.3 to 100 times its small error. Every time, a reading is out of range (QC bead median, FITC detector; QC bead median, PE detector; QC bead CV, percent; FITC detector voltage chosen by the software, V; PE detector voltage chosen by the software, V; FITC control positive peak, FITC detector; PE control positive peak, PE detector; CD69 gate position, PE channel; CD4+ peak median, FITC detector; FITC spillover into PE, percent; FITC into PE value shown in the analysis workspace, percent).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 16.7 to 100 times its small error. Every time, a reading is out of range (FITC control positive peak, FITC detector; PE control positive peak, PE detector; CD69 gate position, PE channel; CD4+ peak median, FITC detector; QC bead median, FITC detector; QC bead median, PE detector; QC bead CV, percent; FITC detector voltage chosen by the software, V; PE detector voltage chosen by the software, V; FITC spillover into PE, percent; FITC into PE value shown in the analysis workspace, percent).
+    too low: the result comes out as no effect from 16.7 to 100 times its small error. Every time, a reading is out of range (FITC control positive peak, FITC detector; PE control positive peak, PE detector; CD69 gate position, PE channel; CD4+ peak median, FITC detector; QC bead median, FITC detector; QC bead median, PE detector; QC bead CV, percent; FITC detector voltage chosen by the software, V; PE detector voltage chosen by the software, V; FITC spillover into PE, percent; FITC into PE value shown in the analysis workspace, percent).
+TRY ctl_background_mismatch
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY fmo_pe_contam_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY gate_hand_off
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 13 to 100 times its small error. Every time, a reading is out of range (FMO events inside the CD69 gate, percent; CD69 gate position, PE channel).
+TRY clog_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 33.3 to 100 times its small error. Every time, a reading is out of range (event rate, per second; events recorded per tube).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.

@@ -1,0 +1,41 @@
+TRY led_power_mw
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. Every time, a reading is out of range (LED power from the built-in photodiode, mW; positive control slide histogram peak, counts; LED power from the photodiode at end of scan, mW).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts; LED power from the photodiode at end of scan, mW).
+TRY filter_shift_nm
+  Set off at its own step:
+    too high: the result comes out as no effect from 10.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts).
+    too low: the result comes out as no effect from 10.1 to 100 times its small error. Every time, a reading is out of range (positive control slide histogram peak, counts).
+TRY on_tissue_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 23.1 to 100 times its small error. Every time, a reading is out of range (outlined area per slide in the preview image, mm2).
+TRY stage_z_drift_um
+  Set off at its own step:
+    too high: the result comes out as no effect from 4.54 to 100 times its small error. Every time, a reading is out of range (DAPI sharpness score at the focus points; nuclei counted per slide).
+    too low: the result comes out as no effect from 6.54 to 100 times its small error. Every time, a reading is out of range (DAPI sharpness score at the focus points; nuclei counted per slide).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 4.54 to 100 times its small error. From 4.54 to 5.37 times, every reading is still in range. At the other sizes a reading is out of range (nuclei counted per slide).
+    too low: the result comes out as no effect from 6.54 to 100 times its small error. From 6.54 to 7.33 times, every reading is still in range. At the other sizes a reading is out of range (nuclei counted per slide).
+TRY chroma_um
+  Set off at its own step:
+    too high: the result comes out as no effect from 11.9 to 100 times its small error. From 11.9 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 13.9 to 100 times its small error. From 13.9 to 100 times, every reading is still in range.
+TRY room_leak_cts
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY bleach_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 23.3 to 100 times its small error. From 23.3 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY channel_shift_px
+  Set off at its own step:
+    too high: the result comes out as no effect from 24.1 to 100 times its small error. From 24.1 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 24.1 to 100 times its small error. From 24.1 to 100 times, every reading is still in range.

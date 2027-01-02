@@ -1,0 +1,44 @@
+TRY rna_intact_t
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 15.8 to 100 times its small error. Every time, a reading is out of range (RNA integrity number from the chip, treated).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 15.8 to 100 times its small error. From 15.8 to 100 times, every reading is still in range.
+TRY cdna_t_ng_ul
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 12.5 to 100 times its small error. From 12.5 to 100 times, every reading is still in range.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 12.5 to 100 times its small error. From 12.5 to 100 times, every reading is still in range.
+TRY gdna_copies_per_ng
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY mix_enzyme_rel
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 18.9 to 100 times its small error. Every time, a reading is out of range (standard curve slope, cycles per decade; control sample Ct; standard curve R squared; SD of the treated triplicate, cycles).
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 18.9 to 100 times its small error. Every time, a reading is out of range (standard curve slope, cycles per decade; control sample Ct; standard curve R squared; SD of the treated triplicate, cycles).
+TRY mixup_t_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 66.7 to 100 times its small error. From 66.7 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY seal_gap_frac
+  Set off at its own step:
+    too high: the result comes out as no effect from 64.7 to 100 times its small error. Every time, a reading is out of range (film edge seen lifted, fraction; standard curve slope, cycles per decade; control sample Ct; standard curve R squared).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 64.7 to 100 times its small error. Every time, a reading is out of range (standard curve slope, cycles per decade; control sample Ct; standard curve R squared).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY zone_t_off_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 11.7 to 100 times its small error. From 11.7 to 54.3 times, every reading is still in range. At the other sizes a reading is out of range (SD of the treated triplicate, cycles).
+    too low: the result comes out as no effect from 13.2 to 100 times its small error. From 13.2 to 47.9 times, every reading is still in range. At the other sizes a reading is out of range (SD of the treated triplicate, cycles).
+TRY baseline_slope_drn
+  Set off at its own step:
+    too high: the result comes out as no effect from 23.5 to 34.2 times its small error. Every time, a reading is out of range (standard curve slope, cycles per decade; standard curve R squared; water control Ct, 40 means none; no-reverse-transcriptase control Ct, 40 means none; control sample Ct).
+    too low: the result still shows the effect at every size up to 100 times.

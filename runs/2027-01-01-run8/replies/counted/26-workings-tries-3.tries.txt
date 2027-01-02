@@ -1,0 +1,34 @@
+TRY chamber_temp_c
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY o2_sensor_off
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 2.99 to 100 times its small error. From 2.99 to 4.98 times, every reading is still in range. At the other sizes a reading is out of range (excurrent O2, frac).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY animal_mass_g
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY flow_true_lpm
+  Set off at its own step:
+    too high: the result comes out as no effect from 99.5 to 100 times its small error. Every time, a reading is out of range (inline mass-flow meter, lpm; excurrent CO2, frac).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY o2_ref_true
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY o2_excurrent_true
+  Set off at its own step:
+    too high: the result comes out as no effect from 4.98 to 100 times its small error. From 4.98 to 8.22 times, every reading is still in range. At the other sizes a reading is out of range (excurrent O2, frac).
+    too low: the result still shows the effect at every size up to 100 times.
+TRY leak_lpm
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
