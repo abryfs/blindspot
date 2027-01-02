@@ -1,0 +1,32 @@
+laser_w | LEAVE | big changes show in power or brightness; dF/F barely depends on it
+wavelength_nm | LEAVE | spectrometer catches it at setup; a large later retune should shift brightness
+spectrometer_off_nm | LEAVE | only the reading is wrong, not the light
+pulse_fs | LEAVE | dims the image but barely changes the dF/F ratio
+path_transmission | LEAVE | power meter and brightness readings cover large losses
+pockels_bias | LEAVE | little effect on evoked dF/F
+meter_gain | LEAVE | only the meter reading is wrong
+headplate_play_um | LEAVE | large looseness shows as jitter, image shift or poor correlation
+arousal | MARK | wide pupil range can pass a drowsier mouse with weaker responses
+eye_clear | MARK | eye can cloud after the tracker check while pupil area still passes
+immersion_fill | LEAVE | serious water loss shows in brightness
+objective_tilt_deg | LEAVE | small tilt costs little; large shifts show in the images
+window_clarity | MARK | broad brightness ranges can pass a hazy window that blurs cells into background
+gcamp_level | MARK | overexpression can blunt responses while brightness stays in range
+pia_zero_off_um | LEAVE | a modestly wrong depth still gives responsive cells
+pmt_gain | LEAVE | scales signal and baseline alike
+pmt_offset_counts | LEAVE | brightness limits keep the dilution mostly modest
+shield_gap | MARK | screen light adds background; closed-shutter reading cannot see it
+screen_cm | MARK | screen can move after the ruler check, with no later distance reading
+screen_angle_off_deg | MARK | nothing reads it; gratings can miss the visual field
+screen_cd_m2 | LEAVE | responses tolerate dimming that still passes the photodiode
+screen_contrast | MARK | weak gratings can still give an accepted photodiode pulse
+diode_coupling | LEAVE | affects only the photodiode reading, not the stimulus
+frame_rate_hz | LEAVE | frame clock and frame count catch it
+focus_shift_um | MARK | cells can leave the focal plane while correlation still passes
+brain_motion_um | LEAVE | large motion shows in jitter, shift or correlation
+frames_lost | LEAVE | frame count limit is tight
+stim_missing | LEAVE | onset count catches any meaningful loss
+bleach_rate | LEAVE | heavy bleaching fails the brightness ratio
+roi_on_cell | MARK | misplaced outlines dilute responses while cell count passes
+neuropil_left | MARK | background contamination dilutes dF/F and nothing reads it
+align_off_s | MARK | mistimed traces average the response away, unseen by any reading

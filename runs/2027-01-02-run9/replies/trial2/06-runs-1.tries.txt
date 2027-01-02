@@ -1,0 +1,19 @@
+TRY | freezer_probe_err_c | down | 25
+  Set 50 too low at its own step: it cannot go that far. Nothing was run.
+TRY | light_meter_gain | up | 14
+  Set 0.7 too high at its own step: the result was 9.246. Every reading was in range.
+TRY | ph_meter_err | down | 15
+  Set 1.5 too low at its own step: the result was 3.947. Every reading was in range.
+TRY | days_fed | down | 20
+  Set 6 too low at its own step: the result was 9.487. Every reading was in range.
+TRY | freeze_delay_min | up | 100
+  Set 100 too high at its own step: the result was 8.647. Every reading was in range.
+TRY | light_exposure_min | up | 60
+  Set 300 too high at its own step: the result was 5.801. Every reading was in range.
+  Set 300 too high later, after the readings at its step: the result was 5.801. Every reading was in range.
+TRY | leaf_rank_gap | up | 10
+  Set 3 too high at its own step: the result was 4.336. Every reading was in range.
+TRY | par_treated_umol | down | 10
+  Set 80 too low at its own step: the result was 3.855. Out of range: quantum meter at treated tray, umol read 70, accepted 135 to 165.
+  Set 80 too low later, after the readings at its step: the result was 3.855. Every reading was in range.
+For comparison: a run with nothing off gives 10.55. A run with no real effect gives 0.09863.

@@ -1,0 +1,32 @@
+flask_g | LEAVE | the same flask mass cancels in the weight difference
+flask_wet_g | MARK | wet flask at the first weighing dries off later and subtracts from the yield while the saved empty-flask reading stays in range
+balance_zero_g | LEAVE | the offset cancels, and the pan-empty check limits drift to 0.005 g
+balance_gain | LEAVE | the 100 g check weight holds the gain to within about 1e-4
+solution_ml | LEAVE | the level check (75–130 ml) limits any loss to about 25%
+transfer_fraction | MARK | product left behind in the transfer isn't shown by the level reading
+water_ml | LEAVE | water only adds mass, which inflates yield
+fines_g | LEAVE | solids only add mass, which inflates yield
+bath_c | LEAVE | the bath temperature affects evaporation speed, not product mass
+bath_sensor_off_c | LEAVE | it hides the true temperature, but a hot bath is not itself a product loss, since decomposition is a separate item
+bath_level_cm | LEAVE | it affects only heat transfer
+coolant_c | LEAVE | the product is not volatile, so the condenser does not affect its mass
+chiller_sensor_off_c | LEAVE | same as coolant_c
+coolant_flow_lpm | LEAVE | same as coolant_c
+rotation_rpm | LEAVE | it affects only mixing and heat transfer
+drive_slip | LEAVE | it affects only rotation
+immersed_fraction | LEAVE | it affects only heating rate
+joint_leak_mbar_lps | LEAVE | a leak leaves more solvent, which inflates yield
+pressure_mbar | LEAVE | it affects only evaporation rate
+gauge_off_mbar | LEAVE | it affects only evaporation rate
+pump_lps | LEAVE | it affects only pumping speed
+bumped_fraction | LEAVE | the bump trap check (≤3 ml) limits any loss to a few percent
+evap_time_off_min | LEAVE | a short run leaves solvent, which inflates yield
+solvent_left_ml | LEAVE | residual solvent adds mass, which inflates yield
+vapour_probe_off_c | LEAVE | it is only a probe offset
+decomposed_fraction | MARK | product destroyed with no reading that detects it
+line_mbar | LEAVE | poor vacuum leaves solvent, which inflates yield
+pirani_gain | LEAVE | it only affects the gauge display
+foamed_fraction | MARK | product foamed into the line isn't caught by any reading
+dry_time_off_min | LEAVE | drying time is not a significant product loss
+outside_wet_g | LEAVE | water on the outside adds mass, which inflates yield
+flask_over_room_c | LEAVE | a warm flask causes only a tiny buoyancy error

@@ -1,0 +1,71 @@
+RIG: Two-photon calcium imaging in a head-fixed mouse
+An awake mouse expressing GCaMP is head-fixed under a two-photon microscope and shown drifting gratings while neurons in visual cortex are imaged through a cranial window for twenty minutes. The movie is motion-corrected, cells are outlined and their traces are aligned to the stimulus. The result is the mean stimulus-evoked change in fluorescence, dF/F, in percent.
+
+STEPS, IN ORDER
+s1. Tune the warmed-up laser to 920 nm and measure the power under the objective with a power meter
+   Can be off here: laser_w. Normally 1.8. A small error is 0.05. It cannot go below 0 or above 4. It can still change later.
+   Can be off here: wavelength_nm. Normally 920. A small error is 2. It cannot go below 680 or above 1080. It can still change later.
+   Can be off here: spectrometer_off_nm. Normally 0. A small error is 2. It cannot go below -100 or above 100.
+   Can be off here: pulse_fs. Normally 140. A small error is 15. It cannot go below 70 or above 100000. It can still change later.
+   Can be off here: path_transmission. Normally 0.25. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: pockels_bias. Normally 0. A small error is 0.003. It cannot go below -1 or above 1. It can still change later.
+   Can be off here: meter_gain. Normally 1. A small error is 0.04. It cannot go below 0 or above 3.
+   Reading: laser's built-in spectrometer, nm. Accepted from 915 to 925. The run stops if it is outside.
+   Reading: laser output on its internal monitor, W. Accepted from 1.5 to 2.2. The run stops if it is outside.
+   Reading: power meter under the objective at 10 percent command, mW. Accepted from 35 to 55. The run stops if it is outside.
+s2. Clamp the mouse by its head plate on the running wheel and aim the eye camera
+   Can be off here: headplate_play_um. Normally 1. A small error is 1. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: arousal. Normally 0.8. A small error is 0.1. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: eye_clear. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Reading: head plate movement seen when the clamp is nudged, um. Accepted from 0 to 15. The run stops if it is outside.
+   Reading: pupil area on the eye camera, fraction of the eye. Accepted from 0.12 to 0.3. The run stops if it is outside.
+   Reading: pupil tracker confidence. Accepted from 0.7 to 1. The number is only saved.
+s3. Put water on the cranial window, lower the objective and level it to the glass
+   Can be off here: immersion_fill. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: objective_tilt_deg. Normally 0. A small error is 0.5. It cannot go below -30 or above 30. It can still change later.
+   Can be off here: window_clarity. Normally 0.9. A small error is 0.04. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: gcamp_level. Normally 1. A small error is 0.1. It cannot go below 0 or above 5.
+   Reading: water filling the gap under the objective by eye, fraction. Accepted from 0.7 to 1. The run stops if it is outside.
+   Reading: tilt from the height of the glass at the field corners, deg. Accepted from 0 to 2.5. The run stops if it is outside.
+   Reading: widefield camera brightness through the window, counts. Accepted from 500 to 2000. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Close the light shield, zero the depth at the pia, go to 200 um and set laser power and PMT gain
+   Can be off here: pia_zero_off_um. Normally 0. A small error is 10. It cannot go below -200 or above 500.
+   Can be off here: pmt_gain. Normally 1. A small error is 0.05. It cannot go below 0 or above 10. It can still change later.
+   Can be off here: pmt_offset_counts. Normally 50. A small error is 3. It cannot go below -2000 or above 2000. It can still change later.
+   Can be off here: shield_gap. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: PMT counts with the PMT shutter closed. Accepted from 20 to 80. The run stops if it is outside.
+   Reading: mean brightness of the live image, counts. Accepted from 250 to 900. The run stops if it is outside.
+s5. Swing the stimulus screen into place and show test gratings with the photodiode on the screen corner
+   Can be off here: screen_cm. Normally 20. A small error is 1. It cannot go below 3 or above 150. It can still change later.
+   Can be off here: screen_angle_off_deg. Normally 0. A small error is 5. It cannot go below -180 or above 180. It can still change later.
+   Can be off here: screen_cd_m2. Normally 50. A small error is 4. It cannot go below 0 or above 400. It can still change later.
+   Can be off here: screen_contrast. Normally 0.9. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: diode_coupling. Normally 1. A small error is 0.1. It cannot go below 0 or above 1.5. It can still change later.
+   Reading: eye to screen distance by ruler, cm. Accepted from 17 to 23. The run stops if it is outside.
+   Reading: photodiode pulse height during the test gratings, V. Accepted from 1 to 4. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Start the recording and the grating sequence
+   Can be off here: frame_rate_hz. Normally 30. A small error is 0.01. It cannot go below 0 or above 60. It can still change later.
+   Can be off here: focus_shift_um. Normally 0. A small error is 2. It cannot go below -200 or above 300. It can still change later.
+   Can be off here: brain_motion_um. Normally 2. A small error is 1. It cannot go below 0 or above 500. It can still change later.
+   Reading: frame rate from the scanner's frame clock, Hz. Accepted from 29.5 to 30.5. The run stops if it is outside.
+   Reading: mean brightness of the first frames, counts. Accepted from 250 to 900. The run stops if it is outside.
+   Reading: image jitter judged on the live view, um. Accepted from 0 to 15. The run stops if it is outside.
+s7. End the recording after twenty minutes and save the movie and the logs
+   Can be off here: frames_lost. Normally 0. A small error is 0.0003. It cannot go below 0 or above 1.
+   Can be off here: stim_missing. Normally 0. A small error is 0.004. It cannot go below 0 or above 1.
+   Can be off here: bleach_rate. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: frames in the file over frames expected. Accepted from 0.998 to 1.002. The run stops if it is outside.
+   Reading: grating onsets counted from the photodiode. Accepted from 236 to 244. The run stops if it is outside.
+   Reading: brightness of the last frames over the first. Accepted from 0.7 to 1.3. The run stops if it is outside.
+   Reading: laser output in the log, W. Accepted from 1.5 to 2.2. The number is only saved.
+   Reading: pupil area on the eye camera at the end, fraction of the eye. Accepted from 0.12 to 0.3. The number is only saved.
+s8. Motion-correct the movie, outline the cells, align the traces to the stimulus and read the mean dF/F
+   Can be off here: roi_on_cell. Normally 0.85. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: neuropil_left. Normally 0.15. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: align_off_s. Normally 0. A small error is 0.05. It cannot go below -1200 or above 1200.
+   Reading: image shift found by motion correction, um. Accepted from 0 to 15. The run stops if it is outside.
+   Reading: correlation of the late frames with the reference image. Accepted from 0.6 to 1. The run stops if it is outside.
+   Reading: cells found by the segmentation. Accepted from 60 to 200. The run stops if it is outside.
+   Reading: baseline fluorescence of the cells, counts. Accepted from 150 to 900. The number is only saved.

@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | a 10% fault was caught, and a fault under the 5% limit costs little
+co2_span_true | LEAVE | CO2 barely affects the VO2 calculation
+o2_sensor_off | MARK | a later offset inside the range can swamp the small O2 difference
+co2_sensor_off | LEAVE | CO2 offset has little effect on VO2
+inlet_o2_frac | MARK | a baseline error inside the accepted range swamps the small inlet-outlet O2 difference
+inlet_co2_frac | LEAVE | tiny CO2 baseline, negligible effect on VO2
+scrubber_leak | LEAVE | no sign it affects the O2 difference
+flow_lpm | MARK | a later change passes every reading and cut the result to 0.25
+mfc_off_lpm | MARK | an offset inside the bubble-meter tolerance can still scale flow and VO2 heavily
+mfc_gain | MARK | flow is very sensitive, and a gain error within 10% passes the check
+animal_mass_g | LEAVE | it scales both arms, so the effect ratio survives
+balance_off_g | LEAVE | it scales both arms, so the effect ratio survives
+seal_leak_frac | MARK | it cut the result to 0.2 with every reading in range
+cabinet_c | LEAVE | result stayed 1 even with a later change
+thermostat_off_c | LEAVE | it acts like cabinet temperature, which did not matter
+temp_sensor_off_c | LEAVE | it only shifts the probe reading, with no effect on the result
+ms_vo2 | LEAVE | it is the true signal and only scales it
+resp_quotient | LEAVE | small scale effect on EE
+analyzer_logger_drift | MARK | a drift in the logged O2 at the last step can hide the effect with readings in range

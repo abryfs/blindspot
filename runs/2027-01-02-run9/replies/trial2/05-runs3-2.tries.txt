@@ -1,0 +1,42 @@
+TRY | seal_leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was 0.4. Every reading was in range.
+TRY | mfc_gain | up | 10
+  Set 0.1 too high at its own step: the result was 0.8182. Every reading was in range.
+TRY | mfc_gain | down | 30
+  Set 0.3 too low at its own step: the result was 0.1429. Out of range: bubble flow-meter check, lpm read 0.35, accepted 0.45 to 0.55.
+TRY | mfc_off_lpm | down | 20
+  Set 0.1 too low at its own step: the result was 0.5. Out of range: bubble flow-meter check, lpm read 0.4, accepted 0.45 to 0.55.
+TRY | flow_lpm | up | 50
+  Set 0.25 too high at its own step: the result was 0.3333. Out of range: bubble flow-meter check, lpm read 0.75, accepted 0.45 to 0.55.
+  Set 0.25 too high later, after the readings at its step: the result was 0.3333. Every reading was in range.
+TRY | o2_span_true | down | 100
+  Set 0.02 too low at its own step: the result was 0.8206. Out of range: O2 analyzer span factor read 1.111, accepted 0.95 to 1.05; baseline inlet O2, fraction read 0.2328, accepted 0.208 to 0.211; outlet O2 trace, percent read 23, accepted 20.4 to 21.
+TRY | o2_sensor_off | up | 20
+  Set 0.01 too high at its own step: the result was 0.9231. Every reading was in range.
+  Set 0.01 too high later, after the readings at its step: the result was 0. Out of range: outlet O2 trace, percent read 21.7, accepted 20.4 to 21; computed VO2, ml/min read -3.75, accepted 0.5 to 3.
+TRY | o2_sensor_off | down | 20
+  Set 0.01 too low at its own step: the result was 0.915. Out of range: O2 analyzer span factor read 1.053, accepted 0.95 to 1.05.
+  Set 0.01 too low later, after the readings at its step: the result was 0. Out of range: outlet O2 trace, percent read 19.7, accepted 20.4 to 21; computed VO2, ml/min read 6.25, accepted 0.5 to 3.
+TRY | analyzer_logger_drift | up | 15
+  Set 0.0075 too high at its own step: the result was 0. Out of range: outlet O2 trace, percent read 21.45, accepted 20.4 to 21; outlet CO2 trace, percent read 1.002, accepted 0 to 0.6; computed VO2, ml/min read -2.5, accepted 0.5 to 3.
+TRY | analyzer_logger_drift | down | 15
+  Set 0.0075 too low at its own step: the result was 0. Out of range: outlet O2 trace, percent read 19.95, accepted 20.4 to 21; outlet CO2 trace, percent read -0.4975, accepted 0 to 0.6; computed VO2, ml/min read 5, accepted 0.5 to 3.
+TRY | inlet_o2_frac | down | 4
+  Set 0.0012 too low at its own step: the result was 1. Every reading was in range.
+TRY | thermostat_off_c | up | 25
+  Set 7.5 too high at its own step: the result was 1. Out of range: cabinet probe, C read 29.5, accepted 20 to 24.
+TRY | temp_sensor_off_c | down | 25
+  Set 5 too low at its own step: the result was 1. Out of range: cabinet probe, C read 17, accepted 20 to 24.
+TRY | cabinet_c | up | 25
+  Set 7.5 too high at its own step: the result was 1. Out of range: cabinet probe, C read 29.5, accepted 20 to 24.
+  Set 7.5 too high later, after the readings at its step: the result was 1. Every reading was in range.
+TRY | co2_sensor_off | up | 30
+  Set 0.006 too high at its own step: the result was 0.7899. Out of range: CO2 analyzer span factor read 0.4545, accepted 0.95 to 1.05; baseline inlet CO2, fraction read 0.002909, accepted 0 to 0.001.
+  Set 0.006 too high later, after the readings at its step: the result was 0. Out of range: outlet CO2 trace, percent read 0.8525, accepted 0 to 0.6.
+TRY | scrubber_leak | up | 50
+  Set 0.1 too high at its own step: the result was 0.8. Out of range: baseline inlet O2, fraction read 0.1885, accepted 0.208 to 0.211; outlet O2 trace, percent read 18.63, accepted 20.4 to 21.
+TRY | animal_mass_g | up | 80
+  Set 8 too high at its own step: the result was 1. Every reading was in range.
+TRY | co2_span_true | up | 100
+  Set 0.01 too high at its own step: the result was 0.7432. Out of range: CO2 analyzer span factor read 0.3333, accepted 0.95 to 1.05.
+For comparison: a run with nothing off gives 1. A run with no real effect gives 0.

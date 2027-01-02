@@ -1,0 +1,32 @@
+flask_g | LEAVE | Flask mass cancels in the weight difference
+flask_wet_g | MARK | Wet tare cut yield to 34 with all readings in range
+balance_zero_g | LEAVE | Early offset cancels; later large shift shows on empty pan
+balance_gain | LEAVE | Small effect within check-weight limits
+solution_ml | MARK | Less extract lowers yield unnoticed
+transfer_fraction | MARK | Large transfer losses left every reading in range
+water_ml | LEAVE | Raises the result rather than lowering it
+fines_g | LEAVE | Only adds mass
+bath_c | LEAVE | Bath display exposes meaningful deviations
+bath_sensor_off_c | LEAVE | Harmful offsets should show as bumping or leftover liquid
+bath_level_cm | LEAVE | Seen by level reading; little loss of yield
+coolant_c | LEAVE | Display and receiver volume cover it, with little yield loss
+chiller_sensor_off_c | LEAVE | Mainly affects solvent recovery, not product mass
+coolant_flow_lpm | LEAVE | Failure shows in receiver, flask and Pirani readings
+rotation_rpm | LEAVE | Bumping and encoder readings catch it
+drive_slip | LEAVE | Harmful slip should show in the bump trap
+immersed_fraction | LEAVE | No loss seen in practice
+joint_leak_mbar_lps | LEAVE | No loss seen; large leaks should move the pressure reading
+pressure_mbar | LEAVE | Controller display and bump trap cover it
+gauge_off_mbar | LEAVE | Large offsets show in trap, vapour or flask readings
+pump_lps | LEAVE | Weak pumping shows in pressure or leftover liquid
+bumped_fraction | LEAVE | Meaningful losses appear in the bump trap
+evap_time_off_min | LEAVE | Long runs harmless; short runs leave visible liquid
+solvent_left_ml | LEAVE | Leftover solvent does not lower yield
+vapour_probe_off_c | LEAVE | Affects only a saved reading
+decomposed_fraction | MARK | Lowers yield with no reading out of range
+line_mbar | LEAVE | High pressure shows on Pirani; low is harmless
+pirani_gain | LEAVE | Gauge error alone removes no product
+foamed_fraction | MARK | Foaming loss is invisible to all readings
+dry_time_off_min | LEAVE | Very long drying cost only about one point
+outside_wet_g | LEAVE | Only adds mass
+flask_over_room_c | LEAVE | Warm flask cost only about one point

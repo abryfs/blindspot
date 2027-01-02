@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | large errors show in water or waste weight; small ones barely matter
+pump_speed_err_frac | LEAVE | weighings catch it, and exchange has ample margin
+balance_gain_err_frac | LEAVE | only shifts weighings, not the exchange much
+cal_timer_err_s | LEAVE | weighings limit it to a harmless size
+stock_mm | MARK | weak stock lowers dose with no reading
+pipette_err_frac | MARK | under-dosing passes every reading
+medium_ml | LEAVE | saved level limits dilution to a small amount
+medium_conc_um | MARK | compound can be lost with nothing measuring it
+medium_ph | MARK | can drift after the only pH check
+ph_meter_off | LEAVE | changes only the reading, not the medium
+cell_viable_frac | MARK | loss after baseline passes all readings
+confluence_frac | MARK | moderate cell loss after baseline stays within cover range
+line_air_ml | LEAVE | at most a few ml of a large exchange
+connector_leak_frac | LEAVE | waste weight catches any leak large enough to matter
+dish_ml | LEAVE | exchange volume far exceeds dish volume
+lamp_rel | MARK | dimming after baseline can cost about a quarter within slide range
+camera_offset_counts | LEAVE | removed by background subtraction
+base_focus_err_um | LEAVE | lowers baseline, which inflates the rise rather than hiding it
+medium_glow_counts | LEAVE | removed by background subtraction
+tube_slip_frac | LEAVE | waste weight catches it before exchange suffers
+outflow_ratio | LEAVE | level check catches low outflow; excess outflow does little
+flow_ml_min | LEAVE | flow and waste readings hold it to a harmless range
+incubator_off_c | LEAVE | logger holds temperature within about 1 C
+incubator_c | LEAVE | display and logger hold it within a narrow range
+co2_off_pct | MARK | display hides it and the effect nearly vanishes
+co2_pct | LEAVE | display checks at start and end limit it
+exchange_timer_err_min | LEAVE | waste weight limits it to a harmless range
+dish_conc_um | MARK | compound loss in the dish is never measured
+dish_ph | MARK | no pH reading in the dish
+cells_attached_frac | MARK | partial detachment stays within cover range
+waste_ml | LEAVE | affects the waste record, not the cells' exposure
+hold_err_h | MARK | short hold loses signal with no reading
+evaporated_ml | MARK | no level or volume check after the hold
+logger_off_c | LEAVE | alters only the logger reading
+contamination_frac | MARK | haze below the limit still cuts the result strongly
+final_focus_err_um | MARK | small defocus erases the effect unnoticed
+bleach_frac | MARK | dims final image with no reading
+ambient_counts | LEAVE | cancels in background subtraction
+exposure_err_frac | MARK | short final exposure lowers the rise unnoticed

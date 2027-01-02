@@ -1,0 +1,41 @@
+air_c | LEAVE | large shifts show on display, logger or chart
+chamber_probe_err_c | LEAVE | logger catches big errors; small ones cost little
+rh_pct | LEAVE | humidity readings catch it; weak effect expected
+rh_probe_err_pct | LEAVE | hidden, but humidity likely matters little (untested)
+par_treated_umol | MARK | dimming after the meter check goes unseen
+par_control_umol | MARK | later brightening unseen and narrows the difference
+light_meter_gain | MARK | both lamps set wrong while meter reads normal
+stock_mM | LEAVE | conductivity catches losses that matter
+stock_pipette_err_ml | LEAVE | conductivity should catch meaningful dilution errors
+feed_mM | LEAVE | conductivity check covers it
+control_nitrate_mM | MARK | contaminated control removes effect, all in range
+feed_ph | MARK | later drift unread and very damaging
+ph_meter_err | MARK | feed adjusted to wrong pH while reading 5.8
+ec_meter_gain | LEAVE | only affects the conductivity reading
+treated_feed_ml | LEAVE | small loss; large shortfalls show in weight
+control_feed_ml | LEAVE | weighing catches large errors
+mislabelled_frac | MARK | swapped pots dilute effect unseen
+pot_balance_err_g | LEAVE | affects only the weighing reading
+logger_err_c | LEAVE | affects only the logger reading
+day_h | LEAVE | logger hours catch meaningful errors
+days_fed | MARK | much shorter feeding would pass all readings
+area_treated_cm2 | MARK | moderately small punch loses much, weight still passes
+area_control_cm2 | MARK | moderately large punch passes weight and inflates control
+freeze_delay_min | LEAVE | modest loss even at long delays
+leaf_rank_gap | MARK | unmatched leaf age, nothing reads it
+freezer_c | LEAVE | warming at removal caught; later change had no effect
+freezer_probe_err_c | LEAVE | actual temperature stays cold enough to matter little
+days_stored | LEAVE | storage at -80 is stable
+bench_thaw_min | MARK | very long thaw could lose a good part, unseen
+extract_treated_ml | MARK | volume change after graduation check goes unseen
+extract_control_ml | MARK | later evaporation inflates control unseen
+acetone_pct | LEAVE | large dilution shows in pellet and absorbance
+extracted_frac | LEAVE | pellet check limits the loss to about a fifth
+rotor_g | LEAVE | tachometer reading catches it
+turbidity_au | LEAVE | 750 nm correction and check cover it
+light_exposure_min | MARK | long exposure bleaches pigment, all in range
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | shorter path shrinks difference while control stays in range
+stray_light_frac | LEAVE | only slight compression at these absorbances
+blank_au | LEAVE | zeroing cancels it
+carryover_frac | MARK | control carried into treated reading, unseen

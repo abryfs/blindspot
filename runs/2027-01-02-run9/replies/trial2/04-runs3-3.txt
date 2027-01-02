@@ -1,0 +1,44 @@
+naoh_bottle_M | LEAVE | standardisation measures whatever is in the bottle
+carbonated_frac | LEAVE | shows in the phthalate result, which corrects for it
+naoh_M | MARK | a rise after standardisation would go unseen and lower the result
+line_air_ml | LEAVE | unseen when late, but the loss was small even at 50
+electrode_mv | LEAVE | calibration absorbs it, and large later drift trips pH readings
+electrode_slope_frac | LEAVE | calibration covers it, with little leverage near pH 8
+electrode_lag_s | MARK | a later slowing lost activity with every reading in range
+buffer7_ph | LEAVE | little loss before slope or recheck readings trip
+buffer10_ph | LEAVE | slope reading limits it to a minor effect
+buffer_c | LEAVE | temperature reading limits it to a minor effect
+probe_off_c | LEAVE | vessel temperature limits keep the effect small
+burette_gain | LEAVE | cancels between standardisation and the assay
+khp_mg | LEAVE | concentration limits cap the error at about 5%
+balance_off_mg | LEAVE | check weight holds it to a trivial size
+khp_purity_frac | LEAVE | low purity raises the result rather than lowering it
+water_co2_umol | LEAVE | concentration limits cap the loss at about 5%
+vessel_ml | LEAVE | volume barely affects the base uptake rate
+cylinder_err_ml | LEAVE | volume barely affects the base uptake rate
+vessel_c | LEAVE | temperature readings catch any meaningful shift
+circulator_off_c | LEAVE | temperature readings catch it
+jacket_loss_c | LEAVE | temperature readings catch it
+stir_rpm | MARK | a near stall after the vortex check would go unseen
+stir_coupling_frac | LEAVE | vortex check catches losses large enough to matter
+vessel_ph | LEAVE | pH readings trip before much activity is lost
+junction_mv | MARK | shifts the true pH and lost activity unseen
+n2_ml_min | LEAVE | rotameter readings, including the saved one, catch it
+room_co2_ppm | LEAVE | extra CO2 would not hide activity
+ester_self_umol_min | LEAVE | blank is measured, subtracted and range-checked
+tip_seep_ul_min | MARK | late seepage lowered the result with no reading out
+buffer_mM | LEAVE | little effect expected on a steady pH-stat rate
+enzyme_ml | MARK | a short delivery of enzyme is not read anywhere
+pipette_err_ml | MARK | large loss with every reading in range
+ice_c | LEAVE | thermometer limits keep the stock cold
+enzyme_live_frac | MARK | large loss with every reading in range
+substrate_mM | MARK | lower substrate lost activity unseen
+droplet_um | MARK | coarse emulsion lost activity unseen
+enzyme_mg_ml | LEAVE | protein measurement corrects for it
+foam_loss_frac | MARK | large loss with every reading in range
+plunger_slip_frac | LEAVE | inflates the result rather than flattening it
+clock_gain | LEAVE | its limits allow only a small effect
+cuvette_path_cm | LEAVE | upper limit allows under 10% loss
+spec_gain | MARK | overstates protein and lowers activity unseen
+spec_zero_a | LEAVE | buffer blank reading catches it
+stock_haze_a | LEAVE | haze reading trips before the loss gets large

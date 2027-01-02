@@ -1,0 +1,21 @@
+TRY | line_air_ml | up | 50
+  Set 0.1 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was 148.9. Every reading was in range.
+TRY | droplet_um | up | 20
+  Set 10 too high at its own step: the result was 98.94. Every reading was in range.
+  Set 10 too high later, after the readings at its step: the result was 153.9. Every reading was in range.
+TRY | substrate_mM | down | 12
+  Set 12 too low at its own step: the result was 123.1. Every reading was in range.
+TRY | stir_coupling_frac | down | 25
+  Set 0.5 too low at its own step: the result was 153.9. Out of range: depth of the stirring vortex judged by eye, mm read 1.25, accepted 2 to 10.
+TRY | naoh_M | up | 40
+  Set 0.02 too high at its own step: the result was 153.9. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.1196, accepted 0.095 to 0.105.
+  Set 0.02 too high later, after the readings at its step: the result was 127.7. Every reading was in range.
+TRY | stock_haze_a | up | 8
+  Set 0.04 too high at its own step: the result was 145. Every reading was in range.
+TRY | probe_off_c | up | 15
+  Set 3 too high at its own step: the result was 153.9. Out of range: vessel temperature on the titrator probe, C read 40, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 40, accepted 36.5 to 37.5.
+  Set 3 too high later, after the readings at its step: the result was 153.9. Out of range: vessel temperature on the titrator probe, C read 40, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 40, accepted 36.5 to 37.5.
+TRY | carbonated_frac | up | 30
+  Set 0.09 too high at its own step: the result was 153.9. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.09066, accepted 0.095 to 0.105.
+For comparison: a run with nothing off gives 153.9. A run with no real effect gives 4.288e-16.

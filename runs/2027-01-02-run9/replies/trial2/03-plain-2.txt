@@ -1,0 +1,32 @@
+flask_g | LEAVE | flask mass cancels in the difference
+flask_wet_g | MARK | inflates empty weight, dries off later, lowers yield
+balance_zero_g | LEAVE | check weight and empty-pan reading limit it
+balance_gain | LEAVE | check weight keeps error negligible
+solution_ml | LEAVE | changes solvent volume, not product amount
+transfer_fraction | MARK | product left behind; eye-level check too coarse
+water_ml | LEAVE | leftover water would only add mass
+fines_g | LEAVE | solids only add mass
+bath_c | LEAVE | large errors show on temperature display
+bath_sensor_off_c | LEAVE | hidden heating mainly risks bumping; decomposition judged separately
+bath_level_cm | LEAVE | mainly changes evaporation rate, not product
+coolant_c | LEAVE | affects solvent capture, not product
+chiller_sensor_off_c | LEAVE | affects solvent condensation, not product
+coolant_flow_lpm | LEAVE | affects solvent condensation, not product
+rotation_rpm | LEAVE | shown on display; mainly affects rate
+drive_slip | LEAVE | slows evaporation; serious bumping reaches trap
+immersed_fraction | LEAVE | mainly changes evaporation rate
+joint_leak_mbar_lps | LEAVE | affects vacuum, not product mass
+pressure_mbar | LEAVE | controller reading catches it
+gauge_off_mbar | LEAVE | shifts boiling; loss would need separate bumping
+pump_lps | LEAVE | weak pumping shows or leaves solvent
+bumped_fraction | MARK | late concentrated bumps carry much product in little liquid
+evap_time_off_min | LEAVE | short run leaves solvent; nonvolatile product stays
+solvent_left_ml | LEAVE | leftover solvent only adds mass
+vapour_probe_off_c | LEAVE | only a saved reading, no product effect
+decomposed_fraction | MARK | product lost with no reading to reveal it
+line_mbar | LEAVE | poor vacuum only leaves solvent
+pirani_gain | LEAVE | gauge error does not remove product
+foamed_fraction | MARK | foam-over loses product unseen
+dry_time_off_min | LEAVE | short drying adds mass; product assumed nonvolatile
+outside_wet_g | LEAVE | only raises final weight
+flask_over_room_c | LEAVE | buoyancy error only tens of milligrams

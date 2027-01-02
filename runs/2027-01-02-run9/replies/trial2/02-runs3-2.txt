@@ -1,0 +1,32 @@
+laser_w | LEAVE | mainly changes brightness, which barely moves dF/F; large errors trip power readings
+wavelength_nm | LEAVE | mostly dims the image, little dF/F loss
+spectrometer_off_nm | LEAVE | tiny loss even when large enough to trip brightness
+pulse_fs | LEAVE | tiny loss, and dimming shows in brightness
+path_transmission | LEAVE | acts through brightness, which barely affects dF/F
+pockels_bias | LEAVE | result unaffected, and brightness readings react
+meter_gain | LEAVE | only alters power, little effect on dF/F
+headplate_play_um | LEAVE | motion within the accepted limits should cost little
+arousal | MARK | large loss; a moderate drop could keep the pupil in range
+eye_clear | MARK | big loss, and a later change leaves every reading in range
+immersion_fill | LEAVE | little loss in practice; severe loss of water should dim the image
+objective_tilt_deg | LEAVE | negligible loss at the tested size, even unseen
+window_clarity | LEAVE | little loss, and brightness flags it
+gcamp_level | LEAVE | little loss, and brightness flags it
+pia_zero_off_um | LEAVE | sizes that cost much trip brightness and cell readings
+pmt_gain | LEAVE | does not reduce dF/F
+pmt_offset_counts | MARK | a later offset rise cuts dF/F with all readings in range
+shield_gap | MARK | light leak loses signal with all readings in range
+screen_cm | MARK | screen moved after the ruler check would go unseen
+screen_angle_off_deg | MARK | nearly abolishes the effect with no reading out
+screen_cd_m2 | LEAVE | dimming large enough to matter should trip the photodiode
+screen_contrast | MARK | substantial loss with no reading out
+diode_coupling | LEAVE | affects the photodiode signal, not the response
+frame_rate_hz | LEAVE | frame clock and frame count checks catch meaningful errors
+focus_shift_um | MARK | very strong loss; a smaller shift could pass the readings
+brain_motion_um | LEAVE | small loss within the jitter and shift limits
+frames_lost | LEAVE | frame count check is tight
+stim_missing | LEAVE | onset count catches all but trivial losses
+bleach_rate | LEAVE | first-to-last brightness check catches large bleaching
+roi_on_cell | MARK | large loss with no reading out
+neuropil_left | MARK | large loss with no reading out
+align_off_s | MARK | timing error loses signal with no reading out

@@ -1,0 +1,66 @@
+TRY | flask_wet_g | up | 100
+  Set 0.5 too high at its own step: the result was 34.4. Every reading was in range.
+TRY | solution_ml | down | 4
+  Set 20 too low at its own step: the result was 67.5. Every reading was in range.
+TRY | transfer_fraction | down | 20
+  Set 0.2 too low at its own step: the result was 67. Every reading was in range.
+TRY | transfer_fraction | down | 50
+  Set 0.5 too low at its own step: the result was 41.5. Every reading was in range.
+TRY | water_ml | up | 40
+  Set 12 too high at its own step: the result was 90.5. Out of range: liquid still seen in the flask, ml read 9.75, accepted 0 to 5.
+TRY | balance_zero_g | down | 4
+  Set 0.004 too low at its own step: the result was 84. Every reading was in range.
+  Set 0.004 too low later, after the readings at its step: the result was 83.6. Every reading was in range.
+TRY | balance_gain | down | 8
+  Set 8e-05 too low at its own step: the result was 84. Every reading was in range.
+TRY | bath_sensor_off_c | down | 30
+  Set 30 too low at its own step: the result was 21.3. Out of range: liquid seen in the bump trap, ml read 60.03, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 60.03, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 37.8, accepted 70 to 125.
+TRY | bath_sensor_off_c | up | 10
+  Set 10 too high at its own step: the result was 90.6. Out of range: liquid still seen in the flask, ml read 25.27, accepted 0 to 5.
+TRY | bath_level_cm | down | 10
+  Set 5 too low at its own step: the result was 88. Out of range: bath water level by eye, cm read 5, accepted 7 to 12.5; liquid still seen in the flask, ml read 6.553, accepted 0 to 5.
+  Set 5 too low later, after the readings at its step: the result was 88. Out of range: liquid still seen in the flask, ml read 6.553, accepted 0 to 5.
+TRY | coolant_flow_lpm | down | 10
+  Set 3 too low at its own step: the result was 92. Out of range: solvent in the receiving flask by its graduations, ml read 0, accepted 70 to 125; liquid still seen in the flask, ml read 55.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+  Set 3 too low later, after the readings at its step: the result was 92. Out of range: solvent in the receiving flask by its graduations, ml read 0, accepted 70 to 125; liquid still seen in the flask, ml read 55.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+TRY | rotation_rpm | down | 35
+  Set 105 too low at its own step: the result was 82.1. Out of range: rotation display from the motor encoder, rpm read 15, accepted 105 to 135; liquid seen in the bump trap, ml read 20, accepted 0 to 3; rotation display during the run, rpm read 15, accepted 105 to 135; liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 29.11, accepted 70 to 125; liquid still seen in the flask, ml read 50.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+  Set 105 too low later, after the readings at its step: the result was 82.1. Out of range: liquid seen in the bump trap, ml read 20, accepted 0 to 3; rotation display during the run, rpm read 15, accepted 105 to 135; liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 29.11, accepted 70 to 125; liquid still seen in the flask, ml read 50.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+TRY | drive_slip | up | 100
+  Set 1 too high at its own step: the result was 82.1. Out of range: liquid seen in the bump trap, ml read 20, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 29.11, accepted 70 to 125; liquid still seen in the flask, ml read 50.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+  Set 1 too high later, after the readings at its step: the result was 82.1. Out of range: liquid seen in the bump trap, ml read 20, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 29.11, accepted 70 to 125; liquid still seen in the flask, ml read 50.33, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+TRY | immersed_fraction | up | 10
+  Set 0.5 too high at its own step: the result was 84. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | gauge_off_mbar | up | 30
+  Set 90 too high at its own step: the result was 67.8. Out of range: liquid seen in the bump trap, ml read 19.64, accepted 0 to 3; vapour temperature probe, C read 13.45, accepted 25 to 35; liquid seen in the bump trap at the end, ml read 19.64, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 26.59, accepted 70 to 125.
+TRY | gauge_off_mbar | down | 30
+  Set 90 too low at its own step: the result was 90.6. Out of range: vapour temperature probe, C read 39.94, accepted 25 to 35; liquid still seen in the flask, ml read 24.89, accepted 0 to 5.
+TRY | pressure_mbar | down | 3
+  Set 9 too low at its own step: the result was 84. Every reading was in range.
+  Set 9 too low later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | bumped_fraction | up | 40
+  Set 0.2 too high at its own step: the result was 67.5. Out of range: liquid seen in the bump trap, ml read 20, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3.
+  Set 0.2 too high later, after the readings at its step: the result was 67.5. Out of range: liquid seen in the bump trap at the end, ml read 20, accepted 0 to 3.
+TRY | bumped_fraction | up | 100
+  Set 0.5 too high at its own step: the result was 42.8. Out of range: liquid seen in the bump trap, ml read 50, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 50, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 47.53, accepted 70 to 125.
+  Set 0.5 too high later, after the readings at its step: the result was 42.8. Out of range: liquid seen in the bump trap at the end, ml read 50, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 47.53, accepted 70 to 125.
+TRY | decomposed_fraction | up | 40
+  Set 0.2 too high at its own step: the result was 67.5. Every reading was in range.
+TRY | foamed_fraction | up | 40
+  Set 0.2 too high at its own step: the result was 67.5. Every reading was in range.
+TRY | flask_over_room_c | up | 40
+  Set 40 too high at its own step: the result was 82.8. Every reading was in range.
+TRY | dry_time_off_min | up | 100
+  Set 500 too high at its own step: the result was 82.9. Every reading was in range.
+TRY | line_mbar | down | 100
+  Set 10 too low at its own step: it cannot go that far. Nothing was run.
+  Set 10 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | joint_leak_mbar_lps | up | 100
+  Set 30 too high at its own step: the result was 84. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | evap_time_off_min | up | 100
+  Set 100 too high at its own step: the result was 84. Every reading was in range.
+TRY | flask_g | up | 100
+  Set 50 too high at its own step: the result was 84. Out of range: balance display, empty flask, g read 160, accepted 100 to 120.
+For comparison: a run with nothing off gives 84. A run with no real effect gives 1.5.

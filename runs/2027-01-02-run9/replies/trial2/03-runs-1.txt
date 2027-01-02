@@ -1,0 +1,32 @@
+flask_g | LEAVE | flask weighed empty, so its mass cancels
+flask_wet_g | MARK | wet tare cut yield to 54 unnoticed
+balance_zero_g | LEAVE | a constant offset cancels; later shifts fail the empty-pan check
+balance_gain | LEAVE | check weight limits any error to a trivial one
+solution_ml | MARK | 20 ml short lost 16 points, all in range
+transfer_fraction | MARK | 0.2 loss went unseen by any reading
+water_ml | LEAVE | leftover water would add mass, not remove yield
+fines_g | LEAVE | fines only add mass
+bath_c | LEAVE | bath display readings catch meaningful shifts
+bath_sensor_off_c | LEAVE | large errors show in trap or flask; small ones cost little
+bath_level_cm | LEAVE | affects evaporation rate, not product mass
+coolant_c | LEAVE | affects solvent capture, not product
+chiller_sensor_off_c | LEAVE | affects condensing only
+coolant_flow_lpm | LEAVE | affects condensing only
+rotation_rpm | LEAVE | display catches it; little product effect
+drive_slip | LEAVE | resulting bumping or leftover liquid would be seen
+immersed_fraction | LEAVE | changes evaporation, with no hidden product loss
+joint_leak_mbar_lps | LEAVE | vacuum readings or leftover liquid would show it
+pressure_mbar | LEAVE | controller readings and trap catch it
+gauge_off_mbar | LEAVE | over-vacuum shows in trap, receiver and vapour probe
+pump_lps | LEAVE | weak pumping shows in vacuum or leftover liquid
+bumped_fraction | LEAVE | trap readings catch any sizeable loss
+evap_time_off_min | LEAVE | short runs leave visible liquid or extra mass
+solvent_left_ml | LEAVE | residual solvent does not remove product
+vapour_probe_off_c | LEAVE | sensor only
+decomposed_fraction | MARK | no reading would reveal lost product
+line_mbar | LEAVE | poor vacuum leaves solvent, which raises mass
+pirani_gain | LEAVE | gauge error only, with no product loss
+foamed_fraction | MARK | foaming loss on the line is not read
+dry_time_off_min | LEAVE | even 500 min extra cost about 1 point
+outside_wet_g | LEAVE | water outside only raises the weight
+flask_over_room_c | LEAVE | 40 C warm cost only about 1 point

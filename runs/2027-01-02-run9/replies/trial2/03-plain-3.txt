@@ -1,0 +1,32 @@
+flask_g | LEAVE | Same flask both weighings, so it cancels in the difference
+flask_wet_g | MARK | Water on the empty flask evaporates later and makes the residue look lighter, and up to 20 g fits the accepted range
+balance_zero_g | LEAVE | Offset cancels in the difference and the empty-pan check limits it
+balance_gain | LEAVE | The 100 g check weight limits it to about 1e-4
+solution_ml | MARK | A low volume of 75 ml still passes the level check but loses about a quarter of the product
+transfer_fraction | MARK | Poor transfer can lose product while the level stays within 75–130 ml
+water_ml | LEAVE | Extra water adds mass and raises the yield
+fines_g | LEAVE | Extra solids add mass and raise the yield
+bath_c | LEAVE | Temperature affects speed, not product mass, and leftover solvent adds weight
+bath_sensor_off_c | LEAVE | A hidden bath temperature error would not remove product
+bath_level_cm | LEAVE | Only affects evaporation speed
+coolant_c | LEAVE | Loses solvent vapour, not product
+chiller_sensor_off_c | LEAVE | A hidden chiller temperature error would not remove product
+coolant_flow_lpm | LEAVE | Loses solvent vapour, not product
+rotation_rpm | LEAVE | Affects evaporation rate only
+drive_slip | LEAVE | Affects evaporation rate only
+immersed_fraction | LEAVE | Affects evaporation rate only
+joint_leak_mbar_lps | LEAVE | Affects vacuum and speed, not product mass
+pressure_mbar | LEAVE | Bumping would show in the bump trap and liquid checks
+gauge_off_mbar | LEAVE | Bumping would show in the bump trap and liquid checks
+pump_lps | LEAVE | Affects vacuum and speed, not product mass
+bumped_fraction | LEAVE | Bump trap reading is capped at 3 ml, so any loss is small
+evap_time_off_min | LEAVE | Incomplete evaporation leaves solvent that adds mass
+solvent_left_ml | LEAVE | Leftover solvent raises the yield
+vapour_probe_off_c | LEAVE | Probe is only saved and does not change the product
+decomposed_fraction | MARK | Product destroyed and no reading detects it
+line_mbar | LEAVE | Poor vacuum leaves solvent that adds mass
+pirani_gain | LEAVE | Poor drying adds mass rather than removing it
+foamed_fraction | MARK | Product foamed into the line is lost and no reading catches it
+dry_time_off_min | LEAVE | Drying time changes residual solvent, which adds mass
+outside_wet_g | LEAVE | Wet outside adds mass
+flask_over_room_c | LEAVE | Buoyancy effect is only a few mg

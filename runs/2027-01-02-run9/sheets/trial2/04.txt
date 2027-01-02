@@ -1,0 +1,80 @@
+RIG: pH-stat lipase titration
+An autotitrator holds a stirred tributyrin emulsion at pH 8.00 and 37 C by adding dilute sodium hydroxide while a lipase preparation releases butyric acid. The rate of base addition over ten minutes, less the blank rate, is divided by the protein added to give the specific activity in micromoles per minute per mg.
+
+STEPS, IN ORDER
+s1. Fill the autotitrator burette with 0.1 M sodium hydroxide and purge the dosing line
+   Can be off here: naoh_bottle_M. Normally 0.1. A small error is 0.001. It cannot go below 0 or above 10.
+   Can be off here: carbonated_frac. Normally 0.002. A small error is 0.003. It cannot go below 0 or above 1.
+   Can be off here: naoh_M. Normally 0.0998. A small error is 0.0005. It cannot go below 0 or above 10. It can still change later.
+   Can be off here: line_air_ml. Normally 0.001. A small error is 0.002. It cannot go below 0 or above 2. It can still change later.
+   Reading: length of bubbles seen in the 1 mm bore dosing tube, mm. Accepted from 0 to 5. The run stops if it is outside.
+s2. Calibrate the pH electrode in pH 7.00 and pH 10.01 buffers
+   Can be off here: electrode_mv. Normally -4. A small error is 1. It cannot go below -500 or above 500. It can still change later.
+   Can be off here: electrode_slope_frac. Normally 0.985. A small error is 0.005. It cannot go below 0 or above 1.05. It can still change later.
+   Can be off here: electrode_lag_s. Normally 5. A small error is 2. It cannot go below 0.5 or above 600. It can still change later.
+   Can be off here: buffer7_ph. Normally 7. A small error is 0.01. It cannot go below 2 or above 12. It can still change later.
+   Can be off here: buffer10_ph. Normally 10.01. A small error is 0.02. It cannot go below 2 or above 12.
+   Can be off here: buffer_c. Normally 25. A small error is 1. It cannot go below 5 or above 45.
+   Can be off here: probe_off_c. Normally 0. A small error is 0.2. It cannot go below -20 or above 20. It can still change later.
+   Reading: electrode slope from the calibration, percent of theory. Accepted from 95 to 102. The run stops if it is outside.
+   Reading: electrode zero from the calibration, mV. Accepted from -30 to 30. The run stops if it is outside.
+   Reading: time for the reading to settle in the second buffer, s. Accepted from 0 to 90. The run stops if it is outside.
+   Reading: buffer temperature on the titrator probe, C. Accepted from 20 to 30. The run stops if it is outside.
+s3. Weigh potassium hydrogen phthalate and titrate it to standardise the sodium hydroxide
+   Can be off here: burette_gain. Normally 1. A small error is 0.002. It cannot go below 0 or above 1.2.
+   Can be off here: khp_mg. Normally 60. A small error is 0.1. It cannot go below 0 or above 200.
+   Can be off here: balance_off_mg. Normally 0. A small error is 0.05. It cannot go below -50 or above 50.
+   Can be off here: khp_purity_frac. Normally 0.9995. A small error is 0.0005. It cannot go below 0 or above 1.
+   Can be off here: water_co2_umol. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 50.
+   Reading: 100 mg check weight on the balance, mg. Accepted from 99.8 to 100.2. The run stops if it is outside.
+   Reading: sodium hydroxide concentration from the phthalate titration, M. Accepted from 0.095 to 0.105. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Charge the jacketed vessel with 25 ml of buffered tributyrin emulsion, start the stirrer and warm to 37 C
+   Can be off here: vessel_ml. Normally 25. A small error is 0.3. It cannot go below 0 or above 50. It can still change later.
+   Can be off here: cylinder_err_ml. Normally 0. A small error is 0.3. It cannot go below -25 or above 25.
+   Can be off here: vessel_c. Normally 37. A small error is 0.2. It cannot go below 5 or above 95. It can still change later.
+   Can be off here: circulator_off_c. Normally 0. A small error is 0.2. It cannot go below -30 or above 55.
+   Can be off here: jacket_loss_c. Normally 0.3. A small error is 0.1. It cannot go below 0 or above 15.
+   Can be off here: stir_rpm. Normally 600. A small error is 20. It cannot go below 0 or above 2000. It can still change later.
+   Can be off here: stir_coupling_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: vessel temperature on the titrator probe, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: depth of the stirring vortex judged by eye, mm. Accepted from 2 to 10. The run stops if it is outside.
+   Reading: liquid level against the vessel graduations, ml. Accepted from 22 to 28. The run stops if it is outside.
+s5. Start the nitrogen blanket, bring the emulsion to pH 8.00 and record the blank rate for five minutes
+   Can be off here: vessel_ph. Normally 8. A small error is 0.02. It cannot go below 2 or above 12.8. It can still change later.
+   Can be off here: junction_mv. Normally 0. A small error is 1. It cannot go below -100 or above 100. It can still change later.
+   Can be off here: n2_ml_min. Normally 50. A small error is 5. It cannot go below 0 or above 500. It can still change later.
+   Can be off here: room_co2_ppm. Normally 450. A small error is 100. It cannot go below 350 or above 10000. It can still change later.
+   Can be off here: ester_self_umol_min. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: tip_seep_ul_min. Normally 0. A small error is 0.1. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: buffer_mM. Normally 2. A small error is 0.1. It cannot go below 0 or above 200.
+   Reading: vessel pH on the titrator at the end of the blank. Accepted from 7.95 to 8.05. The run stops if it is outside.
+   Reading: blank rate of base addition, ml/min. Accepted from 0 to 0.005. The run stops if it is outside.
+   Reading: nitrogen flow on the rotameter, ml/min. Accepted from 30 to 80. The run stops if it is outside.
+s6. Pipette 50 microlitres of the ice-cold lipase stock into the vessel
+   Can be off here: enzyme_ml. Normally 0.05. A small error is 0.0005. It cannot go below 0 or above 0.2.
+   Can be off here: pipette_err_ml. Normally 0. A small error is 0.0005. It cannot go below -0.05 or above 0.15.
+   Can be off here: ice_c. Normally 2. A small error is 1. It cannot go below 0 or above 40.
+   Can be off here: enzyme_live_frac. Normally 0.990947. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: thermometer in the ice bucket holding the stock, C. Accepted from 0 to 6. The run stops if it is outside.
+   Reading: length of bubbles seen in the dosing tube before the run, mm. Accepted from 0 to 5. The run stops if it is outside.
+s7. Hold pH 8.00 for ten minutes while the titrator records the base added
+   Can be off here: substrate_mM. Normally 20. A small error is 1. It cannot go below 0 or above 200.
+   Can be off here: droplet_um. Normally 3. A small error is 0.5. It cannot go below 0.1 or above 2000. It can still change later.
+   Can be off here: enzyme_mg_ml. Normally 0.5. A small error is 0.02. It cannot go below 0 or above 50.
+   Can be off here: foam_loss_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: plunger_slip_frac. Normally 0. A small error is 0.002. It cannot go below 0 or above 1.
+   Can be off here: clock_gain. Normally 1. A small error is 0.0005. It cannot go below 0.9 or above 1.1.
+   Reading: highest pH on the titrator trace during the hold. Accepted from 7.9 to 8.1. The run stops if it is outside.
+   Reading: vessel temperature on the titrator trace, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: nitrogen flow on the rotameter at the end of the hold, ml/min. Accepted from 30 to 80. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Measure the protein in the lipase stock at 280 nm, recheck the electrode in pH 7 buffer and read the specific activity
+   Can be off here: cuvette_path_cm. Normally 1. A small error is 0.005. It cannot go below 0.1 or above 1.1.
+   Can be off here: spec_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 2.
+   Can be off here: spec_zero_a. Normally 0. A small error is 0.003. It cannot go below -1 or above 3.
+   Can be off here: stock_haze_a. Normally 0.005. A small error is 0.005. It cannot go below 0 or above 3.
+   Reading: buffer blank in the spectrophotometer at 280 nm, absorbance. Accepted from -0.01 to 0.01. The run stops if it is outside.
+   Reading: lipase stock at 280 nm, absorbance. Accepted from 0.4 to 1. The run stops if it is outside.
+   Reading: lipase stock at 320 nm for haze, absorbance. Accepted from -0.02 to 0.05. The run stops if it is outside.
+   Reading: rinsed electrode back in pH 7.00 buffer, pH. Accepted from 6.95 to 7.05. The run stops if it is outside.

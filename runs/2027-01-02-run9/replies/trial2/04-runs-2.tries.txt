@@ -1,0 +1,22 @@
+TRY | junction_mv | up | 60
+  Set 60 too high at its own step: the result was 77.98. Every reading was in range.
+  Set 60 too high later, after the readings at its step: the result was 153.9. Out of range: highest pH on the titrator trace during the hold read 7.01, accepted 7.9 to 8.1.
+TRY | electrode_lag_s | up | 35
+  Set 70 too high at its own step: the result was 135.8. Out of range: time for the reading to settle in the second buffer, s read 375, accepted 0 to 90.
+  Set 70 too high later, after the readings at its step: the result was 135.8. Every reading was in range.
+TRY | line_air_ml | up | 100
+  Set 0.2 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was 144.1. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.09332, accepted 0.095 to 0.105.
+TRY | carbonated_frac | up | 50
+  Set 0.15 too high at its own step: the result was 153.9. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.08467, accepted 0.095 to 0.105.
+TRY | stir_rpm | down | 20
+  Set 400 too low at its own step: the result was 102.6. Out of range: depth of the stirring vortex judged by eye, mm read 0.5556, accepted 2 to 10.
+  Set 400 too low later, after the readings at its step: the result was 102.6. Every reading was in range.
+TRY | plunger_slip_frac | up | 100
+  Set 0.2 too high at its own step: the result was 193.1. Every reading was in range.
+TRY | enzyme_mg_ml | down | 12
+  Set 0.24 too low at its own step: the result was 152.8. Out of range: lipase stock at 280 nm, absorbance read 0.343, accepted 0.4 to 1.
+TRY | buffer7_ph | down | 40
+  Set 0.4 too low at its own step: the result was 147.2. Out of range: electrode slope from the calibration, percent of theory read 111.6, accepted 95 to 102.
+  Set 0.4 too low later, after the readings at its step: the result was 153.9. Out of range: rinsed electrode back in pH 7.00 buffer, pH read 6.6, accepted 6.95 to 7.05.
+For comparison: a run with nothing off gives 153.9. A run with no real effect gives 4.288e-16.

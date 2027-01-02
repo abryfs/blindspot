@@ -1,0 +1,65 @@
+TRY | naoh_M | up | 100
+  Set 0.05 too high at its own step: the result was 153.9. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.1495, accepted 0.095 to 0.105.
+  Set 0.05 too high later, after the readings at its step: the result was 101.5. Every reading was in range.
+TRY | line_air_ml | up | 50
+  Set 0.1 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was 148.9. Every reading was in range.
+TRY | electrode_mv | up | 25
+  Set 25 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 25 too high later, after the readings at its step: the result was 136.8. Out of range: rinsed electrode back in pH 7.00 buffer, pH read 6.571, accepted 6.95 to 7.05.
+TRY | electrode_mv | down | 25
+  Set 25 too low at its own step: the result was 153.9. Every reading was in range.
+  Set 25 too low later, after the readings at its step: the result was 106.9. Out of range: vessel pH on the titrator at the end of the blank read 8.412, accepted 7.95 to 8.05; highest pH on the titrator trace during the hold read 8.412, accepted 7.9 to 8.1; rinsed electrode back in pH 7.00 buffer, pH read 7.429, accepted 6.95 to 7.05.
+TRY | electrode_slope_frac | down | 20
+  Set 0.1 too low at its own step: the result was 153.9. Out of range: electrode slope from the calibration, percent of theory read 88.5, accepted 95 to 102.
+  Set 0.1 too low later, after the readings at its step: the result was 152.6. Every reading was in range.
+TRY | electrode_lag_s | up | 40
+  Set 80 too high at its own step: the result was 133.2. Out of range: time for the reading to settle in the second buffer, s read 425, accepted 0 to 90.
+  Set 80 too high later, after the readings at its step: the result was 133.2. Every reading was in range.
+TRY | buffer7_ph | down | 25
+  Set 0.25 too low at its own step: the result was 151.2. Out of range: electrode slope from the calibration, percent of theory read 106.7, accepted 95 to 102.
+  Set 0.25 too low later, after the readings at its step: the result was 153.9. Out of range: rinsed electrode back in pH 7.00 buffer, pH read 6.75, accepted 6.95 to 7.05.
+TRY | buffer10_ph | up | 15
+  Set 0.3 too high at its own step: the result was 152.9. Out of range: electrode slope from the calibration, percent of theory read 108.3, accepted 95 to 102.
+TRY | probe_off_c | up | 30
+  Set 6 too high at its own step: the result was 153.9. Out of range: buffer temperature on the titrator probe, C read 31, accepted 20 to 30; vessel temperature on the titrator probe, C read 43, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 43, accepted 36.5 to 37.5.
+  Set 6 too high later, after the readings at its step: the result was 153.9. Out of range: vessel temperature on the titrator probe, C read 43, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 43, accepted 36.5 to 37.5.
+TRY | probe_off_c | down | 30
+  Set 6 too low at its own step: the result was 153.9. Out of range: buffer temperature on the titrator probe, C read 19, accepted 20 to 30; vessel temperature on the titrator probe, C read 31, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 31, accepted 36.5 to 37.5.
+  Set 6 too low later, after the readings at its step: the result was 151.7. Out of range: vessel temperature on the titrator trace, C read 31, accepted 36.5 to 37.5.
+TRY | buffer_c | up | 15
+  Set 15 too high at its own step: the result was 153.9. Out of range: buffer temperature on the titrator probe, C read 40, accepted 20 to 30.
+TRY | junction_mv | up | 30
+  Set 30 too high at its own step: the result was 129.9. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was 153.9. Out of range: highest pH on the titrator trace during the hold read 7.505, accepted 7.9 to 8.1.
+TRY | junction_mv | down | 30
+  Set 30 too low at its own step: the result was 129.7. Every reading was in range.
+  Set 30 too low later, after the readings at its step: the result was 97.51. Out of range: highest pH on the titrator trace during the hold read 8.495, accepted 7.9 to 8.1.
+TRY | vessel_ph | down | 20
+  Set 0.4 too low at its own step: the result was 199.5. Out of range: vessel pH on the titrator at the end of the blank read 7.6, accepted 7.95 to 8.05.
+  Set 0.4 too low later, after the readings at its step: the result was 153.9. Out of range: highest pH on the titrator trace during the hold read 7.6, accepted 7.9 to 8.1.
+TRY | stir_rpm | down | 15
+  Set 300 too low at its own step: the result was 153.9. Out of range: depth of the stirring vortex judged by eye, mm read 1.25, accepted 2 to 10.
+  Set 300 too low later, after the readings at its step: the result was 153.9. Every reading was in range.
+TRY | stir_coupling_frac | down | 20
+  Set 0.4 too low at its own step: the result was 153.9. Out of range: depth of the stirring vortex judged by eye, mm read 1.8, accepted 2 to 10.
+TRY | substrate_mM | down | 12
+  Set 12 too low at its own step: the result was 123.1. Every reading was in range.
+TRY | enzyme_ml | down | 40
+  Set 0.02 too low at its own step: the result was 92.34. Every reading was in range.
+TRY | ice_c | up | 30
+  Set 30 too high at its own step: the result was 86.78. Out of range: thermometer in the ice bucket holding the stock, C read 32, accepted 0 to 6.
+TRY | spec_zero_a | up | 40
+  Set 0.12 too high at its own step: the result was 130.1. Out of range: buffer blank in the spectrophotometer at 280 nm, absorbance read 0.12, accepted -0.01 to 0.01; lipase stock at 320 nm for haze, absorbance read 0.1229, accepted -0.02 to 0.05.
+TRY | stock_haze_a | up | 8
+  Set 0.04 too high at its own step: the result was 145. Every reading was in range.
+TRY | tip_seep_ul_min | up | 50
+  Set 5 too high at its own step: the result was 128.3. Out of range: vessel pH on the titrator at the end of the blank read 8.073, accepted 7.95 to 8.05.
+  Set 5 too high later, after the readings at its step: the result was 134.1. Every reading was in range.
+TRY | vessel_ml | up | 30
+  Set 9 too high at its own step: the result was 153.9. Out of range: liquid level against the vessel graduations, ml read 34, accepted 22 to 28.
+  Set 9 too high later, after the readings at its step: the result was 153.9. Every reading was in range.
+TRY | line_air_ml | up | 10
+  Set 0.02 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 0.02 too high later, after the readings at its step: the result was 152.9. Every reading was in range.
+For comparison: a run with nothing off gives 153.9. A run with no real effect gives 4.288e-16.

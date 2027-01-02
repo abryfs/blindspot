@@ -1,0 +1,41 @@
+air_c | LEAVE | temperature readings and logger should expose it
+chamber_probe_err_c | LEAVE | canopy logger catches errors large enough to matter
+rh_pct | LEAVE | humidity display and saved chart show it
+rh_probe_err_pct | LEAVE | hidden, but humidity likely affects the difference little
+par_treated_umol | MARK | can drift unseen after the meter check
+par_control_umol | MARK | can drift unseen after the meter check
+light_meter_gain | MARK | meter check hides it; large gain means dim light
+stock_mM | LEAVE | feed conductivity catches it
+stock_pipette_err_ml | LEAVE | feed conductivity should catch it
+feed_mM | LEAVE | feed conductivity catches large errors
+control_nitrate_mM | MARK | control feed is never measured
+feed_ph | MARK | later drift is unread and cut the result heavily
+ph_meter_err | MARK | nearly erased the effect with readings in range
+ec_meter_gain | LEAVE | only distorts the conductivity reading
+treated_feed_ml | LEAVE | pot weighing limits it; little loss
+control_feed_ml | LEAVE | pot weighing limits it; little effect
+mislabelled_frac | MARK | mixes treatments and no reading sees it
+pot_balance_err_g | LEAVE | affects the weighing, not the result
+logger_err_c | LEAVE | only affects a reading
+day_h | LEAVE | logger light hours catch it
+days_fed | MARK | a very short feeding period would go unseen
+area_treated_cm2 | MARK | undersized discs can pass the weight range
+area_control_cm2 | MARK | oversized discs can pass the weight range
+freeze_delay_min | LEAVE | modest loss even at long delays
+leaf_rank_gap | MARK | large loss with every reading in range
+freezer_c | LEAVE | chart catches it during storage; later change was harmless
+freezer_probe_err_c | LEAVE | hidden warming is limited to about -40 C
+days_stored | LEAVE | little decay expected at -80 C
+bench_thaw_min | MARK | unseen, with a fifth or more lost
+extract_treated_ml | MARK | over a quarter lost within the graduation range
+extract_control_ml | MARK | low volume inflates control within range
+acetone_pct | MARK | moderate dilution could pass readings and lose extraction
+extracted_frac | MARK | about a fifth lost with readings in range
+rotor_g | LEAVE | tachometer display catches it
+turbidity_au | LEAVE | 750 nm reading should correct it
+light_exposure_min | MARK | large loss with no reading out
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | shorter path shrinks difference while control stays in range
+stray_light_frac | LEAVE | only modest loss even at maximum
+blank_au | LEAVE | offset cancels in the difference
+carryover_frac | MARK | halved the result unseen

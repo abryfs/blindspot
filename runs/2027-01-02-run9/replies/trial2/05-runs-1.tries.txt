@@ -1,0 +1,16 @@
+TRY | seal_leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was 0.4. Every reading was in range.
+TRY | mfc_gain | up | 10
+  Set 0.1 too high at its own step: the result was 0.8182. Every reading was in range.
+TRY | o2_sensor_off | up | 8
+  Set 0.004 too high at its own step: the result was 0.9683. Every reading was in range.
+  Set 0.004 too high later, after the readings at its step: the result was 0. Out of range: outlet O2 trace, percent read 21.1, accepted 20.4 to 21; computed VO2, ml/min read -0.75, accepted 0.5 to 3.
+TRY | cabinet_c | up | 20
+  Set 6 too high at its own step: the result was 1. Out of range: cabinet probe, C read 28, accepted 20 to 24.
+  Set 6 too high later, after the readings at its step: the result was 1. Every reading was in range.
+TRY | flow_lpm | up | 10
+  Set 0.05 too high at its own step: the result was 0.8182. Every reading was in range.
+  Set 0.05 too high later, after the readings at its step: the result was 0.8182. Every reading was in range.
+TRY | animal_mass_g | up | 80
+  Set 8 too high at its own step: the result was 1. Every reading was in range.
+For comparison: a run with nothing off gives 1. A run with no real effect gives 0.

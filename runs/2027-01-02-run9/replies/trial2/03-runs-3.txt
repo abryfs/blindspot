@@ -1,0 +1,32 @@
+flask_g | LEAVE | tare cancels in the weighing difference
+flask_wet_g | MARK | water in the tare later evaporates, lowering yield unnoticed
+balance_zero_g | LEAVE | constant offset cancels, later shift fails empty-pan check
+balance_gain | LEAVE | check weight catches any error large enough to matter
+solution_ml | MARK | a moderate shortfall stays within level and receiver ranges
+transfer_fraction | MARK | practice run lost much yield with all readings in range
+water_ml | LEAVE | leftover water would add mass, not remove it
+fines_g | LEAVE | solids mainly raise the apparent yield
+bath_c | LEAVE | temperature display catches meaningful shifts
+bath_sensor_off_c | LEAVE | large errors show as bumping, receiver or leftover liquid
+bath_level_cm | LEAVE | level is read, and poor heating leaves liquid
+coolant_c | LEAVE | affects solvent recovery, not product
+chiller_sensor_off_c | LEAVE | affects condensation, not product in the flask
+coolant_flow_lpm | LEAVE | affects condensation, not product
+rotation_rpm | LEAVE | encoder reads it, and bumping shows in the trap
+drive_slip | LEAVE | resulting bumping or leftover liquid should be seen
+immersed_fraction | LEAVE | effects show as leftover liquid or bumping
+joint_leak_mbar_lps | LEAVE | vacuum reading and leftover liquid reveal it
+pressure_mbar | LEAVE | controller reading and trap catch it
+gauge_off_mbar | LEAVE | over-vacuum bumps into the trap, under-vacuum leaves liquid
+pump_lps | LEAVE | weak pumping shows in pressure or leftover liquid
+bumped_fraction | LEAVE | trap catches losses beyond a few percent
+evap_time_off_min | LEAVE | short runs leave visible liquid
+solvent_left_ml | LEAVE | leftover solvent only adds mass or is dried off
+vapour_probe_off_c | LEAVE | only a saved reading, no effect on product
+decomposed_fraction | MARK | product can be lost with no reading sensitive to it
+line_mbar | LEAVE | poor vacuum adds mass, and it cannot go much lower
+pirani_gain | LEAVE | only the gauge display, little effect on mass
+foamed_fraction | MARK | loss on the high vacuum line has no reading
+dry_time_off_min | LEAVE | long drying barely changed the yield
+outside_wet_g | LEAVE | only raises the apparent yield
+flask_over_room_c | LEAVE | 50 degrees over cost only about 1.5 points

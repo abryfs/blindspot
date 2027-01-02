@@ -1,0 +1,20 @@
+TRY | bench_thaw_min | up | 60
+  Set 120 too high at its own step: the result was 8.309. Every reading was in range.
+TRY | light_exposure_min | up | 100
+  Set 500 too high at its own step: the result was 3.89. Out of range: control extract at 663 nm, AU read 0.2237, accepted 0.3 to 1.2.
+  Set 500 too high later, after the readings at its step: the result was 3.89. Out of range: control extract at 663 nm, AU read 0.2237, accepted 0.3 to 1.2.
+TRY | freeze_delay_min | up | 100
+  Set 100 too high at its own step: the result was 8.647. Every reading was in range.
+TRY | freezer_c | up | 20
+  Set 60 too high at its own step: the result was 8.472. Out of range: freezer chart temperature over storage, C read -20, accepted -90 to -70.
+  Set 60 too high later, after the readings at its step: the result was 10.55. Every reading was in range.
+TRY | acetone_pct | down | 30
+  Set 30 too low at its own step: the result was 5.071. Out of range: green left in the pellet by eye, fraction read 0.5443, accepted 0 to 0.25; control extract at 663 nm, AU read 0.2901, accepted 0.3 to 1.2.
+TRY | days_fed | down | 20
+  Set 6 too low at its own step: the result was 9.487. Every reading was in range.
+TRY | stock_mM | down | 25
+  Set 500 too low at its own step: the result was 8.634. Out of range: conductivity of treated feed, mS/cm read 1.25, accepted 1.7 to 2.1.
+TRY | feed_ph | up | 20
+  Set 2 too high at its own step: the result was 1.867. Out of range: pH meter in feed read 7.8, accepted 5.6 to 6.
+  Set 2 too high later, after the readings at its step: the result was 1.867. Every reading was in range.
+For comparison: a run with nothing off gives 10.55. A run with no real effect gives 0.09863.

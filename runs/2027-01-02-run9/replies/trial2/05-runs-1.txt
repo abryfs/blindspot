@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | baseline and span limits keep the scaling error small
+co2_span_true | LEAVE | CO2 scaling barely moves energy expenditure
+o2_sensor_off | MARK | a later shift smaller than the one tried can erase much signal unseen
+co2_sensor_off | LEAVE | CO2 terms largely cancel in energy expenditure
+inlet_o2_frac | LEAVE | stored baseline absorbs the true inlet value
+inlet_co2_frac | LEAVE | baseline subtraction cancels it
+scrubber_leak | MARK | untested; wet baseline could shrink the O2 difference within range
+flow_lpm | MARK | 10% flow error lost about 18% unseen
+mfc_off_lpm | MARK | flow error fits inside the bubble-check window
+mfc_gain | MARK | practice run lost about 18% with readings in range
+animal_mass_g | LEAVE | large mass error had no effect
+balance_off_g | LEAVE | mass error does not move the result
+seal_leak_frac | MARK | leak removed 60% with readings in range
+cabinet_c | MARK | warm was harmless, but an untested later cooling could mask the effect
+thermostat_off_c | LEAVE | real temperature shift is limited by the probe range
+temp_sensor_off_c | MARK | untested; could hide a cold cabinet behind a normal reading
+ms_vo2 | MARK | low animal metabolism could shrink the effect; VO2 is only saved
+resp_quotient | LEAVE | little influence on energy expenditure
+analyzer_logger_drift | MARK | small drift can cancel the O2 difference while traces stay in range

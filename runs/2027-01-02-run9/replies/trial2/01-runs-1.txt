@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | Large errors show in water or waste weight; little effect on result
+pump_speed_err_frac | LEAVE | Large errors change the weights; small ones barely matter
+balance_gain_err_frac | LEAVE | Mainly distorts weighings, not the exchange much
+cal_timer_err_s | LEAVE | Large errors fail the water weight
+stock_mm | MARK | Weak stock lowers dose, and nothing reads concentration
+pipette_err_frac | MARK | Under-dosing is invisible to all readings
+medium_ml | LEAVE | Large errors show on bottle graduations; small dilution matters little
+medium_conc_um | MARK | Compound can be lost or wrong with no reading
+medium_ph | MARK | Can drift after the only pH check
+ph_meter_off | LEAVE | Affects the reading, not the medium itself
+cell_viable_frac | MARK | Poorly viable cells respond less, unseen by cover checks
+confluence_frac | LEAVE | Cover is checked twice and largely cancels in the ratio
+line_air_ml | LEAVE | Visible air or short waste weight; small amounts harmless
+connector_leak_frac | LEAVE | Large leaks show in waste weight or dish level
+dish_ml | LEAVE | Level checked at mounting and after exchange
+lamp_rel | LEAVE | Reference slide limits any unnoticed drift to a modest loss
+camera_offset_counts | LEAVE | Removed by background subtraction
+base_focus_err_um | LEAVE | Dim baseline would inflate the rise, not flatten it
+medium_glow_counts | LEAVE | Removed by background subtraction
+tube_slip_frac | LEAVE | Harmful sizes fail the waste weight
+outflow_ratio | LEAVE | Practice run caught it by weight and level, with no loss
+flow_ml_min | LEAVE | Meaningful flow errors change the waste weight
+incubator_off_c | LEAVE | Logger catches large offsets; about 1 C slips through
+incubator_c | LEAVE | Display and independent logger cover it
+co2_off_pct | MARK | Practice run lost much of the effect with all readings in range
+co2_pct | LEAVE | Display shows it at start and end
+exchange_timer_err_min | LEAVE | Harmful errors change the waste weight
+dish_conc_um | MARK | Compound loss in the dish is never measured
+dish_ph | MARK | No pH reading of the dish
+cells_attached_frac | MARK | Substantial detachment can still pass the cover range
+waste_ml | LEAVE | Checked by weight and dish level
+hold_err_h | MARK | No reading checks the hold duration
+evaporated_ml | MARK | No level check after the overnight hold
+logger_off_c | LEAVE | Only alters the logger reading, not the cells
+contamination_frac | MARK | Practice run lost much of the effect, haze stayed in range
+final_focus_err_um | MARK | Practice run erased the effect with all readings in range
+bleach_frac | MARK | Dims final cells only; slide and background miss it
+ambient_counts | LEAVE | Subtracted with background, and large values fail the range
+exposure_err_frac | LEAVE | Reference slide limits unnoticed error to a modest loss

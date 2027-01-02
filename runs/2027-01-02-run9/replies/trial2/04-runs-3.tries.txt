@@ -1,0 +1,22 @@
+TRY | droplet_um | up | 60
+  Set 30 too high at its own step: the result was 57.71. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was 153.9. Every reading was in range.
+TRY | substrate_mM | down | 15
+  Set 15 too low at its own step: the result was 102.6. Every reading was in range.
+TRY | junction_mv | up | 25
+  Set 25 too high at its own step: the result was 136.8. Every reading was in range.
+  Set 25 too high later, after the readings at its step: the result was 153.9. Out of range: highest pH on the titrator trace during the hold read 7.588, accepted 7.9 to 8.1.
+TRY | buffer7_ph | up | 25
+  Set 0.25 too high at its own step: the result was 151.3. Out of range: electrode slope from the calibration, percent of theory read 90.32, accepted 95 to 102.
+  Set 0.25 too high later, after the readings at its step: the result was 153.9. Out of range: rinsed electrode back in pH 7.00 buffer, pH read 7.25, accepted 6.95 to 7.05.
+TRY | line_air_ml | up | 100
+  Set 0.2 too high at its own step: the result was 153.9. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was 144.1. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.09332, accepted 0.095 to 0.105.
+TRY | stir_coupling_frac | down | 25
+  Set 0.5 too low at its own step: the result was 153.9. Out of range: depth of the stirring vortex judged by eye, mm read 1.25, accepted 2 to 10.
+TRY | probe_off_c | up | 25
+  Set 5 too high at its own step: the result was 153.9. Out of range: vessel temperature on the titrator probe, C read 42, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 42, accepted 36.5 to 37.5.
+  Set 5 too high later, after the readings at its step: the result was 153.9. Out of range: vessel temperature on the titrator probe, C read 42, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 42, accepted 36.5 to 37.5.
+TRY | stock_haze_a | up | 20
+  Set 0.1 too high at its own step: the result was 133.5. Out of range: lipase stock at 320 nm for haze, absorbance read 0.06153, accepted -0.02 to 0.05.
+For comparison: a run with nothing off gives 153.9. A run with no real effect gives 4.288e-16.

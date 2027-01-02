@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | span factor is checked to ±5%, and a gain error only rescales
+co2_span_true | LEAVE | span factor is checked to ±5%, and CO2 barely enters VO2
+o2_sensor_off | LEAVE | additive offset shifts both groups equally, so the effect stays
+co2_sensor_off | LEAVE | additive offset, and CO2 has little influence on VO2
+inlet_o2_frac | LEAVE | baseline is range-checked, and an offset doesn't cancel a group difference
+inlet_co2_frac | LEAVE | tiny additive baseline term with little effect on VO2
+scrubber_leak | LEAVE | small additive effect on the gas difference
+flow_lpm | MARK | later flow drift leaves the assumed flow wrong, shrinking computed VO2 while the O2 trace stays in range
+mfc_off_lpm | LEAVE | the bubble check bounds it, and it is a small offset
+mfc_gain | LEAVE | the bubble check bounds the gain to about 10%
+animal_mass_g | LEAVE | the balance reading bounds it and it is only mild scaling
+balance_off_g | LEAVE | the balance reading bounds it, so only mild scaling
+seal_leak_frac | MARK | leaking room air dilutes the O2 drop and can cut the effect a lot with the traces still in range
+cabinet_c | LEAVE | temperature shifts baseline EE but doesn't erase a treatment difference
+thermostat_off_c | LEAVE | the probe reading bounds it, and it is a baseline shift
+temp_sensor_off_c | LEAVE | the probe reading bounds it, and it is a baseline shift
+ms_vo2 | LEAVE | this is the true signal, not a distortion of it
+resp_quotient | LEAVE | only a modest scaling of heat per unit VO2
+analyzer_logger_drift | LEAVE | additive shift affects both groups equally

@@ -1,0 +1,44 @@
+naoh_bottle_M | LEAVE | standardisation range limits the error to a few percent
+carbonated_frac | LEAVE | large amounts should push the standardisation out of range
+naoh_M | MARK | a change after standardisation would go unread and scale the result
+line_air_ml | MARK | air entering after the last bubble check could swallow delivered base
+electrode_mv | LEAVE | the pH 7 recheck catches meaningful offset drift
+electrode_slope_frac | MARK | later slope loss is invisible in pH 7 buffer and shifts true pH
+electrode_lag_s | MARK | lag arising after calibration could slow dosing unnoticed
+buffer7_ph | LEAVE | slope and recheck readings limit it to a small shift
+buffer10_ph | LEAVE | slope range keeps the error at pH 8 small
+buffer_c | LEAVE | temperature range leaves only a minor calibration error
+probe_off_c | LEAVE | temperature readings catch any sizeable offset
+burette_gain | LEAVE | largely cancels through standardisation, which also bounds it
+khp_mg | LEAVE | concentration range bounds the effect
+balance_off_mg | LEAVE | check weight and concentration range bound it
+khp_purity_frac | LEAVE | concentration range bounds the effect
+water_co2_umol | LEAVE | concentration range bounds the effect
+vessel_ml | LEAVE | total activity barely depends on volume within level limits
+cylinder_err_ml | LEAVE | level check bounds it, with little effect on rate
+vessel_c | LEAVE | temperature readings catch it
+circulator_off_c | LEAVE | vessel temperature readings catch it
+jacket_loss_c | LEAVE | vessel temperature readings catch it
+stir_rpm | MARK | stirring can drop after the vortex check and starve the interface
+stir_coupling_frac | LEAVE | vortex check catches large slip, and it cannot worsen later
+vessel_ph | LEAVE | pH readings hold it close to 8
+junction_mv | MARK | a shift at blank time moves true pH with all readings normal
+n2_ml_min | LEAVE | rotameter bounds it, and CO2 uptake would not hide activity much
+room_co2_ppm | LEAVE | blanketed and blank-corrected, with little loss of effect
+ester_self_umol_min | LEAVE | blank subtraction and blank limit cover it
+tip_seep_ul_min | MARK | seepage starting after the blank replaces recorded base
+buffer_mM | LEAVE | pH-stat rate is hardly affected at constant pH
+enzyme_ml | MARK | short enzyme delivery has no reading
+pipette_err_ml | MARK | pipetting error directly removes activity unseen
+ice_c | LEAVE | ice bucket thermometer catches warming
+enzyme_live_frac | MARK | inactivated enzyme shows in no reading
+substrate_mM | MARK | practice run lost a third with all readings in range
+droplet_um | MARK | practice run lost most of the effect unseen
+enzyme_mg_ml | LEAVE | the protein measurement follows the true stock concentration
+foam_loss_frac | MARK | enzyme lost to foam is not read
+plunger_slip_frac | LEAVE | slip should overstate recorded base rather than flatten the result
+clock_gain | LEAVE | limited to about ten percent
+cuvette_path_cm | LEAVE | can only overstate protein by about ten percent
+spec_gain | MARK | high gain overstates protein while blank and range still pass
+spec_zero_a | LEAVE | buffer blank reading catches it
+stock_haze_a | LEAVE | the 320 nm limit keeps the loss to about a tenth

@@ -1,0 +1,53 @@
+TRY | freezer_probe_err_c | down | 30
+  Set 60 too low at its own step: it cannot go that far. Nothing was run.
+TRY | freezer_c | up | 20
+  Set 60 too high at its own step: the result was 8.472. Out of range: freezer chart temperature over storage, C read -20, accepted -90 to -70.
+  Set 60 too high later, after the readings at its step: the result was 10.55. Every reading was in range.
+TRY | bench_thaw_min | up | 60
+  Set 120 too high at its own step: the result was 8.309. Every reading was in range.
+TRY | light_exposure_min | up | 60
+  Set 300 too high at its own step: the result was 5.801. Every reading was in range.
+  Set 300 too high later, after the readings at its step: the result was 5.801. Every reading was in range.
+TRY | freeze_delay_min | up | 60
+  Set 60 too high at its own step: the result was 9.364. Every reading was in range.
+TRY | leaf_rank_gap | up | 10
+  Set 3 too high at its own step: the result was 4.336. Every reading was in range.
+TRY | leaf_rank_gap | down | 10
+  Set 3 too low at its own step: the result was 16.76. Every reading was in range.
+TRY | area_treated_cm2 | up | 8
+  Set 0.8 too high at its own step: the result was 17.45. Out of range: fresh weight of treated discs, mg read 86.4, accepted 60 to 85.
+TRY | extract_treated_ml | up | 9
+  Set 0.9 too high at its own step: the result was 7.702. Every reading was in range.
+  Set 0.9 too high later, after the readings at its step: the result was 7.702. Every reading was in range.
+TRY | acetone_pct | down | 30
+  Set 30 too low at its own step: the result was 5.071. Out of range: green left in the pellet by eye, fraction read 0.5443, accepted 0 to 0.25; control extract at 663 nm, AU read 0.2901, accepted 0.3 to 1.2.
+TRY | extracted_frac | down | 10
+  Set 0.2 too low at its own step: the result was 8.339. Every reading was in range.
+TRY | carryover_frac | up | 50
+  Set 0.5 too high at its own step: the result was 5.225. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.03 too high at its own step: the result was 8.852. Every reading was in range.
+TRY | wavelength_err_nm | up | 20
+  Set 8 too high at its own step: the result was 6.776. Out of range: start-up wavelength test on the 656.1 nm lamp line, nm read 664.1, accepted 655.1 to 657.1.
+TRY | light_meter_gain | up | 10
+  Set 0.5 too high at its own step: the result was 9.585. Every reading was in range.
+TRY | light_meter_gain | down | 8
+  Set 0.4 too low at its own step: the result was 11.48. Every reading was in range.
+TRY | stock_mM | down | 20
+  Set 400 too low at its own step: the result was 9.199. Out of range: conductivity of treated feed, mS/cm read 1.38, accepted 1.7 to 2.1.
+TRY | ec_meter_gain | up | 10
+  Set 0.3 too high at its own step: the result was 10.55. Out of range: conductivity of treated feed, mS/cm read 2.47, accepted 1.7 to 2.1.
+TRY | feed_ph | up | 20
+  Set 2 too high at its own step: the result was 1.867. Out of range: pH meter in feed read 7.8, accepted 5.6 to 6.
+  Set 2 too high later, after the readings at its step: the result was 1.867. Every reading was in range.
+TRY | ph_meter_err | down | 25
+  Set 2.5 too low at its own step: the result was 0.7492. Every reading was in range.
+TRY | chamber_probe_err_c | down | 16
+  Set 8 too low at its own step: the result was 4.798. Out of range: canopy logger temperature over the period, C read 30, accepted 20 to 24; control extract at 663 nm, AU read 0.2747, accepted 0.3 to 1.2.
+TRY | days_fed | down | 20
+  Set 6 too low at its own step: the result was 9.487. Every reading was in range.
+TRY | treated_feed_ml | down | 7
+  Set 14 too low at its own step: the result was 9.722. Out of range: weight gain of a treated pot on feeding, g read 36, accepted 42 to 58.
+TRY | pot_balance_err_g | up | 30
+  Set 15 too high at its own step: the result was 10.55. Out of range: weight gain of a treated pot on feeding, g read 65, accepted 42 to 58; weight gain of a control pot on feeding, g read 65, accepted 42 to 58.
+For comparison: a run with nothing off gives 10.55. A run with no real effect gives 0.09863.

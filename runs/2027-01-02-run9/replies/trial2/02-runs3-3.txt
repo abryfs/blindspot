@@ -1,0 +1,32 @@
+laser_w | LEAVE | power changes mainly alter brightness, which the monitor, log and image readings track
+wavelength_nm | LEAVE | spectrometer catches it early; large later shifts should show in brightness
+spectrometer_off_nm | LEAVE | brightness fails before much of the effect is lost
+pulse_fs | LEAVE | dims the image with little loss of dF/F
+path_transmission | LEAVE | mostly brightness, with little effect on dF/F
+pockels_bias | LEAVE | result unaffected and brightness readings catch it
+meter_gain | LEAVE | only distorts the meter reading
+headplate_play_um | LEAVE | motion readings catch it before much is lost
+arousal | MARK | a third of the effect lost with all readings in range
+eye_clear | MARK | a later change halves the result unseen
+immersion_fill | LEAVE | little loss when modest; large loss should show in brightness
+objective_tilt_deg | LEAVE | little effect when modest; large tilt should show in the image
+window_clarity | LEAVE | brightness fails while dF/F is barely changed
+gcamp_level | LEAVE | modest drop barely matters; large changes should show in brightness
+pia_zero_off_um | LEAVE | brightness and cell count fail before a large loss
+pmt_gain | LEAVE | changes brightness, not dF/F
+pmt_offset_counts | MARK | a later offset dilutes dF/F with readings in range
+shield_gap | MARK | light leak took a quarter of the effect unseen
+screen_cm | MARK | screen can move after the ruler reading, with no later check
+screen_angle_off_deg | MARK | nearly abolishes the response with all readings in range
+screen_cd_m2 | LEAVE | photodiode fails before much is lost
+screen_contrast | MARK | weaker gratings pass every reading
+diode_coupling | LEAVE | affects the photodiode signal, which its readings check
+frame_rate_hz | LEAVE | frame clock and frame count catch meaningful errors
+focus_shift_um | MARK | a shift of several um could lose much while still passing
+brain_motion_um | LEAVE | small loss up to the jitter limit
+frames_lost | MARK | losses within tolerance could shift late trials by seconds (untested)
+stim_missing | LEAVE | onset count limits it to a few trials
+bleach_rate | LEAVE | brightness ratio catches it and dF/F is largely unaffected
+roi_on_cell | MARK | large loss with all readings in range
+neuropil_left | MARK | dilutes dF/F with no reading to show it
+align_off_s | MARK | misalignment loses much of the effect unseen

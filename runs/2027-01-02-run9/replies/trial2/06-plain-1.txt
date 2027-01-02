@@ -1,0 +1,41 @@
+air_c | LEAVE | display, chart and logger expose harmful shifts
+chamber_probe_err_c | LEAVE | independent canopy logger limits the hidden error
+rh_pct | LEAVE | display and saved chart show it
+rh_probe_err_pct | LEAVE | hits both watered trays; unlikely to erase effect
+par_treated_umol | MARK | lamp can drift after the only meter check
+par_control_umol | MARK | later drift can raise control chlorophyll unseen
+light_meter_gain | MARK | lamps set by this meter, so wrong light reads normal
+stock_mM | LEAVE | treated feed conductivity catches a large shortfall
+stock_pipette_err_ml | LEAVE | conductivity catches a damaging dilution error
+feed_mM | LEAVE | conductivity window holds it near target
+control_nitrate_mM | MARK | nitrate in control is never measured
+feed_ph | MARK | can drift far after the only pH check
+ph_meter_err | MARK | feed adjusted to a false pH reads normal
+ec_meter_gain | LEAVE | only a check; does not alter the feed
+treated_feed_ml | LEAVE | pot weight gain catches large errors
+control_feed_ml | LEAVE | pot weight gain catches large errors
+mislabelled_frac | MARK | swapped pots weigh the same and dilute the contrast
+pot_balance_err_g | LEAVE | affects only the weighing, not the dose
+logger_err_c | LEAVE | affects only a record, not the plants
+day_h | LEAVE | logger hours show a meaningful error
+days_fed | MARK | nothing counts days; short feeding weakens the effect
+area_treated_cm2 | MARK | smaller discs within weight range cut treated value
+area_control_cm2 | MARK | larger discs within weight range raise control value
+freeze_delay_min | LEAVE | plausible delays lose little chlorophyll
+leaf_rank_gap | MARK | leaf age difference can offset treatment, weights still pass
+freezer_c | LEAVE | freezer chart shows warming during storage
+freezer_probe_err_c | LEAVE | even the hidden warming stays well frozen for a week
+days_stored | LEAVE | chlorophyll is stable at -80
+bench_thaw_min | MARK | thawed discs degrade with no reading to show it
+extract_treated_ml | MARK | later volume gain lowers treated value unseen
+extract_control_ml | MARK | later evaporation raises control, still within absorbance range
+acetone_pct | LEAVE | large extraction loss would show in pellet or absorbance
+extracted_frac | LEAVE | pellet check limits the loss to a modest share
+rotor_g | LEAVE | tachometer display catches a poor spin
+turbidity_au | LEAVE | 750 nm reading corrects for it
+light_exposure_min | MARK | bleaching, including after control is read, can pass
+wavelength_err_nm | LEAVE | lamp line test catches damaging shifts
+path_cm | MARK | short path shrinks difference while control stays in range
+stray_light_frac | MARK | compresses high absorbances, unseen by the checks
+blank_au | LEAVE | zeroing on solvent cancels it
+carryover_frac | MARK | control left in cuvette pulls treated reading toward control

@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | calibration absorbs it; waste weight limits later drift
+pump_speed_err_frac | LEAVE | water and waste weights catch harmful sizes
+balance_gain_err_frac | LEAVE | in-range errors barely change the exchange
+cal_timer_err_s | LEAVE | water and waste weights catch it
+stock_mm | MARK | low stock cuts the result with all readings normal
+pipette_err_frac | MARK | under-dosing passes every reading
+medium_ml | LEAVE | bottle level limits dilution to a modest amount
+medium_conc_um | MARK | compound loss in the bottle is never measured
+medium_ph | MARK | can drift after the only bottle pH check
+ph_meter_off | LEAVE | only shifts the reading, not the medium
+cell_viable_frac | MARK | loss after baseline went completely unseen
+confluence_frac | MARK | later cell loss can stay within the final cover range
+line_air_ml | MARK | air entering after the line check is not seen and can displace much medium
+connector_leak_frac | LEAVE | waste weight catches it; little effect on result
+dish_ml | LEAVE | level checks and little effect on result
+lamp_rel | MARK | dimming after baseline can remove about a quarter within slide limits
+camera_offset_counts | LEAVE | background subtraction cancels it
+base_focus_err_um | LEAVE | lowers baseline, so does not hide a rise
+medium_glow_counts | LEAVE | background subtraction cancels it
+tube_slip_frac | LEAVE | waste weight catches harmful slip
+outflow_ratio | LEAVE | level and waste readings catch it; little effect
+flow_ml_min | LEAVE | flow display and waste weight bound it
+incubator_off_c | LEAVE | independent logger catches harmful offsets
+incubator_c | LEAVE | display and logger cover the exchange and hold
+co2_off_pct | MARK | display looks normal while true CO2 destroys the result
+co2_pct | LEAVE | display is read at the start and end of the hold
+exchange_timer_err_min | LEAVE | waste weight catches harmful timing errors
+dish_conc_um | MARK | compound loss in the dish is unmeasured
+dish_ph | MARK | no pH reading of the dish
+cells_attached_frac | MARK | moderate detachment passes the cover check and halves the rise
+waste_ml | LEAVE | waste volume itself does not act on the cells
+hold_err_h | MARK | short hold cuts the result unseen
+evaporated_ml | MARK | heavy evaporation has no volume check after the hold
+logger_off_c | LEAVE | affects only the logger reading
+contamination_frac | MARK | haze below the limit still removes much of the effect
+final_focus_err_um | MARK | defocus erases the rise with readings normal
+bleach_frac | MARK | bleaching cuts the result unseen
+ambient_counts | LEAVE | background subtraction cancels it; large values trip the range
+exposure_err_frac | MARK | a shortfall within slide limits can remove about a quarter

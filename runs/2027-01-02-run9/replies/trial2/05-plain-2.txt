@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | span check limits the error to about ±5%, which scales both groups and keeps the effect
+co2_span_true | LEAVE | CO2 is a minor term in the calculation, and the span check bounds the error
+o2_sensor_off | LEAVE | a constant offset shifts both groups equally and leaves the difference intact
+co2_sensor_off | LEAVE | small constant offset with little influence on EE
+inlet_o2_frac | LEAVE | baseline reading bounds it, and it is a shared offset
+inlet_co2_frac | LEAVE | tiny term with little effect on EE
+scrubber_leak | LEAVE | baseline O2 check bounds it, and it is a shared bias
+flow_lpm | MARK | can change after the flow check, and a high flow shrinks the O2 difference toward noise while outlet readings stay in range
+mfc_off_lpm | LEAVE | the bubble flow-meter check bounds it to about ±10%
+mfc_gain | LEAVE | the bubble flow-meter check bounds it to about ±10%
+animal_mass_g | LEAVE | the balance range bounds it, and it scales both groups
+balance_off_g | LEAVE | the balance range bounds it, and it scales both groups
+seal_leak_frac | MARK | a leak dilutes the outlet gas difference by up to about half, yet outlet O2 and CO2 stay in range
+cabinet_c | LEAVE | the probe check bounds it, and the effect mostly persists
+thermostat_off_c | LEAVE | the probe range bounds it, and it is a shared shift
+temp_sensor_off_c | LEAVE | it only affects the probe reading, not the measurement
+ms_vo2 | LEAVE | this is the true animal signal, not a measurement artefact
+resp_quotient | LEAVE | it only changes the calorific conversion by a few percent
+analyzer_logger_drift | LEAVE | drift large enough to matter pushes the outlet trace out of range, and smaller drift is a shared offset

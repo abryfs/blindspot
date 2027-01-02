@@ -1,0 +1,19 @@
+o2_sensor_off | MARK | a later shift of 0.003 zeroed the result with every reading in range
+co2_sensor_off | MARK | a later shift cut the result to 0.64 with every reading in range
+o2_span_true | LEAVE | 40x fault shows in the readings and cost little; smaller sizes cost less
+co2_span_true | LEAVE | the span factor reading would catch it; CO2 has little effect on VO2
+inlet_o2_frac | LEAVE | result stayed at 1 in both directions
+inlet_co2_frac | LEAVE | result stayed at 1
+scrubber_leak | LEAVE | readings go out of range and the loss was small
+flow_lpm | MARK | result fell to about 0.85 at 8x, and a later change is not read
+mfc_off_lpm | MARK | result fell with every reading in range
+mfc_gain | MARK | result fell with every reading in range
+animal_mass_g | MARK | mass scales the result and stays in the balance range; balance error cost a lot
+balance_off_g | MARK | a 5 g error cut the result to 0.67 with every reading in range
+seal_leak_frac | MARK | result fell to 0.6 with every reading in range
+cabinet_c | MARK | result fell with every reading in range, and it can shift later
+thermostat_off_c | LEAVE | result stayed at 1, and larger errors show in the probe reading
+temp_sensor_off_c | LEAVE | result stayed at 1, and larger errors show in the probe reading
+ms_vo2 | LEAVE | it shifts the baseline and is unlikely to remove the effect
+resp_quotient | LEAVE | it only adjusts the calculation slightly
+analyzer_logger_drift | MARK | a drift of 0.004 zeroed the result, and smaller drifts may stay in range

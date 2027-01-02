@@ -1,0 +1,32 @@
+laser_w | LEAVE | Monitor, power meter, logged output and brightness limit any meaningful drop
+wavelength_nm | MARK | Can retune after the spectrometer check; brightness can be compensated while calcium sensitivity is lost
+spectrometer_off_nm | MARK | Tuning to a shifted spectrometer reads 920 at the wrong wavelength
+pulse_fs | LEAVE | Mainly dims the signal, which power and gain offset; dF/F largely survives
+path_transmission | LEAVE | Mostly changes brightness, not dF/F; large losses trip readings
+pockels_bias | LEAVE | Little effect on dF/F within accepted power and brightness
+meter_gain | LEAVE | Only distorts the power reading, not the response
+headplate_play_um | LEAVE | Harmful looseness should show as jitter or image shift
+arousal | MARK | Visual responses can weaken while pupil stays within its wide range
+eye_clear | MARK | A partly obscured eye weakens vision; tracker and pupil may still pass
+immersion_fill | LEAVE | Serious water loss should show in brightness or image checks
+objective_tilt_deg | LEAVE | Tolerated tilts matter little; large ones disrupt brightness or image match
+window_clarity | MARK | Haze adds scatter and background within the wide brightness range
+gcamp_level | MARK | Overexpression blunts responses while brightness is adjusted into range
+pia_zero_off_um | MARK | Wrong depth or layer can still yield enough cells
+pmt_gain | LEAVE | Scales signal and baseline together, so dF/F holds
+pmt_offset_counts | MARK | A later rise inflates baseline and dilutes dF/F, with no further dark check
+shield_gap | MARK | Screen arrives after the dark check; leaked light dilutes dF/F
+screen_cm | MARK | Screen can move after the ruler check, changing the visual stimulus
+screen_angle_off_deg | MARK | Stimulus can miss the receptive fields with no reading affected
+screen_cd_m2 | LEAVE | Moderate dimming changes mouse V1 responses little
+screen_contrast | MARK | Weak gratings cut responses; the corner photodiode need not show it
+diode_coupling | LEAVE | Affects only sync detection; real losses change the onset count
+frame_rate_hz | LEAVE | Meaningful change should fail the frame clock or frame count
+focus_shift_um | MARK | Cells leave the focal plane while mean brightness stays similar
+brain_motion_um | MARK | Accepted jitter and unseen depth motion can dilute cell signals
+frames_lost | MARK | Tolerated loss can shift frame alignment by a couple of seconds
+stim_missing | LEAVE | Onset count allows only a few missing trials
+bleach_rate | LEAVE | Tolerated bleaching barely changes dF/F
+roi_on_cell | MARK | Off-cell outlines dilute responses while cell count passes
+neuropil_left | MARK | Leftover neuropil dilutes cell dF/F with no check
+align_off_s | MARK | Misaligned traces flatten the evoked response with no check

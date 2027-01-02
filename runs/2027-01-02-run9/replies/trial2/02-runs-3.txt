@@ -1,0 +1,32 @@
+laser_w | LEAVE | power changes mostly alter brightness, not dF/F; large ones show in readings
+wavelength_nm | LEAVE | shows on spectrometer or as dimming; dF/F barely moves
+spectrometer_off_nm | LEAVE | 40 nm lost little and tripped brightness
+pulse_fs | LEAVE | dims the image and is flagged; dF/F barely changes
+path_transmission | LEAVE | acts as a power loss, caught by meter or brightness
+pockels_bias | LEAVE | power error should show on meter or image brightness
+meter_gain | LEAVE | measurement only, with little effect on dF/F
+headplate_play_um | LEAVE | large movement should show in jitter, shift or correlation checks
+arousal | MARK | 0.4 drop lost a third with every reading in range
+eye_clear | LEAVE | affects pupil tracking, not the response
+immersion_fill | LEAVE | 0.25 low lost almost nothing
+objective_tilt_deg | LEAVE | small tilt costs little; large tilt should show in readings
+window_clarity | LEAVE | clouding mainly dims, which brightness checks should catch
+gcamp_level | MARK | overexpression could blunt responses while brightness stays in range
+pia_zero_off_um | LEAVE | 150 um lost only a fifth and was flagged
+pmt_gain | LEAVE | scales signal without much changing dF/F
+pmt_offset_counts | MARK | a rise after the dark check inflates baseline and shrinks dF/F
+shield_gap | MARK | leaked light adds background the closed-shutter reading misses
+screen_cm | MARK | moving it after the ruler check is unseen and changes the stimulus
+screen_angle_off_deg | MARK | lost most of the effect with every reading in range
+screen_cd_m2 | LEAVE | moderate dimming should still drive visual cortex well
+screen_contrast | MARK | weak gratings cut responses and the corner diode may not notice
+diode_coupling | LEAVE | affects only the sync signal; missed onsets are counted
+frame_rate_hz | LEAVE | frame clock and frame count checks should catch it
+focus_shift_um | LEAVE | damaging shifts trip correlation and cell count; small ones may slip through
+brain_motion_um | LEAVE | damaging motion should show in jitter, shift or correlation
+frames_lost | LEAVE | tight frame count limits the timing drift, though some loss could pass
+stim_missing | LEAVE | onset count allows only a few missing trials
+bleach_rate | LEAVE | little effect on dF/F, and strong bleaching is flagged
+roi_on_cell | MARK | poor outlines dilute responses with no direct check
+neuropil_left | MARK | leftover neuropil inflates baseline and dilutes dF/F unseen
+align_off_s | MARK | 1 s offset lost a fifth unflagged; larger offsets lose more

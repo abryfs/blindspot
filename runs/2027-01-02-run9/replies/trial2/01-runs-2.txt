@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | large flow loss trips waste weight; small loss still exchanges fully
+pump_speed_err_frac | LEAVE | waste weight catches flow loss big enough to matter
+balance_gain_err_frac | LEAVE | calibration limits bound the flow error to harmless size
+cal_timer_err_s | LEAVE | calibration limits bound the flow error to harmless size
+stock_mm | MARK | wrong compound dose, no reading checks it
+pipette_err_frac | MARK | under-dosing is invisible to every reading
+medium_ml | LEAVE | saved level reading limits dilution to about 10%
+medium_conc_um | MARK | compound can be lost after make-up, unmeasured
+medium_ph | MARK | can drift after the pH check and spoil dish pH
+ph_meter_off | LEAVE | only affects the check, not the medium itself
+cell_viable_frac | MARK | later loss of viability passed all readings in practice
+confluence_frac | MARK | cell loss after baseline can stay within final cover range
+line_air_ml | LEAVE | at most a small share of the exchange volume
+connector_leak_frac | LEAVE | practice leak tripped waste weight and cost no effect
+dish_ml | LEAVE | level checks bound it; exchange has ample excess
+lamp_rel | MARK | dimming after baseline within slide limits removes about a quarter
+camera_offset_counts | LEAVE | removed by background subtraction
+base_focus_err_um | LEAVE | a blurred baseline does not hide a rise
+medium_glow_counts | LEAVE | removed by cell-free background subtraction
+tube_slip_frac | LEAVE | waste weight catches meaningful under-delivery
+outflow_ratio | LEAVE | high ratio harmless in practice; flooding shows in dish level
+flow_ml_min | LEAVE | waste weight catches meaningful flow errors
+incubator_off_c | LEAVE | independent logger holds true temperature within about 1 C
+incubator_c | LEAVE | display and logger bound it tightly
+co2_off_pct | MARK | display hides true CO2, which shifts pH unchecked
+co2_pct | LEAVE | display readings catch it, including at end of hold
+exchange_timer_err_min | LEAVE | short runs large enough to matter trip waste weight
+dish_conc_um | MARK | compound loss in the dish is unmeasured
+dish_ph | MARK | practice run nearly erased the effect with readings in range
+cells_attached_frac | MARK | detachment can pass the final cover limit yet lower signal
+waste_ml | LEAVE | affects the waste reading, not the exchange
+hold_err_h | MARK | much shorter holds lose more, and no reading shows it
+evaporated_ml | MARK | heavy evaporation could harm cells with no level check
+logger_off_c | LEAVE | affects only the logger reading
+contamination_frac | MARK | practice run lost much of the effect unnoticed
+final_focus_err_um | MARK | defocus lowers final signal with no focus check
+bleach_frac | MARK | lowers final cell signal; reference slide does not see it
+ambient_counts | LEAVE | removed by background subtraction
+exposure_err_frac | MARK | moderate short exposure stays within the slide range

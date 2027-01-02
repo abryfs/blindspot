@@ -1,0 +1,22 @@
+TRY | arousal | down | 4
+  Set 0.4 too low at its own step: the result was 20.59. Every reading was in range.
+  Set 0.4 too low later, after the readings at its step: the result was 20.59. Every reading was in range.
+TRY | eye_clear | down | 12
+  Set 0.6 too low at its own step: the result was 12.36. Out of range: pupil tracker confidence read 0.38, accepted 0.7 to 1.
+  Set 0.6 too low later, after the readings at its step: the result was 12.36. Every reading was in range.
+TRY | pulse_fs | up | 8
+  Set 120 too high at its own step: the result was 30.29. Every reading was in range.
+  Set 120 too high later, after the readings at its step: the result was 30.29. Every reading was in range.
+TRY | pia_zero_off_um | up | 15
+  Set 150 too high at its own step: the result was 24.86. Out of range: mean brightness of the live image, counts read 149.3, accepted 250 to 900; mean brightness of the first frames, counts read 149.3, accepted 250 to 900; cells found by the segmentation read 52.21, accepted 60 to 200; baseline fluorescence of the cells, counts read 103.5, accepted 150 to 900.
+TRY | focus_shift_um | up | 8
+  Set 16 too high at its own step: the result was 15.24. Out of range: correlation of the late frames with the reference image read 0.1521, accepted 0.6 to 1; cells found by the segmentation read 33.7, accepted 60 to 200; baseline fluorescence of the cells, counts read 70.38, accepted 150 to 900.
+  Set 16 too high later, after the readings at its step: the result was 15.24. Out of range: correlation of the late frames with the reference image read 0.1521, accepted 0.6 to 1; cells found by the segmentation read 33.7, accepted 60 to 200; baseline fluorescence of the cells, counts read 70.38, accepted 150 to 900.
+TRY | screen_contrast | down | 12
+  Set 0.6 too low at its own step: the result was 24.03. Every reading was in range.
+TRY | shield_gap | up | 10
+  Set 0.1 too high at its own step: the result was 25.05. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was 25.05. Every reading was in range.
+TRY | roi_on_cell | down | 7
+  Set 0.35 too low at its own step: the result was 21.61. Every reading was in range.
+For comparison: a run with nothing off gives 30.89. A run with no real effect gives 0.

@@ -1,0 +1,41 @@
+air_c | LEAVE | display, logger and chart temperatures expose meaningful drifts
+chamber_probe_err_c | LEAVE | independent canopy logger limits the hidden error
+rh_pct | LEAVE | humidity is charted and has little effect on chlorophyll
+rh_probe_err_pct | LEAVE | little effect on the chlorophyll difference
+par_treated_umol | MARK | lamp can drop after the only light check
+par_control_umol | LEAVE | control light changes unlikely to remove much of the difference
+light_meter_gain | MARK | passes its own check; run lost 17%, larger errors likely more
+stock_mM | LEAVE | treated feed conductivity would catch it
+stock_pipette_err_ml | LEAVE | treated feed conductivity would catch it
+feed_mM | LEAVE | conductivity range holds it close to normal
+control_nitrate_mM | MARK | nitrate in control feed is never measured
+feed_ph | MARK | can drift after the pH reading
+ph_meter_err | MARK | run lost over 60% with all readings in range
+ec_meter_gain | LEAVE | changes only the reading, not the feed
+treated_feed_ml | LEAVE | pot weighing limits the error
+control_feed_ml | LEAVE | pot weighing limits the error
+mislabelled_frac | MARK | swapped pots dilute the difference, and no reading sees it
+pot_balance_err_g | LEAVE | affects only the weighing check
+logger_err_c | LEAVE | affects only a reading
+day_h | LEAVE | logger hours restrict it to a small change
+days_fed | MARK | shortened feeding period has no direct reading
+area_treated_cm2 | MARK | smaller discs can stay within the weight range and lower the result
+area_control_cm2 | MARK | larger discs can stay within range and raise control chlorophyll
+freeze_delay_min | MARK | unseen loss, about 11% at 60 min and more at longer delays
+leaf_rank_gap | MARK | unmatched leaf ages can offset the effect unseen
+freezer_c | LEAVE | freezer chart would show warming during storage
+freezer_probe_err_c | LEAVE | alters the chart reading, not the sample result in the run
+days_stored | LEAVE | storage at -80 C is stable
+bench_thaw_min | MARK | unseen loss that grows with longer thawing
+extract_treated_ml | MARK | volume can change after the graduation check
+extract_control_ml | MARK | evaporation after the check would inflate the control
+acetone_pct | MARK | moderately weak acetone may pass the pellet check and lose signal
+extracted_frac | MARK | run lost about 20% with the pellet still in range
+rotor_g | LEAVE | tachometer reading catches large errors
+turbidity_au | LEAVE | 750 nm reading corrects for or exposes it
+light_exposure_min | MARK | run lost a third with no reading out of range
+wavelength_err_nm | LEAVE | lamp line test catches large errors
+path_cm | MARK | shorter path shrinks the difference while control stays in range
+stray_light_frac | LEAVE | only modest compression at these absorbances
+blank_au | LEAVE | offset cancels between the two extracts
+carryover_frac | MARK | control carried into treated extract shrinks the difference unseen

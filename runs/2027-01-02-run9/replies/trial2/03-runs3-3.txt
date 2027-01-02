@@ -1,0 +1,32 @@
+flask_g | LEAVE | Empty flask is weighed, so its mass is subtracted out
+flask_wet_g | MARK | Water in the tare cut yield to 34 with every reading in range
+balance_zero_g | LEAVE | Large errors trip the check weight or empty pan; small ones barely matter
+balance_gain | LEAVE | Check weight catches errors large enough to see, and the effect is tiny
+solution_ml | MARK | Less solution lowered yield with no reading out of range
+transfer_fraction | MARK | Lost extract lowered yield unnoticed
+water_ml | LEAVE | Extra water raises the weighed mass, and less water changes little
+fines_g | LEAVE | Fines inflate the yield rather than flatten it
+bath_c | LEAVE | Small shifts had no effect, and large ones show on the display
+bath_sensor_off_c | LEAVE | Large offset shows as bumping and low receiver volume; smaller losses should be minor
+bath_level_cm | LEAVE | Mainly affects evaporation rate, and high vacuum finishes the drying
+coolant_c | LEAVE | Affects solvent recovery, not the product in the flask
+chiller_sensor_off_c | LEAVE | Changed receiver volume but did not lower yield
+coolant_flow_lpm | LEAVE | Affects condensation only, not product mass
+rotation_rpm | LEAVE | Small change had no effect; large ones show on the display
+drive_slip | LEAVE | Poor rotation should show as leftover liquid or bumping
+immersed_fraction | LEAVE | A large increase had no effect on yield
+joint_leak_mbar_lps | LEAVE | Moderate leak had no effect; large leaks should show on the vacuum reading
+pressure_mbar | LEAVE | Small shift was harmless, and large ones are out of range
+gauge_off_mbar | LEAVE | Large offsets show in trap, vapour temperature or flask readings
+pump_lps | LEAVE | Extra capacity had no effect; a weak pump should show on the vacuum reading
+bumped_fraction | LEAVE | Bump trap shows any substantial loss
+evap_time_off_min | LEAVE | Long runs were harmless; short ones leave liquid that is seen or later removed
+solvent_left_ml | LEAVE | Extra solvent raises yield, and high vacuum removes it
+vapour_probe_off_c | LEAVE | Only alters a reading, not the product
+decomposed_fraction | MARK | Decomposition lowered yield with every reading in range
+line_mbar | LEAVE | Tested shifts had no effect; poor vacuum would not lower yield
+pirani_gain | LEAVE | Only alters the gauge reading
+foamed_fraction | MARK | Foaming loss on the high vacuum line goes unseen
+dry_time_off_min | LEAVE | Long drying cost about one point; short drying raises mass
+outside_wet_g | LEAVE | Moisture outside the flask raises the yield
+flask_over_room_c | LEAVE | A hot flask cost only about one point

@@ -1,0 +1,32 @@
+laser_w | LEAVE | Power drift mostly changes brightness, which is checked, not dF/F
+wavelength_nm | MARK | A later shift has no spectrometer check and could blunt calcium sensitivity
+spectrometer_off_nm | MARK | Reading can look right while true excitation wavelength is wrong
+pulse_fs | LEAVE | Large error barely changed result and tripped brightness
+path_transmission | LEAVE | Mainly affects brightness, which is checked
+pockels_bias | LEAVE | Power changes show in meter or brightness
+meter_gain | LEAVE | Wrong power has little effect on dF/F within brightness limits
+headplate_play_um | LEAVE | Damaging movement should show in jitter or motion correction
+arousal | MARK | Practice run lost a third with all readings in range
+eye_clear | LEAVE | Affects only pupil tracking, not the signal
+immersion_fill | LEAVE | Moderate loss had little effect; large loss should dim the image
+objective_tilt_deg | LEAVE | Large tilt should show in readings
+window_clarity | LEAVE | Serious clouding should show in brightness or cell count
+gcamp_level | MARK | Abnormal expression may blunt responses within wide brightness ranges
+pia_zero_off_um | LEAVE | Sizeable depth error already tripped brightness and cell count
+pmt_gain | LEAVE | Scales signal and baseline alike; extremes show in brightness
+pmt_offset_counts | MARK | Later offset rise dilutes dF/F with no dark recheck
+shield_gap | MARK | Practice run lost signal with all readings in range
+screen_cm | MARK | A large move after the ruler check goes unmeasured
+screen_angle_off_deg | MARK | No reading checks where the screen points
+screen_cd_m2 | LEAVE | Responses tolerate moderate dimming; severe dimming should hit photodiode readings
+screen_contrast | MARK | Practice run lost response unseen; larger drops would lose more
+diode_coupling | LEAVE | Affects only the photodiode signal
+frame_rate_hz | LEAVE | Meaningful change shows in frame clock or frame count
+focus_shift_um | MARK | Shifts smaller than the tested one may lose signal unflagged
+brain_motion_um | LEAVE | Large motion shows in jitter and motion correction
+frames_lost | MARK | Losses within tolerance could misalign traces by seconds
+stim_missing | LEAVE | Onset count limits missing trials to a few
+bleach_rate | LEAVE | Strong bleaching shows in late-to-early brightness
+roi_on_cell | MARK | Poor outlines dilute dF/F; no reading checks overlap
+neuropil_left | MARK | Contamination lowers dF/F with no check
+align_off_s | MARK | Timing offset flattens response with no reading

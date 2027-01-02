@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | Large flow change shows in water or waste weight
+pump_speed_err_frac | LEAVE | Waste weight limits it; exchange still near complete
+balance_gain_err_frac | LEAVE | Modest flow error barely changes dish concentration
+cal_timer_err_s | LEAVE | Calibration and waste limits keep exchange adequate
+stock_mm | MARK | Weak stock lowers dose; concentration never measured
+pipette_err_frac | MARK | Underdosing is invisible to pH and volume
+medium_ml | LEAVE | In-range volume dilutes only slightly
+medium_conc_um | MARK | Compound loss or degradation goes unread
+medium_ph | MARK | Can drift after the only pH check
+ph_meter_off | LEAVE | Alters only the reading, not the medium
+cell_viable_frac | MARK | Unresponsive cells can pass confluence and baseline checks
+confluence_frac | MARK | Cell loss after baseline lowers final signal within limits
+line_air_ml | LEAVE | Small volume lost against eightfold exchange
+connector_leak_frac | LEAVE | Large leak would fail the waste weight
+dish_ml | LEAVE | Level checks limit it; concentration unaffected
+lamp_rel | MARK | Dimming after baseline can pass the slide limits
+camera_offset_counts | LEAVE | Removed by background subtraction
+base_focus_err_um | LEAVE | Dimmer baseline would inflate the rise, not flatten it
+medium_glow_counts | LEAVE | Removed by each image's background subtraction
+tube_slip_frac | LEAVE | Serious slip fails the waste weight
+outflow_ratio | LEAVE | Serious imbalance shows in dish level or waste
+flow_ml_min | LEAVE | Flow display and waste weight catch harmful changes
+incubator_off_c | LEAVE | Independent logger catches meaningful temperature error
+incubator_c | LEAVE | Display and logger catch it
+co2_off_pct | MARK | Display looks normal while true CO2 shifts pH
+co2_pct | LEAVE | Display read at start and end of hold
+exchange_timer_err_min | LEAVE | Harmful timing error fails the waste weight
+dish_conc_um | MARK | Adsorption or degradation in dish is never measured
+dish_ph | MARK | No reading of dish pH
+cells_attached_frac | MARK | Partial detachment lowers signal but passes cover limit
+waste_ml | LEAVE | Only affects the waste reading itself
+hold_err_h | MARK | Short hold limits reporter response; duration unread
+evaporated_ml | MARK | Stresses cells; no level check after hold
+logger_off_c | LEAVE | Alters only the logger reading
+contamination_frac | MARK | Mild contamination passes the haze check
+final_focus_err_um | MARK | Defocus dims final image; slide and background miss it
+bleach_frac | MARK | Lowers final cell signal without moving any reading
+ambient_counts | LEAVE | Additive light is removed by background subtraction
+exposure_err_frac | MARK | Shorter final exposure can stay within slide limits

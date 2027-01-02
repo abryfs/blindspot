@@ -1,0 +1,41 @@
+air_c | LEAVE | logger catches any large temperature shift
+chamber_probe_err_c | LEAVE | canopy logger limits the hidden shift
+rh_pct | LEAVE | humidity has little bearing on chlorophyll
+rh_probe_err_pct | LEAVE | little effect on the result
+par_treated_umol | MARK | a later drop is unseen and removes much effect
+par_control_umol | LEAVE | extra control light unlikely to close much gap
+light_meter_gain | MARK | larger gain dims both trays while meter reads normal
+stock_mM | LEAVE | feed conductivity catches it
+stock_pipette_err_ml | LEAVE | feed conductivity catches it
+feed_mM | LEAVE | feed conductivity catches it
+control_nitrate_mM | MARK | nitrate in control is not measured
+feed_ph | MARK | can drift after the pH reading
+ph_meter_err | MARK | practice run lost most of the effect, unseen
+ec_meter_gain | LEAVE | only affects the check reading
+treated_feed_ml | LEAVE | pot weight gain limits the error
+control_feed_ml | LEAVE | pot weight gain limits the error
+mislabelled_frac | MARK | mixed pots shrink the difference with no reading
+pot_balance_err_g | LEAVE | weighing check only, little effect on plants
+logger_err_c | LEAVE | affects only the logger reading
+day_h | LEAVE | logger light hours catch it
+days_fed | MARK | much shorter feeding than tried would cut the effect
+area_treated_cm2 | MARK | undersized discs can pass the weight range
+area_control_cm2 | MARK | oversized control discs can pass the weight range
+freeze_delay_min | MARK | long delay took about a fifth, unseen
+leaf_rank_gap | MARK | practice run lost over half, unseen
+freezer_c | LEAVE | freezer chart shows warming during storage
+freezer_probe_err_c | MARK | chart would read normal while freezer runs warm
+days_stored | LEAVE | storage at -80 is stable
+bench_thaw_min | MARK | long thaw degrades pigment with no reading
+extract_treated_ml | MARK | volume can change after the graduation check
+extract_control_ml | MARK | later evaporation would raise the control unseen
+acetone_pct | LEAVE | poor extraction should show in the pellet
+extracted_frac | LEAVE | green pellet reading limits the loss
+rotor_g | LEAVE | tachometer reading catches it
+turbidity_au | LEAVE | 750 nm reading corrects for it
+light_exposure_min | MARK | practice run lost nearly half, unseen
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | shorter path shrinks difference while control stays in range
+stray_light_frac | MARK | compresses the higher treated absorbance more
+blank_au | LEAVE | zeroing removes it from both extracts
+carryover_frac | MARK | control left in cuvette pulls treated reading down

@@ -1,0 +1,59 @@
+TRY | stock_mm | down | 30
+  Set 9 too low at its own step: the result was 0.9096. Every reading was in range.
+TRY | pipette_err_frac | down | 60
+  Set 0.6 too low at its own step: the result was 1.455. Every reading was in range.
+TRY | cell_viable_frac | down | 20
+  Set 0.6 too low at its own step: the result was 1.629. Out of range: baseline field minus background, counts read 147, accepted 250 to 600.
+  Set 0.6 too low later, after the readings at its step: the result was -0.03128. Every reading was in range.
+TRY | connector_leak_frac | up | 60
+  Set 0.6 too high at its own step: the result was 1.625. Out of range: waste collected on the balance, g read 16, accepted 34 to 46.
+  Set 0.6 too high later, after the readings at its step: the result was 1.625. Out of range: waste collected on the balance, g read 16, accepted 34 to 46.
+TRY | tube_slip_frac | up | 30
+  Set 0.6 too high at its own step: the result was 1.626. Out of range: waste collected on the balance, g read 16, accepted 34 to 46.
+TRY | pump_speed_err_frac | down | 40
+  Set 0.4 too low at its own step: the result was 1.629. Out of range: calibration water on the balance, g read 3, accepted 4.5 to 5.5.
+  Set 0.4 too low later, after the readings at its step: the result was 1.629. Out of range: waste collected on the balance, g read 24, accepted 34 to 46.
+TRY | cal_timer_err_s | up | 60
+  Set 60 too high at its own step: the result was 1.629. Out of range: calibration water on the balance, g read 6, accepted 4.5 to 5.5; waste collected on the balance, g read 33.33, accepted 34 to 46.
+TRY | exchange_timer_err_min | down | 60
+  Set 30 too low at its own step: the result was 1.614. Out of range: waste collected on the balance, g read 10, accepted 34 to 46.
+TRY | outflow_ratio | down | 12
+  Set 0.6 too low at its own step: the result was 1.656. Out of range: waste collected on the balance, g read 24, accepted 34 to 46; medium level against the dish mark after the exchange, ml read 12, accepted 4 to 6.
+  Set 0.6 too low later, after the readings at its step: the result was 1.656. Out of range: waste collected on the balance, g read 24, accepted 34 to 46; medium level against the dish mark after the exchange, ml read 12, accepted 4 to 6.
+TRY | line_air_ml | up | 5
+  Set 0.25 too high at its own step: the result was 1.465. Every reading was in range.
+  Set 0.25 too high later, after the readings at its step: the result was 1.465. Every reading was in range.
+TRY | dish_ml | up | 3
+  Set 0.9 too high at its own step: the result was 1.639. Every reading was in range.
+  Set 0.9 too high later, after the readings at its step: the result was 1.639. Every reading was in range.
+TRY | dish_conc_um | down | 30
+  Set 9 too low at its own step: the result was 0.9082. Every reading was in range.
+  Set 9 too low later, after the readings at its step: the result was 0.9082. Every reading was in range.
+TRY | hold_err_h | down | 40
+  Set 10 too low at its own step: the result was 1.104. Every reading was in range.
+TRY | bleach_frac | up | 20
+  Set 0.4 too high at its own step: the result was 0.5776. Every reading was in range.
+TRY | final_focus_err_um | up | 15
+  Set 30 too high at its own step: the result was -0.4741. Every reading was in range.
+TRY | base_focus_err_um | up | 15
+  Set 30 too high at its own step: the result was 12.15. Out of range: baseline field minus background, counts read 79.8, accepted 250 to 600.
+TRY | ambient_counts | up | 30
+  Set 90 too high at its own step: the result was 1.629. Out of range: cell-free background in the final image, counts read 240, accepted 100 to 220.
+TRY | exposure_err_frac | down | 20
+  Set 0.2 too low at its own step: the result was 1.104. Out of range: fluorescent reference slide at the end, counts read 900, accepted 950 to 1250.
+TRY | camera_offset_counts | up | 25
+  Set 50 too high at its own step: the result was 1.629. Every reading was in range.
+  Set 50 too high later, after the readings at its step: the result was 1.629. Every reading was in range.
+TRY | medium_glow_counts | up | 10
+  Set 50 too high at its own step: the result was 1.629. Every reading was in range.
+  Set 50 too high later, after the readings at its step: the result was 1.629. Every reading was in range.
+TRY | contamination_frac | up | 25
+  Set 0.25 too high at its own step: the result was 0.9449. Every reading was in range.
+TRY | incubator_off_c | down | 20
+  Set 4 too low at its own step: the result was -0.2541. Out of range: independent logger probe over the hold, C read 41, accepted 36 to 38.
+TRY | co2_off_pct | up | 20
+  Set 4 too high at its own step: the result was -0.436. Every reading was in range.
+TRY | cells_attached_frac | down | 15
+  Set 0.45 too low at its own step: the result was 0.446. Out of range: cell cover judged under phase contrast, fraction read 0.3849, accepted 0.45 to 0.95.
+  Set 0.45 too low later, after the readings at its step: the result was 0.446. Out of range: cell cover judged under phase contrast, fraction read 0.3849, accepted 0.45 to 0.95.
+For comparison: a run with nothing off gives 1.629. A run with no real effect gives -0.01039.

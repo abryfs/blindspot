@@ -1,0 +1,32 @@
+flask_g | LEAVE | same flask weighed twice, so its mass cancels
+flask_wet_g | MARK | water in the "empty" weight lowers yield, all readings pass
+balance_zero_g | LEAVE | large shifts trip the check weight or empty pan
+balance_gain | LEAVE | even the largest error barely moved the result
+solution_ml | MARK | less solution lost a lot of yield unnoticed
+transfer_fraction | MARK | poor transfer lost much yield, all readings in range
+water_ml | LEAVE | extra water raises the apparent yield
+fines_g | LEAVE | too small to matter downward; more fines add mass
+bath_c | LEAVE | temperature display catches large errors
+bath_sensor_off_c | LEAVE | damaging offsets show up in the bump trap
+bath_level_cm | LEAVE | level and leftover liquid checks; little product loss
+coolant_c | LEAVE | chiller display catches it; no product lost
+chiller_sensor_off_c | LEAVE | affects solvent condensing, not product yield
+coolant_flow_lpm | LEAVE | caught by solvent readings; does not lower yield
+rotation_rpm | LEAVE | encoder and bump trap catch it
+drive_slip | LEAVE | large slip trips bump trap and solvent readings
+immersed_fraction | LEAVE | no effect on yield in practice run
+joint_leak_mbar_lps | LEAVE | small leak harmless; large one shows on controller
+pressure_mbar | LEAVE | controller display limits it to harmless values
+gauge_off_mbar | LEAVE | damaging offset shows in trap and receiver
+pump_lps | LEAVE | weak pump shows on controller; no product lost
+bumped_fraction | LEAVE | meaningful bumping is seen in the trap
+evap_time_off_min | LEAVE | short runs leave visible liquid, not lost product
+solvent_left_ml | LEAVE | leftover solvent raises the yield
+vapour_probe_off_c | LEAVE | only alters a saved number
+decomposed_fraction | MARK | product lost with every reading in range
+line_mbar | LEAVE | Pirani catches it; raises apparent yield
+pirani_gain | LEAVE | changes the reading, not the product mass
+foamed_fraction | MARK | product lost during drying with no reading to show it
+dry_time_off_min | LEAVE | short drying raises yield; longer should lose little
+outside_wet_g | LEAVE | water outside the flask raises the yield
+flask_over_room_c | LEAVE | warm flask took only about one point

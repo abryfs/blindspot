@@ -1,0 +1,32 @@
+laser_w | LEAVE | Monitored at start and end; mostly changes brightness, not dF/F
+wavelength_nm | MARK | Can drift after spectrometer check; brightness may pass while calcium sensitivity falls
+spectrometer_off_nm | MARK | Mis-tunes the laser while the spectrometer still reads 920
+pulse_fs | LEAVE | Dims the signal but barely changes dF/F
+path_transmission | LEAVE | Mainly a brightness change, which hardly affects dF/F
+pockels_bias | LEAVE | Shifts delivered power, with little effect on dF/F
+meter_gain | LEAVE | Misreads power without itself removing responses
+headplate_play_um | LEAVE | Large movement shows in jitter or motion-correction readings
+arousal | LEAVE | Large drops should show in pupil size at start or end
+eye_clear | MARK | Eye can cloud after tracker check while pupil area still passes
+immersion_fill | LEAVE | A damaging water loss should show in image brightness
+objective_tilt_deg | LEAVE | A damaging later tilt should show in image correlation or cell count
+window_clarity | LEAVE | Serious clouding should show in brightness or cell count
+gcamp_level | MARK | Overexpression can blunt responses while brightness still passes
+pia_zero_off_um | MARK | Wrong depth or layer is imaged and nothing reads depth
+pmt_gain | LEAVE | Scales signal and baseline together
+pmt_offset_counts | MARK | A later rise inflates baseline and shrinks dF/F within brightness limits
+shield_gap | MARK | Stray light raises baseline; closed-shutter reading cannot see it
+screen_cm | MARK | Screen can move after the ruler check; photodiode moves with it
+screen_angle_off_deg | MARK | Gratings can miss the receptive fields, unseen by any reading
+screen_cd_m2 | LEAVE | Dimming that still passes the photodiode costs little response
+screen_contrast | MARK | Much weaker contrast can still give an accepted pulse height
+diode_coupling | LEAVE | Affects only the photodiode signal, not what the mouse sees
+frame_rate_hz | MARK | A tiny passing error can build into seconds of misalignment
+focus_shift_um | MARK | Cells leave the focal plane; xy correction cannot recover them
+brain_motion_um | LEAVE | Large motion shows in jitter, shift or correlation readings
+frames_lost | MARK | Losses within tolerance can shift alignment by about two seconds
+stim_missing | LEAVE | Onset count catches any substantial loss
+bleach_rate | LEAVE | Strong bleaching fails the late-to-early brightness check
+roi_on_cell | MARK | Outlines off cells still give accepted counts and brightness
+neuropil_left | MARK | Leftover background can dilute cell responses, with no check
+align_off_s | MARK | Misaligned traces average the response away, with no check

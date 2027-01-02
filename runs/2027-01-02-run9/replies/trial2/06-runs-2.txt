@@ -1,0 +1,41 @@
+air_c | LEAVE | logger and chart temperature catch harmful shifts
+chamber_probe_err_c | LEAVE | independent logger limits the error to a small one
+rh_pct | LEAVE | chart catches large shifts; little effect on chlorophyll
+rh_probe_err_pct | LEAVE | hidden, but humidity should matter little to chlorophyll
+par_treated_umol | MARK | lamp can drift after the only light reading
+par_control_umol | MARK | lamp can drift after the only light reading
+light_meter_gain | MARK | both lamps set wrong while meter reads normal
+stock_mM | LEAVE | conductivity catches errors large enough to matter
+stock_pipette_err_ml | LEAVE | conductivity should catch a meaningful dosing error
+feed_mM | LEAVE | conductivity catches a meaningful change
+control_nitrate_mM | MARK | nitrate in control is never measured
+feed_ph | MARK | later drift is unread and removed most of the effect
+ph_meter_err | MARK | true pH can be far off while meter reads normal
+ec_meter_gain | LEAVE | affects only the check, not the feed
+treated_feed_ml | LEAVE | pot weighing limits the error
+control_feed_ml | LEAVE | pot weighing limits the error
+mislabelled_frac | MARK | swapped pots dilute the contrast unseen
+pot_balance_err_g | LEAVE | affects only the weighing check
+logger_err_c | LEAVE | affects only the logger reading
+day_h | LEAVE | logger hours catch meaningful errors
+days_fed | MARK | very short feeding is unread; 8 days was only mildly harmful
+area_treated_cm2 | MARK | undersized discs can pass the weight range
+area_control_cm2 | MARK | oversized discs can pass the weight range
+freeze_delay_min | LEAVE | near-maximum delay cost under a fifth
+leaf_rank_gap | MARK | mismatched leaf ages can offset the effect
+freezer_c | LEAVE | chart catches large warming; later changes had no effect
+freezer_probe_err_c | LEAVE | hidden warming should cost only modestly
+days_stored | LEAVE | little loss at -80
+bench_thaw_min | MARK | unread; longer thaw than tested could cost much more
+extract_treated_ml | MARK | later volume change goes unread
+extract_control_ml | MARK | later concentration can raise control within absorbance range
+acetone_pct | LEAVE | pellet and absorbance readings catch large errors
+extracted_frac | LEAVE | pellet limit keeps the loss moderate
+rotor_g | LEAVE | tachometer catches meaningful errors
+turbidity_au | LEAVE | 750 nm reading and correction cover it
+light_exposure_min | MARK | intermediate exposure could pass the absorbance limit and halve the effect
+wavelength_err_nm | LEAVE | lamp line test catches harmful shifts
+path_cm | MARK | shorter path shrinks the difference while control stays in range
+stray_light_frac | MARK | compresses the high treated absorbance, unread
+blank_au | LEAVE | removed by zeroing on solvent
+carryover_frac | MARK | control carried into treated shrinks the difference unseen

@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | in-range errors are tiny; baseline O2 reading catches larger ones
+co2_span_true | LEAVE | span factor limit confines it; little effect on energy expenditure
+o2_sensor_off | MARK | a later shift smaller than tested could erode the result unseen
+co2_sensor_off | MARK | a later offset just under the outlet CO2 limit cuts much of the result
+inlet_o2_frac | LEAVE | stored baseline absorbs it
+inlet_co2_frac | LEAVE | no loss even at 20 times the small error
+scrubber_leak | LEAVE | small loss, and readings flag it
+flow_lpm | MARK | 20% loss with all readings in range, including later changes
+mfc_off_lpm | MARK | offsets within the bubble-check limits can still take a sizeable part
+mfc_gain | MARK | gain errors within the bubble-check limits can still take a sizeable part
+animal_mass_g | LEAVE | no loss at +5 g; balance range limits low masses
+balance_off_g | MARK | a third of the result lost with all readings in range
+seal_leak_frac | MARK | large loss with no reading out of range
+cabinet_c | MARK | a large later temperature change is not re-read and could mask thermogenesis
+thermostat_off_c | LEAVE | probe limits it to small shifts, which showed no loss
+temp_sensor_off_c | LEAVE | no loss seen, and large offsets trip the probe
+ms_vo2 | MARK | untested; low metabolic rate could shrink the effect while VO2 stays in range
+resp_quotient | MARK | larger drops than tested could take a good part, with CO2 still in range
+analyzer_logger_drift | MARK | smaller drift than tested could remove much of the signal within range

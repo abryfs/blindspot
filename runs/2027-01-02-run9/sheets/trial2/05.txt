@@ -1,0 +1,41 @@
+RIG: MetaCage-IC
+An indirect-calorimetry metabolic cage: a single mouse sits in a sealed chamber swept by a metered air flow, and paramagnetic O2 and infrared CO2 analyzers log the gas leaving the cage against calibration and reference-air baselines. From flow and the inlet-minus-outlet gas difference the software computes oxygen consumption and energy expenditure, and the study reads whether a treatment raises that energy expenditure.
+
+STEPS, IN ORDER
+s1. Span-calibrate the O2 and CO2 analyzers on a reference cylinder
+   Can be off here: o2_span_true. Normally 0.2. A small error is 0.0002. It cannot go below 0 or above 1.
+   Can be off here: co2_span_true. Normally 0.005. A small error is 0.0001. It cannot go below 0 or above 1.
+   Can be off here: o2_sensor_off. Normally 0. A small error is 0.0005. It cannot go below -1 or above 1. It can still change later.
+   Can be off here: co2_sensor_off. Normally 0. A small error is 0.0002. It cannot go below -1 or above 1. It can still change later.
+   Reading: O2 analyzer span factor. Accepted from 0.95 to 1.05. The run stops if it is outside.
+   Reading: CO2 analyzer span factor. Accepted from 0.95 to 1.05. The run stops if it is outside.
+s2. Sample the dried inlet (room) air to store the gas baselines
+   Can be off here: inlet_o2_frac. Normally 0.2095. A small error is 0.0003. It cannot go below 0 or above 1.
+   Can be off here: inlet_co2_frac. Normally 0.0004. A small error is 0.0001. It cannot go below 0 or above 1.
+   Can be off here: scrubber_leak. Normally 0. A small error is 0.002. It cannot go below 0 or above 1.
+   Reading: baseline inlet O2, fraction. Accepted from 0.208 to 0.211. The run stops if it is outside.
+   Reading: baseline inlet CO2, fraction. Accepted from 0 to 0.001. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Set and stabilise the chamber air flow on the mass flow controller
+   Can be off here: flow_lpm. Normally 0.5. A small error is 0.005. It cannot go below 0 or above 50. It can still change later.
+   Can be off here: mfc_off_lpm. Normally 0. A small error is 0.005. It cannot go below -50 or above 50.
+   Can be off here: mfc_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 10.
+   Reading: bubble flow-meter check, lpm. Accepted from 0.45 to 0.55. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Weigh the mouse and seal it into the chamber
+   Can be off here: animal_mass_g. Normally 25. A small error is 0.1. It cannot go below 0 or above 200.
+   Can be off here: balance_off_g. Normally 0. A small error is 0.05. It cannot go below -200 or above 200.
+   Can be off here: seal_leak_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: balance reading, g. Accepted from 18 to 35. The run stops if it is outside.
+s5. Set the cabinet temperature and let the animal acclimate
+   Can be off here: cabinet_c. Normally 22. A small error is 0.3. It cannot go below -40 or above 80. It can still change later.
+   Can be off here: thermostat_off_c. Normally 0. A small error is 0.3. It cannot go below -60 or above 60.
+   Can be off here: temp_sensor_off_c. Normally 0. A small error is 0.2. It cannot go below -60 or above 60.
+   Reading: cabinet probe, C. Accepted from 20 to 24. The run stops if it is outside.
+s6. Log outlet O2 and CO2 over the recording window and compute energy expenditure
+   Can be off here: ms_vo2. Normally 0.05. A small error is 0.002. It cannot go below 0 or above 5.
+   Can be off here: resp_quotient. Normally 0.85. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: analyzer_logger_drift. Normally 0. A small error is 0.0005. It cannot go below -1 or above 1.
+   Reading: outlet O2 trace, percent. Accepted from 20.4 to 21. The run stops if it is outside.
+   Reading: outlet CO2 trace, percent. Accepted from 0 to 0.6. The run stops if it is outside.
+   Reading: computed VO2, ml/min. Accepted from 0.5 to 3. The number is only saved.

@@ -1,0 +1,32 @@
+laser_w | LEAVE | power and brightness readings limit it; dF/F is a ratio
+wavelength_nm | LEAVE | spectrometer holds it within a few nm
+spectrometer_off_nm | LEAVE | assumed to alter only the reading, not the light
+pulse_fs | LEAVE | 120 fs longer cost almost nothing; extreme values should dim the image
+path_transmission | LEAVE | power meter and brightness readings should catch it
+pockels_bias | LEAVE | power and brightness readings should catch a damaging size
+meter_gain | LEAVE | large errors fail the power reading
+headplate_play_um | LEAVE | jitter and motion-correction shift should show it
+arousal | MARK | tested: lost a third with every reading in range
+eye_clear | MARK | tested: a later fault lost 60% unseen
+immersion_fill | LEAVE | large losses should show in brightness readings
+objective_tilt_deg | LEAVE | early tilt is read; large later tilt should affect image readings
+window_clarity | MARK | untested; wide brightness ranges may pass a hazy, blurring window
+gcamp_level | MARK | untested; abnormal expression may blunt responses within brightness limits
+pia_zero_off_um | LEAVE | tested large error was flagged and cost only a fifth
+pmt_gain | LEAVE | brightness limits it, and gain barely changes dF/F
+pmt_offset_counts | MARK | a later rise adds a pedestal that dilutes dF/F, possibly within brightness range
+shield_gap | MARK | tested: lost a fifth unseen; a larger gap could cost more
+screen_cm | MARK | can move after the ruler check with no further distance reading
+screen_angle_off_deg | MARK | no reading checks where the screen points
+screen_cd_m2 | LEAVE | photodiode and onset count cover large drops; modest dimming matters little
+screen_contrast | MARK | tested: lost a fifth unseen; lower contrast would cost more
+diode_coupling | LEAVE | affects the diode signal, and large faults fail its readings
+frame_rate_hz | LEAVE | frame clock and frame count are tight checks
+focus_shift_um | LEAVE | tested drift was flagged; smaller drifts likely cost little
+brain_motion_um | LEAVE | jitter and shift readings cover it
+frames_lost | LEAVE | frame count is very tight
+stim_missing | LEAVE | onset count allows only a few missing
+bleach_rate | LEAVE | late-to-early brightness ratio catches it
+roi_on_cell | MARK | tested: lost 30% with every reading in range
+neuropil_left | MARK | no reading checks it, and it directly dilutes dF/F
+align_off_s | MARK | no reading checks alignment; an offset can flatten the response

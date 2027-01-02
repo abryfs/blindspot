@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | a loss big enough to matter shows in calibration or waste weight
+pump_speed_err_frac | LEAVE | a large flow loss shows in calibration or waste weight
+balance_gain_err_frac | LEAVE | distorts weighings, not the exchange much
+cal_timer_err_s | LEAVE | large errors show in calibration or waste weight
+stock_mm | MARK | weak stock lowers the dose, and no reading sees it
+pipette_err_frac | MARK | under-dosing is unseen
+medium_ml | LEAVE | large volume errors show on bottle graduations or waste weight
+medium_conc_um | MARK | compound can be lost or degraded with no reading
+medium_ph | MARK | can drift after the pH check
+ph_meter_off | LEAVE | practice run changed only the reading, not the result
+cell_viable_frac | MARK | poorly viable cells respond less and can look normal
+confluence_frac | LEAVE | large changes show under phase contrast; ratio largely compensates
+line_air_ml | LEAVE | little volume lost against a 40 ml exchange
+connector_leak_frac | LEAVE | a damaging leak shows in waste weight or dish level
+dish_ml | LEAVE | level checks catch meaningful errors
+lamp_rel | MARK | a later 15% drop cost about a quarter of the effect, unseen
+camera_offset_counts | LEAVE | background subtraction cancels it
+base_focus_err_um | LEAVE | inflates the rise, and the baseline reading catches it
+medium_glow_counts | LEAVE | background subtraction largely removes it
+tube_slip_frac | LEAVE | a damaging slip shows in waste weight
+outflow_ratio | LEAVE | faults show in dish level or waste weight
+flow_ml_min | LEAVE | a large shortfall shows in waste weight
+incubator_off_c | LEAVE | independent logger catches large offsets
+incubator_c | LEAVE | logger covers the hold
+co2_off_pct | MARK | 2% high cost nearly half the effect with all readings in range
+co2_pct | LEAVE | the end-of-hold CO2 display catches meaningful shifts
+exchange_timer_err_min | LEAVE | a short exchange shows in waste weight
+dish_conc_um | MARK | loss of compound in the dish is unmeasured
+dish_ph | MARK | no pH reading in the dish
+cells_attached_frac | MARK | moderate cell loss stays within the cover range
+waste_ml | LEAVE | affects the waste record, not the response
+hold_err_h | MARK | a short hold loses signal, unseen
+evaporated_ml | MARK | 2.5 ml abolished the effect with all readings in range
+logger_off_c | LEAVE | only the logger reading is affected
+contamination_frac | MARK | damaging levels may pass the by-eye haze check
+final_focus_err_um | MARK | 20 um erased the result, unseen
+bleach_frac | MARK | dims cells only, and no reading detects it
+ambient_counts | LEAVE | cancels in background subtraction; large values show
+exposure_err_frac | MARK | 15% short cost about a quarter of the effect, unseen

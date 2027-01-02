@@ -1,0 +1,19 @@
+TRY | tube_slip_frac | up | 12
+  Set 0.24 too high at its own step: the result was 1.629. Out of range: waste collected on the balance, g read 30.4, accepted 34 to 46.
+TRY | exchange_timer_err_min | down | 40
+  Set 20 too low at its own step: the result was 1.628. Out of range: waste collected on the balance, g read 20, accepted 34 to 46.
+TRY | incubator_off_c | down | 15
+  Set 3 too low at its own step: the result was 0.09465. Out of range: independent logger probe over the hold, C read 40, accepted 36 to 38.
+TRY | contamination_frac | up | 25
+  Set 0.25 too high at its own step: the result was 0.9449. Every reading was in range.
+TRY | final_focus_err_um | up | 10
+  Set 20 too high at its own step: the result was -0.05342. Every reading was in range.
+TRY | outflow_ratio | down | 10
+  Set 0.5 too low at its own step: the result was 1.656. Out of range: waste collected on the balance, g read 28, accepted 34 to 46; medium level against the dish mark after the exchange, ml read 12, accepted 4 to 6.
+  Set 0.5 too low later, after the readings at its step: the result was 1.656. Out of range: waste collected on the balance, g read 28, accepted 34 to 46; medium level against the dish mark after the exchange, ml read 12, accepted 4 to 6.
+TRY | tube_ml_per_rev | down | 10
+  Set 0.1 too low at its own step: the result was 1.629. Out of range: calibration water on the balance, g read 3, accepted 4.5 to 5.5.
+  Set 0.1 too low later, after the readings at its step: the result was 1.629. Out of range: waste collected on the balance, g read 24, accepted 34 to 46.
+TRY | co2_off_pct | up | 10
+  Set 2 too high at its own step: the result was 0.9076. Every reading was in range.
+For comparison: a run with nothing off gives 1.629. A run with no real effect gives -0.01039.

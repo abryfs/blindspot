@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | A span error large enough to matter would push the span-factor and baseline readings out of range.
+co2_span_true | LEAVE | CO2 has little influence on the VO2 result, and a large span error would be caught by the span-factor reading.
+o2_sensor_off | LEAVE | An offset shifts both groups equally and does not shrink the treatment difference.
+co2_sensor_off | LEAVE | A small additive CO2 offset has little effect on the VO2 difference.
+inlet_o2_frac | LEAVE | This adds a bias to both groups, and the baseline O2 reading is range-checked.
+inlet_co2_frac | LEAVE | A small CO2 baseline error barely affects VO2.
+scrubber_leak | LEAVE | The effect is small and shifts both groups equally.
+flow_lpm | MARK | It can change after the bubble check without any reading catching it, and a much higher flow shrinks the O2 difference toward the noise.
+mfc_off_lpm | LEAVE | The bubble check (±10%) limits any offset to a small scaling error.
+mfc_gain | LEAVE | The bubble check limits the gain error to about 10%.
+animal_mass_g | LEAVE | The mass error stays within the balance range, so it gives only a modest scaling that is not specific to the treatment.
+balance_off_g | LEAVE | This is a modest scaling of the mass normalization within the balance range.
+seal_leak_frac | MARK | A leak dilutes the outlet gas with room air, cutting the measured O2 drop by a large fraction, and the outlet traces stay in range.
+cabinet_c | MARK | It can drift after the probe check, and cold or warm stress changes energy expenditure enough to mask the treatment effect.
+thermostat_off_c | LEAVE | The probe range of 20–24 limits the temperature error to a few degrees.
+temp_sensor_off_c | LEAVE | The sensor offset is small compared with the range the probe reading allows.
+ms_vo2 | LEAVE | This is the mouse's true signal, not a measurement fault.
+resp_quotient | LEAVE | The RQ correction is minor and changes VO2 by only a small fraction.
+analyzer_logger_drift | LEAVE | The drift is mostly additive and affects both groups equally.

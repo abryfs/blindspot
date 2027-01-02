@@ -1,0 +1,18 @@
+TRY | light_meter_gain | up | 20
+  Set 1 too high at its own step: the result was 8.78. Every reading was in range.
+TRY | ph_meter_err | up | 15
+  Set 1.5 too high at its own step: the result was 3.947. Every reading was in range.
+TRY | freezer_probe_err_c | down | 15
+  Set 30 too low at its own step: the result was 10.55. Out of range: freezer chart temperature over storage, C read -110, accepted -90 to -70.
+TRY | bench_thaw_min | up | 30
+  Set 60 too high at its own step: the result was 9.364. Every reading was in range.
+TRY | freeze_delay_min | up | 60
+  Set 60 too high at its own step: the result was 9.364. Every reading was in range.
+TRY | light_exposure_min | up | 40
+  Set 200 too high at its own step: the result was 7.083. Every reading was in range.
+  Set 200 too high later, after the readings at its step: the result was 7.083. Every reading was in range.
+TRY | acetone_pct | down | 20
+  Set 20 too low at its own step: the result was 7.622. Out of range: green left in the pellet by eye, fraction read 0.3146, accepted 0 to 0.25.
+TRY | extracted_frac | down | 10
+  Set 0.2 too low at its own step: the result was 8.339. Every reading was in range.
+For comparison: a run with nothing off gives 10.55. A run with no real effect gives 0.09863.

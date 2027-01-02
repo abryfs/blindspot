@@ -1,0 +1,32 @@
+flask_g | LEAVE | weighed as it is, so it cancels in the difference
+flask_wet_g | MARK | 0.3 g took the result to 54 with all readings in range
+balance_zero_g | LEAVE | large shifts trip the zero checks; those that pass are tiny
+balance_gain | LEAVE | check weight limits the error to about a point
+solution_ml | MARK | 20 ml short gave 67.5, unseen
+transfer_fraction | MARK | 0.2 low gave 67, unseen
+water_ml | LEAVE | extra water would not lower the weighed yield much
+fines_g | LEAVE | solids only add weight
+bath_c | LEAVE | display catches meaningful shifts
+bath_sensor_off_c | LEAVE | large hot error shows in trap; cold error leaves visible liquid
+bath_level_cm | LEAVE | slows evaporation at most, which shows as leftover liquid
+coolant_c | LEAVE | affects solvent capture, not product
+chiller_sensor_off_c | LEAVE | affects condensation, not product
+coolant_flow_lpm | LEAVE | affects condensation, not product
+rotation_rpm | LEAVE | display catches it, little product effect
+drive_slip | LEAVE | bumping or leftover liquid would be seen
+immersed_fraction | LEAVE | bumping or slow evaporation would be seen
+joint_leak_mbar_lps | LEAVE | shows in pressure or leftover liquid
+pressure_mbar | LEAVE | controller display catches it
+gauge_off_mbar | LEAVE | over-vacuum bumps into the trap; under-vacuum leaves liquid
+pump_lps | LEAVE | weak pump shows in pressure or leftover liquid
+bumped_fraction | LEAVE | trap catches any substantial loss
+evap_time_off_min | LEAVE | short runs leave liquid; long runs lose little
+solvent_left_ml | LEAVE | leftover solvent is seen or pumped off later
+vapour_probe_off_c | LEAVE | only affects a saved reading
+decomposed_fraction | MARK | destroys product with no reading to show it
+line_mbar | LEAVE | low pressure was harmless; high pressure shows on the gauge
+pirani_gain | LEAVE | changes the reading, not the product
+foamed_fraction | MARK | product lost on the high vacuum line goes unseen
+dry_time_off_min | LEAVE | 500 min extra cost only about a point
+outside_wet_g | LEAVE | adds weight, cannot hide yield
+flask_over_room_c | LEAVE | 30 C warm cost under a point

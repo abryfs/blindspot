@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | flow error large enough to matter would fail waste or level readings
+pump_speed_err_frac | LEAVE | same, waste and level readings catch it; exchange is still complete
+balance_gain_err_frac | LEAVE | only small flow errors stay in range; a 40 ml exchange of a 5 ml dish still completes
+cal_timer_err_s | LEAVE | only small flow errors stay in range; exchange still complete
+stock_mm | MARK | weak stock lowers the dose, and no reading checks concentration
+pipette_err_frac | MARK | under-pipetting lowers the dose, and no reading checks concentration
+medium_ml | LEAVE | level reading confines it to a modest dilution
+medium_conc_um | MARK | can drop after the checks with no reading on concentration
+medium_ph | MARK | can drift after the pH reading, and no later reading checks pH
+ph_meter_off | LEAVE | it only offsets the meter, and a large offset fails the pH reading
+cell_viable_frac | MARK | dead cells look confluent under phase contrast but give no response
+confluence_frac | LEAVE | confluence reading bounds it, and the result is a ratio to baseline
+line_air_ml | LEAVE | small air volume is bounded and does not stop the exchange
+connector_leak_frac | LEAVE | exchange still completes, and the dish level reading catches large leaks
+dish_ml | LEAVE | dish level readings bound it
+lamp_rel | MARK | lamp drift after baseline shifts the final/baseline ratio and stays within the reference-slide range
+camera_offset_counts | LEAVE | cancels in background subtraction
+base_focus_err_um | LEAVE | defocused baseline inflates the rise rather than hiding it
+medium_glow_counts | LEAVE | removed by the background subtraction
+tube_slip_frac | LEAVE | reduced flow is caught by the waste reading
+outflow_ratio | LEAVE | dish level reading catches flooding or draining
+flow_ml_min | LEAVE | pump display and waste readings catch it
+incubator_off_c | LEAVE | independent logger probe catches true temperature error
+incubator_c | LEAVE | logger probe catches it
+co2_off_pct | MARK | display offset hides true CO2 error, so pH and health suffer unseen
+co2_pct | LEAVE | end-of-hold CO2 display catches it
+exchange_timer_err_min | LEAVE | exchange is complete well within the waste-reading bounds
+dish_conc_um | MARK | dish concentration can fall with no reading on it
+dish_ph | MARK | dish pH can shift with no reading on it
+cells_attached_frac | MARK | cell loss can stay within the final cover range while cutting signal
+waste_ml | LEAVE | only a weighing quantity; no effect on cells
+hold_err_h | MARK | a shortened hold lets less reporter accumulate, and the hold time is not read
+evaporated_ml | LEAVE | slight concentration only; no loss of effect
+logger_off_c | LEAVE | logger offset only alters the reading
+contamination_frac | LEAVE | haze reading limits it and it does not lower a real effect
+final_focus_err_um | MARK | defocus lowers final signal without failing the readings
+bleach_frac | MARK | bleaching lowers final signal and is not read
+ambient_counts | LEAVE | adds signal, which would inflate the rise
+exposure_err_frac | MARK | lower exposure cuts final signal within the reference-slide range

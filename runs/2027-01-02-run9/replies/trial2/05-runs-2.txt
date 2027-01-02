@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | span error trips inlet or outlet O2 before much is lost
+co2_span_true | LEAVE | span factor limits it, and CO2 has little leverage
+o2_sensor_off | MARK | drift after baseline can erase much of the O2 difference within range
+co2_sensor_off | LEAVE | CO2 offset has only a modest effect on the result
+inlet_o2_frac | LEAVE | stored baseline follows the actual inlet air
+inlet_co2_frac | LEAVE | stored baseline absorbs it, small leverage
+scrubber_leak | MARK | baseline O2 can shift within range and shrink the O2 difference
+flow_lpm | MARK | later flow drop erased the effect with all readings in range
+mfc_off_lpm | LEAVE | bubble flow check limits the error to about 10%
+mfc_gain | LEAVE | bubble flow check limits the error to about 10%
+animal_mass_g | LEAVE | actual mass, not shown to enter the computed result
+balance_off_g | LEAVE | weighing is not shown to enter the computed result
+seal_leak_frac | MARK | large leak removed most of the effect unseen
+cabinet_c | MARK | can shift after the probe reading and alter the mouse's metabolism
+thermostat_off_c | LEAVE | probe holds the temperature to within a few degrees
+temp_sensor_off_c | LEAVE | only misreads the probe; result was unchanged in the practice run
+ms_vo2 | MARK | low metabolic rate can shrink the effect while VO2 stays in range
+resp_quotient | LEAVE | small influence on energy expenditure within CO2 limits
+analyzer_logger_drift | MARK | a smaller drift than tested could remove much of the effect within range

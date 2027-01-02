@@ -1,0 +1,66 @@
+TRY | transfer_fraction | down | 20
+  Set 0.2 too low at its own step: the result was 67. Every reading was in range.
+TRY | solution_ml | down | 4
+  Set 20 too low at its own step: the result was 67.5. Every reading was in range.
+TRY | bumped_fraction | up | 30
+  Set 0.15 too high at its own step: the result was 71.6. Out of range: liquid seen in the bump trap, ml read 15, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 15, accepted 0 to 3.
+  Set 0.15 too high later, after the readings at its step: the result was 71.6. Out of range: liquid seen in the bump trap at the end, ml read 15, accepted 0 to 3.
+TRY | decomposed_fraction | up | 30
+  Set 0.15 too high at its own step: the result was 71.6. Every reading was in range.
+TRY | foamed_fraction | up | 30
+  Set 0.15 too high at its own step: the result was 71.6. Every reading was in range.
+TRY | flask_wet_g | up | 100
+  Set 0.5 too high at its own step: the result was 34.4. Every reading was in range.
+TRY | balance_zero_g | down | 100
+  Set 0.1 too low at its own step: the result was 84. Out of range: balance display with the 100 g check weight, g read 99.9, accepted 99.99 to 100; balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+  Set 0.1 too low later, after the readings at its step: the result was 74. Out of range: balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+TRY | balance_zero_g | down | 4
+  Set 0.004 too low at its own step: the result was 84. Every reading was in range.
+  Set 0.004 too low later, after the readings at its step: the result was 83.6. Every reading was in range.
+TRY | balance_gain | down | 100
+  Set 0.001 too low at its own step: the result was 83.9. Out of range: balance display with the 100 g check weight, g read 99.9, accepted 99.99 to 100.
+TRY | flask_over_room_c | up | 40
+  Set 40 too high at its own step: the result was 82.8. Every reading was in range.
+TRY | bath_sensor_off_c | down | 30
+  Set 30 too low at its own step: the result was 21.3. Out of range: liquid seen in the bump trap, ml read 60.03, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 60.03, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 37.8, accepted 70 to 125.
+TRY | bath_c | up | 2.5
+  Set 2.5 too high at its own step: the result was 84. Every reading was in range.
+  Set 2.5 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | dry_time_off_min | up | 100
+  Set 500 too high at its own step: the result was 82.9. Every reading was in range.
+TRY | line_mbar | down | 3
+  Set 0.3 too low at its own step: the result was 84. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | line_mbar | up | 6
+  Set 0.6 too high at its own step: the result was 84. Every reading was in range.
+  Set 0.6 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | gauge_off_mbar | up | 30
+  Set 90 too high at its own step: the result was 67.8. Out of range: liquid seen in the bump trap, ml read 19.64, accepted 0 to 3; vapour temperature probe, C read 13.45, accepted 25 to 35; liquid seen in the bump trap at the end, ml read 19.64, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 26.59, accepted 70 to 125.
+TRY | gauge_off_mbar | down | 30
+  Set 90 too low at its own step: the result was 90.6. Out of range: vapour temperature probe, C read 39.94, accepted 25 to 35; liquid still seen in the flask, ml read 24.89, accepted 0 to 5.
+TRY | pressure_mbar | down | 3.5
+  Set 10.5 too low at its own step: the result was 84. Every reading was in range.
+  Set 10.5 too low later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | pump_lps | up | 20
+  Set 1 too high at its own step: the result was 84. Every reading was in range.
+  Set 1 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | evap_time_off_min | up | 100
+  Set 100 too high at its own step: the result was 84. Every reading was in range.
+TRY | joint_leak_mbar_lps | up | 30
+  Set 9 too high at its own step: the result was 84. Every reading was in range.
+  Set 9 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | solvent_left_ml | up | 5
+  Set 2.5 too high at its own step: the result was 85.9. Every reading was in range.
+TRY | immersed_fraction | up | 10
+  Set 0.5 too high at its own step: the result was 84. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | rotation_rpm | down | 4
+  Set 12 too low at its own step: the result was 84. Every reading was in range.
+  Set 12 too low later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | water_ml | up | 30
+  Set 9 too high at its own step: the result was 88.9. Out of range: liquid still seen in the flask, ml read 7.65, accepted 0 to 5.
+TRY | fines_g | up | 100
+  Set 0.3 too high at its own step: the result was 114. Every reading was in range.
+TRY | chiller_sensor_off_c | down | 30
+  Set 15 too low at its own step: the result was 85.2. Out of range: solvent in the receiving flask by its graduations, ml read 47.16, accepted 70 to 125.
+For comparison: a run with nothing off gives 84. A run with no real effect gives 1.5.

@@ -1,0 +1,22 @@
+TRY | transfer_fraction | down | 20
+  Set 0.2 too low at its own step: the result was 67. Every reading was in range.
+TRY | solution_ml | down | 4
+  Set 20 too low at its own step: the result was 67.5. Every reading was in range.
+TRY | flask_wet_g | up | 60
+  Set 0.3 too high at its own step: the result was 54.2. Every reading was in range.
+TRY | bumped_fraction | up | 20
+  Set 0.1 too high at its own step: the result was 75.7. Out of range: liquid seen in the bump trap, ml read 10, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 10, accepted 0 to 3.
+  Set 0.1 too high later, after the readings at its step: the result was 75.7. Out of range: liquid seen in the bump trap at the end, ml read 10, accepted 0 to 3.
+TRY | flask_over_room_c | up | 30
+  Set 30 too high at its own step: the result was 83.1. Every reading was in range.
+TRY | dry_time_off_min | up | 100
+  Set 500 too high at its own step: the result was 82.9. Every reading was in range.
+TRY | line_mbar | down | 3
+  Set 0.3 too low at its own step: the result was 84. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was 84. Every reading was in range.
+TRY | bath_sensor_off_c | down | 30
+  Set 30 too low at its own step: the result was 21.3. Out of range: liquid seen in the bump trap, ml read 60.03, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 60.03, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 37.8, accepted 70 to 125.
+TRY | balance_zero_g | down | 100
+  Set 0.1 too low at its own step: the result was 84. Out of range: balance display with the 100 g check weight, g read 99.9, accepted 99.99 to 100; balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+  Set 0.1 too low later, after the readings at its step: the result was 74. Out of range: balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+For comparison: a run with nothing off gives 84. A run with no real effect gives 1.5.

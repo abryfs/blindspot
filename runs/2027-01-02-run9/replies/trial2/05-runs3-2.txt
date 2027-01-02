@@ -1,0 +1,19 @@
+o2_span_true | LEAVE | errors big enough to matter trip the span and baseline O2 readings
+co2_span_true | LEAVE | tiny errors already push the CO2 span factor out of range
+o2_sensor_off | MARK | can shift after its step; small shifts stay in range and destroy the effect
+co2_sensor_off | MARK | can shift after its step; a smaller shift stays in range and can kill the effect
+inlet_o2_frac | LEAVE | 0.0012 low gave the full effect with readings in range
+inlet_co2_frac | LEAVE | tiny effect on the result, and the baseline reading catches large errors
+scrubber_leak | LEAVE | baseline and outlet O2 readings catch errors that matter
+flow_lpm | MARK | can change after its check; 0.25 high gave 0.33 with readings in range
+mfc_off_lpm | MARK | errors near the edge of the bubble-check range cut the result a lot
+mfc_gain | MARK | 0.1 high cut the result by about 18% with readings in range, and low errors near the range edge would cut it more
+animal_mass_g | LEAVE | 8 g high still gave the full effect
+balance_off_g | LEAVE | acts like mass error, which gave the full effect
+seal_leak_frac | MARK | 0.3 leak dropped the result to 0.4 with all readings in range
+cabinet_c | LEAVE | 7.5 high after the readings still gave the full effect
+thermostat_off_c | LEAVE | full effect at a size that trips the probe
+temp_sensor_off_c | LEAVE | full effect at a size that trips the probe
+ms_vo2 | LEAVE | the animal's own signal; not shown to mask an effect
+resp_quotient | LEAVE | only a modest correction to energy expenditure
+analyzer_logger_drift | MARK | small drift stays in range but shifts VO2 enough to wipe out the effect

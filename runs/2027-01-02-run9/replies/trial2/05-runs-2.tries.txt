@@ -1,0 +1,15 @@
+TRY | seal_leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was 0.4. Every reading was in range.
+TRY | temp_sensor_off_c | down | 30
+  Set 6 too low at its own step: the result was 1. Out of range: cabinet probe, C read 16, accepted 20 to 24.
+TRY | o2_sensor_off | up | 8
+  Set 0.004 too high at its own step: the result was 0.9683. Every reading was in range.
+  Set 0.004 too high later, after the readings at its step: the result was 0. Out of range: outlet O2 trace, percent read 21.1, accepted 20.4 to 21; computed VO2, ml/min read -0.75, accepted 0.5 to 3.
+TRY | flow_lpm | down | 40
+  Set 0.2 too low at its own step: the result was 0. Out of range: bubble flow-meter check, lpm read 0.3, accepted 0.45 to 0.55.
+  Set 0.2 too low later, after the readings at its step: the result was 0. Every reading was in range.
+TRY | analyzer_logger_drift | up | 10
+  Set 0.005 too high at its own step: the result was 0. Out of range: outlet O2 trace, percent read 21.2, accepted 20.4 to 21; outlet CO2 trace, percent read 0.7525, accepted 0 to 0.6; computed VO2, ml/min read -1.25, accepted 0.5 to 3.
+TRY | o2_span_true | down | 30
+  Set 0.006 too low at its own step: the result was 0.9501. Out of range: baseline inlet O2, fraction read 0.216, accepted 0.208 to 0.211; outlet O2 trace, percent read 21.34, accepted 20.4 to 21.
+For comparison: a run with nothing off gives 1. A run with no real effect gives 0.

@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | Waste weight catches large shortfalls; smaller ones still exchange the dish
+pump_speed_err_frac | LEAVE | Waste weight bounds it; exchange stays nearly complete
+balance_gain_err_frac | LEAVE | Distorts weights only; in-range flow errors barely affect dose
+cal_timer_err_s | LEAVE | Calibration weight limits it; dose barely changes
+stock_mm | MARK | Weak stock lowers the dose, and nothing measures concentration
+pipette_err_frac | MARK | Under-delivered compound is invisible to every reading
+medium_ml | LEAVE | Graduation reading limits the dilution to a minor amount
+medium_conc_um | MARK | Compound can be wrong or degrade with no concentration reading
+medium_ph | MARK | Can drift after the only pH check, harming cells or signal
+ph_meter_off | LEAVE | Changes only the pH reading, not the medium
+cell_viable_frac | MARK | Dead or weak cells can look normal in coverage but not respond
+confluence_frac | MARK | Cell loss after baseline can pass the final cover check and lower signal
+line_air_ml | LEAVE | Displaces little of the 40 ml exchange
+connector_leak_frac | LEAVE | Large leaks fail waste weight; small ones barely matter
+dish_ml | LEAVE | Level checks bound it during exchange, when it sets the dose
+lamp_rel | MARK | A dimmer final image within slide limits can offset part of the rise
+camera_offset_counts | LEAVE | Removed by each image's background subtraction
+base_focus_err_um | LEAVE | A dimmer baseline would inflate the rise, not hide it
+medium_glow_counts | LEAVE | Removed by each image's cell-free background
+tube_slip_frac | LEAVE | Waste weight catches losses large enough to matter
+outflow_ratio | LEAVE | Harmful values show in waste weight or dish level
+flow_ml_min | LEAVE | Waste weight bounds it well within a full exchange
+incubator_off_c | LEAVE | Independent logger probe catches a meaningful temperature error
+incubator_c | LEAVE | Display and logger limit it to a small range
+co2_off_pct | MARK | Display looks normal while actual CO2 and pH are wrong
+co2_pct | LEAVE | CO2 display checks it at start and end of hold
+exchange_timer_err_min | LEAVE | Waste weight limits it; exchange remains nearly complete
+dish_conc_um | MARK | Compound can be lost from the dish unmeasured
+dish_ph | MARK | Dish pH is never read and affects cells and fluorescence
+cells_attached_frac | MARK | Substantial detachment can still pass the cover limit
+waste_ml | LEAVE | Waste bottle contents do not affect the dish
+hold_err_h | MARK | A short hold leaves no time to respond, and duration is unread
+evaporated_ml | MARK | Concentrated medium can stress cells, with no level check afterwards
+logger_off_c | LEAVE | Changes only the logger reading
+contamination_frac | MARK | Contamination below the visible haze limit can suppress the response
+final_focus_err_um | MARK | Defocus dims the final cells while slide and background pass
+bleach_frac | MARK | Bleached reporter hides the rise and the reference slide misses it
+ambient_counts | LEAVE | Additive light is removed by background subtraction
+exposure_err_frac | MARK | A shorter final exposure within slide limits cuts part of the rise
