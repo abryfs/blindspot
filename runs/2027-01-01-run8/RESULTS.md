@@ -114,6 +114,10 @@ From the recount, which read the replies against the rig code.
 
 The verdicts held in every variation the recount tried: dropping any one rig, dropping any three, using only the first reply, marking on any one reply, leaving out the steps with a note, and leaving out the steps nothing reads.
 
+## Root causes
+
+Where the doubts above come from, counted over every step and every reply, is in `DIAGNOSIS.md`. In short: the answer key draws a yes-or-no line through a matter of degree, a third of the steps sit close to that line, and a break tells the model where the line is. On the steps far from the line the process still got 5 wrong against 23.
+
 ## What this run taught
 
 1. **Finding out how a rig behaves beats reasoning about it.** A break answers the question a sheet cannot: how big a fault gets through.
