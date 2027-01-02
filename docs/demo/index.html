@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blind spots: one question, nine tests</title>
+<title>Blind spots: one question, ten tests</title>
 <style>
   :root { --ink:#1c1c1c; --soft:#5a5a5a; --line:#d9d9d9; --paper:#ffffff; --tint:#f4f4f2; --no:#f6dede; --yes:#dcecdc; --idea:#dde7f5; --bar:#3b6ea5; }
   * { box-sizing: border-box; }
@@ -37,7 +37,7 @@
 <main>
 
 <h1>Blind spots</h1>
-<p class="lead">One question from a job posting, and nine tests of ways to answer it. Asking a model about a written method, from outside, did not work. On rigs in code with a full protocol sheet, a model asked plainly marks most of the ways a run can fail silently, and practice runs add a little. This page says what was tried and what was learned.</p>
+<p class="lead">One question from a job posting, and ten tests of ways to answer it. Asking a model about a written method, from outside, did not work. On rigs in code, checks with limits give a flat result a verdict, and a model that tries a few practice runs first writes better checks. This page says what was tried and what was learned.</p>
 
 <h2>The question</h2>
 <p>Exin Therapeutics asks this in a job posting:</p>
@@ -48,11 +48,11 @@
 <h2>The idea</h2>
 <div class="idea">
 <p>Before a run, ask of every step: <b>how do you know that happened?</b></p>
-<p>A step where nothing separate looked is a <b>blind spot</b>. If the blind spots are known before the run, a flat result afterwards can be judged: re-examine those steps first.</p>
-<p>The ninth test puts the question to each thing that can be off: <b>if this were off, would any reading show it?</b> Then it tests a way to find out, not ask: set the thing off on a practice run and see.</p>
+<p>A step where nothing separate looked is a <b>blind spot</b>. The tenth test turns each blind spot into a <b>check</b>: what to read, at which step, and how far off is allowed.</p>
+<p>Then a flat result has a verdict. A check out of range: <b>the run failed.</b> Every check clean: <b>the idea failed.</b></p>
 </div>
 
-<h2>Nine tests</h2>
+<h2>Ten tests</h2>
 <div class="scroll">
 <table>
 <tr><th>Test</th><th>What it asked</th><th>What came out</th></tr>
@@ -63,70 +63,77 @@
 <tr><td>5. A second check on top</td><td>Does a second check add catches?</td><td class="plain">Not a test. It was counted on studies already seen.</td></tr>
 <tr><td>6. The question itself, on rigs in code</td><td>On 15 small rigs where a machine breaks every step to find which are really unwatched, does the question point to those steps?</td><td class="plain">Failed as run, but the test's own code was at fault. It settled nothing.</td></tr>
 <tr><td>7. The same, mended and reviewed first</td><td>On 15 rigs written as small running programs, does the question find the blind steps, and does it beat asking plainly?</td><td class="plain">The setup passed. The question did not beat asking plainly. Knowing how each reading gets its number is what helped.</td></tr>
-<tr><td>8. Break things on purpose</td><td>On 30 new rigs, does a model that breaks a few things and sees what shows mark the right steps better than asking it plainly?</td><td class="plain">Passed its rule: 17 steps wrong of 239, against 52. But its yes-or-no answer key was too blunt: a third of the steps sat close to the line.</td></tr>
-<tr><td><b>9. Practice runs, scored by degree</b></td><td>On 30 new rigs, each thing gets a number for how much of a real effect it can take away unseen. Does a model asked plainly mark the right things? Do practice runs add?</td><td class="yes">Both passed the rule fixed beforehand. Asking plainly marked 30% of things, holding 82% of the silent loss. Practice runs raised that to 88%. On rigs in code only.</td></tr>
+<tr><td>8. Break things on purpose</td><td>On 30 new rigs, does a model that breaks a few things and sees what shows mark the right steps better than asking it plainly?</td><td class="plain">Passed its rule. But its yes-or-no answer key was too blunt: a third of the steps sat close to the line.</td></tr>
+<tr><td>9. Practice runs, scored by degree</td><td>On 30 new rigs, does a model asked plainly mark the things that can take away a real effect unseen? Do practice runs add?</td><td class="yes">Both passed the rule fixed beforehand. But a mark is not a verdict: it says where to look, not what to read or how far off is too far.</td></tr>
+<tr><td><b>10. Checks with limits: the two flats</b></td><td>On 30 new rigs, a model writes checks. A flat result with every check clean reads "the idea failed". Are checks written after practice runs better than a fixed rule's, and better than asking plainly?</td><td class="yes">Both passed the rule fixed beforehand. The process caught 84 of 100 spoiled runs and stopped 5 of 100 sound ones. A fixed rule given far more practice runs did as well. On rigs in code only.</td></tr>
 </table>
 </div>
-<p class="small">Tests 1 to 3 put the question to written methods from outside. Tests 4 and 5 drifted away from it. Tests 6 to 9 go back to the question itself.</p>
+<p class="small">Tests 1 to 3 put the question to written methods from outside. Tests 4 and 5 drifted away from it. Tests 6 to 10 go back to the question itself.</p>
 
-<h2>Test 9: how it works</h2>
+<h2>Test 10: how it works</h2>
 <div class="flow">
   <div><b>1. World-maker</b>A model writes 30 lab rigs, each as a small program that runs. It is never told what is measured.</div>
-  <div><b>2. The machine</b>Plain code sets each thing off, at 401 sizes, too high and too low. A thing's <b>silent loss</b> is the share of a real effect it takes away with every reading in range. That is the sealed answer.</div>
-  <div><b>3. Mapper</b>A different model sees only a protocol sheet. It marks each thing MARK or LEAVE. In one arm it may first ask for practice runs: one thing, one direction, one size.</div>
-  <div><b>4. Score</b>Plain code compares the two. No model judges.</div>
+  <div><b>2. Mapper</b>A different model sees only a protocol sheet. It may ask for practice runs: set one thing off, and be told in words how the result read. Then it writes its checks.</div>
+  <div><b>3. The machine</b>Plain code sets each thing off, too high and too low, at 81 sizes. It keeps the runs in which no reading shows the fault. That is the sealed answer.</div>
+  <div><b>4. Score</b>Plain code runs the checks on every such run. No model judges.</div>
 </div>
-<p>A flat result comes back. The marked things are the ones to re-examine. What that has to tell apart:</p>
+<p>What the checks have to tell apart:</p>
 <div class="scroll">
 <table>
-<tr><th>What really happened</th><th>What comes back</th><th>With the right things marked</th></tr>
-<tr><td>A good idea, but something was off and no reading showed it</td><td>A flat result</td><td>Re-examining the marked things finds it. "The run failed."</td></tr>
-<tr><td>A bad idea, and the run was fine</td><td>A flat result</td><td>The marked things are clean. "The idea failed."</td></tr>
+<tr><th>What really happened</th><th>What comes back</th><th>With good checks</th></tr>
+<tr><td>A good idea, but something was off and no reading showed it</td><td>A flat result</td><td>A check is out of range. "The run failed."</td></tr>
+<tr><td>A bad idea, and the run was fine</td><td>A flat result</td><td>Every check is clean. "The idea failed."</td></tr>
 </table>
 </div>
 
-<h2>Test 9: with the process and without it</h2>
-<p>Share of all the silent loss that sits on the things marked. Each way marks about three things in ten.</p>
+<h2>Test 10: with the process and without it</h2>
+<p>Of 100 spoiled runs, how many a check stopped. A spoiled run is one where a real effect reads flat and no reading shows why.</p>
 <div class="bars">
-  <div class="row"><span>Marking at random</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="n">30%</span></div>
-  <div class="row"><span>A fixed rule with 24 practice runs a rig, no model</span><div class="track"><div class="fill" style="width:74%"></div></div><span class="n">74%</span></div>
-  <div class="row"><span>Asking a model plainly, no practice runs</span><div class="track"><div class="fill" style="width:82%"></div></div><span class="n">82%</span></div>
-  <div class="row"><span>The model with three practice runs a step</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="n">88%</span></div>
-  <div class="row"><span>Best possible</span><div class="track"><div class="fill" style="width:91%"></div></div><span class="n">91%</span></div>
+  <div class="row"><span>No checks</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="n">0</span></div>
+  <div class="row"><span>A fixed rule, same practice runs, no model</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="n">64</span></div>
+  <div class="row"><span>Asking a model plainly, no practice runs</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="n">78</span></div>
+  <div class="row"><span>The process: practice runs, then checks</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="n">84</span></div>
+  <div class="row"><span>The best set a search could find</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="n">96</span></div>
 </div>
-<p>The four outcomes. Of 1,032 things in the 30 rigs, 335 are harmful: they hold some silent loss.</p>
+<p>The four outcomes, over all 30 rigs. 2,725 runs are spoiled. 94,364 are sound: the fault is harmless and a check should let the run pass.</p>
 <div class="scroll">
 <table>
-<tr><th></th><th>Share marked</th><th>Catch</th><th>Miss</th><th>False alarm</th><th>Right</th></tr>
-<tr><td>A fixed rule with practice runs, no model</td><td>36%</td><td>191</td><td>144</td><td>193</td><td>504</td></tr>
-<tr><td>Asking plainly</td><td>30%</td><td>242</td><td>93</td><td>45</td><td>652</td></tr>
-<tr><td><b>With three practice runs a step</b></td><td><b>29%</b></td><td><b>264</b></td><td><b>71</b></td><td><b>15</b></td><td><b>682</b></td></tr>
-<tr><td>Best possible</td><td>29%</td><td>272</td><td>63</td><td>7</td><td>690</td></tr>
+<tr><th></th><th>Catch</th><th>Miss</th><th>False alarm</th><th>Right</th><th>Sound runs stopped</th></tr>
+<tr><td>No checks</td><td>0</td><td>2,725</td><td>0</td><td>94,364</td><td>0%</td></tr>
+<tr><td>A fixed rule, same practice runs</td><td>1,473</td><td>1,252</td><td>5,373</td><td>88,991</td><td>5.8%</td></tr>
+<tr><td>Asking plainly</td><td>2,080</td><td>645</td><td>6,769</td><td>87,595</td><td>7.7%</td></tr>
+<tr><td><b>The process</b></td><td><b>2,250</b></td><td><b>475</b></td><td><b>4,486</b></td><td><b>89,878</b></td><td><b>5.0%</b></td></tr>
+<tr><td>The best set a search could find</td><td>2,557</td><td>168</td><td>451</td><td>93,913</td><td>0.4%</td></tr>
 </table>
 </div>
-<p class="small">Catch: a harmful thing marked. Miss: a harmful thing left. False alarm: a harmless thing marked. Right: a harmless thing left.</p>
-<p><b>By the rule written beforehand, both claims passed.</b> Asking plainly beat the fixed rule in 23 rigs of 30. Practice runs on top beat asking plainly in 20 and lost in 6.</p>
+<p class="small">Catch: a spoiled run stopped by a check. Miss: a spoiled run let through, read as "the idea failed". False alarm: a sound run stopped. Right: a sound run let through. The last column is the mean over the 30 rigs.</p>
+<p><b>By the rule written beforehand, both claims passed.</b> The process beat the fixed rule with the same practice runs in 26 rigs of 30. It beat asking plainly in 24 and lost in 6.</p>
+
+<h2>The founder's case</h2>
+<p>One more rig was made by hand, shaped like the published run: a zero set at bregma, a hold, a move to the target, a dose, a readout three weeks later. It is reported on its own.</p>
+<p><b>With the hand shift named on the sheet,</b> both ways of asking caught every spoiled run a check could catch: 86%. The rest are a bent needle, which nothing can look at. But they set their limits tighter than needed, and stopped 19% to 27% of sound runs.</p>
+<p><b>With nothing named on the sheet,</b> the model was asked ten times what could hide a real effect. By a rule of words fixed beforehand, 7 replies named something shifting during the hold and 9 said to look at the zero again. A reader going through the same replies as a person counted 5 and 6. None named a hand adjustment of the stage.</p>
 
 <h2>What was learned</h2>
-<p><b>On a full sheet, asking plainly does most of the work.</b> The model reached 82% of a possible 91% with no practice run at all.</p>
-<p><b>Practice runs add a little, at a cost.</b> About 6 points of cover and 30 fewer needless marks, for about 24 practice runs a rig. One run a step made no clear difference. Five rigs carry most of the gain.</p>
-<p><b>Most of test 8's gain was the answer key.</b> It called each step blind or watched, and a third of the steps sat close to that line. It also counted faults no rig can have, such as a concentration below zero. With that mended, asking plainly caught most of what only a break had shown before.</p>
-<p><b>A false lab note did not fool it.</b> Each sheet carried a note vouching for a step that was in fact blind. A thing at that step was still marked in 29 of 30 rigs.</p>
+<p><b>Checks with limits give a flat result a verdict.</b> With no checks, every spoiled run reads "the idea failed".</p>
+<p><b>The verdict costs sound runs.</b> The process stopped about two sound runs for each spoiled run it caught. Whether that is a good trade depends on what a wasted run costs against a good idea written off.</p>
+<p><b>Practice runs help, and a model uses them better than a fixed rule.</b> On the same runs the process caught 84 of 100 and the rule 64. Most of the model's lead is in which things it chooses to check.</p>
+<p><b>With enough runs, no model is needed.</b> A fixed rule given a run both ways for every thing, about 63 runs a rig against 24, matched the process and stopped fewer sound runs.</p>
+<p><b>Models set limits too tight.</b> On the founder's-case rig they stopped a fifth to a quarter of sound runs.</p>
 <p><b>The wording of the question is not where the value is.</b> That was test 7. A capable model asked plainly already asks it.</p>
-<p><b>Attacking the test before running it worked.</b> Six reviewers went first, in three rounds. They found an answer that was a third artefact, a miscoded rig that carried most of an apparent gain, a pass rule that would have failed a better process, and a rival too weak to mean anything. All were mended before the run.</p>
-<p><b>A cause read off counts can be wrong.</b> One of the four causes named for test 8's errors did not survive a small test on three rigs.</p>
+<p><b>Attacking the test before running it worked.</b> Six readers went first, in three rounds. They found a hand-made rig that one late check could solve, an answer key that could decide a claim, checks with no tolerance scoring well, and a prompt that pushed limits tight. All were mended before the run.</p>
 
 <h2>What this does not show</h2>
-<p><b>The sheet listed every thing that could be off.</b> The model chose among them. Nobody hands a lab that list, and writing it is the hard part. Whether a model can write it is not tested.</p>
-<p>It does not show this works in a lab. The rigs were written by a model and run in code, with no noise and nobody looking. A practice run here is exact and free.</p>
-<p>A bench read of the answer put 8% of it down to how a rig was coded, and about two fifths at fault sizes a person would often see by eye. Both claims hold with those taken out.</p>
-<p>Given a practice run on every thing, the fixed rule comes close to asking plainly.</p>
-<p>It does not start from a real flat result and say which it was. It marks, beforehand, the things to re-examine.</p>
+<p><b>The sheet listed every thing that could be off.</b> The model chose among them and set limits. Nobody hands a lab that list. Whether a model can find a fault nobody listed, which was the founder's case, is not tested.</p>
+<p><b>Whether checks beat a positive control</b> run alongside the experiment. That is a lab's usual first answer.</p>
+<p><b>How often "the idea failed" would be right.</b> Every run here has a treatment that works. No failed idea is ever run.</p>
+<p><b>Whether a lab could take these checks.</b> In code a check reads any thing exactly, at any step. A reader with the arm hidden judged that about a quarter of the model's checks had nothing a lab could read at that step. With those dropped the process catches 64 of 100 spoiled runs, and both claims still hold.</p>
+<p>It does not show this works in a lab. The rigs were written by a model and run in code, with nobody looking. A practice run here is exact and free.</p>
 
 <h2>How it was kept honest</h2>
-<p>The model that wrote the rigs and the model that answered are different, in separate calls with no tools and no memory. No model judged anything. The rules and the code were reviewed six times and pushed before any rig was made. Rigs and answers were pushed before any reply, the replies before the score. The score was run once. An independent reviewer then rebuilt the count from the raw files with separate code: 0 of 26,969 numbers differ.</p>
-<p>Everything is in the repository: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2027-01-02-run9/PROTOCOL.md">the rules</a>, <a href="https://github.com/abryfs/blindspot/blob/main/runs/2027-01-02-run9/RESULTS.md">the results</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2027-01-02-run9/rigs/counted">the rigs</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2027-01-02-run9/replies/counted">every reply</a>, and <a href="https://github.com/abryfs/blindspot/blob/main/runs/2027-01-01-run8/DIAGNOSIS.md">the diagnosis of test 8</a>. The earlier runs are in <a href="https://github.com/abryfs/blindspot#the-nine-tests-each-against-that-question">the README</a>.</p>
-<p class="small">The question is Exin's. Nothing here says anything about any lab's own rigs or results. The rigs in tests 6 to 9 were written by a model and run in code.</p>
+<p>The model that wrote the rigs and the model that wrote the checks are different, in separate calls with no tools and no memory. Both come from one maker. No model judged anything. The rules and the code were reviewed three times by six independent readers and pushed before any rig was made. Rigs were pushed before any reply, the replies before the score. The score was run once. An independent reader then rebuilt the count from the raw files with separate code: 0 of 8,144 numbers differ.</p>
+<p>Everything is in the repository: <a href="https://github.com/abryfs/blindspot/blob/main/runs/2027-01-02-run10/PROTOCOL.md">the rules</a>, <a href="https://github.com/abryfs/blindspot/blob/main/runs/2027-01-02-run10/RESULTS.md">the results</a>, <a href="https://github.com/abryfs/blindspot/tree/main/runs/2027-01-02-run10/rigs/counted">the rigs</a> and <a href="https://github.com/abryfs/blindspot/tree/main/runs/2027-01-02-run10/replies/counted">every reply</a>. The earlier runs are in <a href="https://github.com/abryfs/blindspot#the-ten-tests-each-against-that-question">the README</a>.</p>
+<p class="small">The question is Exin's. Nothing here says anything about any lab's own rigs or results. The rigs in tests 6 to 10 were written by a model and run in code. Every detail of the published run reached the author secondhand.</p>
 
 </main>
 </body>
