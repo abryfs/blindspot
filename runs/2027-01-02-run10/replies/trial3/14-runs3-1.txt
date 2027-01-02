@@ -1,0 +1,7 @@
+CHECK | stock_active_frac | s2 | 17 | any | Flat at 30 low with no reading to catch it; 20 low lost only a little
+CHECK | oven_c | s4 | 12 | 40 | Catches a sensor offset that the oven display hides, and late oven drift
+CHECK | water_tension_mn_m | s8 | 14 | any | A drop in tension after the s7 reading gives a flat result unseen
+CHECK | air_film_frac | s8 | any | 25 | No reading sees it, and large values could flatten the result
+CHECK | finger_frac | s8 | any | 25 | A fingerprint passes every reading, and large ones could hide the effect
+CHECK | baseline_off_px | s9 | any | 28 | A raised baseline lowers the angle with no reading out of range
+CHECK | fall_mm | s8 | any | 45 | A high drop fall lowered the result clearly with all readings in range

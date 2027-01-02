@@ -1,0 +1,5 @@
+CHECK | mix_frac | s6 | 8 | any | poor mixing lowers the sample reading, and the balance cannot see it
+CHECK | read_depth_mm | s8 | 4 | any | shallow immersion reads low with no other sign
+CHECK | read_bubble_frac | s8 | any | 12 | bubbles between the plates hide conductivity
+CHECK | meter_gain | s8 | 30 | any | gain can drop after the check standard has passed
+CHECK | read_settle_s | s8 | 4 | any | reading too soon can leave rinse water in the cell and read low

@@ -1,0 +1,8 @@
+CHECK | score_window_err_s | s8 | 8 | 9 | a 2 s error either way flattens or cuts the result, and no reading shows it
+CHECK | smooth_width_s | s8 | any | 20 | heavy smoothing flattens the response unseen
+CHECK | electrode_area_cm2 | s2 | 3.5 | any | a small electrode flattens the result with all readings in range
+CHECK | arousing_shown | s6 | 4 | any | missing arousing pictures flatten the result unseen
+CHECK | electrode_contact_frac | s7 | 5 | any | poor contact, even if it develops late, lowers the result unseen
+CHECK | label_swap_frac | s6 | any | 6 | swapped labels dilute the difference unseen
+CHECK | skin_residue_frac | s2 | any | 6 | residue on the skin lowers the result unseen
+CHECK | screen_lum_cd | s6 | 7 | any | a dim screen weakens responses unseen

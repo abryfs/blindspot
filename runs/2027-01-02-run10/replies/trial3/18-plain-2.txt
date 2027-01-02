@@ -1,0 +1,8 @@
+CHECK | powder_purity | s1 | 4 | any | no reading sees purity, and low purity lowers the result
+CHECK | water_ml | s2 | any | 6 | extra water dilutes the sample, and the graduations are too coarse to see it
+CHECK | water_c | s6 | 5 | any | cold water hidden by probe offset or heating faults slows dissolution
+CHECK | bar_coupling | s6 | 5 | any | a slipping bar stirs poorly while the motor speed still reads normal
+CHECK | clumped_frac | s5 | any | 4 | lumps slow dissolution, and the by-eye range is wide
+CHECK | timer_gain | s6 | any | 20 | a fast timer means an early sample while the display looks right
+CHECK | filter_held_frac | s7 | any | 5 | solute held on the filter lowers the result and nothing reads it
+CHECK | aliquot_ml | s7 | 5 | any | a short aliquot, including from pipette error, lowers the result unseen

@@ -1,5 +1,6 @@
-CHECK | zero_off_mm | s5 | 3 | 3 | the controller display is measured from the stored zero, so a wrong zero hides a missed target
-CHECK | hand_shift_mm | s5 | 3 | 3 | the animal's shift is not seen by any reading and moves the target
-CHECK | target_error_mm | s6 | 3 | 3 | a wrong computed target is not seen by any reading
-CHECK | move_slip_mm | s5 | 3 | 3 | the stage can slip physically while the display still reads fine
-CHECK | readout_gain | s6 | 2 | any | a low gain shrinks a real effect to look flat, while a high gain does not hide one
+CHECK | zero_off_mm | s4 | 3 | 3 | The display reads from the stored zero, so a bad zero goes unseen by the readings
+CHECK | hand_shift_mm | s4 | 3 | 3 | The animal shifting after zeroing is invisible to the controller display
+CHECK | target_error_mm | s4 | 3 | 3 | The display reads from the computed target, so a wrong target goes unseen
+CHECK | move_slip_mm | s4 | 3 | 3 | Stage slip may not show on the display, and the tolerance is tight
+CHECK | dose_nl | s5 | 3 | 3 | The pump display may show the set dose rather than the delivered dose, so the dose needs its own check
+CHECK | readout_gain | s6 | 3 | 3 | A low tissue readout gain shrinks a real effect and no reading sees it

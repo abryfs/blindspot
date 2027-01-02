@@ -1,6 +1,5 @@
-CHECK | zero_off_mm | s5 | 2.5 | 2.5 | 0.5 mm offset lost the effect, 0.15 did not
-CHECK | hand_shift_mm | s5 | 2.5 | 2.5 | 0.5 mm shift lost the effect, 0.15 did not; can change later
-CHECK | target_error_mm | s6 | 2.5 | 2.5 | 0.5 mm error lost the effect, 0.15 did not
-CHECK | move_slip_mm | s5 | 2.5 | 2.5 | 0.5 mm slip lost the effect, 0.15 did not
-CHECK | dose_nl | s5 | 4 | any | low dose weakens the effect and the readings may not catch it
-CHECK | readout_gain | s6 | 2.5 | any | gain 0.6 too low lost the effect, 0.3 too low clearly reduced it
+CHECK | zero_off_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
+CHECK | hand_shift_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
+CHECK | target_error_mm | s6 | 5 | 5 | 0.5 mm and 1.5 mm gave a flat result, 0.25 mm was fine
+CHECK | move_slip_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
+CHECK | readout_gain | s6 | 3 | any | a gain 0.8 too low gave a flat result, a higher gain does not hide an effect

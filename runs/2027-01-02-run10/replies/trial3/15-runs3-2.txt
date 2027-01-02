@@ -1,0 +1,9 @@
+CHECK | rotor_c | s6 | 5 | 5 | catches infrared sensor offset and warm rotor, which flatten the result unseen
+CHECK | rotor_krpm | s6 | 55 | any | catches a speed offset that the display and log cannot show
+CHECK | sample_glycerol_pct | s3 | any | 22 | dense sample sinks into the gradient, with no reading for it
+CHECK | layer_mix_mm | s3 | any | 14 | a disturbed sample layer smears the peak, with no reading for it
+CHECK | stop_jolt_mm | s6 | any | 20 | a jolt at stopping mixes the bands, with no reading for it
+CHECK | dead_ml | s7 | any | 11 | extra dead volume shifts the peak out of the heavy fractions
+CHECK | collect_mix_ml | s7 | any | 28 | mixing during collection smears the heavy peak, with no reading for it
+CHECK | stand_h | s7 | any | 50 | very long standing lets bands diffuse
+CHECK | sample_ul | s3 | any | 70 | a very large load broadens the bands, with no reading for it

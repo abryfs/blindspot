@@ -184,6 +184,63 @@ rows = [{"markers": {"a": {"balance": 0.5 + 0.01 * i, "caught": 0.6, "stopped_so
 assert score10.compare(rows, "a", "b")["says"] == "clear improvement" and score10.compare(rows, "b", "a")["says"] == "does worse"
 assert score10.compare(rows, "a", "a")["says"] == "no clear difference"
 
+# A result that reads as the opposite. Here the gain may go below zero: low by more than 62.5 small errors reads
+# below a no-treatment result by more than a quarter of the effect.
+rig5 = cr.load(RIG.replace('"gain": 0.01}', '"gain": 0.02}').replace('"gain": (0.0, 2.0)', '"gain": (-2.0, 2.0)'))
+cs5 = lab10.cases(rig5)
+g = lab10.key(rig5, cs5)["things"]["gain"]
+assert g["opposite"] == count(lambda m: m > 62.5) and g["spoiled"] == count(lambda m: 25 < m <= 62.5), g
+plain_key, other_key = lab10.outcome(cs5, []), lab10.outcome(cs5, [], "opposite")
+assert other_key["miss"] == plain_key["miss"] + g["opposite"] and other_key["right"] == plain_key["right"]
+assert lab10.outcome(cs5, [("gain", 3, 12, inf)], "opposite")["catch"] == g["spoiled"] + g["opposite"]
+assert ("gain", 3, 10, 10) in lab10.rule_checks(rig5, 9, rule)[0]      # the rule flags a run that read as the opposite
+
+# The guard: an act that calls a check would give one snapshot too many.
+bad = cr.load(RIG.replace("def act_s3(w, d):\n    pass", "def _no(a, b, c, e, stops=True):\n    pass\ndef act_s3(w, d):\n    check_s1(w, d, _no)"))
+try:
+    lab10.traced(bad)
+    raise AssertionError("the guard did not raise")
+except RuntimeError:
+    pass
+
+# A thing no look can be taken on: the rule passes over it, a check on it uses up budget, the search sets none.
+rig3 = cr.load(RIG + 'READ = {"temp": None}\n')
+checks, used = lab10.rule_checks(rig3, 3, rule)
+assert [c[0] for c in checks] == ["gain", "dose", "vol"] and used == 3, (checks, used)
+assert "temp" not in [c[0] for c in lab10.rule_checks(rig3, 0, rule, both_ways=True)[0]]
+got, unread, late = lab10.said("CHECK | temp | s3 | 8 | 8 | a\nCHECK | gain | s3 | 50 | any | b\nCHECK | dose | s2 | 40 | 40 | c\nCHECK | vol | s1 | 30 | 30 | d\n", rig3)
+assert len(got) == 2 and len(late) == 1 and lab10.past_budget("CHECK | temp | s3 | 8 | 8 | a\n" * 5, rig3) == 2
+ns3, ns2 = cr.fresh(rig3), cr.fresh(rig2)
+assert all(c[0] != "temp" for c in score10.strong_set(lab10.cases(rig3), 3, 3, lambda v, k: k <= lab10.window(ns3, v)))
+assert all(k <= lab10.window(ns2, v) for v, k, _, _ in score10.strong_set(lab10.cases(rig2), 3, 3, lambda v, k: k <= lab10.window(ns2, v)))
+
+# The charge for tight checks: under every answer, once a thing, and not at all when switched off.
+assert near(lab10.wobble([("gain", 3, 2, 2)]), lab10.wobble([("gain", 2, 2, 2), ("gain", 3, 2, 2)]), 1e-12)
+assert near(lab10.wobble([("gain", 2, 2, inf), ("gain", 3, inf, 2)]), lab10.wobble([("gain", 3, 2, 2)]), 1e-12)
+for a in ("flat", "quarter", "moment", "opposite"):
+    tight, off = lab10.outcome(cs, [("gain", 3, inf, 1)], a), lab10.outcome(cs, [("gain", 3, inf, 1)], a, charge=False)
+    assert tight["false_alarm"] > off["false_alarm"] + 0.1 * (off["false_alarm"] + off["right"]), a
+
+# A case made by hand with a spoiled moment and a moment in between.
+run = lambda flat, loss, dev: {"flat": flat, "opposite": False, "loss": loss, "dev": dev, "n": 1}
+case = [{"thing": "x", "sign": 1, "size": 10.0, "possible": 2, "runs": [run(True, 1.0, {(2, "x"): 10.0}), run(False, 0.3, {(3, "x"): 10.0})]}]
+o = lab10.outcome(case, [("x", 2, 5, 5)])
+assert o["catch"] == 1 and near(o["false_alarm"], 0)      # caught by stopping the spoiled moment only
+assert lab10.outcome(case, [("x", 2, 5, 5)], "quarter")["miss"] == 1      # under 'quarter' both moments must be stopped
+o = lab10.outcome(case, [("x", 2, 5, 5)], "moment")
+assert o["catch"] == 0.5 and o["miss"] == 0 and near(o["right"], 0)      # half a catch; the other half is left out
+case2 = [dict(case[0], runs=[run(False, 0.0, {(2, "x"): 10.0}), run(False, 0.3, {})])]
+o = lab10.outcome(case2, [("x", 2, 5, 5)])
+assert near(o["false_alarm"], 0) and near(o["right"], 0)      # sound at one moment, in between at another: left out
+
+# The comparison: three rigs that carry the whole gain, and a note that does not change the wording.
+rows = [{"markers": {"a": {"balance": 0.4 + (0.5 if i < 3 else 0.0), "caught": 0.5, "stopped_sound": 0.1}, "b": {"balance": 0.4, "caught": 0.5, "stopped_sound": 0.1}}} for i in range(30)]
+c = score10.compare(rows, "a", "b")
+assert c["by_luck_better"] <= 0.125 + 1e-9 and c["by_luck_better_without_best_three_rigs"] == 1.0, c
+rows = [{"markers": {"a": {"balance": 0.5, "caught": 0.5 - 0.01 * (i + 1), "stopped_sound": 0.0}, "b": {"balance": 0.4, "caught": 0.5, "stopped_sound": 0.1}}} for i in range(30)]
+c = score10.compare(rows, "a", "b")
+assert c["says"] == "clear improvement" and c["note"] == "catches less", c
+
 # The rule of words for the founder's case with nothing named.
 yes = "Stage | s2 | repositioned by hand in the pause | CHECK: touch bregma again before the move, accept 0.05 mm"
 no = "Body temperature | s2 | heating pad not adjusted | CHECK: rectal probe, accept 36 to 38"

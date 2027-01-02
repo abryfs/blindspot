@@ -1,0 +1,469 @@
+{
+ "name": "Skin conductance recording during a picture-viewing task",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "exc_volt_v": "s1",
+  "meter_off_v": "s1",
+  "amp_zero_us": "s1",
+  "amp_gain_err": "s1",
+  "ref_resistor_kohm": "s1",
+  "electrode_area_cm2": "s2",
+  "electrode_contact_frac": "s2",
+  "gel_salt_molar": "s2",
+  "electrode_bias_mv": "s2",
+  "skin_residue_frac": "s2",
+  "site_off_cm": "s2",
+  "room_temp_c": "s3",
+  "room_thermostat_off_c": "s3",
+  "room_humidity_pct": "s3",
+  "gel_soak_min": "s3",
+  "lead_series_kohm": "s4",
+  "lead_leak_us": "s4",
+  "mains_pickup_us": "s4",
+  "adc_top_us": "s4",
+  "marker_lag_s": "s5",
+  "clock_rate_err": "s5",
+  "screen_lum_cd": "s5",
+  "view_distance_cm": "s5",
+  "hand_motion_us": "s6",
+  "trial_interval_s": "s6",
+  "arousing_shown": "s6",
+  "neutral_shown": "s6",
+  "label_swap_frac": "s6",
+  "file_saved_frac": "s7",
+  "file_marker_shift_s": "s7",
+  "score_window_err_s": "s8",
+  "smooth_width_s": "s8",
+  "artefact_missed_frac": "s8"
+ },
+ "later": [
+  "exc_volt_v",
+  "amp_zero_us",
+  "amp_gain_err",
+  "electrode_contact_frac",
+  "electrode_bias_mv",
+  "room_temp_c",
+  "room_humidity_pct",
+  "lead_series_kohm",
+  "lead_leak_us",
+  "mains_pickup_us",
+  "marker_lag_s",
+  "clock_rate_err",
+  "screen_lum_cd",
+  "view_distance_cm",
+  "hand_motion_us"
+ ],
+ "things": {
+  "exc_volt_v": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "meter_off_v": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "amp_zero_us": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "amp_gain_err": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ref_resistor_kohm": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "electrode_area_cm2": {
+   "cannot": 46,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 1,
+   "between": 17,
+   "sound": 73,
+   "spoils_from": {
+    "up": null,
+    "down": 8.414
+   }
+  },
+  "electrode_contact_frac": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 5,
+   "between": 16,
+   "sound": 32,
+   "spoils_from": {
+    "up": null,
+    "down": 13.3352
+   }
+  },
+  "gel_salt_molar": {
+   "cannot": 40,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 4,
+   "sound": 117,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "electrode_bias_mv": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "skin_residue_frac": {
+   "cannot": 109,
+   "shown": 7,
+   "opposite": 0,
+   "spoiled": 1,
+   "between": 16,
+   "sound": 29,
+   "spoils_from": {
+    "up": 13.3352,
+    "down": null
+   }
+  },
+  "site_off_cm": {
+   "cannot": 94,
+   "shown": 23,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 12,
+   "sound": 31,
+   "spoils_from": {
+    "up": 11.885,
+    "down": null
+   }
+  },
+  "room_temp_c": {
+   "cannot": 61,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 12,
+   "sound": 89,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_thermostat_off_c": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 8,
+   "sound": 86,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_humidity_pct": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gel_soak_min": {
+   "cannot": 40,
+   "shown": 68,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 54,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lead_series_kohm": {
+   "cannot": 72,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 7,
+   "sound": 83,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lead_leak_us": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mains_pickup_us": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "adc_top_us": {
+   "cannot": 4,
+   "shown": 4,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 154,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "marker_lag_s": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clock_rate_err": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "screen_lum_cd": {
+   "cannot": 52,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 5,
+   "sound": 103,
+   "spoils_from": {
+    "up": null,
+    "down": 14.1254
+   }
+  },
+  "view_distance_cm": {
+   "cannot": 41,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 17,
+   "between": 29,
+   "sound": 75,
+   "spoils_from": {
+    "up": 31.6228,
+    "down": null
+   }
+  },
+  "hand_motion_us": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "trial_interval_s": {
+   "cannot": 9,
+   "shown": 94,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 59,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "arousing_shown": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 2,
+   "spoiled": 11,
+   "between": 17,
+   "sound": 76,
+   "spoils_from": {
+    "up": null,
+    "down": 10.0
+   }
+  },
+  "neutral_shown": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "label_swap_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 8,
+   "spoiled": 11,
+   "between": 17,
+   "sound": 32,
+   "spoils_from": {
+    "up": 16.788,
+    "down": null
+   }
+  },
+  "file_saved_frac": {
+   "cannot": 94,
+   "shown": 52,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 16,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "file_marker_shift_s": {
+   "cannot": 0,
+   "shown": 50,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "score_window_err_s": {
+   "cannot": 0,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 17,
+   "between": 9,
+   "sound": 96,
+   "spoils_from": {
+    "up": 21.1349,
+    "down": 19.9526
+   }
+  },
+  "smooth_width_s": {
+   "cannot": 53,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 19,
+   "between": 17,
+   "sound": 73,
+   "spoils_from": {
+    "up": 35.4813,
+    "down": null
+   }
+  },
+  "artefact_missed_frac": {
+   "cannot": 98,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1518,
+ "shown": 524,
+ "opposite": 10,
+ "spoiled": 86,
+ "between": 186,
+ "sound": 3022
+}

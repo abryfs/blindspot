@@ -1,6 +1,6 @@
-CHECK | zero_off_mm | s5 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
-CHECK | hand_shift_mm | s5 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
-CHECK | target_error_mm | s6 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
-CHECK | move_slip_mm | s5 | 6 | 6 | 1 mm slip flattened the effect with readings in range
-CHECK | dose_nl | s5 | 4 | 5 | low dose loses effect; the readings miss moderate shortfalls
-CHECK | readout_gain | s6 | 2 | any | low gain cut the effect; no reading sees it
+CHECK | zero_off_mm | s4 | 4 | 4 | a zero error of 20 small errors hides the effect, 5 is fine
+CHECK | hand_shift_mm | s4 | 4 | 4 | a shift of 20 small errors hides the effect, 5 is fine
+CHECK | target_error_mm | s6 | 4 | 4 | a target error of 20 small errors hides the effect, 5 is fine
+CHECK | move_slip_mm | s4 | 4 | 4 | a slip of 20 small errors hides the effect, and the readings miss it
+CHECK | dose_nl | s5 | 4 | any | a low dose loses the effect, and a display reading may not show it
+CHECK | readout_gain | s6 | 3 | any | low gain cuts the effect, and there is no reading at this step

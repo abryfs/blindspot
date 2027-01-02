@@ -1,0 +1,5 @@
+CHECK | optode_drift_sat | s7 | any | 2.5 | upward drift flattens the drawdown, and no reading sees it
+CHECK | end_read_offset_sat | s7 | any | 2.5 | a high end-point hides consumption, and no reading sees it
+CHECK | baseline_lag_sat | s5 | 2.5 | any | a low baseline shrinks the drawdown within the accepted reading range
+CHECK | water_temp_c | s7 | 7 | any | late cooling lowers metabolism after the temperature readings
+CHECK | baro_kpa | s7 | any | 10 | a late pressure rise lifts end saturation and is not read again

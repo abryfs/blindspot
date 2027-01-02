@@ -1,8 +1,0 @@
-CHECK | list_match_frac | s6 | 15 | any | A wrong list mislabels rare and common words, and no reading shows it
-CHECK | region_shift_px | s8 | 10 | 10 | Shifted regions score neighbouring words while the share in region can still pass
-CHECK | region_pad_px | s8 | 12 | 10 | Wide padding mixes neighbouring words into gaze duration
-CHECK | text_shift_x_px | s6 | 10 | 10 | Text displaced sideways from the word regions dilutes the effect
-CHECK | text_contrast | s7 | 20 | any | Unreadably faint text is invisible to the white-screen photometer
-CHECK | stray_glint_frac | s7 | any | 15 | A false corneal reflection can corrupt gaze positions during recording
-CHECK | head_shift_x_mm | s7 | 8 | 8 | Horizontal gaze offset within the drift limit can move fixations off target words
-CHECK | sacc_thresh_deg_s | s8 | any | 30 | A high threshold merges fixations across words

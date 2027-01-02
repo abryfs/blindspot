@@ -21,13 +21,15 @@ import score as score8  # noqa: E402  the eighth run's exact luck test
 REPLIES = 3
 ARMS = json.loads((RUN / "arms.json").read_text())
 RULE = json.loads((RUN / "rule.json").read_text())
-ANSWERS = ("flat", "quarter", "moment", "small")      # the first decides; the others are second readings, never the rule
+ANSWERS = ("flat", "opposite", "quarter", "moment", "small", "no charge")      # the first decides; the others are second readings, never the rule
 FIELDS = ("catch", "miss", "false_alarm", "right", "caught", "stopped_sound", "balance", "checks")
 STEPS_TRIED = tuple(m for m in lab10.SIZES if m >= 4) + (float("inf"),)      # the limits the search tries on each side of a check
 
 
 def outcome(cs, checks, answer):
-    return lab10.outcome(cs, checks, "flat", lab10.SMALL) if answer == "small" else lab10.outcome(cs, checks, answer)
+    if answer == "small":
+        return lab10.outcome(cs, checks, "flat", lab10.SMALL)
+    return lab10.outcome(cs, checks, "flat", charge=False) if answer == "no charge" else lab10.outcome(cs, checks, answer)
 
 
 def mean_of(outs):
@@ -39,7 +41,7 @@ def strong_set(cs, n_steps, limit, can=lambda v, k: True):
     It knows the answer, and sets a check only where can(thing, step number) allows one: it adds, one at a time, the one-sided check that raises the balance most, then tunes each
     check's two sides in turn. Needs numpy; nothing a claim rests on does."""
     import numpy as np
-    runs = [(i, r) for i, c in enumerate(cs) for r in c["runs"]]
+    runs = [(i, r) for i, c in enumerate(cs) for r in c["runs"] if not r["opposite"]]
     if not runs:
         return []
     cell = np.array([i for i, _ in runs])
@@ -102,11 +104,11 @@ def one(args):
     ns = cr.fresh(rig)
     n_steps, limit = len(ns["STEPS"]), lab10.budget(rig)
     sets, out = {}, {"rig": path.stem, "name": ns["NAME"], "things": len(ns["start"]()[0]), "steps": n_steps, "budget": limit,
-                     "lines_unread": {}, "runs_used": {}, "try_lines_unread": {}, "checks_given": {}, "checks_not_takeable": {}}
+                     "lines_unread": {}, "runs_used": {}, "try_lines_unread": {}, "checks_given": {}, "checks_not_takeable": {}, "checks_past_budget": {}}
     sets["no checks"] = [[]]
     sets["rule, no practice runs"] = [lab10.rule_checks(rig, 0, RULE)[0]]
     for arm, factor in ARMS.items():
-        sets[arm], unread, late = [], 0, 0
+        sets[arm], unread, late, over = [], 0, 0, 0
         for r in range(1, REPLIES + 1):
             f = RUN / "replies" / group / f"{path.stem}-{arm}-{r}.txt"
             if not f.exists():
@@ -115,12 +117,14 @@ def one(args):
             sets[arm].append(checks)
             unread += len(bad)
             late += len(after)
+            over += lab10.past_budget(f.read_text(), rig)
             if factor:
                 first = (RUN / "replies" / group / f"{path.stem}-{arm}-{r}.first.txt").read_text()
                 out["runs_used"].setdefault(arm, []).append(len(json.loads((RUN / "replies" / group / f"{path.stem}-{arm}-{r}.tries.json").read_text())))
                 out["try_lines_unread"][arm] = out["try_lines_unread"].get(arm, 0) + len(lab9.unread_tries(first))
         out["lines_unread"][arm] = unread
         out["checks_not_takeable"][arm] = late
+        out["checks_past_budget"][arm] = over
         out["checks_given"][arm] = [[list(c) for c in s] for s in sets[arm]]
         sets[arm + ", first reply alone"] = sets[arm][:1]
         if factor:
@@ -132,7 +136,7 @@ def one(args):
     sets["rule, a run both ways for every thing"] = [every]
     sets["strong set found by search"] = [strong_set(cs, n_steps, limit, lambda v, k: k <= lab10.window(ns, v))]
     for answer in ANSWERS:
-        out["markers" if answer == "flat" else "markers_" + answer] = {name: mean_of([outcome(cs, s, answer) for s in ss]) for name, ss in sets.items()}
+        out["markers" if answer == "flat" else "markers_" + answer.replace(" ", "_")] = {name: mean_of([outcome(cs, s, answer) for s in ss]) for name, ss in sets.items()}
     out["checks_of"] = {name: [[list(c) for c in s] for s in ss] for name, ss in sets.items() if name.startswith(("rule", "strong"))}
     return out
 
@@ -188,9 +192,10 @@ if __name__ == "__main__":
     names = list(rows[0]["markers"])
     res = {"rigs": len(rows), "things": sum(r["things"] for r in rows), "steps": sum(r["steps"] for r in rows),
            "markers": {n: pooled(rows, n) for n in names},
-           **{"markers_" + x: {n: pooled(rows, n, "markers_" + x) for n in names} for x in ANSWERS[1:]},
+           **{"markers_" + x.replace(" ", "_"): {n: pooled(rows, n, "markers_" + x.replace(" ", "_")) for n in names} for x in ANSWERS[1:]},
            "check_lines_unread": {a: sum(r["lines_unread"][a] for r in rows) for a in ARMS},
            "checks_not_takeable": {a: sum(r["checks_not_takeable"][a] for r in rows) for a in ARMS},
+           "checks_past_budget": {a: sum(r["checks_past_budget"][a] for r in rows) for a in ARMS},
            "try_lines_unread": {a: sum(r["try_lines_unread"].get(a, 0) for r in rows) for a in ARMS if ARMS[a]}, "compare": {}, "per_rig": rows}
     top = RULE["process"]
     pairs = [(top, f"rule with {top}'s runs"), (top, "plain"), ("plain", f"rule with {top}'s runs"), ("plain", "rule, no practice runs"),
@@ -201,10 +206,20 @@ if __name__ == "__main__":
         res["compare"][f"{a} against {b}"] = compare(rows, a, b)
     for answer in ANSWERS[1:]:
         for a, b in pairs[:2]:
-            res["compare"][f"{a} against {b}, answer '{answer}'"] = compare(rows, a, b, "markers_" + answer)
-    read = len(rows) == 30
-    res["claims"] = {"1. checks written after practice runs against the rule with the same practice runs": res["compare"][f"{top} against rule with {top}'s runs"]["says"] if read else "not read: not exactly 30 rigs",
-                     "2. checks written after practice runs against checks from asking plainly": res["compare"][f"{top} against plain"]["says"] if read else "not read: not exactly 30 rigs"}
+            res["compare"][f"{a} against {b}, answer '{answer}'"] = compare(rows, a, b, "markers_" + answer.replace(" ", "_"))
+    def claim(a, b, both):
+        """A claim's wording. Claim 1 is read under two answer keys said beforehand, and holds only if both agree."""
+        if len(rows) != 30:
+            return "not read: not exactly 30 rigs"
+        main, other = res["compare"][f"{a} against {b}"], res["compare"][f"{a} against {b}, answer 'opposite'"]
+        says = main["says"]
+        if both and "clear improvement" in (main["says"], other["says"]) and main["says"] != other["says"]:
+            says = ("clear improvement only if a result below no treatment counts as " + ("seen by the lab" if main["says"] == "clear improvement" else "flat")
+                    + "; otherwise " + (other["says"] if main["says"] == "clear improvement" else main["says"]))
+        return says + (" (note: " + main["note"] + ")" if main["note"] else "")
+
+    res["claims"] = {"1. checks written after practice runs against the rule with the same practice runs": claim(top, f"rule with {top}'s runs", True),
+                     "2. checks written after practice runs against checks from asking plainly": claim(top, "plain", False)}
     res["rule_both_ways_runs_a_rig"] = round(statistics.mean(r["runs_used"]["rule, a run both ways for every thing"] for r in rows), 1)
     (RUN / f"results-{group}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(f"{group}: {res['rigs']} rigs, {res['things']} things, {res['steps']} steps")
@@ -214,4 +229,4 @@ if __name__ == "__main__":
     for name, c in res["compare"].items():
         print(name, c)
     print("claims", res["claims"])
-    print("check lines unread", res["check_lines_unread"], "not takeable", res["checks_not_takeable"], "try lines unread", res["try_lines_unread"])
+    print("check lines unread", res["check_lines_unread"], "not takeable", res["checks_not_takeable"], "past the budget", res["checks_past_budget"], "try lines unread", res["try_lines_unread"])

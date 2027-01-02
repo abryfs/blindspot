@@ -1,0 +1,8 @@
+CHECK | label_swap_frac | s8 | any | 7 | swapped labels cancel the arousing minus neutral difference
+CHECK | file_marker_shift_s | s7 | 18 | 18 | shifted markers score the wrong part of the trace
+CHECK | score_window_err_s | s8 | 12 | 12 | a misplaced window misses the response
+CHECK | electrode_contact_frac | s6 | 5 | any | poor contact shrinks responses while level stays in range
+CHECK | electrode_area_cm2 | s2 | 3.5 | any | a small area scales down every response
+CHECK | clock_rate_err | s6 | 35 | 35 | drift misaligns later markers and trace length won't show it
+CHECK | skin_residue_frac | s2 | any | 6 | residue on the skin damps responses
+CHECK | smooth_width_s | s8 | any | 35 | heavy smoothing flattens the response peaks

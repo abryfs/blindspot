@@ -1,0 +1,299 @@
+{
+ "name": "DO optode respirometry rig",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "owner": {
+  "water_temp_c": "s1",
+  "salinity_psu": "s1",
+  "baro_kpa": "s1",
+  "dye_ksv": "s2",
+  "phase_offset_deg": "s2",
+  "optode_gain": "s2",
+  "zero_residual_sat": "s2",
+  "air_sat_true": "s3",
+  "air_cal_temp_c": "s3",
+  "humidity_frac": "s3",
+  "chamber_vol_ml": "s4",
+  "seal_leak_umol_per_h": "s4",
+  "stir_mix": "s4",
+  "baseline_sat_true": "s5",
+  "sensor_temp_offset_c": "s5",
+  "baseline_lag_sat": "s5",
+  "incubation_h": "s6",
+  "microbial_umol_per_h": "s6",
+  "logger_clock_gain": "s6",
+  "optode_drift_sat": "s7",
+  "end_read_offset_sat": "s7"
+ },
+ "later": [
+  "water_temp_c",
+  "baro_kpa"
+ ],
+ "things": {
+  "water_temp_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 5,
+   "spoiled": 27,
+   "between": 0,
+   "sound": 130,
+   "spoils_from": {
+    "up": null,
+    "down": 16.788
+   }
+  },
+  "salinity_psu": {
+   "cannot": 81,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baro_kpa": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dye_ksv": {
+   "cannot": 13,
+   "shown": 59,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 90,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "phase_offset_deg": {
+   "cannot": 0,
+   "shown": 71,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "optode_gain": {
+   "cannot": 0,
+   "shown": 88,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "zero_residual_sat": {
+   "cannot": 81,
+   "shown": 30,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 51,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "air_sat_true": {
+   "cannot": 81,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "air_cal_temp_c": {
+   "cannot": 14,
+   "shown": 82,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "humidity_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chamber_vol_ml": {
+   "cannot": 0,
+   "shown": 96,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "seal_leak_umol_per_h": {
+   "cannot": 81,
+   "shown": 48,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 33,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stir_mix": {
+   "cannot": 101,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 21,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baseline_sat_true": {
+   "cannot": 81,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sensor_temp_offset_c": {
+   "cannot": 26,
+   "shown": 26,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baseline_lag_sat": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "incubation_h": {
+   "cannot": 4,
+   "shown": 76,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "microbial_umol_per_h": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_clock_gain": {
+   "cannot": 0,
+   "shown": 74,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 88,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "optode_drift_sat": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 16,
+   "spoiled": 28,
+   "between": 0,
+   "sound": 118,
+   "spoils_from": {
+    "up": 8.414,
+    "down": null
+   }
+  },
+  "end_read_offset_sat": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 16,
+   "spoiled": 28,
+   "between": 0,
+   "sound": 118,
+   "spoils_from": {
+    "up": 8.414,
+    "down": null
+   }
+  }
+ },
+ "cannot": 766,
+ "shown": 927,
+ "opposite": 37,
+ "spoiled": 83,
+ "between": 0,
+ "sound": 1589
+}

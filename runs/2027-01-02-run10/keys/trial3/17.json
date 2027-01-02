@@ -1,0 +1,517 @@
+{
+ "name": "Conductivity meter calibration and sample reading",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "room_c": "s1",
+  "bath_c": "s1",
+  "bath_control_off_c": "s1",
+  "bath_therm_off_c": "s1",
+  "cell_k_per_cm": "s2",
+  "plate_fouling_ohm": "s2",
+  "lead_ohm": "s2",
+  "leak_us": "s2",
+  "rinse_us": "s2",
+  "meter_gain": "s2",
+  "std_us25": "s3",
+  "std_ml": "s3",
+  "std_beaker_water_ml": "s3",
+  "std_wait_min": "s3",
+  "std_c": "s3",
+  "cal_depth_mm": "s4",
+  "cal_bubble_frac": "s4",
+  "cal_carry_ml": "s4",
+  "cal_settle_s": "s4",
+  "probe_therm_off_c": "s4",
+  "chk_us25": "s5",
+  "chk_lag_c": "s5",
+  "chk_bubble_frac": "s5",
+  "chk_carry_ml": "s5",
+  "sample_ml": "s6",
+  "pipette_off_ml": "s6",
+  "diluent_ml": "s6",
+  "mix_frac": "s6",
+  "balance_off_g": "s6",
+  "sample_wait_min": "s7",
+  "sample_poured_ml": "s7",
+  "sample_beaker_water_ml": "s7",
+  "sample_c": "s7",
+  "read_depth_mm": "s8",
+  "read_bubble_frac": "s8",
+  "read_carry_ml": "s8",
+  "read_settle_s": "s8"
+ },
+ "later": [
+  "room_c",
+  "bath_c",
+  "bath_control_off_c",
+  "plate_fouling_ohm",
+  "lead_ohm",
+  "leak_us",
+  "rinse_us",
+  "meter_gain",
+  "std_c",
+  "probe_therm_off_c",
+  "sample_c"
+ ],
+ "things": {
+  "room_c": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_c": {
+   "cannot": 5,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 157,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_control_off_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_therm_off_c": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cell_k_per_cm": {
+   "cannot": 14,
+   "shown": 92,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_fouling_ohm": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lead_ohm": {
+   "cannot": 65,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_us": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rinse_us": {
+   "cannot": 69,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 93,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "meter_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 7,
+   "between": 13,
+   "sound": 142,
+   "spoils_from": {
+    "up": null,
+    "down": 70.7946
+   }
+  },
+  "std_us25": {
+   "cannot": 0,
+   "shown": 99,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 63,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_ml": {
+   "cannot": 65,
+   "shown": 64,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 33,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_beaker_water_ml": {
+   "cannot": 80,
+   "shown": 38,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_wait_min": {
+   "cannot": 45,
+   "shown": 57,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_c": {
+   "cannot": 6,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 156,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cal_depth_mm": {
+   "cannot": 77,
+   "shown": 29,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cal_bubble_frac": {
+   "cannot": 81,
+   "shown": 67,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 14,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cal_carry_ml": {
+   "cannot": 81,
+   "shown": 37,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cal_settle_s": {
+   "cannot": 49,
+   "shown": 5,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 108,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "probe_therm_off_c": {
+   "cannot": 0,
+   "shown": 81,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chk_us25": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chk_lag_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chk_bubble_frac": {
+   "cannot": 81,
+   "shown": 58,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 23,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chk_carry_ml": {
+   "cannot": 80,
+   "shown": 36,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 46,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_ml": {
+   "cannot": 0,
+   "shown": 113,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 49,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pipette_off_ml": {
+   "cannot": 0,
+   "shown": 89,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 73,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "diluent_ml": {
+   "cannot": 0,
+   "shown": 105,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mix_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 16,
+   "between": 12,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": 16.788
+   }
+  },
+  "balance_off_g": {
+   "cannot": 0,
+   "shown": 57,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 105,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_wait_min": {
+   "cannot": 45,
+   "shown": 57,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_poured_ml": {
+   "cannot": 65,
+   "shown": 64,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 33,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_beaker_water_ml": {
+   "cannot": 80,
+   "shown": 13,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_c": {
+   "cannot": 6,
+   "shown": 99,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "read_depth_mm": {
+   "cannot": 77,
+   "shown": 0,
+   "opposite": 2,
+   "spoiled": 12,
+   "between": 6,
+   "sound": 65,
+   "spoils_from": {
+    "up": null,
+    "down": 6.3096
+   }
+  },
+  "read_bubble_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 4,
+   "spoiled": 16,
+   "between": 12,
+   "sound": 49,
+   "spoils_from": {
+    "up": 33.4965,
+    "down": null
+   }
+  },
+  "read_carry_ml": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "read_settle_s": {
+   "cannot": 49,
+   "shown": 15,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 98,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1605,
+ "shown": 1487,
+ "opposite": 9,
+ "spoiled": 51,
+ "between": 43,
+ "sound": 2799
+}

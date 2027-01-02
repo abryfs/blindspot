@@ -1,0 +1,502 @@
+{
+ "name": "Sucrose gradient sedimentation with fraction collection",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "owner": {
+  "balance_gain": "s1",
+  "light_pct": "s1",
+  "heavy_pct": "s1",
+  "refract_off_pct": "s1",
+  "gradient_ml": "s2",
+  "mixed_frac": "s2",
+  "gradient_c": "s2",
+  "sample_mg_ml": "s3",
+  "nano_off_mg_ml": "s3",
+  "sample_glycerol_pct": "s3",
+  "pipette_gain": "s3",
+  "sample_ul": "s3",
+  "layer_mix_mm": "s3",
+  "imbalance_g": "s4",
+  "pan_off_g": "s4",
+  "rotor_start_c": "s4",
+  "rotor_krpm": "s5",
+  "speed_off_krpm": "s5",
+  "rotor_c": "s5",
+  "ir_off_c": "s5",
+  "vacuum_um": "s5",
+  "timer_off_h": "s6",
+  "stop_jolt_mm": "s6",
+  "stand_h": "s6",
+  "pump_gain": "s7",
+  "fraction_ml": "s7",
+  "dead_ml": "s7",
+  "collect_mix_ml": "s7",
+  "assay_ul": "s8",
+  "plate_c": "s8",
+  "plate_off_c": "s8",
+  "substrate_od": "s8",
+  "blank_extra_od": "s8",
+  "read_late_min": "s9",
+  "reader_gain": "s9",
+  "reader_off_od": "s9"
+ },
+ "later": [
+  "refract_off_pct",
+  "mixed_frac",
+  "gradient_c",
+  "rotor_start_c",
+  "rotor_krpm",
+  "rotor_c",
+  "vacuum_um",
+  "plate_c"
+ ],
+ "things": {
+  "balance_gain": {
+   "cannot": 0,
+   "shown": 94,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "light_pct": {
+   "cannot": 13,
+   "shown": 93,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "heavy_pct": {
+   "cannot": 0,
+   "shown": 118,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "refract_off_pct": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gradient_ml": {
+   "cannot": 32,
+   "shown": 79,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 51,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mixed_frac": {
+   "cannot": 100,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 62,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gradient_c": {
+   "cannot": 74,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 88,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_mg_ml": {
+   "cannot": 28,
+   "shown": 78,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "nano_off_mg_ml": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_glycerol_pct": {
+   "cannot": 48,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 15,
+   "between": 8,
+   "sound": 91,
+   "spoils_from": {
+    "up": 44.6684,
+    "down": null
+   }
+  },
+  "pipette_gain": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_ul": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "layer_mix_mm": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 12,
+   "between": 22,
+   "sound": 48,
+   "spoils_from": {
+    "up": 53.0884,
+    "down": null
+   }
+  },
+  "imbalance_g": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pan_off_g": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 10,
+   "sound": 152,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rotor_start_c": {
+   "cannot": 74,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 88,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rotor_krpm": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "speed_off_krpm": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 5,
+   "between": 4,
+   "sound": 125,
+   "spoils_from": {
+    "up": null,
+    "down": 79.4328
+   }
+  },
+  "rotor_c": {
+   "cannot": 48,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 114,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ir_off_c": {
+   "cannot": 32,
+   "shown": 21,
+   "opposite": 0,
+   "spoiled": 25,
+   "between": 6,
+   "sound": 78,
+   "spoils_from": {
+    "up": 10.0,
+    "down": null
+   }
+  },
+  "vacuum_um": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "timer_off_h": {
+   "cannot": 0,
+   "shown": 50,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stop_jolt_mm": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 12,
+   "between": 22,
+   "sound": 48,
+   "spoils_from": {
+    "up": 53.0884,
+    "down": null
+   }
+  },
+  "stand_h": {
+   "cannot": 72,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 90,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pump_gain": {
+   "cannot": 13,
+   "shown": 91,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "fraction_ml": {
+   "cannot": 13,
+   "shown": 91,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dead_ml": {
+   "cannot": 71,
+   "shown": 12,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 6,
+   "sound": 71,
+   "spoils_from": {
+    "up": 26.6073,
+    "down": null
+   }
+  },
+  "collect_mix_ml": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 23,
+   "sound": 67,
+   "spoils_from": {
+    "up": 84.1395,
+    "down": null
+   }
+  },
+  "assay_ul": {
+   "cannot": 13,
+   "shown": 45,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_c": {
+   "cannot": 16,
+   "shown": 58,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 88,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_off_c": {
+   "cannot": 16,
+   "shown": 39,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 107,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "substrate_od": {
+   "cannot": 42,
+   "shown": 5,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 115,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "blank_extra_od": {
+   "cannot": 81,
+   "shown": 47,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 34,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "read_late_min": {
+   "cannot": 21,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 86,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reader_gain": {
+   "cannot": 13,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 96,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reader_off_od": {
+   "cannot": 0,
+   "shown": 84,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 78,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1211,
+ "shown": 1299,
+ "opposite": 0,
+ "spoiled": 75,
+ "between": 103,
+ "sound": 3144
+}

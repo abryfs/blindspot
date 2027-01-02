@@ -1,0 +1,8 @@
+CHECK | label_swap_frac | s6 | any | 6 | swapped labels shrink the difference and no reading sees it
+CHECK | electrode_area_cm2 | s2 | 3.5 | any | small area scales responses down while level stays in range
+CHECK | electrode_contact_frac | s7 | 5 | any | partial or lifting contact weakens responses, checked after recording
+CHECK | skin_residue_frac | s2 | any | 5 | residue damps the signal unnoticed
+CHECK | site_off_cm | s2 | any | 7 | poorly responsive skin site gives weak responses
+CHECK | score_window_err_s | s8 | 9 | 9 | misplaced scoring window misses the responses
+CHECK | file_marker_shift_s | s7 | 16 | 16 | shifted saved markers misalign scoring
+CHECK | smooth_width_s | s8 | any | 25 | heavy smoothing flattens response peaks

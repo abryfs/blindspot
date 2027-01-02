@@ -1,0 +1,43 @@
+TRY | dye_ksv | up | 10
+  Set 0.01 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dye_ksv | down | 10
+  Set 0.01 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | phase_offset_deg | up | 10
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | phase_offset_deg | down | 10
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | optode_gain | up | 10
+  Set 0.1 too high at its own step: the result was about as normal. Out of range: zero-point phase, deg read 66, accepted 55 to 65.
+TRY | optode_gain | down | 10
+  Set 0.1 too low at its own step: the result was about as normal. Out of range: zero-point phase, deg read 54, accepted 55 to 65.
+TRY | zero_residual_sat | up | 20
+  Set 0.1 too high at its own step: the result was higher than normal. Out of range: zero-point phase, deg read 54.53, accepted 55 to 65.
+TRY | air_sat_true | down | 10
+  Set 0.1 too low at its own step: the result was higher than normal. Out of range: baseline O2 saturation, % read 111.1, accepted 95 to 105; baseline O2, umol/L read 266.7, accepted 200 to 260.
+TRY | air_cal_temp_c | up | 6
+  Set 1.8 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | humidity_frac | down | 10
+  Set 0.2 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | chamber_vol_ml | down | 30
+  Set 90 too low at its own step: the result was higher than normal. Out of range: chamber fill volume, ml read 410, accepted 480 to 520.
+TRY | seal_leak_umol_per_h | up | 5
+  Set 1.5 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | stir_mix | down | 5
+  Set 0.15 too low at its own step: the result was higher than normal. Out of range: stirrer mixing, fraction read 0.85, accepted 0.9 to 1.
+TRY | baseline_sat_true | down | 5
+  Set 0.05 too low at its own step: the result was about as normal. Out of range: baseline O2 saturation, % read 95, accepted 95 to 105.
+TRY | sensor_temp_offset_c | up | 10
+  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_lag_sat | down | 10
+  Set 0.1 too low at its own step: the result was flat: read as no effect. Out of range: baseline O2 saturation, % read 90, accepted 95 to 105.
+TRY | incubation_h | down | 20
+  Set 1 too low at its own step: the result was higher than normal. Out of range: logged incubation time, h read 3, accepted 3.5 to 4.5; reported run time, h read 3, accepted 3.5 to 4.5.
+TRY | logger_clock_gain | up | 20
+  Set 0.2 too high at its own step: the result was a little lower than normal. Out of range: logged incubation time, h read 4.8, accepted 3.5 to 4.5; reported run time, h read 4.8, accepted 3.5 to 4.5.
+TRY | optode_drift_sat | up | 10
+  Set 0.1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | end_read_offset_sat | up | 10
+  Set 0.1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | water_temp_c | down | 20
+  Set 4 too low at its own step: the result was about as normal. Out of range: water bath temperature, C read 16, accepted 18 to 22; baseline O2, umol/L read 265.8, accepted 200 to 260; logger water temperature, C read 16, accepted 18 to 22.
+  Set 4 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.

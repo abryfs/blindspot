@@ -1,0 +1,8 @@
+CHECK | electrode_area_cm2 | s2 | 3.5 | any | 0.18 cm2 went flat with every reading in range
+CHECK | label_swap_frac | s6 | any | 7 | swapped labels cancel the difference with no reading to show it
+CHECK | smooth_width_s | s8 | any | 20 | heavy smoothing flattens responses unseen
+CHECK | score_window_err_s | s8 | 13 | 14 | a large window error misses the peaks unseen
+CHECK | site_off_cm | s2 | any | 6 | moderate misplacement may pass the level and breath readings
+CHECK | electrode_contact_frac | s7 | 8 | any | late loss of contact can leave the level in range
+CHECK | marker_lag_s | s8 | 25 | 25 | a later lag can stay within the peak-time range
+CHECK | file_marker_shift_s | s8 | 13 | 13 | a moderate shift can stay within the peak-time range

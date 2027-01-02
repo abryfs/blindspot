@@ -4,7 +4,7 @@
 # no lab's own rig. The mapper never sees this comment: the sheet is cut from the code below.
 #
 # Assumed by hand, and said in the rules: the hand shift comes during the hold and not after. The stage can be
-# looked at only while the animal is in the frame, up to s5. Nothing can look at the needle while it is in the
+# looked at only until the needle is lowered, up to s4. Nothing can look at the needle while it is in the
 # brain. Where the dose landed is not a thing on the sheet: it is what the other things add up to.
 NAME = "Motorised stereotaxic injection"
 SUMMARY = "A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Three weeks later the tissue is read for an effect."
@@ -29,7 +29,7 @@ LIMITS = {"zero_off_mm": (-5.0, 5.0), "hand_shift_mm": (-24.0, 6.0), "target_err
           "needle_bend_mm": (-2.0, 2.0), "dose_nl": (0.0, 1000.0), "readout_gain": (0.0, 2.0)}
 DRIFTS = []
 # The last step at which a separate look at each thing can be taken. None: no look can be taken at all.
-READ = {"zero_off_mm": "s5", "hand_shift_mm": "s5", "target_error_mm": "s6", "move_slip_mm": "s5",
+READ = {"zero_off_mm": "s4", "hand_shift_mm": "s4", "target_error_mm": "s6", "move_slip_mm": "s4",
         "needle_bend_mm": None, "dose_nl": "s5", "readout_gain": "s6"}
 def act_s1(w, d):
     d["count_mm"] = 0.0

@@ -3,16 +3,16 @@ A motorised stereotaxic rig places a needle in a mouse brain and injects a dose.
 
 STEPS, IN ORDER
 s1. Touch the needle tip to bregma and store that point as the controller's zero
-   Can be off here: zero_off_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. A check on it can be taken up to s5, not after.
+   Can be off here: zero_off_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. A check on it can be taken up to s4, not after.
    No reading is taken at this step.
 s2. Hold while the animal is prepared
-   Can be off here: hand_shift_mm. Normally 0. A small error is 0.05. It cannot go below -24 or above 6. A check on it can be taken up to s5, not after.
+   Can be off here: hand_shift_mm. Normally 0. A small error is 0.05. It cannot go below -24 or above 6. A check on it can be taken up to s4, not after.
    No reading is taken at this step.
 s3. Work out the target from published coordinates
    Can be off here: target_error_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. A check on it can be taken up to s6, not after.
    No reading is taken at this step.
 s4. Move the stage until the needle is over the target
-   Can be off here: move_slip_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. A check on it can be taken up to s5, not after.
+   Can be off here: move_slip_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. A check on it can be taken up to s4, not after.
    Reading: controller position display, mm from target. Accepted from -0.01 to 0.01. The run stops if it is outside.
    Reading: stage position against its 30 mm of travel. Accepted from 0 to 30. The run stops if it is outside.
 s5. Lower the needle and push the dose

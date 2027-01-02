@@ -1,0 +1,9 @@
+CHECK | rotor_krpm | s6 | 25 | any | catches a hidden speed offset that slows the rotor
+CHECK | rotor_c | s6 | 6 | 6 | catches a temperature sensor offset the display cannot show
+CHECK | sample_glycerol_pct | s3 | any | 22 | dense sample hides the effect and no reading sees it
+CHECK | layer_mix_mm | s3 | any | 18 | a smeared loading layer gets past all readings
+CHECK | stop_jolt_mm | s6 | any | 24 | a jolt at stopping smears the bands unseen
+CHECK | dead_ml | s7 | any | 11 | shifts the fractions with no reading out of range
+CHECK | collect_mix_ml | s7 | any | 18 | mixing during collection is unseen
+CHECK | sample_ul | s3 | any | 70 | a very large load broadens the band
+CHECK | stand_h | s6 | any | 100 | very long standing lets the bands diffuse

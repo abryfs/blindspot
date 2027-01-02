@@ -1,0 +1,410 @@
+{
+ "name": "Hot plate stirrer dissolution",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "powder_g": "s1",
+  "balance_zero_g": "s1",
+  "balance_gain": "s1",
+  "powder_purity": "s1",
+  "water_ml": "s2",
+  "cylinder_err_ml": "s2",
+  "beaker_residue_g": "s2",
+  "probe_immersed": "s3",
+  "probe_offset_c": "s3",
+  "bar_coupling": "s3",
+  "room_c": "s3",
+  "water_c": "s4",
+  "plate_heat_frac": "s4",
+  "water_lost_ml": "s4",
+  "motor_rpm": "s5",
+  "powder_in_frac": "s5",
+  "clumped_frac": "s5",
+  "late_min": "s6",
+  "timer_gain": "s6",
+  "draught_c": "s6",
+  "filter_leak_frac": "s7",
+  "filter_held_frac": "s7",
+  "pipette_gain": "s7",
+  "aliquot_ml": "s7",
+  "diluted_ml": "s7",
+  "blank_off_abs": "s8",
+  "cuvette_path_cm": "s8",
+  "photometer_gain": "s8",
+  "stray_frac": "s8"
+ },
+ "later": [
+  "probe_immersed",
+  "probe_offset_c",
+  "bar_coupling",
+  "room_c",
+  "water_c",
+  "plate_heat_frac",
+  "water_lost_ml",
+  "motor_rpm"
+ ],
+ "things": {
+  "powder_g": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_zero_g": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_gain": {
+   "cannot": 0,
+   "shown": 88,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "powder_purity": {
+   "cannot": 69,
+   "shown": 0,
+   "opposite": 2,
+   "spoiled": 14,
+   "between": 14,
+   "sound": 63,
+   "spoils_from": {
+    "up": null,
+    "down": 39.8107
+   }
+  },
+  "water_ml": {
+   "cannot": 8,
+   "shown": 64,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 90,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cylinder_err_ml": {
+   "cannot": 0,
+   "shown": 56,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "beaker_residue_g": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "probe_immersed": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "probe_offset_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 13,
+   "sound": 145,
+   "spoils_from": {
+    "up": 66.8344,
+    "down": null
+   }
+  },
+  "bar_coupling": {
+   "cannot": 101,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 1,
+   "between": 6,
+   "sound": 54,
+   "spoils_from": {
+    "up": null,
+    "down": 31.6228
+   }
+  },
+  "room_c": {
+   "cannot": 75,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 87,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "water_c": {
+   "cannot": 4,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 158,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_heat_frac": {
+   "cannot": 84,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 78,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "water_lost_ml": {
+   "cannot": 73,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 89,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "motor_rpm": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "powder_in_frac": {
+   "cannot": 68,
+   "shown": 56,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 38,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clumped_frac": {
+   "cannot": 93,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 5,
+   "sound": 39,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "late_min": {
+   "cannot": 8,
+   "shown": 112,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "timer_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "draught_c": {
+   "cannot": 85,
+   "shown": 52,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 25,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "filter_leak_frac": {
+   "cannot": 81,
+   "shown": 21,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "filter_held_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 2,
+   "spoiled": 14,
+   "between": 14,
+   "sound": 51,
+   "spoils_from": {
+    "up": 39.8107,
+    "down": null
+   }
+  },
+  "pipette_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 14,
+   "between": 14,
+   "sound": 131,
+   "spoils_from": {
+    "up": null,
+    "down": 39.8107
+   }
+  },
+  "aliquot_ml": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 14,
+   "between": 14,
+   "sound": 131,
+   "spoils_from": {
+    "up": null,
+    "down": 39.8107
+   }
+  },
+  "diluted_ml": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "blank_off_abs": {
+   "cannot": 0,
+   "shown": 120,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cuvette_path_cm": {
+   "cannot": 13,
+   "shown": 92,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "photometer_gain": {
+   "cannot": 0,
+   "shown": 105,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stray_frac": {
+   "cannot": 80,
+   "shown": 13,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1111,
+ "shown": 1096,
+ "opposite": 10,
+ "spoiled": 61,
+ "between": 80,
+ "sound": 2340
+}

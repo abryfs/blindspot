@@ -1,0 +1,65 @@
+RIG: Conductivity meter calibration and sample reading
+A bench conductivity meter with a two-plate dip cell is calibrated in a 1413 uS/cm potassium chloride standard at 25 C and checked in a 500 uS/cm standard. A water sample from a batch treated to release salt is then diluted five-fold, brought to 25 C and read. The result is the temperature-compensated conductivity of the undiluted sample in uS/cm, which is about 1500 if the treatment does nothing and about 4500 if it works.
+
+STEPS, IN ORDER
+s1. Switch on the meter and the water bath, set the bath to 25 C and let both settle
+   Can be off here: room_c. Normally 21.5. A small error is 1. It cannot go below 10 or above 40. It can still change later.
+   Can be off here: bath_c. Normally 25. A small error is 0.2. It cannot go below 10 or above 100. It can still change later.
+   Can be off here: bath_control_off_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 75. It can still change later.
+   Can be off here: bath_therm_off_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Reading: bath controller display, C. Accepted from 24.7 to 25.3. The run stops if it is outside.
+   Reading: glass thermometer hung in the bath, C. Accepted from 24.5 to 25.5. The run stops if it is outside.
+s2. Rinse the conductivity cell with deionised water, look over the plates and cable, blot dry and read it in air
+   Can be off here: cell_k_per_cm. Normally 1. A small error is 0.02. It cannot go below 0.1 or above 10.
+   Can be off here: plate_fouling_ohm. Normally 1. A small error is 1. It cannot go below 0 or above 100000. It can still change later.
+   Can be off here: lead_ohm. Normally 0.5. A small error is 0.2. It cannot go below 0 or above 1e+06. It can still change later.
+   Can be off here: leak_us. Normally 0. A small error is 0.2. It cannot go below 0 or above 10000. It can still change later.
+   Can be off here: rinse_us. Normally 1. A small error is 0.5. It cannot go below 0.055 or above 2000. It can still change later.
+   Can be off here: meter_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Reading: water purifier conductivity display, uS/cm. Accepted from 0 to 5. The run stops if it is outside.
+   Reading: meter reading with the dry cell in air, uS/cm. Accepted from -1 to 2. The run stops if it is outside.
+s3. Pour 50 ml of the 1413 uS/cm standard into a beaker and stand it in the bath for 15 minutes
+   Can be off here: std_us25. Normally 1413. A small error is 7. It cannot go below 0 or above 110000.
+   Can be off here: std_ml. Normally 50. A small error is 2. It cannot go below 0 or above 70.
+   Can be off here: std_beaker_water_ml. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 30.
+   Can be off here: std_wait_min. Normally 15. A small error is 2. It cannot go below 0 or above 240.
+   Can be off here: std_c. Normally 24.9177. A small error is 0.2. It cannot go below 10 or above 100. It can still change later.
+   Reading: standard level against the beaker graduations, ml. Accepted from 45 to 55. The run stops if it is outside.
+   Reading: bench timer for the standard in the bath, min. Accepted from 10 to 40. The run stops if it is outside.
+s4. Lower the cell into the standard, wait for it to settle and run the one-point calibration
+   Can be off here: cal_depth_mm. Normally 42. A small error is 3. It cannot go below 0 or above 70.
+   Can be off here: cal_bubble_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: cal_carry_ml. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 10.
+   Can be off here: cal_settle_s. Normally 90. A small error is 15. It cannot go below 0 or above 3600.
+   Can be off here: probe_therm_off_c. Normally 0. A small error is 0.1. It cannot go below -30 or above 30. It can still change later.
+   Reading: meter temperature display in the standard, C. Accepted from 24 to 26. The run stops if it is outside.
+   Reading: cell constant found by the calibration, per cm. Accepted from 0.9 to 1.1. The run stops if it is outside.
+s5. Rinse the cell and read the 500 uS/cm check standard
+   Can be off here: chk_us25. Normally 500. A small error is 3. It cannot go below 0 or above 110000.
+   Can be off here: chk_lag_c. Normally 0.1. A small error is 0.1. It cannot go below -20 or above 20.
+   Can be off here: chk_bubble_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: chk_carry_ml. Normally 0.05. A small error is 0.05. It cannot go below 0 or above 10.
+   Reading: meter reading of the 500 uS/cm check standard, uS/cm. Accepted from 485 to 515. The run stops if it is outside.
+s6. Pipette 20 ml of sample into a tared flask on the balance, add 80 ml of deionised water and mix
+   Can be off here: sample_ml. Normally 20. A small error is 0.1. It cannot go below 0 or above 40.
+   Can be off here: pipette_off_ml. Normally 0. A small error is 0.05. It cannot go below -20 or above 20.
+   Can be off here: diluent_ml. Normally 80. A small error is 0.3. It cannot go below 0 or above 200.
+   Can be off here: mix_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: balance_off_g. Normally 0. A small error is 0.02. It cannot go below -50 or above 50.
+   Reading: balance after the sample is pipetted, g. Accepted from 19.6 to 20.4. The run stops if it is outside.
+   Reading: balance after the water is added, g. Accepted from 98.5 to 101.5. The run stops if it is outside.
+s7. Pour 50 ml of the diluted sample into a clean beaker and stand it in the bath for 15 minutes
+   Can be off here: sample_wait_min. Normally 15. A small error is 2. It cannot go below 0 or above 240.
+   Can be off here: sample_poured_ml. Normally 50. A small error is 2. It cannot go below 0 or above 70.
+   Can be off here: sample_beaker_water_ml. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 30.
+   Can be off here: sample_c. Normally 24.9177. A small error is 0.2. It cannot go below 10 or above 100. It can still change later.
+   Reading: sample level against the beaker graduations, ml. Accepted from 45 to 55. The run stops if it is outside.
+   Reading: bench timer for the sample in the bath, min. Accepted from 10 to 40. The run stops if it is outside.
+   Reading: bath controller display while the sample warms, C. Accepted from 24.7 to 25.3. The run stops if it is outside.
+s8. Rinse the cell, lower it into the diluted sample, wait for it to settle and read the conductivity
+   Can be off here: read_depth_mm. Normally 42. A small error is 3. It cannot go below 0 or above 70.
+   Can be off here: read_bubble_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: read_carry_ml. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 10.
+   Can be off here: read_settle_s. Normally 90. A small error is 15. It cannot go below 0 or above 3600.
+   Reading: meter temperature display in the sample, C. Accepted from 24 to 26. The run stops if it is outside.
+   Reading: change in the temperature display over the last ten seconds, C. Accepted from -0.1 to 0.1. The run stops if it is outside.
