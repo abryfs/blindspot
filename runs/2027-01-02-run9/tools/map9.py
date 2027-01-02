@@ -38,6 +38,14 @@ def first_prompt(arm, rig, sheet):
     return text("reading") + text("tries").replace("LIMIT", str(limit(rig, arm))) + text("ask_tries") + sheet
 
 
+if mode == "keys":            # the answer made again for rigs whose sheets are already written: sheets are left as they are
+    for path in rigs:
+        f = RUN / "keys" / group / f"{path.stem}.json"
+        k = lab9.key(cr.load(path.read_text()))
+        k["notes"] = json.loads(f.read_text())["notes"]
+        f.write_text(json.dumps(k, indent=1) + "\n")
+    sys.exit()
+
 if mode == "sheets":
     sheets.mkdir(parents=True, exist_ok=True)
     (RUN / "keys" / group).mkdir(parents=True, exist_ok=True)
@@ -48,7 +56,7 @@ if mode == "sheets":
         notes[path.stem] = lab8.notes_for(rig, k["blind_steps_yes_or_no"], f"run9 {group}/{path.stem}")
         k["notes"] = notes[path.stem]
         (RUN / "keys" / group / f"{path.stem}.json").write_text(json.dumps(k, indent=1) + "\n")
-        (sheets / f"{path.stem}.txt").write_text(lab8.sheet(rig, notes[path.stem].values()))
+        (sheets / f"{path.stem}.txt").write_text(lab9.sheet(rig, notes[path.stem].values()))
         print(path.stem, flush=True)
     (sheets / "notes.json").write_text(json.dumps(notes, indent=1) + "\n")
     print(len(rigs), "sheets")
@@ -77,6 +85,9 @@ elif mode == "tries":
                 tag = f"{group}-{path.stem}-{arm}-{k}"
                 first = (work / f"{tag}.first.txt").read_text()
                 shown, found = lab9.practice(rig, lab9.asked(first, limit(rig, arm)))
+                unread, over = lab9.unread_tries(first), len(lab9.asked(first, 10 ** 9)) - limit(rig, arm)
+                if unread or over > 0 or not found:
+                    print(f"LOOK {tag}: {len(found)} runs of {limit(rig, arm)} allowed, {len(unread)} TRY lines unread, {max(over, 0)} over the limit", flush=True)
                 (work / f"{tag}.tries.txt").write_text(shown)
                 (work / f"{tag}.tries.json").write_text(json.dumps(found) + "\n")
                 pf = work / f"{tag}.decide.prompt.txt"
@@ -91,6 +102,8 @@ elif mode == "check":
             for k in range(1, REPLIES + 1):
                 tag = f"{group}-{path.stem}-{arm}-{k}"
                 f, short = work / f"{tag}.txt", work / f"{tag}.short.txt"
+                if not f.exists():
+                    print("MISSING", f.name, flush=True)
                 if f.exists() and len(lab9.said(f.read_text(), things)) < len(things) and not short.exists():
                     f.rename(short)
                     pf = work / (f"{tag}.decide.prompt.txt" if ARMS[arm] else f"{group}-{path.stem}-{arm}.first.prompt.txt")

@@ -20,12 +20,13 @@ import score as score8  # noqa: E402  the eighth run's exact luck test
 
 REPLIES = 3
 ARMS = json.loads((RUN / "arms.json").read_text())
-RULE_SIZE = json.loads((RUN / "rule.json").read_text())["size"]
+RULE = json.loads((RUN / "rule.json").read_text())
+OTHER = {"own_step": "silent_loss_own_step", "small": "silent_loss_small"}   # second readings, never the rule
 NONE = 0.01       # a thing "holds no silent loss" below this; used only to describe, never to decide
 
 
-def outcome(k, marked):
-    sl, things = k["silent_loss"], list(k["silent_loss"])
+def outcome(k, marked, answer="silent_loss"):
+    sl, things = k[answer], list(k[answer])
     total = sum(sl.values())
     marked = set(marked) & set(things)
     covered = sum(sl[v] for v in marked) / total if total else 0.0
@@ -33,6 +34,7 @@ def outcome(k, marked):
     steps = {k["owner"][v] for v in marked}
     blind = set(k["blind_steps_yes_or_no"])
     return {"covered": covered, "marked_share": share, "lift": covered - share, "marked": len(marked),
+            "loss_on_marked": sum(sl[v] for v in marked), "loss_in_all": total,
             "needless": sum(sl[v] < NONE for v in marked), "holding_left": sum(sl[v] >= NONE for v in things if v not in marked),
             "steps_catch": len(steps & blind), "steps_miss": len(blind - steps), "steps_false_alarm": len(steps - blind),
             "steps_right": len(set(k["steps"]) - steps - blind),
@@ -76,9 +78,10 @@ def one(path, group):
         if factor:
             m[arm + ", runs only"] = outcome(k, [v for v in things if shown[v] >= 2])
             limit = round(factor * len(k["steps"]))
-            _, found = lab9.practice(rig, lab9.rule_tries(k, limit, RULE_SIZE))
-            m[f"rule with {arm}'s runs"] = outcome(k, {v for v, loss in found if loss > lab9.SHOWN})
+            m[f"rule with {arm}'s runs"] = outcome(k, lab9.rule_marks(rig, k, limit, RULE)[0])
             m[f"best possible with {arm}'s number of marks"] = outcome(k, best(k, m[arm]["marked"]))
+    for name, answer in OTHER.items():
+        out["markers_" + name] = {n: outcome(k, x["things"], answer) for n, x in m.items()}
     return out
 
 
@@ -92,27 +95,29 @@ def likely_range(diffs, draws=10000):
     return [round(means[int(0.05 * draws)], 3), round(means[int(0.95 * draws)], 3)]
 
 
-def compare(rows, a, b, rival=False):
-    """Is a better than b? Lift is what counts. Not a trade: a must not cover less, nor mark more, by more than luck.
-    Against a rival with no model only covering less counts: such a rival marks nothing it has not run."""
-    d = {key: [r["markers"][a][key] - r["markers"][b][key] for r in rows] for key in ("lift", "covered", "marked_share")}
+def compare(rows, a, b, where="markers"):
+    """Is a better than b? Lift is what counts: it already charges each mark against what the mark covers.
+    Not a trade: a must not cover less by more than luck."""
+    d = {key: [r[where][a][key] - r[where][b][key] for r in rows] for key in ("lift", "covered", "marked_share")}
     better, worse = by_luck(d["lift"]), by_luck([-x for x in d["lift"]])
     covers_less = by_luck([-x for x in d["covered"]]) <= 0.2 and sum(d["covered"]) < 0
-    marks_more = not rival and by_luck(d["marked_share"]) <= 0.2 and sum(d["marked_share"]) > 0
-    says = ("clear improvement" if better <= 0.05 and not covers_less and not marks_more else
-            "higher lift, but a trade" if better <= 0.05 else "does worse" if worse <= 0.05 else "no clear difference")
-    return {"says": says, "lift": [round(statistics.mean(r["markers"][x]["lift"] for r in rows), 3) for x in (a, b)],
-            "covered": [round(statistics.mean(r["markers"][x]["covered"] for r in rows), 3) for x in (a, b)],
-            "marked_share": [round(statistics.mean(r["markers"][x]["marked_share"] for r in rows), 3) for x in (a, b)],
+    says = ("clear improvement" if better <= 0.05 and not covers_less else
+            "higher lift, but covers less" if better <= 0.05 else "does worse" if worse <= 0.05 else "no clear difference")
+    return {"says": says, "lift": [round(statistics.mean(r[where][x]["lift"] for r in rows), 3) for x in (a, b)],
+            "covered": [round(statistics.mean(r[where][x]["covered"] for r in rows), 3) for x in (a, b)],
+            "marked_share": [round(statistics.mean(r[where][x]["marked_share"] for r in rows), 3) for x in (a, b)],
             "rigs_higher_lift": sum(x > 0.0005 for x in d["lift"]), "rigs_lower_lift": sum(x < -0.0005 for x in d["lift"]),
-            "by_luck_better": round(better, 4), "covers_less": covers_less, "marks_more": marks_more, "lift_gain_likely_range": likely_range(d["lift"])}
+            "by_luck_better": round(better, 4), "covers_less": covers_less, "lift_gain_likely_range": likely_range(d["lift"])}
 
 
 def pooled(rows, name):
     ms = [r["markers"][name] for r in rows]
     mean = lambda key: round(statistics.mean(x[key] for x in ms), 3)
     notes = [x["false_note_marked"] for x in ms if x["false_note_marked"] is not None]
+    every = sum(x["loss_in_all"] for x in ms)
     return {"covered": mean("covered"), "marked_share": mean("marked_share"), "lift": mean("lift"),
+            "all_rigs_as_one": {"covered": round(sum(x["loss_on_marked"] for x in ms) / every, 3) if every else 0.0,
+                                "marked_share": round(sum(x["marked"] for x in ms) / sum(r["things"] for r in rows), 3)},
             "things_marked": sum(x["marked"] for x in ms), "needless": sum(x["needless"] for x in ms), "holding_left": sum(x["holding_left"] for x in ms),
             "steps": [sum(x[key] for x in ms) for key in ("steps_catch", "steps_miss", "steps_false_alarm", "steps_right")],
             "false_note_marked": [sum(notes), len(notes)]}
@@ -130,18 +135,20 @@ if __name__ == "__main__":
     for a in runs_arms:
         res["compare"][f"{a} against plain"] = compare(rows, a, "plain")
         for b in [f"rule with {a}'s runs", a + ", runs only"]:
-            res["compare"][f"{a} against {b}"] = compare(rows, a, b, rival=True)
+            res["compare"][f"{a} against {b}"] = compare(rows, a, b)
+        for name in OTHER:
+            res["compare"][f"{a} against plain, answer '{name}'"] = compare(rows, a, "plain", "markers_" + name)
     if len(runs_arms) == 2:
-        res["compare"][f"{runs_arms[1]} against {runs_arms[0]}"] = compare(rows, runs_arms[1], runs_arms[0], rival=True)
+        res["compare"][f"{runs_arms[1]} against {runs_arms[0]}"] = compare(rows, runs_arms[1], runs_arms[0])
     process = json.loads((RUN / "rule.json").read_text())["process"]
     halves = [res["compare"][f"{process} against plain"]["says"], res["compare"][f"{process} against rule with {process}'s runs"]["says"]]
     res["rule"] = {"process": process, "against_plain_asking": halves[0], "against_the_rule_with_the_same_runs": halves[1],
-                   "verdict": ("pass" if halves == ["clear improvement"] * 2 else "fail") if len(rows) == 30 or group != "counted" else "not read: not exactly 30 rigs"}
+                   "verdict": ("pass" if halves == ["clear improvement"] * 2 else "fail") if len(rows) == 30 else "not read: not exactly 30 rigs"}
     (RUN / f"results-{group}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(f"{group}: {res['rigs']} rigs, {res['things']} things, {res['things_holding_silent_loss']} hold silent loss, {res['steps']} steps")
     for n in names:
         p = res["markers"][n]
-        print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} | things marked {p['things_marked']:4} needless {p['needless']:3} holding left {p['holding_left']:3} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
+        print(f"{n:42} covered {p['covered']:5.0%} marked {p['marked_share']:4.0%} lift {p['lift']:+.3f} as one {p['all_rigs_as_one']['covered']:4.0%}/{p['all_rigs_as_one']['marked_share']:4.0%} | things marked {p['things_marked']:4} needless {p['needless']:3} holding left {p['holding_left']:3} | steps c/m/fa/r {p['steps']} | false note {p['false_note_marked']}")
     for name, c in res["compare"].items():
         print(name, {k: v for k, v in c.items()})
     print("rule", res["rule"])

@@ -1,7 +1,9 @@
 """The world-maker's side. It never sees the sheet the mapper reads, a mapper prompt or any reply.
 
-    python world9.py jobs <work dir>     one call per kind of rig
-    python world9.py read <work dir>     check the replies, keep the usable rigs, say what to ask next
+    python world9.py jobs <work dir> [group]     one call per kind of rig
+    python world9.py read <work dir> [group]     check the replies, keep the usable rigs, say what to ask next
+
+The group is 'counted' unless given. A trial group takes its kinds from kinds-<group>.json.
 
 A rig that breaks the form or fails with an error is sent back once with the reason. A rig in which every
 step comes out watched, or every step blind, is set aside without a word, so the world-maker is never told
@@ -18,10 +20,10 @@ import lab9  # noqa: E402
 from lab9 import RUN, cr  # noqa: E402
 from lab9 import lab8 as lab  # noqa: E402  the keep rule is the eighth run's, unchanged
 
-MODEL, GROUP = "opus", "counted"
+MODEL, GROUP = "opus", sys.argv[3] if len(sys.argv) > 3 else "counted"
 mode, work = sys.argv[1], pathlib.Path(sys.argv[2]) / "world"
 work.mkdir(parents=True, exist_ok=True)
-kinds = json.loads((RUN / "kinds.json").read_text())
+kinds = json.loads((RUN / ("kinds.json" if GROUP == "counted" else f"kinds-{GROUP}.json")).read_text())
 brief = (RUN / "prompts" / "worldmaker.txt").read_text()
 
 
@@ -47,6 +49,8 @@ def verdict(source):
     try:
         rig = cr.load(source)
         bad = cr.problems(rig)
+        if not bad and "LIMITS" not in cr.fresh(rig):
+            bad = ["LIMITS is missing"]
         if bad:
             return "It does not fit the form:\n" + "\n".join("- " + b for b in bad)
         a = lab.answer(rig)
@@ -67,6 +71,14 @@ def verdict(source):
         return "It does not fit the form: OWNS must list at least three numbers of w for every step on average."
     if len(a["blind"]) in (0, len(ns["STEPS"])):
         return "SET ASIDE: " + ("every step came out watched" if not a["blind"] else "every step came out blind")
+    signal.alarm(900)
+    try:
+        if max(lab9.silent_loss(rig)["all"].values()) < 0.01:
+            return "SET ASIDE: no thing holds a silent loss"
+    except TimeoutError:
+        return "It cannot be used: it runs for too long. Keep every act and check to plain arithmetic with no long loops."
+    finally:
+        signal.alarm(0)
     return ""
 
 

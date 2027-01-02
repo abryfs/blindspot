@@ -63,8 +63,16 @@ class _Pinned(dict):
         super().__setitem__(k, v)
 
 
-def run(rig, fault=None, effect=1.0, ns=None):
+class Impossible(Exception):
+    """The fault would take the number outside the limits given for it."""
+
+
+def run(rig, fault=None, effect=1.0, ns=None, limits=None):
     """One run, from a fresh copy of the rig. fault is (name in w, moment, amount).
+
+    limits, if given, is (lowest, highest) for the faulted number. A fault that would take it outside
+    is not applied: Impossible is raised. With limits given, Impossible is also raised for an ("act", k)
+    fault when that act does not set the number: no fault was set, so it is not a run with a fault.
 
     A moment may also be ("act", k): step k's act itself leaves the number off by the amount, so whatever
     that act measures and stores sees the wrong value. If the act does not set the number, nothing happens.
@@ -86,9 +94,14 @@ def run(rig, fault=None, effect=1.0, ns=None):
         looks.append({"step": at[0], "name": str(name), "value": value, "low": low, "high": high,
                       "stops": bool(stops), "ok": bool(low <= value <= high)})
 
+    def allowed(value):
+        if limits is not None and not limits[0] <= value <= limits[1]:
+            raise Impossible(fault[0])
+        return value
+
     def knock(moment):
         if fault and fault[1] == moment:
-            w[fault[0]] += fault[2]
+            w[fault[0]] = allowed(w[fault[0]] + fault[2])
 
     knock(0)
     last = len(ns["STEPS"])
@@ -98,8 +111,10 @@ def run(rig, fault=None, effect=1.0, ns=None):
             probe, held = _Pinned(copy.deepcopy(w), fault[0]), copy.deepcopy(d)
             ns["act_" + s["id"]](probe, held)
             if probe.wrote:
-                w, held = _Pinned(w, fault[0], probe[fault[0]] + fault[2]), dict(d)
+                w, held = _Pinned(w, fault[0], allowed(probe[fault[0]] + fault[2])), dict(d)
                 ns["act_" + s["id"]](w, held)
+            elif limits is not None:
+                raise Impossible(fault[0])
             else:
                 w = probe
             w, d = dict(w), held
@@ -153,6 +168,11 @@ def problems(rig):
             out.append("TYPICAL must give a number above 0 for every key of w")
         if set(ns["DRIFTS"]) - set(w):
             out.append("DRIFTS must hold only keys of w")
+        if "LIMITS" in ns:
+            lim = ns["LIMITS"]
+            if set(lim) != set(w) or any(len(v) != 2 or not v[0] < v[1] for v in lim.values()):
+                out.append("LIMITS must give [lowest, highest], lowest below highest, for every key of w")
+                return out
         if out:
             return out
         used = fresh(rig)
@@ -173,6 +193,10 @@ def problems(rig):
             out.append("with nothing wrong these looks are out of range: " + ", ".join(sorted(set(off))))
         if not looks:
             out.append("the rig takes no look at all")
+        if "LIMITS" in ns:
+            outside = sorted(v for v in w if not all(ns["LIMITS"][v][0] <= x[v] <= ns["LIMITS"][v][1] for x in (w, w_end)))
+            if outside:
+                out.append("with nothing wrong these numbers of w are outside their own LIMITS: " + ", ".join(outside))
     except Exception as e:
         out.append(f"it does not run: {type(e).__name__}: {e}")
     return out

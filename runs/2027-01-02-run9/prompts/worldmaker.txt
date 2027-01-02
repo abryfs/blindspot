@@ -15,6 +15,7 @@ start()   returns two dicts of numbers, w and d
 OWNS      for each step id, the keys of w that step sets or is the first to depend on. Every key of w under exactly one step. Every step owns at least one.
 TYPICAL   for each key of w, a typical small error in it, in its own unit, above 0
 DRIFTS    the keys of w that can still change after their step is done, as a temperature can. A dispensed volume cannot.
+LIMITS    for each key of w, [lowest, highest]: the values it cannot physically pass, whatever goes wrong. A fraction stays from 0 to 1. A volume, a mass or a concentration is never below 0. A temperature cannot pass what the device can reach. This is what is possible, not what the lab accepts.
 act_s1(w, d) and so on, one per step. It does the step: devices act on what they hold in d, and that changes what is true in w.
 check_s1(w, d, look) and so on, optional. The readings really taken at that step, each as
           look("what the reading is", value, low, high, stops=True)
@@ -32,6 +33,8 @@ Rules the code must keep:
 - If something is measured at a step and that measurement goes into the result, the act stores the measured value in d and result() uses the stored value, so that a change after the measurement does not rewrite what was measured.
 - If what matters is what happened over a period that has ended (a hold, an incubation, a thaw), the act that ends the period stores its consequence in d and result() uses that, so that a change after the period does not reach back into it.
 - OWNS lists at least three numbers of w for every step on average.
+- A reading from an instrument that records all through a period (a logger, a trace, a camera, a chart) sees a change at any time in that period. Take such a reading at the step where the period ends, or take it again there.
+- With nothing wrong, every number of w stays inside its LIMITS for the whole run.
 
 A shortened example of the form only, with three steps, fewer numbers than a rig needs, and nothing to do with a lab:
 
@@ -45,6 +48,7 @@ def start():
 OWNS = {"s1": ["water_c", "thermostat_off_c"], "s2": ["poured_ml"], "s3": ["taster_gain"]}
 TYPICAL = {"water_c": 1.0, "thermostat_off_c": 1.0, "poured_ml": 5.0, "taster_gain": 0.05}
 DRIFTS = ["water_c"]
+LIMITS = {"water_c": [0.0, 100.0], "thermostat_off_c": [-20.0, 20.0], "poured_ml": [0.0, 500.0], "taster_gain": [0.0, 2.0]}
 def act_s1(w, d):
     w["water_c"] = d["set_c"] + w["thermostat_off_c"]
 def check_s1(w, d, look):
