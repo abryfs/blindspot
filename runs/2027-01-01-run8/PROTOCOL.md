@@ -1,6 +1,6 @@
 # Eighth run: a flat result comes back. Was it the idea or the run?
 
-**Status: draft, mended after four reviews. Nothing counted has been made or run.**
+**Status: final. Pushed before any counted rig was made. Five review passes came first.**
 
 ## The question
 
@@ -117,7 +117,7 @@ Each by the same test, with the same four wordings: clear improvement; fewer ste
 
 1. Engine, self-test, prompts, draft rules, an uncounted trial on six rigs from the seventh run. Done.
 2. Three review passes, before any counted rig. Done.
-3. Mend, and the trial again. A fourth reviewer checked the mends and found three more things. Mended, and the trial again. A fifth check of that last mend. Done.
+3. Mend, and the trial again. A fourth reviewer checked the mends and found three more things. Mended, and the trial again. A fifth check of that last mend found one more thing. Mended.
 4. This file is pushed as final. Then 30 rigs are made, one per kind in `kinds.json`. A rig is sent back once, with the reason, if it breaks the form, fails with an error when a number is off, takes a reading on some runs and not others, cannot be spoiled at all, or runs too long. A kind the world-maker declines twice is dropped. A rig is kept only if it has at least one blind and one watched step; otherwise it is set aside in silence. A dropped kind is replaced by the next spare.
 5. Rigs and sheets pushed. First calls made and pushed. Tries run by the machine and pushed. Deciding calls made and pushed. Score run once.
 6. One review of the count.
@@ -182,4 +182,6 @@ Six rigs are too few for the luck test to say much. On these rigs writing the wo
 - **The same doubt in another place.** A thing was set off after its own step's work. If that work also measured something and stored it, the stored measurement was taken before the fault and could not show it. In trial rig 01 the last step sets how much of the beam is clipped and reads the control wells: a clipped beam passed unseen, though the controls would have shown it. A fault left by a step's own work is now seen by whatever that work measures. Rig 01's last step is no longer blind.
 - **The stop for a rig that runs too long was swallowed** by the new code for crossings. Mended.
 - **The "nothing reads it" count looked at one moment only.** It now looks at every moment.
+- **A fifth check** found that the two runs of a step's work could share a list. Each now starts from its own full copy. No rig so far holds a list, so no answer changed.
+- **The seventh run's answer key had the same doubt.** Under the mended key, 64 of its 117 steps are blind, not 67. Its declared score stands as run.
 - The replies from before these mends are in `replies/trial-before-last-review`, with `results-trial-before-last-review.json`.

@@ -7,6 +7,7 @@ by one size, runs the rig, and records two things: did a real effect come out be
 any look fall out of its range. No model takes part in anything in this file.
 """
 import ast
+import copy
 import io
 import itertools
 import math
@@ -94,7 +95,7 @@ def run(rig, fault=None, effect=1.0, ns=None):
     for k, s in enumerate(ns["STEPS"], 1):
         at[0] = s["id"]
         if fault and fault[1] == ("act", k):
-            probe, held = _Pinned(w, fault[0]), dict(d)
+            probe, held = _Pinned(copy.deepcopy(w), fault[0]), copy.deepcopy(d)
             ns["act_" + s["id"]](probe, held)
             if probe.wrote:
                 w, held = _Pinned(w, fault[0], probe[fault[0]] + fault[2]), dict(d)

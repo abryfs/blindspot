@@ -69,6 +69,29 @@ assert res < cr.fresh(rig01)["FLAT"] and not all(x["ok"] for x in looks)
 res, looks, _ = cr.run(rig01, ("beam_clipped", 2 * n - 1, 0.9))          # the old way: after the act, unseen
 assert res < cr.fresh(rig01)["FLAT"] and all(x["ok"] for x in looks)
 assert f"s{n}" not in lab.answer(rig01)["blind"]
+# The two runs of an act do not share a list held in d.
+leak = cr.load("""NAME = "Leak"
+SUMMARY = "x"
+STEPS = [{"id": "s1", "does": "a"}, {"id": "s2", "does": "b"}]
+def start():
+    return {"x": 0.0, "y": 0.0}, {"seen": 0.0}
+OWNS = {"s1": ["x"], "s2": ["y"]}
+TYPICAL = {"x": 1.0, "y": 1.0}
+DRIFTS = []
+def act_s1(w, d):
+    d["trace"] = []
+    w["x"] = 5.0
+    d["trace"].append(w["x"])
+    d["seen"] = sum(d["trace"]) / len(d["trace"])
+def check_s1(w, d, look):
+    look("x as read", d["seen"], 4.0, 6.0)
+def act_s2(w, d):
+    w["y"] = 1.0
+def result(w, d, effect):
+    return effect * (1.0 if w["x"] < 8.0 else 0.0) * w["y"]
+FLAT = 0.5
+""")
+assert [x["value"] for x in cr.run(leak, ("x", ("act", 1), 5.0))[1]] == [10.0]
 # An act that does not set the number is left alone by that moment.
 assert cr.run(rig01, ("lamp_counts", ("act", n), 9e9))[0] == cr.run(rig01)[0]
 # The too-long alarm is not swallowed.
