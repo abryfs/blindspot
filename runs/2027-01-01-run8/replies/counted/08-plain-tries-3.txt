@@ -1,0 +1,9 @@
+s1 | BLIND | source_mM, source_undissolved_frac and source_swapped were not tried, and none of the four readings would show an error in them, so weaker effective compound could pass unnoticed.
+s2 | WATCHED | buffer_ul was tried and found nothing, and the buffer mass reading is in range only for small volume errors, which cannot erase the effect.
+s3 | BLIND | tip_leak_frac going off after the readings at this step removes the effect at 44.5 times its small error or more while every reading stays in range.
+s4 | BLIND | plunger_gain can change after this step's readings, was not tried, and the encoder volume reading would not show it, so the lab note that a fault would show is doubtful.
+s5 | BLIND | droplet_hang_frac at 22.2 times its small error or more removes the effect while every reading stays in range.
+s6 | BLIND | substrate_well_mM was not tried, and excess substrate could outcompete the inhibitor and hide the effect while the control OD stays in range.
+s7 | WATCHED | incub_c causing no effect also pushes the control OD out of range, and the untried offset and seal gap would act the same way on all wells and show in the controls.
+s8 | WATCHED | incub_min causing no effect shows in the scheduler log and control OD, and the untried stop and late-pickup errors act on all wells alike and scale out.
+s9 | WATCHED | stray_light_frac was tried and found nothing, and lamp, zero and wavelength errors affect all wells alike and cancel in the control scaling, with the lamp and control readings checking them.

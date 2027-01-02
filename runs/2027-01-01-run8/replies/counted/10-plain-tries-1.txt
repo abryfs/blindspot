@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity reading too low after the step's readings turns the result to no effect at 16.7 times or more, with every reading still in range.
+s2 | BLIND | incline_deg can drop after the incline reading and nothing later checks it, and the untried motor_rpm and grid_ma have the same gap, so a weaker workload could go unseen.
+s3 | BLIND | dose_lost_frac too high gives no effect from 27.1 times with every reading in range, because nothing measures the dose actually retained.
+s4 | BLIND | A resting-lactate error of up to about 1 mM in either rat stays inside the wide 0.6–2.5 acceptance window yet can shift the rise difference enough to hide the effect.
+s5 | BLIND | belt_slip_frac can cut the real belt speed after the run-start check while the console encoder still reads normal, and the untried treated_rest_frac and vehicle_rest_frac also have no reading that would expose them.
+s6 | BLIND | post_tail_fluid_frac too high gives no effect from 16.7 times with every reading in range, because the fill-line check does not catch fluid dilution.
+s7 | WATCHED | tube_wait_min is cleared, strip_drop_ul is covered by the fill-sensor reading, and a cold sample would scale both readings rather than erase the effect.

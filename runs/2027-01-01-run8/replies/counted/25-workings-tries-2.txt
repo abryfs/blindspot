@@ -1,0 +1,8 @@
+s1 | WATCHED | A cooler fault would show in the s7 cooling readings, oxygen was tried and cleared, and I judge purge or residue faults unlikely to remove enough of the melting peak to hide the gain, though this rests on judgement because they were not tried.
+s2 | BLIND | A drop in sensor_uv_per_mw after the indium run turns the result into no effect from 48.1 times the small error, with every reading still in range.
+s3 | BLIND | A wrong tare (pan_mg) would leave the displayed film mass near 8 mg while the true mass is much smaller, and the crimped-pan check reuses the same tare, so it would cancel the error (inferred, not tried).
+s4 | WATCHED | Crimp loss shows in the reweighing, the lid leak try was harmless, and a large pan gap should show in the saved melting onset while mostly preserving peak area (the gap was not tried).
+s5 | BLIND | A pan that moves after the standby reading, by 21.5 times the small error or more, gives no effect with every reading in range.
+s6 | WATCHED | The tried furnace shortfall is caught by the temperature display whenever it hides the effect, and melt temperature and hold time errors should show in the display and run file.
+s7 | WATCHED | The cooling-rate try was harmless, and large errors in where cooling stops or ends should show in the end-of-cooling temperature.
+s8 | WATCHED | Heating rate and baseline bow have their own readings, and the pan shift try never hid the effect.

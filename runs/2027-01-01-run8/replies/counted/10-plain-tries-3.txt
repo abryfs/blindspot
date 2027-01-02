@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity drifting low after the step's readings turns the result to no effect at 16.7 times and above while every reading stays in range.
+s2 | BLIND | incline_deg (and motor_rpm) can change after the s2 readings and was not tried, and no later reading checks true incline, so lost work could go unseen; encoder_gain is the only thing here shown to be caught.
+s3 | BLIND | dose_lost_frac too high gives no effect from 27.1 times with every reading still in range.
+s4 | BLIND | rest_treated_mM and rest_vehicle_mM were not tried, and offsets inside the wide 0.6–2.5 accepted band could cancel the rise difference unseen, while the only thing tried here (rest_tail_fluid_frac) was cleared.
+s5 | BLIND | belt_slip_frac too high gives no effect from 20.8 times with every reading still in range.
+s6 | WATCHED | fluoride_frac was cleared, and the fill-line and draw-time readings expose tube_ul and the delays, while post_tail_fluid_frac most likely behaves like the cleared rest_tail_fluid_frac.
+s7 | WATCHED | tube_wait_min was cleared, the fill-electrode reading catches strip_drop_ul, and a sample-temperature offset would only scale the readings rather than erase an effect.

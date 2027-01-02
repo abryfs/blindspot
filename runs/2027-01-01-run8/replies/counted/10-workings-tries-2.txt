@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity going too low after the s1 readings gives no effect from 16.7 times its small error while every reading stays in range.
+s2 | BLIND | incline_deg going too low after its frame-scale reading gives no effect from 16.9 times its small error while every reading stays in range.
+s3 | BLIND | vehicle_drug_mg_ml too high gives no effect from 37.8 times its small error with all readings in range, and no reading shares the vehicle's drug content.
+s4 | WATCHED | rest_tail_fluid_frac was tried and cleared, and the other things here (rest values, wait_min) each share a reading on the meter or wall clock that would catch a large error.
+s5 | BLIND | belt_slip_frac too high gives no effect from 20.8 times its small error with all readings in range, because the console reads from the encoder and does not see slip.
+s6 | BLIND | post_tail_fluid_frac too high gives no effect from 16.7 times its small error with all readings in range, because the fill-line reading does not show dilution.
+s7 | BLIND | sample_below_room_c can act like a gain error on the final readings, and only the wide-range meter temperature display could show it.

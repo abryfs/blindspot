@@ -1,0 +1,8 @@
+s1 | BLIND | Treated RNA that degrades after the chip reading (rna_intact_t, 15.8 to 100 times low) reads as no effect with every reading still in range.
+s2 | BLIND | A low treated cDNA amount (cdna_t_ng_ul, 12.5 to 100 times) erases the effect and no reading shows it.
+s3 | WATCHED | Errors in the standards act on both samples through the one fitted curve, so erasing a fourfold ratio would take a distortion that the slope or R squared limits should catch (judged without a try).
+s4 | WATCHED | The master mix is shared by treated and control, so its faults should largely cancel in the ratio, and the contamination try found no loss of effect (the other items are judged by reasoning).
+s5 | BLIND | A treated-sample mix-up (mixup_t_frac, 66.7 to 100 times high) reads as no effect with every reading in range.
+s6 | WATCHED | The seal gap that erased the effect always put a reading out of range, and I judge that bubbles or haze are unlikely to remove just the treated-to-control difference without disturbing the replicate or curve checks (not tried).
+s7 | BLIND | A temperature offset in the treated zone (zone_t_off_c), high or low, can erase the effect while every reading stays in range.
+s8 | WATCHED | The threshold try found no loss of effect, and a baseline error large enough to erase it should upset the water control, sample Ct or standard curve limits (baseline not tried).

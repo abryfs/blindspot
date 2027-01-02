@@ -1,0 +1,8 @@
+s1 | BLIND | carbogen_l_min going too low after the s1 readings gives no effect from 5 times its small error while every reading stays in range.
+s2 | WATCHED | chamber_c and ice_fill would show on the s2 and s5 cutting thermocouples, and probe_off_c was tried and cleared, so no hidden way to lose the effect remains.
+s3 | WATCHED | blade_dull was tried and always shows in the baseline slope, and z_deflect_um and amp_off_mm would damage slices in a way the checker, the slice count or the baseline would show, while vibrocheck_off_um alone does nothing.
+s4 | WATCHED | glue_hold was tried and is caught by the nudge test, slice count and baseline, and dissect_s and block_tilt_deg would show in the stopwatch, the tilt check or the baseline.
+s5 | WATCHED | dead_um was tried and always shows in the baseline slope, and stage_gain, advance_gain and slice_um would show in the slice count or the baseline.
+s6 | BLIND | recover_cool_c and recover_bath_off_c can make the true bath temperature differ from the display, and recover_min_err can change the true recovery time without the saved notebook time showing it, so the lab note's claim is not supported.
+s7 | BLIND | stim_gain going too low after its baseline reading gives no effect from 12 times its small error while every reading stays in range.
+s8 | BLIND | stock_mm and pipette_off_ul can cut the dose to no effect and no reading at this step reflects drug concentration.

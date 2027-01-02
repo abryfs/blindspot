@@ -1,0 +1,8 @@
+s1 | WATCHED | A failing gas supply or regulator changes the delivered gas, which the flow, O2 and CO2 readings up to the end of the hold should show, and the tried low nitrogen cylinder always put a reading out of range whenever it removed the effect.
+s2 | WATCHED | A controller zero, gain or leak fault large enough to matter should shift the blend seen by the O2 and CO2 analysers, including at the end of the hold, and the tried shutoff leak never removed the effect.
+s3 | WATCHED | These faults mainly bias the calibration or analyser readings rather than the gas the cells receive, and the tried oxygen impurity in the nitrogen never removed the effect.
+s4 | WATCHED | An off-specification air supply should show on the O2 analyser, a sample-line leak only distorts the reading, and the CO2 purity error is too small to hide the effect.
+s5 | WATCHED | Humidification and gas-train faults should show on the bottle scale, chamber humidity sensor or outlet analysers, and the tried leak always put a reading out of range when it removed the effect, though the bath probe offset was not tried.
+s6 | BLIND | Too little medium removed the effect from 35.3 to 100 times its small error with every reading still in range.
+s7 | BLIND | Chamber humidity that was too high removed the effect from 40.2 to 100 times its small error with every reading still in range.
+s8 | BLIND | This is a judgement from the sheet, not a try: a long gap between plate reads could let the treated signal decay and hide the induction, and no listed reading times that gap.

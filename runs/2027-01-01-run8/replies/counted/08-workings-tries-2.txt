@@ -1,0 +1,9 @@
+s1 | BLIND | A low source_mM erases the effect from 17.8 times its small error up, both at its own step and after the readings, and every reading stays in range.
+s2 | WATCHED | The tried nozzle_blocked_frac never removed the effect, and the buffer mass reading sees buffer_ul and buffer_cassette_gain directly, while balance_zero_g only shifts the mass reading and not the chemistry.
+s3 | BLIND | A leak in tip_leak_frac that starts after the step's readings gives no effect from 44.5 times up with every reading in range.
+s4 | BLIND | plunger_gain can still change after the encoder and fill-height readings, and a low gain would cut the aspirated compound with nothing afterwards to show it.
+s5 | BLIND | A low transferred_ul removes the effect from 17.8 times up with all readings in range, and only the dispense count and plate barcodes are read here.
+s6 | WATCHED | enzyme_activity loss was caught by the uninhibited control OD, and the other enzyme, substrate and volume faults show in the control ODs or were tried and cleared, with later changes caught by the s9 control ODs.
+s7 | WATCHED | seal_gap_frac was cleared by its try, and temperature faults show on the incubator display or in the s9 control ODs.
+s8 | WATCHED | A low stop_ul was caught by the control OD and well volume readings, and the timing and stop-pump faults show in the scheduler log, the stop volume and the later control readings.
+s9 | WATCHED | A wavelength shift was caught by the control ODs, and lamp, stray-light and zero faults show in the lamp self-test and the control ODs, with zero offset cancelling against the controls.

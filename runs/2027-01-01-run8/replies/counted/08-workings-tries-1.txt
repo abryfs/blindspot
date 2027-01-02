@@ -1,0 +1,9 @@
+s1 | BLIND | source_mM set too low gives no effect from 17.8 times its small error while every reading stays in range, and no reading measures concentration.
+s2 | WATCHED | buffer_ul showed no effect at any size, and the buffer mass reading shares the buffer faults that remain (cassette gain, blocked nozzles).
+s3 | BLIND | tip_leak_frac going too high after the step's readings gives no effect from 44.5 times its small error with every reading in range, and no reading measures leakage.
+s4 | WATCHED | tip_clog_frac only gave no effect when the fill-height reading went out of range, it had no effect when it changed later, and the plunger encoder and fill height cover the other faults.
+s5 | BLIND | transferred_ul set too low gives no effect from 17.8 times its small error with every reading in range, and no reading at this step measures the dose.
+s6 | BLIND | substrate_stock_mM and substrate_well_mM can shift substrate concentration and hide a competitive effect, and only the wide control OD range loosely shares them.
+s7 | WATCHED | incub_offset_c only gave no effect when the control OD went out of range, and the incubator display and the controls cover incub_c and the sealing.
+s8 | WATCHED | pickup_late_min only gave no effect when the scheduler log and control OD went out of range, and the log and stop-volume readings cover the other faults.
+s9 | WATCHED | stray_light_frac had no effect at any size, and the lamp self-test and both control ODs share the other reader faults, which the controls normalise.

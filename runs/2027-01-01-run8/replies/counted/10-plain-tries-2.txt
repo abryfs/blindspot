@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity drifting too low after the step's readings gives no effect from 16.7 times while every reading stays in range.
+s2 | BLIND | incline_deg can change after its frame-scale reading and nothing later re-checks it, and the motor and encoder terms are untried, so a lost effect could go unseen.
+s3 | BLIND | dose_lost_frac too high gives no effect from 27.1 times with every reading in range, because nothing measures how much of the dose was lost.
+s4 | BLIND | rest_tail_fluid_frac was cleared, but the untried resting-lactate offsets can shift the rise within the wide 0.6–2.5 accepted range without tripping any reading.
+s5 | BLIND | belt_slip_frac too high gives no effect from 20.8 times with every reading in range.
+s6 | WATCHED | Fluoride_frac was cleared, and the draw times and fill-line readings expose delay and tube errors, and the untried post_tail_fluid_frac resembles the cleared rest version.
+s7 | BLIND | sample_below_room_c is untried and no reading measures the sample's temperature, so a cold sample could suppress the effect unseen, though tube_wait_min was cleared and the fill sensor catches strip_drop_ul.

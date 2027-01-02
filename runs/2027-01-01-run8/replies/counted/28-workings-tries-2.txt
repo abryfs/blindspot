@@ -1,0 +1,8 @@
+s1 | BLIND | A wrong treated working dilution (work_t_ng_ul) cuts the treated input and can cancel the effect, and no reading measures the diluted stock.
+s2 | BLIND | Too little treated RNA or cDNA (rna_in_err_t_ul, cdna_t_ng_ul) can hide the effect, and the block temperature display does not see volumes or cDNA amounts.
+s3 | WATCHED | Standard errors act on both samples alike, so hiding the effect would take a grossly distorted curve, which the slope and R squared limits should catch.
+s4 | WATCHED | The tried probe and enzyme faults always put a reading out of range when they hid the effect, contamination never hid it, and the other mix faults act on all wells alike.
+s5 | BLIND | A low treated template volume or treated wells loaded with control can erase the effect while the treated replicates still agree.
+s6 | WATCHED | The tried seal and bubble faults showed in readings whenever they hid the effect, and I judge, without having tried it, that film haze is largely cancelled by the reference dye.
+s7 | BLIND | The tries showed that zone_t_off_c and optic_t_rel can each turn a real effect into no effect with every reading in range.
+s8 | WATCHED | The baseline fault put readings out of range whenever it hid the effect, and a threshold shift applies to all wells alike and largely cancels.

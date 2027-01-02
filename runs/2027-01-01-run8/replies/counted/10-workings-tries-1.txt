@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity going low after the s1 readings erases the effect from 16.7 times its small error while every reading stays in range.
+s2 | BLIND | incline_deg and grid_ma can change after their readings, and bench_tilt_deg is never seen by the frame scale, so a lost effect would show in no reading.
+s3 | BLIND | dose_lost_frac too high erases the effect from 27.1 times with all readings in range, and stock_mg_ml and vehicle_drug_mg_ml have no reading that shows them.
+s4 | WATCHED | wait_min errors that erase the effect push the wall-clock reading out of range, and the resting offsets and dilution show up in the resting lactate readings.
+s5 | BLIND | belt_slip_frac can change later and is not seen by the console speed, so heavy slip could erase the effect with every reading still in range.
+s6 | BLIND | post_tail_fluid_frac dilutes the post-run samples with no reading that shows it, and fluoride_frac has no reading either, so a lost effect would go unseen.
+s7 | WATCHED | tube_wait_min showed no effect on the result, strip_drop_ul is caught by the fill electrode, and sample_below_room_c is partly shown by the meter temperature display.

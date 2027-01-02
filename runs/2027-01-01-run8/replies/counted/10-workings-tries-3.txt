@@ -1,0 +1,7 @@
+s1 | BLIND | strip_activity going low after the s1 readings wipes out the effect from 16.7 times its small error while every reading stays in range.
+s2 | BLIND | bench_tilt_deg has no reading that sees it, and incline_deg and grid_ma can change after the s2 readings with nothing later to show them, so the workload can shift unseen.
+s3 | BLIND | vehicle_drug_mg_ml set high cancels the effect from 37.8 times its small error with every reading in range, and stock_mg_ml and dose_lost_frac also have no reading.
+s4 | WATCHED | The resting readings share the true resting values and the wall-clock reading shares wait_min, and the tried rest_tail_fluid_frac never removed the effect.
+s5 | BLIND | belt_slip_frac set high removes the effect from 20.8 times its small error with every reading in range, because the console speed cannot see slip.
+s6 | WATCHED | fluoride_frac was cleared by its try, the draw-time readings share the delays, and the fill-line reading shares the tube volume and the tail fluid.
+s7 | BLIND | sample_below_room_c can scale the strip reading down without the meter's own temperature display seeing it, since the display shows the meter and not the sample.

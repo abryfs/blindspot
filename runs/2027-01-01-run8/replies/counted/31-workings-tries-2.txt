@@ -1,0 +1,8 @@
+s1 | WATCHED | A coating fault large enough to erase the effect should weaken the shared plate chemistry and push the top standard or QC pool out of range, as the fridge_c try showed for temperature, though the other coating faults, including p200_err, were not tried.
+s2 | WATCHED | The block_bsa_pct try was caught every time it erased the effect, and the balance, blocking volume and blocking time faults act through the same background that the blank wells read.
+s3 | WATCHED | The serial_transfer_ul try was caught by the QC pool, which should also expose the other untried errors that distort or rescale the standard curve.
+s4 | BLIND | Lost sample or a wrong sample dilution affects only the samples, so it can shrink the difference to nothing while the standards, QC pool, blanks and timers stay in range.
+s5 | WATCHED | The washer_pump_err and nozzle_off_mm tries were caught every time they erased the effect, and the other wash faults should likewise show in the blanks, top standard or QC pool.
+s6 | WATCHED | The hrp_dilution try was caught every time it erased the effect, and the other detection faults also act on the standards and QC pool as well as the samples.
+s7 | WATCHED | The room_c try was caught both at its step and as a later change, and the TMB faults act on the same colour development that the blanks, top standard and QC pool read.
+s8 | WATCHED | The stray_light_frac try never erased the effect, and the other reading faults act on the whole plate, where a large one should show in the blanks, top standard or QC pool.

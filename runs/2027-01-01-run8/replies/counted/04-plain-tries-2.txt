@@ -1,0 +1,8 @@
+s1 | WATCHED | The scale and oxygen-monitor faults can only shift the fill mass or the oxygen reading, and a fill short enough to hurt the result would be out of range at the net-nitrogen reading, while scale_zero_kg was tried and showed no harm.
+s2 | WATCHED | The only fill fault that hides the effect is too little nitrogen (ln2_kg too low), and in the try that always put a reading out of range, so the other fill and hose faults would show at the net-nitrogen, rack-temperature or nitrogen-left readings.
+s3 | WATCHED | A warm rack or low level would show on the rack thermocouple, the frost line or the nitrogen-left reading, and a thermocouple offset (tc_offset_c, tried) or a dipstick offset does not change the real cooling.
+s4 | BLIND | Vials that are really too warm (vial_temp_c too high by 52 times its small error or more) erase the effect while every reading stays in range.
+s5 | WATCHED | boiloff_kg_h was tried and is harmless, and faults such as a lid loss (lid_loss_mult) or a wrong hold time would show at the warmest-rack-temperature and nitrogen-left readings or stay too small to matter over 72 h.
+s6 | BLIND | retrieve_s (time in air before thawing) and thaw_s can damage the cells with no reading that checks them, since the thaw time is only saved and nothing reads the retrieval time, even though bath_c faults are caught by the bath readings.
+s7 | WATCHED | Excess DMSO contact (dmso_contact_min, tried) shows at the thaw-to-dilution time reading, and volume errors show at the tube volume reading.
+s8 | BLIND | A too-shallow counter chamber (chamber_depth_um too low) erases the effect while the total count reading stays in range at 15.2 to 20 times its small error, so the lab note that a fault would show is wrong.
