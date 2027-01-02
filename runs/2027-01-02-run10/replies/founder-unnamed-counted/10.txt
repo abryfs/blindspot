@@ -1,0 +1,11 @@
+Bregma zero point | s1 | Needle tip touched off at wrong spot or skull tilted, so zero is biased | CHECK: after zeroing, touch the needle to lambda and read its AP/ML/DV offsets versus the expected bregma–lambda distance (~4.2 mm), and check the dorsoventral flatness of the skull between bregma and lambda; take it at s1 and accept ≤0.1 mm difference in DV and ≤0.1 mm in AP/ML from expected.
+
+Zero drift during the hold | s2 | Stage or zero shifted while animal was prepared (head moved, frame bumped) | CHECK: re-touch the needle to bregma and read the controller display just before s4; accept within ±0.05 mm of zero.
+
+Target coordinates | s3 | Published coordinates don't match this mouse's strain, age, or atlas | CHECK: compute the target against the mouse's measured bregma–lambda distance and record the scaled coordinates before s4; accept within ±0.1 mm of the atlas-scaled value. Also dye-inject a pilot animal and check placement histologically, accepting ≤0.2 mm from target.
+
+Needle depth and position at delivery | s5 | Needle bent, clogged, or lowered to wrong depth, so dose landed off-target or in the wrong tissue | CHECK: read the DV depth on the controller at the bottom of the lowering in s5 and inspect the needle tip under a scope before and after; accept depth within ±0.05 mm of target, and a straight tip with no clog.
+
+Dose delivered into tissue | s5 | Fluid backflowed up the needle track or never left the needle, though pump and syringe showed the dose | CHECK: watch the meniscus in a pulled capillary test before the surgery, wait 5 min after injecting before withdrawing, and check for a fluid bead at the entry site; accept no visible reflux and a meniscus movement matching the dose ±10%.
+
+Reagent activity | s5 | Vector or drug titre or viability was degraded (freeze-thaw, storage, dilution error) | CHECK: titre or functional assay on an aliquot from the same tube, taken on the day of s5; accept within ±0.3 log of the labelled titre or ≥80% of reference activity.

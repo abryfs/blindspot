@@ -1,6 +1,5 @@
-CHECK | zero_off_mm | s4 | 3 | 3 | zero offset shifts the true target and the display cannot see it
-CHECK | hand_shift_mm | s4 | 3 | 3 | animal shifted after zeroing, and no reading sees it
-CHECK | target_error_mm | s6 | 3 | 3 | a wrong target is invisible to the readings
-CHECK | move_slip_mm | s4 | 3 | 3 | the display may not show real slip, so check it directly
-CHECK | dose_nl | s5 | 3 | 3 | the dose can be off without the readings catching it
-CHECK | readout_gain | s6 | 3 | any | low gain shrinks the measured effect, and high gain does not hide it
+CHECK | zero_off_mm | s4 | 3 | 3 | a bad zero shifts the needle placement and the display may not show it
+CHECK | hand_shift_mm | s4 | 3 | 3 | a shift after zeroing moves the needle off target and the display cannot see it
+CHECK | target_error_mm | s4 | 3 | 3 | a wrong target still reads zero against itself on the display
+CHECK | move_slip_mm | s4 | 3 | 3 | stage slip can miss the target unseen by the display
+CHECK | readout_gain | s6 | 2.5 | any | a low gain shrinks the measured effect and nothing else reads it

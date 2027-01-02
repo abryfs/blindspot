@@ -1,5 +1,6 @@
-CHECK | zero_off_mm | s4 | 4 | 4 | 0.15 mm error left the effect normal, 0.5 mm erased it, so stop between them
-CHECK | hand_shift_mm | s4 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and the display does not see this
-CHECK | target_error_mm | s6 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and no reading sees it
-CHECK | move_slip_mm | s4 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and the display stayed in range
-CHECK | readout_gain | s6 | 2.5 | any | a low gain of 0.3 already cut the result and 0.8 erased it, while high gain is harmless
+CHECK | zero_off_mm | s4 | 4 | 4 | 20 times the small error hid the effect, 5 times did not
+CHECK | hand_shift_mm | s4 | 4 | 3 | 10 times the small error up already hid the effect
+CHECK | target_error_mm | s4 | 4 | 4 | 20 times the small error hid the effect, 5 times did not
+CHECK | move_slip_mm | s4 | 4 | 4 | 15 times the small error hid the effect, 3 times did not
+CHECK | dose_nl | s5 | 3 | 10 | low dose weakens the effect, high dose did not hide it
+CHECK | readout_gain | s6 | 2.5 | any | low gain weakens or hides the effect, high gain raises it

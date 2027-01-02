@@ -1,6 +1,5 @@
-CHECK | zero_off_mm | s4 | 3 | 3 | 1.5 mm offset hides the effect, 0.15 mm does not
-CHECK | hand_shift_mm | s4 | 3 | 3 | 0.5 mm up and 1.5 mm down both hide the effect, so both sides are limited
-CHECK | target_error_mm | s6 | 3 | 3 | 1.5 mm low hides the effect, 0.15 mm does not
-CHECK | move_slip_mm | s4 | 3 | 3 | 1.5 mm slip hides the effect, 0.15 mm does not
-CHECK | dose_nl | s5 | 3 | any | low dose cuts or hides the effect, high dose does not
-CHECK | readout_gain | s6 | 2.5 | any | low gain cuts or hides the effect, high gain does not
+CHECK | zero_off_mm | s4 | 3 | 3 | a bregma zero error of 0.5 mm (10 small errors) hides the effect, so stop anything beyond 3 small errors
+CHECK | hand_shift_mm | s4 | 3 | 3 | a shift of 0.5 mm in either direction hides the effect, and this is the last step where it can be checked
+CHECK | target_error_mm | s4 | 3 | 3 | a wrong target of 0.5 mm hides the effect, and no reading sees it
+CHECK | move_slip_mm | s4 | 3 | 3 | stage slip of 0.5 mm hides the effect and the position display did not catch it
+CHECK | readout_gain | s6 | 2 | any | low gain hides the effect, and high gain only raises the result
