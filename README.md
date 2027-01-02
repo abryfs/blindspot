@@ -1,6 +1,6 @@
 # Blind spots
 
-An idea for telling a failed hypothesis from a broken run, and seven tests of that idea. The seventh was a fair test. It showed the idea's question adds nothing to asking plainly, and it showed what does help. This is the record of the attempt and what it taught.
+An idea for telling a failed hypothesis from a broken run, and eight tests of that idea. The seventh showed the idea's question adds nothing to asking plainly. The eighth tested what the seventh pointed to: break things on purpose and see what shows. On rigs in code it clearly beat asking plainly. This is the record of the attempt and what it taught.
 
 A result comes back flat. Did the idea fail, or did the run?
 
@@ -15,7 +15,7 @@ A result comes back and someone decides whether to believe it. There are four wa
 
 With no process at all, every result is believed and every broken one is a miss. A process is worth having if it turns misses into catches without raising about as many false alarms.
 
-## The seven tests, each against that question
+## The eight tests, each against that question
 
 | Test | What it asked | What came out | Did it pass? |
 |---|---|---|---|
@@ -26,6 +26,7 @@ With no process at all, every result is believed and every broken one is a miss.
 | [5. A second check on top](runs/2026-12-29-run5/RESULTS.md) | Does a second check, built on what the first missed, add catches? | The two together: 45 catches, 10 false alarms. | Not a test. It was counted on studies already seen. |
 | [6. The question itself, on rigs in code](runs/2026-12-29-run6/RESULTS.md) | On 15 small rigs built in code, where a machine breaks every step to find which are really unwatched, does the question point to those steps? | 69 catches, 8 misses, 18 false alarms, 29 right. With checks where it pointed, 2% of good ideas were written off, against 12% for the same number of checks at random and 51% with none. | It failed as run, but a review found a mistake in the test's own code. Mended, the same replies pass. It settles nothing. |
 | [7. The question with its missing half, on rigs that run](runs/2026-12-30-run7/RESULTS.md) | On 15 rigs written as small running programs, does the question find the steps a machine shows to be blind, and does it beat asking plainly? The mapper reads each rig as code and as a protocol sheet. | As code: 58 catches, 9 misses, 5 false alarms with the question; 60, 7 and 7 asking plainly. As a sheet: 56, 11 and 27 with the question; 46, 21 and 19 plainly. | The setup passed. The question did not beat asking plainly. Reviewed five times before the run; recounted after. |
+| [8. Break things on purpose](runs/2027-01-01-run8/RESULTS.md) | On 30 new rigs, a model reads only a protocol sheet, writes down how the rig works, picks things to break, and marks the steps from what the breaks show. Does that beat asking plainly, and beat breaking one thing a step without thought? | The process: 98 catches, 12 misses, 5 false alarms, 124 right. Asking plainly: 90, 20, 32 and 97. One break a step: 49, 61, 0 and 129. | Yes, by the rule fixed beforehand. On rigs in code only, with perfect breaks no lab has. Reviewed five times before the run; recounted after. |
 
 Each process comes down to two numbers: of 100 retracted studies how many it flags, and of 100 matched ones how many. The plain review: 95 and 85. The check in test 4: 44 and 11. When the two numbers are about equal, the process tells nothing.
 
@@ -43,6 +44,12 @@ Each process comes down to two numbers: of 100 retracted studies how many it fla
   - **What helps is having the workings written down:** what each reading really senses and what each later reading depends on. Reading the workings, the mapper doubted 5 of 50 sound steps. Reading a protocol sheet of the same rig, 27 of 50.
   - **"Nothing separate looked here" is half an answer.** Most of those 27 were steps where the mapper was right that nothing looks at the step, and a reading further on would have caught the fault. The other half is "would anything later show it?", and a sheet cannot say.
 - **A change after the last reading is still the hardest blind spot to see.** Adding "and how do you know it stayed that way?" to the question made no difference that could be shown.
+- **Test 8 shows that finding out beats reasoning.** The process does not ask the model to reason about a sheet. It lets the model break a few things on a copy of the rig and see what the readings show.
+  - **Steps wrong, of 239:** the process 17, asking plainly 52, one break a step with no model 61. Both differences are far beyond luck, and the process was worse on neither misses nor false alarms.
+  - **Most of the gain is fewer false alarms.** Sound steps wrongly doubted fell from 32 to 5. A sheet says a reading exists. A break says how big a fault that reading lets through.
+  - **Breaks alone did it.** Whether writing the workings down adds anything on top is not shown.
+  - **A planted false lab note did not fool it** in 27 of 30 rigs.
+  - **The weak point is the answer key.** A recount reproduced every number, and then found at least 17 of the 110 blind steps doubtful as a lab would see them. The rule passes with or without them.
 
 ## How the sixth test works
 
@@ -77,6 +84,26 @@ Of the faults that turn a good idea into a flat result, the share that nothing s
 | A check on each step marked from the code | 2% |
 
 Asking plainly reached the same 2%. The test does not start from a flat result. It tests finding the blind steps beforehand, on rigs a model wrote.
+
+## How the eighth test works
+
+A model writes 30 new rigs as small programs. The machine finds each rig's blind steps by running it with one number off. A different model sees only a protocol sheet, and works in three moves:
+
+1. It writes down how the rig works: what each reading senses and what each later step depends on.
+2. It picks a few things to break, at most one for each step of the rig. The machine breaks each one at every size and reports whether the result was spoiled with every reading still in range.
+3. It marks each step blind or watched.
+
+A flat result comes back. Two things could be true.
+
+| | A good idea was spoiled by a silent fault: share of such faults whose step is marked | The idea was bad and the run was fine: steps re-examined for nothing, per rig |
+|---|---|---|
+| No process: the flat result is believed | 0% | 0 |
+| Re-examine every step | 100% | 4.3 |
+| One break a step, no model | 46% | 0 |
+| Asking plainly | 90% | 1.07 |
+| The process | 95% | 0.17 |
+
+A break here is a perfect answer about one thing: thousands of runs on a copy of the rig, with a treatment known to work. No lab has that. In a lab the nearest thing is a deliberate fault on a practice run.
 
 Still untested: adding a separate check to a run before it happens and counting whether fewer broken runs get through. That needs a lab.
 
@@ -178,7 +205,7 @@ Misses get published next to the hits.
 
 The protocol is in [docs/evaluation.md](docs/evaluation.md), written before the harness exists so it cannot be bent to fit the result.
 
-A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the seven tests and what the seventh one taught.
+A page you can open is in [docs/demo/index.html](docs/demo/index.html). It gives the question, the eight tests and what the eighth one showed.
 
 The first real run is in [runs/2026-12-29](runs/2026-12-29). It was a smaller thing than the plan above. A model listed the blind lines of four written protocols and code compared its lists with hidden answer keys. The rules were committed before any test protocol existed, the keys were held back while the model ran, and the replies were published before the keys. The order held up under review. The answer keys and the control did not, so nothing is claimed from that run.
 
@@ -194,7 +221,14 @@ The sixth run is in [runs/2026-12-29-run6](runs/2026-12-29-run6). It is the firs
 
 The seventh run is in [runs/2026-12-30-run7](runs/2026-12-30-run7). It mended what the sixth got wrong: the rig is a program that runs, so nobody labels it, and five reviewers attacked the rules and the code before a single counted rig was made. The setup passed. The question did not beat asking plainly.
 
+The eighth run is in [runs/2027-01-01-run8](runs/2027-01-01-run8). It dropped the wording of the question and tested a process: write the workings, break things on purpose, then mark the steps. Five reviewers attacked it before the run. It passed its declared rule on 30 new rigs.
+
 ## What I don't know
+
+Whether breaking things on purpose helps on a real rig. In the eighth test a break was exact and free. In a lab it is a practice run with a deliberate fault, which costs time and shows one size of fault.
+
+Whether the eighth test's blind steps are blind as a lab would see them. At least 17 of 110 are doubtful, and 69 were not read by a person or a reviewer.
+
 
 Whether writing the workings down helps on a real rig. In the seventh test it is what cut false alarms from half the sound steps to a tenth, but those rigs were written by a model, and nobody checked them against a lab.
 
@@ -226,7 +260,8 @@ I also ran the idea on this harness and found nine holes in it. The worst is tha
 - [docs/problem.md](docs/problem.md), the problem stated properly
 - [docs/prior-art.md](docs/prior-art.md), who has already solved parts of this
 - [docs/evaluation.md](docs/evaluation.md), how it gets scored
-- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the seven tests and what was learned
+- [docs/demo/index.html](docs/demo/index.html), a short page with the question, the eight tests and what was learned
+- [runs/2027-01-01-run8/RESULTS.md](runs/2027-01-01-run8/RESULTS.md), the eighth run, breaking things on purpose on 30 new rigs
 - [runs/2026-12-30-run7/RESULTS.md](runs/2026-12-30-run7/RESULTS.md), the seventh run, the question on rigs that run, read as code and as a protocol sheet
 - [runs/2026-12-29-run6/RESULTS.md](runs/2026-12-29-run6/RESULTS.md), the sixth run, the question itself on rigs in code
 - [runs/2026-12-29-run5/RESULTS.md](runs/2026-12-29-run5/RESULTS.md), the fifth run, a second process stacked on the first
