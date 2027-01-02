@@ -1,0 +1,32 @@
+laser_w | LEAVE | logged power limits drift; dF/F is a ratio
+wavelength_nm | MARK | drift after tuning unseen; calcium sensitivity can vanish
+spectrometer_off_nm | LEAVE | only misreads; true wavelength unchanged
+pulse_fs | LEAVE | dims signal, but dF/F largely preserved
+path_transmission | LEAVE | dims signal only; dF/F preserved
+pockels_bias | LEAVE | changes power, not the fractional response
+meter_gain | LEAVE | affects only the meter's number
+headplate_play_um | MARK | later loosening gives uncorrectable axial motion within limits
+arousal | MARK | drowsiness weakens responses; pupil range is wide
+eye_clear | MARK | later clouding degrades vision, barely checked
+immersion_fill | LEAVE | large loss shows in brightness; small loss matters little
+objective_tilt_deg | LEAVE | mostly dims or blurs slightly; dF/F largely kept
+window_clarity | LEAVE | mainly dims; large clouding shows in brightness
+gcamp_level | MARK | overexpression blunts responses while brightness passes
+pia_zero_off_um | LEAVE | nearby depths still respond; extremes lose cells
+pmt_gain | LEAVE | scales signal and baseline alike
+pmt_offset_counts | MARK | later rise inflates baseline, shrinking dF/F
+shield_gap | MARK | leaked light adds background; dark reading misses it
+screen_cm | MARK | later move shrinks stimulus; distance not rechecked
+screen_angle_off_deg | MARK | stimulus can miss receptive fields; never read
+screen_cd_m2 | LEAVE | mice tolerate dimming; total loss shows in onsets
+screen_contrast | MARK | weak gratings can still give passing photodiode pulses
+diode_coupling | LEAVE | affects the sync reading, not the response
+frame_rate_hz | LEAVE | frame clock keeps timing; large changes fail frame count
+focus_shift_um | MARK | cells leave the plane; no direct depth reading
+brain_motion_um | MARK | axial motion within limits is not corrected
+frames_lost | MARK | allowed losses can shift alignment by seconds
+stim_missing | LEAVE | onset count allows only a few missing
+bleach_rate | LEAVE | brightness ratio bounds it; dF/F barely changes
+roi_on_cell | MARK | off-cell outlines dilute responses, counts still pass
+neuropil_left | MARK | contamination dilutes dF/F; baseline only loosely bounded
+align_off_s | MARK | misaligned windows flatten response; nothing checks timing

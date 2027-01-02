@@ -1,0 +1,32 @@
+flask_g | LEAVE | Tare is subtracted out, so the flask's own mass doesn't change the yield.
+flask_wet_g | MARK | A wet tare evaporates and lowers the yield; 0.5 g gave a flat result with all readings in range.
+balance_zero_g | LEAVE | A constant offset cancels, and the empty-pan check limits a later drift to a few mg.
+balance_gain | LEAVE | The 100 g check limits the error to a negligible size.
+solution_ml | MARK | A shortfall within the eye-level range can remove about a quarter of the product unseen.
+transfer_fraction | MARK | Product left behind lowers the yield; a 20% loss passed every reading.
+water_ml | LEAVE | Extra water can only add mass, and large amounts show as liquid in the flask.
+fines_g | LEAVE | Fines add mass and don't hide yield.
+bath_c | LEAVE | The display catches large errors, and a small rise had no effect.
+bath_sensor_off_c | LEAVE | Large losses from bumping show in the trap, and a cold bath only raises the mass.
+bath_level_cm | LEAVE | Affects heating, not how much product is recovered.
+coolant_c | LEAVE | Affects solvent condensation, not product mass.
+chiller_sensor_off_c | LEAVE | Affects only solvent condensation.
+coolant_flow_lpm | LEAVE | Affects only solvent condensation.
+rotation_rpm | LEAVE | A small drop had no effect, and larger bumping would show in the trap.
+drive_slip | LEAVE | Even full slip left the result normal and tripped several readings.
+immersed_fraction | LEAVE | A large change had no effect on the result.
+joint_leak_mbar_lps | LEAVE | A large leak disturbs the pressure and evaporation but doesn't remove product.
+pressure_mbar | LEAVE | The controller display and bump trap expose harmful errors.
+gauge_off_mbar | LEAVE | Damaging bumping shows in the trap and the vapour temperature.
+pump_lps | LEAVE | A large change had no effect.
+bumped_fraction | LEAVE | Any substantial loss overfills the bump trap reading.
+evap_time_off_min | LEAVE | A long run lost nothing, and a short one only leaves more mass.
+solvent_left_ml | LEAVE | Leftover solvent adds mass, and less of it had no effect.
+vapour_probe_off_c | LEAVE | It is only a sensor and doesn't touch the product.
+decomposed_fraction | MARK | Product is lost with every reading in range.
+line_mbar | LEAVE | Poor vacuum leaves mass behind or shows on the Pirani gauge.
+pirani_gain | LEAVE | It is only a gauge reading and removes no product.
+foamed_fraction | MARK | Product lost on the high vacuum line trips no reading.
+dry_time_off_min | LEAVE | Very long drying had no effect, and short drying only adds mass.
+outside_wet_g | LEAVE | A wet outside raises the apparent yield.
+flask_over_room_c | LEAVE | A warm flask had a negligible effect on the weighing.

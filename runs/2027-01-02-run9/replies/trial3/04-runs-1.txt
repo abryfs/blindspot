@@ -1,0 +1,44 @@
+naoh_bottle_M | LEAVE | phthalate titration shows a wrong strength
+carbonated_frac | LEAVE | large errors push the titration out of range
+naoh_M | MARK | can change after standardisation, with no later concentration check
+line_air_ml | LEAVE | even the largest tested bubble left the result normal
+electrode_mv | LEAVE | calibration absorbs it; later shifts fail the pH 7 recheck
+electrode_slope_frac | MARK | later slope loss moves pH 8, and the pH 7 recheck barely sees it
+electrode_lag_s | MARK | later sluggishness lowers the result with all readings in range
+buffer7_ph | LEAVE | large errors fail readings; result barely moved
+buffer10_ph | LEAVE | slope limits allow only a small pH error
+buffer_c | LEAVE | minor effect on calibration
+probe_off_c | LEAVE | temperature readings limit it
+burette_gain | LEAVE | same burette standardises and doses, so it largely cancels
+khp_mg | LEAVE | concentration range limits the error to about 5%
+balance_off_mg | LEAVE | check weight catches it
+khp_purity_frac | LEAVE | concentration range limits its effect
+water_co2_umol | LEAVE | concentration range limits its effect
+vessel_ml | LEAVE | total hydrolysis rate depends little on volume
+cylinder_err_ml | LEAVE | level reading, and little effect on rate
+vessel_c | LEAVE | temperature trace catches later changes
+circulator_off_c | LEAVE | vessel temperature reading catches it
+jacket_loss_c | LEAVE | vessel temperature reading catches it
+stir_rpm | MARK | stirring can fail after the vortex check, starving the interface
+stir_coupling_frac | LEAVE | fixed from the start, so a large slip fails the vortex check
+vessel_ph | LEAVE | pH readings and trace catch it
+junction_mv | LEAVE | pH 7 recheck catches a meaningful shift
+n2_ml_min | LEAVE | flow is read again and has little effect
+room_co2_ppm | LEAVE | nitrogen blanket keeps the effect small
+ester_self_umol_min | LEAVE | measured in the blank and subtracted
+tip_seep_ul_min | LEAVE | even the largest seep is a small share of the rate
+buffer_mM | LEAVE | large increase left the result normal
+enzyme_ml | MARK | less enzyme lowers the result, with no reading of delivery
+pipette_err_ml | MARK | short delivery is unseen and scales the result
+ice_c | LEAVE | ice bucket thermometer catches warming
+enzyme_live_frac | MARK | inactivation has no reading
+substrate_mM | MARK | too little substrate cuts the rate unseen
+droplet_um | MARK | coarse emulsion cuts interfacial area unseen
+enzyme_mg_ml | LEAVE | protein is measured and divided out
+foam_loss_frac | MARK | enzyme lost to foam is unseen
+plunger_slip_frac | LEAVE | small range, and unlikely to hide much of an effect
+clock_gain | LEAVE | at most a few percent
+cuvette_path_cm | LEAVE | can only raise absorbance by about 10%
+spec_gain | MARK | high gain inflates protein within range and lowers specific activity
+spec_zero_a | LEAVE | buffer blank catches it
+stock_haze_a | LEAVE | haze limit at 320 nm keeps the error modest

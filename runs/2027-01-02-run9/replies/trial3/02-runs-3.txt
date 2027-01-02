@@ -1,0 +1,32 @@
+laser_w | LEAVE | Power changes mostly scale the signal, and the log reading would show a big drop
+wavelength_nm | LEAVE | GCaMP excitation is broad, and a large drift would show in baseline brightness
+spectrometer_off_nm | LEAVE | Mostly a reading offset, and the spectrometer range limits the true shift
+pulse_fs | LEAVE | A big change cuts signal and baseline brightness enough to leave range
+path_transmission | LEAVE | Acts like a power change, which mostly scales the signal
+pockels_bias | LEAVE | Tested: result normal
+meter_gain | LEAVE | Affects the power-meter reading only
+headplate_play_um | LEAVE | Motion correction handles it, and large play goes out of range
+arousal | LEAVE | Tested: lower but still an effect, and the pupil readings flag it
+eye_clear | MARK | Flat result with all readings in range when it goes off after the readings
+immersion_fill | LEAVE | Tested: result normal
+objective_tilt_deg | LEAVE | Large tilt would show in the baseline and cell count readings
+window_clarity | LEAVE | Loses signal but the wide ranges on the brightness readings catch large losses
+gcamp_level | MARK | Low expression shrinks dF/F, and the wide brightness ranges can hide it
+pia_zero_off_um | LEAVE | A depth error changes the layer imaged but does not flatten the response
+pmt_gain | LEAVE | Scales the signal, and dF/F is a ratio
+pmt_offset_counts | MARK | A later offset shift dilutes dF/F while the brightness readings stay in range
+shield_gap | MARK | Light leak adds background that dilutes dF/F, within the wide brightness ranges
+screen_cm | MARK | A later distance change alters stimulus size with no later reading
+screen_angle_off_deg | MARK | A wrong screen angle puts the stimulus off the receptive field, and no reading catches it
+screen_cd_m2 | LEAVE | A big luminance drop would show in the photodiode onset count
+screen_contrast | MARK | Tested: lower result with all readings in range, so a large drop could flatten it
+diode_coupling | LEAVE | Affects the photodiode reading only, not the real stimulus
+frame_rate_hz | LEAVE | Tested: flat only with the frame-count reading out of range
+focus_shift_um | LEAVE | Tested: flat only with the correlation, cell count and baseline readings out of range
+brain_motion_um | LEAVE | Motion correction and the jitter readings limit the effect
+frames_lost | LEAVE | Tested: small drop, and larger losses go out of the frame-count range
+stim_missing | LEAVE | Onset count range limits it to a small loss
+bleach_rate | LEAVE | The brightness ratio range limits it to a modest loss
+roi_on_cell | MARK | Poor ROI placement dilutes dF/F with readings still in range
+neuropil_left | MARK | Left-over neuropil dilutes dF/F with readings still in range
+align_off_s | MARK | Misaligned traces flatten the average, and no reading checks it

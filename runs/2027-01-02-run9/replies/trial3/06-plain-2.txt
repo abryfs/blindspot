@@ -1,0 +1,41 @@
+air_c | LEAVE | display, logger and chart hold temperature close
+chamber_probe_err_c | LEAVE | only shifts the displayed temperature
+rh_pct | LEAVE | display and chart limit it; little chlorophyll effect
+rh_probe_err_pct | LEAVE | only shifts the displayed humidity
+par_treated_umol | MARK | can dim after setup with no later intensity check
+par_control_umol | LEAVE | light drift unlikely to green the nitrate-starved control much
+light_meter_gain | MARK | lamps set by it; both trays could be dim, shrinking the response
+stock_mM | LEAVE | treated feed conductivity catches a large shortfall
+stock_pipette_err_ml | LEAVE | conductivity catches a large dilution error
+feed_mM | LEAVE | conductivity limits how far it can be off
+control_nitrate_mM | MARK | nitrate in control feed is never measured
+feed_ph | MARK | can drift after the only check and impair nutrient uptake
+ph_meter_err | MARK | feed reads 5.8 while true pH may be far off
+ec_meter_gain | LEAVE | only alters the conductivity reading
+treated_feed_ml | LEAVE | pot weight gain limits the shortfall
+control_feed_ml | LEAVE | pot weight gain limits the excess
+mislabelled_frac | MARK | swapped pots mix treatments and no reading sees it
+pot_balance_err_g | LEAVE | only alters the weighing
+logger_err_c | LEAVE | only alters the logged temperature
+day_h | LEAVE | logger hours catch any large change
+days_fed | MARK | a short feeding period goes unread and shrinks the difference
+area_treated_cm2 | LEAVE | disc weight limits the area error to a modest size
+area_control_cm2 | LEAVE | disc weight limits the area error to a modest size
+freeze_delay_min | LEAVE | chlorophyll loses little over plausible delays
+leaf_rank_gap | MARK | mismatched leaf ages can cancel the difference
+freezer_c | LEAVE | storage chart would show warming
+freezer_probe_err_c | LEAVE | only alters the charted temperature
+days_stored | LEAVE | chlorophyll is stable at -80
+bench_thaw_min | MARK | long thaw degrades chlorophyll with no direct check
+extract_treated_ml | MARK | top-up after the graduation check dilutes the treated sample
+extract_control_ml | MARK | evaporation after the check concentrates the control
+acetone_pct | LEAVE | poor extraction would leave visibly green pellets
+extracted_frac | LEAVE | pellet check limits the loss
+rotor_g | LEAVE | tachometer limits it
+turbidity_au | LEAVE | 750 nm reading and correction cover it
+light_exposure_min | MARK | long exposure bleaches extracts, shrinking the difference
+wavelength_err_nm | LEAVE | lamp line test catches meaningful shifts
+path_cm | MARK | short path shrinks the difference while control stays in range
+stray_light_frac | LEAVE | only slight compression at these absorbances
+blank_au | LEAVE | zeroed out and cancels in the difference
+carryover_frac | MARK | control left in cuvette pulls treated reading toward control

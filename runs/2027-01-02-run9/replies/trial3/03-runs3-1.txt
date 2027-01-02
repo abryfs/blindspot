@@ -1,0 +1,32 @@
+flask_g | LEAVE | Tare is measured each time; large shifts go out of range
+flask_wet_g | MARK | Wet flask gave a flat result with all readings in range
+balance_zero_g | LEAVE | Check weight and empty-pan readings catch damaging offsets
+balance_gain | LEAVE | Check weight catches it, and yield barely changed
+solution_ml | MARK | Less extract lowers yield while readings stay in range
+transfer_fraction | MARK | Lost product in transfer passes every reading
+water_ml | LEAVE | Water adds mass or shows as leftover liquid
+fines_g | LEAVE | Only raises the yield
+bath_c | LEAVE | Bath display catches meaningful errors
+bath_sensor_off_c | LEAVE | Cold bath raises apparent yield; no clear route to hidden loss
+bath_level_cm | LEAVE | Level reading guards it, with little effect on yield
+coolant_c | LEAVE | Display catches it; condenser faults lose solvent, not product
+chiller_sensor_off_c | LEAVE | Affects solvent recovery, not product mass
+coolant_flow_lpm | LEAVE | Did not lower yield, and solvent readings flagged it
+rotation_rpm | LEAVE | Little effect on yield
+drive_slip | LEAVE | Yield unchanged, and large slip trips several readings
+immersed_fraction | LEAVE | Large change had no effect on yield
+joint_leak_mbar_lps | LEAVE | Even a large leak left the result normal
+pressure_mbar | LEAVE | Controller display limits it; small shifts are harmless
+gauge_off_mbar | LEAVE | Yield unaffected; bumping would show in the trap
+pump_lps | LEAVE | Pressure and solvent readings expose a weak pump
+bumped_fraction | LEAVE | Losses small enough to pass the trap reading barely matter
+evap_time_off_min | LEAVE | Extra time was harmless; too little leaves visible solvent
+solvent_left_ml | LEAVE | Extra solvent raises mass or is seen in the flask
+vapour_probe_off_c | LEAVE | Only affects a saved reading, not the product
+decomposed_fraction | MARK | Product loss passes every reading
+line_mbar | LEAVE | Small shifts harmless; poor vacuum would not lower yield
+pirani_gain | LEAVE | Only changes the gauge reading, not the yield
+foamed_fraction | MARK | Foaming loses product with all readings in range
+dry_time_off_min | LEAVE | Long drying had no effect; short drying raises mass
+outside_wet_g | LEAVE | Only raises the yield
+flask_over_room_c | LEAVE | Large excess temperature barely changed the result

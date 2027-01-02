@@ -1,0 +1,32 @@
+flask_g | LEAVE | cancels in the weight difference
+flask_wet_g | MARK | water weighed into tare; 0.5 g gave flat, all readings in range
+balance_zero_g | LEAVE | constant zero cancels; later shifts show on empty pan
+balance_gain | LEAVE | check weight catches it; little effect on yield
+solution_ml | MARK | about 20% loss passed the level check
+transfer_fraction | MARK | about 20% product loss with every reading in range
+water_ml | LEAVE | raises the yield; large amounts show in the flask
+fines_g | LEAVE | only raises the yield
+bath_c | LEAVE | little effect within the accepted range
+bath_sensor_off_c | LEAVE | high offset shows in readings; a hotter bath should mainly cause visible bumping
+bath_level_cm | LEAVE | little effect on yield
+coolant_c | LEAVE | affects solvent recovery, not product mass
+chiller_sensor_off_c | LEAVE | affects coolant only, not product mass
+coolant_flow_lpm | LEAVE | affects condensing, not product mass
+rotation_rpm | LEAVE | no real route to product loss within readings
+drive_slip | LEAVE | mainly slows evaporation, which does not lower yield
+immersed_fraction | LEAVE | large change gave a normal result
+joint_leak_mbar_lps | LEAVE | large leak gave a normal result
+pressure_mbar | LEAVE | controller and bump trap show harmful changes
+gauge_off_mbar | LEAVE | large offsets show as bumping and odd vapour temperature
+pump_lps | LEAVE | poor or strong pumping should show on controller or trap
+bumped_fraction | LEAVE | meaningful losses show in the bump trap
+evap_time_off_min | LEAVE | short runs leave solvent; long runs lose no product
+solvent_left_ml | LEAVE | raises the yield, or shows in the flask
+vapour_probe_off_c | LEAVE | only changes a saved reading
+decomposed_fraction | MARK | product lost with every reading in range
+line_mbar | LEAVE | large rise gave a normal result and shows on Pirani
+pirani_gain | LEAVE | only changes the gauge reading
+foamed_fraction | MARK | loss on high vacuum is unseen by any reading
+dry_time_off_min | LEAVE | short drying raises yield; long drying had no effect
+outside_wet_g | LEAVE | only raises the yield
+flask_over_room_c | LEAVE | warm flask at 30 C over had negligible effect

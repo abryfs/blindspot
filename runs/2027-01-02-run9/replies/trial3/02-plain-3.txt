@@ -1,0 +1,32 @@
+laser_w | LEAVE | monitor, saved log and brightness checks expose meaningful changes
+wavelength_nm | MARK | can drift after the spectrometer check, losing calcium sensitivity while brightness passes
+spectrometer_off_nm | LEAVE | only misreads wavelength, assuming laser is tuned by its own setting
+pulse_fs | LEAVE | mainly dims the image; large losses trip brightness checks
+path_transmission | LEAVE | changes brightness, not dF/F; large losses are caught
+pockels_bias | LEAVE | power and brightness checks catch it; little effect on dF/F
+meter_gain | LEAVE | only alters the meter reading, not the signal
+headplate_play_um | LEAVE | large movement shows at the nudge, jitter or motion-correction checks
+arousal | LEAVE | pupil readings at start and end should show it
+eye_clear | MARK | clouded eye can weaken vision while pupil readings still pass
+immersion_fill | LEAVE | serious water loss shows by eye, in brightness or in cell count
+objective_tilt_deg | LEAVE | checked at levelling; modest tilt barely affects dF/F
+window_clarity | LEAVE | serious clouding shows in brightness or cell count
+gcamp_level | LEAVE | large expression errors should show in widefield brightness
+pia_zero_off_um | LEAVE | other depths still respond; extreme errors should cut cell count
+pmt_gain | LEAVE | scales signal and baseline alike; extremes fail brightness
+pmt_offset_counts | MARK | later rise inflates baseline and dilutes dF/F within brightness range
+shield_gap | MARK | leaked light adds background, which the closed-shutter reading misses
+screen_cm | MARK | screen can move after the ruler check, shrinking the stimulus
+screen_angle_off_deg | MARK | no reading checks that gratings fall in the visual field
+screen_cd_m2 | LEAVE | large dimming affects photodiode; moderate dimming matters little
+screen_contrast | MARK | corner photodiode does not measure grating contrast
+diode_coupling | LEAVE | affects only the photodiode signal, not what the mouse sees
+frame_rate_hz | LEAVE | frame clock and frame-count ratio catch it
+focus_shift_um | MARK | modest drift leaves cells' plane while brightness and correlation pass
+brain_motion_um | LEAVE | jitter, shift and correlation readings catch large motion
+frames_lost | LEAVE | tight frame-count check limits the loss
+stim_missing | LEAVE | onset count limits missing stimuli to a few
+bleach_rate | LEAVE | last-to-first brightness catches heavy bleaching
+roi_on_cell | MARK | outlines off cells dilute responses while cell count passes
+neuropil_left | MARK | residual neuropil dilutes the response; no reading tests it
+align_off_s | MARK | misaligned stimulus flattens the average; nothing checks timing offset

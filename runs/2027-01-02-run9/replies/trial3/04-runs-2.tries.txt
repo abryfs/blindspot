@@ -1,0 +1,22 @@
+TRY | junction_mv | up | 40
+  Set 40 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was about as normal. Out of range: highest pH on the titrator trace during the hold read 7.34, accepted 7.9 to 8.1.
+TRY | junction_mv | down | 40
+  Set 40 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 40 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: highest pH on the titrator trace during the hold read 8.66, accepted 7.9 to 8.1.
+TRY | line_air_ml | up | 100
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was about as normal. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.09332, accepted 0.095 to 0.105.
+TRY | stir_rpm | down | 10
+  Set 200 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 200 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | probe_off_c | up | 25
+  Set 5 too high at its own step: the result was about as normal. Out of range: vessel temperature on the titrator probe, C read 42, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 42, accepted 36.5 to 37.5.
+  Set 5 too high later, after the readings at its step: the result was about as normal. Out of range: vessel temperature on the titrator probe, C read 42, accepted 36.5 to 37.5; vessel temperature on the titrator trace, C read 42, accepted 36.5 to 37.5.
+TRY | substrate_mM | down | 12
+  Set 12 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | naoh_M | up | 100
+  Set 0.05 too high at its own step: the result was about as normal. Out of range: sodium hydroxide concentration from the phthalate titration, M read 0.1495, accepted 0.095 to 0.105.
+  Set 0.05 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stock_haze_a | up | 8
+  Set 0.04 too high at its own step: the result was about as normal. Every reading was in range.

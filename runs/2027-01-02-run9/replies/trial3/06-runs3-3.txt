@@ -1,0 +1,41 @@
+air_c | LEAVE | large errors show on display, logger or chart
+chamber_probe_err_c | LEAVE | independent canopy logger catches harmful shifts
+rh_pct | LEAVE | display and saved chart show it
+rh_probe_err_pct | LEAVE | hidden, but humidity likely has little effect on result (untested)
+par_treated_umol | MARK | later dimming went flat with all readings in range
+par_control_umol | MARK | later lamp change is unread and can shift the difference
+light_meter_gain | MARK | both trays' true light wrong; meter hides larger errors (only small size tried)
+stock_mM | LEAVE | conductivity catches errors large enough to matter
+stock_pipette_err_ml | LEAVE | conductivity catches large dilution errors
+feed_mM | LEAVE | conductivity catches it
+control_nitrate_mM | MARK | went flat with all readings in range
+feed_ph | MARK | later pH drift goes flat unseen
+ph_meter_err | MARK | went flat with all readings in range
+ec_meter_gain | LEAVE | only affects the check reading, not the feed
+treated_feed_ml | LEAVE | pot weights limit it to a harmless range
+control_feed_ml | LEAVE | pot weights limit it to a harmless range
+mislabelled_frac | MARK | went flat with all readings in range
+pot_balance_err_g | LEAVE | only affects the weighing check
+logger_err_c | LEAVE | only affects the logger reading
+day_h | LEAVE | logger hours catch meaningful errors
+days_fed | MARK | short feeding lowers the effect unseen; larger cuts worse
+area_treated_cm2 | MARK | smaller discs within weight limits remove much of the difference
+area_control_cm2 | MARK | larger discs within weight limits inflate the control
+freeze_delay_min | MARK | long delay lowered the effect with no alarm
+leaf_rank_gap | MARK | went flat with all readings in range
+freezer_c | LEAVE | chart catches it at storage; later change did little
+freezer_probe_err_c | LEAVE | hidden warming is limited and does little
+days_stored | LEAVE | storage length hardly matters at -80
+bench_thaw_min | MARK | long thaw lowered the effect with no alarm
+extract_treated_ml | MARK | extra volume within graduation limits lowers treated value
+extract_control_ml | MARK | less volume within limits inflates the control
+acetone_pct | LEAVE | harmful errors leave a visibly green pellet
+extracted_frac | LEAVE | pellet check limits the loss to a modest share
+rotor_g | LEAVE | tachometer and 750 nm reading cover it
+turbidity_au | LEAVE | 750 nm correction and limit cover it
+light_exposure_min | MARK | intermediate exposure could bleach heavily while staying in range
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | shorter path shrinks the difference before control absorbance fails
+stray_light_frac | LEAVE | even the largest error takes only a modest part
+blank_au | LEAVE | zeroing cancels it from both extracts
+carryover_frac | MARK | control carried into treated erases the difference unseen

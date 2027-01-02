@@ -1,0 +1,32 @@
+laser_w | LEAVE | small drop harmless; larger drops show on monitor or log
+wavelength_nm | LEAVE | spectrometer and brightness catch it; dF/F held
+spectrometer_off_nm | LEAVE | large error dims image; result stayed normal
+pulse_fs | LEAVE | brightness falls out of range; result normal
+path_transmission | LEAVE | small loss harmless; large loss shows in power or brightness
+pockels_bias | LEAVE | power and brightness readings catch it; result normal
+meter_gain | LEAVE | only alters a meter reading, not the signal
+headplate_play_um | LEAVE | large motion shows in jitter and motion-correction readings
+arousal | LEAVE | pupil readings leave range before the effect is lost
+eye_clear | LEAVE | affects pupil tracking, not the result
+immersion_fill | LEAVE | modest loss harmless; large loss shows in water or brightness readings
+objective_tilt_deg | LEAVE | small tilt harmless; large tilt should show in readings
+window_clarity | LEAVE | brightness catches it; result normal
+gcamp_level | LEAVE | moderate loss harmless; severe loss shows as dim image
+pia_zero_off_um | LEAVE | wrong depth shows in brightness and cell count
+pmt_gain | LEAVE | small change harmless; large change shows in brightness
+pmt_offset_counts | MARK | later upward offset inflates baseline and can shrink dF/F unseen
+shield_gap | MARK | light leak lowered result with all readings in range
+screen_cm | MARK | can move after the ruler check with no later distance reading
+screen_angle_off_deg | MARK | gave a flat result with all readings in range
+screen_contrast | MARK | lowered result unseen; larger loss could flatten it
+screen_cd_m2 | LEAVE | photodiode catches large dimming; effect survived
+diode_coupling | LEAVE | affects only the photodiode signal, and missed onsets are counted
+frame_rate_hz | LEAVE | frame clock and frame count catch meaningful changes
+focus_shift_um | LEAVE | shifts large enough to matter trip correlation and cell count
+brain_motion_um | LEAVE | moderate motion harmless; large motion shows in readings
+frames_lost | LEAVE | frame count ratio catches it
+stim_missing | LEAVE | onset count catches any meaningful loss
+bleach_rate | LEAVE | heavy bleaching shows in late-to-early brightness
+roi_on_cell | MARK | poor outlines lowered result with nothing out of range
+neuropil_left | MARK | contamination lowered result with nothing out of range
+align_off_s | MARK | misalignment lowered result unseen; larger offsets could flatten it

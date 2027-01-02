@@ -1,0 +1,32 @@
+laser_w | LEAVE | monitor, power meter, brightness and log catch meaningful changes
+wavelength_nm | LEAVE | spectrometer at setup; large later shifts should dim the image
+spectrometer_off_nm | LEAVE | at 40 nm result held and brightness flagged it
+pulse_fs | LEAVE | modest stretch harmless; large stretch should dim the image
+path_transmission | LEAVE | power meter and image brightness expose large losses
+pockels_bias | LEAVE | power and brightness readings should show it
+meter_gain | LEAVE | misreads power but barely affects dF/F
+headplate_play_um | LEAVE | nudge test, jitter and motion correction catch it
+arousal | MARK | lowered response with every reading in range
+eye_clear | LEAVE | affects pupil tracking, not the response
+immersion_fill | LEAVE | real water loss should show in brightness or image correlation
+objective_tilt_deg | LEAVE | large tilt should show in tilt, brightness or correlation readings
+window_clarity | LEAVE | clouding enough to matter should show in brightness
+gcamp_level | LEAVE | large expression errors should show in brightness
+pia_zero_off_um | LEAVE | badly wrong depth should show in brightness or cell count
+pmt_gain | LEAVE | mostly scales signal and baseline together; extremes flagged
+pmt_offset_counts | MARK | a later upward shift inflates baseline and can stay in range
+shield_gap | MARK | light leak lowered response unnoticed
+screen_cm | MARK | screen can move after the ruler check
+screen_angle_off_deg | MARK | no reading sees where the screen points
+screen_cd_m2 | LEAVE | photodiode covers setup; moderate dimming matters little
+screen_contrast | MARK | lowered response with every reading in range
+diode_coupling | LEAVE | failure shows in pulse height or onset count
+frame_rate_hz | LEAVE | frame clock and frame count bound the error
+focus_shift_um | MARK | 20 um was caught, but a smaller drift could pass and lose signal
+brain_motion_um | LEAVE | jitter, motion shift and correlation readings cover it
+frames_lost | MARK | loss within tolerance could still shift alignment by seconds
+stim_missing | LEAVE | onset count catches losses large enough to matter
+bleach_rate | LEAVE | brightness ratio catches strong bleaching
+roi_on_cell | MARK | poor outlines dilute dF/F, possibly with cell count in range
+neuropil_left | MARK | contamination dilutes response and no reading checks it
+align_off_s | MARK | misalignment flattens the result with no reading to show it

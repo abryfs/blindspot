@@ -1,0 +1,41 @@
+air_c | LEAVE | display, logger and chart would show a harmful shift
+chamber_probe_err_c | LEAVE | canopy logger limits the hidden error to a mild one
+rh_pct | LEAVE | display and saved chart show it
+rh_probe_err_pct | LEAVE | hidden, but humidity likely has only a modest effect
+par_treated_umol | MARK | a later drop gave a flat result with all readings in range
+par_control_umol | MARK | later change goes unseen and could narrow the tray difference
+light_meter_gain | MARK | meter hides it; larger errors than tested could starve both trays of light
+stock_mM | LEAVE | treated feed conductivity catches large errors
+stock_pipette_err_ml | LEAVE | treated feed conductivity catches large errors
+feed_mM | LEAVE | treated feed conductivity catches large errors
+control_nitrate_mM | MARK | nitrate in the control removes the contrast, and nothing reads it
+feed_ph | MARK | a later shift gave a flat result with all readings in range
+ph_meter_err | MARK | feed adjusted to a wrong pH would still read 5.8
+ec_meter_gain | LEAVE | affects only the conductivity number, not the feed
+treated_feed_ml | LEAVE | pot weight gain catches large errors
+control_feed_ml | LEAVE | pot weight gain catches large errors
+mislabelled_frac | MARK | swapped pots dilute the difference, and no reading checks labels
+pot_balance_err_g | LEAVE | affects only the weighing, not the feed given
+logger_err_c | LEAVE | affects only the logged number
+day_h | LEAVE | logger records hours of light
+days_fed | MARK | no reading counts days; a much shorter run would lose the effect
+area_treated_cm2 | LEAVE | disc weight limits the hidden error to a moderate loss
+area_control_cm2 | LEAVE | disc weight limits the hidden error to a moderate loss
+freeze_delay_min | LEAVE | little chlorophyll is lost over the plausible delays
+leaf_rank_gap | MARK | comparing leaves of different ages can offset the effect unseen
+freezer_c | LEAVE | freezer chart covers the storage period
+freezer_probe_err_c | LEAVE | even the hidden warmer storage stays well frozen for a week
+days_stored | LEAVE | longer storage at -80 C does little harm
+bench_thaw_min | MARK | loss was seen in range, and longer thaws would lose more
+extract_treated_ml | MARK | a later volume change escapes the graduation check
+extract_control_ml | MARK | later evaporation or top-up would go unseen and shift the difference
+acetone_pct | LEAVE | large drops show as green left in the pellet
+extracted_frac | LEAVE | pellet check limits the loss to a moderate one
+rotor_g | LEAVE | tachometer display catches it
+turbidity_au | LEAVE | the 750 nm reading checks for it
+light_exposure_min | MARK | bleaching was seen in range, and longer exposure would lose more
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | a short path shrinks the difference while control absorbance can stay in range
+stray_light_frac | LEAVE | only slight compression over the possible error range
+blank_au | LEAVE | zeroing and the blank range keep the impact small
+carryover_frac | MARK | control left in the cuvette pulls the treated reading down unseen

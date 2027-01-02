@@ -1,0 +1,41 @@
+air_c | LEAVE | Damaging heat or cold shows on the canopy logger
+chamber_probe_err_c | LEAVE | Logger independently catches large temperature errors
+rh_pct | LEAVE | Display or saved chart shows humidity shifts
+rh_probe_err_pct | LEAVE | Untested judgement: humidity likely has little effect on the difference
+par_treated_umol | MARK | Lamp can dim after the meter reading, unseen
+par_control_umol | MARK | Later brightening would likely raise control chlorophyll unseen
+light_meter_gain | LEAVE | Shifts both trays alike; tested size was harmless
+stock_mM | LEAVE | Conductivity catches errors large enough to matter
+stock_pipette_err_ml | LEAVE | Conductivity catches meaningful dilution errors
+feed_mM | LEAVE | Conductivity catches it
+control_nitrate_mM | MARK | Nitrate in control flattened the result unseen
+feed_ph | MARK | Later pH drift flattened the result unseen
+ph_meter_err | MARK | Wrong pH flattened the result with readings normal
+ec_meter_gain | LEAVE | Affects only the reading, not the feed
+treated_feed_ml | LEAVE | Moderate shortfall harmless; large one fails weighing
+control_feed_ml | LEAVE | Weighing catches large errors
+mislabelled_frac | MARK | Swapped pots flattened the result unseen
+pot_balance_err_g | LEAVE | Affects only the weighing
+logger_err_c | LEAVE | Affects only the logger reading
+day_h | LEAVE | Logger hours catch meaningful errors
+days_fed | MARK | Shorter feeding lowers effect unseen; worse at larger sizes
+area_treated_cm2 | MARK | Smaller discs can cut effect within weight range
+area_control_cm2 | MARK | Larger discs can raise control within weight range
+freeze_delay_min | MARK | Delay lowers result unseen; longer is worse
+leaf_rank_gap | MARK | Mismatched leaf age flattened the result unseen
+freezer_c | LEAVE | Chart catches storage warming; later change was harmless
+freezer_probe_err_c | LEAVE | Hidden warming is limited to about -40, likely modest loss
+days_stored | LEAVE | Frozen discs are stable at -80
+bench_thaw_min | MARK | Thawing lowers result unseen; longer is worse
+extract_treated_ml | MARK | Volume error within graduation range lowers effect
+extract_control_ml | MARK | Lost volume concentrates control, shrinking the difference
+acetone_pct | LEAVE | Large errors show; smaller ones cost little
+extracted_frac | LEAVE | Loss within pellet limit is modest
+rotor_g | LEAVE | Tachometer catches large speed errors
+turbidity_au | LEAVE | Subtracting 750 nm largely corrects it
+light_exposure_min | MARK | Pigment bleaching lowers result with no reading out
+wavelength_err_nm | LEAVE | Lamp line test catches meaningful shifts
+path_cm | MARK | Short path shrinks difference while absorbance stays in range
+stray_light_frac | LEAVE | Small compression at these absorbances
+blank_au | LEAVE | Zeroing on solvent cancels it
+carryover_frac | MARK | Control carried into treated shrinks the difference unseen

@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | 40× low run was normal with readings in range; calibration appears to absorb it
+o2_sensor_zero | LEAVE | calibration should remove it, and the zero-gas check guards it (not tried)
+co2_sensor_gain | LEAVE | calibration should absorb it, as with O2 gain (inferred)
+co2_sensor_zero | LEAVE | calibration and zero-gas check should cover it (inferred)
+span_o2_true | LEAVE | large errors would push incurrent O2 out of range
+span_co2_true | LEAVE | CO2 has a small weight in energy expenditure, so limited loss
+flow_true | MARK | a rise after the meter check could dilute the signal unseen
+flow_set_off | LEAVE | the flow meter range limits it to about 10%
+flow_meter_gain | LEAVE | the meter range limits it to about 10%
+flow_meter_off | LEAVE | the meter range limits it to about 10%
+leak_frac | LEAVE | the leak test should catch any substantial leak
+temp_off | LEAVE | errors large enough to matter should show in temperature readings
+chamber_temp_c | LEAVE | 6 °C high run was normal, and large shifts show on the loggers
+balance_gain | MARK | mass can read up to 50% high in range, lowering mass-specific result
+balance_zero | MARK | a positive offset of several grams stays in range and dilutes the result
+animal_mass_true | LEAVE | a truly different mass is weighed correctly and normalised for
+ref_o2_true | LEAVE | 10× low run was normal; stored baseline follows it, and range limits larger errors
+ref_co2_true | LEAVE | baseline is measured, and the range is narrow
+room_co2_contam | LEAVE | incurrent CO2 range caps it, with little effect on the result
+analyzer_drift_o2 | MARK | drift below the 8× run can stay in range and still erase much of the O2 difference
+analyzer_drift_co2 | MARK | no reading checks it, and a large drift could swamp the CO2 term
+excurrent_mix_frac | MARK | 40× low run went flat with all readings in range
+water_vapor_frac | MARK | 10× already lowered the result unseen, so larger errors could flatten it
+baro_kpa | LEAVE | the accepted range limits it to a few percent
+logger_gain | MARK | low gain scales the effect away, and no reading checks it
+logger_baseline_off | MARK | 100× up shifted the result unseen, so a downward offset could flatten it

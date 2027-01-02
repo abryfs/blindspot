@@ -1,0 +1,18 @@
+TRY | light_meter_gain | up | 4
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | light_meter_gain | down | 3
+  Set 0.15 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | feed_ph | down | 20
+  Set 2 too low at its own step: the result was flat: read as no effect. Out of range: pH meter in feed read 3.8, accepted 5.6 to 6.
+  Set 2 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | acetone_pct | down | 30
+  Set 30 too low at its own step: the result was lower than normal, still read as an effect. Out of range: green left in the pellet by eye, fraction read 0.5443, accepted 0 to 0.25; control extract at 663 nm, AU read 0.2901, accepted 0.3 to 1.2.
+TRY | stray_light_frac | up | 100
+  Set 0.03 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | rh_pct | down | 10
+  Set 40 too low at its own step: the result was lower than normal, still read as an effect. Out of range: chamber display humidity, percent read 20, accepted 50 to 70; chamber chart humidity over the period, percent read 20, accepted 50 to 70.
+  Set 40 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: chamber chart humidity over the period, percent read 20, accepted 50 to 70.
+TRY | leaf_rank_gap | up | 7
+  Set 2.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | freezer_probe_err_c | down | 20
+  Set 40 too low at its own step: the result was about as normal. Out of range: freezer chart temperature over storage, C read -120, accepted -90 to -70.

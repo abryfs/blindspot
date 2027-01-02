@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | A flow loss big enough to matter fails the waste weight
+pump_speed_err_frac | LEAVE | Large flow loss shows in the waste weight
+balance_gain_err_frac | LEAVE | Barely affects delivery; large errors fail weighings
+cal_timer_err_s | LEAVE | Flow errors that matter show in calibration or waste
+stock_mm | MARK | Weak stock lowers dose, and nothing measures compound
+pipette_err_frac | MARK | Under-dosing is invisible to every reading
+medium_ml | LEAVE | Dilution large enough to matter fails the graduation reading
+medium_conc_um | MARK | Compound can be lost with no reading of it
+medium_ph | MARK | Can drift after the only pH check
+ph_meter_off | LEAVE | Only changes the reading, not the medium
+cell_viable_frac | MARK | Practice: late loss gave a flat result, all in range
+confluence_frac | MARK | A late drop within the cover limits can cancel the rise
+line_air_ml | LEAVE | Delivery has ample excess; large losses show
+connector_leak_frac | LEAVE | A leak big enough to matter fails the waste weight
+dish_ml | LEAVE | Level checked before and after exchange; exchange has ample excess
+lamp_rel | MARK | A late dimming within the slide range cuts the rise
+camera_offset_counts | LEAVE | Removed by background subtraction
+base_focus_err_um | LEAVE | A dim baseline does not hide a rise
+medium_glow_counts | LEAVE | Removed by background subtraction
+tube_slip_frac | LEAVE | Serious slip fails the waste weight
+outflow_ratio | LEAVE | High ratio was harmless; low ratio raises the dish level
+flow_ml_min | LEAVE | Harmful flow changes fail the waste weight
+incubator_off_c | MARK | Practice: 1 C low reduced the result, all in range
+incubator_c | MARK | A late 1 C drop can pass the logger and reduce the result
+co2_off_pct | MARK | Display cannot reveal its own offset
+co2_pct | LEAVE | Display catches changes large enough to matter
+exchange_timer_err_min | LEAVE | A seriously short exchange fails the waste weight
+dish_conc_um | MARK | Compound loss in the dish is unmeasured
+dish_ph | MARK | Dish pH is never read
+cells_attached_frac | MARK | Practice: partial loss lowered the result, all in range
+waste_ml | LEAVE | Affects the waste record, not the fluorescence
+hold_err_h | MARK | A short hold prevents the response, and duration is unchecked
+evaporated_ml | MARK | Dish volume is not read after the hold
+logger_off_c | LEAVE | Affects only the logger reading
+contamination_frac | MARK | Practice: reduced the result below the haze limit
+final_focus_err_um | MARK | Practice: flat result with every reading in range
+bleach_frac | MARK | Dims the cells' final signal, and the reference slide misses it
+ambient_counts | LEAVE | Removed by background subtraction
+exposure_err_frac | MARK | A short final exposure within limits cuts the rise

@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | incurrent O2 range limits it to about 2%
+o2_sensor_zero | LEAVE | cancels between baseline and excurrent
+co2_sensor_gain | LEAVE | O2 and CO2 terms largely offset in energy expenditure
+co2_sensor_zero | LEAVE | cancels against CO2 baseline
+span_o2_true | LEAVE | acts as O2 gain, bounded by incurrent O2
+span_co2_true | LEAVE | acts as CO2 gain, little effect on energy
+flow_true | MARK | can fall or rise after the only flow check
+flow_set_off | LEAVE | meter reads the actual flow, assumed used in calculation
+flow_meter_gain | MARK | about 10% bias passes the flow range
+flow_meter_off | MARK | about 10% bias passes the flow range
+leak_frac | LEAVE | leak test limits it to 2%
+temp_off | LEAVE | assumed thermometer error only, not actual cage temperature
+chamber_temp_c | MARK | mouse metabolism shifts even within 20 to 26 C, and temperature can change later
+balance_gain | MARK | wide mass range hides large per-kg error
+balance_zero | MARK | wide mass range hides large per-kg error
+animal_mass_true | MARK | heavier or lighter mouse shifts per-kg result within range
+ref_o2_true | LEAVE | captured in stored baseline
+ref_co2_true | LEAVE | captured in stored baseline
+room_co2_contam | LEAVE | captured in stored baseline
+analyzer_drift_o2 | MARK | drift within O2 range can rival the mouse's O2 drawdown
+analyzer_drift_co2 | MARK | no CO2 re-read, so large drift passes unseen
+excurrent_mix_frac | MARK | dilutes the cage signal, and no reading shows it
+water_vapor_frac | MARK | dilution within O2 range, or arising later, distorts O2 drawdown
+baro_kpa | LEAVE | accepted range keeps error to about 6%
+logger_gain | MARK | scales the result directly with no check
+logger_baseline_off | MARK | large offset shifts the result with no check

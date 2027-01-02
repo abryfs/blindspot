@@ -1,0 +1,32 @@
+laser_w | LEAVE | dF/F is a ratio, and a big change would break the log reading
+wavelength_nm | LEAVE | the spectrometer reading catches it, and dF/F is little changed
+spectrometer_off_nm | LEAVE | tested: result normal
+pulse_fs | LEAVE | tested: result normal
+path_transmission | LEAVE | only changes brightness, and the readings catch it
+pockels_bias | LEAVE | only changes power, and the readings catch it
+meter_gain | LEAVE | only the meter reading is affected, not the imaging
+headplate_play_um | LEAVE | motion correction and the jitter reading cover it
+arousal | MARK | lowers the response, and a moderate drop stays in range
+eye_clear | LEAVE | affects pupil tracking only
+immersion_fill | LEAVE | dims the image, and the readings catch it
+objective_tilt_deg | LEAVE | the tilt reading and brightness catch it
+window_clarity | LEAVE | dims the image, and the readings catch it
+gcamp_level | MARK | overexpression can shrink dF/F with readings still in range
+pia_zero_off_um | MARK | wrong depth lowered the result, and a smaller offset can stay in range
+pmt_gain | LEAVE | scales the signal, and dF/F is a ratio
+pmt_offset_counts | MARK | an offset change after the readings shifts dF/F unseen
+shield_gap | MARK | stray light raises the baseline and shrinks dF/F, and it can change later
+screen_cm | LEAVE | modest effect, and the distance reading catches large changes
+screen_angle_off_deg | MARK | stimulus in the wrong part of the field, and it is never read
+screen_cd_m2 | MARK | it can dim the stimulus after the photodiode check
+screen_contrast | MARK | tested: lower result with every reading in range
+diode_coupling | LEAVE | affects only the photodiode timing signal
+frame_rate_hz | LEAVE | little effect on dF/F, and the clock reading catches it
+focus_shift_um | MARK | a moderate shift may stay in range and still lose signal
+brain_motion_um | LEAVE | tested: result normal
+frames_lost | LEAVE | the frame count reading catches it
+stim_missing | LEAVE | the onset count reading catches it
+bleach_rate | LEAVE | dF/F is little changed, and the brightness ratio catches large bleaching
+roi_on_cell | MARK | poor cell outlines dilute dF/F
+neuropil_left | MARK | neuropil contamination reduces dF/F
+align_off_s | MARK | misaligned traces, and there is no reading for it

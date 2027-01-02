@@ -1,0 +1,46 @@
+TRY | o2_sensor_gain | down | 30
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | o2_sensor_zero | up | 3
+  Set 0.0015 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | co2_sensor_gain | down | 50
+  Set 0.5 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | span_o2_true | up | 3
+  Set 0.0015 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | span_co2_true | up | 30
+  Set 0.003 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | flow_true | down | 9
+  Set 45 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 45 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | flow_set_off | up | 9
+  Set 45 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | flow_meter_gain | up | 9
+  Set 0.09 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Out of range: pressure-decay leak rate, percent per test read 30, accepted 0 to 2.
+TRY | chamber_temp_c | up | 9
+  Set 2.7 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 2.7 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | animal_mass_true | up | 60
+  Set 12 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | balance_zero | up | 100
+  Set 10 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | ref_o2_true | down | 10
+  Set 0.003 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ref_co2_true | up | 5
+  Set 0.0005 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | room_co2_contam | up | 4
+  Set 0.0008 too high at its own step: the result was about as normal. Out of range: incurrent CO2, fraction read 0.0012, accepted 0 to 0.001.
+TRY | analyzer_drift_o2 | up | 5
+  Set 0.0025 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.0025 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | excurrent_mix_frac | down | 50
+  Set 0.5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | water_vapor_frac | up | 4
+  Set 0.02 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.02 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | baro_kpa | down | 15
+  Set 4.5 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | logger_gain | down | 80
+  Set 0.4 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | logger_baseline_off | down | 60
+  Set 3 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

@@ -1,0 +1,32 @@
+flask_g | LEAVE | Tare cancels in the weight difference
+flask_wet_g | MARK | Water in the tared flask dries off, lowering yield; weight still in range
+balance_zero_g | LEAVE | Check weight or empty-pan reading catches meaningful shifts
+balance_gain | LEAVE | Check weight limits any error to a trivial amount
+solution_ml | MARK | Less extract lowers yield and can pass the by-eye level check
+transfer_fraction | MARK | Product left behind, with level still within the wide range
+water_ml | LEAVE | Extra water would not hide a high yield
+fines_g | LEAVE | Solids only add weight
+bath_c | LEAVE | Bath display is checked at setup and during the run
+bath_sensor_off_c | LEAVE | A hot bath large enough to lose much product shows as bumping
+bath_level_cm | LEAVE | Level is checked, and poor heating doesn't remove product
+coolant_c | LEAVE | Displayed and affects solvent recovery, not product
+chiller_sensor_off_c | LEAVE | Affects condensation, not product mass
+coolant_flow_lpm | LEAVE | Affects solvent recovery, not product mass
+rotation_rpm | LEAVE | Displayed, and serious bumping reaches the trap
+drive_slip | LEAVE | Any substantial bumping from a stalled flask reaches the trap
+immersed_fraction | LEAVE | Changes evaporation rate; bumping would be seen
+joint_leak_mbar_lps | LEAVE | Vacuum reading covers it, with no product loss
+pressure_mbar | LEAVE | Controller reading and bump trap cover it
+gauge_off_mbar | LEAVE | A large pressure error causes visible bumping or poor distillation
+pump_lps | LEAVE | Pressure readings cover it
+bumped_fraction | LEAVE | Trap catches losses well before they are large
+evap_time_off_min | LEAVE | Leftover solvent doesn't remove product
+solvent_left_ml | LEAVE | Extra solvent would not hide product, and is checked
+vapour_probe_off_c | LEAVE | Only a saved reading, with no effect on yield
+decomposed_fraction | MARK | Product can be destroyed with no reading to show it
+line_mbar | LEAVE | Low pressure had no effect; high pressure is read and doesn't remove product
+pirani_gain | LEAVE | Misreading pressure doesn't remove product
+foamed_fraction | MARK | Foaming out on high vacuum loses product with no reading
+dry_time_off_min | LEAVE | Long drying was normal; short drying doesn't lower yield
+outside_wet_g | LEAVE | Only adds weight
+flask_over_room_c | LEAVE | A 40 C excess had no visible effect

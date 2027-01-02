@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | Large shifts show in calibration or waste weight; small ones barely matter
+pump_speed_err_frac | LEAVE | Waste weight catches flow errors large enough to matter
+balance_gain_err_frac | LEAVE | Large errors show on weighings; small ones barely affect exchange
+cal_timer_err_s | LEAVE | Calibration weight limits it to a harmless size
+stock_mm | MARK | Weak stock lowers dose and nothing measures it
+pipette_err_frac | MARK | Under-dosing is not seen by any reading
+medium_ml | LEAVE | Dilution within the accepted volume is minor
+medium_conc_um | MARK | Loss of compound is unmeasured
+medium_ph | MARK | pH can drift after the only check
+ph_meter_off | LEAVE | Only shifts the reading, not the medium
+cell_viable_frac | MARK | Later loss of viability lowers the result unseen
+confluence_frac | MARK | Cells lost after baseline can stay within the cover range
+line_air_ml | MARK | Small air volume lowered the result with readings in range
+connector_leak_frac | LEAVE | Waste weight catches meaningful leaks
+dish_ml | MARK | Volume lost after the last level check goes unseen
+lamp_rel | MARK | A dim-down within slide limits after baseline cuts the rise
+camera_offset_counts | LEAVE | Removed by background subtraction
+base_focus_err_um | LEAVE | Lowers baseline, which raises the rise rather than hiding it
+medium_glow_counts | LEAVE | Removed by background subtraction
+tube_slip_frac | LEAVE | Waste weight catches it
+outflow_ratio | LEAVE | Waste weight and dish level catch it
+flow_ml_min | LEAVE | Waste weight catches it
+incubator_off_c | LEAVE | Independent logger catches harmful offsets
+incubator_c | LEAVE | Display and logger catch harmful changes
+co2_off_pct | MARK | Display hides the offset and the result drops
+co2_pct | LEAVE | CO2 display catches it at start and end
+exchange_timer_err_min | LEAVE | Waste weight catches a short exchange
+dish_conc_um | MARK | Compound loss in the dish is unmeasured
+dish_ph | MARK | No pH reading in the dish
+cells_attached_frac | MARK | Detachment lowered the result with readings in range
+waste_ml | LEAVE | Affects the waste record, not the cells or signal
+hold_err_h | MARK | A short hold goes unnoticed
+evaporated_ml | MARK | Gave a flat result with all readings in range
+logger_off_c | LEAVE | Only affects the logger's record
+contamination_frac | MARK | Lowers the result below the visible haze limit
+final_focus_err_um | MARK | Gave a flat result with all readings in range
+bleach_frac | MARK | Lowers the final signal unseen
+ambient_counts | LEAVE | Subtracted with background; large amounts go out of range
+exposure_err_frac | MARK | A moderate shortfall stays within slide limits and cuts the rise

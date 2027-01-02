@@ -1,0 +1,32 @@
+flask_g | LEAVE | cancels in the weight difference
+flask_wet_g | MARK | water in the empty weighing leaves later, lowering the apparent yield up to about 0.5 g, with no reading catching it
+balance_zero_g | LEAVE | cancels in the difference, and the empty-pan reading limits drift to 0.005 g
+balance_gain | LEAVE | the 100 g check weight holds it within 1e-4
+solution_ml | LEAVE | product amount is unaffected by the volume, and the level reading bounds it
+transfer_fraction | MARK | product left behind directly cuts the yield, and the eye level check can't see it
+water_ml | LEAVE | water adds mass or boils off, so it doesn't cut the yield
+fines_g | LEAVE | solids add mass, which inflates the yield rather than lowering it
+bath_c | LEAVE | the readings bound it, and the final drying is on high vacuum
+bath_sensor_off_c | LEAVE | temperature changes only evaporation rate, and decomposition is a separate item
+bath_level_cm | LEAVE | affects only evaporation rate
+coolant_c | LEAVE | the product is non-volatile, so condensing doesn't matter
+chiller_sensor_off_c | LEAVE | the product is non-volatile, so condensing doesn't matter
+coolant_flow_lpm | LEAVE | the product is non-volatile, so condensing doesn't matter
+rotation_rpm | LEAVE | only evaporation rate, and the rpm display is checked
+drive_slip | LEAVE | only evaporation rate
+immersed_fraction | LEAVE | only evaporation rate
+joint_leak_mbar_lps | LEAVE | pressure is read during the run, and it doesn't remove product
+pressure_mbar | LEAVE | the readings bound it, and it doesn't remove product
+gauge_off_mbar | LEAVE | pressure only affects evaporation rate
+pump_lps | LEAVE | pressure only affects evaporation rate
+bumped_fraction | LEAVE | bumped liquid would show in the bump trap readings
+evap_time_off_min | LEAVE | residual solvent would only inflate the yield
+solvent_left_ml | LEAVE | residual solvent adds mass, which inflates the yield
+vapour_probe_off_c | LEAVE | only a saved reading, and no effect on product
+decomposed_fraction | MARK | product destroyed silently, and no reading tracks it
+line_mbar | LEAVE | poor vacuum leaves solvent, which inflates the yield
+pirani_gain | LEAVE | hides a poor vacuum, which inflates rather than lowers the yield
+foamed_fraction | MARK | product foamed into the line is lost, and the readings don't see it
+dry_time_off_min | LEAVE | longer drying doesn't remove a non-volatile product
+outside_wet_g | LEAVE | wet outside adds mass, which inflates the yield
+flask_over_room_c | LEAVE | the buoyancy error is only tens of mg, too small to matter

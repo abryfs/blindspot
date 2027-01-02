@@ -1,0 +1,19 @@
+TRY | days_fed | down | 20
+  Set 6 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | light_meter_gain | up | 12
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | freezer_probe_err_c | down | 25
+  Set 50 too low at its own step: it cannot go that far. Nothing was run.
+TRY | bench_thaw_min | up | 40
+  Set 80 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | light_exposure_min | up | 50
+  Set 250 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 250 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | feed_ph | up | 20
+  Set 2 too high at its own step: the result was flat: read as no effect. Out of range: pH meter in feed read 7.8, accepted 5.6 to 6.
+  Set 2 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | par_treated_umol | down | 10
+  Set 80 too low at its own step: the result was flat: read as no effect. Out of range: quantum meter at treated tray, umol read 70, accepted 135 to 165.
+  Set 80 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | acetone_pct | down | 25
+  Set 25 too low at its own step: the result was lower than normal, still read as an effect. Out of range: green left in the pellet by eye, fraction read 0.4296, accepted 0 to 0.25.

@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | Large error had no effect; calibration appears to absorb it
+o2_sensor_zero | LEAVE | Zeroing and incurrent-excurrent difference should cancel it
+co2_sensor_gain | LEAVE | Large error had no effect; calibration appears to absorb it
+co2_sensor_zero | LEAVE | Zeroing and baseline subtraction should cancel it
+span_o2_true | LEAVE | Large errors trip O2 readings; in-range errors change little
+span_co2_true | LEAVE | Unseen, but CO2 term is small, so loss is modest
+flow_true | LEAVE | Meter catches early errors; later changes had no effect
+flow_set_off | LEAVE | Meter catches large errors; in-range ones are minor
+flow_meter_gain | LEAVE | In-range limit caps the loss at about 10%
+flow_meter_off | LEAVE | In-range limit caps the loss at about 10%
+leak_frac | LEAVE | Leak test stops anything above about 2%
+temp_off | LEAVE | No meaningful effect on the result, and large errors show
+chamber_temp_c | LEAVE | Early and late changes left the result normal
+balance_gain | MARK | A reading up to 45 g passes and dilutes per-mass result
+balance_zero | MARK | Offsets up to about 15 g pass and dilute the result
+animal_mass_true | MARK | 42 g passed all readings and the result was flat
+ref_o2_true | LEAVE | Measured baseline cancels it; large errors go out of range
+ref_co2_true | LEAVE | Measured baseline cancels it
+room_co2_contam | LEAVE | Stored baseline cancels it; range limits its size
+analyzer_drift_o2 | MARK | Upward drift within the O2 range can erase much of the signal
+analyzer_drift_co2 | MARK | No CO2 re-read, so large downward drift goes unseen
+excurrent_mix_frac | MARK | Flat result with every reading in range
+water_vapor_frac | MARK | Lowered result unseen; larger errors would remove more
+baro_kpa | LEAVE | Accepted range limits the error to a few percent
+logger_gain | MARK | Flat result with every reading in range
+logger_baseline_off | MARK | Large negative offset lowers the result unseen

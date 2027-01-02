@@ -1,0 +1,48 @@
+TRY | o2_sensor_gain | down | 30
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | span_o2_true | up | 20
+  Set 0.01 too high at its own step: the result was about as normal. Out of range: incurrent O2, fraction read 0.2, accepted 0.205 to 0.212; excurrent baseline O2 re-read, fraction read 0.2, accepted 0.205 to 0.212.
+TRY | co2_sensor_gain | down | 60
+  Set 0.6 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | span_co2_true | up | 60
+  Set 0.006 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | flow_true | down | 60
+  Set 300 too low at its own step: the result was about as normal. Out of range: mass flow meter, ml/min read 200, accepted 450 to 550.
+  Set 300 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | flow_true | up | 60
+  Set 300 too high at its own step: the result was about as normal. Out of range: mass flow meter, ml/min read 800, accepted 450 to 550.
+  Set 300 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | flow_set_off | up | 40
+  Set 200 too high at its own step: the result was about as normal. Out of range: mass flow meter, ml/min read 700, accepted 450 to 550.
+TRY | flow_meter_gain | up | 30
+  Set 0.3 too high at its own step: the result was higher than normal. Out of range: mass flow meter, ml/min read 650, accepted 450 to 550.
+TRY | flow_meter_off | up | 40
+  Set 80 too high at its own step: the result was higher than normal. Out of range: mass flow meter, ml/min read 580, accepted 450 to 550.
+TRY | leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Out of range: pressure-decay leak rate, percent per test read 30, accepted 0 to 2.
+TRY | temp_off | up | 20
+  Set 6 too high at its own step: the result was about as normal. Out of range: cabinet temperature, C read 29, accepted 20 to 26; cage temperature logger, C read 29, accepted 20 to 26.
+TRY | chamber_temp_c | up | 25
+  Set 7.5 too high at its own step: the result was about as normal. Out of range: cabinet temperature, C read 30.5, accepted 20 to 26; cage temperature logger, C read 30.5, accepted 20 to 26.
+  Set 7.5 too high later, after the readings at its step: the result was about as normal. Out of range: cage temperature logger, C read 30.5, accepted 20 to 26.
+TRY | animal_mass_true | up | 60
+  Set 12 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | balance_zero | up | 100
+  Set 10 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | ref_o2_true | down | 10
+  Set 0.003 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | analyzer_drift_o2 | up | 10
+  Set 0.005 too high at its own step: the result was flat: read as no effect. Out of range: excurrent baseline O2 re-read, fraction read 0.2145, accepted 0.205 to 0.212.
+  Set 0.005 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | analyzer_drift_o2 | down | 10
+  Set 0.005 too low at its own step: the result was higher than normal. Out of range: excurrent baseline O2 re-read, fraction read 0.2045, accepted 0.205 to 0.212.
+  Set 0.005 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | excurrent_mix_frac | down | 50
+  Set 0.5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | water_vapor_frac | up | 10
+  Set 0.05 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.05 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | logger_gain | down | 80
+  Set 0.4 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | logger_baseline_off | down | 100
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

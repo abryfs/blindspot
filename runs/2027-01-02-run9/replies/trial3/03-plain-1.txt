@@ -1,0 +1,32 @@
+flask_g | LEAVE | tare is measured and subtracted out
+flask_wet_g | MARK | water inflates tare, then dries off, lowering yield
+balance_zero_g | LEAVE | check weight and empty pan catch meaningful shifts
+balance_gain | LEAVE | check weight limits it to negligible error
+solution_ml | LEAVE | solvent volume alone doesn't remove product
+transfer_fraction | MARK | sizeable product loss can still leave volume in range
+water_ml | LEAVE | leftover water would raise mass, not lower it
+fines_g | LEAVE | solids only add apparent yield
+bath_c | LEAVE | display limits it; decomposition is judged separately
+bath_sensor_off_c | LEAVE | affects evaporation, not product mass directly
+bath_level_cm | LEAVE | affects heating, not product mass
+coolant_c | LEAVE | affects solvent recovery, not product
+chiller_sensor_off_c | LEAVE | affects coolant temperature only, not product
+coolant_flow_lpm | LEAVE | affects condensation, not product
+rotation_rpm | LEAVE | affects evaporation rate; bumping is judged separately
+drive_slip | LEAVE | affects evaporation rate, not product mass
+immersed_fraction | LEAVE | affects heating, not product mass
+joint_leak_mbar_lps | LEAVE | disturbs vacuum without removing product
+pressure_mbar | LEAVE | controller reading limits it; bumping is judged separately
+gauge_off_mbar | LEAVE | shifts real pressure; resulting bumping is judged separately
+pump_lps | LEAVE | affects pull-down, not product mass
+bumped_fraction | MARK | late or small bumps of concentrate can pass trap limit
+evap_time_off_min | LEAVE | leftover solvent is removed later or adds mass
+solvent_left_ml | LEAVE | leftover solvent cannot lower the yield by itself
+vapour_probe_off_c | LEAVE | only a saved reading, no effect on product
+decomposed_fraction | MARK | product can be destroyed with no reading showing it
+line_mbar | LEAVE | poor vacuum leaves solvent, which raises mass
+pirani_gain | LEAVE | changes the gauge reading, not the product
+foamed_fraction | MARK | foamed-out product is invisible to the Pirani gauge
+dry_time_off_min | LEAVE | short drying raises mass; nonvolatile product survives longer drying
+outside_wet_g | LEAVE | adds mass, so it cannot hide yield
+flask_over_room_c | LEAVE | warm-flask weighing error is only a small mass

@@ -1,0 +1,41 @@
+air_c | LEAVE | display, logger and chart catch meaningful temperature shifts
+chamber_probe_err_c | LEAVE | canopy logger exposes all but small shifts
+rh_pct | LEAVE | display and saved chart catch it
+rh_probe_err_pct | MARK | humidity readings rely on the same probe, so a large shift stays hidden
+par_treated_umol | MARK | light can drift after the only meter check
+par_control_umol | MARK | later drift in control light is unread
+light_meter_gain | MARK | meter still reads 150 while true light may be far off
+stock_mM | LEAVE | conductivity catches errors large enough to matter
+stock_pipette_err_ml | LEAVE | conductivity checks the resulting feed
+feed_mM | LEAVE | conductivity catches it
+control_nitrate_mM | MARK | flat result with every reading in range
+feed_ph | MARK | a later pH shift flattened the result unseen
+ph_meter_err | MARK | wrong pH flattened the result while the meter read normal
+ec_meter_gain | LEAVE | only alters the conductivity reading, not the feed
+treated_feed_ml | LEAVE | pot weighing limits the error to a modest size
+control_feed_ml | LEAVE | pot weighing limits the error to a modest size
+mislabelled_frac | MARK | mixed pots flatten the result unseen
+pot_balance_err_g | LEAVE | affects only the weighing, not the plants
+logger_err_c | LEAVE | affects only the logger reading
+day_h | LEAVE | logger hours limit it to a trivial change
+days_fed | MARK | short feeding cuts the effect and nothing reads it
+area_treated_cm2 | MARK | undersized discs within the weight range lose part of the effect
+area_control_cm2 | MARK | oversized control discs can hide part of the effect
+freeze_delay_min | MARK | long delay lowered the result unseen
+leaf_rank_gap | MARK | flat result with every reading in range
+freezer_c | LEAVE | freezer chart catches warming during storage
+freezer_probe_err_c | MARK | chart would look normal while discs sat warmer
+days_stored | LEAVE | storage at -80 is stable
+bench_thaw_min | MARK | thawing lowered the result unseen
+extract_treated_ml | MARK | extra volume, especially added later, lowers the treated value
+extract_control_ml | MARK | lost volume, such as by evaporation, raises the control value
+acetone_pct | LEAVE | large errors leave visible green; small ones matter little
+extracted_frac | MARK | about a fifth can be lost while the pellet check passes
+rotor_g | LEAVE | tachometer catches it, and small errors matter little
+turbidity_au | LEAVE | 750 nm correction removes most of it
+light_exposure_min | MARK | pigment loss lowered the result unseen
+wavelength_err_nm | LEAVE | lamp line test catches meaningful shifts
+path_cm | MARK | short path shrinks the difference while absorbance can stay in range
+stray_light_frac | MARK | compresses high absorbance, shrinking the difference unseen
+blank_au | LEAVE | offset largely cancels in the difference
+carryover_frac | MARK | control carried into treated shrinks the difference unseen

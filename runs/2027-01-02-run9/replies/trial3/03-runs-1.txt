@@ -1,0 +1,32 @@
+flask_g | LEAVE | Cancels in the weighing difference
+flask_wet_g | MARK | Water counted in tare lowers yield, unseen
+balance_zero_g | LEAVE | Constant offset cancels; later drift is bounded and small
+balance_gain | LEAVE | Check weight limits error to a negligible amount
+solution_ml | MARK | Less extract lowers yield within level range
+transfer_fraction | MARK | Product lost in transfer, no reading sees it
+water_ml | LEAVE | Extra water would add mass, not remove product
+fines_g | LEAVE | Solids only raise the weight
+bath_c | LEAVE | Displays catch large shifts; small ones are harmless
+bath_sensor_off_c | LEAVE | Large error shows in trap; smaller ones should cost little
+bath_level_cm | LEAVE | Mainly changes evaporation rate, not product
+coolant_c | LEAVE | Affects solvent capture, not product yield
+chiller_sensor_off_c | LEAVE | Affects solvent capture, not product yield
+coolant_flow_lpm | LEAVE | Affects condensing only, not product
+rotation_rpm | LEAVE | Display checked; little product effect
+drive_slip | LEAVE | Slower evaporation or visible bumping, little hidden loss
+immersed_fraction | LEAVE | Mainly changes evaporation rate
+joint_leak_mbar_lps | LEAVE | Pressure effects show on the controller or flask
+pressure_mbar | LEAVE | Controller reading covers it
+gauge_off_mbar | LEAVE | Harmful bumping would show in the trap
+pump_lps | LEAVE | Pressure readings would show a shortfall
+bumped_fraction | LEAVE | Trap readings catch any substantial loss
+evap_time_off_min | LEAVE | Leftover solvent is seen or removed later
+solvent_left_ml | LEAVE | Extra solvent is seen or dried off
+vapour_probe_off_c | LEAVE | Only a saved reading; no product effect
+decomposed_fraction | MARK | Product destroyed with no reading to show it
+line_mbar | LEAVE | Poor vacuum shows on Pirani and adds mass
+pirani_gain | LEAVE | Gauge error alone removes no product
+foamed_fraction | MARK | Practice run lost yield with all readings in range
+dry_time_off_min | LEAVE | Long drying was normal; short drying adds mass
+outside_wet_g | LEAVE | Only raises the weight
+flask_over_room_c | LEAVE | Practice at 30 C showed normal result

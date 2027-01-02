@@ -1,0 +1,32 @@
+flask_g | LEAVE | cancels out in the weighing difference
+flask_wet_g | MARK | unseen loss; 0.3 g lowered yield, larger errors possible
+balance_zero_g | LEAVE | check weight and empty-pan reading catch meaningful shifts
+balance_gain | LEAVE | check weight limits error to a negligible amount
+solution_ml | MARK | less extract lowers yield with all readings in range
+transfer_fraction | MARK | transfer losses can pass the by-eye level check
+water_ml | LEAVE | leftover water would not lower yield
+fines_g | LEAVE | tiny, and extra solids only add mass
+bath_c | LEAVE | bath display catches meaningful deviations
+bath_sensor_off_c | LEAVE | high offset shows in readings; hotter bath unlikely to lose much unseen
+bath_level_cm | LEAVE | level check covers it; mainly affects evaporation rate
+coolant_c | LEAVE | display catches it; mainly affects solvent recovery
+chiller_sensor_off_c | LEAVE | affects solvent condensation, not product
+coolant_flow_lpm | LEAVE | affects solvent condensation, not product
+rotation_rpm | LEAVE | rotation display catches it
+drive_slip | LEAVE | poor evaporation or bumping would show, with little product loss
+immersed_fraction | LEAVE | mainly changes evaporation rate, not product mass
+joint_leak_mbar_lps | LEAVE | large leaks show in pressure; no direct product loss
+pressure_mbar | LEAVE | controller readings catch harmful deviations
+gauge_off_mbar | LEAVE | harmful offsets trip trap, vapour probe or receiver readings
+pump_lps | LEAVE | weak pumping shows in pressure or leftover liquid
+bumped_fraction | LEAVE | trap readings catch any substantial loss
+evap_time_off_min | LEAVE | short runs leave visible solvent; long runs lose little
+solvent_left_ml | LEAVE | leftover solvent does not lower yield
+vapour_probe_off_c | LEAVE | only alters a saved reading
+decomposed_fraction | MARK | lowered yield with every reading in range
+line_mbar | LEAVE | poor vacuum shows on Pirani or leaves extra mass
+pirani_gain | LEAVE | only affects the gauge reading, not product
+foamed_fraction | MARK | lost product with every reading in range
+dry_time_off_min | LEAVE | long drying had no effect; short drying adds mass
+outside_wet_g | LEAVE | adds mass, so cannot lower yield
+flask_over_room_c | LEAVE | 40 C excess barely changed the result

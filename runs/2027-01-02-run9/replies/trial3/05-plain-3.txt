@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | incurrent O2 range limits it to about 2%
+o2_sensor_zero | LEAVE | shared offset largely cancels between incurrent and excurrent
+co2_sensor_gain | LEAVE | CO2 error nearly cancels in EE, assuming Haldane correction
+co2_sensor_zero | LEAVE | offset cancels in the CO2 difference
+span_o2_true | LEAVE | resulting gain error held to about 2% by O2 range
+span_co2_true | LEAVE | CO2 scaling has little effect on EE
+flow_true | MARK | can change after the meter check, unseen
+flow_set_off | LEAVE | meter reads the actual flow, assuming software uses it
+flow_meter_gain | MARK | about 10% flow error passes the range
+flow_meter_off | MARK | about 50 ml/min error passes the range
+leak_frac | LEAVE | leak test limits the loss to about 2%
+temp_off | LEAVE | taken as a temperature reading error, not in EE calculation
+chamber_temp_c | MARK | a few degrees passes and changes mouse metabolism
+balance_gain | MARK | large mass error passes, and EE is divided by mass
+balance_zero | MARK | several grams of offset pass, shifting EE per kg
+animal_mass_true | MARK | heavier or lighter mouse shifts per-kg EE within range
+ref_o2_true | LEAVE | actual incurrent value is measured and stored as baseline
+ref_co2_true | LEAVE | measured in baseline, with little effect on EE
+room_co2_contam | LEAVE | captured in baseline, with little effect on EE
+analyzer_drift_o2 | MARK | drift as large as the mouse's O2 signal passes
+analyzer_drift_co2 | LEAVE | CO2 error nearly cancels in EE
+excurrent_mix_frac | MARK | dilution with reference air shrinks the signal, readings look normal
+water_vapor_frac | MARK | O2 dilution passes the range and distorts the O2 difference
+baro_kpa | LEAVE | saved range limits error to about 6%
+logger_gain | MARK | scales the result directly, with no reading to catch it
+logger_baseline_off | MARK | shifts the result directly, with no reading to catch it

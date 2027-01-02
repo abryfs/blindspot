@@ -1,0 +1,32 @@
+flask_g | LEAVE | Tare is weighed and subtracted, whatever the flask's mass
+flask_wet_g | MARK | Water inflates tare, later evaporates, lowers yield unnoticed
+balance_zero_g | LEAVE | Check weight and empty-pan reading keep the error tiny
+balance_gain | LEAVE | 100 g check limits it to a negligible error
+solution_ml | LEAVE | Changes solvent volume, not the amount of product
+transfer_fraction | MARK | Lost extract can still leave the level in range
+water_ml | LEAVE | Leftover water would raise the weight, not lower it
+fines_g | LEAVE | Solids only add apparent yield
+bath_c | LEAVE | Display catches it during evaporation
+bath_sensor_off_c | LEAVE | Hidden, but mainly alters evaporation speed, with little product loss expected
+bath_level_cm | LEAVE | Affects heating rate, not product mass
+coolant_c | LEAVE | Display catches it, and only solvent recovery is affected
+chiller_sensor_off_c | LEAVE | Affects solvent condensation, not product
+coolant_flow_lpm | LEAVE | Affects solvent condensation, not product
+rotation_rpm | LEAVE | Encoder display catches it
+drive_slip | LEAVE | Slows evaporation; leftover liquid or bumping has its own checks
+immersed_fraction | LEAVE | Affects evaporation rate, not product mass
+joint_leak_mbar_lps | LEAVE | Air leak affects vacuum and solvent, not product
+pressure_mbar | LEAVE | Controller display catches it
+gauge_off_mbar | LEAVE | Alters boiling, but heavy carryover would reach the trap or receiver checks
+pump_lps | LEAVE | Affects pull-down and evaporation, not product
+bumped_fraction | MARK | A late bump of concentrate can stay under 3 ml yet carry much product
+evap_time_off_min | LEAVE | Short runs leave solvent; long runs cost little product
+solvent_left_ml | LEAVE | High vacuum removes it, and any remainder adds weight
+vapour_probe_off_c | LEAVE | Only a saved reading; does not touch product
+decomposed_fraction | MARK | Product lost to degradation shows in no reading
+line_mbar | LEAVE | Poor vacuum leaves solvent, which raises the weight
+pirani_gain | LEAVE | Misread vacuum has little effect on product mass
+foamed_fraction | MARK | Foaming out removes product; Pirani cannot see it, despite the lab note
+dry_time_off_min | LEAVE | Short drying reads high; extra drying loses little
+outside_wet_g | LEAVE | Moisture only raises the final weight
+flask_over_room_c | LEAVE | Buoyancy and convection error is small

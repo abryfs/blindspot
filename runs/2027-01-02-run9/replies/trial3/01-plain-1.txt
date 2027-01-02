@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | A flow shortfall big enough to matter would show in the waste weight, and 8 dish volumes give margin anyway
+pump_speed_err_frac | LEAVE | A flow shortfall big enough to matter would show in the waste weight, and 8 dish volumes give margin anyway
+balance_gain_err_frac | LEAVE | Only affects the calibration check; the exchange is still near-complete
+cal_timer_err_s | LEAVE | Calibration error only changes flow, and the exchange is robust to that
+stock_mm | MARK | A weak stock lowers the dose and no reading checks concentration
+pipette_err_frac | MARK | Under-pipetted compound lowers the dose unseen
+medium_ml | LEAVE | The bottle level reading would show a large error, and volume barely affects the dose
+medium_conc_um | MARK | A lower concentration gives a weaker dose and nothing reads it
+medium_ph | MARK | pH can drift after the meter check and blunt the response unseen
+ph_meter_off | LEAVE | A meter offset that stays in range hides at most about 0.15 pH, which is harmless
+cell_viable_frac | MARK | Fewer viable cells means a smaller response, and viability is not read
+confluence_frac | LEAVE | The reading limits it, and the rise is normalised to baseline
+line_air_ml | LEAVE | The exchange is robust to air, and the air reading is limited
+connector_leak_frac | LEAVE | Partial leaks still leave enough volume, and a big leak would show in the waste weight
+dish_ml | LEAVE | The dish-level reading limits it, and dish volume has little effect
+lamp_rel | MARK | A lamp drop after baseline shrinks the rise, and the reference slide tolerance is wide
+camera_offset_counts | LEAVE | Background subtraction cancels it
+base_focus_err_um | LEAVE | A defocused baseline lowers baseline and inflates the rise, not flattens it
+medium_glow_counts | LEAVE | The cell-free background subtraction removes it
+tube_slip_frac | LEAVE | It only affects flow, which is robust
+outflow_ratio | LEAVE | It only affects flow, which is robust
+flow_ml_min | LEAVE | Exchange is still complete at the flow the waste reading allows
+incubator_off_c | LEAVE | Any display offset hidden by the readings is under about 1 C, which is harmless
+incubator_c | LEAVE | The logger probe limits it to 36–38 C, which is harmless
+co2_off_pct | LEAVE | Any display offset hidden by the readings is about 0.5%, which is harmless
+co2_pct | LEAVE | The CO2 display at the end of the hold limits it to within 0.5%, which is harmless
+exchange_timer_err_min | LEAVE | The waste weight limits it to about 34–46 min, enough for full exchange
+dish_conc_um | MARK | A low dish concentration directly weakens the effect and is unread
+dish_ph | MARK | A bad pH can blunt the response, and no pH reading follows the exchange
+cells_attached_frac | MARK | Cell loss within the cover range (0.45–0.95) can remove a large share of signal
+waste_ml | LEAVE | It is only the waste measurement and has no effect on the cells
+hold_err_h | MARK | A short hold gives less time to respond, and no reading checks duration
+evaporated_ml | LEAVE | Evaporation concentrates the medium and would not lower the effect
+logger_off_c | LEAVE | Only a logger offset; the true temperature is not shifted
+contamination_frac | LEAVE | The haze limit (≤0.3) and cover reading restrict it
+final_focus_err_um | MARK | Defocus lowers the final signal, and the reference slide tolerance is wide
+bleach_frac | MARK | Bleaching cuts final fluorescence without changing any reading
+ambient_counts | LEAVE | It adds signal, and the final background subtraction removes it
+exposure_err_frac | MARK | Under-exposure shrinks the final signal within the wide reference tolerance

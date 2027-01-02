@@ -1,0 +1,20 @@
+TRY | flask_wet_g | up | 20
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bumped_fraction | up | 30
+  Set 0.15 too high at its own step: the result was lower than normal, still read as an effect. Out of range: liquid seen in the bump trap, ml read 15, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 15, accepted 0 to 3.
+  Set 0.15 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: liquid seen in the bump trap at the end, ml read 15, accepted 0 to 3.
+TRY | solution_ml | down | 4
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | transfer_fraction | down | 20
+  Set 0.2 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | foamed_fraction | up | 30
+  Set 0.15 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | flask_over_room_c | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dry_time_off_min | up | 100
+  Set 500 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | bath_sensor_off_c | down | 20
+  Set 20 too low at its own step: the result was flat: read as no effect. Out of range: liquid seen in the bump trap, ml read 30.03, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 30.03, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 66.9, accepted 70 to 125.
+TRY | balance_zero_g | down | 5
+  Set 0.005 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.005 too low later, after the readings at its step: the result was about as normal. Every reading was in range.

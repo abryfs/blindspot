@@ -1,0 +1,63 @@
+TRY | flask_wet_g | up | 20
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | flask_wet_g | up | 100
+  Set 0.5 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | balance_zero_g | down | 100
+  Set 0.1 too low at its own step: the result was about as normal. Out of range: balance display with the 100 g check weight, g read 99.9, accepted 99.99 to 100; balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+  Set 0.1 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: balance display with the pan empty, g read -0.1, accepted -0.005 to 0.005.
+TRY | balance_zero_g | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Out of range: balance display with the 100 g check weight, g read 100.1, accepted 99.99 to 100; balance display with the pan empty, g read 0.1, accepted -0.005 to 0.005.
+  Set 0.1 too high later, after the readings at its step: the result was higher than normal. Out of range: balance display with the pan empty, g read 0.1, accepted -0.005 to 0.005.
+TRY | balance_gain | down | 100
+  Set 0.001 too low at its own step: the result was about as normal. Out of range: balance display with the 100 g check weight, g read 99.9, accepted 99.99 to 100.
+TRY | transfer_fraction | down | 20
+  Set 0.2 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | solution_ml | down | 4
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bumped_fraction | up | 20
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Out of range: liquid seen in the bump trap, ml read 10, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 10, accepted 0 to 3.
+  Set 0.1 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: liquid seen in the bump trap at the end, ml read 10, accepted 0 to 3.
+TRY | bumped_fraction | up | 100
+  Set 0.5 too high at its own step: the result was flat: read as no effect. Out of range: liquid seen in the bump trap, ml read 50, accepted 0 to 3; liquid seen in the bump trap at the end, ml read 50, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 47.53, accepted 70 to 125.
+  Set 0.5 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: liquid seen in the bump trap at the end, ml read 50, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 47.53, accepted 70 to 125.
+TRY | decomposed_fraction | up | 40
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | foamed_fraction | up | 40
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | flask_over_room_c | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | outside_wet_g | up | 100
+  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | dry_time_off_min | down | 11
+  Set 55 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | dry_time_off_min | up | 100
+  Set 500 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | line_mbar | up | 100
+  Set 10 too high at its own step: the result was about as normal. Out of range: Pirani gauge on the vacuum line, mbar read 10.33, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 10.33, accepted 0 to 1.
+  Set 10 too high later, after the readings at its step: the result was about as normal. Out of range: Pirani gauge at the end of drying, mbar read 10.33, accepted 0 to 1.
+TRY | pirani_gain | down | 8
+  Set 0.8 too low at its own step: it cannot go that far. Nothing was run.
+TRY | bath_sensor_off_c | up | 30
+  Set 30 too high at its own step: the result was higher than normal. Out of range: vapour temperature probe, C read 22, accepted 25 to 35; solvent in the receiving flask by its graduations, ml read 0, accepted 70 to 125; liquid still seen in the flask, ml read 100.3, accepted 0 to 5; Pirani gauge on the vacuum line, mbar read 1.3, accepted 0 to 1; Pirani gauge at the end of drying, mbar read 1.3, accepted 0 to 1.
+TRY | bath_c | up | 2
+  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 2 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | pressure_mbar | down | 4
+  Set 12 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 12 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | gauge_off_mbar | up | 30
+  Set 90 too high at its own step: the result was lower than normal, still read as an effect. Out of range: liquid seen in the bump trap, ml read 19.64, accepted 0 to 3; vapour temperature probe, C read 13.45, accepted 25 to 35; liquid seen in the bump trap at the end, ml read 19.64, accepted 0 to 3; solvent in the receiving flask by its graduations, ml read 26.59, accepted 70 to 125.
+TRY | joint_leak_mbar_lps | up | 100
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | immersed_fraction | up | 10
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | water_ml | up | 30
+  Set 9 too high at its own step: the result was about as normal. Out of range: liquid still seen in the flask, ml read 7.65, accepted 0 to 5.
+TRY | fines_g | up | 100
+  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | solvent_left_ml | up | 10
+  Set 5 too high at its own step: the result was about as normal. Out of range: liquid still seen in the flask, ml read 6.35, accepted 0 to 5.
+TRY | flask_g | up | 100
+  Set 50 too high at its own step: the result was about as normal. Out of range: balance display, empty flask, g read 160, accepted 100 to 120.

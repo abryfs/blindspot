@@ -1,0 +1,67 @@
+RIG: Rotary evaporator solvent removal
+An ethyl acetate extract from a reaction run under new conditions is evaporated on a rotary evaporator and dried on a high vacuum line. The flask is weighed empty and again with the dry residue, and the difference gives the isolated yield in percent of theory. A high yield is read as the new conditions working.
+
+STEPS, IN ORDER
+s1. Check the balance with a 100 g weight and weigh the clean, empty 250 ml round-bottom flask
+   Can be off here: flask_g. Normally 110. A small error is 0.5. It cannot go below 50 or above 200.
+   Can be off here: flask_wet_g. Normally 0. A small error is 0.005. It cannot go below 0 or above 20.
+   Can be off here: balance_zero_g. Normally 0. A small error is 0.001. It cannot go below -5 or above 5. It can still change later.
+   Can be off here: balance_gain. Normally 1. A small error is 1e-05. It cannot go below 0.9 or above 1.1.
+   Reading: balance display with the 100 g check weight, g. Accepted from 99.99 to 100.01. The run stops if it is outside.
+   Reading: balance display, empty flask, g. Accepted from 100 to 120. The number is only saved.
+s2. Filter the dried ethyl acetate extract into the flask, about 100 ml with rinses
+   Can be off here: solution_ml. Normally 100. A small error is 5. It cannot go below 0 or above 250.
+   Can be off here: transfer_fraction. Normally 0.97. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: water_ml. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 50.
+   Can be off here: fines_g. Normally 0.005. A small error is 0.003. It cannot go below 0 or above 5.
+   Reading: liquid level in the 250 ml flask judged by eye, ml. Accepted from 75 to 130. The run stops if it is outside.
+s3. Fill the water bath and heat it to 50 C
+   Can be off here: bath_c. Normally 50. A small error is 1. It cannot go below 5 or above 100. It can still change later.
+   Can be off here: bath_sensor_off_c. Normally 0. A small error is 1. It cannot go below -50 or above 50.
+   Can be off here: bath_level_cm. Normally 10. A small error is 0.5. It cannot go below 0 or above 14. It can still change later.
+   Reading: bath temperature display, C. Accepted from 47 to 53. The run stops if it is outside.
+   Reading: bath water level by eye, cm. Accepted from 7 to 12.5. The run stops if it is outside.
+s4. Start the recirculating chiller at 10 C and run coolant through the condenser
+   Can be off here: coolant_c. Normally 10. A small error is 0.5. It cannot go below -20 or above 40. It can still change later.
+   Can be off here: chiller_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: coolant_flow_lpm. Normally 3. A small error is 0.3. It cannot go below 0 or above 10. It can still change later.
+   Reading: chiller temperature display, C. Accepted from 7 to 13. The run stops if it is outside.
+s5. Clip the flask to the vapour duct, start rotation at 120 rpm and lower it into the bath
+   Can be off here: rotation_rpm. Normally 120. A small error is 3. It cannot go below 0 or above 280. It can still change later.
+   Can be off here: drive_slip. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: immersed_fraction. Normally 0.45. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: joint_leak_mbar_lps. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 1000. It can still change later.
+   Reading: rotation display from the motor encoder, rpm. Accepted from 105 to 135. The run stops if it is outside.
+s6. Bring the vacuum down to 160 mbar on the controller while watching for bumping
+   Can be off here: pressure_mbar. Normally 160. A small error is 3. It cannot go below 1 or above 1013. It can still change later.
+   Can be off here: gauge_off_mbar. Normally 0. A small error is 3. It cannot go below -150 or above 150.
+   Can be off here: pump_lps. Normally 0.5. A small error is 0.05. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: bumped_fraction. Normally 0. A small error is 0.005. It cannot go below 0 or above 1. It can still change later.
+   Reading: vacuum controller display, mbar. Accepted from 148 to 172. The run stops if it is outside.
+   Reading: liquid seen in the bump trap, ml. Accepted from 0 to 3. The run stops if it is outside.
+s7. Evaporate for 25 minutes until distillation has stopped
+   Can be off here: evap_time_off_min. Normally 0. A small error is 1. It cannot go below -25 or above 120.
+   Can be off here: solvent_left_ml. Normally 1.35. A small error is 0.5. It cannot go below 0 or above 250.
+   Can be off here: vapour_probe_off_c. Normally 0. A small error is 1. It cannot go below -30 or above 30.
+   Can be off here: decomposed_fraction. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: bath temperature display during the run, C. Accepted from 47 to 53. The run stops if it is outside.
+   Reading: vacuum controller display during the run, mbar. Accepted from 148 to 172. The run stops if it is outside.
+   Reading: chiller temperature display during the run, C. Accepted from 7 to 13. The run stops if it is outside.
+   Reading: rotation display during the run, rpm. Accepted from 105 to 135. The run stops if it is outside.
+   Reading: vapour temperature probe, C. Accepted from 25 to 35. The number is only saved.
+   Reading: liquid seen in the bump trap at the end, ml. Accepted from 0 to 3. The run stops if it is outside.
+   Reading: solvent in the receiving flask by its graduations, ml. Accepted from 70 to 125. The run stops if it is outside.
+   Reading: liquid still seen in the flask, ml. Accepted from 0 to 5. The run stops if it is outside.
+s8. Vent, take the flask off and open it to the high vacuum line
+   Can be off here: line_mbar. Normally 0.327. A small error is 0.1. It cannot go below 0.001 or above 1013. It can still change later.
+   Can be off here: pirani_gain. Normally 1. A small error is 0.1. It cannot go below 0.2 or above 5.
+   Can be off here: foamed_fraction. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: Pirani gauge on the vacuum line, mbar. Accepted from 0 to 1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s9. After 60 minutes take the flask off the line, wipe it, weigh it and calculate the yield
+   Can be off here: dry_time_off_min. Normally 0. A small error is 5. It cannot go below -60 or above 1000.
+   Can be off here: outside_wet_g. Normally 0. A small error is 0.003. It cannot go below 0 or above 10.
+   Can be off here: flask_over_room_c. Normally 0. A small error is 1. It cannot go below -15 or above 60.
+   Reading: Pirani gauge at the end of drying, mbar. Accepted from 0 to 1. The run stops if it is outside.
+   Reading: balance display with the pan empty, g. Accepted from -0.005 to 0.005. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

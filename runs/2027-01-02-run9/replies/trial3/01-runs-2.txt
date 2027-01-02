@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | Large flow loss shows in waste weight; small loss still exchanges fully
+pump_speed_err_frac | LEAVE | Same: the 40 ml exchange has a wide margin
+balance_gain_err_frac | LEAVE | Errors passing the balance checks barely affect delivery
+cal_timer_err_s | LEAVE | Calibration check and waste weight bound it
+stock_mm | MARK | Weak stock lowers dose; nothing measures it
+pipette_err_frac | MARK | Underdosing is invisible to all readings
+medium_ml | LEAVE | In-range volumes barely change the dose
+medium_conc_um | MARK | Compound loss has no reading
+medium_ph | MARK | Can drift after the only pH check
+ph_meter_off | LEAVE | Practice error showed on the pH reading
+cell_viable_frac | MARK | Later loss lowered result unseen; larger is worse
+confluence_frac | MARK | Cell loss after baseline can pass the final cover check
+line_air_ml | LEAVE | Little effect on a large exchange
+connector_leak_frac | LEAVE | Large leaks show in waste weight
+dish_ml | LEAVE | Level checks cover harmful changes
+lamp_rel | MARK | Drop after baseline lowered result with readings in range
+camera_offset_counts | LEAVE | Cancels in background subtraction
+base_focus_err_um | LEAVE | Dim baseline would inflate the rise, not flatten it
+medium_glow_counts | LEAVE | Removed by background subtraction
+tube_slip_frac | LEAVE | Large slip shows in waste weight
+outflow_ratio | LEAVE | Harmful imbalance shows in dish level or waste
+flow_ml_min | LEAVE | Large shortfall shows in waste weight
+incubator_off_c | LEAVE | Independent logger catches damaging offsets
+incubator_c | LEAVE | Display and logger show it
+co2_off_pct | MARK | Practice run gave flat result with all readings in range
+co2_pct | LEAVE | CO2 display shows it
+exchange_timer_err_min | LEAVE | Short exchange shows in waste weight
+dish_conc_um | MARK | Compound can be lost in the dish unmeasured
+dish_ph | MARK | No pH reading in the dish
+cells_attached_frac | MARK | 30% loss lowered result with readings in range
+waste_ml | LEAVE | Waste amount itself doesn't change the cells' response
+hold_err_h | MARK | Short hold cuts the rise; duration isn't checked
+evaporated_ml | MARK | No level check after the hold
+logger_off_c | LEAVE | Affects only the logger reading, not the cells
+contamination_frac | MARK | Lowered result while haze stayed in range
+final_focus_err_um | MARK | Defocus dims final image with no focus check
+bleach_frac | MARK | Lowers final signal unseen
+ambient_counts | LEAVE | Additive light cancels in background subtraction
+exposure_err_frac | MARK | 12% low reduced result with readings in range

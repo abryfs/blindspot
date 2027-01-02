@@ -1,0 +1,32 @@
+laser_w | LEAVE | mostly changes brightness, not dF/F; monitor and images catch large errors
+wavelength_nm | LEAVE | mainly dims the image, little effect on dF/F
+spectrometer_off_nm | LEAVE | large offset dims images out of range, result normal
+pulse_fs | LEAVE | only dimmed the image; result stayed normal
+path_transmission | LEAVE | brightness only, and brightness is checked
+pockels_bias | LEAVE | large bias trips brightness readings, result unaffected
+meter_gain | LEAVE | only alters the meter number
+headplate_play_um | LEAVE | large movement shows in jitter, shift or correlation readings
+arousal | MARK | moderate drowsiness can lower response with pupil still in range
+eye_clear | MARK | later clouding lowered result with every reading in range
+immersion_fill | LEAVE | partial loss harmless; large loss should dim images
+objective_tilt_deg | LEAVE | small tilt harmless; large tilt checked at setup
+window_clarity | LEAVE | dims image without reducing result
+gcamp_level | LEAVE | brightness readings catch it, result normal
+pia_zero_off_um | LEAVE | large depth error trips brightness and cell count
+pmt_gain | LEAVE | scales signal and baseline alike
+pmt_offset_counts | MARK | later rise lowered result with all readings in range
+shield_gap | MARK | light leak lowered result silently
+screen_cm | MARK | screen can be moved far away after the ruler check
+screen_angle_off_deg | MARK | gave a flat result with all readings in range
+screen_cd_m2 | LEAVE | large dimming trips photodiode; mild dimming costs little
+screen_contrast | MARK | low contrast lowered result silently
+diode_coupling | LEAVE | affects only the photodiode signal, not the response
+frame_rate_hz | LEAVE | photodiode onsets should keep alignment; large errors trip frame checks
+focus_shift_um | MARK | moderate drift below the correlation limit could lose much signal
+brain_motion_um | LEAVE | moderate motion was harmless; large motion shows in readings
+frames_lost | LEAVE | anything within the frame count limit is negligible
+stim_missing | LEAVE | losses big enough to matter trip the onset count
+bleach_rate | LEAVE | strong bleaching trips the last/first brightness check
+roi_on_cell | MARK | poor outlines lowered result with no reading out
+neuropil_left | MARK | contamination lowered result silently
+align_off_s | MARK | misalignment gave a flat result, all readings in range

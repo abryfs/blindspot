@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | calibration weight and waste weight limit the loss
+pump_speed_err_frac | LEAVE | large errors show in water or waste weight
+balance_gain_err_frac | LEAVE | in-range errors barely change the exchange
+cal_timer_err_s | LEAVE | water and waste weights bound it
+stock_mm | MARK | low stock weakens dose, no reading sees it
+pipette_err_frac | MARK | can leave out compound unseen
+medium_ml | LEAVE | large errors show on level or waste readings
+medium_conc_um | MARK | compound can be lost with no reading
+medium_ph | MARK | can drift after the pH check
+ph_meter_off | LEAVE | changes only the reading, not the medium
+cell_viable_frac | MARK | later loss gave flat result, all in range
+confluence_frac | MARK | later cell loss lowers rise within cover limits
+line_air_ml | LEAVE | at most a small part of exchange volume
+connector_leak_frac | LEAVE | big leaks show in waste or dish level
+dish_ml | MARK | loss after level check could concentrate medium during hold
+lamp_rel | MARK | later dimming within slide limits lowers rise
+camera_offset_counts | LEAVE | removed by background subtraction
+base_focus_err_um | LEAVE | raises rather than hides the result
+medium_glow_counts | LEAVE | removed by background subtraction
+tube_slip_frac | LEAVE | waste weight catches meaningful slip
+outflow_ratio | LEAVE | low ratio shows in dish level
+flow_ml_min | LEAVE | waste weight bounds the shortfall
+incubator_off_c | MARK | one degree passes logger and lowers result
+incubator_c | MARK | shift within logger limits lowers result
+co2_off_pct | MARK | display hides true CO2, result falls
+co2_pct | LEAVE | display checks at both ends hold it close
+exchange_timer_err_min | LEAVE | waste weight catches meaningful timing errors
+dish_conc_um | MARK | compound can be lost in dish unseen
+dish_ph | MARK | no pH reading after exchange
+cells_attached_frac | MARK | detachment lowers rise while cover stays in range
+waste_ml | LEAVE | affects the waste weighing, not the cells
+hold_err_h | MARK | short hold weakens result, duration unread
+evaporated_ml | MARK | gave flat result with all readings in range
+logger_off_c | LEAVE | changes only the logger reading
+contamination_frac | MARK | lowers result below haze limit
+final_focus_err_um | MARK | gave flat result, unseen
+bleach_frac | MARK | lowers final signal, no reading sees it
+ambient_counts | LEAVE | removed by background subtraction
+exposure_err_frac | MARK | short final exposure lowers rise unseen

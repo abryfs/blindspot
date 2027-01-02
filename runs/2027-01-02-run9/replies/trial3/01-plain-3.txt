@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | actual flow is limited by the waste and level readings
+pump_speed_err_frac | LEAVE | waste weight and dish level bound any flow error
+balance_gain_err_frac | LEAVE | only affects the calibration reading, not delivery
+cal_timer_err_s | LEAVE | waste weight catches any real flow error
+stock_mm | MARK | low stock lowers dose and no reading checks concentration
+pipette_err_frac | MARK | can cut or remove compound with all readings in range
+medium_ml | LEAVE | volume is not critical and the level is checked
+medium_conc_um | MARK | can drift later and is unchecked
+medium_ph | MARK | can shift after the pH check and harm the response
+ph_meter_off | LEAVE | meter offset alone leaves true pH normal
+cell_viable_frac | MARK | fewer viable cells can shrink the response unseen
+confluence_frac | LEAVE | confluence is checked and the rise is normalised to baseline
+line_air_ml | LEAVE | small and checked
+connector_leak_frac | LEAVE | dish level and waste readings bound it
+dish_ml | LEAVE | level is checked
+lamp_rel | LEAVE | drift that stays in range is too small to matter
+camera_offset_counts | LEAVE | cancels in background subtraction
+base_focus_err_um | LEAVE | baseline defocus would inflate the rise, not shrink it
+medium_glow_counts | LEAVE | removed by background subtraction
+tube_slip_frac | LEAVE | waste weight catches it
+outflow_ratio | LEAVE | level and waste readings bound it
+flow_ml_min | LEAVE | waste and level readings bound it
+incubator_off_c | LEAVE | independent logger catches large errors
+incubator_c | LEAVE | display and logger catch it
+co2_off_pct | MARK | display offset can hide a large true CO2 error
+co2_pct | LEAVE | display reading catches it
+exchange_timer_err_min | LEAVE | waste weight catches it
+dish_conc_um | MARK | can change after exchange and no reading checks it
+dish_ph | MARK | can shift after exchange and is unchecked
+cells_attached_frac | MARK | detachment within the cover range can cut final signal a lot
+waste_ml | LEAVE | it is only the waste amount
+hold_err_h | MARK | a short hold gives less rise and no reading checks hold time
+evaporated_ml | LEAVE | it concentrates the compound rather than diluting it
+logger_off_c | LEAVE | probe offset does not change the true conditions
+contamination_frac | LEAVE | haze is checked
+final_focus_err_um | MARK | defocus lowers the final signal and is not checked
+bleach_frac | MARK | bleaching lowers the final signal and the slide does not show it
+ambient_counts | LEAVE | background reading bounds it
+exposure_err_frac | LEAVE | the reference slide would show it

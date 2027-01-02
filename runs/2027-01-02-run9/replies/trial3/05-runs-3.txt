@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | 30-step run normal; calibration appears to absorb it
+o2_sensor_zero | LEAVE | calibration and baseline subtraction should cancel an offset
+co2_sensor_gain | LEAVE | calibration should absorb it; CO2 weighs little
+co2_sensor_zero | LEAVE | offset cancels against the incurrent baseline
+span_o2_true | LEAVE | incurrent O2 range limits the scaling to a few percent
+span_co2_true | LEAVE | scales only CO2, a minor part of energy expenditure
+flow_true | LEAVE | both practice runs normal; measured flow appears to follow it
+flow_set_off | LEAVE | run normal, and a large error trips the flow meter
+flow_meter_gain | LEAVE | flow range limits the error to about 10%
+flow_meter_off | LEAVE | flow range limits the error to about 10%
+leak_frac | LEAVE | leaks big enough to matter fail the leak test
+temp_off | LEAVE | shifts the temperature reading, with little expected effect on the result
+chamber_temp_c | MARK | a change after the last temperature log is unseen and could mask the effect
+balance_gain | MARK | mass range allows a large error in per-kg values
+balance_zero | MARK | offset of many grams stays in range and dilutes per-kg values
+animal_mass_true | LEAVE | real mass is weighed and used in the calculation
+ref_o2_true | LEAVE | baseline is measured, so a real change cancels
+ref_co2_true | LEAVE | baseline is measured, so a real change cancels
+room_co2_contam | LEAVE | incurrent CO2 range keeps the effect small
+analyzer_drift_o2 | MARK | drift just under the re-read limit can erase much of the signal
+analyzer_drift_co2 | MARK | no CO2 re-read, so large drift goes unseen
+excurrent_mix_frac | MARK | diluted cage air shrinks the signal with no reading to catch it
+water_vapor_frac | LEAVE | sizeable error left the result normal, both early and late
+baro_kpa | LEAVE | plausible in-range errors scale the result only a few percent
+logger_gain | MARK | practice run went flat with every reading in range
+logger_baseline_off | MARK | large negative offset can pull the result down unseen

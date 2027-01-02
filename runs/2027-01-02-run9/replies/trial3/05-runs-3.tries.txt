@@ -1,0 +1,17 @@
+TRY | o2_sensor_gain | down | 30
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | flow_true | down | 40
+  Set 200 too low at its own step: the result was about as normal. Out of range: mass flow meter, ml/min read 300, accepted 450 to 550.
+  Set 200 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | flow_set_off | up | 40
+  Set 200 too high at its own step: the result was about as normal. Out of range: mass flow meter, ml/min read 700, accepted 450 to 550.
+TRY | leak_frac | up | 40
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Out of range: pressure-decay leak rate, percent per test read 20, accepted 0 to 2.
+TRY | analyzer_drift_o2 | up | 6
+  Set 0.003 too high at its own step: the result was flat: read as no effect. Out of range: excurrent baseline O2 re-read, fraction read 0.2125, accepted 0.205 to 0.212.
+  Set 0.003 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | water_vapor_frac | up | 8
+  Set 0.04 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.04 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | logger_gain | down | 60
+  Set 0.3 too low at its own step: the result was flat: read as no effect. Every reading was in range.

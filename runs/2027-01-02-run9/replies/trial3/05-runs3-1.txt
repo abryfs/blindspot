@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | Large error passed as normal; calibration appears to absorb it
+o2_sensor_zero | LEAVE | Small run normal; large errors should trip the zero-gas check
+co2_sensor_gain | LEAVE | Half gain still gave a normal result
+co2_sensor_zero | LEAVE | Calibrated out, or caught by the zero-gas check
+span_o2_true | LEAVE | Incurrent O2 range confines it to a small effect
+span_co2_true | MARK | Lowered result with all readings in range; larger errors lower it further
+flow_true | MARK | A large rise after the meter check would go unseen and dilute the signal
+flow_set_off | LEAVE | Actual flow is metered, and big offsets stop the run
+flow_meter_gain | LEAVE | Flow range limits the loss to about 10%
+flow_meter_off | LEAVE | Flow range limits the loss to about 10%
+leak_frac | LEAVE | Leak test catches anything beyond a very small leak
+temp_off | LEAVE | Temperature range keeps the error to a few degrees
+chamber_temp_c | LEAVE | Small shifts were harmless; the cage logger should catch large ones during recording
+balance_gain | MARK | Can inflate mass to the 45 g limit, cutting the result by about a third
+balance_zero | MARK | A 10 g offset lowered the result while staying in range
+animal_mass_true | MARK | A 12 g error read flat with all readings in range
+ref_o2_true | LEAVE | Reference is measured and stored, and the run was normal
+ref_co2_true | LEAVE | Reference is measured and stored, and the run was normal
+room_co2_contam | LEAVE | Small effect, and the incurrent CO2 check catches it
+analyzer_drift_o2 | MARK | Small drift read flat with all readings in range
+analyzer_drift_co2 | MARK | No CO2 re-read, so a large downward drift could hide much of the CO2 signal
+excurrent_mix_frac | MARK | Read flat with all readings in range
+water_vapor_frac | LEAVE | Small runs were normal; large amounts should not flatten the result
+baro_kpa | LEAVE | Small effect within the plausible barometer range
+logger_gain | MARK | Read flat with all readings in range
+logger_baseline_off | MARK | Lowered result unseen; a larger offset could erase the effect

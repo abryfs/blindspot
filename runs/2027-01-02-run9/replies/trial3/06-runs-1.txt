@@ -1,0 +1,41 @@
+air_c | LEAVE | display, chart and logger catch meaningful shifts
+chamber_probe_err_c | LEAVE | canopy logger limits the hidden temperature error
+rh_pct | LEAVE | large changes show on display or saved chart
+rh_probe_err_pct | MARK | hides true humidity; very dry air cuts the effect
+par_treated_umol | MARK | lamp can drift after the meter reading, unseen
+par_control_umol | MARK | later drift unseen; can shift control greenness
+light_meter_gain | MARK | small errors harmless, but large ones mis-set both lamps unseen
+stock_mM | LEAVE | treated feed conductivity catches it
+stock_pipette_err_ml | LEAVE | treated feed conductivity catches it
+feed_mM | LEAVE | conductivity limits the error
+control_nitrate_mM | MARK | control feed is never checked; nitrate there erases the contrast
+feed_ph | MARK | practice run: later drop gave flat result, all readings in range
+ph_meter_err | MARK | feed adjusted to a wrong pH while meter reads normal
+ec_meter_gain | LEAVE | affects only the check, not the feed
+treated_feed_ml | LEAVE | pot weighing limits it to a modest error
+control_feed_ml | LEAVE | pot weighing limits it to a modest error
+mislabelled_frac | MARK | swapped pots dilute the difference, unseen
+pot_balance_err_g | LEAVE | affects only the weighing check
+logger_err_c | LEAVE | affects only the logger reading
+day_h | LEAVE | logger hours catch meaningful errors
+days_fed | MARK | short feeding leaves little difference, and nothing reads it
+area_treated_cm2 | MARK | undersized discs within the weight range lower treated value
+area_control_cm2 | MARK | oversized discs within the weight range raise control value
+freeze_delay_min | LEAVE | little chlorophyll loss over plausible delays
+leaf_rank_gap | MARK | practice run: result lower with all readings in range
+freezer_c | LEAVE | freezer chart catches warming during storage
+freezer_probe_err_c | LEAVE | practice run: result normal; affects the chart reading
+days_stored | LEAVE | storage length matters little at -80
+bench_thaw_min | MARK | long thaw degrades pigment with no reading
+extract_treated_ml | MARK | can be diluted after the volume check
+extract_control_ml | MARK | can evaporate after the volume check, raising control
+acetone_pct | LEAVE | large errors show in pellet and absorbance readings
+extracted_frac | LEAVE | saved pellet check limits the hidden loss
+rotor_g | LEAVE | tachometer display catches meaningful errors
+turbidity_au | LEAVE | 750 nm reading and correction cover it
+light_exposure_min | MARK | photobleaching can remove much pigment while staying in range
+wavelength_err_nm | LEAVE | lamp line test catches it
+path_cm | MARK | shorter path shrinks the difference while control stays in range
+stray_light_frac | MARK | practice run: result lower with all readings in range
+blank_au | LEAVE | offset cancels in the difference
+carryover_frac | MARK | control left in cuvette pulls treated reading toward control

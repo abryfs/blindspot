@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | O2 range checks limit it to a few percent
+o2_sensor_zero | LEAVE | Zero check bounds it; offset cancels against reference
+co2_sensor_gain | LEAVE | Can go unseen, but CO2 has little leverage on energy expenditure
+co2_sensor_zero | LEAVE | Bounded by zero check; cancels against reference
+span_o2_true | LEAVE | Resulting gain error is held small by O2 range checks
+span_co2_true | LEAVE | Only rescales CO2, which has little leverage
+flow_true | MARK | Can rise after the meter check, shrinking computed gas exchange
+flow_set_off | LEAVE | Flow meter window limits it to about 10%
+flow_meter_gain | LEAVE | Flow window limits error to about 10%
+flow_meter_off | LEAVE | Flow window limits error to about 10%
+leak_frac | LEAVE | Passing leak test allows only slight loss
+temp_off | LEAVE | Temperature correction changes the result only modestly
+chamber_temp_c | LEAVE | Temperature readings hold it near normal during recording
+balance_gain | MARK | Passing mass can be 50% high, cutting per-kg effect by a third
+balance_zero | MARK | Up to +15 g passes, cutting per-kg effect by a third
+animal_mass_true | LEAVE | A real mass difference is correctly weighed and divided out
+ref_o2_true | LEAVE | Stored as measured baseline, and range-limited
+ref_co2_true | LEAVE | Measured and subtracted as baseline
+room_co2_contam | LEAVE | Captured in the incurrent baseline
+analyzer_drift_o2 | MARK | Drift within range or arising later can offset most of the O2 drawdown
+analyzer_drift_co2 | LEAVE | CO2 shift has little leverage on energy expenditure
+excurrent_mix_frac | MARK | Bypass air dilutes the signal while O2 still reads in range
+water_vapor_frac | LEAVE | Mainly inflates apparent O2 uptake; little loss of effect within checks
+baro_kpa | LEAVE | Saved barometer range limits error to about 6%
+logger_gain | MARK | Directly scales the result, and no reading checks it
+logger_baseline_off | LEAVE | Constant shift does not remove a treatment difference

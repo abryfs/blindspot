@@ -1,0 +1,32 @@
+laser_w | LEAVE | dF/F largely survives power changes; big ones show in brightness or logs
+wavelength_nm | MARK | retuning after the spectrometer check could lose calcium sensitivity unseen
+spectrometer_off_nm | MARK | laser tuned to wrong wavelength while spectrometer reads 920
+pulse_fs | LEAVE | mainly dims the image; dF/F ratio holds, large losses show
+path_transmission | LEAVE | acts like a power change; dF/F holds, large losses show
+pockels_bias | LEAVE | shifts delivered power, not the fractional response
+meter_gain | LEAVE | only misreads power; dF/F barely affected
+headplate_play_um | LEAVE | large looseness shows as jitter or image shift
+arousal | MARK | wide pupil range could pass a drowsy, weakly responding mouse
+eye_clear | LEAVE | affects only eye tracking, not the response
+immersion_fill | LEAVE | serious water loss shows as dimming or lost cells
+objective_tilt_deg | LEAVE | modest tilt costs little; large tilt shows at the check or in images
+window_clarity | LEAVE | mostly dims; serious clouding shows in brightness or cell count
+gcamp_level | MARK | overexpression can blunt responses while gain or power keeps brightness normal
+pia_zero_off_um | LEAVE | nearby layers still respond; extreme depths lose cells or brightness
+pmt_gain | LEAVE | scales signal and baseline alike
+pmt_offset_counts | MARK | later offset rise inflates baseline and shrinks dF/F within brightness limits
+shield_gap | MARK | leaked light adds background; shuttered dark reading cannot see it
+screen_cm | MARK | screen moved after ruler check shrinks stimulus, with no later check
+screen_angle_off_deg | MARK | gratings can miss receptive fields; angle is never read
+screen_cd_m2 | LEAVE | responses tolerate dimming; near-dark would lose onset pulses
+screen_contrast | MARK | weak gratings can still give normal corner photodiode pulses
+diode_coupling | LEAVE | affects only the sync signal; lost pulses fail the onset count
+frame_rate_hz | LEAVE | frame clock and frame count limit the timing error
+focus_shift_um | MARK | cells drift out of plane while brightness and correlation still pass
+brain_motion_um | LEAVE | in-range motion is corrected; large motion shows
+frames_lost | LEAVE | frame count limits loss to very few
+stim_missing | LEAVE | onset count catches any substantial loss
+bleach_rate | LEAVE | heavy bleaching fails the last-to-first brightness check
+roi_on_cell | MARK | off-cell outlines dilute response while cell count passes
+neuropil_left | MARK | unsubtracted surround dilutes cell responses; nothing checks it
+align_off_s | MARK | wrong time windows flatten response; nothing checks alignment

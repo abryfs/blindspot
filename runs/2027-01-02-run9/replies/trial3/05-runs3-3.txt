@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | Small errors harmless; larger ones should trip incurrent O2
+o2_sensor_zero | LEAVE | Cancels against baseline; large offsets fail zero check
+co2_sensor_gain | MARK | Large upward error stays in range and may lower result, inferred from span run
+co2_sensor_zero | LEAVE | Cancels against baseline; zero check limits it
+span_o2_true | LEAVE | Small error harmless; larger ones should trip O2 range
+span_co2_true | MARK | Lowered result unseen at 30x; larger errors could cost more
+flow_true | MARK | A large rise after the meter check would go unseen and dilute the signal
+flow_set_off | LEAVE | Flow meter range limits it to about 10%, and it was harmless in the run
+flow_meter_gain | MARK | Reading low within range could understate result by up to 10%
+flow_meter_off | MARK | A negative offset within range could understate result by about 10%
+leak_frac | LEAVE | Leak test stops the run long before much signal is lost
+temp_off | LEAVE | Temperature ranges limit it to a few degrees
+chamber_temp_c | LEAVE | In-range shifts were harmless; a large change after logging is unlikely to matter
+balance_gain | MARK | Can inflate mass within range and lower per-kg result by about a third
+balance_zero | MARK | Positive offset within range lowers result substantially
+animal_mass_true | MARK | Run went flat with every reading in range
+ref_o2_true | LEAVE | Baseline is measured, so the shift cancels
+ref_co2_true | LEAVE | Baseline is measured, and CO2 range limits it
+room_co2_contam | LEAVE | Harmless in run; CO2 range limits larger values
+analyzer_drift_o2 | MARK | Upward drift just under the re-read limit could remove much of the signal
+analyzer_drift_co2 | MARK | No drift check on CO2; larger downward drift could lower result much more
+excurrent_mix_frac | MARK | Run went flat with every reading in range
+water_vapor_frac | LEAVE | Small effect in run; larger values should trip O2 re-read or raise result
+baro_kpa | LEAVE | Accepted range allows only a few percent
+logger_gain | MARK | Run went flat with every reading in range
+logger_baseline_off | MARK | Lowered result at 40x; larger offsets could flatten it

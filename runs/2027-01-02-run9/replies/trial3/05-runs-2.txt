@@ -1,0 +1,26 @@
+o2_sensor_gain | LEAVE | 30% error had no effect; calibration appears to absorb it
+o2_sensor_zero | LEAVE | removed by zero calibration
+co2_sensor_gain | LEAVE | calibrated out, and CO2 carries little weight
+co2_sensor_zero | LEAVE | removed by zero calibration
+span_o2_true | LEAVE | incurrent O2 range limits the error to a small scale change
+span_co2_true | LEAVE | mainly scales CO2, a minor term
+flow_true | MARK | a large rise after the meter check would lower computed EE unseen
+flow_set_off | LEAVE | the meter sees the actual flow
+flow_meter_gain | LEAVE | flow range caps the error near 10%
+flow_meter_off | LEAVE | flow range caps the error near 10%
+leak_frac | LEAVE | passing the leak test limits loss to about 2%
+temp_off | LEAVE | temperature effect appears small within accepted readings
+chamber_temp_c | LEAVE | a 3 C shift changed nothing; recording temperature is logged
+balance_gain | MARK | can inflate mass by up to half in range, lowering EE per kg
+balance_zero | MARK | several extra grams stay in range and dilute EE per kg
+animal_mass_true | MARK | a much heavier mouse passes and may lower EE per kg
+ref_o2_true | LEAVE | stored baseline measures the actual incurrent air
+ref_co2_true | LEAVE | captured in the baseline
+room_co2_contam | LEAVE | captured in the baseline, minor term
+analyzer_drift_o2 | MARK | drift within the re-read range can cancel much of the O2 drawdown
+analyzer_drift_co2 | MARK | no CO2 re-read, so large negative drift goes unseen
+excurrent_mix_frac | MARK | practice run went flat with every reading in range
+water_vapor_frac | LEAVE | 4% had no effect, and it tends not to hide consumption
+baro_kpa | LEAVE | within the accepted range the correction shifts only a few percent
+logger_gain | MARK | low gain scales down the result with no check
+logger_baseline_off | MARK | upward run raised the result unseen, so a negative offset can erase the effect

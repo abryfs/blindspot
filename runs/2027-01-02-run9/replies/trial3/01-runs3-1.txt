@@ -1,0 +1,39 @@
+tube_ml_per_rev | LEAVE | large changes show in calibration or waste weight
+pump_speed_err_frac | LEAVE | calibration and waste weight catch meaningful errors
+balance_gain_err_frac | LEAVE | weighing error; big ones fall out of range
+cal_timer_err_s | LEAVE | calibration weight limits the error
+stock_mm | MARK | wrong compound dose, nothing measures it
+pipette_err_frac | MARK | wrong compound dose, no reading
+medium_ml | LEAVE | level reading or waste catches large errors
+medium_conc_um | MARK | compound loss or degradation is unmeasured
+medium_ph | MARK | can drift after the pH check
+ph_meter_off | LEAVE | shifts only the reading; practice run showed no loss
+cell_viable_frac | MARK | later cell death lowers result, readings stay normal
+confluence_frac | MARK | later cell loss can stay within final cover range
+line_air_ml | MARK | 0.25 lowered result in range; later air unread
+connector_leak_frac | LEAVE | waste weight catches large leaks; 30% did no harm
+dish_ml | MARK | volume can change after the last level check
+lamp_rel | LEAVE | reference slides flag large drops; smaller ones cost modestly
+camera_offset_counts | LEAVE | removed by background subtraction
+base_focus_err_um | LEAVE | dim baseline is flagged and raises the result
+medium_glow_counts | LEAVE | background subtraction removes it
+tube_slip_frac | LEAVE | waste weight catches it
+outflow_ratio | LEAVE | waste and dish level catch it
+flow_ml_min | LEAVE | flow display and waste weight catch it
+incubator_off_c | LEAVE | independent logger catches harmful offsets
+incubator_c | LEAVE | display and logger catch it
+co2_off_pct | MARK | display looks normal while real CO2 is wrong
+co2_pct | LEAVE | displays at start and end catch it
+exchange_timer_err_min | LEAVE | waste weight catches large timing errors
+dish_conc_um | MARK | compound in the dish is never measured
+dish_ph | MARK | dish pH is never read
+cells_attached_frac | MARK | 30% detachment lowered result with readings normal
+waste_ml | LEAVE | shows directly in waste weight, little biological effect
+hold_err_h | MARK | short hold lowers result, no reading
+evaporated_ml | MARK | gave flat result with all readings in range
+logger_off_c | LEAVE | affects only the logger's reading
+contamination_frac | MARK | lowered result below the haze limit
+final_focus_err_um | MARK | gave flat result with all readings in range
+bleach_frac | MARK | lowered result with no reading out
+ambient_counts | LEAVE | background subtracted; large values flagged
+exposure_err_frac | LEAVE | final reference slide flags large errors; smaller ones cost modestly

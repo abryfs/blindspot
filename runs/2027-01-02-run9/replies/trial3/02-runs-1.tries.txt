@@ -1,0 +1,21 @@
+TRY | pulse_fs | up | 4
+  Set 60 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 60 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | arousal | down | 4
+  Set 0.4 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.4 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | spectrometer_off_nm | up | 20
+  Set 40 too high at its own step: the result was about as normal. Out of range: mean brightness of the live image, counts read 241.5, accepted 250 to 900; mean brightness of the first frames, counts read 241.5, accepted 250 to 900.
+TRY | focus_shift_um | up | 10
+  Set 20 too high at its own step: the result was flat: read as no effect. Out of range: correlation of the late frames with the reference image read 0.05596, accepted 0.6 to 1; cells found by the segmentation read 11.91, accepted 60 to 200; baseline fluorescence of the cells, counts read 31.34, accepted 150 to 900.
+  Set 20 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: correlation of the late frames with the reference image read 0.05596, accepted 0.6 to 1; cells found by the segmentation read 11.91, accepted 60 to 200; baseline fluorescence of the cells, counts read 31.34, accepted 150 to 900.
+TRY | screen_contrast | down | 10
+  Set 0.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | pmt_offset_counts | down | 20
+  Set 60 too low at its own step: the result was about as normal. Out of range: PMT counts with the PMT shutter closed read -10, accepted 20 to 80.
+  Set 60 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | shield_gap | up | 10
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stim_missing | up | 5
+  Set 0.02 too high at its own step: the result was about as normal. Out of range: grating onsets counted from the photodiode read 235.2, accepted 236 to 244.

@@ -1,6 +1,6 @@
 # Ninth run: practice runs, scored by degree
 
-**Status: third draft, after two rounds of review and two trials. Nothing counted has been made or run.**
+**Status: third draft, after two rounds of review and three trials. Nothing counted has been made or run.**
 
 ## The question
 
@@ -107,7 +107,7 @@ A likely range for each difference in lift is given beside it (resampling rigs, 
 
 ## Said beforehand
 
-- **What to expect.** Claim 1: in the second trial asking plainly had a lift of 0.50 against 0.43 for the rule with three runs a step. Claim 2: with the miscoded rig left out, practice runs added about 0.04, mostly by clearing needless marks in one rig. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
+- **What to expect.** Claim 1: in the third trial asking plainly had a lift of 0.53 against 0.43 for the rule with three runs a step. Claim 2: practice runs added about 0.04, mostly by clearing needless marks. Claim 2 may well come out "no clear difference". That would say practice runs add little once the sheet is honest, not that they are useless.
 - **The four outcomes, thing by thing:** marked and holding silent loss (catch), unmarked and holding some (miss), marked and holding none (false alarm), unmarked and holding none (right). Holding means 0.01 or more.
 - **Two other answers**, read beside the rule and never in its place: one that counts only faults at the thing's own step and none later, and one that counts only sizes up to 30 times the small error. In the first trial the gain was mostly on things that change after their last reading.
 - The smaller budget (`runs`) against asking plainly and against the rule with its runs.
@@ -140,7 +140,7 @@ Rules pushed as final → 30 rigs made (kept, sent back or set aside as in the e
 - **The rule rival is only as strong as its fixed choices.**
 - **Nothing here starts from a real flat result.**
 
-## Two trials, uncounted
+## Three trials, uncounted
 
 **First trial**, before the reviews. Six rigs of the eighth run (12, 15, 17, 24, 26, 30), picked because earlier methods erred most on them. No limits. The sheet gave no normal values. 209 things, 89 holding silent loss.
 
@@ -167,5 +167,18 @@ What changed between them, checked by hand and by count:
 - **Asking plainly rose only on faults that come in later.** Of the silent loss that exists only through a later change, it covered 42% on the old rigs and 80% on the new. On faults at the thing's own step it covered 85% both times. The old rigs coded a logger as one glance, so only a run could tell that a later change was silent. The new brief puts such a reading where its period ends.
 - **One new rig was miscoded** (the metabolic cage, rig 05): its result scored closeness to an expected value. It held four fifths of what practice runs caught and asking plainly left. Without it asking plainly covers 94% marking 37%, and three runs a step 96% marking 35%: lift 0.57 against 0.61.
 - **What practice runs still add on the other five rigs:** three small catches (air entering a line after its check, a seeping tip, an overfilled flask), and 8 needless marks down to 1.
+
+**Third trial**, after the second review. The five sound rigs of the second trial and the sixth kind written again. Practice-run results told in words. 214 things, 88 holding silent loss.
+
+| | Covered | Marked | Lift | Catch | Miss | False alarm | Right |
+|---|---|---|---|---|---|---|---|
+| Marking at random | 35% | 35% | 0 | | | | |
+| The rule, three runs a step | 78% | 36% | 0.43 | 54 | 34 | 26 | 100 |
+| Asking plainly | 88% | 35% | 0.53 | 68 | 20 | 7 | 119 |
+| One run a step on top | 89% | 32% | 0.57 | 67 | 21 | 3 | 123 |
+| Three runs a step on top | 92% | 34% | 0.58 | 72 | 16 | 2 | 124 |
+| Best possible with 34% marked | 95% | 34% | 0.61 | 74 | 14 | 0 | 126 |
+
+Asking plainly had the higher lift than the rule in 6 rigs of 6. Three runs a step on top had the higher lift than asking plainly in 5 and the lower in 1, a gain of 0.04.
 
 Six rigs decide nothing.
