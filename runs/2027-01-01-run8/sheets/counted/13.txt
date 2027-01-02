@@ -1,0 +1,89 @@
+RIG: Heat-sealed 96-well PCR with dye readout
+Genomic DNA from treated cells is amplified by end-point PCR in a heat-sealed 96-well plate on a thermal cycler, using primers that only give product if the treatment made its intended edit. The product is measured with a double-stranded DNA dye in a fluorescence plate reader against a DNA standard. The result is the product concentration in the PCR well, in ng/ul.
+
+STEPS, IN ORDER
+s1. Measure the DNA stock on the microvolume spectrophotometer, dilute it to the working concentration, and pipette master mix and template into the plate
+   Can be off here: dna_ng_ul. A small error is 2.
+   Can be off here: rna_ng_ul. A small error is 1.
+   Can be off here: salt_mm. A small error is 1.
+   Can be off here: nano_zero_ng_ul. A small error is 1.
+   Can be off here: mix_pipette_err. A small error is 0.02.
+   Can be off here: template_pipette_err. A small error is 0.03.
+   Can be off here: mix_ul. A small error is 0.4.
+   Can be off here: template_ul. A small error is 0.15.
+   Can be off here: air_bubble_ul. A small error is 1.
+   Can be off here: polymerase_activity. A small error is 0.05. It can still change later.
+   Can be off here: contam_copies. A small error is 3.
+   Reading: spectrophotometer DNA stock from A260, ng/ul. Accepted from 10 to 200. The run stops if it is outside.
+   Reading: spectrophotometer A260/A280. Accepted from 1.7 to 2.05. The run stops if it is outside.
+   Reading: spectrophotometer A260/A230. Accepted from 1.5 to 2.5. The number is only saved.
+   Reading: liquid level in the wells by eye, ul. Accepted from 18 to 32. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Lay film on the plate and heat-seal it in the plate sealer
+   Can be off here: platen_c. A small error is 2. It can still change later.
+   Can be off here: platen_sensor_off_c. A small error is 2. It can still change later.
+   Can be off here: dwell_s. A small error is 0.1.
+   Can be off here: air_bar. A small error is 0.2. It can still change later.
+   Can be off here: gauge_off_bar. A small error is 0.1. It can still change later.
+   Can be off here: film_offset_mm. A small error is 0.5.
+   Can be off here: seal_leak. A small error is 0.01. It can still change later.
+   Can be off here: plate_warp_mm. A small error is 0.05.
+   Reading: sealer platen temperature display, C. Accepted from 165 to 175. The run stops if it is outside.
+   Reading: sealer air pressure gauge, bar. Accepted from 3.5 to 4.5. The run stops if it is outside.
+   Reading: well rims showing a seal ring by eye, percent. Accepted from 90 to 100. The run stops if it is outside.
+s3. Spin the sealed plate to bring liquid down and clear bubbles
+   Can be off here: spin_rpm. A small error is 20.
+   Can be off here: spin_s. A small error is 5.
+   Can be off here: bubble_ul. A small error is 0.2.
+   Can be off here: wall_ul. A small error is 0.2.
+   Reading: centrifuge speed display, rpm. Accepted from 1400 to 1600. The run stops if it is outside.
+   Reading: bubbles seen from under the plate, ul. Accepted from -0.5 to 1.5. The run stops if it is outside.
+s4. Seat the plate in the cycler, close the heated lid and run the hot-start hold at 95 C
+   Can be off here: block_c. A small error is 0.3. It can still change later.
+   Can be off here: block_sensor_off_c. A small error is 0.3. It can still change later.
+   Can be off here: lid_c. A small error is 1. It can still change later.
+   Can be off here: lid_sensor_off_c. A small error is 1. It can still change later.
+   Can be off here: seat_gap_mm. A small error is 0.05.
+   Can be off here: hot_start_s. A small error is 2.
+   Reading: cycler lid temperature display, C. Accepted from 102 to 108. The run stops if it is outside.
+   Reading: cycler block temperature display, C. Accepted from 94 to 96. The run stops if it is outside.
+   Reading: hot-start hold time in the run log, s. Accepted from 170 to 190. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Run 32 cycles of denaturation, annealing and extension
+   Can be off here: denature_c. A small error is 0.3.
+   Can be off here: anneal_c. A small error is 0.3.
+   Can be off here: extend_s. A small error is 0.5.
+   Can be off here: cycles_done. A small error is 1.
+   Can be off here: water_lost_ul. A small error is 0.5.
+   Can be off here: condensate_ul. A small error is 0.3.
+   Reading: cycler display at denaturation, C. Accepted from 94 to 96. The run stops if it is outside.
+   Reading: cycler display at annealing, C. Accepted from 59 to 61. The run stops if it is outside.
+   Reading: cycles completed in the run log. Accepted from 31.5 to 32.5. The run stops if it is outside.
+   Reading: extension time in the run log, s. Accepted from 28 to 32. The number is only saved.
+s6. Hold the plate cold in the cycler, then spin it again and peel the film
+   Can be off here: hold_c. A small error is 0.5. It can still change later.
+   Can be off here: hold_h. A small error is 1.
+   Can be off here: respin_rpm. A small error is 20.
+   Can be off here: peel_loss_ul. A small error is 0.2.
+   Can be off here: splash_in_ul. A small error is 0.05.
+   Reading: cycler display during the cold hold, C. Accepted from 8 to 12. The number is only saved.
+   Reading: centrifuge speed display at the second spin, rpm. Accepted from 1400 to 1600. The run stops if it is outside.
+   Reading: liquid level left in the wells by eye, ul. Accepted from 17 to 32. The run stops if it is outside.
+s7. Transfer 2 ul of each reaction and of the DNA standard into dye solution and incubate in the dark
+   Can be off here: aliquot_pipette_err. A small error is 0.04.
+   Can be off here: aliquot_ul. A small error is 0.08.
+   Can be off here: dye_ul. A small error is 3.
+   Can be off here: dye_strength. A small error is 0.05. It can still change later.
+   Can be off here: dark_min. A small error is 0.5.
+   Can be off here: std_true_ng_ul. A small error is 1.5.
+   Reading: liquid in the tip by eye, ul. Accepted from 1.3 to 2.7. The run stops if it is outside.
+   Reading: level in the dye plate by eye, ul. Accepted from 160 to 240. The run stops if it is outside.
+   Reading: bench timer for the dark incubation, min. Accepted from 4 to 15. The number is only saved.
+s8. Read fluorescence in the plate reader and convert it to ng/ul with the standard
+   Can be off here: lamp_gain. A small error is 0.03.
+   Can be off here: reader_background. A small error is 30.
+   Can be off here: well_block_frac. A small error is 0.02.
+   Reading: blank well fluorescence, counts. Accepted from 50 to 1500. The run stops if it is outside.
+   Reading: DNA standard fluorescence, counts. Accepted from 15000 to 60000. The run stops if it is outside.
+   Reading: positive control well, ng/ul. Accepted from 12 to 45. The run stops if it is outside.
+   Reading: no-template control well, ng/ul. Accepted from -2 to 5. The run stops if it is outside.

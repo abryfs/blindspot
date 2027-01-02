@@ -1,0 +1,64 @@
+RIG: Slide scanner fluorescence run
+An automated slide scanner images eight stained tissue sections, treated and control, in a DAPI channel and a far-red antibody channel at 20x with one fixed exposure. Nuclei are outlined from DAPI, and the background-subtracted antibody signal in them is averaged over the outlined tissue. The result is the treated mean minus the control mean, in camera counts.
+
+STEPS, IN ORDER
+s1. Switch on the scanner, warm up the LED source and select the far-red filter set
+   Can be off here: led_output_err. A small error is 0.02.
+   Can be off here: led_power_mw. A small error is 0.8. It can still change later.
+   Can be off here: photodiode_err. A small error is 0.02.
+   Can be off here: filter_shift_nm. A small error is 2.
+   Reading: LED power from the built-in photodiode, mW. Accepted from 36 to 44. The run stops if it is outside.
+s2. Wipe the stained, labelled slides and load them into the rack
+   Can be off here: label_swap_frac. A small error is 0.02.
+   Can be off here: slide_tilt_um. A small error is 10.
+   Can be off here: coverslip_dev_um. A small error is 5.
+   Can be off here: coverslip_dirt_frac. A small error is 0.02.
+   Can be off here: bubble_frac. A small error is 0.01.
+   Can be off here: stain_left_frac. A small error is 0.05.
+   Reading: slides seated by the rack slot sensors. Accepted from 8 to 8. The run stops if it is outside.
+s3. Take preview images, read the barcodes and outline the tissue
+   Can be off here: preview_lamp_rel. A small error is 0.05.
+   Can be off here: preview_off_mm. A small error is 0.1.
+   Can be off here: on_tissue_frac. A small error is 0.02.
+   Can be off here: tissue_area_mm2. A small error is 8.
+   Reading: barcodes read and matched to the slide list. Accepted from 8 to 8. The run stops if it is outside.
+   Reading: outlined area per slide in the preview image, mm2. Accepted from 80 to 170. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Build the focus map in the DAPI channel and apply the stored far-red focus offset
+   Can be off here: autofocus_bias_um. A small error is 0.3.
+   Can be off here: focus_err_um. A small error is 0.3.
+   Can be off here: chroma_um. A small error is 0.3.
+   Can be off here: objective_dirt_frac. A small error is 0.02.
+   Can be off here: stage_z_drift_um. A small error is 0.3. It can still change later.
+   Reading: DAPI sharpness score at the focus points. Accepted from 0.7 to 1.01. The run stops if it is outside.
+   Reading: focus map fit residual, um. Accepted from 0 to 1. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Take a dark frame, set the fixed exposure and check it on the positive control slide
+   Can be off here: exposure_err. A small error is 0.01.
+   Can be off here: exposure_ms. A small error is 0.5.
+   Can be off here: camera_gain_rel. A small error is 0.02.
+   Can be off here: camera_offset_cts. A small error is 3. It can still change later.
+   Can be off here: room_leak_cts. A small error is 3. It can still change later.
+   Can be off here: chip_temp_c. A small error is 0.5. It can still change later.
+   Can be off here: pos_ctrl_rel. A small error is 0.05.
+   Reading: dark frame mean, counts. Accepted from 80 to 130. The run stops if it is outside.
+   Reading: positive control slide histogram peak, counts. Accepted from 16000 to 40000. The run stops if it is outside.
+s6. Scan all slides in both channels
+   Can be off here: bleach_frac. A small error is 0.02.
+   Can be off here: tiles_dropped_frac. A small error is 0.002.
+   Can be off here: stage_step_err_frac. A small error is 0.01.
+   Can be off here: vignette_frac. A small error is 0.02.
+   Reading: tiles written per slide in the scan log. Accepted from 1485 to 1500. The run stops if it is outside.
+   Reading: camera chip temperature, C. Accepted from -12 to -8. The run stops if it is outside.
+   Reading: LED power from the photodiode at end of scan, mW. Accepted from 36 to 44. The number is only saved.
+s7. Apply flat-field correction, stitch the tiles, align the channels and measure background on blank glass
+   Can be off here: channel_shift_px. A small error is 0.5.
+   Can be off here: stitch_err_px. A small error is 0.5.
+   Can be off here: bg_debris_cts. A small error is 20.
+   Reading: stitching residual in the tile overlaps, px. Accepted from 0 to 3. The run stops if it is outside.
+   Reading: blank glass background on treated slides, counts. Accepted from 0 to 400. The number is only saved.
+s8. Segment the nuclei, group the slides and read treated minus control antibody signal
+   Can be off here: seg_miss_frac. A small error is 0.02.
+   Can be off here: group_mix_frac. A small error is 0.02.
+   Can be off here: mask_grow_px. A small error is 0.5.
+   Reading: nuclei counted per slide. Accepted from 150000 to 400000. The number is only saved.

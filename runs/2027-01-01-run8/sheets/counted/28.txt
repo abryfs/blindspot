@@ -1,0 +1,91 @@
+RIG: Two-sample RT-qPCR with plasmid standard curve
+RNA from treated and control cells is quantified, reverse transcribed and amplified with a hydrolysis probe beside a five-point tenfold plasmid standard curve. Threshold cycles are turned into target copies per ng of input RNA using the fitted curve. The result is the log2 ratio of treated to control, about 2 when the treatment raises expression fourfold and about 0 when it does nothing.
+
+STEPS, IN ORDER
+s1. Measure both RNA stocks on the microvolume spectrophotometer, run an aliquot on the electrophoresis chip, and dilute each to 100 ng/ul
+   Can be off here: rna_t_ng_ul. A small error is 20.
+   Can be off here: rna_c_ng_ul. A small error is 20.
+   Can be off here: phenol_t_ng_ul. A small error is 5.
+   Can be off here: phenol_c_ng_ul. A small error is 5.
+   Can be off here: blank_residue_ng_ul. A small error is 2.
+   Can be off here: spec_path_rel. A small error is 0.02.
+   Can be off here: gdna_copies_per_ng. A small error is 0.03.
+   Can be off here: rna_intact_t. A small error is 0.03. It can still change later.
+   Can be off here: rna_intact_c. A small error is 0.03. It can still change later.
+   Can be off here: work_t_ng_ul. A small error is 3.
+   Can be off here: work_c_ng_ul. A small error is 3.
+   Reading: spectrophotometer RNA, treated, ng/ul. Accepted from 100 to 2000. The run stops if it is outside.
+   Reading: A260/A280, treated. Accepted from 1.8 to 2.2. The run stops if it is outside.
+   Reading: A260/A230, treated. Accepted from 1.7 to 2.5. The run stops if it is outside.
+   Reading: RNA integrity number from the chip, treated. Accepted from 7 to 10. The run stops if it is outside.
+   Reading: spectrophotometer RNA, control, ng/ul. Accepted from 100 to 2000. The run stops if it is outside.
+   Reading: A260/A280, control. Accepted from 1.8 to 2.2. The run stops if it is outside.
+   Reading: A260/A230, control. Accepted from 1.7 to 2.5. The run stops if it is outside.
+   Reading: RNA integrity number from the chip, control. Accepted from 7 to 10. The run stops if it is outside.
+s2. Reverse transcribe 5 ul of each RNA at 50 C, with a no-enzyme control, and bring each reaction to 100 ul with water
+   Can be off here: p10_gain_rel. A small error is 0.015.
+   Can be off here: rna_in_err_t_ul. A small error is 0.1.
+   Can be off here: rna_in_err_c_ul. A small error is 0.1.
+   Can be off here: rt_off_c. A small error is 0.5.
+   Can be off here: rt_short_c. A small error is 0.3.
+   Can be off here: rt_enzyme_rel. A small error is 0.1.
+   Can be off here: cdna_t_ng_ul. A small error is 0.1. It can still change later.
+   Can be off here: cdna_c_ng_ul. A small error is 0.1. It can still change later.
+   Reading: reverse transcription block display, C. Accepted from 49 to 51. The run stops if it is outside.
+s3. Make five serial tenfold dilutions of the plasmid standard, 10 ul into 90 ul
+   Can be off here: std_stock_copies_ul. A small error is 1e+06.
+   Can be off here: std_transfer_ul. A small error is 0.2.
+   Can be off here: std_diluent_ul. A small error is 1.
+   Can be off here: std_mix_frac. A small error is 0.02.
+   Can be off here: std_wall_loss_frac. A small error is 0.05.
+   Reading: level in the last dilution tube by eye, ul. Accepted from 80 to 120. The number is only saved.
+s4. Make the master mix with polymerase, passive reference dye, primers and probe
+   Can be off here: primer_stock_um. A small error is 0.5.
+   Can be off here: primer_add_ul. A small error is 0.4.
+   Can be off here: probe_add_ul. A small error is 0.3.
+   Can be off here: probe_intact_frac. A small error is 0.03. It can still change later.
+   Can be off here: mix_enzyme_rel. A small error is 0.05. It can still change later.
+   Can be off here: rox_rel. A small error is 0.03.
+   Can be off here: mix_contam_copies. A small error is 0.2.
+   No reading is taken at this step.
+s5. Load the plate in triplicate with 16 ul of mix and 4 ul of standard, sample, no-enzyme control or water
+   Can be off here: mix_well_ul. A small error is 0.3.
+   Can be off here: tmpl_t_ul. A small error is 0.1.
+   Can be off here: tmpl_c_ul. A small error is 0.1.
+   Can be off here: tmpl_s_ul. A small error is 0.1.
+   Can be off here: tmpl_t_scatter_ul. A small error is 0.05.
+   Can be off here: mixup_t_frac. A small error is 0.01.
+   Reading: master mix left in the tube by eye, ul. Accepted from 10 to 100. The number is only saved.
+s6. Seal the plate with optical film and spin it
+   Can be off here: bubble_start_frac. A small error is 0.03.
+   Can be off here: spin_short_rpm. A small error is 20.
+   Can be off here: bubble_left_frac. A small error is 0.01. It can still change later.
+   Can be off here: seal_gap_frac. A small error is 0.01. It can still change later.
+   Can be off here: seal_haze_frac. A small error is 0.03.
+   Reading: plate spinner speed display, rpm. Accepted from 1800 to 2200. The run stops if it is outside.
+   Reading: bubbles seen from below the plate, fraction of wells. Accepted from 0 to 0.08. The run stops if it is outside.
+   Reading: film edge seen lifted, fraction. Accepted from 0 to 0.1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Run 40 cycles of 95 C and 60 C in the real-time cycler, reading reporter and reference dye each cycle
+   Can be off here: block_hi_off_c. A small error is 0.3.
+   Can be off here: block_lo_off_c. A small error is 0.3.
+   Can be off here: block_short_c. A small error is 0.1.
+   Can be off here: zone_t_off_c. A small error is 0.2.
+   Can be off here: lid_short_c. A small error is 0.5.
+   Can be off here: lamp_rel. A small error is 0.05. It can still change later.
+   Can be off here: optic_t_rel. A small error is 0.03.
+   Can be off here: block_bg_counts. A small error is 100.
+   Reading: cycler block display at denaturation, C. Accepted from 94.5 to 95.5. The run stops if it is outside.
+   Reading: cycler block display at annealing, C. Accepted from 59.5 to 60.5. The run stops if it is outside.
+   Reading: heated lid display, C. Accepted from 100 to 110. The run stops if it is outside.
+   Reading: raw reference dye signal, counts. Accepted from 8000 to 40000. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Set baseline and threshold, fit the standard curve, and read the log2 ratio of treated to control
+   Can be off here: thresh_off_drn. A small error is 0.02.
+   Can be off here: baseline_slope_drn. A small error is 0.0005.
+   Reading: standard curve slope, cycles per decade. Accepted from -3.6 to -3.1. The run stops if it is outside.
+   Reading: standard curve R squared. Accepted from 0.985 to 1. The run stops if it is outside.
+   Reading: water control Ct, 40 means none. Accepted from 38 to 40. The run stops if it is outside.
+   Reading: no-reverse-transcriptase control Ct, 40 means none. Accepted from 33 to 40. The run stops if it is outside.
+   Reading: control sample Ct. Accepted from 17 to 31. The run stops if it is outside.
+   Reading: SD of the treated triplicate, cycles. Accepted from 0 to 0.3. The run stops if it is outside.

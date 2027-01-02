@@ -1,0 +1,89 @@
+RIG: Cell passaging and seeding run
+Adherent cells are lifted from a T75 flask with trypsin in a biosafety cabinet, spun, counted and seeded into a 96-well plate, then dosed with a growth inhibitor or vehicle and grown for three days. A luminescent ATP assay is read on a plate reader. The result is the fractional inhibition of growth in treated wells relative to vehicle wells.
+
+STEPS, IN ORDER
+s1. Start the biosafety cabinet, wipe it down and warm the medium in the water bath
+   Can be off here: cabinet_inflow_ms. A small error is 0.02. It can still change later.
+   Can be off here: inflow_sensor_off_ms. A small error is 0.02.
+   Can be off here: bath_c. A small error is 0.5. It can still change later.
+   Can be off here: bath_probe_off_c. A small error is 0.5.
+   Can be off here: surface_cfu. A small error is 0.1.
+   Reading: cabinet airflow display, m/s. Accepted from 0.4 to 0.6. The run stops if it is outside.
+   Reading: water bath display, C. Accepted from 35.5 to 38.5. The run stops if it is outside.
+s2. Inspect the flask under the microscope, aspirate the old medium and wash with PBS
+   Can be off here: confluence. A small error is 0.05.
+   Can be off here: cells_when_full_m. A small error is 1.
+   Can be off here: flask_viable_frac. A small error is 0.01.
+   Can be off here: true_passage. A small error is 1.
+   Can be off here: eye_bias. A small error is 0.05.
+   Can be off here: old_medium_left_ml. A small error is 0.2.
+   Can be off here: pbs_ml. A small error is 0.3.
+   Reading: confluence judged by eye under the microscope, fraction. Accepted from 0.65 to 0.95. The run stops if it is outside.
+   Reading: passage number written on the flask. Accepted from 3 to 25. The run stops if it is outside.
+   Reading: PBS level against the serological pipette marks, ml. Accepted from 8 to 12. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Add trypsin and hold the flask in the incubator until the cells round up and lift
+   Can be off here: trypsin_ml. A small error is 0.1.
+   Can be off here: trypsin_activity. A small error is 0.1.
+   Can be off here: trypsin_min. A small error is 0.5.
+   Can be off here: incubator_c. A small error is 0.3. It can still change later.
+   Can be off here: incubator_probe_off_c. A small error is 0.3.
+   Reading: incubator temperature display, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: bench timer for trypsin, min. Accepted from 2 to 8. The number is only saved.
+   Reading: cells rounded and floating, judged under the microscope, fraction. Accepted from 0.8 to 1.1. The run stops if it is outside.
+s4. Neutralise with medium, spin the cells down, aspirate and resuspend the pellet
+   Can be off here: neutral_ml. A small error is 0.2.
+   Can be off here: rotor_radius_cm. A small error is 0.3.
+   Can be off here: tacho_gain. A small error is 0.01.
+   Can be off here: spin_rpm. A small error is 10.
+   Can be off here: spin_min. A small error is 0.2.
+   Can be off here: pellet_lost_frac. A small error is 0.02.
+   Can be off here: resuspend_ml. A small error is 0.2.
+   Can be off here: clump_frac. A small error is 0.03.
+   Reading: centrifuge display, x g. Accepted from 180 to 220. The run stops if it is outside.
+   Reading: centrifuge run time display, min. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: resuspension volume against the tube marks, ml. Accepted from 9 to 11. The number is only saved.
+s5. Mix a sample with trypan blue and count it on the automated cell counter
+   Can be off here: stock_m_per_ml. A small error is 0.03. It can still change later.
+   Can be off here: stock_viable_frac. A small error is 0.01. It can still change later.
+   Can be off here: sample_evenness. A small error is 0.07.
+   Can be off here: sample_err_ul. A small error is 0.3.
+   Can be off here: dye_err_ul. A small error is 0.3.
+   Can be off here: slide_depth_um. A small error is 3.
+   Can be off here: counter_miss_frac. A small error is 0.02.
+   Can be off here: debris_m_per_ml. A small error is 0.01.
+   Reading: cell counter total, million per ml. Accepted from 0.2 to 2.5. The run stops if it is outside.
+   Reading: cell counter viability, percent. Accepted from 90 to 100. The run stops if it is outside.
+   Reading: cell counter live count, million per ml. Accepted from 0.2 to 2.5. The number is only saved.
+s6. Dilute the suspension to the seeding density and dispense it into the 96-well plate
+   Can be off here: p1000_gain. A small error is 0.01.
+   Can be off here: stock_taken_ml. A small error is 0.01.
+   Can be off here: diluent_ml. A small error is 0.1.
+   Can be off here: reservoir_evenness. A small error is 0.05.
+   Can be off here: multichannel_gain. A small error is 0.02.
+   Can be off here: well_ul. A small error is 2.
+   Can be off here: treated_seed_ratio. A small error is 0.05.
+   Reading: volume left in the reservoir judged by eye, ml. Accepted from 1 to 4. The number is only saved.
+   Reading: cells in one microscope field of a seeded well. Accepted from 100 to 400. The run stops if it is outside.
+s7. Let the cells attach, add compound or vehicle and incubate for three days
+   Can be off here: attached_frac. A small error is 0.03.
+   Can be off here: drug_stock_um. A small error is 0.5.
+   Can be off here: drug_potency. A small error is 0.05. It can still change later.
+   Can be off here: drug_ul. A small error is 0.3.
+   Can be off here: co2_pct. A small error is 0.2. It can still change later.
+   Can be off here: co2_sensor_off_pct. A small error is 0.2.
+   Can be off here: humidity_pct. A small error is 2. It can still change later.
+   Can be off here: grow_h. A small error is 1.
+   Reading: incubator temperature display during growth, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: incubator infrared CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: incubator humidity display, percent. Accepted from 80 to 99. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Add the ATP reagent, equilibrate the plate and read luminescence
+   Can be off here: reagent_ul. A small error is 2.
+   Can be off here: reagent_activity. A small error is 0.05.
+   Can be off here: lysed_frac. A small error is 0.03.
+   Can be off here: plate_c. A small error is 1.
+   Can be off here: reader_gain. A small error is 0.03.
+   Can be off here: reader_background_rlu. A small error is 30.
+   Reading: vehicle well mean on the plate reader, RLU. Accepted from 40000 to 400000. The run stops if it is outside.
+   Reading: empty well mean on the plate reader, RLU. Accepted from 0 to 1000. The run stops if it is outside.

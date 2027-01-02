@@ -1,0 +1,85 @@
+RIG: LN2 dewar fill and cryovial transfer
+A storage dewar is filled with liquid nitrogen from a pressurised supply cylinder, and cryovials of cells frozen with or without a test cryoprotectant additive are carried from a controlled-rate freezer into it. After three days in storage the vials are thawed, diluted and counted with trypan blue. The result is the viable recovery, as a percentage of the cells nominally frozen.
+
+STEPS, IN ORDER
+s1. Put the empty dewar on the floor scale, tare it, try a 20 kg check weight and read the room oxygen monitor
+   Can be off here: dewar_empty_kg. A small error is 0.2.
+   Can be off here: scale_zero_kg. A small error is 0.05. It can still change later.
+   Can be off here: scale_gain. A small error is 0.002. It can still change later.
+   Can be off here: room_o2_pct. A small error is 0.1. It can still change later.
+   Can be off here: o2_cell_gain. A small error is 0.01. It can still change later.
+   Reading: empty dewar on the floor scale before tare, kg. Accepted from 21 to 23.5. The run stops if it is outside.
+   Reading: 20 kg check weight on the tared scale, kg. Accepted from 19.8 to 20.2. The run stops if it is outside.
+   Reading: room oxygen monitor, %. Accepted from 19.5 to 23.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Fill the dewar from the supply cylinder through the transfer hose until the scale shows the set mass
+   Can be off here: ln2_kg. A small error is 0.5. It can still change later.
+   Can be off here: hose_pull_kg. A small error is 0.3.
+   Can be off here: hose_flash_frac. A small error is 0.03.
+   Can be off here: supply_bar. A small error is 0.1. It can still change later.
+   Can be off here: supply_gauge_off_bar. A small error is 0.05. It can still change later.
+   Can be off here: supply_kg. A small error is 8. It can still change later.
+   Can be off here: vent_m3_h. A small error is 40. It can still change later.
+   Reading: supply cylinder pressure gauge, bar. Accepted from 1 to 2.2. The run stops if it is outside.
+   Reading: supply cylinder float gauge, % full. Accepted from 10 to 100. The run stops if it is outside.
+   Reading: fill time on the wall clock, min. Accepted from 10 to 35. The number is only saved.
+   Reading: net nitrogen on the scale with the hose off, kg. Accepted from 22 to 26. The run stops if it is outside.
+   Reading: room oxygen monitor after the fill, %. Accepted from 19.5 to 23.5. The run stops if it is outside.
+s3. Lower the vial rack into the dewar, let it cool, and check the level and the rack thermocouple
+   Can be off here: rack_kg. A small error is 0.1.
+   Can be off here: rack_start_c. A small error is 2.
+   Can be off here: rack_soak_min. A small error is 2.
+   Can be off here: rack_temp_c. A small error is 2. It can still change later.
+   Can be off here: tc_offset_c. A small error is 1. It can still change later.
+   Can be off here: tc_cold_junction_off_c. A small error is 0.5. It can still change later.
+   Can be off here: dipstick_off_cm. A small error is 0.7.
+   Reading: frost line on the dipstick, cm. Accepted from 20 to 30. The run stops if it is outside.
+   Reading: rack type T thermocouple, C. Accepted from -205 to -180. The run stops if it is outside.
+   Reading: room oxygen monitor by the dewar, %. Accepted from 19.5 to 23.5. The run stops if it is outside.
+s4. Finish the controlled-rate freeze and carry the cryovials through room air into the cold rack
+   Can be off here: cells_m. A small error is 0.25.
+   Can be off here: cool_rate_off_c_min. A small error is 0.1.
+   Can be off here: freezer_offset_c. A small error is 1.
+   Can be off here: vial_temp_c. A small error is 2. It can still change later.
+   Can be off here: transfer_s. A small error is 5.
+   Can be off here: air_temp_c. A small error is 1.5. It can still change later.
+   Can be off here: cap_leak_frac. A small error is 0.01.
+   Reading: controlled-rate freezer display at the end of the run, C. Accepted from -95 to -85. The run stops if it is outside.
+   Reading: transfer time on the bench timer, s. Accepted from 0 to 40. The run stops if it is outside.
+   Reading: rack thermocouple after loading, C. Accepted from -205 to -170. The run stops if it is outside.
+s5. Close the lid and store the vials for 72 hours with the thermocouple logged
+   Can be off here: hold_h. A small error is 2.
+   Can be off here: boiloff_kg_h. A small error is 0.002. It can still change later.
+   Can be off here: lid_loss_mult. A small error is 0.1. It can still change later.
+   Reading: storage time from the log sheet, h. Accepted from 66 to 80. The number is only saved.
+   Reading: warmest logged rack temperature, C. Accepted from -205 to -150. The run stops if it is outside.
+   Reading: nitrogen left by the scale, less the rack, kg. Accepted from 16 to 26. The run stops if it is outside.
+s6. Retrieve the vials and thaw them in the 37 C water bath
+   Can be off here: retrieve_s. A small error is 5.
+   Can be off here: bath_c. A small error is 0.3. It can still change later.
+   Can be off here: bath_offset_c. A small error is 0.3. It can still change later.
+   Can be off here: thermometer_off_c. A small error is 0.2. It can still change later.
+   Can be off here: thaw_s. A small error is 8.
+   Reading: water bath display, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: glass thermometer in the bath, C. Accepted from 35.5 to 38.5. The run stops if it is outside.
+   Reading: thaw time on the bench timer, s. Accepted from 60 to 120. The number is only saved.
+s7. Dilute the thawed cells slowly into 9 ml of medium and read the tube volume
+   Can be off here: vial_ml. A small error is 0.03.
+   Can be off here: medium_ml. A small error is 0.1.
+   Can be off here: medium_pipette_err_frac. A small error is 0.01.
+   Can be off here: tube_read_off_ml. A small error is 0.15.
+   Can be off here: dmso_contact_min. A small error is 1.
+   Can be off here: add_s. A small error is 10.
+   Reading: tube volume against the graduations, ml. Accepted from 9 to 11. The run stops if it is outside.
+   Reading: time from thaw to dilution, min. Accepted from 0 to 10. The number is only saved.
+s8. Mix a sample with trypan blue, load the slide and read viable recovery on the cell counter
+   Can be off here: sample_ul. A small error is 0.2.
+   Can be off here: dye_ul. A small error is 0.2.
+   Can be off here: small_pipette_err_frac. A small error is 0.02.
+   Can be off here: chamber_depth_um. A small error is 2.
+   Can be off here: focus_off_um. A small error is 2.
+   Can be off here: stain_wait_min. A small error is 0.5.
+   Can be off here: settled_frac. A small error is 0.03.
+   Reading: total cell count on the counter, million per ml. Accepted from 0.3 to 0.7. The run stops if it is outside.
+   Reading: time in trypan blue before reading, min. Accepted from 0.5 to 5. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

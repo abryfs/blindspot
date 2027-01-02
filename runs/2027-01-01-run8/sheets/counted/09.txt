@@ -1,0 +1,72 @@
+RIG: SPRI bead cleanup on a magnet
+DNA in a 50 ul sample is bound to paramagnetic beads in a PEG and salt mix, held on a magnet, washed with ethanol and eluted into a small volume of buffer. The eluate is read on a benchtop fluorometer calibrated with two standards. The result is the percentage of the input DNA recovered, worked out from the entered input concentration and the set volumes.
+
+STEPS, IN ORDER
+s1. Take the bead reagent from the fridge, let it stand at room temperature for 30 min and vortex it
+   Can be off here: room_c. A small error is 1. It can still change later.
+   Can be off here: room_thermometer_off_c. A small error is 0.5.
+   Can be off here: bead_stand_error_min. A small error is 3.
+   Can be off here: bead_temp_c. A small error is 1. It can still change later.
+   Can be off here: bead_evenness. A small error is 0.05. It can still change later.
+   Can be off here: bead_capacity_rel. A small error is 0.05.
+   Reading: room thermometer, C. Accepted from 18 to 26. The run stops if it is outside.
+   Reading: bead bottle evenly brown by eye, 0 to 1. Accepted from 0.7 to 1.3. The run stops if it is outside.
+s2. Pipette 50 ul of DNA sample into the well
+   Can be off here: sample_ul. A small error is 0.8.
+   Can be off here: p200_gain. A small error is 0.01. It can still change later.
+   Can be off here: stock_ng_ul. A small error is 1.
+   Reading: sample level in the well by eye, ul. Accepted from 40 to 60. The run stops if it is outside.
+s3. Add 90 ul of beads (1.8x) and mix by pipetting
+   Can be off here: bead_ul. A small error is 2.
+   Can be off here: bead_draw_frac. A small error is 0.02.
+   Can be off here: bead_drawn_conc_rel. A small error is 0.05.
+   Can be off here: mix_evenness. A small error is 0.03.
+   Reading: total level in the well by eye, ul. Accepted from 110 to 170. The run stops if it is outside.
+   Reading: mix evenly brown by eye, 0 to 1. Accepted from 0.7 to 1.3. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Incubate off the magnet for 5 min by the bench timer
+   Can be off here: incubation_min. A small error is 0.3.
+   Can be off here: incubation_late_min. A small error is 0.5.
+   Can be off here: timer_rate. A small error is 0.002.
+   Can be off here: well_temp_c. A small error is 1. It can still change later.
+   Reading: bench timer at the end of binding, min. Accepted from 4.5 to 10. The run stops if it is outside.
+s5. Put the plate on the magnet for 5 min until the liquid is clear
+   Can be off here: magnet_min. A small error is 0.3.
+   Can be off here: magnet_pull_rel. A small error is 0.05.
+   Can be off here: plate_seat_gap_mm. A small error is 0.2. It can still change later.
+   Reading: bench timer on the magnet, min. Accepted from 4.5 to 10. The run stops if it is outside.
+   Reading: cloudiness of the liquid by eye, 0 to 1. Accepted from 0 to 0.15. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Remove the supernatant, wash twice with 200 ul of 80 percent ethanol and take off the last ethanol
+   Can be off here: supernatant_left_ul. A small error is 1.
+   Can be off here: pellet_lost_frac. A small error is 0.02.
+   Can be off here: ethanol_frac. A small error is 0.02.
+   Can be off here: ethanol_ul. A small error is 4.
+   Can be off here: ethanol_left_ul. A small error is 1.
+   Reading: brown pellet still in place by eye, 0 to 1. Accepted from 0.7 to 1. The run stops if it is outside.
+   Reading: ethanol left in the well by eye, ul. Accepted from 0 to 8. The run stops if it is outside.
+s7. Air dry the pellet on the magnet for 5 min
+   Can be off here: dry_min. A small error is 0.5.
+   Can be off here: dry_late_min. A small error is 0.5.
+   Can be off here: airflow_rel. A small error is 0.1. It can still change later.
+   Reading: bench timer at the end of drying, min. Accepted from 4 to 8. The run stops if it is outside.
+   Reading: pellet surface by eye, 0 shiny 1 matte 2 cracked. Accepted from 0.5 to 1.5. The run stops if it is outside.
+s8. Resuspend the beads in 25 ul of elution buffer off the magnet, wait 2 min, return to the magnet and transfer the eluate
+   Can be off here: elution_ul. A small error is 0.5.
+   Can be off here: elute_resuspended_frac. A small error is 0.02.
+   Can be off here: elute_min. A small error is 0.2.
+   Can be off here: buffer_ph. A small error is 0.1.
+   Can be off here: eluate_bead_carry_frac. A small error is 0.01.
+   Reading: bench timer at the end of elution, min. Accepted from 1.8 to 5. The run stops if it is outside.
+   Reading: eluate level by eye, ul. Accepted from 20 to 30. The run stops if it is outside.
+   Reading: brown tint in the eluate by eye, 0 to 1. Accepted from 0 to 0.1. The run stops if it is outside.
+s9. Read two standards and then 2 ul of eluate on the fluorometer and work out the recovery
+   Can be off here: assay_ul. A small error is 0.05.
+   Can be off here: p20_gain. A small error is 0.015.
+   Can be off here: dye_strength_rel. A small error is 0.03.
+   Can be off here: qubit_gain. A small error is 0.01.
+   Can be off here: std_high_ng_ul. A small error is 0.2.
+   Can be off here: tube_background_rfu. A small error is 5.
+   Can be off here: assay_tube_extra_rfu. A small error is 5.
+   Reading: fluorometer standard 1, RFU. Accepted from 20 to 100. The run stops if it is outside.
+   Reading: fluorometer standard 2, RFU. Accepted from 1200 to 3000. The run stops if it is outside.

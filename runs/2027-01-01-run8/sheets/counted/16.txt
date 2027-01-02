@@ -1,0 +1,71 @@
+RIG: Volumetric Karl Fischer titration of povidone
+A one-component volumetric Karl Fischer titrator with a double platinum electrode measures the water in povidone powder that has been stored in humid air. The titrant is standardised with a liquid water standard and checked with sodium tartrate dihydrate before the sample is run. The result is the water content found, in percent by mass, minus the value entered for the dry-stored control powder.
+
+STEPS, IN ORDER
+s1. Fill the titration cell with 40 ml of dry methanol and prime the burette with titrant
+   Can be off here: solvent_ml. A small error is 1. It can still change later.
+   Can be off here: fill_off_ml. A small error is 1.
+   Can be off here: solvent_water_mg. A small error is 2.
+   Can be off here: burette_gain. A small error is 0.002.
+   Can be off here: burette_air_ml. A small error is 0.01. It can still change later.
+   Can be off here: titrant_mg_ml. A small error is 0.03. It can still change later.
+   Can be off here: room_temp_c. A small error is 1. It can still change later.
+   Reading: solvent level against the marks on the cell, ml. Accepted from 30 to 60. The run stops if it is outside.
+   Reading: room temperature on the lab logger, C. Accepted from 18 to 27. The number is only saved.
+s2. Start the stirrer, titrate the solvent dry and measure the background drift
+   Can be off here: cell_water_mg. A small error is 0.05. It can still change later.
+   Can be off here: seal_leak_ug_min. A small error is 2. It can still change later.
+   Can be off here: desiccant_spent_frac. A small error is 0.05. It can still change later.
+   Can be off here: room_rh_pct. A small error is 5. It can still change later.
+   Can be off here: electrode_offset_mv. A small error is 10. It can still change later.
+   Can be off here: stir_off_rpm. A small error is 15.
+   Can be off here: stir_rpm. A small error is 15. It can still change later.
+   Reading: indicator voltage at the end of conditioning, mV. Accepted from 150 to 300. The run stops if it is outside.
+   Reading: background drift on the titrator, ug/min. Accepted from 0 to 20. The run stops if it is outside.
+   Reading: vortex depth by eye, mm. Accepted from 4 to 20. The run stops if it is outside.
+   Reading: spent part of the drying tube by its colour, fraction. Accepted from 0 to 0.5. The run stops if it is outside.
+   Reading: room humidity on the lab logger, %RH. Accepted from 20 to 65. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Inject about 1 g of 10 mg/g liquid water standard, weighed by difference, and store the titer
+   Can be off here: balance_gain. A small error is 0.0002. It can still change later.
+   Can be off here: balance_shift_mg. A small error is 0.1. It can still change later.
+   Can be off here: std_mass_g. A small error is 0.05.
+   Can be off here: std_water_mg_g. A small error is 0.05.
+   Can be off here: std_lost_mg. A small error is 2.
+   Reading: standard injected, syringe weighed by difference, g. Accepted from 0.8 to 1.3. The run stops if it is outside.
+   Reading: titer calculated by the titrator, mg/ml. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s4. Titrate about 0.15 g of sodium tartrate dihydrate and calculate the recovery
+   Can be off here: tart_mass_g. A small error is 0.01.
+   Can be off here: tart_water_frac. A small error is 0.0005.
+   Can be off here: tart_undissolved_frac. A small error is 0.005.
+   Can be off here: tart_lost_mg. A small error is 0.3.
+   Reading: tartrate weighed in, g. Accepted from 0.1 to 0.2. The run stops if it is outside.
+   Reading: water recovery from tartrate, %. Accepted from 97 to 103. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Open the vial of stored povidone and weigh about 0.5 g into a weighing boat
+   Can be off here: sample_mass_g. A small error is 0.02.
+   Can be off here: vial_loss_frac. A small error is 0.02.
+   Can be off here: weigh_exposure_min. A small error is 0.5.
+   Can be off here: sample_uptake_mg. A small error is 0.05.
+   Can be off here: static_mg. A small error is 0.2.
+   Reading: sample in the boat on the balance, g. Accepted from 0.4 to 0.6. The run stops if it is outside.
+s6. Open the cell port, tip in the powder, close the port and weigh the boat back
+   Can be off here: boat_residue_mg. A small error is 0.5.
+   Can be off here: neck_stuck_mg. A small error is 1.
+   Can be off here: port_open_s. A small error is 5.
+   Can be off here: port_water_mg. A small error is 0.03.
+   Can be off here: in_cell_g. A small error is 0.002.
+   Reading: powder left in the boat on back-weighing, mg. Accepted from -1 to 10. The run stops if it is outside.
+   Reading: powder seen on the neck of the cell by eye, mg. Accepted from -5 to 20. The number is only saved.
+s7. Stir for three minutes to dissolve the powder and release its water
+   Can be off here: extract_min. A small error is 0.2.
+   Can be off here: timer_off_min. A small error is 0.1.
+   Can be off here: extract_rate_per_min. A small error is 0.2.
+   Reading: stirring time on the titrator timer, min. Accepted from 2.5 to 3.5. The number is only saved.
+   Reading: undissolved powder in the cell by eye, %. Accepted from 0 to 10. The run stops if it is outside.
+s8. Titrate to the voltage endpoint and read the water content against the dry control
+   Can be off here: side_reaction_mg. A small error is 0.1.
+   Can be off here: titration_min. A small error is 0.5.
+   Can be off here: tip_drop_ml. A small error is 0.01.
+   Reading: titration time on the titrator, min. Accepted from 1 to 15. The run stops if it is outside.
+   Reading: background drift after the titration, ug/min. Accepted from 0 to 30. The number is only saved.

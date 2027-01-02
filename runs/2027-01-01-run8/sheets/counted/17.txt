@@ -1,0 +1,61 @@
+RIG: Rotary evaporator solvent removal
+A rotary evaporator strips ethyl acetate from an extract under controlled vacuum, and the residue is dried at full pump vacuum in the tared flask. The flask is then weighed, and the result is the isolated yield as a percentage of the theoretical mass.
+
+STEPS, IN ORDER
+s1. Check the balance with a 200 g weight and weigh the empty evaporating flask
+   Can be off here: balance_span_err. A small error is 1e-05. It can still change later.
+   Can be off here: balance_zero_g. A small error is 0.001. It can still change later.
+   Can be off here: flask_g. A small error is 0.5.
+   Can be off here: flask_damp_g. A small error is 0.005.
+   Reading: balance display with the 200 g check weight, g. Accepted from 199.99 to 200.01. The run stops if it is outside.
+   Reading: empty flask weight written in the notebook, g. Accepted from 150 to 220. The number is only saved.
+s2. Filter the extract off its drying agent into the flask
+   Can be off here: solution_ml. A small error is 2.
+   Can be off here: transfer_left_frac. A small error is 0.01.
+   Can be off here: drying_agent_g. A small error is 0.005.
+   Reading: liquid level judged by eye in the flask, ml. Accepted from 100 to 250. The run stops if it is outside.
+s3. Heat the water bath and cool the condenser with the chiller
+   Can be off here: bath_c. A small error is 1. It can still change later.
+   Can be off here: bath_probe_off_c. A small error is 1.
+   Can be off here: coolant_c. A small error is 1. It can still change later.
+   Can be off here: coolant_probe_off_c. A small error is 0.5.
+   Can be off here: bath_level_frac. A small error is 0.05. It can still change later.
+   Reading: bath display, C. Accepted from 48 to 52. The run stops if it is outside.
+   Reading: chiller display, C. Accepted from 3 to 8. The run stops if it is outside.
+   Reading: bath water level seen against the rim, fraction. Accepted from 0.6 to 1.05. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Clip the flask to the vapour duct, start rotation and lower it into the bath
+   Can be off here: rpm. A small error is 5. It can still change later.
+   Can be off here: drive_slip_frac. A small error is 0.02.
+   Can be off here: joint_leak_mbar_l_s. A small error is 0.05. It can still change later.
+   Can be off here: flask_immersion_frac. A small error is 0.05.
+   Reading: rotation display from the motor encoder, rpm. Accepted from 130 to 170. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Start the pump and let the vacuum controller bring the pressure to its set point
+   Can be off here: pressure_mbar. A small error is 3. It can still change later.
+   Can be off here: gauge_off_mbar. A small error is 2. It can still change later.
+   Can be off here: pump_ultimate_mbar. A small error is 2.
+   Can be off here: pump_speed_l_s. A small error is 0.04.
+   Reading: vacuum controller display, mbar. Accepted from 140 to 160. The run stops if it is outside.
+s6. Distil off the solvent for the set time and inspect the receiver and bump trap
+   Can be off here: distil_time_err_min. A small error is 1.
+   Can be off here: vapour_c. A small error is 1.
+   Can be off here: distillate_ml. A small error is 3.
+   Can be off here: solvent_left_ml. A small error is 1.
+   Can be off here: bumped_frac. A small error is 0.01.
+   Reading: bath display during distillation, C. Accepted from 47 to 53. The run stops if it is outside.
+   Reading: vapour thermometer in the duct, C. Accepted from 22 to 36. The number is only saved.
+   Reading: distillate in the receiving flask, ml. Accepted from 115 to 165. The run stops if it is outside.
+   Reading: liquid seen in the bump trap, ml. Accepted from -0.1 to 3. The run stops if it is outside.
+s7. Open the vacuum fully and dry the residue for the set time
+   Can be off here: dry_pressure_mbar. A small error is 2.
+   Can be off here: dry_time_err_min. A small error is 1.
+   Can be off here: solvent_left_g. A small error is 0.01.
+   Can be off here: occluded_solvent_g. A small error is 0.005.
+   Reading: vacuum controller display during drying, mbar. Accepted from 0 to 20. The run stops if it is outside.
+s8. Vent, wipe and cool the flask, then weigh it and calculate the isolated yield
+   Can be off here: bath_water_on_flask_g. A small error is 0.005.
+   Can be off here: flask_temp_c. A small error is 1.
+   Can be off here: balance_draft_g. A small error is 0.001.
+   Can be off here: vent_blown_frac. A small error is 0.005.
+   Reading: balance display with the pan empty, g. Accepted from -0.01 to 0.01. The run stops if it is outside.

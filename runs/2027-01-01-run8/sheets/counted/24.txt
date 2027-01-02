@@ -1,0 +1,62 @@
+RIG: pH-stat titration of lipase activity
+An autotitrator holds a stirred tributyrin emulsion at pH 8.0 and 37 C by adding dilute NaOH as a lipase preparation releases butyric acid. The rate of base addition, less the blank rate measured before the enzyme goes in, is divided by the enzyme mass to give specific activity in U/mg. An active preparation gives about 100 U/mg and an inactive one gives about zero.
+
+STEPS, IN ORDER
+s1. Fill the autotitrator burette with 0.05 M NaOH and purge the dosing line
+   Can be off here: naoh_molar. A small error is 0.0005. It can still change later.
+   Can be off here: air_in_line_ml. A small error is 0.002. It can still change later.
+   Can be off here: fitting_leak_frac. A small error is 0.005. It can still change later.
+   Can be off here: burette_gain. A small error is 0.002.
+   Reading: length of air seen in the dosing tube, mm. Accepted from 0 to 5. The run stops if it is outside.
+s2. Standardise the NaOH by titrating a weighed portion of dried potassium hydrogen phthalate
+   Can be off here: balance_gain. A small error is 5e-05.
+   Can be off here: khp_spilled_g. A small error is 0.0005.
+   Can be off here: khp_purity. A small error is 0.001.
+   Reading: balance display with 20 g check weight, g. Accepted from 19.995 to 20.005. The run stops if it is outside.
+   Reading: NaOH concentration found against KHP, M. Accepted from 0.048 to 0.052. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Calibrate the pH electrode in pH 7.00 and pH 10.01 buffers with the temperature probe alongside
+   Can be off here: electrode_zero_mv. A small error is 2. It can still change later.
+   Can be off here: electrode_slope_frac. A small error is 0.005. It can still change later.
+   Can be off here: buffer7_ph. A small error is 0.02.
+   Can be off here: buffer10_ph. A small error is 0.03.
+   Can be off here: buffer_c. A small error is 1.
+   Can be off here: temp_probe_off_c. A small error is 0.2. It can still change later.
+   Reading: electrode slope from calibration, percent of theory. Accepted from 95 to 102. The run stops if it is outside.
+   Reading: electrode zero from calibration, mV. Accepted from -30 to 30. The run stops if it is outside.
+   Reading: buffer temperature on the probe, C. Accepted from 20 to 30. The run stops if it is outside.
+s4. Put the tributyrin emulsion in the jacketed vessel, start the stirrer and bring it to 37 C
+   Can be off here: bath_off_c. A small error is 0.2.
+   Can be off here: jacket_loss_c. A small error is 0.2.
+   Can be off here: vessel_c. A small error is 0.3. It can still change later.
+   Can be off here: substrate_mm. A small error is 2.5.
+   Can be off here: stir_coupling. A small error is 0.03. It can still change later.
+   Reading: vessel temperature on the probe, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: stirrer drive speed shown by the titrator, rpm. Accepted from 550 to 650. The number is only saved.
+s5. Titrate the emulsion to pH 8.0 under nitrogen and record the blank rate of base addition
+   Can be off here: emulsion_start_ph. A small error is 0.2.
+   Can be off here: vessel_ph. A small error is 0.03. It can still change later.
+   Can be off here: vessel_buffer_umol_per_ph. A small error is 3.
+   Can be off here: co2_uptake_umol_min. A small error is 0.03. It can still change later.
+   Can be off here: spontaneous_acid_umol_min. A small error is 0.03. It can still change later.
+   Can be off here: tip_diffusion_umol_min. A small error is 0.01. It can still change later.
+   Reading: pH shown before enzyme. Accepted from 7.95 to 8.05. The run stops if it is outside.
+   Reading: blank rate of base addition, ml/min. Accepted from 0 to 0.015. The run stops if it is outside.
+s6. Measure the enzyme stock by A280 and pipette 0.1 ml into the vessel
+   Can be off here: stock_mg_ml. A small error is 0.03.
+   Can be off here: spectro_gain. A small error is 0.02.
+   Can be off here: pipette_gain. A small error is 0.01.
+   Can be off here: stock_off_ice_h. A small error is 0.25.
+   Can be off here: enzyme_added_mg. A small error is 0.002.
+   Reading: enzyme stock by A280, mg/ml. Accepted from 0.9 to 1.1. The run stops if it is outside.
+s7. Hold pH 8.0 for ten minutes while the burette volume is recorded
+   Can be off here: timer_gain. A small error is 0.001.
+   Can be off here: enzyme_loss_per_min. A small error is 0.002.
+   Can be off here: electrode_film_mv. A small error is 1. It can still change later.
+   Reading: pH shown during the hold. Accepted from 7.95 to 8.05. The run stops if it is outside.
+   Reading: vessel temperature during the hold, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Take the rate from the recorded volume, subtract the blank and read the specific activity
+   Can be off here: counter_residue_ml. A small error is 0.005.
+   Can be off here: entered_mass_error_mg. A small error is 0.001.
+   Reading: pH shown in pH 7.00 buffer after the run. Accepted from 6.9 to 7.1. The number is only saved.

@@ -1,0 +1,70 @@
+RIG: Inhibitor weighing and stock solution preparation
+A powdered enzyme inhibitor is weighed by difference on an analytical balance, made up to a 10 mM stock in DMSO, checked by UV absorbance, frozen and later diluted using the concentration on its label. The diluted stock is incubated with the enzyme in a plate. The result is the fractional inhibition of the enzyme signal compared with vehicle wells.
+
+STEPS, IN ORDER
+s1. Level the warmed-up balance, run its internal adjustment and read a 20 g check weight
+   Can be off here: bal_sens. A small error is 0.0002. It can still change later.
+   Can be off here: bal_tilt_deg. A small error is 0.1. It can still change later.
+   Can be off here: int_weight_err_mg. A small error is 0.5.
+   Can be off here: check_weight_err_mg. A small error is 0.1.
+   Reading: balance level bubble, degrees off level. Accepted from -0.5 to 0.5. The run stops if it is outside.
+   Reading: balance display with 20 g check weight, mg. Accepted from 19990 to 20010. The run stops if it is outside.
+s2. Tare a weighing boat and add powder until the display shows about 25 mg
+   Can be off here: powder_mg. A small error is 0.1.
+   Can be off here: powder_active_frac. A small error is 0.01.
+   Can be off here: static_mg. A small error is 0.1.
+   Can be off here: bal_zero_mg. A small error is 0.05. It can still change later.
+   Reading: balance display with powder on tared boat, mg. Accepted from 24 to 26. The run stops if it is outside.
+s3. Tip the powder into a 5 ml volumetric flask and weigh the boat again to get the mass by difference
+   Can be off here: left_on_boat_mg. A small error is 0.05.
+   Can be off here: spilled_mg. A small error is 0.1.
+   Can be off here: flask_powder_mg. A small error is 0.1.
+   Reading: balance display with emptied boat, mg. Accepted from -0.5 to 0.5. The run stops if it is outside.
+   Reading: powder mass by difference, mg. Accepted from 23.5 to 26.5. The run stops if it is outside.
+s4. Fill the flask to the mark with DMSO
+   Can be off here: flask_cap_err_ml. A small error is 0.02.
+   Can be off here: meniscus_err_ml. A small error is 0.01.
+   Can be off here: solvent_c. A small error is 1. It can still change later.
+   Can be off here: dmso_water_frac. A small error is 0.003. It can still change later.
+   Can be off here: stock_ml. A small error is 0.02.
+   Reading: meniscus against the flask mark by eye, ml. Accepted from -0.05 to 0.05. The run stops if it is outside.
+   Reading: bench thermometer beside the solvent, C. Accepted from 18.5 to 25. The number is only saved.
+s5. Sonicate the flask in a warm bath and inspect it for undissolved solid
+   Can be off here: bath_c. A small error is 1. It can still change later.
+   Can be off here: bath_probe_off_c. A small error is 0.5.
+   Can be off here: sonic_power. A small error is 0.1.
+   Can be off here: sonic_min. A small error is 0.5.
+   Can be off here: stock_mM. A small error is 0.1. It can still change later.
+   Reading: sonicator bath display, C. Accepted from 27 to 33. The run stops if it is outside.
+   Reading: undissolved solid seen against the light, mg per ml. Accepted from 0 to 0.2. The run stops if it is outside.
+s6. Read the UV absorbance of a 1 in 500 dilution, label the stock with its calculated concentration, aliquot and freeze
+   Can be off here: qc_pip_rel. A small error is 0.02.
+   Can be off here: spec_blank_off. A small error is 0.005.
+   Can be off here: freezer_c. A small error is 2. It can still change later.
+   Reading: UV absorbance of 1 in 500 dilution. Accepted from 0.35 to 0.43. The number is only saved.
+   Reading: freezer display, C. Accepted from -25 to -15. The run stops if it is outside.
+s7. Thaw and mix an aliquot and dilute it in buffer to 100 uM using the label concentration
+   Can be off here: store_days. A small error is 1.
+   Can be off here: thaw_mix_frac. A small error is 0.02.
+   Can be off here: take_pip_rel. A small error is 0.02.
+   Can be off here: buffer_rel. A small error is 0.01.
+   Can be off here: work_uM. A small error is 2. It can still change later.
+   Reading: volume set on the stock pipette, ul. Accepted from 8 to 13. The run stops if it is outside.
+   Reading: liquid level against tube graduations, ul. Accepted from 900 to 1100. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Add the working solution to enzyme in the plate and incubate for 30 min at 25 C
+   Can be off here: well_pip_rel. A small error is 0.03.
+   Can be off here: plate_c. A small error is 0.5. It can still change later.
+   Can be off here: incub_min. A small error is 1.
+   Can be off here: enzyme_act. A small error is 0.1. It can still change later.
+   Can be off here: well_uM. A small error is 0.3.
+   Reading: plate incubator display, C. Accepted from 23.5 to 26.5. The run stops if it is outside.
+   Reading: incubation timer, min. Accepted from 27 to 33. The run stops if it is outside.
+s9. Add substrate, read the fluorescence of blank, vehicle and treated wells and calculate fractional inhibition
+   Can be off here: bg_rfu. A small error is 30.
+   Can be off here: treated_glow_rfu. A small error is 50.
+   Can be off here: reader_gain. A small error is 0.05.
+   Can be off here: substrate_rel. A small error is 0.05.
+   Reading: blank wells, RFU. Accepted from 50 to 1000. The run stops if it is outside.
+   Reading: vehicle wells, RFU. Accepted from 10000 to 40000. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

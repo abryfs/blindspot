@@ -1,0 +1,98 @@
+RIG: Hypoxia gas mixing station
+Nitrogen, carbon dioxide and air are blended by three mass flow controllers to 1 % O2 and 5 % CO2, humidified, and passed through a warm chamber holding cultured cells for 24 hours. The result is the fold induction of a hypoxia luciferase reporter in the chamber plate over a control plate kept in an ordinary incubator, after blank subtraction.
+
+STEPS, IN ORDER
+s1. Open the nitrogen and CO2 cylinders and the house air, and set each line regulator to 2 bar
+   Can be off here: n2_cyl_bar. A small error is 5. It can still change later.
+   Can be off here: co2_cyl_kg. A small error is 0.5. It can still change later.
+   Can be off here: n2_supply_bar. A small error is 0.1. It can still change later.
+   Can be off here: co2_supply_bar. A small error is 0.1. It can still change later.
+   Can be off here: air_supply_bar. A small error is 0.1. It can still change later.
+   Can be off here: n2_gauge_off_bar. A small error is 0.05. It can still change later.
+   Can be off here: co2_gauge_off_bar. A small error is 0.05. It can still change later.
+   Can be off here: air_gauge_off_bar. A small error is 0.05. It can still change later.
+   Reading: nitrogen cylinder gauge, bar. Accepted from 50 to 210. The run stops if it is outside.
+   Reading: CO2 cylinder gauge, bar. Accepted from 45 to 70. The run stops if it is outside.
+   Reading: nitrogen line gauge, bar. Accepted from 1.7 to 2.3. The run stops if it is outside.
+   Reading: CO2 line gauge, bar. Accepted from 1.7 to 2.3. The run stops if it is outside.
+   Reading: air line gauge, bar. Accepted from 1.7 to 2.3. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Close the shutoff valves and zero the three mass flow controllers
+   Can be off here: n2_mfc_zero_sccm. A small error is 2. It can still change later.
+   Can be off here: co2_mfc_zero_sccm. A small error is 0.2. It can still change later.
+   Can be off here: air_mfc_zero_sccm. A small error is 0.2. It can still change later.
+   Can be off here: n2_mfc_gain. A small error is 0.01. It can still change later.
+   Can be off here: co2_mfc_gain. A small error is 0.01. It can still change later.
+   Can be off here: air_mfc_gain. A small error is 0.01. It can still change later.
+   Can be off here: n2_shutoff_leak_sccm. A small error is 1. It can still change later.
+   Reading: nitrogen controller display after zeroing, sccm. Accepted from -2 to 2. The run stops if it is outside.
+   Reading: nitrogen zero correction stored, sccm. Accepted from -40 to 40. The number is only saved.
+   Reading: CO2 zero correction stored, sccm. Accepted from -2 to 2. The number is only saved.
+   Reading: air zero correction stored, sccm. Accepted from -2 to 2. The number is only saved.
+s3. Calibrate the O2 cell on nitrogen and room air, and the infrared CO2 analyser on span gas
+   Can be off here: n2_cyl_o2_pct. A small error is 0.002.
+   Can be off here: room_kpa. A small error is 1. It can still change later.
+   Can be off here: o2_cell_mv_per_kpa. A small error is 0.01. It can still change later.
+   Can be off here: o2_cell_zero_mv. A small error is 0.01. It can still change later.
+   Can be off here: co2_ir_gain. A small error is 0.02. It can still change later.
+   Can be off here: span_gas_co2_pct. A small error is 0.05.
+   Reading: O2 cell output in nitrogen, mV. Accepted from -0.1 to 0.3. The run stops if it is outside.
+   Reading: O2 cell output in room air, mV. Accepted from 8 to 13. The run stops if it is outside.
+   Reading: CO2 analyser span factor. Accepted from 0.8 to 1.2. The run stops if it is outside.
+s4. Set the three flows and check the dry blend on the analysers
+   Can be off here: co2_cyl_purity. A small error is 0.001.
+   Can be off here: air_line_o2_pct. A small error is 0.1. It can still change later.
+   Can be off here: sample_line_air_frac. A small error is 0.002. It can still change later.
+   Reading: nitrogen controller display, sccm. Accepted from 893 to 911. The run stops if it is outside.
+   Reading: CO2 controller display, sccm. Accepted from 49 to 51. The run stops if it is outside.
+   Reading: air controller display, sccm. Accepted from 46.8 to 48.8. The run stops if it is outside.
+   Reading: O2 analyser on the dry blend, %. Accepted from 0.8 to 1.2. The run stops if it is outside.
+   Reading: CO2 analyser on the dry blend, %. Accepted from 4.7 to 5.3. The run stops if it is outside.
+s5. Pass the blend through the heated water bottle and on to the chamber
+   Can be off here: bath_c. A small error is 0.3. It can still change later.
+   Can be off here: bath_probe_off_c. A small error is 0.3. It can still change later.
+   Can be off here: bottle_ml. A small error is 15. It can still change later.
+   Can be off here: gas_train_leak_frac. A small error is 0.02. It can still change later.
+   Can be off here: rotameter_gain. A small error is 0.04. It can still change later.
+   Reading: water bath display, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: water level on the bottle scale, ml. Accepted from 250 to 350. The run stops if it is outside.
+   Reading: rotameter at the chamber inlet, sccm. Accepted from 850 to 1150. The run stops if it is outside.
+s6. Seed the plates, put the treated plate in the chamber, close it and purge
+   Can be off here: chamber_c. A small error is 0.3. It can still change later.
+   Can be off here: chamber_probe_off_c. A small error is 0.2. It can still change later.
+   Can be off here: seal_leak_sccm. A small error is 2. It can still change later.
+   Can be off here: purge_min. A small error is 2.
+   Can be off here: chamber_o2_pct. A small error is 0.1. It can still change later.
+   Can be off here: chamber_co2_pct. A small error is 0.1. It can still change later.
+   Can be off here: cell_counter_gain. A small error is 0.08.
+   Can be off here: cells_treated_k. A small error is 3.
+   Can be off here: cells_control_k. A small error is 3.
+   Can be off here: medium_ml. A small error is 0.05. It can still change later.
+   Can be off here: medium_bicarb_mm. A small error is 1. It can still change later.
+   Reading: purge timer, min. Accepted from 55 to 75. The run stops if it is outside.
+   Reading: chamber temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: O2 analyser on the chamber outlet, %. Accepted from 0.7 to 1.5. The run stops if it is outside.
+   Reading: CO2 analyser on the chamber outlet, %. Accepted from 4.6 to 5.4. The run stops if it is outside.
+   Reading: cover of the treated plate judged by microscope, %. Accepted from 30 to 75. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Hold the plate under flowing gas for 24 hours
+   Can be off here: hold_h. A small error is 0.25.
+   Can be off here: chamber_rh_pct. A small error is 2. It can still change later.
+   Can be off here: rh_sensor_off_pct. A small error is 2. It can still change later.
+   Reading: hold timer, h. Accepted from 23 to 25. The run stops if it is outside.
+   Reading: O2 analyser on the chamber outlet at the end of the hold, %. Accepted from 0.7 to 1.5. The run stops if it is outside.
+   Reading: CO2 analyser on the chamber outlet at the end of the hold, %. Accepted from 4.6 to 5.4. The run stops if it is outside.
+   Reading: chamber temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: chamber humidity sensor, %RH. Accepted from 85 to 100. The number is only saved.
+   Reading: medium pH judged from phenol red. Accepted from 7 to 7.8. The number is only saved.
+   Reading: nitrogen cylinder gauge after the hold, bar. Accepted from 10 to 210. The number is only saved.
+s8. Take out and lyse the plates, add substrate and read luminescence
+   Can be off here: reox_min. A small error is 1.
+   Can be off here: read_gap_min. A small error is 2.
+   Can be off here: reagent_ul. A small error is 2.
+   Can be off here: dispenser_off_ul. A small error is 2.
+   Can be off here: lumi_gain. A small error is 0.05.
+   Can be off here: lumi_background_rlu. A small error is 20.
+   Reading: blank wells, RLU. Accepted from 0 to 500. The run stops if it is outside.
+   Reading: control plate wells, RLU. Accepted from 25000 to 100000. The run stops if it is outside.
+   Reading: bench timer from chamber to lysis, min. Accepted from 0 to 10. The number is only saved.

@@ -1,0 +1,79 @@
+RIG: 96-channel liquid handler compound plate replication
+A 96-channel liquid handler stamps a thawed compound source plate into four replicate assay plates, which then receive a phosphatase and its colour-forming substrate. After a timed incubation the reaction is stopped with sodium hydroxide and absorbance is read at 405 nm. The result is the mean fractional inhibition in the compound wells, scaled between the uninhibited and no-enzyme control wells.
+
+STEPS, IN ORDER
+s1. Thaw the compound source plate on the bench, spin it, scan it and place it on the deck
+   Can be off here: source_mM. A small error is 0.025. It can still change later.
+   Can be off here: source_vol_ul. A small error is 3. It can still change later.
+   Can be off here: source_undissolved_frac. A small error is 0.03. It can still change later.
+   Can be off here: source_turned. A small error is 1.
+   Can be off here: source_swapped. A small error is 1.
+   Can be off here: bench_c. A small error is 1. It can still change later.
+   Can be off here: source_c. A small error is 1. It can still change later.
+   Reading: source barcode read and matched to worklist, 1 is yes. Accepted from 1 to 1. The run stops if it is outside.
+   Reading: precipitate seen by eye, 0 is none. Accepted from 0 to 0. The run stops if it is outside.
+   Reading: source well level judged by eye, ul. Accepted from 30 to 90. The run stops if it is outside.
+   Reading: room thermometer, C. Accepted from 19 to 25. The number is only saved.
+s2. Fill four assay plates with buffer from the bulk dispenser and weigh one
+   Can be off here: buffer_ul. A small error is 1. It can still change later.
+   Can be off here: buffer_cassette_gain. A small error is 0.02.
+   Can be off here: nozzle_blocked_frac. A small error is 0.02.
+   Can be off here: balance_zero_g. A small error is 0.02. It can still change later.
+   Reading: buffer mass in one tared plate, g. Accepted from 4.3 to 4.9. The run stops if it is outside.
+s3. Home the 96-channel head and pick up a fresh rack of tips
+   Can be off here: tips_missing_frac. A small error is 0.0104.
+   Can be off here: tip_leak_frac. A small error is 0.02. It can still change later.
+   Can be off here: head_x_off_mm. A small error is 0.2. It can still change later.
+   Can be off here: head_z_lost_mm. A small error is 0.05. It can still change later.
+   Reading: tip presence sensor count. Accepted from 95.5 to 96.5. The run stops if it is outside.
+   Reading: Z encoder minus commanded position, mm. Accepted from -0.2 to 0.2. The run stops if it is outside.
+   Reading: tip centring over wells judged by eye, mm off. Accepted from 0 to 1.5. The run stops if it is outside.
+s4. Aspirate compound from the source plate, enough for four replicates plus excess
+   Can be off here: source_nest_z_mm. A small error is 0.15.
+   Can be off here: plunger_gain. A small error is 0.02. It can still change later.
+   Can be off here: plunger_stall_ul. A small error is 0.05.
+   Can be off here: tip_clog_frac. A small error is 0.03. It can still change later.
+   Can be off here: bubble_ul. A small error is 0.3.
+   Can be off here: aspirated_ul. A small error is 0.3.
+   Reading: plunger encoder volume, ul. Accepted from 9.8 to 10.2. The run stops if it is outside.
+   Reading: fill height in tips judged by eye, ul. Accepted from 7 to 13. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Dispense compound below the buffer surface in each of the four replicate plates
+   Can be off here: dest_nest_z_mm. A small error is 0.15.
+   Can be off here: dest_turned_plates. A small error is 1.
+   Can be off here: droplet_hang_frac. A small error is 0.04.
+   Can be off here: transferred_ul. A small error is 0.1.
+   Reading: dispenses completed in the run log. Accepted from 4 to 4. The run stops if it is outside.
+   Reading: assay plate barcodes read. Accepted from 3.5 to 4.5. The run stops if it is outside.
+s6. Add chilled enzyme and then substrate with the bulk dispenser to start the reaction
+   Can be off here: enzyme_activity. A small error is 0.05. It can still change later.
+   Can be off here: enzyme_hold_c. A small error is 1. It can still change later.
+   Can be off here: reagent_cassette_gain. A small error is 0.02.
+   Can be off here: substrate_stock_mM. A small error is 0.1.
+   Can be off here: enzyme_well_rel. A small error is 0.05. It can still change later.
+   Can be off here: substrate_well_mM. A small error is 0.03.
+   Can be off here: well_ul. A small error is 2. It can still change later.
+   Reading: enzyme reservoir chiller probe, C. Accepted from 1 to 8. The run stops if it is outside.
+   Reading: reagent mass added to one plate, g. Accepted from 4.5 to 5.1. The number is only saved.
+s7. Seal the plates and move them into the incubator at 30 C
+   Can be off here: incub_c. A small error is 0.3. It can still change later.
+   Can be off here: incub_offset_c. A small error is 0.3. It can still change later.
+   Can be off here: seal_gap_frac. A small error is 0.05. It can still change later.
+   Reading: incubator display, C. Accepted from 29 to 31. The run stops if it is outside.
+s8. Take the plates out after 30 minutes and add sodium hydroxide to stop the reaction
+   Can be off here: pickup_late_min. A small error is 0.5.
+   Can be off here: incub_min. A small error is 0.5.
+   Can be off here: stop_pump_gain. A small error is 0.03.
+   Can be off here: stop_ul. A small error is 1.5.
+   Reading: scheduler log of time in incubator, min. Accepted from 28 to 32. The run stops if it is outside.
+   Reading: stop dispenser volume from pump step count, ul. Accepted from 49 to 51. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s9. Read absorbance at 405 nm and calculate inhibition against the control wells
+   Can be off here: lamp_rel. A small error is 0.05.
+   Can be off here: stray_light_frac. A small error is 0.0005.
+   Can be off here: reader_zero_od. A small error is 0.005.
+   Can be off here: wavelength_off_nm. A small error is 1.
+   Reading: reader lamp self-test, percent of reference. Accepted from 60 to 140. The run stops if it is outside.
+   Reading: uninhibited control wells, OD at 405 nm. Accepted from 0.8 to 1.5. The run stops if it is outside.
+   Reading: no-enzyme control wells, OD at 405 nm. Accepted from 0.02 to 0.12. The run stops if it is outside.
+   Reading: well volume from near-infrared water pathlength, ul. Accepted from 130 to 170. The number is only saved.

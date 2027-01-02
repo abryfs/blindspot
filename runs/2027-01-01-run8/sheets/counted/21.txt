@@ -1,0 +1,47 @@
+RIG: Operant conditioning chamber session
+A food-deprived rat is weighed, placed in a lever-box running a fixed-ratio schedule, and works for food pellets for a set time while a microswitch and a magazine beam count responses and reinforcers. The outcome is the reinforcement rate in reinforcers per minute, read from the session data after the run.
+
+STEPS, IN ORDER
+s1. Power and tare the balance and check it against a 200 g calibration weight
+   Can be off here: balance_zero_g. A small error is 0.05.
+   Can be off here: balance_gain. A small error is 0.001.
+   Can be off here: cal_mass_true_g. A small error is 0.02.
+   Reading: balance tare zero, g. Accepted from -0.5 to 0.5. The run stops if it is outside.
+   Reading: balance reading of standard, g. Accepted from 199 to 201. The run stops if it is outside.
+s2. Weigh the rat to confirm it sits in the deprivation window
+   Can be off here: animal_mass_g. A small error is 1.
+   Can be off here: pan_residue_g. A small error is 0.2.
+   Can be off here: weigh_drift_g. A small error is 0.1.
+   Reading: animal body weight, g. Accepted from 320 to 360. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Load the pellet hopper and weigh a sample of dispensed pellets
+   Can be off here: pellet_mass_mg. A small error is 0.5.
+   Can be off here: dispense_reliability. A small error is 0.01.
+   Can be off here: hopper_fill. A small error is 2.
+   Reading: mean test pellet mass, mg. Accepted from 40 to 50. The run stops if it is outside.
+   Reading: hopper pellet count. Accepted from 100 to 2000. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Place the rat, set the house light and check the lever actuation force
+   Can be off here: lever_spring_n. A small error is 0.005.
+   Can be off here: switch_offset_n. A small error is 0.003.
+   Can be off here: house_lux. A small error is 2.
+   Reading: house light, lux. Accepted from 30 to 80. The run stops if it is outside.
+   Reading: lever actuation force, N. Accepted from 0.1 to 0.3. The run stops if it is outside.
+s5. Run the fixed-ratio session for the set duration while responses earn pellets
+   Can be off here: clock_rate. A small error is 0.002.
+   Can be off here: timer_drift_s. A small error is 1.
+   Can be off here: applied_force_n. A small error is 0.02.
+   Can be off here: chamber_temp_c. A small error is 0.3. It can still change later.
+   Reading: chamber temperature, C. Accepted from 18 to 26. The run stops if it is outside.
+s6. Calibrate the magazine beam counter against its dark and test-pellet readings
+   Can be off here: beam_gain. A small error is 0.005.
+   Can be off here: count_offset. A small error is 0.5.
+   Can be off here: beam_baseline. A small error is 0.2.
+   Reading: feeder beam dark reading. Accepted from -5 to 5. The number is only saved.
+   Reading: feeder beam gain, test pellets. Accepted from 0.9 to 1.1. The run stops if it is outside.
+s7. Read the reinforcement rate from the logged counts and session clock
+   Can be off here: analyzer_gain. A small error is 0.005.
+   Can be off here: analyzer_offset. A small error is 0.1.
+   Can be off here: recorder_slope. A small error is 0.005.
+   Reading: analyzer gain check. Accepted from 0.95 to 1.05. The run stops if it is outside.
+   Reading: cumulative recorder slope, cal pulse. Accepted from 0.9 to 1.1. The number is only saved.

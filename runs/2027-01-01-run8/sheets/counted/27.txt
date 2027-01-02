@@ -1,0 +1,60 @@
+RIG: Centrifugal filter concentration run
+A dilute protein sample is spun through a 30 kDa centrifugal filter in a refrigerated swing-bucket centrifuge, so that buffer passes and retained protein is left in a small volume. Protein is read by A280 on a microvolume spectrophotometer before and after the spin. The result is the fold concentration, which stays near 1 if the membrane does not hold the protein back.
+
+STEPS, IN ORDER
+s1. Blank the microvolume spectrophotometer with buffer and read the A280 of the starting sample
+   Can be off here: stock_mg_ml. A small error is 0.05.
+   Can be off here: stock_haze_a. A small error is 0.01.
+   Can be off here: spectro_path_cm. A small error is 0.002. It can still change later.
+   Can be off here: stray_light_frac. A small error is 0.0005. It can still change later.
+   Can be off here: first_blank_residue_a. A small error is 0.01.
+   Reading: buffer re-read against the stored blank, A280 per cm. Accepted from -0.05 to 0.05. The run stops if it is outside.
+   Reading: starting sample by A280, mg/ml. Accepted from 0.8 to 1.2. The run stops if it is outside.
+   Reading: starting sample A340 baseline, per cm. Accepted from -0.02 to 0.1. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Rinse the filter device with 2 ml buffer in a 5 minute spin and empty it
+   Can be off here: membrane_perm_rel. A small error is 0.08.
+   Can be off here: membrane_leak_frac. A small error is 0.01. It can still change later.
+   Can be off here: rinse_left_ml. A small error is 0.03.
+   Can be off here: rotor_radius_cm. A small error is 0.2.
+   Can be off here: tach_err_rel. A small error is 0.005.
+   Reading: rinse collected, by eye on the tube marks, ml. Accepted from 0.5 to 1.5. The run stops if it is outside.
+s3. Pipette 3.8 ml of sample into the filter device
+   Can be off here: load_pipette_rel. A small error is 0.01.
+   Can be off here: load_air_ml. A small error is 0.03.
+   Can be off here: loaded_ml. A small error is 0.04.
+   Can be off here: load_read_off_ml. A small error is 0.05.
+   Reading: sample level against the device marks, ml. Accepted from 3.5 to 4.1. The run stops if it is outside.
+s4. Weigh the loaded device and make up a counterbalance to match
+   Can be off here: device_dry_g. A small error is 0.05.
+   Can be off here: balance_gain_rel. A small error is 0.001.
+   Can be off here: balance_drift_g. A small error is 0.01. It can still change later.
+   Can be off here: counter_mass_g. A small error is 0.03.
+   Reading: counterbalance minus device on the balance, g. Accepted from -0.1 to 0.1. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Load the rotor and start the spin at 4000 g, 4 C, for 20 minutes
+   Can be off here: spin_rpm. A small error is 20. It can still change later.
+   Can be off here: spin_min. A small error is 0.1. It can still change later.
+   Can be off here: chamber_c. A small error is 1. It can still change later.
+   Can be off here: chamber_sensor_off_c. A small error is 1.
+   Reading: imbalance alarm, 0 clear or 1 tripped. Accepted from 0 to 0.5. The run stops if it is outside.
+   Reading: centrifuge speed display, rpm. Accepted from 4487.59 to 4687.59. The run stops if it is outside.
+   Reading: centrifuge chamber temperature display, C. Accepted from 1 to 8. The run stops if it is outside.
+s6. Let the rotor stop, take the device out and read the retentate level
+   Can be off here: retentate_ml. A small error is 0.03.
+   Can be off here: sit_min. A small error is 2.
+   Can be off here: end_read_off_ml. A small error is 0.03.
+   Reading: run time on the centrifuge display, min. Accepted from 19 to 21. The run stops if it is outside.
+   Reading: retentate level against the device marks, ml. Accepted from 0.25 to 0.6. The run stops if it is outside.
+   Reading: filtrate level against the tube marks, ml. Accepted from 3 to 3.9. The number is only saved.
+s7. Wash down the membrane with the retentate by pipetting and recover it to a clean tube
+   Can be off here: resuspended_frac. A small error is 0.03.
+   Can be off here: left_behind_ml. A small error is 0.01.
+   Can be off here: recovered_ml. A small error is 0.02.
+   Can be off here: filtrate_carry_ml. A small error is 0.005.
+   Reading: recovered volume from the pipette dial, ml. Accepted from 0.2 to 0.6. The run stops if it is outside.
+s8. Blank the spectrophotometer again, read the A280 of the retentate and calculate the fold concentration
+   Can be off here: second_blank_residue_a. A small error is 0.01.
+   Can be off here: retentate_haze_a. A small error is 0.05.
+   Can be off here: drop_ul. A small error is 0.1.
+   Reading: buffer re-read against the second blank, A280 per cm. Accepted from -0.05 to 0.05. The run stops if it is outside.

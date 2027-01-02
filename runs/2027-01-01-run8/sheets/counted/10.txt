@@ -1,0 +1,70 @@
+RIG: Rat treadmill lactate session
+A matched pair of rats, one given a test compound and one given vehicle, runs side by side on a motorised inclined treadmill for 20 minutes. Tail blood is taken at rest and one minute after the belt stops, and lactate is read on a handheld strip meter. The result is how much smaller the lactate rise is in the treated rat than in the vehicle rat, in mmol/L.
+
+STEPS, IN ORDER
+s1. Switch on the lactate meter, open a strip vial and run the control solution
+   Can be off here: strip_activity. A small error is 0.03. It can still change later.
+   Can be off here: control_true_mM. A small error is 0.1.
+   Can be off here: thermistor_off_c. A small error is 0.5. It can still change later.
+   Can be off here: meter_zero_mM. A small error is 0.1. It can still change later.
+   Can be off here: room_c. A small error is 1. It can still change later.
+   Reading: control solution on the lactate meter, mmol/L. Accepted from 3.4 to 4.6. The run stops if it is outside.
+   Reading: meter's own temperature display, C. Accepted from 15 to 35. The run stops if it is outside.
+   Reading: room thermometer, C. Accepted from 19 to 25. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Set belt speed, incline and grid current, and time the empty belt by its tape mark
+   Can be off here: roller_mm. A small error is 0.3.
+   Can be off here: encoder_gain. A small error is 0.01. It can still change later.
+   Can be off here: motor_rpm. A small error is 1. It can still change later.
+   Can be off here: bench_tilt_deg. A small error is 0.3.
+   Can be off here: incline_deg. A small error is 0.3. It can still change later.
+   Can be off here: grid_ma. A small error is 0.03. It can still change later.
+   Reading: belt speed on the console from the motor encoder, m/min. Accepted from 19.5 to 20.5. The run stops if it is outside.
+   Reading: empty belt speed from tape mark laps and stopwatch, m/min. Accepted from 19 to 21. The run stops if it is outside.
+   Reading: incline on the frame scale, degrees. Accepted from 9.5 to 10.5. The run stops if it is outside.
+   Reading: grid current on a meter across the dry bars, mA. Accepted from 0.4 to 0.6. The run stops if it is outside.
+s3. Weigh the rats and give compound or vehicle by gavage
+   Can be off here: balance_off_g. A small error is 0.3.
+   Can be off here: treated_mass_g. A small error is 5.
+   Can be off here: stock_mg_ml. A small error is 0.06.
+   Can be off here: vehicle_drug_mg_ml. A small error is 0.01.
+   Can be off here: given_ml. A small error is 0.03.
+   Can be off here: dose_lost_frac. A small error is 0.03.
+   Reading: 200 g check weight on the balance, g. Accepted from 199 to 201. The run stops if it is outside.
+   Reading: treated rat on the balance, g. Accepted from 250 to 350. The run stops if it is outside.
+   Reading: syringe volume given minus volume calculated, ml. Accepted from -0.1 to 0.1. The run stops if it is outside.
+s4. Settle the rats in their lanes on the still belt and take the resting tail blood readings
+   Can be off here: rest_treated_mM. A small error is 0.2.
+   Can be off here: rest_vehicle_mM. A small error is 0.2.
+   Can be off here: rest_tail_fluid_frac. A small error is 0.03.
+   Can be off here: wait_min. A small error is 3.
+   Reading: resting lactate of the treated rat on the meter, mmol/L. Accepted from 0.6 to 2.5. The run stops if it is outside.
+   Reading: resting lactate of the vehicle rat on the meter, mmol/L. Accepted from 0.6 to 2.5. The run stops if it is outside.
+   Reading: minutes since dosing by the wall clock. Accepted from 50 to 75. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Start the belt and run both rats for 20 minutes
+   Can be off here: belt_slip_frac. A small error is 0.01. It can still change later.
+   Can be off here: run_min. A small error is 0.2.
+   Can be off here: treated_rest_frac. A small error is 0.02.
+   Can be off here: vehicle_rest_frac. A small error is 0.02.
+   Can be off here: grid_shunt_frac. A small error is 0.05. It can still change later.
+   Reading: belt speed on the console during the run, m/min. Accepted from 19.5 to 20.5. The run stops if it is outside.
+   Reading: run time on the bench stopwatch, min. Accepted from 19.5 to 20.5. The run stops if it is outside.
+   Reading: treated lane time on the grid from the lane counter, s. Accepted from 0 to 180. The run stops if it is outside.
+   Reading: vehicle lane time on the grid from the lane counter, s. Accepted from 0 to 180. The run stops if it is outside.
+s6. Stop the belt and draw tail blood into fluoride capillary tubes one minute later
+   Can be off here: delay_treated_min. A small error is 0.3.
+   Can be off here: delay_vehicle_min. A small error is 0.3.
+   Can be off here: post_tail_fluid_frac. A small error is 0.03.
+   Can be off here: tube_ul. A small error is 2.
+   Can be off here: fluoride_frac. A small error is 0.05.
+   Reading: treated rat draw time after belt stop, written from the timer, min. Accepted from 0.5 to 2. The number is only saved.
+   Reading: vehicle rat draw time after belt stop, written from the timer, min. Accepted from 0.5 to 2. The number is only saved.
+   Reading: blood level against the capillary fill line, ul. Accepted from 14 to 26. The run stops if it is outside.
+s7. Read the tubes on the lactate meter and work out the difference in lactate rise
+   Can be off here: tube_wait_min. A small error is 3.
+   Can be off here: strip_drop_ul. A small error is 0.2.
+   Can be off here: sample_below_room_c. A small error is 1.
+   Reading: strip fill sensed by the meter's fill electrode, fraction. Accepted from 0.95 to 1.05. The run stops if it is outside.
+   Reading: meter's own temperature display at the final readings, C. Accepted from 15 to 35. The run stops if it is outside.
+   Reading: minutes from draw to strip, from the written times. Accepted from 0 to 30. The number is only saved.

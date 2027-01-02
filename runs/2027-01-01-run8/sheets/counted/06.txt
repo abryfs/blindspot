@@ -1,0 +1,75 @@
+RIG: Automated cell counter before seeding
+Adherent cells are detached, stained with trypan blue and counted on an imaging cell counter, and the count sets the dilution used to seed a 96-well plate. The wells get a growth-inhibiting compound or vehicle for 72 hours and are read with resazurin. The result is the fractional inhibition of signal in treated wells relative to vehicle wells.
+
+STEPS, IN ORDER
+s1. Look at the flask, detach the cells and resuspend them in 10 ml of medium
+   Can be off here: flask_total_m. A small error is 1.
+   Can be off here: dead_frac. A small error is 0.02. It can still change later.
+   Can be off here: clump_frac. A small error is 0.03. It can still change later.
+   Can be off here: resuspend_ml. A small error is 0.1.
+   Reading: flask confluence by eye before detaching, percent. Accepted from 60 to 95. The run stops if it is outside.
+   Reading: suspension volume on the tube graduations, ml. Accepted from 9 to 11. The number is only saved.
+s2. Mix 10 ul of the suspension with 10 ul of trypan blue
+   Can be off here: sample_tip_loss_ul. A small error is 0.3.
+   Can be off here: sample_ul. A small error is 0.3.
+   Can be off here: trypan_ul. A small error is 0.3.
+   Can be off here: trypan_pct. A small error is 0.02.
+   Can be off here: tube_settled_frac. A small error is 0.03.
+   No reading is taken at this step.
+s3. Load the counting slide, insert it in the counter and focus
+   Can be off here: chamber_um. A small error is 3.
+   Can be off here: bubble_frac. A small error is 0.02.
+   Can be off here: focus_off_um. A small error is 3. It can still change later.
+   Reading: sharpness of cell edges on the counter screen, relative. Accepted from 0.7 to 1.05. The run stops if it is outside.
+   Reading: bubbles or unfilled area seen in the chamber, percent. Accepted from -1 to 15. The run stops if it is outside.
+s4. Run the count and save live density, viability and mean cell size
+   Can be off here: mag_err. A small error is 0.01.
+   Can be off here: lamp_rel. A small error is 0.05. It can still change later.
+   Can be off here: optics_specks. A small error is 2.
+   Can be off here: cell_um. A small error is 0.7.
+   Reading: counter live density, million per ml. Accepted from 0.4 to 3. The run stops if it is outside.
+   Reading: counter viability, percent. Accepted from 85 to 100. The run stops if it is outside.
+   Reading: counter mean cell diameter, um. Accepted from 11 to 20. The number is only saved.
+   Reading: counter background brightness, relative. Accepted from 0.7 to 1.3. The run stops if it is outside.
+s5. Dilute the suspension to the seeding density using the counted live density
+   Can be off here: stock_pipette_gain. A small error is 0.01.
+   Can be off here: stock_ml. A small error is 0.01.
+   Can be off here: diluent_ml. A small error is 0.1.
+   Can be off here: stock_settled_frac. A small error is 0.03. It can still change later.
+   Reading: calculated suspension volume to add, ml. Accepted from 0.15 to 2. The run stops if it is outside.
+   Reading: final volume on the tube graduations, ml. Accepted from 11 to 13. The run stops if it is outside.
+s6. Dispense 100 ul per well from a trough with a multichannel pipette
+   Can be off here: multichannel_gain. A small error is 0.02.
+   Can be off here: well_ul. A small error is 2.
+   Can be off here: trough_settling. A small error is 0.02.
+   Can be off here: vehicle_cells_k. A small error is 0.4.
+   Can be off here: treated_cells_k. A small error is 0.4.
+   Reading: cells in a saved 10x image of one vehicle well. Accepted from 200 to 700. The number is only saved.
+s7. Add compound or vehicle to the wells and put the plate in the incubator
+   Can be off here: dose_ul. A small error is 0.3.
+   Can be off here: compound_active_frac. A small error is 0.05. It can still change later.
+   Can be off here: dmso_pct. A small error is 0.02.
+   Can be off here: incubator_off_c. A small error is 0.2.
+   Can be off here: incubator_c. A small error is 0.2. It can still change later.
+   Can be off here: co2_off_pct. A small error is 0.2.
+   Can be off here: co2_pct. A small error is 0.2. It can still change later.
+   Reading: incubator temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. End the 72 hour incubation and look at the wells under the microscope
+   Can be off here: hours_off. A small error is 1.
+   Can be off here: evap_frac. A small error is 0.02.
+   Can be off here: attach_frac. A small error is 0.04.
+   Can be off here: contaminant_k_eq. A small error is 0.1.
+   Reading: incubator temperature display at the end, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display at the end, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: vehicle well confluence by eye, percent. Accepted from 20 to 90. The run stops if it is outside.
+   Reading: cloudiness of the medium by eye, score. Accepted from 0 to 1. The run stops if it is outside.
+s9. Add resazurin, wait two hours, read fluorescence and calculate inhibition
+   Can be off here: resazurin_ul. A small error is 0.3.
+   Can be off here: dye_h. A small error is 0.1.
+   Can be off here: reader_gain. A small error is 0.03.
+   Can be off here: reader_offset_rfu. A small error is 10.
+   Reading: blank wells, RFU. Accepted from 1000 to 4000. The number is only saved.
+   Reading: vehicle wells minus blank, RFU. Accepted from 5000 to 35000. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

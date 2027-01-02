@@ -1,0 +1,76 @@
+RIG: Plate reader fluorescence kinetics run
+A 96-well plate reader follows the release of fluorescent AMC from a peptide substrate by a protease at 37 C, in wells with a test activator and in vehicle wells. Substrate is added by the on-board injector and the plate is read from above once a minute for 20 minutes. The result is the rate in treated wells minus the rate in vehicle wells, in nM AMC per minute, converted from counts with an AMC standard on the same plate.
+
+STEPS, IN ORDER
+s1. Switch on the reader, let it run its self-test and heat the chamber to 37 C
+   Can be off here: block_c. A small error is 0.3. It can still change later.
+   Can be off here: block_sensor_off_c. A small error is 0.3. It can still change later.
+   Can be off here: lamp_rel. A small error is 0.03. It can still change later.
+   Can be off here: ref_diode_gain. A small error is 0.02. It can still change later.
+   Can be off here: ex_off_nm. A small error is 1.
+   Can be off here: dark_counts. A small error is 10. It can still change later.
+   Reading: chamber temperature on the reader display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: lamp reference diode in the self-test, percent of nominal. Accepted from 70 to 130. The run stops if it is outside.
+   Reading: lamp line position in the wavelength self-test, nm from nominal. Accepted from -3 to 3. The run stops if it is outside.
+   Reading: dark counts with the shutter closed. Accepted from 0 to 200. The run stops if it is outside.
+s2. Adjust the assay buffer to pH 7.5 and dilute the substrate stock into it
+   Can be off here: ph_meter_off. A small error is 0.03.
+   Can be off here: buffer_ph. A small error is 0.05.
+   Can be off here: sub_stock_mM. A small error is 0.5.
+   Can be off here: sub_stock_ul. A small error is 1.
+   Can be off here: sub_buffer_ml. A small error is 0.05.
+   Can be off here: sub_free_amc_frac. A small error is 0.001. It can still change later.
+   Reading: pH meter in the pH 7.00 standard. Accepted from 6.9 to 7.1. The run stops if it is outside.
+   Reading: assay buffer on the pH meter. Accepted from 7.4 to 7.6. The run stops if it is outside.
+   Reading: substrate tube level against the graduations, ml. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s3. Thaw the enzyme, dilute it in assay buffer and hold it on ice
+   Can be off here: enz_stock_nM. A small error is 50.
+   Can be off here: enz_active_frac. A small error is 0.05. It can still change later.
+   Can be off here: enz_stock_ul. A small error is 0.3.
+   Can be off here: enz_buffer_ml. A small error is 0.04.
+   Can be off here: ice_c. A small error is 1. It can still change later.
+   Can be off here: ice_hold_min. A small error is 5.
+   Reading: enzyme tube level against the graduations, ml. Accepted from 3.6 to 4.4. The run stops if it is outside.
+   Reading: thermometer in the ice bucket, C. Accepted from -1 to 6. The number is only saved.
+s4. Pipette enzyme, activator or vehicle, and AMC standard into the plate
+   Can be off here: enz_well_ul. A small error is 1.
+   Can be off here: cmpd_work_uM. A small error is 1.5.
+   Can be off here: cmpd_well_ul. A small error is 1.
+   Can be off here: carryover_frac. A small error is 0.002.
+   Can be off here: std_uM. A small error is 0.15.
+   Can be off here: std_well_ul. A small error is 2.
+   Reading: sample well level judged by eye, ul. Accepted from 80 to 120. The run stops if it is outside.
+   Reading: standard well level judged by eye, ul. Accepted from 120 to 180. The run stops if it is outside.
+s5. Load the plate in the reader and incubate for 15 minutes
+   Can be off here: bench_c. A small error is 1.5.
+   Can be off here: well_c. A small error is 0.5. It can still change later.
+   Can be off here: preinc_min. A small error is 1.
+   Can be off here: evap_ul. A small error is 1. It can still change later.
+   Can be off here: plate_seat_mm. A small error is 0.2. It can still change later.
+   Reading: chamber temperature on the display at the end of incubation, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubation time on the run log, min. Accepted from 13 to 20. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Let the reader set its gain on the standard well, then read the standard and blank wells
+   Can be off here: pmt_sens. A small error is 0.02. It can still change later.
+   Can be off here: focus_off_mm. A small error is 0.3. It can still change later.
+   Can be off here: plastic_glow_uM. A small error is 0.01.
+   Reading: gain chosen by the reader. Accepted from 4 to 20. The run stops if it is outside.
+   Reading: standard well, lamp-corrected counts. Accepted from 30000 to 62000. The run stops if it is outside.
+   Reading: blank well, lamp-corrected counts. Accepted from -100 to 2000. The run stops if it is outside.
+s7. Prime the injector, inject substrate into the wells and shake
+   Can be off here: inj_cal. A small error is 0.02.
+   Can be off here: inj_air_ul. A small error is 1.
+   Can be off here: inj_ul. A small error is 1.
+   Can be off here: sub_line_c. A small error is 1.5. It can still change later.
+   Can be off here: shake_s. A small error is 0.5.
+   Reading: injector test shots on the balance before the run, mg per shot. Accepted from 47 to 53. The run stops if it is outside.
+   Reading: shake time on the run log, s. Accepted from 3 to 10. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Read every minute for 20 minutes, fit the slopes and take treated minus vehicle
+   Can be off here: bleach_per_read. A small error is 0.0005.
+   Can be off here: light_leak_counts. A small error is 20.
+   Can be off here: bubble_frac. A small error is 0.03.
+   Reading: chamber temperature on the display during the read, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: vehicle wells, raw counts at the last read. Accepted from 500 to 60000. The run stops if it is outside.
+   Reading: vehicle well rate against past runs, nM per min. Accepted from 20 to 55. The run stops if it is outside.
+   Reading: lamp reference diode during the read, percent of nominal. Accepted from 70 to 130. The number is only saved.

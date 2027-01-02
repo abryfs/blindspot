@@ -1,0 +1,68 @@
+RIG: Stream oxygen survey with a multiparameter sonde
+A hand-held multiparameter sonde is calibrated at the vehicle and used to log dissolved oxygen in a small stream, upstream of a trial aerator and then downstream of it. The optical oxygen sensor responds to oxygen partial pressure, and the meter turns this into mg/L using its own temperature, conductivity and stored calibration. The result is the downstream reading minus the upstream reading, in mg/L.
+
+STEPS, IN ORDER
+s1. Calibrate the optical oxygen sensor in the damp calibration cup, using the pressure from the handset barometer
+   Can be off here: air_mmhg. A small error is 3. It can still change later.
+   Can be off here: barometer_off_mmhg. A small error is 2. It can still change later.
+   Can be off here: cup_temp_c. A small error is 1. It can still change later.
+   Can be off here: thermistor_off_c. A small error is 0.1. It can still change later.
+   Can be off here: cup_humidity. A small error is 0.05.
+   Can be off here: cap_sensitivity. A small error is 0.02. It can still change later.
+   Reading: handset barometer, mmHg. Accepted from 735 to 775. The run stops if it is outside.
+   Reading: sonde temperature in the cup, C. Accepted from 10 to 30. The run stops if it is outside.
+   Reading: oxygen calibration gain shown by the handset. Accepted from 0.85 to 1.15. The run stops if it is outside.
+s2. Rinse the sonde and calibrate conductivity in the 1413 uS/cm standard
+   Can be off here: std_us. A small error is 10.
+   Can be off here: std_temp_c. A small error is 1.
+   Can be off here: cell_k. A small error is 0.02. It can still change later.
+   Reading: cell constant after calibration, per cm. Accepted from 4.5 to 5.5. The run stops if it is outside.
+   Reading: sonde temperature in the standard, C. Accepted from 10 to 30. The number is only saved.
+s3. Lower the sonde at the upstream station until the handset shows the working depth
+   Can be off here: river_c. A small error is 0.5. It can still change later.
+   Can be off here: river_us. A small error is 15. It can still change later.
+   Can be off here: depth_off_m. A small error is 0.02. It can still change later.
+   Can be off here: up_depth_m. A small error is 0.03. It can still change later.
+   Reading: sonde depth upstream, m. Accepted from 0.3 to 0.5. The run stops if it is outside.
+   Reading: water temperature upstream, C. Accepted from 8 to 24. The run stops if it is outside.
+   Reading: specific conductance upstream, uS/cm. Accepted from 300 to 500. The run stops if it is outside.
+s4. Let the sensors settle and log the upstream dissolved oxygen
+   Can be off here: river_do_mgl. A small error is 0.15. It can still change later.
+   Can be off here: response_s. A small error is 5. It can still change later.
+   Can be off here: up_cut_short_min. A small error is 0.5.
+   Can be off here: up_settle_min. A small error is 0.5.
+   Can be off here: up_bubble. A small error is 0.01.
+   Reading: logged upstream dissolved oxygen, mg/L. Accepted from 4 to 7.5. The run stops if it is outside.
+   Reading: oxygen change over the last 30 s, % saturation. Accepted from -1 to 1. The run stops if it is outside.
+   Reading: upstream settling time from the log, min. Accepted from 4 to 8. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Start the aerator and set the air flow on the rotameter
+   Can be off here: air_lpm. A small error is 1.5. It can still change later.
+   Can be off here: rotameter_gain. A small error is 0.04. It can still change later.
+   Can be off here: hose_leak. A small error is 0.03. It can still change later.
+   Reading: rotameter air flow, L/min. Accepted from 36 to 44. The run stops if it is outside.
+   Reading: air line pressure gauge, kPa. Accepted from 15 to 25. The number is only saved.
+s6. Wait for the aerated water to travel down to the downstream station
+   Can be off here: wait_cut_short_min. A small error is 2.
+   Can be off here: wait_min. A small error is 2.
+   Can be off here: stream_ms. A small error is 0.03. It can still change later.
+   Can be off here: reach_m. A small error is 3.
+   Reading: waiting time on the watch, min. Accepted from 25 to 45. The run stops if it is outside.
+   Reading: float speed at the surface, m/s. Accepted from 0.2 to 0.6. The number is only saved.
+   Reading: rotameter air flow at the end of the wait, L/min. Accepted from 34 to 46. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Lower the sonde at the marked downstream station to the working depth
+   Can be off here: down_depth_m. A small error is 0.03. It can still change later.
+   Can be off here: down_lateral_m. A small error is 0.2. It can still change later.
+   Can be off here: plume_half_m. A small error is 0.2. It can still change later.
+   Reading: sonde depth downstream, m. Accepted from 0.3 to 0.5. The run stops if it is outside.
+   Reading: specific conductance downstream, uS/cm. Accepted from 300 to 500. The run stops if it is outside.
+   Reading: tape distance from the station line, m. Accepted from -0.7 to 0.7. The number is only saved.
+s8. Let the sensors settle, log the downstream dissolved oxygen and subtract the upstream value
+   Can be off here: down_cut_short_min. A small error is 0.5.
+   Can be off here: down_settle_min. A small error is 0.5.
+   Can be off here: sensor_film. A small error is 0.01.
+   Can be off here: down_bubble. A small error is 0.01.
+   Reading: water temperature downstream, C. Accepted from 8 to 24. The run stops if it is outside.
+   Reading: sonde depth during the downstream log, m. Accepted from 0.3 to 0.5. The run stops if it is outside.
+   Reading: downstream settling time from the log, min. Accepted from 4 to 8. The number is only saved.

@@ -1,0 +1,75 @@
+RIG: HPLC-UV run with autosampler
+A reversed-phase HPLC with a cooled autosampler and a UV detector measures one analyte in a control extract and a treated extract. Peak areas are turned into concentrations with an external standard injected at the start of the sequence and checked again at the end. The result is the treated minus control concentration in the original extract, in ug/ml.
+
+STEPS, IN ORDER
+s1. Mix the mobile phase from organic solvent and pH 3.0 buffer, and prime the pump through the degasser
+   Can be off here: organic_ml. A small error is 2. It can still change later.
+   Can be off here: buffer_ml. A small error is 3.
+   Can be off here: buffer_ph. A small error is 0.03.
+   Can be off here: ph_meter_offset. A small error is 0.03.
+   Can be off here: dissolved_air_frac. A small error is 0.05. It can still change later.
+   Reading: pH meter in the buffer. Accepted from 2.9 to 3.1. The run stops if it is outside.
+   Reading: organic solvent in the measuring cylinder, ml. Accepted from 395 to 405. The run stops if it is outside.
+   Reading: buffer in the measuring cylinder, ml. Accepted from 590 to 610. The run stops if it is outside.
+s2. Start the flow, heat the column oven to 35 C and equilibrate the column for 30 minutes
+   Can be off here: pump_delivery_frac. A small error is 0.005. It can still change later.
+   Can be off here: column_temp_c. A small error is 0.3. It can still change later.
+   Can be off here: oven_sensor_offset_c. A small error is 0.3. It can still change later.
+   Can be off here: column_resistance. A small error is 0.05. It can still change later.
+   Can be off here: pressure_sensor_offset_bar. A small error is 2. It can still change later.
+   Can be off here: column_plates. A small error is 500. It can still change later.
+   Can be off here: column_volumes_run. A small error is 1.
+   Reading: pump pressure display, bar. Accepted from 120 to 180. The run stops if it is outside.
+   Reading: column oven display, C. Accepted from 34 to 36. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Light the detector lamp, let it self-test, set the wavelength and autozero the baseline
+   Can be off here: lamp_output_frac. A small error is 0.05. It can still change later.
+   Can be off here: wavelength_offset_nm. A small error is 0.3. It can still change later.
+   Can be off here: background_mau. A small error is 0.3. It can still change later.
+   Reading: lamp energy on the sample photodiode, counts. Accepted from 40000 to 200000. The run stops if it is outside.
+   Reading: deuterium line found at lamp self-test, nm. Accepted from 655.1 to 657.1. The run stops if it is outside.
+   Reading: baseline after autozero, mAU. Accepted from -1 to 1. The run stops if it is outside.
+s4. Weigh the reference standard and make it up to the mark in a volumetric flask
+   Can be off here: std_mass_mg. A small error is 0.03.
+   Can be off here: balance_gain. A small error is 0.0003.
+   Can be off here: std_flask_ml. A small error is 0.15.
+   Can be off here: std_purity_frac. A small error is 0.005. It can still change later.
+   Reading: balance with the 100 mg check weight, mg. Accepted from 99.9 to 100.1. The run stops if it is outside.
+   Reading: balance display for the standard, mg. Accepted from 9.8 to 10.2. The run stops if it is outside.
+s5. Dilute and filter the control and treated extracts into vials and load the cooled tray
+   Can be off here: pipette_gain. A small error is 0.008.
+   Can be off here: control_extract_ul. A small error is 0.8.
+   Can be off here: treated_extract_ul. A small error is 0.8.
+   Can be off here: diluent_ul. A small error is 5.
+   Can be off here: filter_recovery_frac. A small error is 0.01.
+   Can be off here: control_in_treated_frac. A small error is 0.002.
+   Can be off here: tray_temp_c. A small error is 0.5. It can still change later.
+   Can be off here: tray_sensor_offset_c. A small error is 0.5. It can still change later.
+   Reading: control vial fill level by eye, ul. Accepted from 700 to 1300. The run stops if it is outside.
+   Reading: treated vial fill level by eye, ul. Accepted from 700 to 1300. The run stops if it is outside.
+   Reading: autosampler tray display, C. Accepted from 3 to 7. The run stops if it is outside.
+s6. Inject the standard and then a blank, and store the response factor
+   Can be off here: syringe_delivery_frac. A small error is 0.005. It can still change later.
+   Can be off here: needle_height_error_mm. A small error is 0.3. It can still change later.
+   Can be off here: std_bubble_ul. A small error is 0.05.
+   Can be off here: carryover_frac. A small error is 0.0003. It can still change later.
+   Can be off here: start_delay_min. A small error is 0.01.
+   Reading: standard retention time, min. Accepted from 7.2 to 7.8. The run stops if it is outside.
+   Reading: standard plate count. Accepted from 5000 to 20000. The run stops if it is outside.
+   Reading: standard peak area, mAU min. Accepted from 42 to 57. The number is only saved.
+   Reading: blank peak after the standard, percent of standard. Accepted from 0 to 0.5. The run stops if it is outside.
+s7. Run the queued control and treated injections overnight
+   Can be off here: control_bubble_ul. A small error is 0.05.
+   Can be off here: treated_bubble_ul. A small error is 0.05.
+   Can be off here: queue_delay_h. A small error is 1.
+   Reading: pump pressure against the alarm limits, bar. Accepted from 20 to 400. The run stops if it is outside.
+   Reading: column oven display, C. Accepted from 34 to 36. The run stops if it is outside.
+   Reading: autosampler tray display in the run log, C. Accepted from 3 to 7. The number is only saved.
+   Reading: control peak retention time, min. Accepted from 7.2 to 7.8. The number is only saved.
+s8. Inject the closing standard, integrate the sample peaks and read the treated minus control concentration
+   Can be off here: closing_bubble_ul. A small error is 0.05.
+   Can be off here: control_baseline_error_mau. A small error is 0.1.
+   Can be off here: treated_baseline_error_mau. A small error is 0.1.
+   Reading: closing standard against the opening standard, percent. Accepted from 95 to 105. The run stops if it is outside.
+   Reading: closing standard retention time, min. Accepted from 7.2 to 7.8. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

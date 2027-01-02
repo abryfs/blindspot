@@ -1,0 +1,74 @@
+RIG: Vibratome acute hippocampal slice run
+A chilled mouse brain block is cut into 300 um hippocampal slices on a vibratome, and the slices are recovered in warm oxygenated solution. One slice is moved to a recording chamber, where a potentiating drug is washed in after a baseline. The result is the percent change in field EPSP slope from baseline.
+
+STEPS, IN ORDER
+s1. Weigh and dissolve the sucrose cutting solution, bubble it with carbogen, and measure osmolality and pH
+   Can be off here: balance_off_g. A small error is 0.05.
+   Can be off here: water_off_ml. A small error is 5.
+   Can be off here: cut_osm. A small error is 3. It can still change later.
+   Can be off here: osmometer_off. A small error is 2. It can still change later.
+   Can be off here: gas_co2_pct. A small error is 0.1. It can still change later.
+   Can be off here: ph_meter_off. A small error is 0.02. It can still change later.
+   Can be off here: rotameter_off_l_min. A small error is 0.03. It can still change later.
+   Can be off here: carbogen_l_min. A small error is 0.05. It can still change later.
+   Reading: freezing point osmometer, mOsm/kg. Accepted from 300 to 320. The run stops if it is outside.
+   Reading: pH meter in bubbled solution. Accepted from 7.25 to 7.45. The run stops if it is outside.
+   Reading: carbogen rotameter, L/min. Accepted from 0.3 to 0.8. The run stops if it is outside.
+s2. Pack the ice tray, fill the slicing chamber with cutting solution and let it chill
+   Can be off here: chamber_c. A small error is 0.5. It can still change later.
+   Can be off here: ice_fill. A small error is 0.05. It can still change later.
+   Can be off here: probe_off_c. A small error is 0.3. It can still change later.
+   Reading: thermocouple in slicing chamber, C. Accepted from 0 to 4. The run stops if it is outside.
+s3. Mount a new blade, set the amplitude and trim the vertical deflection with the optical blade checker
+   Can be off here: blade_dull. A small error is 0.05. It can still change later.
+   Can be off here: z_deflect_um. A small error is 0.2. It can still change later.
+   Can be off here: vibrocheck_off_um. A small error is 0.1.
+   Can be off here: amp_off_mm. A small error is 0.03. It can still change later.
+   Reading: optical blade checker vertical deflection, um. Accepted from 0 to 1. The run stops if it is outside.
+   Reading: amplitude shown on controller, mm. Accepted from 0.8 to 1.2. The number is only saved.
+s4. Remove the brain into cold solution, trim the block and glue it to the specimen plate
+   Can be off here: dissect_s. A small error is 10.
+   Can be off here: block_tilt_deg. A small error is 2.
+   Can be off here: glue_hold. A small error is 0.03. It can still change later.
+   Reading: stopwatch from decapitation to cold solution, s. Accepted from 20 to 120. The number is only saved.
+   Reading: block movement when nudged with a brush, mm. Accepted from 0 to 0.5. The run stops if it is outside.
+   Reading: block tilt judged by eye, degrees. Accepted from -10 to 10. The run stops if it is outside.
+s5. Cut 300 um slices at slow advance and collect six of them
+   Can be off here: stage_gain. A small error is 0.01.
+   Can be off here: advance_gain. A small error is 0.03.
+   Can be off here: slice_um. A small error is 5.
+   Can be off here: dead_um. A small error is 4.
+   Reading: section thickness shown on controller, um. Accepted from 290 to 310. The number is only saved.
+   Reading: thermocouple in slicing chamber during cutting, C. Accepted from 0 to 4. The run stops if it is outside.
+   Reading: whole slices collected, of six. Accepted from 4 to 6.5. The run stops if it is outside.
+s6. Recover the slices at 34 C for 30 minutes in the bubbled holding chamber
+   Can be off here: recover_bath_off_c. A small error is 0.4.
+   Can be off here: recover_cool_c. A small error is 0.3.
+   Can be off here: recover_min_err. A small error is 1.
+   Can be off here: recover_frit_open. A small error is 0.05.
+   Reading: water bath display, C. Accepted from 33 to 35. The run stops if it is outside.
+   Reading: carbogen rotameter at holding chamber line, L/min. Accepted from 0.3 to 0.8. The run stops if it is outside.
+   Reading: recovery time in notebook, min. Accepted from 25 to 45. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s7. Place a slice in the recording chamber, position the electrodes and record a 20 minute baseline
+   Can be off here: pump_gain. A small error is 0.04.
+   Can be off here: perf_ml_min. A small error is 0.1. It can still change later.
+   Can be off here: rec_c. A small error is 0.3. It can still change later.
+   Can be off here: rec_probe_off_c. A small error is 0.3. It can still change later.
+   Can be off here: elec_off_um. A small error is 15. It can still change later.
+   Can be off here: stim_gain. A small error is 0.03. It can still change later.
+   Can be off here: amp_gain. A small error is 0.01. It can still change later.
+   Can be off here: creep_pct. A small error is 1.5. It can still change later.
+   Reading: perfusion collected in a cylinder over one minute, ml. Accepted from 1.5 to 2.5. The run stops if it is outside.
+   Reading: recording bath thermistor, C. Accepted from 31 to 33. The run stops if it is outside.
+   Reading: baseline field EPSP slope, mV/ms. Accepted from 0.1 to 0.35. The run stops if it is outside.
+   Reading: baseline slope change over 20 minutes, percent. Accepted from -10 to 10. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Add the drug to the perfusion reservoir, wash it in for 30 minutes and read the change in field EPSP slope
+   Can be off here: stock_mm. A small error is 1.5.
+   Can be off here: pipette_off_ul. A small error is 1.5.
+   Can be off here: reservoir_off_ml. A small error is 2.
+   Can be off here: wash_min_err. A small error is 1.
+   Reading: recording bath thermistor at the end, C. Accepted from 31 to 33. The run stops if it is outside.
+   Reading: reservoir volume against the graduations, ml. Accepted from 90 to 110. The run stops if it is outside.
+   Reading: wash-in time on the recording file, min. Accepted from 25 to 40. The number is only saved.

@@ -1,0 +1,88 @@
+RIG: Sandwich ELISA with standard curve
+A 96-well plate is coated with capture antibody, blocked, loaded with a cytokine standard series and with diluted samples from treated and control cultures, then developed with biotinylated antibody, streptavidin-HRP and TMB. The absorbances are turned into concentrations with the standard curve on the same plate. The result is the cytokine concentration in treated samples minus that in control samples, in pg/ml.
+
+STEPS, IN ORDER
+s1. Dilute capture antibody in pH 9.6 carbonate buffer, pipette 100 ul per well and leave the plate in the fridge overnight
+   Can be off here: p200_err. A small error is 0.02.
+   Can be off here: capture_stock_mg_ml. A small error is 0.03.
+   Can be off here: coat_ug_ml. A small error is 0.1.
+   Can be off here: coat_ul. A small error is 3.
+   Can be off here: ph_meter_off. A small error is 0.05.
+   Can be off here: coat_ph. A small error is 0.05.
+   Can be off here: fridge_off_c. A small error is 1.
+   Can be off here: fridge_c. A small error is 1. It can still change later.
+   Can be off here: coat_h. A small error is 1.
+   Reading: pH meter in the coating buffer. Accepted from 9.4 to 9.8. The run stops if it is outside.
+   Reading: fridge door display, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: coating time from the notebook, h. Accepted from 12 to 24. The number is only saved.
+s2. Empty the plate, weigh BSA for the blocking buffer and block the wells for 60 min
+   Can be off here: balance_off_g. A small error is 0.003.
+   Can be off here: block_bsa_pct. A small error is 0.03.
+   Can be off here: block_ul. A small error is 8.
+   Can be off here: block_min. A small error is 5.
+   Reading: balance display for the BSA, g. Accepted from 0.48 to 0.52. The run stops if it is outside.
+   Reading: bench timer for blocking, min. Accepted from 45 to 120. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Reconstitute the lyophilised standard, let it dissolve and make the two-fold dilution series
+   Can be off here: p1000_err. A small error is 0.01.
+   Can be off here: std_vial_ng. A small error is 0.5.
+   Can be off here: std_recon_ml. A small error is 0.01.
+   Can be off here: std_rest_min. A small error is 2.
+   Can be off here: serial_transfer_ul. A small error is 4.
+   Can be off here: serial_diluent_ul. A small error is 4.
+   Reading: volume set on the P1000 for the standard, ml. Accepted from 0.99 to 1.01. The run stops if it is outside.
+   Reading: bench timer for dissolving the standard, min. Accepted from 10 to 30. The run stops if it is outside.
+s4. Load standards, QC pool and diluted samples and incubate 120 min on the shaking incubator
+   Can be off here: well_std_ul. A small error is 3.
+   Can be off here: well_sample_ul. A small error is 3.
+   Can be off here: sample_dilution. A small error is 0.05.
+   Can be off here: sample_lost_frac. A small error is 0.03.
+   Can be off here: incub_off_c. A small error is 0.5.
+   Can be off here: incub_c. A small error is 0.5. It can still change later.
+   Can be off here: shaker_rpm. A small error is 15.
+   Can be off here: incub_min. A small error is 3.
+   Reading: incubator display, C. Accepted from 23 to 27. The run stops if it is outside.
+   Reading: shaker speed display, rpm. Accepted from 400 to 600. The run stops if it is outside.
+   Reading: bench timer for the sample incubation, min. Accepted from 110 to 135. The run stops if it is outside.
+   Reading: well fill level by eye, ul. Accepted from 70 to 130. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Wash the plate four times on the plate washer and blot it
+   Can be off here: washer_pump_err. A small error is 0.03.
+   Can be off here: nozzle_off_mm. A small error is 0.1.
+   Can be off here: wash_ul. A small error is 10.
+   Can be off here: wash_residual_ul. A small error is 2.
+   Can be off here: wash_cycles_done. A small error is 0.2.
+   Reading: cycles finished on the washer screen. Accepted from 3.5 to 6.5. The run stops if it is outside.
+   Reading: liquid left after blotting by eye, ul. Accepted from 0 to 20. The run stops if it is outside.
+s6. Incubate with biotinylated detection antibody and then with streptavidin-HRP
+   Can be off here: detect_ab_ng_ml. A small error is 10.
+   Can be off here: detect_ul. A small error is 3.
+   Can be off here: detect_min. A small error is 3.
+   Can be off here: hrp_dilution. A small error is 8.
+   Can be off here: hrp_activity. A small error is 0.05.
+   Can be off here: hrp_min. A small error is 1.
+   Reading: bench timer for the detection antibody, min. Accepted from 50 to 75. The run stops if it is outside.
+   Reading: bench timer for streptavidin-HRP, min. Accepted from 15 to 30. The run stops if it is outside.
+   Reading: incubator display during detection, C. Accepted from 23 to 27. The run stops if it is outside.
+s7. Wash again on the same washer program, add TMB and develop for 15 min at room temperature
+   Can be off here: tmb_ul. A small error is 3.
+   Can be off here: tmb_strength. A small error is 0.04.
+   Can be off here: tmb_preoxidised_od. A small error is 0.01.
+   Can be off here: room_off_c. A small error is 1.
+   Can be off here: room_c. A small error is 1. It can still change later.
+   Can be off here: tmb_min. A small error is 0.5.
+   Reading: bench timer for TMB, min. Accepted from 12 to 18. The run stops if it is outside.
+   Reading: wall thermometer, C. Accepted from 18 to 26. The number is only saved.
+   Reading: blue tint of the TMB in the trough by eye, OD. Accepted from 0 to 0.25. The run stops if it is outside.
+s8. Add stop solution, read the plate at 450 nm with 570 nm reference and read the samples off the standard curve
+   Can be off here: stop_ul. A small error is 2.
+   Can be off here: read_delay_min. A small error is 2.
+   Can be off here: reader_gain_err. A small error is 0.01.
+   Can be off here: filter_off_nm. A small error is 1.
+   Can be off here: stray_light_frac. A small error is 0.0001.
+   Can be off here: plate_haze_od. A small error is 0.005.
+   Reading: blank wells, OD 450-570. Accepted from -0.02 to 0.15. The run stops if it is outside.
+   Reading: top standard, OD 450-570. Accepted from 1 to 3.4. The run stops if it is outside.
+   Reading: QC pool read off the curve, pg/ml. Accepted from 150 to 250. The run stops if it is outside.
+   Reading: empty plastic at 570 nm, OD. Accepted from 0 to 0.1. The number is only saved.
+   Reading: minutes from stop to read. Accepted from 0 to 15. The number is only saved.

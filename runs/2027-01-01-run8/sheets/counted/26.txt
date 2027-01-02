@@ -1,0 +1,48 @@
+RIG: MetaCage
+An indirect-calorimetry metabolic cage for a single mouse: room air is pulled through a sealed chamber at a set flow, and calibrated O2 and CO2 analyzers read incurrent and excurrent gas. From the flow and the O2 drawdown the system computes oxygen consumption and reports mass-specific energy expenditure for a drug-versus-vehicle study.
+
+STEPS, IN ORDER
+s1. Zero and span the balance, weigh the mouse, seal it in the chamber
+   Can be off here: animal_mass_g. A small error is 0.2.
+   Can be off here: balance_off_g. A small error is 0.05.
+   Can be off here: balance_span_err. A small error is 0.002.
+   Reading: balance display, g. Accepted from 20 to 40. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Command the mass flow controller to the set pull-through flow
+   Can be off here: flow_true_lpm. A small error is 0.005.
+   Can be off here: mfc_off_lpm. A small error is 0.005.
+   Can be off here: mfc_gain_err. A small error is 0.005.
+   Reading: inline mass-flow meter, lpm. Accepted from 0.45 to 0.55. The run stops if it is outside.
+s3. Run the pressure-decay seal test and start chamber conditioning
+   Can be off here: leak_lpm. A small error is 0.002.
+   Can be off here: chamber_temp_c. A small error is 0.3. It can still change later.
+   Can be off here: chamber_rh_frac. A small error is 0.02. It can still change later.
+   Reading: seal test leak rate, lpm. Accepted from 0 to 0.02. The run stops if it is outside.
+   Reading: chamber temperature, C. Accepted from 20 to 26. The run stops if it is outside.
+s4. Two-point calibrate the O2 and CO2 analyzers on zero and span gas
+   Can be off here: o2_sensor_gain_err. A small error is 0.002.
+   Can be off here: o2_sensor_off. A small error is 0.0005. It can still change later.
+   Can be off here: co2_sensor_gain_err. A small error is 0.002.
+   Can be off here: co2_sensor_off. A small error is 0.0002. It can still change later.
+   Can be off here: span_gas_o2_true. A small error is 0.001.
+   Can be off here: span_gas_co2_true. A small error is 0.0002.
+   Reading: O2 analyzer zero offset, frac. Accepted from -0.002 to 0.002. The number is only saved.
+   Reading: CO2 analyzer zero offset, frac. Accepted from -0.001 to 0.001. The number is only saved.
+s5. Sample and log the incurrent (reference) room air
+   Can be off here: o2_ref_true. A small error is 0.0003.
+   Can be off here: co2_ref_true. A small error is 5e-05.
+   Can be off here: water_vapor_dilution. A small error is 0.005.
+   Reading: incurrent O2, frac. Accepted from 0.207 to 0.211. The run stops if it is outside.
+   Reading: incurrent CO2, frac. Accepted from 0 to 0.001. The run stops if it is outside.
+s6. Inject the treatment and let the chamber reach steady state
+   Can be off here: dose_delivered_frac. A small error is 0.02.
+   Can be off here: drug_absorb_frac. A small error is 0.02.
+   Can be off here: acclimation_frac. A small error is 0.01.
+   Reading: excurrent trace plateau fraction. Accepted from 0.9 to 1. The number is only saved.
+s7. Record excurrent gas, compute VO2, and read mass-specific EE
+   Can be off here: o2_excurrent_true. A small error is 0.0003.
+   Can be off here: co2_excurrent_true. A small error is 0.0002.
+   Can be off here: recording_stability. A small error is 0.01.
+   Reading: excurrent O2, frac. Accepted from 0.203 to 0.209. The run stops if it is outside.
+   Reading: excurrent CO2, frac. Accepted from 0.002 to 0.006. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

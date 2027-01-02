@@ -1,0 +1,82 @@
+RIG: Soil moisture sensor calibration and pot weighing
+A capacitance soil moisture sensor is calibrated against weighed soil pots, then used on a control pot and a pot mixed with a water-holding amendment after both have been watered to the same weight and dried for five days. The result is the extra volumetric water content of the amended pot over the control, in percent by volume.
+
+STEPS, IN ORDER
+s1. Level and tare the bench balance and adjust its span with the 2 kg calibration weight
+   Can be off here: bal_zero_g. A small error is 0.3. It can still change later.
+   Can be off here: bal_span_err. A small error is 0.0003. It can still change later.
+   Can be off here: bal_tilt_deg. A small error is 0.2. It can still change later.
+   Can be off here: cal_weight_err_g. A small error is 0.1.
+   Reading: balance level bubble, degrees off level. Accepted from 0 to 1. The run stops if it is outside.
+   Reading: empty pan after tare, g. Accepted from -0.5 to 0.5. The run stops if it is outside.
+   Reading: 2 kg calibration weight after span adjustment, g. Accepted from 1999 to 2001. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s2. Oven dry a 200 g subsample of the air-dry soil at 105 C for 24 h and weigh it to get the soil's starting moisture
+   Can be off here: oven_c. A small error is 2. It can still change later.
+   Can be off here: oven_offset_c. A small error is 2. It can still change later.
+   Can be off here: oven_lost_h. A small error is 0.5.
+   Can be off here: airdry_gg. A small error is 0.003.
+   Can be off here: sample_regain_g. A small error is 0.1.
+   Reading: oven display, C. Accepted from 102 to 108. The run stops if it is outside.
+   Reading: subsample mass change between 22 h and 24 h, g. Accepted from -0.2 to 0.2. The run stops if it is outside.
+   Reading: air-dry soil moisture from subsample, g/g. Accepted from 0.005 to 0.05. The run stops if it is outside.
+s3. Weigh the empty pots, fill both with the same dry-equivalent mass of soil, mix the amendment into one and pack to the line
+   Can be off here: soil_ctl_g. A small error is 3.
+   Can be off here: soil_amd_g. A small error is 3.
+   Can be off here: spill_ctl_g. A small error is 2.
+   Can be off here: spill_amd_g. A small error is 2.
+   Can be off here: pot_ctl_g. A small error is 2.
+   Can be off here: pot_amd_g. A small error is 2.
+   Can be off here: amend_g. A small error is 0.3.
+   Can be off here: amend_err_g. A small error is 0.3.
+   Can be off here: amend_mix. A small error is 0.05.
+   Can be off here: vol_ctl_l. A small error is 0.03.
+   Can be off here: vol_amd_l. A small error is 0.03.
+   Reading: control pot soil, g away from target. Accepted from -10 to 10. The run stops if it is outside.
+   Reading: amended pot soil and amendment, g away from target. Accepted from -10 to 10. The run stops if it is outside.
+   Reading: control pot soil height by ruler, mm. Accepted from 143 to 157. The run stops if it is outside.
+   Reading: amended pot soil height by ruler, mm. Accepted from 143 to 157. The run stops if it is outside.
+s4. Read the sensor in an air-dry and a wetted calibration pot of known water content and fit the calibration line
+   Can be off here: cal_vol_l. A small error is 0.03.
+   Can be off here: cal_uneven. A small error is 0.007.
+   Can be off here: cal_contact. A small error is 0.02.
+   Can be off here: sensor_gain. A small error is 0.02. It can still change later.
+   Can be off here: sensor_offset_mv. A small error is 3. It can still change later.
+   Can be off here: supply_v. A small error is 0.02. It can still change later.
+   Can be off here: lab_c. A small error is 1. It can still change later.
+   Can be off here: cal_ec. A small error is 0.1.
+   Reading: sensor output held in air, mV. Accepted from -15 to 15. The run stops if it is outside.
+   Reading: sensor supply at the logger terminals, V. Accepted from 3.2 to 3.4. The run stops if it is outside.
+   Reading: sensor output in air-dry calibration pot, mV. Accepted from 180 to 320. The number is only saved.
+   Reading: calibration slope, mV per m3/m3. Accepted from 2050 to 2850. The run stops if it is outside.
+   Reading: lab thermometer, C. Accepted from 17 to 24. The number is only saved.
+s5. Water the control and amended pots on the balance to their target weights and let them drain
+   Can be off here: water_ctl_g. A small error is 4.
+   Can be off here: water_amd_g. A small error is 4.
+   Can be off here: drain_ctl_g. A small error is 3.
+   Can be off here: drain_amd_g. A small error is 3.
+   Can be off here: irrig_ec. A small error is 0.1.
+   Reading: control pot after draining, g away from target. Accepted from -15 to 15. The run stops if it is outside.
+   Reading: amended pot after draining, g away from target. Accepted from -15 to 15. The run stops if it is outside.
+s6. Dry both pots for 120 h in the controlled chamber at 25 C and 50 percent humidity
+   Can be off here: chamber_c. A small error is 0.5. It can still change later.
+   Can be off here: chamber_c_offset. A small error is 0.5. It can still change later.
+   Can be off here: chamber_rh. A small error is 3. It can still change later.
+   Can be off here: chamber_rh_offset. A small error is 3. It can still change later.
+   Can be off here: fan_ms. A small error is 0.05. It can still change later.
+   Can be off here: chamber_lost_h. A small error is 1.
+   Can be off here: bench_pos_ctl. A small error is 0.04.
+   Can be off here: bench_pos_amd. A small error is 0.04.
+   Reading: chamber temperature display, C. Accepted from 24 to 26. The run stops if it is outside.
+   Reading: chamber humidity display, percent. Accepted from 45 to 55. The run stops if it is outside.
+   Reading: control pot weight lost over the dry-down, g. Accepted from 250 to 430. The number is only saved.
+s7. Weigh the control pot, insert the sensor in each pot and read the difference in water content
+   Can be off here: contact_ctl. A small error is 0.02.
+   Can be off here: contact_amd. A small error is 0.02.
+   Can be off here: uneven_ctl. A small error is 0.005.
+   Can be off here: uneven_amd. A small error is 0.005.
+   Can be off here: pot_warm_c. A small error is 1.
+   Reading: 2 kg weight re-read at the end of the run, g. Accepted from 1997 to 2003. The run stops if it is outside.
+   Reading: control pot final weight, g. Accepted from 2900 to 3180. The number is only saved.
+   Reading: control pot water content, sensor minus weighing, m3/m3. Accepted from -0.04 to 0.04. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

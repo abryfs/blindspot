@@ -1,0 +1,83 @@
+RIG: Peristaltic pump media exchange on perfused cell chambers
+A two-channel peristaltic pump replaces the plain medium over reporter cells with treatment medium in one chamber and vehicle medium in the other, then feeds both slowly for 24 hours in an incubator. The cells are lysed and a fluorescent reporter assay is read on a plate reader. The result is the blank-subtracted signal of the treated chamber divided by that of the vehicle chamber.
+
+STEPS, IN ORDER
+s1. Make up 100 ml of treatment medium from the compound stock, with matching vehicle medium, and check the pH
+   Can be off here: stock_mM. A small error is 0.3.
+   Can be off here: pipette_off_frac. A small error is 0.02.
+   Can be off here: cylinder_off_ml. A small error is 1.
+   Can be off here: medium_ml. A small error is 1.
+   Can be off here: bottle_uM. A small error is 0.3. It can still change later.
+   Can be off here: medium_ph. A small error is 0.04. It can still change later.
+   Can be off here: ph_meter_off. A small error is 0.03. It can still change later.
+   Reading: pH meter reading of the treatment medium. Accepted from 7.2 to 7.6. The run stops if it is outside.
+   Reading: treatment medium level against the bottle graduations, ml. Accepted from 90 to 110. The run stops if it is outside.
+s2. Clamp the tubing in the pump head and calibrate ml per revolution by weighing a timed collection of water
+   Can be off here: tube_ml_per_rev. A small error is 0.003. It can still change later.
+   Can be off here: occlusion_frac. A small error is 0.02. It can still change later.
+   Can be off here: pump_speed_gain. A small error is 0.005. It can still change later.
+   Can be off here: balance_gain. A small error is 0.0005. It can still change later.
+   Reading: balance reading of the 50 g check weight, g. Accepted from 49.9 to 50.1. The run stops if it is outside.
+   Reading: balance reading of water collected in the timed calibration, g. Accepted from 8 to 12. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Assemble the flow chambers, prime the lines with plain medium and clear bubbles
+   Can be off here: line_air_ml. A small error is 0.01. It can still change later.
+   Can be off here: line_dead_ml. A small error is 0.1.
+   Can be off here: chamber_ml. A small error is 0.05.
+   Can be off here: leak_frac. A small error is 0.005. It can still change later.
+   Reading: length of air seen in the treatment line, cm. Accepted from 0 to 5. The run stops if it is outside.
+   Reading: drops seen at the fittings in one minute. Accepted from 0 to 1. The run stops if it is outside.
+s4. Seed the cells in both chambers and let them attach in the incubator at 37 C and 5 percent CO2
+   Can be off here: cells_treated_k. A small error is 8.
+   Can be off here: cells_control_k. A small error is 8.
+   Can be off here: viability_frac. A small error is 0.02. It can still change later.
+   Can be off here: incubator_c. A small error is 0.2. It can still change later.
+   Can be off here: temp_sensor_off_c. A small error is 0.2. It can still change later.
+   Can be off here: co2_pct. A small error is 0.1. It can still change later.
+   Can be off here: co2_sensor_off_pct. A small error is 0.15. It can still change later.
+   Reading: trypan blue viability from the cell counter, percent. Accepted from 85 to 100. The run stops if it is outside.
+   Reading: confluence judged by microscope, treated chamber, percent. Accepted from 60 to 95. The run stops if it is outside.
+   Reading: confluence judged by microscope, vehicle chamber, percent. Accepted from 60 to 95. The run stops if it is outside.
+   Reading: incubator temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s5. Turn the selector valve to the treatment bottle and pump 10 ml through the chamber to exchange the medium
+   Can be off here: valve_to_treatment_frac. A small error is 0.01. It can still change later.
+   Can be off here: sorption_frac. A small error is 0.02.
+   Can be off here: mixing_frac. A small error is 0.04.
+   Can be off here: exchanged_ml. A small error is 0.3.
+   Can be off here: chamber_uM. A small error is 0.3. It can still change later.
+   Reading: volume dispensed on the pump display, ml. Accepted from 9.5 to 10.5. The run stops if it is outside.
+   Reading: waste collected against the tube graduations, ml. Accepted from 8 to 12. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s6. Drop the pump to the 2 ml per hour maintenance flow and start the 24 hour hold
+   Can be off here: low_speed_slip_frac. A small error is 0.01.
+   Can be off here: kink_frac. A small error is 0.01.
+   Can be off here: hold_flow_ml_h. A small error is 0.06. It can still change later.
+   Reading: flow rate on the pump display, ml/h. Accepted from 1.9 to 2.1. The run stops if it is outside.
+   Reading: drops counted at the outlet in five minutes. Accepted from 2 to 5. The run stops if it is outside.
+   Reading: incubator temperature display at start of hold, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display at start of hold, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s7. Stop the pump at the end of the hold, weigh the waste and inspect the cells
+   Can be off here: hold_h. A small error is 0.25.
+   Can be off here: pump_stopped_h. A small error is 0.1.
+   Can be off here: compound_loss_per_h. A small error is 0.005.
+   Can be off here: cells_lost_treated_frac. A small error is 0.02.
+   Reading: hold time by the lab clock, h. Accepted from 23 to 25. The run stops if it is outside.
+   Reading: balance reading of total waste collected, g. Accepted from 47 to 67. The run stops if it is outside.
+   Reading: treatment medium left against the bottle graduations, ml. Accepted from 30 to 55. The number is only saved.
+   Reading: confluence in the saved micrograph of the treated chamber, percent. Accepted from 50 to 100. The number is only saved.
+s8. Lyse the cells, transfer lysate to a plate and add the reporter substrate
+   Can be off here: lysate_treated_ul. A small error is 2.
+   Can be off here: lysate_control_ul. A small error is 2.
+   Can be off here: substrate_activity. A small error is 0.04. It can still change later.
+   Can be off here: reaction_min. A small error is 0.3.
+   Reading: treated lysate level in the tip judged by eye, ul. Accepted from 80 to 120. The run stops if it is outside.
+   Reading: vehicle lysate level in the tip judged by eye, ul. Accepted from 80 to 120. The run stops if it is outside.
+   Reading: substrate reaction time on the bench timer, min. Accepted from 8 to 12. The run stops if it is outside.
+s9. Read fluorescence on the plate reader and calculate treated over vehicle signal
+   Can be off here: reader_gain. A small error is 0.03.
+   Can be off here: background_rfu. A small error is 8.
+   Can be off here: crosstalk_frac. A small error is 0.002.
+   Reading: fluorescence of the reference dye well, RFU. Accepted from 8000 to 12500. The run stops if it is outside.
+   Reading: fluorescence of the blank well, RFU. Accepted from 0 to 200. The run stops if it is outside.
+   Reading: fluorescence of the vehicle well, RFU. Accepted from 1000 to 5000. The run stops if it is outside.

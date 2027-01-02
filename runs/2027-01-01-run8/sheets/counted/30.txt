@@ -1,0 +1,87 @@
+RIG: Growth chamber elicitor spray with leaf disc anthocyanin assay
+Arabidopsis plants are grown for three weeks in a controlled chamber, then one tray is sprayed with a candidate elicitor and the other with carrier only. Leaf discs are punched 48 hours later, frozen, weighed and extracted in acidified methanol, and the extracts are read in a spectrophotometer. The result is the anthocyanin content of treated leaves minus that of control leaves, in corrected absorbance units times ml per gram fresh weight.
+
+STEPS, IN ORDER
+s1. Set the chamber to 22 C, 60 percent humidity and 150 umol light, let it settle, and check light at tray height
+   Can be off here: air_c. A small error is 0.5. It can still change later.
+   Can be off here: air_probe_off_c. A small error is 0.4.
+   Can be off here: logger_off_c. A small error is 0.4.
+   Can be off here: rh_pct. A small error is 4. It can still change later.
+   Can be off here: rh_probe_off_pct. A small error is 3.
+   Can be off here: lamp_umol_per_pct. A small error is 0.08.
+   Can be off here: par_umol. A small error is 6. It can still change later.
+   Can be off here: quantum_gain. A small error is 0.04.
+   Reading: chamber panel air temperature, C. Accepted from 21 to 23. The run stops if it is outside.
+   Reading: chamber panel humidity, percent. Accepted from 50 to 70. The run stops if it is outside.
+   Reading: handheld quantum sensor at tray height, umol/m2/s. Accepted from 130 to 170. The run stops if it is outside.
+   Reading: shelf data logger temperature, C. Accepted from 20.5 to 23.5. The number is only saved.
+s2. Sow both trays, thin to one seedling per pot, and water the pots to a target weight
+   Can be off here: soil_dry_g. A small error is 4.
+   Can be off here: pot_scale_off_g. A small error is 1.
+   Can be off here: pot_water_g. A small error is 5.
+   Can be off here: germ_frac. A small error is 0.04.
+   Reading: pot weight on the bench scale, g. Accepted from 225 to 255. The run stops if it is outside.
+   Reading: pots with a seedling, counted per tray. Accepted from 18 to 24. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s3. Start the 21 day growth period on a 16 hour day with daily drip irrigation
+   Can be off here: timer_err_h. A small error is 0.1.
+   Can be off here: day_h. A small error is 0.1. It can still change later.
+   Can be off here: emitter_frac. A small error is 0.05.
+   Can be off here: irrigation_ml. A small error is 1. It can still change later.
+   Can be off here: thrips_per_leaf. A small error is 0.3. It can still change later.
+   Reading: day length programmed on the panel, h. Accepted from 15.5 to 16.5. The run stops if it is outside.
+   Reading: lights-on time in the logger file, h per day. Accepted from 15.5 to 16.5. The number is only saved.
+   Reading: drip volume caught in a cylinder, ml per pot. Accepted from 16 to 24. The run stops if it is outside.
+   Reading: thrips seen per leaf under a hand lens. Accepted from 0 to 2. The run stops if it is outside.
+s4. End the growth period, dilute the elicitor stock, and spray the treated tray with elicitor and the control tray with carrier
+   Can be off here: stock_mm. A small error is 0.4.
+   Can be off here: pipette_gain. A small error is 0.01.
+   Can be off here: spray_mm. A small error is 0.004.
+   Can be off here: nozzle_frac. A small error is 0.05.
+   Can be off here: spray_ml. A small error is 2.
+   Can be off here: spray_drift_frac. A small error is 0.01.
+   Can be off here: swapped_frac. A small error is 0.02.
+   Reading: rosette diameter by ruler, mm. Accepted from 45 to 75. The run stops if it is outside.
+   Reading: pot weight at the end of growth, g. Accepted from 195 to 285. The run stops if it is outside.
+   Reading: spray used, from sprayer weight before and after, ml. Accepted from 32 to 48. The run stops if it is outside.
+s5. Return both trays to the chamber and start the 48 hour hold
+   Can be off here: late_h. A small error is 0.5.
+   Can be off here: hold_h. A small error is 0.5.
+   Can be off here: treated_light_rel. A small error is 0.05. It can still change later.
+   Can be off here: washoff_frac. A small error is 0.03. It can still change later.
+   Reading: chamber panel air temperature during hold, C. Accepted from 21 to 23. The run stops if it is outside.
+   Reading: shelf data logger temperature during hold, C. Accepted from 20.5 to 23.5. The number is only saved.
+   Reading: hold time from the written times, h. Accepted from 46 to 50. The run stops if it is outside.
+s6. End the hold, punch leaf discs from the chosen leaf position, and freeze them in liquid nitrogen
+   Can be off here: disc_mg. A small error is 0.3.
+   Can be off here: tissue_t_mg. A small error is 4.
+   Can be off here: tissue_c_mg. A small error is 4.
+   Can be off here: leaf_rank_off. A small error is 0.5.
+   Can be off here: bench_min. A small error is 0.5.
+   Can be off here: surface_water_mg. A small error is 2.
+   Reading: time from punch to liquid nitrogen on the sheet, min. Accepted from 0 to 3. The run stops if it is outside.
+   Reading: leaf position sampled, counted from the oldest leaf. Accepted from 5 to 9. The number is only saved.
+s7. Weigh the frozen discs, add acidified methanol, and start the overnight extraction in the cold
+   Can be off here: balance_off_mg. A small error is 0.2.
+   Can be off here: dispenser_gain. A small error is 0.01.
+   Can be off here: solvent_ml. A small error is 0.02.
+   Can be off here: hcl_pct. A small error is 0.05.
+   Can be off here: extract_h. A small error is 1.
+   Can be off here: cold_c. A small error is 1. It can still change later.
+   Can be off here: evaporated_ml. A small error is 0.03. It can still change later.
+   Reading: 100 mg check weight on the analytical balance, mg. Accepted from 99 to 101. The run stops if it is outside.
+   Reading: treated tissue fresh weight, mg. Accepted from 75 to 125. The run stops if it is outside.
+   Reading: control tissue fresh weight, mg. Accepted from 75 to 125. The run stops if it is outside.
+   Reading: cold room display, C. Accepted from 2 to 8. The number is only saved.
+s8. End the extraction, spin the tubes, zero the spectrophotometer on solvent, and read absorbance at 530 and 657 nm
+   Can be off here: blank_off_a. A small error is 0.003.
+   Can be off here: wavelength_off_nm. A small error is 1.
+   Can be off here: path_cm. A small error is 0.01.
+   Can be off here: stray_frac. A small error is 0.0005.
+   Can be off here: turbidity_a. A small error is 0.005.
+   Reading: solvent blank read again after zeroing, A. Accepted from -0.01 to 0.01. The run stops if it is outside.
+   Reading: treated extract at 530 nm, A. Accepted from 0.05 to 1.5. The run stops if it is outside.
+   Reading: control extract at 530 nm, A. Accepted from 0.03 to 1.5. The run stops if it is outside.
+   Reading: treated extract at 657 nm, A. Accepted from 0.03 to 0.4. The number is only saved.
+   Reading: control extract at 657 nm, A. Accepted from 0.03 to 0.4. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.

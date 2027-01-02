@@ -1,0 +1,70 @@
+RIG: Two-laser flow cytometer with FITC/PE compensation
+A bench flow cytometer is started, checked with QC beads, compensated from single-stained controls and gated on an FMO control. Stimulated and unstimulated blood cells stained for CD4-FITC, CD69-PE and a red viability dye are then acquired. The result is the percentage of live CD4+ cells that are CD69+ in the stimulated tube minus that in the unstimulated tube.
+
+STEPS, IN ORDER
+s1. Start the cytometer, bring up sheath pressure and let the lasers warm up
+   Can be off here: laser_mw. A small error is 0.5. It can still change later.
+   Can be off here: photodiode_off_mw. A small error is 0.5.
+   Can be off here: laser_offset_um. A small error is 2. It can still change later.
+   Can be off here: sheath_psi. A small error is 0.1. It can still change later.
+   Can be off here: sheath_sensor_off_psi. A small error is 0.1.
+   Can be off here: flowcell_bubble_frac. A small error is 0.01. It can still change later.
+   Can be off here: room_temp_c. A small error is 1. It can still change later.
+   Reading: laser power readback from the head photodiode, mW. Accepted from 47 to 53. The run stops if it is outside.
+   Reading: sheath pressure from the line transducer, psi. Accepted from 11 to 13. The run stops if it is outside.
+   Reading: room thermometer, C. Accepted from 18 to 26. The number is only saved.
+s2. Run QC beads so the software sets the detector voltages and the laser delay
+   Can be off here: bead_brightness_rel. A small error is 0.03.
+   Can be off here: pmt_fitc_sens. A small error is 0.02. It can still change later.
+   Can be off here: pmt_pe_sens. A small error is 0.02. It can still change later.
+   Can be off here: red_delay_err_us. A small error is 0.3.
+   Reading: QC bead median, FITC detector. Accepted from 18000 to 22000. The run stops if it is outside.
+   Reading: QC bead median, PE detector. Accepted from 18000 to 22000. The run stops if it is outside.
+   Reading: QC bead CV, percent. Accepted from 0 to 4. The run stops if it is outside.
+   Reading: FITC detector voltage chosen by the software, V. Accepted from 450 to 560. The run stops if it is outside.
+   Reading: PE detector voltage chosen by the software, V. Accepted from 450 to 560. The run stops if it is outside.
+   Reading: red laser delay chosen by the software, us. Accepted from 25 to 36. The number is only saved.
+s3. Count the cells, stain them with CD4-FITC, CD69-PE and viability dye, wash and resuspend
+   Can be off here: counter_err_rel. A small error is 0.1.
+   Can be off here: cells_stained_m. A small error is 0.1.
+   Can be off here: cells_m_per_ml. A small error is 0.1. It can still change later.
+   Can be off here: pipette_off_ul. A small error is 0.1.
+   Can be off here: fitc_ab_ul. A small error is 0.1.
+   Can be off here: pe_ab_ul. A small error is 0.1.
+   Can be off here: residual_ab_frac. A small error is 0.01.
+   Can be off here: dead_frac. A small error is 0.02. It can still change later.
+   Can be off here: dye_bleached_frac. A small error is 0.03. It can still change later.
+   Reading: cell counter, million per ml. Accepted from 0.7 to 1.4. The run stops if it is outside.
+   Reading: trypan blue viability, percent. Accepted from 80 to 100. The run stops if it is outside.
+s4. Record the single-stained compensation controls and calculate the spillover matrix
+   Can be off here: ctl_fitc_spill_match. A small error is 0.03.
+   Can be off here: ctl_fitc_pe_contam_frac. A small error is 0.002.
+   Can be off here: ctl_background_mismatch. A small error is 30.
+   Can be off here: ctl_stain_rel. A small error is 0.1.
+   Reading: FITC control positive peak, FITC detector. Accepted from 10000 to 200000. The run stops if it is outside.
+   Reading: PE control positive peak, PE detector. Accepted from 10000 to 200000. The run stops if it is outside.
+   Reading: FITC spillover into PE, percent. Accepted from 10 to 35. The run stops if it is outside.
+   Reading: PE spillover into FITC, percent. Accepted from 0 to 6. The run stops if it is outside.
+   Reading: compensated PE median of FITC control, positive minus negative. Accepted from -200 to 200. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s5. Run the PE FMO control and place the CD69 gate
+   Can be off here: fmo_stain_rel. A small error is 0.05.
+   Can be off here: fmo_pe_contam_frac. A small error is 0.003.
+   Can be off here: gate_hand_off. A small error is 40.
+   Reading: FMO events inside the CD69 gate, percent. Accepted from 0.1 to 2.5. The run stops if it is outside.
+   Reading: CD69 gate position, PE channel. Accepted from 200 to 2000. The number is only saved.
+s6. Acquire the unstimulated tube and then the stimulated tube
+   Can be off here: sample_flow_rel. A small error is 0.05.
+   Can be off here: clog_frac. A small error is 0.03. It can still change later.
+   Can be off here: carryover_frac. A small error is 0.002.
+   Reading: event rate, per second. Accepted from 300 to 3000. The run stops if it is outside.
+   Reading: events recorded per tube. Accepted from 20000 to 50000. The run stops if it is outside.
+   Reading: CD4+ peak median, FITC detector. Accepted from 10000 to 40000. The number is only saved.
+s7. Apply the matrix and gates in the analysis software and read the difference in percent CD69+
+   Can be off here: matrix_applied_rel. A small error is 0.01.
+   Can be off here: analysis_gate_shift. A small error is 40.
+   Can be off here: viability_gate_rel. A small error is 0.1.
+   Can be off here: label_mix_frac. A small error is 0.005.
+   Reading: events in the live gate, percent. Accepted from 75 to 99. The run stops if it is outside.
+   Reading: FITC into PE value shown in the analysis workspace, percent. Accepted from 10 to 35. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
