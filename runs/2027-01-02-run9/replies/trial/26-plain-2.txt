@@ -1,0 +1,24 @@
+animal_mass_g | LEAVE | Mass error scales each animal, doesn't cancel a real effect
+balance_off_g | LEAVE | Small mass noise, effect stays
+balance_span_err | LEAVE | Same proportional scaling in both groups
+flow_true_lpm | LEAVE | Scales VO2 in both groups, and the flow meter is checked
+mfc_off_lpm | LEAVE | Flow reading is range-checked, so any scaling is modest
+mfc_gain_err | LEAVE | Proportional scaling only, and the flow reading is checked
+leak_lpm | LEAVE | Seal test caps the leak at a small proportional error
+chamber_temp_c | LEAVE | Shifts baseline in both groups, doesn't erase the drug effect
+chamber_rh_frac | LEAVE | Common offset in both groups, not a loss of effect
+o2_sensor_gain_err | LEAVE | Range-checked incurrent O2 limits the gain error to about 1%
+o2_sensor_off | LEAVE | Additive offset common to both groups
+co2_sensor_gain_err | LEAVE | CO2 isn't used for VO2, so a gain error is minor
+co2_sensor_off | LEAVE | Additive offset, not used for VO2
+span_gas_o2_true | LEAVE | Acts like gain, limited by the in-range incurrent O2
+span_gas_co2_true | LEAVE | CO2 isn't used for VO2
+o2_ref_true | LEAVE | Reference offset common to both groups
+co2_ref_true | LEAVE | Negligible effect on VO2
+water_vapor_dilution | LEAVE | Common offset, and the reference reading is range-checked
+dose_delivered_frac | MARK | Can cut the dose to near zero while the plateau reading stays in range
+drug_absorb_frac | MARK | Poor absorption removes the drug effect and no reading checks it
+acclimation_frac | LEAVE | The plateau reading would show poor acclimation
+o2_excurrent_true | LEAVE | This is the measured signal, and the excurrent O2 reading is range-checked
+co2_excurrent_true | LEAVE | CO2 isn't used for VO2
+recording_stability | LEAVE | Adds noise, doesn't remove the mean effect

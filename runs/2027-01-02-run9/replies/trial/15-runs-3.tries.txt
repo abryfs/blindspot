@@ -1,0 +1,22 @@
+TRY | laser_cal_off_nm | up | 40
+  Set 40 too high at its own step: the result was 28.13. Out of range: mean live brightness of the cells, counts read 284.7, accepted 300 to 1500; live mean brightness in the first minute, counts read 284.7, accepted 300 to 1500.
+TRY | pulse_fs | up | 20
+  Set 200 too high at its own step: the result was 28.42. Every reading was in range.
+  Set 200 too high later, after the readings at its step: the result was 28.42. Every reading was in range.
+TRY | pockels_bias_pct | up | 30
+  Set 9 too high at its own step: the result was 30. Every reading was in range.
+  Set 9 too high later, after the readings at its step: the result was 30.38. Every reading was in range.
+TRY | water_fill | down | 15
+  Set 0.45 too low at its own step: the result was 27.29. Out of range: mean live brightness of the cells, counts read 249.2, accepted 300 to 1500; live mean brightness in the first minute, counts read 249.2, accepted 300 to 1500.
+  Set 0.45 too low later, after the readings at its step: the result was 27.29. Every reading was in range.
+TRY | pmt_gain | down | 20
+  Set 0.6 too low at its own step: the result was 29.27. Out of range: mean live brightness of the cells, counts read 295.4, accepted 300 to 1500; live mean brightness in the first minute, counts read 295.4, accepted 300 to 1500.
+  Set 0.6 too low later, after the readings at its step: the result was 29.46. Every reading was in range.
+TRY | neuropil_frac | down | 10
+  Set 0.7 too low at its own step: the result was 41.67. Every reading was in range.
+TRY | missed_ttls | up | 20
+  Set 10 too high at its own step: the result was 27.36. Out of range: frames in the movie file minus frame pulses on the DAQ read 10, accepted -2.5 to 2.5.
+  Set 10 too high later, after the readings at its step: the result was 27.36. Out of range: frames in the movie file minus frame pulses on the DAQ read 10, accepted -2.5 to 2.5.
+TRY | pia_zero_err_um | up | 20
+  Set 40 too high at its own step: the result was 3.144e-07. Out of range: correlation of the live field with the reference image read 0.0007344, accepted 0.6 to 1; correlation of the registered mean image with the reference read 0.0007278, accepted 0.5 to 1.
+For comparison: a run with nothing off gives 30. A run with no real effect gives 0.

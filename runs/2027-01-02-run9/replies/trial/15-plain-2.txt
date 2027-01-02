@@ -1,0 +1,31 @@
+laser_nm | MARK | can move after the only readout; response contrast falls while brightness passes
+laser_cal_off_nm | MARK | readout looks right while true wavelength is far off
+pulse_fs | LEAVE | mainly dims; large losses show in brightness readings
+laser_w | LEAVE | mainly dims; bounded by brightness and last/first ratio
+path_trans | LEAVE | mainly dims; bounded by power and brightness readings
+pockels_bias_pct | LEAVE | large power changes show in brightness or fading
+meter_gain | LEAVE | power error is bounded by brightness and histogram
+plate_play_um | MARK | nudge limit is very loose; movement out of plane goes unseen
+arousal | MARK | mouse can become drowsy after the only check
+expression | LEAVE | widefield and cell brightness bound it reasonably
+water_fill | LEAVE | mostly dims; large losses show in brightness readings
+window_tilt_deg | LEAVE | focus height check catches a tilt of a few degrees
+window_trans | LEAVE | mainly dims; widefield and brightness bound it
+leak_counts | MARK | added background shrinks dF/F, and brightness still passes
+stage_scale | MARK | wrong true depth can miss mapped cells yet still correlate
+pia_zero_err_um | MARK | stage reads correct depth while cells are out of plane
+depth_um | MARK | can drift out of plane unseen by lateral registration
+fov_shift_um | LEAVE | registration corrects small shifts; correlation catches large ones
+pmt_sens | LEAVE | only dims; brightness readings bound it
+pmt_gain | LEAVE | brightness, histogram and last/first ratio bound it
+pmt_offset_counts | MARK | rise after the dark frame inflates baseline and shrinks dF/F
+monitor_cd | MARK | screen can dim or blank after the photodiode check
+monitor_dist_cm | LEAVE | tape measure limits it to a harmless range
+eye_clear | MARK | eye can cloud or be blocked after the camera check
+stim_lag_ms | MARK | lag can grow later and misalign the response window
+brain_motion_um | MARK | axial motion removes signal and registration shifts miss it
+bleach_per_min | LEAVE | last/first ratio limits the loss
+missed_ttls | LEAVE | frame-versus-pulse count catches a meaningful number
+roi_shift_px | MARK | misplaced ROIs sample background, with no reading to check
+neuropil_frac | MARK | wrong subtraction distorts dF/F, with no reading to check
+mislabelled_frac | MARK | mixing gratings with blanks flattens the effect unseen

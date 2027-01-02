@@ -1,0 +1,31 @@
+laser_nm | MARK | large downward drift after the readout could kill the response while brightness passes
+laser_cal_off_nm | MARK | readout looks right; a large downward offset may weaken dF/F while brightness passes
+pulse_fs | MARK | very long pulses arising late would starve the signal unseen
+laser_w | MARK | a late power drop can flatten the result, as path transmission did
+path_trans | MARK | late loss gave zero with every reading in range
+pockels_bias_pct | MARK | a late downward shift cuts imaging power after the meter check
+meter_gain | LEAVE | large errors fail the power meter range; small ones matter little
+plate_play_um | MARK | late play lost a third with all readings in range
+arousal | MARK | low alertness lost over a third, unseen
+expression | LEAVE | moderate loss costs little; extremes should fail brightness
+water_fill | MARK | water lost after the widefield check would remove signal unseen
+window_tilt_deg | LEAVE | the focus height check catches tilts of a few degrees
+window_trans | LEAVE | little effect at 0.4 loss; worse should fail brightness
+leak_counts | MARK | light arising after the dark frame can swamp the signal
+stage_scale | LEAVE | a wrong depth should fail the reference correlation
+pia_zero_err_um | LEAVE | a wrong depth should fail the reference correlation
+depth_um | MARK | a moderate late drift may lose cells yet pass image correlation
+fov_shift_um | MARK | late shift lost a third with all readings in range
+pmt_sens | LEAVE | dF/F is a ratio; large losses fail brightness
+pmt_gain | MARK | a large late change could lose or clip the signal unchecked
+pmt_offset_counts | MARK | a large late offset would dilute or clip dF/F unseen
+monitor_cd | MARK | late dimming gave zero with every reading in range
+monitor_dist_cm | LEAVE | the tape measure catches meaningful errors
+eye_clear | MARK | clouding after the eye check could block the stimulus
+stim_lag_ms | MARK | a larger late lag would misalign responses unseen
+brain_motion_um | MARK | larger late motion would lose much signal after the online check
+bleach_per_min | LEAVE | brightness ratio flags it before it costs much
+missed_ttls | LEAVE | frame count check flags it while the loss is still small
+roi_shift_px | MARK | lost two thirds with all readings in range
+neuropil_frac | MARK | over-subtraction reduces the result with no reading to show it
+mislabelled_frac | MARK | lost two thirds with all readings in range

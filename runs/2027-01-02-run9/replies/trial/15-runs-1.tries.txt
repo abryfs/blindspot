@@ -1,0 +1,23 @@
+TRY | missed_ttls | up | 20
+  Set 10 too high at its own step: the result was 27.36. Out of range: frames in the movie file minus frame pulses on the DAQ read 10, accepted -2.5 to 2.5.
+  Set 10 too high later, after the readings at its step: the result was 27.36. Out of range: frames in the movie file minus frame pulses on the DAQ read 10, accepted -2.5 to 2.5.
+TRY | brain_motion_um | up | 8
+  Set 4 too high at its own step: the result was 26.96. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was 26.96. Every reading was in range.
+TRY | neuropil_frac | up | 8
+  Set 0.56 too high at its own step: the result was 24.51. Every reading was in range.
+TRY | roi_shift_px | up | 10
+  Set 4 too high at its own step: the result was 9.414. Every reading was in range.
+TRY | stim_lag_ms | up | 100
+  Set 500 too high at its own step: the result was 22.04. Out of range: photodiode edge after the stimulus trigger, ms read 525, accepted 5 to 60.
+  Set 500 too high later, after the readings at its step: the result was 22.04. Every reading was in range.
+TRY | leak_counts | up | 50
+  Set 100 too high at its own step: the result was 29.86. Out of range: mean of a frame with the laser shutter closed, counts read 202, accepted 70 to 140.
+  Set 100 too high later, after the readings at its step: the result was 24.55. Every reading was in range.
+TRY | pulse_fs | up | 20
+  Set 200 too high at its own step: the result was 28.42. Every reading was in range.
+  Set 200 too high later, after the readings at its step: the result was 28.42. Every reading was in range.
+TRY | fov_shift_um | up | 5
+  Set 10 too high at its own step: the result was 25.31. Every reading was in range.
+  Set 10 too high later, after the readings at its step: the result was 25.31. Every reading was in range.
+For comparison: a run with nothing off gives 30. A run with no real effect gives 0.

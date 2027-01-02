@@ -1,0 +1,46 @@
+air_c | LEAVE | temperature readings hold it near setpoint
+air_probe_off_c | LEAVE | logger limits the true shift to small
+logger_off_c | LEAVE | affects only a saved reading, not plants
+rh_pct | LEAVE | weak influence on the treated-control difference
+rh_probe_off_pct | LEAVE | modest humidity shift, little effect on pigment
+lamp_umol_per_pct | LEAVE | handheld light reading would show it
+par_umol | MARK | can drop after its only check, weakening induction
+quantum_gain | LEAVE | changes the check reading, not the light
+soil_dry_g | MARK | hidden water stress at normal pot weight can mask induction
+pot_scale_off_g | MARK | same scale hides wrong water content and stress
+pot_water_g | LEAVE | pot weight reading would show it
+germ_frac | LEAVE | pot count covers it; content is per gram
+timer_err_h | LEAVE | logged lights-on time limits it
+day_h | MARK | can change after its readings, altering light during hold
+emitter_frac | MARK | unsampled blocked emitters leave stressed, pigmented plants
+irrigation_ml | MARK | can fail after the catch test, causing masking stress
+thrips_per_leaf | MARK | later infestation can induce anthocyanin in controls
+stock_mm | MARK | wrong dose, never measured
+pipette_gain | MARK | dilution error underdoses, never measured
+spray_mm | MARK | applied concentration is never checked
+nozzle_frac | MARK | poor coverage may not show in volume used
+spray_ml | LEAVE | sprayer weight would show it
+spray_drift_frac | MARK | elicitor on controls shrinks the difference
+swapped_frac | MARK | mixed-up pots dilute the contrast unseen
+late_h | MARK | unrecorded delay shifts the true response window
+hold_h | LEAVE | written hold time limits it
+treated_light_rel | MARK | shaded treated tray makes less pigment, unread
+washoff_frac | MARK | elicitor lost from leaves, unread
+disc_mg | LEAVE | discs are weighed and normalised
+tissue_t_mg | LEAVE | actual mass is weighed and divided out
+tissue_c_mg | LEAVE | actual mass is weighed and divided out
+leaf_rank_off | LEAVE | recorded leaf position limits the shift
+bench_min | LEAVE | time is recorded; pigment is stable for minutes
+surface_water_mg | LEAVE | weight range limits the loss to modest
+balance_off_mg | LEAVE | check weight would show it
+dispenser_gain | MARK | extra solvent dilutes while nominal volume is used
+solvent_ml | MARK | volume error dilutes extract within absorbance limits
+hcl_pct | MARK | too little acid weakens 530 nm colour
+extract_h | MARK | short or very long extraction loses pigment
+cold_c | MARK | can warm overnight after the reading, degrading pigment
+evaporated_ml | LEAVE | concentrates extracts, unlikely to flatten the effect
+blank_off_a | LEAVE | blank check, and offset cancels in difference
+wavelength_off_nm | MARK | off-peak reading lowers absorbance, blank still passes
+path_cm | MARK | shorter path scales the difference down unseen
+stray_frac | LEAVE | negligible at these absorbances
+turbidity_a | LEAVE | largely cancels between treated and control

@@ -1,0 +1,46 @@
+air_c | LEAVE | later panel and logger temperatures expose large shifts
+air_probe_off_c | LEAVE | saved logger limits the hidden shift to little
+logger_off_c | LEAVE | only affects a saved record, not plants
+rh_pct | LEAVE | humidity has weak influence on the contrast
+rh_probe_off_pct | LEAVE | hidden humidity shift matters little to anthocyanin
+lamp_umol_per_pct | LEAVE | tray-height light check catches it
+par_umol | MARK | light can drop after the only check, weakening induction
+quantum_gain | LEAVE | alters the check reading, not the light itself
+soil_dry_g | MARK | target weight hides water stress that raises control anthocyanin
+pot_scale_off_g | MARK | wrong watering reads as correct on the same scale
+pot_water_g | LEAVE | pot weighing shows large water errors
+germ_frac | LEAVE | seedling count catches poor germination
+timer_err_h | LEAVE | logged lights-on time exposes meaningful errors
+day_h | MARK | can change after its readings, cutting light during hold
+emitter_frac | LEAVE | cylinder catch and pot weight show delivery faults
+irrigation_ml | LEAVE | pot weight catches sustained errors; late changes act briefly
+thrips_per_leaf | MARK | later infestation can induce anthocyanin in controls
+stock_mm | MARK | weak stock underdoses with no reading to show it
+pipette_gain | MARK | large dilution error underdoses unseen
+spray_mm | MARK | wrong delivered concentration is never measured
+nozzle_frac | LEAVE | sprayer weight should show lost output
+spray_ml | LEAVE | sprayer weighing catches large volume errors
+spray_drift_frac | MARK | elicitor on controls erases the difference
+swapped_frac | MARK | mixed-up pots dilute the difference unseen
+late_h | MARK | unrecorded timing error can miss the response window
+hold_h | LEAVE | written hold time check limits it
+treated_light_rel | MARK | shaded treated tray makes less anthocyanin, unmeasured
+washoff_frac | MARK | elicitor washed off leaves no trace in readings
+disc_mg | LEAVE | actual tissue is weighed and normalised
+tissue_t_mg | LEAVE | result is divided by measured weight
+tissue_c_mg | LEAVE | result is divided by measured weight
+leaf_rank_off | LEAVE | recorded leaf position limits the error
+bench_min | LEAVE | anthocyanin is stable over minutes
+surface_water_mg | LEAVE | weight range limits dilution to a modest fraction
+balance_off_mg | LEAVE | check weight catches meaningful offsets
+dispenser_gain | MARK | excess solvent dilutes extracts while absorbances stay in range
+solvent_ml | MARK | extra volume shrinks the result, as nominal volume is assumed
+hcl_pct | MARK | too little acid loses colour at 530 nm
+extract_h | MARK | short extraction recovers only part of the pigment
+cold_c | LEAVE | pigment in acidified methanol tolerates realistic warming
+evaporated_ml | LEAVE | evaporation concentrates extracts rather than hiding the effect
+blank_off_a | LEAVE | blank reread catches it, and offsets cancel
+wavelength_off_nm | MARK | reading off the peak shrinks absorbance within range
+path_cm | MARK | shorter path scales down the difference unnoticed
+stray_frac | LEAVE | only slight compression at these absorbances
+turbidity_a | LEAVE | 657 correction and subtraction largely remove it

@@ -1,0 +1,41 @@
+stock_mM | MARK | sets the compound dose and no reading checks it
+pipette_off_frac | MARK | 0.6 low passed all readings; larger shortfalls would remove much more effect
+cylinder_off_ml | LEAVE | bottle level check limits the dilution to a minor amount
+medium_ml | LEAVE | 10 ml extra barely moved the result, and larger errors hit the level check
+bottle_uM | MARK | wrong or degraded compound in the bottle shows in no reading
+medium_ph | MARK | a later shift of 0.32 cut the result to 2.0 unseen
+ph_meter_off | LEAVE | 0.3 offset had no effect on the result
+tube_ml_per_rev | LEAVE | flow changes barely affect the result
+occlusion_frac | LEAVE | 0.3 low left the result unchanged
+pump_speed_gain | LEAVE | flow changes barely affect the result
+balance_gain | LEAVE | check weight guards it, and it only affects weighing
+line_air_ml | MARK | air arriving after the check destroyed the effect with all readings in range
+line_dead_ml | LEAVE | 6 ml extra had no effect, since perfusion catches up
+chamber_ml | LEAVE | 2 ml extra had no effect
+leak_frac | LEAVE | result unaffected even when readings flagged it
+cells_treated_k | MARK | a shortfall just inside the confluence limit still loses much of the effect
+cells_control_k | MARK | excess vehicle cells within the confluence limit can take about a quarter of the effect
+viability_frac | LEAVE | no effect on the ratio in practice runs
+incubator_c | LEAVE | display catches early errors, and later temperature changes appeared harmless
+temp_sensor_off_c | MARK | 3 C low offset cut the result to 1.7 with all readings in range
+co2_pct | LEAVE | the CO2 display catches a real CO2 error
+co2_sensor_off_pct | MARK | a hidden CO2 error lowered the result with all readings in range
+valve_to_treatment_frac | LEAVE | leftover medium reading flags it before much effect is lost
+sorption_frac | MARK | compound lost to surfaces shows in no reading
+mixing_frac | LEAVE | 0.6 low had no effect
+exchanged_ml | LEAVE | 3 ml short had no effect, and larger shortfalls show in the waste reading
+chamber_uM | MARK | compound concentration in the chamber is not measured
+low_speed_slip_frac | LEAVE | result unaffected even at 0.5
+kink_frac | LEAVE | result unaffected even at 0.5
+hold_flow_ml_h | LEAVE | small flow changes had no effect, and large ones show in readings
+hold_h | LEAVE | clock range limits the error to about an hour
+pump_stopped_h | LEAVE | a 10 h stop had no effect
+compound_loss_per_h | MARK | compound decay during the hold has no reading
+cells_lost_treated_frac | MARK | loss just under the micrograph limit would remove a large part of the effect
+lysate_treated_ul | MARK | 18 ul short passed the visual check and lowered the result
+lysate_control_ul | MARK | excess vehicle lysate within the visual limit lowers the ratio similarly
+substrate_activity | LEAVE | affects both wells and cancels in the ratio
+reaction_min | LEAVE | affects both wells alike
+reader_gain | LEAVE | scales both wells, and the reference dye checks it
+background_rfu | LEAVE | blank subtraction removes it
+crosstalk_frac | MARK | 0.2 crosstalk cut the result to 2.0 unseen

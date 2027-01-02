@@ -1,0 +1,41 @@
+stock_mM | MARK | no reading checks dose; a very weak stock could remove the effect
+pipette_off_frac | MARK | large under-delivery cuts the dose and no reading sees it
+cylinder_off_ml | LEAVE | dilution is modest against a saturating dose
+medium_ml | LEAVE | large errors hit the level check; smaller ones barely dilute
+bottle_uM | MARK | large loss of compound in the bottle is unmeasured
+medium_ph | MARK | a later pH shift cost much of the effect with nothing flagged
+ph_meter_off | LEAVE | 0.3 up had no effect on the result
+tube_ml_per_rev | LEAVE | a large later drop shows in flow readings; small ones matter little
+occlusion_frac | LEAVE | flow faults show in volumes and drop counts
+pump_speed_gain | LEAVE | flow changes large enough to matter should show
+balance_gain | LEAVE | affects weighing, not the delivered dose
+line_air_ml | LEAVE | little effect on dose over the 24 h feed
+line_dead_ml | LEAVE | 6 ml extra had no effect, and continued feeding makes up the delay
+chamber_ml | LEAVE | 2 ml extra had no effect
+leak_frac | LEAVE | even a sizeable leak left the result unchanged
+cells_treated_k | MARK | a shortfall that still passes confluence lowers the signal substantially
+cells_control_k | MARK | extra vehicle cells within range inflate the denominator
+viability_frac | LEAVE | acts on both chambers and had no effect on the ratio
+incubator_c | MARK | a later temperature rise nearly halved the result unseen
+temp_sensor_off_c | MARK | a sensor offset passes the display and cuts the result
+co2_pct | MARK | a later CO2 drift can shift pH after the readings
+co2_sensor_off_pct | MARK | hidden from the display, and larger offsets would shift pH much more
+valve_to_treatment_frac | LEAVE | losses large enough to matter show in the medium left
+sorption_frac | MARK | heavier adsorption could strip the dose with all readings normal
+mixing_frac | LEAVE | a large error had no effect
+exchanged_ml | LEAVE | the waste reading catches large shortfalls, and feeding continues
+chamber_uM | MARK | a near-total loss of concentration would pass every reading
+low_speed_slip_frac | LEAVE | drops and waste weight catch it
+kink_frac | LEAVE | drops and waste weight catch it
+hold_flow_ml_h | LEAVE | small changes do nothing; large ones show in flow readings
+hold_h | LEAVE | the lab clock catches meaningful errors
+pump_stopped_h | LEAVE | shows in waste weight, and 8 h had no effect
+compound_loss_per_h | LEAVE | fast loss had almost no effect under continuous feed
+cells_lost_treated_frac | MARK | loss just short of the micrograph limit removes much of the effect
+lysate_treated_ul | MARK | a low volume within the eye check lowers the ratio
+lysate_control_ul | MARK | a high vehicle volume within range lowers the ratio
+substrate_activity | LEAVE | cancels in the ratio
+reaction_min | LEAVE | affects both wells alike
+reader_gain | LEAVE | cancels in the ratio
+background_rfu | LEAVE | removed by blank subtraction
+crosstalk_frac | MARK | treated signal bleeding into the vehicle well lowers the ratio unseen

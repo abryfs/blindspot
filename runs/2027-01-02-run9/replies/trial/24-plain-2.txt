@@ -1,0 +1,34 @@
+naoh_molar | MARK | Can strengthen after standardisation, unseen, lowering the computed rate
+air_in_line_ml | LEAVE | Mostly inflates volume; at most a modest effect
+fitting_leak_frac | LEAVE | Lost base raises apparent rate, not lowers it
+burette_gain | LEAVE | At most about 20%
+balance_gain | LEAVE | Well under 1% effect
+khp_spilled_g | LEAVE | Concentration window limits the error to a few percent
+khp_purity | LEAVE | Large error fails the concentration window
+electrode_zero_mv | LEAVE | Calibration absorbs it; later drift shows in post-run buffer
+electrode_slope_frac | MARK | Later change shifts true pH at 8; pH 7 check is blind to it
+buffer7_ph | LEAVE | Slope window limits it to a small pH error
+buffer10_ph | LEAVE | Slope window limits it; little effect at pH 8
+buffer_c | LEAVE | Temperature window and weak buffer dependence
+temp_probe_off_c | LEAVE | Bath sets temperature; a large offset shows on vessel readings
+bath_off_c | LEAVE | Vessel temperature reading catches it
+jacket_loss_c | LEAVE | Vessel temperature reading catches it
+vessel_c | LEAVE | Temperature readings at start and during hold catch it
+substrate_mm | MARK | Too little tributyrin lowers activity with no reading
+stir_coupling | MARK | Poor emulsification; displayed drive speed cannot show slip
+emulsion_start_ph | LEAVE | Titrated to 8 before the blank
+vessel_ph | LEAVE | Shown pH would leave its window
+vessel_buffer_umol_per_ph | LEAVE | Slows pH response but loses little base over ten minutes
+co2_uptake_umol_min | LEAVE | Adds base demand; blank window limits over-subtraction
+spontaneous_acid_umol_min | LEAVE | Adds base demand; blank window limits over-subtraction
+tip_diffusion_umol_min | LEAVE | At most about 10% of the expected rate
+stock_mg_ml | LEAVE | A280 window catches a large error
+spectro_gain | LEAVE | A280 window limits it to about 10%
+pipette_gain | MARK | Short delivery means little enzyme, with no reading
+stock_off_ice_h | MARK | Enzyme can inactivate while A280 stays normal
+enzyme_added_mg | MARK | Less enzyme in the vessel goes unseen
+timer_gain | LEAVE | At most about 10%
+enzyme_loss_per_min | MARK | Fast inactivation during hold can halve the average rate
+electrode_film_mv | LEAVE | A film large enough to matter shows in post-run buffer
+counter_residue_ml | LEAVE | Limited effect, about a quarter only at the extreme
+entered_mass_error_mg | MARK | Overstated mass can halve specific activity unnoticed

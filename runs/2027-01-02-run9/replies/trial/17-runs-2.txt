@@ -1,0 +1,33 @@
+balance_span_err | LEAVE | at most about 0.18 g on the weighing, a minor loss
+balance_zero_g | LEAVE | check weight and empty-pan reading should catch meaningful shifts
+flask_g | LEAVE | cancels on subtraction; practice run showed no change
+flask_damp_g | MARK | inflated tare, dried off later, lowers yield unseen
+solution_ml | MARK | moderate shortfall keeps distillate in range but cuts yield
+transfer_left_frac | MARK | up to roughly 15% loss can pass the distillate limit
+drying_agent_g | LEAVE | carried solid would add mass, not remove it
+bath_c | LEAVE | display catches it; later drift mainly affects drying
+bath_probe_off_c | LEAVE | expected to show as bumping or poor distillation, not product loss
+coolant_c | LEAVE | affects solvent condensing, not product mass
+coolant_probe_off_c | LEAVE | affects solvent condensing, not product mass
+bath_level_frac | LEAVE | heating effect only, little product at risk
+rpm | LEAVE | affects evaporation rate, not product mass
+drive_slip_frac | LEAVE | large slip had no effect in practice run
+joint_leak_mbar_l_s | LEAVE | controller or drying pressure reading covers it; no product loss
+flask_immersion_frac | LEAVE | heating rate only
+pressure_mbar | LEAVE | display and bump trap cover it
+gauge_off_mbar | LEAVE | large downward error had no effect; upward should show as bumping
+pump_ultimate_mbar | LEAVE | leftover solvent would not lower yield
+pump_speed_l_s | LEAVE | leftover solvent would not lower yield
+distil_time_err_min | LEAVE | drying step removes any remaining solvent
+vapour_c | LEAVE | only a saved reading, no product effect
+distillate_ml | LEAVE | solvent reading, not product
+solvent_left_ml | LEAVE | removed during drying
+bumped_frac | LEAVE | trap reading catches even small losses
+dry_pressure_mbar | LEAVE | poor drying raises mass, not lowers it
+dry_time_err_min | LEAVE | little product loss expected from timing
+solvent_left_g | LEAVE | adds mass, so does not flatten yield
+occluded_solvent_g | LEAVE | adds mass, so does not flatten yield
+bath_water_on_flask_g | LEAVE | adds mass, so does not flatten yield
+flask_temp_c | LEAVE | even a large error changed yield only slightly
+balance_draft_g | LEAVE | small effect at realistic sizes
+vent_blown_frac | MARK | product blown out with every reading in range

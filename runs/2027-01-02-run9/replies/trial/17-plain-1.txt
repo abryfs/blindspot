@@ -1,0 +1,33 @@
+balance_span_err | MARK | can drift after check; shifts final weight unseen
+balance_zero_g | LEAVE | check weight and empty-pan reading limit it
+flask_g | MARK | wrong tare goes straight into yield
+flask_damp_g | MARK | water in tare later leaves, lowering yield
+solution_ml | MARK | short volume loses product within level limits
+transfer_left_frac | MARK | product left behind, nothing reliably sees it
+drying_agent_g | MARK | solids carried over distort residue mass
+bath_c | LEAVE | display catches it; later drift matters little
+bath_probe_off_c | LEAVE | mainly changes rate; little direct mass effect
+coolant_c | LEAVE | affects solvent recovery, not product mass
+coolant_probe_off_c | LEAVE | condensing solvent only, not product
+bath_level_frac | LEAVE | minor effect on heating
+rpm | LEAVE | display checks it; mostly affects rate
+drive_slip_frac | LEAVE | slower stripping or bumping, trap limits loss
+joint_leak_mbar_l_s | LEAVE | controller compensates; large leaks show in drying
+flask_immersion_frac | LEAVE | mainly changes evaporation rate
+pressure_mbar | LEAVE | display and bump trap limit it
+gauge_off_mbar | MARK | true drying vacuum may be poor, solvent stays
+pump_ultimate_mbar | LEAVE | shows on drying pressure display
+pump_speed_l_s | LEAVE | weak pumping shows in pressure or distillate
+distil_time_err_min | LEAVE | large shortfall shows in distillate; drying follows
+vapour_c | LEAVE | indicator only, no product effect
+distillate_ml | LEAVE | receiver volume does not enter yield
+solvent_left_ml | MARK | excess solvent may survive drying, inflating mass
+bumped_frac | LEAVE | trap limit allows only small losses
+dry_pressure_mbar | LEAVE | drying pressure display catches large faults
+dry_time_err_min | MARK | short drying leaves solvent, no time reading
+solvent_left_g | MARK | residual solvent adds mass unseen
+occluded_solvent_g | MARK | trapped solvent adds mass unseen
+bath_water_on_flask_g | MARK | water adds to final weight unseen
+flask_temp_c | MARK | warm flask weighs falsely, no temperature check
+balance_draft_g | LEAVE | at most about 0.1 g, minor
+vent_blown_frac | MARK | product blown out, no reading sees it

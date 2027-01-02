@@ -1,0 +1,19 @@
+TRY | air_probe_off_c | down | 10
+  Set 4 too low at its own step: the result was 3.613. Out of range: shelf data logger temperature, C read 26, accepted 20.5 to 23.5; shelf data logger temperature during hold, C read 26, accepted 20.5 to 23.5.
+TRY | quantum_gain | up | 10
+  Set 0.4 too high at its own step: the result was 4.469. Every reading was in range.
+TRY | soil_dry_g | up | 10
+  Set 40 too high at its own step: the result was 4.469. Every reading was in range.
+TRY | thrips_per_leaf | up | 5
+  Set 1.5 too high at its own step: the result was 3.886. Every reading was in range.
+  Set 1.5 too high later, after the readings at its step: the result was 3.886. Every reading was in range.
+TRY | leaf_rank_off | up | 5
+  Set 2.5 too high at its own step: the result was 2.232. Out of range: leaf position sampled, counted from the oldest leaf read 4.5, accepted 5 to 9.
+TRY | late_h | up | 16
+  Set 8 too high at its own step: the result was 4.469. Every reading was in range.
+TRY | treated_light_rel | down | 6
+  Set 0.3 too low at its own step: the result was 4.036. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was 4.036. Every reading was in range.
+TRY | pot_water_g | down | 8
+  Set 40 too low at its own step: the result was 4.469. Every reading was in range.
+For comparison: a run with nothing off gives 4.469. A run with no real effect gives 0.

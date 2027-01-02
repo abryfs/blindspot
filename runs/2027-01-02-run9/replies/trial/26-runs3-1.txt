@@ -1,0 +1,24 @@
+animal_mass_g | MARK | 6 g high read 0.82 in range; larger errors can also pass
+balance_off_g | MARK | 5 g offset took about 15% with reading in range
+balance_span_err | MARK | large span error took about 17% unnoticed
+flow_true_lpm | LEAVE | 9x low left result unchanged
+mfc_off_lpm | LEAVE | loses only about 9% near the flow range limit
+mfc_gain_err | LEAVE | flow range caps the loss at about 10%
+leak_lpm | LEAVE | under 4% loss at nearly the largest passing leak
+chamber_temp_c | LEAVE | no effect, whether early or late
+chamber_rh_frac | LEAVE | no effect, whether early or late
+o2_sensor_gain_err | LEAVE | even a large error had no effect
+o2_sensor_off | MARK | drift after calibration removed two thirds, all readings in range
+co2_sensor_gain_err | LEAVE | CO2 errors showed no effect on the result
+co2_sensor_off | LEAVE | no effect, whether early or late
+span_gas_o2_true | LEAVE | incurrent O2 range catches any size that matters
+span_gas_co2_true | LEAVE | CO2 calibration has little bearing on the result (untested)
+o2_ref_true | LEAVE | large shift had no effect
+co2_ref_true | LEAVE | large shift had no effect
+water_vapor_dilution | LEAVE | O2 ranges catch any size that matters
+dose_delivered_frac | MARK | under-dosing removed most of the effect silently
+drug_absorb_frac | MARK | likely acts like under-dosing, with no direct reading (untested)
+acclimation_frac | LEAVE | plateau reading flags losses beyond about 10%
+o2_excurrent_true | MARK | shift just inside the O2 range could erase most of the effect
+co2_excurrent_true | LEAVE | large shift had no effect
+recording_stability | MARK | 30% loss with every reading in range

@@ -1,0 +1,34 @@
+naoh_molar | MARK | a change after standardisation halved the result with all readings in range
+air_in_line_ml | LEAVE | even 0.1 ml barely moved the result
+fitting_leak_frac | LEAVE | result unchanged in practice, and the KHP titration catches a large leak
+burette_gain | LEAVE | standardisation absorbs it, and a large error trips the KHP reading
+balance_gain | LEAVE | at most about 0.5% effect
+khp_spilled_g | LEAVE | a large spill left the result unchanged
+khp_purity | LEAVE | low purity should not flatten the result, and the range of error is limited
+electrode_zero_mv | LEAVE | calibration absorbs early offsets, and the post-run buffer check catches large later ones
+electrode_slope_frac | MARK | a large later slope loss shifts the true control pH, and the pH 7 check cannot see it (inferred beyond the tested size)
+buffer7_ph | LEAVE | large errors trip the slope reading, and smaller ones cost little
+buffer10_ph | LEAVE | the slope limits keep the pH error small
+buffer_c | LEAVE | the temperature reading and small pH effect limit it
+temp_probe_off_c | LEAVE | barely affects the result, and large errors show
+bath_off_c | LEAVE | the vessel temperature reading catches a meaningful error
+jacket_loss_c | LEAVE | the vessel temperature reading catches it
+vessel_c | LEAVE | temperature readings catch it through the hold
+substrate_mm | MARK | low substrate gave zero activity with all readings in range
+stir_coupling | MARK | lost about a fifth of the result unseen
+emulsion_start_ph | LEAVE | titration to pH 8 corrects it
+vessel_ph | MARK | a later upward shift lost activity unseen, and a larger one could lose much more
+vessel_buffer_umol_per_ph | LEAVE | a large excess had no effect
+co2_uptake_umol_min | LEAVE | the blank covers it, and later uptake would not flatten the result
+spontaneous_acid_umol_min | LEAVE | the blank covers it, and the remaining effect is small
+tip_diffusion_umol_min | LEAVE | the blank covers it, and the effect is small
+stock_mg_ml | LEAVE | a large shortfall left the result unchanged
+spectro_gain | LEAVE | the A280 limits cap the loss at about 10%
+pipette_gain | MARK | under-delivery of enzyme has no check
+stock_off_ice_h | MARK | lost about 40% of the result unseen
+enzyme_added_mg | MARK | a shortfall in enzyme has no check and can flatten the result
+timer_gain | LEAVE | at most about a 10% effect
+enzyme_loss_per_min | MARK | fast inactivation during the hold has no reading of its own
+electrode_film_mv | LEAVE | large films show in the post-run buffer check, and the losses seen were small
+counter_residue_ml | MARK | lost about a quarter of the result unseen
+entered_mass_error_mg | MARK | halved the result with all readings in range

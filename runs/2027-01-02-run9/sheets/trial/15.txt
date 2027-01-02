@@ -1,0 +1,67 @@
+RIG: Two-photon GCaMP imaging, head-fixed mouse
+A head-fixed awake mouse expressing GCaMP views drifting gratings while previously mapped layer 2/3 cells in visual cortex are imaged through a cranial window with a tunable two-photon laser. The movie is registered, cell traces are extracted and aligned to the stimulus, and the result is the mean stimulus-evoked dF/F in percent, with weak responses that do not clear the noise counted towards zero.
+
+STEPS, IN ORDER
+s1. Tune the warmed-up laser to 920 nm and measure power under the objective to make the power table
+   Can be off here: laser_nm. A small error is 1. It can still change later.
+   Can be off here: laser_cal_off_nm. A small error is 1.
+   Can be off here: pulse_fs. A small error is 10. It can still change later.
+   Can be off here: laser_w. A small error is 0.03. It can still change later.
+   Can be off here: path_trans. A small error is 0.003. It can still change later.
+   Can be off here: pockels_bias_pct. A small error is 0.3. It can still change later.
+   Can be off here: meter_gain. A small error is 0.03.
+   Reading: laser controller wavelength readout, nm. Accepted from 917 to 923. The run stops if it is outside.
+   Reading: laser controller output power, W. Accepted from 1.3 to 1.7. The run stops if it is outside.
+   Reading: thermal power meter under the objective at the test setting, mW. Accepted from 24 to 36. The run stops if it is outside.
+s2. Clamp the mouse's headplate on the running wheel and let it settle
+   Can be off here: plate_play_um. A small error is 0.5. It can still change later.
+   Can be off here: arousal. A small error is 0.07. It can still change later.
+   Can be off here: expression. A small error is 0.1.
+   Reading: movement seen when the clamped headplate is nudged, um. Accepted from -1 to 50. The run stops if it is outside.
+   Reading: alertness judged on the behaviour camera, 1 is normal. Accepted from 0.6 to 1.4. The run stops if it is outside.
+s3. Add immersion water, lower the objective over the window, level the window and fit the light shield
+   Can be off here: water_fill. A small error is 0.03. It can still change later.
+   Can be off here: window_tilt_deg. A small error is 0.5.
+   Can be off here: window_trans. A small error is 0.04.
+   Can be off here: leak_counts. A small error is 2. It can still change later.
+   Reading: widefield fluorescence through the objective, relative to last session. Accepted from 0.5 to 1.7. The run stops if it is outside.
+   Reading: focus height difference across 500 um of window, um. Accepted from -25 to 25. The run stops if it is outside.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s4. Zero the stage at the brain surface, go down to the mapped cells and match the field to the reference image
+   Can be off here: stage_scale. A small error is 0.005.
+   Can be off here: pia_zero_err_um. A small error is 2.
+   Can be off here: depth_um. A small error is 1.5. It can still change later.
+   Can be off here: fov_shift_um. A small error is 2. It can still change later.
+   Reading: stage depth readout from the surface zero, um. Accepted from 190 to 210. The run stops if it is outside.
+   Reading: correlation of the live field with the reference image. Accepted from 0.6 to 1. The run stops if it is outside.
+s5. Switch on the PMT, record a dark frame with the shutter closed, and set the imaging power
+   Can be off here: pmt_sens. A small error is 0.05.
+   Can be off here: pmt_gain. A small error is 0.03. It can still change later.
+   Can be off here: pmt_offset_counts. A small error is 2. It can still change later.
+   Reading: mean of a frame with the laser shutter closed, counts. Accepted from 70 to 140. The run stops if it is outside.
+   Reading: power shown by the software from the power table, mW. Accepted from 20 to 60. The run stops if it is outside.
+   Reading: mean live brightness of the cells, counts. Accepted from 300 to 1500. The run stops if it is outside.
+   Reading: brightest pixels in the live histogram, counts. Accepted from 600 to 7500. The run stops if it is outside.
+s6. Place the stimulus monitor in front of the eye and test the stimulus trigger
+   Can be off here: monitor_cd. A small error is 2. It can still change later.
+   Can be off here: monitor_dist_cm. A small error is 0.5.
+   Can be off here: eye_clear. A small error is 0.04. It can still change later.
+   Can be off here: stim_lag_ms. A small error is 5. It can still change later.
+   Reading: tape measure from eye to screen, cm. Accepted from 18 to 22. The run stops if it is outside.
+   Reading: photodiode on the screen corner, V. Accepted from 0.5 to 1.2. The run stops if it is outside.
+   Reading: photodiode edge after the stimulus trigger, ms. Accepted from 5 to 60. The run stops if it is outside.
+   Reading: clear fraction of the eye on the eye camera. Accepted from 0.7 to 1.2. The run stops if it is outside.
+s7. Start the 20 minute recording with gratings and blank trials
+   Can be off here: brain_motion_um. A small error is 0.5. It can still change later.
+   Can be off here: bleach_per_min. A small error is 0.001. It can still change later.
+   Can be off here: missed_ttls. A small error is 0.5. It can still change later.
+   Reading: live mean brightness in the first minute, counts. Accepted from 300 to 1500. The run stops if it is outside.
+   Reading: frame shifts from online registration, um rms. Accepted from -0.1 to 6. The number is only saved.
+   Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings.
+s8. Stop the recording, register the movie, extract the cells and read the mean evoked dF/F
+   Can be off here: roi_shift_px. A small error is 0.4.
+   Can be off here: neuropil_frac. A small error is 0.07.
+   Can be off here: mislabelled_frac. A small error is 0.01.
+   Reading: frames in the movie file minus frame pulses on the DAQ. Accepted from -2.5 to 2.5. The run stops if it is outside.
+   Reading: brightness of the last minute over the first. Accepted from 0.7 to 1.05. The number is only saved.
+   Reading: correlation of the registered mean image with the reference. Accepted from 0.5 to 1. The number is only saved.

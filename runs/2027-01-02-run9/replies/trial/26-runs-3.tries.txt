@@ -1,0 +1,17 @@
+TRY | dose_delivered_frac | down | 30
+  Set 0.6 too low at its own step: the result was 0.399. Every reading was in range.
+TRY | drug_absorb_frac | down | 30
+  Set 0.6 too low at its own step: the result was 0.399. Every reading was in range.
+TRY | acclimation_frac | down | 30
+  Set 0.3 too low at its own step: the result was 0.6975. Out of range: excurrent trace plateau fraction read 0.6975, accepted 0.9 to 1.
+TRY | recording_stability | down | 30
+  Set 0.3 too low at its own step: the result was 0.6983. Every reading was in range.
+TRY | chamber_temp_c | down | 30
+  Set 9 too low at its own step: the result was 0.9975. Every reading was in range.
+  Set 9 too low later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | o2_sensor_off | up | 10
+  Set 0.005 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.005 too high later, after the readings at its step: the result was 0. Out of range: excurrent O2, frac read 0.2115, accepted 0.203 to 0.209.
+TRY | animal_mass_g | up | 40
+  Set 8 too high at its own step: the result was 0.7758. Every reading was in range.
+For comparison: a run with nothing off gives 0.9975. A run with no real effect gives 0.

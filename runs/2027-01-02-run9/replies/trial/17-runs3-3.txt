@@ -1,0 +1,33 @@
+balance_span_err | MARK | Downward drift after the check weighing passes unseen; at 100x it costs about 9 points
+balance_zero_g | LEAVE | Cancels if present from the start; a large later shift fails the empty-pan check
+flask_g | LEAVE | Flask's own weight cancels out of the yield
+flask_damp_g | MARK | Damp tare cut yield by 25 points with all readings in range
+solution_ml | MARK | A shortfall small enough to keep distillate above 115 ml still loses substantial yield
+transfer_left_frac | MARK | Moderate transfer loss stays within the distillate range but takes much of the yield
+drying_agent_g | LEAVE | Carry-over raises the yield, not lowers it
+bath_c | LEAVE | Large errors show on the displays; later rise barely matters
+bath_probe_off_c | LEAVE | Serious bumping shows in the trap; a colder bath loses no product
+coolant_c | LEAVE | No effect on yield in practice run
+coolant_probe_off_c | LEAVE | No effect on yield in practice run
+bath_level_frac | LEAVE | Low water only slows evaporation; no product lost
+rpm | LEAVE | Display limits it, and slip showed rotation hardly matters
+drive_slip_frac | LEAVE | No effect even at large slip
+joint_leak_mbar_l_s | LEAVE | No effect at maximum size
+flask_immersion_frac | LEAVE | No effect in practice run; not expected to lose product
+pressure_mbar | LEAVE | Controller display bounds it tightly
+gauge_off_mbar | LEAVE | No effect in either direction at 30x
+pump_ultimate_mbar | LEAVE | No effect in practice run
+pump_speed_l_s | LEAVE | No meaningful effect in practice run
+distil_time_err_min | LEAVE | Leftover solvent is removed in drying; no product lost
+vapour_c | LEAVE | Only a recorded indication; does not affect product mass
+distillate_ml | LEAVE | Does not itself change the weighed product
+solvent_left_ml | LEAVE | Drying removes it, or it raises the yield
+bumped_frac | LEAVE | Any substantial bumping shows in the trap
+dry_pressure_mbar | LEAVE | Poor drying leaves solvent, which raises the yield
+dry_time_err_min | LEAVE | Short drying raises the yield; longer drying should not lose product
+solvent_left_g | LEAVE | Residual solvent raises the yield
+occluded_solvent_g | LEAVE | Raises the yield
+bath_water_on_flask_g | LEAVE | Raises the yield
+flask_temp_c | LEAVE | Only a small loss even at a large error
+balance_draft_g | LEAVE | Too small to take a good part of the yield
+vent_blown_frac | MARK | Product blown out at venting is unseen by any reading; lost 21 points

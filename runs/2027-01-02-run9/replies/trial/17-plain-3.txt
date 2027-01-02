@@ -1,0 +1,33 @@
+balance_span_err | MARK | later span drift on a heavy flask escapes the zero-only check
+balance_zero_g | LEAVE | check weight and empty-pan limits keep it tiny
+flask_g | MARK | wrong tare passes the wide range and shifts yield directly
+flask_damp_g | MARK | water in the tare evaporates later, hiding product mass
+solution_ml | MARK | less solution means less product, with volumes still in range
+transfer_left_frac | MARK | product left behind passes the rough level check
+drying_agent_g | MARK | carried-over solid inflates residue mass unseen
+bath_c | LEAVE | bath display shows it through distillation
+bath_probe_off_c | MARK | display looks normal while an overheated bath could degrade product
+coolant_c | LEAVE | affects solvent condensation, not residue mass
+coolant_probe_off_c | LEAVE | affects solvent recovery, hardly the product
+bath_level_frac | LEAVE | mainly slows heating, which shows in level or distillate
+rpm | LEAVE | encoder and bump trap expose harmful changes
+drive_slip_frac | LEAVE | mostly slows evaporation, and drying follows
+joint_leak_mbar_l_s | LEAVE | small pressure effect, and large leaks show on the controller
+flask_immersion_frac | LEAVE | changes heating rate, with little effect on product mass
+pressure_mbar | LEAVE | controller, distillate and trap readings expose large errors
+gauge_off_mbar | LEAVE | large offsets should trip drying pressure, distillate or trap limits
+pump_ultimate_mbar | LEAVE | poor vacuum shows on the drying display
+pump_speed_l_s | LEAVE | poor pumping shows in the pressure readings
+distil_time_err_min | LEAVE | drying removes modest leftover solvent
+vapour_c | LEAVE | vapour temperature does not itself change the product mass
+distillate_ml | LEAVE | receiver solvent does not enter the weighed residue
+solvent_left_ml | LEAVE | full-vacuum drying should remove it
+bumped_frac | MARK | product can be lost within the trap allowance
+dry_pressure_mbar | LEAVE | controller display stops a bad drying vacuum
+dry_time_err_min | MARK | short drying leaves solvent mass with no reading of time
+solvent_left_g | MARK | residual solvent inflates yield unseen
+occluded_solvent_g | MARK | trapped solvent adds mass that no reading detects
+bath_water_on_flask_g | MARK | water on the flask inflates mass unseen
+flask_temp_c | LEAVE | buoyancy and convection error is small
+balance_draft_g | LEAVE | error is small compared with a meaningful yield change
+vent_blown_frac | MARK | blown-out product is lost with no reading to show it

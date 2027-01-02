@@ -1,0 +1,31 @@
+laser_nm | MARK | Can drift after its only reading; brightness range may hide it
+laser_cal_off_nm | MARK | Readout looks right while true wavelength cuts response contrast
+pulse_fs | LEAVE | A large loss of excitation shows in brightness readings
+laser_w | LEAVE | Meaningful power loss shows in brightness or its ratio
+path_trans | LEAVE | Large transmission loss shows in brightness readings
+pockels_bias_pct | LEAVE | Large power errors show in brightness or bleaching ratio
+meter_gain | LEAVE | A wrong power table still faces brightness checks
+plate_play_um | MARK | Wide nudge limit allows motion, including unseen axial motion
+arousal | MARK | Mouse can turn drowsy after the only check
+expression | LEAVE | Within brightness limits, little loss of dF/F expected
+water_fill | LEAVE | Serious water loss dims the readings
+window_tilt_deg | LEAVE | Focus-height check limits tilt to a few degrees
+window_trans | LEAVE | Serious clouding shows in fluorescence and brightness
+leak_counts | MARK | Light arising after the dark frame inflates baseline
+stage_scale | MARK | Readout looks right while plane can miss mapped cells
+pia_zero_err_um | MARK | Wrong depth can still pass the loose image correlation
+depth_um | MARK | Axial drift loses cells, barely visible to registration
+fov_shift_um | LEAVE | Large shifts fail image checks; small ones get registered out
+pmt_sens | LEAVE | Large sensitivity loss shows in brightness
+pmt_gain | LEAVE | Large gain loss shows in brightness or its ratio
+pmt_offset_counts | MARK | Rise after the dark frame dilutes dF/F
+monitor_cd | MARK | Screen can dim or fail after the photodiode check
+monitor_dist_cm | LEAVE | Tape measure checks it directly
+eye_clear | MARK | Eye can cloud or close after the check
+stim_lag_ms | MARK | Lag can grow later, misaligning the response window
+brain_motion_um | MARK | Saved shift limit is loose and misses axial motion
+bleach_per_min | LEAVE | Brightness ratio limits the loss to a modest amount
+missed_ttls | LEAVE | Frame-versus-pulse count exposes more than a couple
+roi_shift_px | MARK | Misplaced ROIs dilute signals; no reading checks them
+neuropil_frac | MARK | Wrong subtraction changes dF/F, unchecked by any reading
+mislabelled_frac | MARK | Mixed-up trial labels erase responses, unchecked by any reading

@@ -1,0 +1,31 @@
+laser_nm | MARK | drift after the wavelength readout goes unseen and weakens GCaMP signal
+laser_cal_off_nm | MARK | readout looks right while the true wavelength is wrong
+pulse_fs | MARK | small loss at 200 fs, but larger or late broadening dims cells unseen
+laser_w | MARK | a power drop after the checks buries weak responses
+path_trans | MARK | a later transmission loss dims cells with no further power check
+pockels_bias_pct | MARK | later bias drift changes delivered power unseen
+meter_gain | LEAVE | power meter range limits the error to a modest size
+plate_play_um | MARK | play up to 50 um passes the nudge test and lets the field move
+arousal | MARK | a drowsy mouse later in the run responds less, unread
+expression | LEAVE | brightness checks catch large errors, and smaller ones cost little
+water_fill | MARK | water lost during recording degrades imaging unseen
+window_tilt_deg | LEAVE | focus height check catches all but small tilts
+window_trans | LEAVE | brightness checks bound the dimming, which should cost little
+leak_counts | MARK | late leak took about 18% at size 50 with all readings in range
+stage_scale | MARK | depth readout looks right while the imaged plane is off the mapped cells
+pia_zero_err_um | MARK | wrong surface zero shifts true depth despite a normal readout
+depth_um | MARK | drift after field matching loses the mapped cells
+fov_shift_um | MARK | 10 um took about 16% unseen, and larger shifts would take more
+pmt_sens | LEAVE | fixed from the start, so brightness readings bound it
+pmt_gain | MARK | a later change can bury or clip the signal
+pmt_offset_counts | MARK | a shift after the dark frame distorts baseline and dF/F
+monitor_cd | MARK | screen can dim after the photodiode check
+monitor_dist_cm | LEAVE | tape measure keeps the distance close enough
+eye_clear | MARK | eye can cloud after the camera check
+stim_lag_ms | MARK | late lag of 500 ms took about a quarter with all readings in range
+brain_motion_um | MARK | loses signal while saved frame shifts can stay in range
+bleach_per_min | LEAVE | last-to-first brightness ratio exposes meaningful bleaching
+missed_ttls | LEAVE | frame and pulse count check catches it
+roi_shift_px | MARK | 4 px took about 70% with all readings in range
+neuropil_frac | MARK | over-subtraction took about 18% unseen
+mislabelled_frac | MARK | mislabelled trials dilute the response and no reading checks labels

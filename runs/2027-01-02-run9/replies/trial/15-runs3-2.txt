@@ -1,0 +1,31 @@
+laser_nm | MARK | a late drift comes after the wavelength readout and could cut excitation unseen
+laser_cal_off_nm | LEAVE | little loss at 40, and larger offsets should trip the brightness readings
+pulse_fs | MARK | mild at 200 fs, but a much longer late pulse could starve the signal unseen
+laser_w | MARK | a late power loss comes after the power and brightness checks
+path_trans | MARK | late loss gave a flat result with every reading in range
+pockels_bias_pct | MARK | harmless at 9, but a large late error in either direction could upset imaging power
+meter_gain | LEAVE | the power meter range catches errors before they matter
+plate_play_um | MARK | late play cost a third of the effect with every reading in range
+arousal | MARK | cost over a third of the effect with every reading in range
+expression | LEAVE | mild at half expression, and larger losses should show in brightness
+water_fill | MARK | a large late water loss would not be seen
+window_tilt_deg | LEAVE | the focus height reading trips while the loss is still small
+window_trans | LEAVE | little loss at 0.32, and larger losses should show in brightness
+leak_counts | MARK | a late light leak lowers the result unseen, more so if larger
+stage_scale | LEAVE | a depth error large enough to matter should spoil the reference correlation
+pia_zero_err_um | LEAVE | wrong depth is caught by the reference image correlations
+depth_um | MARK | a moderate late drift may lose signal while the image correlation still passes
+fov_shift_um | MARK | loses signal with all readings in range, likely more at larger shifts
+pmt_sens | LEAVE | ratio measure tolerates it, and large losses show in brightness
+pmt_gain | MARK | a large late gain collapse would come after the brightness checks
+pmt_offset_counts | MARK | a late offset lowers the result unseen
+monitor_cd | MARK | late dimming gave a flat result with every reading in range
+monitor_dist_cm | LEAVE | the tape measure catches any meaningful error
+eye_clear | MARK | a large late clouding would not be seen by the eye camera check
+stim_lag_ms | MARK | a late lag passes the photodiode check and grows costly when larger
+brain_motion_um | MARK | loses signal unseen, likely much more at larger motion
+bleach_per_min | LEAVE | small loss, and the brightness ratio flags it
+missed_ttls | LEAVE | the frame count difference flags it
+roi_shift_px | MARK | misplaced cell outlines lose signal and no reading checks them
+neuropil_frac | MARK | over-subtraction lowers the result with every reading in range
+mislabelled_frac | MARK | wrong cells dilute the mean and no reading checks it

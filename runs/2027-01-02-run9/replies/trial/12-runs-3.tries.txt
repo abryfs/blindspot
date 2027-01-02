@@ -1,0 +1,20 @@
+TRY | pump_stopped_h | up | 60
+  Set 6 too high at its own step: the result was 3.001. Out of range: balance reading of total waste collected, g read 45.28, accepted 47 to 67.
+TRY | compound_loss_per_h | up | 20
+  Set 0.1 too high at its own step: the result was 2.979. Every reading was in range.
+TRY | line_dead_ml | up | 50
+  Set 5 too high at its own step: the result was 3.001. Every reading was in range.
+TRY | kink_frac | up | 50
+  Set 0.5 too high at its own step: the result was 2.998. Out of range: drops counted at the outlet in five minutes read 1.633, accepted 2 to 5; balance reading of total waste collected, g read 33.52, accepted 47 to 67; treatment medium left against the bottle graduations, ml read 66.48, accepted 30 to 55.
+TRY | low_speed_slip_frac | up | 40
+  Set 0.4 too high at its own step: the result was 2.999. Out of range: drops counted at the outlet in five minutes read 1.933, accepted 2 to 5; balance reading of total waste collected, g read 37.84, accepted 47 to 67; treatment medium left against the bottle graduations, ml read 62.16, accepted 30 to 55.
+TRY | cells_lost_treated_frac | up | 20
+  Set 0.4 too high at its own step: the result was 1.777. Out of range: confluence in the saved micrograph of the treated chamber, percent read 45.6, accepted 50 to 100.
+TRY | background_rfu | up | 20
+  Set 160 too high at its own step: the result was 3.002. Every reading was in range.
+TRY | temp_sensor_off_c | up | 15
+  Set 3 too high at its own step: the result was 1.685. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was 3.002. Every reading was in range.
+TRY | exchanged_ml | down | 15
+  Set 4.5 too low at its own step: the result was 3.001. Out of range: waste collected against the tube graduations, ml read 5.5, accepted 8 to 12.
+For comparison: a run with nothing off gives 3.002. A run with no real effect gives 0.9102.

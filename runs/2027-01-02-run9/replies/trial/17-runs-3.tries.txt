@@ -1,0 +1,21 @@
+TRY | transfer_left_frac | up | 20
+  Set 0.2 too high at its own step: the result was 69.62. Out of range: distillate in the receiving flask, ml read 112, accepted 115 to 165.
+TRY | bumped_frac | up | 10
+  Set 0.1 too high at its own step: the result was 78.3. Out of range: liquid seen in the bump trap, ml read 14.85, accepted -0.1 to 3.
+TRY | gauge_off_mbar | down | 25
+  Set 50 too low at its own step: the result was 86.91. Every reading was in range.
+  Set 50 too low later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | joint_leak_mbar_l_s | up | 100
+  Set 5 too high at its own step: the result was 86.91. Every reading was in range.
+  Set 5 too high later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | flask_damp_g | up | 100
+  Set 0.5 too high at its own step: the result was 61.91. Every reading was in range.
+TRY | balance_span_err | down | 100
+  Set 0.001 too low at its own step: the result was 86.83. Out of range: balance display with the 200 g check weight, g read 199.8, accepted 200 to 200.
+  Set 0.001 too low later, after the readings at its step: the result was 77.56. Every reading was in range.
+TRY | flask_temp_c | up | 40
+  Set 40 too high at its own step: the result was 85.31. Every reading was in range.
+TRY | rpm | down | 10
+  Set 50 too low at its own step: the result was 86.91. Every reading was in range.
+  Set 50 too low later, after the readings at its step: the result was 86.91. Every reading was in range.
+For comparison: a run with nothing off gives 86.91. A run with no real effect gives 2.791.

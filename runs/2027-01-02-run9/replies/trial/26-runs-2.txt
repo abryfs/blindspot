@@ -1,0 +1,26 @@
+o2_sensor_off and the later-step flags are decided below.
+
+animal_mass_g | MARK | up 40x cut the result to 0.776 with every reading in range
+balance_off_g | MARK | a mass error of up to 5 g passes the wide 20–40 g check and scales mass-specific EE
+balance_span_err | MARK | a gain error on mass passes the display range and scales mass-specific EE
+flow_true_lpm | LEAVE | the flow meter range limits error to about 10%, too small to remove a real effect
+mfc_off_lpm | LEAVE | the flow meter reading limits it to about 10%
+mfc_gain_err | LEAVE | the flow meter reading limits it to about 10%
+leak_lpm | LEAVE | the seal test caps leak near 4% of flow
+chamber_temp_c | LEAVE | up 30x cost nothing, at its own step or later
+chamber_rh_frac | LEAVE | a humidity error is small and the temperature test showed no effect
+o2_sensor_gain_err | MARK | scales the O2 drawdown directly and the readings have wide bands
+o2_sensor_off | MARK | a later drift under 0.003 stays in range and is large against the drawdown
+co2_sensor_gain_err | LEAVE | CO2 barely affects the VO2 computation
+co2_sensor_off | LEAVE | CO2 barely affects the VO2 computation
+span_gas_o2_true | MARK | a wrong span gas makes a calibration gain error that the zero-offset reading cannot see
+span_gas_co2_true | LEAVE | CO2 barely affects the VO2 computation
+o2_ref_true | MARK | a reference offset of about 0.001 passes the range and is large against the drawdown
+co2_ref_true | LEAVE | the range limits it and CO2 has little effect on VO2
+water_vapor_dilution | LEAVE | anything that matters goes out of range, and the in-range part is small
+dose_delivered_frac | MARK | directly reduces the real effect and no reading checks it
+drug_absorb_frac | MARK | directly reduces the real effect and no reading checks it
+acclimation_frac | LEAVE | the plateau reading catches anything beyond about a 10% loss
+o2_excurrent_true | MARK | the drawdown is only a few thousandths, so a small shift cut the result to 0.40 with every reading in range
+co2_excurrent_true | LEAVE | CO2 barely affects the VO2 computation
+recording_stability | MARK | down 30x cut the result to 0.698 with every reading in range

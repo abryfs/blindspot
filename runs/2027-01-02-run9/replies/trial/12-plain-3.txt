@@ -1,0 +1,41 @@
+stock_mM | MARK | wrong stock strength lowers dose; no reading checks concentration
+pipette_off_frac | MARK | stock volume error up to 2x shifts dose; readings blind to it
+cylinder_off_ml | LEAVE | level reading bounds volume error to about 10 percent
+medium_ml | LEAVE | level reading bounds volume error to about 10 percent
+bottle_uM | MARK | bottle concentration can be far off; no reading measures it
+medium_ph | LEAVE | pH reading catches large shifts; small ones hit both chambers
+ph_meter_off | LEAVE | affects only the pH reading, not the cells
+tube_ml_per_rev | LEAVE | 24 h perfusion washes out any exchange error
+occlusion_frac | LEAVE | perfusion still brings treatment to the chamber
+pump_speed_gain | LEAVE | flow rate barely changes steady chamber concentration
+balance_gain | LEAVE | only scales balance readings
+line_air_ml | LEAVE | small air volume, washed out
+line_dead_ml | LEAVE | dead volume is flushed during the hold
+chamber_ml | LEAVE | small volume change, washed out
+leak_frac | LEAVE | leaks are checked and do not lower chamber concentration
+cells_treated_k | MARK | cell number scales signal; the confluence range hides up to about 35 percent
+cells_control_k | MARK | cell number scales vehicle signal and shifts the ratio
+viability_frac | LEAVE | acts on both chambers, cancels in the ratio
+incubator_c | LEAVE | common to both chambers, display checked
+temp_sensor_off_c | LEAVE | common to both chambers and only affects the display
+co2_pct | LEAVE | common to both chambers, display checked
+co2_sensor_off_pct | LEAVE | common to both chambers and only affects the display
+valve_to_treatment_frac | MARK | incomplete valve switch dilutes treatment unseen by readings
+sorption_frac | MARK | tubing or plastic can take up much of the compound unseen
+mixing_frac | LEAVE | the later 24 h perfusion washes out leftover plain medium
+exchanged_ml | LEAVE | waste reading bounds it, and later flow washes out the rest
+chamber_uM | MARK | chamber concentration can drift low with no reading on it
+low_speed_slip_frac | LEAVE | slip would show in the outlet drops, and steady state is unaffected
+kink_frac | LEAVE | a kink would show in the outlet drops
+hold_flow_ml_h | LEAVE | flow rate barely changes the steady concentration
+hold_h | LEAVE | common to both chambers, clock checked
+pump_stopped_h | LEAVE | chamber keeps its treatment medium when the pump stops
+compound_loss_per_h | MARK | compound decay over 24 h can cut dose, unseen by readings
+cells_lost_treated_frac | MARK | treated cell loss lowers signal; the saved micrograph range is wide
+lysate_treated_ul | MARK | treated volume error of 20 percent or more passes the eye check
+lysate_control_ul | MARK | vehicle volume error passes the eye check and shifts the ratio
+substrate_activity | LEAVE | common to both wells, cancels in the ratio
+reaction_min | LEAVE | common to both wells, cancels in the ratio
+reader_gain | LEAVE | common to both wells, cancels in the ratio
+background_rfu | LEAVE | blank reading is checked and subtracted equally
+crosstalk_frac | MARK | treated light leaking into the vehicle well lowers the ratio

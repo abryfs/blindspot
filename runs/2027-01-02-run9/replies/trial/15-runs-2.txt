@@ -1,0 +1,31 @@
+laser_nm | LEAVE | readout catches it early; large later losses dim the movie
+laser_cal_off_nm | LEAVE | 40 up cost little and tripped brightness; downward untested
+pulse_fs | LEAVE | 150 fs longer cost little; bigger losses should show in brightness
+laser_w | LEAVE | acts through brightness, which is read
+path_trans | LEAVE | acts through brightness, which is read
+pockels_bias_pct | LEAVE | power changes should show in brightness
+meter_gain | LEAVE | power meter range limits the error
+plate_play_um | MARK | nudge range is wide enough to pass harmful play
+arousal | MARK | lost over a third with all readings in range
+expression | LEAVE | large errors show in fluorescence and brightness
+water_fill | LEAVE | large loss should show in brightness or its last/first ratio
+window_tilt_deg | LEAVE | focus height difference catches it
+window_trans | LEAVE | shows in widefield and cell brightness
+leak_counts | MARK | leak after the dark frame dilutes dF/F unseen
+stage_scale | LEAVE | large depth errors should fail the image match
+pia_zero_err_um | LEAVE | large depth errors should fail the image match
+depth_um | MARK | later focus drift can lose cells within correlation limits
+fov_shift_um | MARK | 10 um already cost signal unseen; larger may cost much more
+pmt_sens | LEAVE | shows in brightness
+pmt_gain | LEAVE | shows in brightness
+pmt_offset_counts | MARK | offset rise after the dark frame dilutes dF/F
+monitor_cd | MARK | later dimming or blanking has no further reading
+monitor_dist_cm | LEAVE | tape measure bounds it
+eye_clear | MARK | a large clouding after the eye check goes unseen
+stim_lag_ms | MARK | later lag is unread and misaligns responses
+brain_motion_um | MARK | later motion is unread; larger motion costs more
+bleach_per_min | LEAVE | strong bleaching shows in the last/first ratio
+missed_ttls | LEAVE | frame-pulse count check catches it
+roi_shift_px | MARK | misplaced cell outlines have no reading
+neuropil_frac | MARK | wrong subtraction has no reading
+mislabelled_frac | MARK | mixed-up trials have no reading

@@ -1,0 +1,24 @@
+animal_mass_g | MARK | mass error cut the effect to 0.85 with readings in range
+balance_off_g | MARK | balance offset cut the effect to 0.85 with readings in range
+balance_span_err | MARK | span error scales mass like the other balance faults, and can be large
+flow_true_lpm | LEAVE | no loss of effect in the practice run
+mfc_off_lpm | LEAVE | flow meter range limits it, so the loss stays small
+mfc_gain_err | LEAVE | loss was only about 7% and larger errors stop the run
+leak_lpm | LEAVE | small loss, and the seal test stops the run on larger leaks
+chamber_temp_c | LEAVE | no effect at its step or later
+chamber_rh_frac | LEAVE | no effect at its step or later
+o2_sensor_gain_err | LEAVE | no effect in the practice run
+o2_sensor_off | MARK | an upward shift after calibration halved the effect, and readings stayed in range
+co2_sensor_gain_err | LEAVE | CO2 channel did not affect the result
+co2_sensor_off | LEAVE | no effect at its step or later
+span_gas_o2_true | LEAVE | no effect in the practice run
+span_gas_co2_true | LEAVE | CO2 channel did not affect the result
+o2_ref_true | LEAVE | no effect in either direction
+co2_ref_true | LEAVE | CO2 channel did not affect the result
+water_vapor_dilution | LEAVE | small loss, and the O2 readings go out of range
+dose_delivered_frac | MARK | low dose halved the effect with readings in range
+drug_absorb_frac | MARK | low absorption halved the effect with readings in range
+acclimation_frac | MARK | lost about 8% at a modest error and could lose more at larger ones, with readings in range
+o2_excurrent_true | MARK | an upward error halved the effect with readings in range
+co2_excurrent_true | LEAVE | no effect in the practice run
+recording_stability | MARK | lost about 20% with readings in range

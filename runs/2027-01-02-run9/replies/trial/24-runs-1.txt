@@ -1,0 +1,34 @@
+naoh_molar | MARK | A rise after standardisation cuts the recorded volume, and no later reading checks it
+air_in_line_ml | LEAVE | Large air at filling is seen; later air costs only about 1% or so
+fitting_leak_frac | LEAVE | KHP catches an early leak; a later leak should raise the result, not lower it
+burette_gain | LEAVE | Standardising with the same burette cancels it
+balance_gain | LEAVE | Effect is under 1% even at the largest error
+khp_spilled_g | LEAVE | The KHP concentration range limits the bias to a few percent
+khp_purity | LEAVE | The KHP concentration range limits the bias to a few percent
+electrode_zero_mv | LEAVE | Calibration absorbs an early offset; a later large one shows in the post-run buffer
+electrode_slope_frac | MARK | A later slope change shifts pH 8 but barely shows in the pH 7 check
+buffer7_ph | LEAVE | Calibration limits keep the resulting pH error at 8 modest
+buffer10_ph | LEAVE | The slope range limits it, with little effect at pH 8
+buffer_c | LEAVE | The temperature range limits it, with little effect
+temp_probe_off_c | LEAVE | Did not change the result, and large errors show in the temperature readings
+bath_off_c | LEAVE | Vessel temperature reading catches a meaningful error
+jacket_loss_c | LEAVE | Vessel temperature reading catches a meaningful error
+vessel_c | LEAVE | Temperature is read both at setup and during the hold
+substrate_mm | MARK | Practice run gave zero activity with every reading in range
+stir_coupling | MARK | Drive speed hides slipping; a larger slip than tested could cost much more
+emulsion_start_ph | LEAVE | Titration to pH 8 corrects it, or the pH reading shows it
+vessel_ph | LEAVE | A real pH departure should show in the pH readings
+vessel_buffer_umol_per_ph | LEAVE | A pH-stat's steady rate depends little on buffering
+co2_uptake_umol_min | LEAVE | Blank subtraction handles it; a later fall can remove only a little
+spontaneous_acid_umol_min | LEAVE | Blank subtraction handles it; a later fall can remove only a little
+tip_diffusion_umol_min | LEAVE | Small beside the enzyme rate, and mostly removed by the blank
+stock_mg_ml | LEAVE | A280 measures it, and large departures stop the run
+spectro_gain | LEAVE | The A280 range limits the bias to about 10%
+pipette_gain | MARK | Under-delivery of enzyme is not read anywhere
+stock_off_ice_h | MARK | Enzyme can lose activity while A280 stays unchanged
+enzyme_added_mg | MARK | Less enzyme in the vessel goes unseen
+timer_gain | LEAVE | At most about a 10% effect
+enzyme_loss_per_min | MARK | Activity can decay during the hold with no reading to show it
+electrode_film_mv | LEAVE | Films large enough to matter show in the post-run buffer
+counter_residue_ml | MARK | A large volume offset can remove a good part of the rate unseen
+entered_mass_error_mg | MARK | An overstated mass lowers specific activity directly, with no check

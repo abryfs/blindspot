@@ -1,0 +1,24 @@
+animal_mass_g | MARK | 10 g high lost about a quarter, all readings in range
+balance_off_g | MARK | 5 g high lost about 15% unnoticed
+balance_span_err | MARK | large span error inflates mass like the offset does
+flow_true_lpm | LEAVE | 15x low had no effect on the result
+mfc_off_lpm | LEAVE | flow meter limits the loss to about 10%
+mfc_gain_err | LEAVE | flow meter limits the loss to about 10%
+leak_lpm | LEAVE | seal test limits the loss to a few percent
+chamber_temp_c | LEAVE | no effect, early or later
+chamber_rh_frac | LEAVE | no effect, early or later
+o2_sensor_gain_err | LEAVE | no effect at 20x; gain largely cancels in the difference
+o2_sensor_off | MARK | later upward drift removed two thirds, unseen
+co2_sensor_gain_err | LEAVE | CO2 does not appear to drive the result
+co2_sensor_off | LEAVE | no effect, early or later
+span_gas_o2_true | LEAVE | O2 readings trip before the loss gets large
+span_gas_co2_true | LEAVE | CO2 does not appear to drive the result
+o2_ref_true | LEAVE | reference is measured; no effect seen
+co2_ref_true | LEAVE | CO2 does not appear to drive the result
+water_vapor_dilution | LEAVE | O2 readings trip before the loss gets large
+dose_delivered_frac | MARK | underdosing lost 60% with nothing flagged
+drug_absorb_frac | MARK | poor absorption lost 60% with nothing flagged
+acclimation_frac | LEAVE | plateau reading limits the loss to about 10%
+o2_excurrent_true | MARK | small upward error removed 70%, still in range
+co2_excurrent_true | LEAVE | 10x high had no effect
+recording_stability | MARK | loss grows with size; no plateau check after this step

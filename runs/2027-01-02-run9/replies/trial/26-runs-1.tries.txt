@@ -1,0 +1,17 @@
+TRY | chamber_temp_c | up | 10
+  Set 3 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | acclimation_frac | down | 15
+  Set 0.15 too low at its own step: the result was 0.8475. Out of range: excurrent trace plateau fraction read 0.8475, accepted 0.9 to 1.
+TRY | recording_stability | down | 30
+  Set 0.3 too low at its own step: the result was 0.6983. Every reading was in range.
+TRY | o2_sensor_off | up | 4
+  Set 0.002 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.002 too high later, after the readings at its step: the result was 0.3309. Every reading was in range.
+TRY | water_vapor_dilution | up | 20
+  Set 0.1 too high at its own step: the result was 0.8978. Out of range: incurrent O2, frac read 0.1885, accepted 0.207 to 0.211; excurrent O2, frac read 0.1859, accepted 0.203 to 0.209.
+TRY | leak_lpm | up | 8
+  Set 0.016 too high at its own step: the result was 0.9666. Every reading was in range.
+TRY | animal_mass_g | up | 40
+  Set 8 too high at its own step: the result was 0.7758. Every reading was in range.
+For comparison: a run with nothing off gives 0.9975. A run with no real effect gives 0.

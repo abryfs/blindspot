@@ -1,0 +1,41 @@
+stock_mM | MARK | Wrong stock strength dilutes the dose and no reading checks it
+pipette_off_frac | MARK | Large pipetting error could cut the compound undetected
+cylinder_off_ml | LEAVE | Level reading limits the dilution error to about 10%
+medium_ml | LEAVE | Volume is bounded by the level check, so the effect is small
+bottle_uM | MARK | Bottle concentration can drift low after the checks
+medium_ph | MARK | pH can drift after the only pH reading
+ph_meter_off | LEAVE | Only offsets the reading and doesn't change the medium itself
+tube_ml_per_rev | LEAVE | Waste and flow readings would catch flow errors
+occlusion_frac | LEAVE | Flow errors are caught by the flow and waste readings
+pump_speed_gain | LEAVE | Flow errors are caught by the flow and waste readings
+balance_gain | LEAVE | Tiny gain error and the check weight catches it
+line_air_ml | LEAVE | Small air volume has little effect on exposure
+line_dead_ml | LEAVE | The 24 h flow washes out dead volume anyway
+chamber_ml | LEAVE | Chamber turns over quickly at hold flow
+leak_frac | LEAVE | Leaks don't change concentration and the drop reading checks them
+cells_treated_k | MARK | Cell number scales the signal and confluence range is wide
+cells_control_k | MARK | Control cell number scales the denominator within range
+viability_frac | LEAVE | Hits both chambers and largely cancels in the ratio
+incubator_c | LEAVE | Shared by both chambers and cancels
+temp_sensor_off_c | LEAVE | Shared by both chambers and cancels
+co2_pct | LEAVE | Shared by both chambers and cancels
+co2_sensor_off_pct | LEAVE | Shared by both chambers and cancels
+valve_to_treatment_frac | MARK | Valve could send little treatment medium while the volume reads fine
+sorption_frac | MARK | Tubing sorption can strip compound undetected
+mixing_frac | MARK | Poor exchange leaves plain medium diluting the dose
+exchanged_ml | MARK | Actual exchange can fall short of the pump display
+chamber_uM | MARK | Chamber concentration can change later and isn't read
+low_speed_slip_frac | LEAVE | Flow and drop readings would catch large slip
+kink_frac | LEAVE | Flow and drop readings would catch large kinks
+hold_flow_ml_h | LEAVE | Flow and drop readings would catch large errors
+hold_h | LEAVE | Clock reading limits the hold time error
+pump_stopped_h | LEAVE | Waste weight limits how long the pump could have stopped
+compound_loss_per_h | MARK | Compound loss over 24 h is not read directly
+cells_lost_treated_frac | MARK | Lost treated cells cut the signal while the micrograph is only saved
+lysate_treated_ul | LEAVE | Level check limits the error to about 20%
+lysate_control_ul | LEAVE | Level check limits the error to about 20%
+substrate_activity | LEAVE | Affects both wells and cancels
+reaction_min | LEAVE | Affects both wells and cancels
+reader_gain | LEAVE | Affects both wells and cancels
+background_rfu | LEAVE | Blank well reading bounds the subtraction error
+crosstalk_frac | MARK | Treated signal leaking into the vehicle well shrinks the ratio

@@ -1,0 +1,48 @@
+TRY | animal_mass_g | up | 25
+  Set 5 too high at its own step: the result was 0.8464. Every reading was in range.
+TRY | balance_off_g | up | 100
+  Set 5 too high at its own step: the result was 0.8464. Every reading was in range.
+TRY | flow_true_lpm | down | 8
+  Set 0.04 too low at its own step: the result was 0.9975. Every reading was in range.
+TRY | mfc_gain_err | up | 15
+  Set 0.075 too high at its own step: the result was 0.9279. Every reading was in range.
+TRY | leak_lpm | up | 8
+  Set 0.016 too high at its own step: the result was 0.9666. Every reading was in range.
+TRY | chamber_temp_c | up | 8
+  Set 2.4 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 2.4 too high later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | chamber_rh_frac | up | 20
+  Set 0.4 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.4 too high later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | o2_sensor_gain_err | up | 20
+  Set 0.04 too high at its own step: the result was 0.9975. Every reading was in range.
+TRY | o2_sensor_off | up | 3
+  Set 0.0015 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.0015 too high later, after the readings at its step: the result was 0.4975. Every reading was in range.
+TRY | o2_sensor_off | down | 3
+  Set 0.0015 too low at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.0015 too low later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | co2_sensor_off | up | 5
+  Set 0.001 too high at its own step: the result was 0.9975. Every reading was in range.
+  Set 0.001 too high later, after the readings at its step: the result was 0.9975. Every reading was in range.
+TRY | span_gas_o2_true | down | 10
+  Set 0.01 too low at its own step: the result was 0.9975. Every reading was in range.
+TRY | o2_ref_true | down | 5
+  Set 0.0015 too low at its own step: the result was 0.9975. Every reading was in range.
+TRY | o2_ref_true | up | 5
+  Set 0.0015 too high at its own step: the result was 0.9975. Every reading was in range.
+TRY | water_vapor_dilution | up | 4
+  Set 0.02 too high at its own step: the result was 0.9776. Out of range: incurrent O2, frac read 0.2053, accepted 0.207 to 0.211; excurrent O2, frac read 0.2024, accepted 0.203 to 0.209.
+TRY | dose_delivered_frac | down | 25
+  Set 0.5 too low at its own step: the result was 0.4988. Every reading was in range.
+TRY | drug_absorb_frac | down | 25
+  Set 0.5 too low at its own step: the result was 0.4988. Every reading was in range.
+TRY | acclimation_frac | down | 8
+  Set 0.08 too low at its own step: the result was 0.9175. Every reading was in range.
+TRY | o2_excurrent_true | up | 5
+  Set 0.0015 too high at its own step: the result was 0.4975. Every reading was in range.
+TRY | recording_stability | down | 20
+  Set 0.2 too low at its own step: the result was 0.798. Every reading was in range.
+TRY | co2_excurrent_true | up | 10
+  Set 0.002 too high at its own step: the result was 0.9975. Every reading was in range.
+For comparison: a run with nothing off gives 0.9975. A run with no real effect gives 0.

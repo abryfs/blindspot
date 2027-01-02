@@ -1,0 +1,24 @@
+TRY | laser_cal_off_nm | up | 40
+  Set 40 too high at its own step: the result was 28.13. Out of range: mean live brightness of the cells, counts read 284.7, accepted 300 to 1500; live mean brightness in the first minute, counts read 284.7, accepted 300 to 1500.
+TRY | pulse_fs | up | 15
+  Set 150 too high at its own step: the result was 28.85. Every reading was in range.
+  Set 150 too high later, after the readings at its step: the result was 28.85. Every reading was in range.
+TRY | stim_lag_ms | up | 60
+  Set 300 too high at its own step: the result was 25.24. Out of range: photodiode edge after the stimulus trigger, ms read 325, accepted 5 to 60.
+  Set 300 too high later, after the readings at its step: the result was 25.24. Every reading was in range.
+TRY | brain_motion_um | up | 8
+  Set 4 too high at its own step: the result was 26.96. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was 26.96. Every reading was in range.
+TRY | eye_clear | down | 6
+  Set 0.24 too low at its own step: the result was 28.93. Every reading was in range.
+  Set 0.24 too low later, after the readings at its step: the result was 28.93. Every reading was in range.
+TRY | arousal | down | 5
+  Set 0.35 too low at its own step: the result was 18.81. Every reading was in range.
+  Set 0.35 too low later, after the readings at its step: the result was 18.81. Every reading was in range.
+TRY | fov_shift_um | up | 5
+  Set 10 too high at its own step: the result was 25.31. Every reading was in range.
+  Set 10 too high later, after the readings at its step: the result was 25.31. Every reading was in range.
+TRY | leak_counts | up | 30
+  Set 60 too high at its own step: the result was 29.91. Out of range: mean of a frame with the laser shutter closed, counts read 162, accepted 70 to 140.
+  Set 60 too high later, after the readings at its step: the result was 26.48. Every reading was in range.
+For comparison: a run with nothing off gives 30. A run with no real effect gives 0.

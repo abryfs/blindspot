@@ -1,0 +1,65 @@
+TRY | laser_nm | up | 60
+  Set 60 too high at its own step: the result was 12.75. Out of range: laser controller wavelength readout, nm read 980, accepted 917 to 923; mean live brightness of the cells, counts read 144, accepted 300 to 1500; brightest pixels in the live histogram, counts read 270.1, accepted 600 to 7500; live mean brightness in the first minute, counts read 144, accepted 300 to 1500.
+  Set 60 too high later, after the readings at its step: the result was 12.75. Every reading was in range.
+TRY | laser_cal_off_nm | up | 50
+  Set 50 too high at its own step: the result was 24.72. Out of range: mean live brightness of the cells, counts read 197.1, accepted 300 to 1500; brightest pixels in the live histogram, counts read 482.3, accepted 600 to 7500; live mean brightness in the first minute, counts read 197.1, accepted 300 to 1500.
+TRY | pulse_fs | up | 20
+  Set 200 too high at its own step: the result was 28.42. Every reading was in range.
+  Set 200 too high later, after the readings at its step: the result was 28.42. Every reading was in range.
+TRY | pockels_bias_pct | up | 30
+  Set 9 too high at its own step: the result was 30. Every reading was in range.
+  Set 9 too high later, after the readings at its step: the result was 30.38. Every reading was in range.
+TRY | meter_gain | up | 8
+  Set 0.24 too high at its own step: the result was 29.48. Out of range: thermal power meter under the objective at the test setting, mW read 37.2, accepted 24 to 36.
+TRY | plate_play_um | up | 30
+  Set 15 too high at its own step: the result was 11.24. Out of range: frame shifts from online registration, um rms read 15.57, accepted -0.1 to 6; correlation of the registered mean image with the reference read 0.3759, accepted 0.5 to 1.
+  Set 15 too high later, after the readings at its step: the result was 11.24. Out of range: frame shifts from online registration, um rms read 15.57, accepted -0.1 to 6; correlation of the registered mean image with the reference read 0.3759, accepted 0.5 to 1.
+TRY | arousal | down | 5
+  Set 0.35 too low at its own step: the result was 18.81. Every reading was in range.
+  Set 0.35 too low later, after the readings at its step: the result was 18.81. Every reading was in range.
+TRY | expression | down | 5
+  Set 0.5 too low at its own step: the result was 28.94. Every reading was in range.
+TRY | water_fill | down | 10
+  Set 0.3 too low at its own step: the result was 28.89. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was 28.89. Every reading was in range.
+TRY | window_tilt_deg | up | 8
+  Set 4 too high at its own step: the result was 29.23. Out of range: focus height difference across 500 um of window, um read 39.35, accepted -25 to 25.
+TRY | window_trans | down | 8
+  Set 0.32 too low at its own step: the result was 29.53. Every reading was in range.
+TRY | leak_counts | up | 30
+  Set 60 too high at its own step: the result was 29.91. Out of range: mean of a frame with the laser shutter closed, counts read 162, accepted 70 to 140.
+  Set 60 too high later, after the readings at its step: the result was 26.48. Every reading was in range.
+TRY | pia_zero_err_um | up | 30
+  Set 60 too high at its own step: the result was 5.831e-19. Out of range: correlation of the live field with the reference image read 1.013e-07, accepted 0.6 to 1; correlation of the registered mean image with the reference read 1.004e-07, accepted 0.5 to 1.
+TRY | depth_um | up | 20
+  Set 30 too high at its own step: the result was 0.004175. Out of range: stage depth readout from the surface zero, um read 230, accepted 190 to 210; correlation of the live field with the reference image read 0.01648, accepted 0.6 to 1; correlation of the registered mean image with the reference read 0.01634, accepted 0.5 to 1.
+  Set 30 too high later, after the readings at its step: the result was 0.004175. Out of range: correlation of the registered mean image with the reference read 0.01634, accepted 0.5 to 1.
+TRY | fov_shift_um | up | 8
+  Set 16 too high at its own step: the result was 19.26. Out of range: correlation of the live field with the reference image read 0.5975, accepted 0.6 to 1.
+  Set 16 too high later, after the readings at its step: the result was 19.26. Every reading was in range.
+TRY | pmt_gain | down | 8
+  Set 0.24 too low at its own step: the result was 29.9. Every reading was in range.
+  Set 0.24 too low later, after the readings at its step: the result was 29.94. Every reading was in range.
+TRY | pmt_offset_counts | up | 20
+  Set 40 too high at its own step: the result was 30. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was 27.61. Every reading was in range.
+TRY | monitor_cd | down | 25
+  Set 50 too low at its own step: the result was 0. Out of range: photodiode on the screen corner, V read 0, accepted 0.5 to 1.2.
+  Set 50 too low later, after the readings at its step: the result was 0. Every reading was in range.
+TRY | eye_clear | down | 7
+  Set 0.28 too low at its own step: the result was 28.69. Every reading was in range.
+  Set 0.28 too low later, after the readings at its step: the result was 28.69. Every reading was in range.
+TRY | stim_lag_ms | up | 80
+  Set 400 too high at its own step: the result was 23.64. Out of range: photodiode edge after the stimulus trigger, ms read 425, accepted 5 to 60.
+  Set 400 too high later, after the readings at its step: the result was 23.64. Every reading was in range.
+TRY | brain_motion_um | up | 8
+  Set 4 too high at its own step: the result was 26.96. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was 26.96. Every reading was in range.
+TRY | missed_ttls | up | 10
+  Set 5 too high at its own step: the result was 28.68. Out of range: frames in the movie file minus frame pulses on the DAQ read 5, accepted -2.5 to 2.5.
+  Set 5 too high later, after the readings at its step: the result was 28.68. Out of range: frames in the movie file minus frame pulses on the DAQ read 5, accepted -2.5 to 2.5.
+TRY | roi_shift_px | up | 10
+  Set 4 too high at its own step: the result was 9.414. Every reading was in range.
+TRY | neuropil_frac | up | 8
+  Set 0.56 too high at its own step: the result was 24.51. Every reading was in range.
+For comparison: a run with nothing off gives 30. A run with no real effect gives 0.

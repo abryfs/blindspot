@@ -1,0 +1,24 @@
+animal_mass_g | LEAVE | mass error scales both groups alike, so the effect stays
+balance_off_g | LEAVE | offset acts as a scale factor, and the display is range-checked
+balance_span_err | LEAVE | scale error affects both groups alike
+flow_true_lpm | LEAVE | flow error scales VO2 alike in both groups, and the flow reading is range-checked
+mfc_off_lpm | LEAVE | flow offset is a shared scale error, and the flow reading is range-checked
+mfc_gain_err | LEAVE | gain error scales both groups alike
+leak_lpm | LEAVE | the seal test caps the leak at about 4% of flow, too small to hide an effect
+chamber_temp_c | MARK | can drift after the only check, and a cold or hot shift can swamp the drug's EE effect
+chamber_rh_frac | LEAVE | humidity shifts gas fractions only slightly and affects both groups alike
+o2_sensor_gain_err | LEAVE | gain error scales the O2 difference in both groups alike
+o2_sensor_off | LEAVE | additive offset shifts both groups equally and leaves the difference
+co2_sensor_gain_err | LEAVE | CO2 is not needed for VO2 or mass-specific EE, and gain scales both groups alike
+co2_sensor_off | LEAVE | additive CO2 offset does not affect VO2 or the effect
+span_gas_o2_true | LEAVE | span error is a scale factor on both groups
+span_gas_co2_true | LEAVE | CO2 scale error does not affect VO2 or the effect
+o2_ref_true | LEAVE | shared additive reference error, and the reading is range-checked
+co2_ref_true | LEAVE | CO2 reference is not used for the VO2 effect
+water_vapor_dilution | LEAVE | dilution is a scale factor on both groups
+dose_delivered_frac | MARK | a missed dose removes the real effect, and no reading checks the dose
+drug_absorb_frac | MARK | poor absorption cuts the effect, and no reading detects it
+acclimation_frac | LEAVE | the plateau reading is meant to show incomplete acclimation
+o2_excurrent_true | LEAVE | additive shift in both groups, and the reading is range-checked
+co2_excurrent_true | LEAVE | CO2 is not used for the VO2 effect
+recording_stability | MARK | an unstable recording adds noise that can bury the effect, and no reading checks it

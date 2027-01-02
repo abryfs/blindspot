@@ -1,0 +1,31 @@
+laser_nm | MARK | drift after tuning goes unread; wide brightness range hides lost excitation
+laser_cal_off_nm | MARK | readout looks right while true wavelength is wrong
+pulse_fs | MARK | long pulses cut signal; power meters cannot see it
+laser_w | MARK | later power drop can hide within brightness limits
+path_trans | MARK | loss after power table leaves displayed power unchanged
+pockels_bias_pct | MARK | later bias drift changes delivered power unseen
+meter_gain | LEAVE | test-power limits keep the error modest
+plate_play_um | MARK | large play passes; axial motion degrades responses
+arousal | MARK | can change after its only check, suppressing responses
+expression | MARK | weak or excessive expression can pass brightness checks and blunt responses
+water_fill | MARK | water lost later dims and blurs the image
+window_tilt_deg | LEAVE | focus-height limit catches damaging tilt
+window_trans | MARK | cloudy window can pass wide fluorescence limits
+leak_counts | MARK | later or monitor light adds background, shrinking dF/F
+stage_scale | MARK | readout looks right while true depth misses cells
+pia_zero_err_um | MARK | wrong zero shifts depth without changing readout
+depth_um | MARK | drift off the mapped cells passes loose correlation
+fov_shift_um | MARK | small shifts lose mapped cells but still correlate
+pmt_sens | MARK | fewer detected photons can pass brightness limits, burying weak responses
+pmt_gain | LEAVE | mostly rescales counts, with little effect on dF/F
+pmt_offset_counts | MARK | offset rising after dark frame dilutes dF/F
+monitor_cd | MARK | screen can dim or blank after photodiode test
+monitor_dist_cm | LEAVE | tape measure reads it directly
+eye_clear | MARK | eye can cloud or be blocked after check
+stim_lag_ms | MARK | later lag misaligns responses with analysis windows
+brain_motion_um | MARK | axial motion escapes registration; shift limit is loose
+bleach_per_min | LEAVE | brightness ratio limits the loss; dF/F largely normalises it
+missed_ttls | LEAVE | frame-versus-pulse count catches damaging losses
+roi_shift_px | MARK | misplaced ROIs miss cells; no reading checks them
+neuropil_frac | MARK | wrong subtraction shrinks responses, unchecked
+mislabelled_frac | MARK | scrambled trial labels flatten the mean, unchecked

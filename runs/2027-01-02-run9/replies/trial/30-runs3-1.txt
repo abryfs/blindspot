@@ -1,0 +1,46 @@
+air_c | MARK | A later 5 C rise lost about a quarter, and 15 C nearly all, with readings in range.
+air_probe_off_c | LEAVE | The saved logger reading should expose any offset large enough to matter.
+logger_off_c | LEAVE | It only alters a saved number, not the plants.
+rh_pct | LEAVE | Humidity is unlikely to weaken the effect much, though it was not tried.
+rh_probe_off_pct | LEAVE | Humidity is unlikely to matter much (untested).
+lamp_umol_per_pct | LEAVE | The light sensor catches large shifts, and moderate ones cost little.
+par_umol | MARK | A large drop after the s1 check would go unseen and could cost much of the effect.
+quantum_gain | LEAVE | A 40% gain error left the result unchanged.
+soil_dry_g | LEAVE | A large error had no effect.
+pot_scale_off_g | LEAVE | Water-weight errors showed no effect.
+pot_water_g | LEAVE | A large shortfall had no effect.
+germ_frac | LEAVE | Pot counts catch it, and it barely affects a per-gram result.
+timer_err_h | LEAVE | Day-length changes showed no effect.
+day_h | LEAVE | A 2 h increase had no effect; a large decrease was not tried.
+emitter_frac | LEAVE | The drip catch and pot weights should show it.
+irrigation_ml | LEAVE | Drip and pot-weight readings cover the growth period, and water had little effect.
+thrips_per_leaf | MARK | A heavy infestation after the count would be unseen, and even 1.5 extra cost 13%.
+stock_mm | MARK | A wrong elicitor dose has no reading to catch it.
+pipette_gain | MARK | A dilution error changes the dose unseen.
+spray_mm | MARK | The sprayed concentration is never measured.
+nozzle_frac | LEAVE | Spray-used weight catches the losses that matter.
+spray_ml | LEAVE | Spray-used weight catches it.
+spray_drift_frac | MARK | Drift to controls removed most of the effect with all readings in range.
+swapped_frac | MARK | Swapped pots removed most of the effect unseen.
+late_h | LEAVE | A 15 h delay had no effect.
+hold_h | LEAVE | The hold-time reading should catch it.
+treated_light_rel | MARK | A 0.4 drop cost 14% unseen, and larger drops would cost more.
+washoff_frac | MARK | Washing off the elicitor has no reading.
+disc_mg | LEAVE | Discs are weighed, so the result is corrected for their mass.
+tissue_t_mg | LEAVE | The weighed mass corrects for it; a large excess barely changed the result.
+tissue_c_mg | LEAVE | The weighed mass corrects for it.
+leaf_rank_off | MARK | 2.5 leaves halved the result, so a slightly smaller shift could pass in range.
+bench_min | LEAVE | Delays long enough to matter show on the time reading.
+surface_water_mg | MARK | Extra water can dilute the per-gram result while weights stay in range.
+balance_off_mg | LEAVE | The check weight catches meaningful errors.
+dispenser_gain | MARK | A wrong solvent volume scales the result without a direct reading.
+solvent_ml | MARK | Extra solvent dilutes the extract while the calculation assumes the nominal volume.
+hcl_pct | MARK | Low acid cost 45% with all readings in range.
+extract_h | MARK | Short extraction cost 36% unseen.
+cold_c | MARK | Warming after the display reading goes unseen, and a large rise could cost much.
+evaporated_ml | LEAVE | Evaporation raises the result rather than flattening it.
+blank_off_a | LEAVE | A shared offset cancels between treated and control.
+wavelength_off_nm | MARK | A 25 nm error cost 40% unseen.
+path_cm | MARK | A short light path scales down the difference and can stay in range.
+stray_frac | LEAVE | Even a large value cost only about 6%.
+turbidity_a | LEAVE | The 657 nm correction removes it.

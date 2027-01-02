@@ -1,0 +1,46 @@
+air_c | LEAVE | panel and logger temperatures reveal it
+air_probe_off_c | LEAVE | logger flagged it in practice; small offsets cost little
+logger_off_c | LEAVE | affects only the logger reading
+rh_pct | LEAVE | panel shows it, modest influence expected
+rh_probe_off_pct | LEAVE | untested; humidity judged a weak influence
+lamp_umol_per_pct | LEAVE | handheld light reading catches it
+par_umol | MARK | can drift unseen after the only light check
+quantum_gain | LEAVE | large error in practice lost nothing
+soil_dry_g | MARK | untested drier direction could hide drought at large size
+pot_scale_off_g | MARK | larger offsets than tried could hide drought
+pot_water_g | LEAVE | pot weight reading shows it
+germ_frac | LEAVE | seedling count shows it
+timer_err_h | LEAVE | logger light hours show it, little effect expected
+day_h | MARK | can change unseen after readings
+emitter_frac | LEAVE | drip catch shows it
+irrigation_ml | LEAVE | drip catch and end pot weight cover it
+thrips_per_leaf | MARK | later infestation is unseen and lowered result
+stock_mm | MARK | wrong dose, no concentration reading
+pipette_gain | MARK | wrong dilution goes unread
+spray_mm | MARK | applied concentration is never measured
+nozzle_frac | LEAVE | spray volume flags large losses
+spray_ml | LEAVE | sprayer weighing shows it
+spray_drift_frac | MARK | elicitor on controls shrinks the difference unseen
+swapped_frac | MARK | mixed-up pots dilute the effect unseen
+late_h | LEAVE | 8 h late lost nothing
+hold_h | LEAVE | written hold time covers it
+treated_light_rel | MARK | unequal tray light is not measured
+washoff_frac | MARK | lost elicitor gives no reading
+disc_mg | LEAVE | weighing the tissue accounts for disc mass
+tissue_t_mg | LEAVE | fresh weight is read and normalised
+tissue_c_mg | LEAVE | fresh weight is read and normalised
+leaf_rank_off | MARK | large loss in practice with all readings in range
+bench_min | LEAVE | recorded time covers it, little degradation expected
+surface_water_mg | MARK | inflates fresh weight while staying in range
+balance_off_mg | LEAVE | check weight catches meaningful offsets
+dispenser_gain | MARK | extra solvent dilutes against the nominal volume
+solvent_ml | MARK | wrong volume dilutes extract unnoticed
+hcl_pct | MARK | too little acid weakens pigment colour
+extract_h | MARK | short extraction recovers less pigment, untimed
+cold_c | MARK | warming after the display check can degrade pigment
+evaporated_ml | LEAVE | evaporation concentrates rather than removes signal
+blank_off_a | LEAVE | blank reread catches it, offsets largely cancel
+wavelength_off_nm | MARK | reading off the peak lowers absorbance
+path_cm | MARK | shorter path lowers absorbance within range
+stray_frac | MARK | compresses higher absorbances without any flag
+turbidity_a | LEAVE | 657 nm reading corrects and reveals it

@@ -1,0 +1,46 @@
+air_c | LEAVE | panel and logger catch it, including during hold
+air_probe_off_c | LEAVE | logger shows true temperature; in-range shifts are minor
+logger_off_c | LEAVE | only changes a saved number, not the plants
+rh_pct | LEAVE | read on panel; humidity has little effect
+rh_probe_off_pct | LEAVE | humidity unlikely to remove much effect
+lamp_umol_per_pct | LEAVE | handheld sensor checks delivered light
+par_umol | MARK | light can drop after the only light reading
+quantum_gain | MARK | 1.4x was harmless, but larger error could leave plants dim unseen
+soil_dry_g | MARK | watering to target weight hides a wrong water content
+pot_scale_off_g | MARK | same scale waters and checks, so water error is hidden
+pot_water_g | LEAVE | pot weighing shows it
+germ_frac | LEAVE | seedling count shows it; little effect per gram
+timer_err_h | LEAVE | logger file records actual lights-on time
+day_h | MARK | can change after the day length readings
+emitter_frac | LEAVE | drip catch shows it
+irrigation_ml | LEAVE | small shortfall harmless; large one should show in pot weight
+thrips_per_leaf | MARK | later infestation unseen and lowers result
+stock_mm | MARK | weak stock weakens dose, with no reading
+pipette_gain | MARK | dilution error changes dose, with no reading
+spray_mm | MARK | practice run lost the whole effect in range
+nozzle_frac | LEAVE | spray weight catches large faults; smaller ones cost little
+spray_ml | LEAVE | sprayer weighing shows it
+spray_drift_frac | MARK | elicitor on controls shrinks the difference unseen
+swapped_frac | MARK | mixed-up pots dilute the difference unseen
+late_h | LEAVE | 8 h late changed nothing
+hold_h | LEAVE | written hold time checks it
+treated_light_rel | MARK | in-range loss at 0.4; larger shading would cost more
+washoff_frac | MARK | washed-off elicitor has no reading
+disc_mg | LEAVE | result is per weighed mass
+tissue_t_mg | LEAVE | weighed and normalised
+tissue_c_mg | LEAVE | weighed and normalised
+leaf_rank_off | MARK | large loss; smaller offsets would stay in range
+bench_min | LEAVE | short delays barely degrade anthocyanin
+surface_water_mg | LEAVE | weight limits cap the loss at a modest level
+balance_off_mg | LEAVE | check weight bounds it tightly
+dispenser_gain | MARK | extra solvent dilutes extracts within range
+solvent_ml | MARK | wrong volume dilutes extracts unseen
+hcl_pct | MARK | too little acid lowers colour, with no reading
+extract_h | MARK | short extraction loses pigment unseen
+cold_c | MARK | warming after the display reading can degrade pigment
+evaporated_ml | LEAVE | evaporation concentrates extracts rather than hiding the effect
+blank_off_a | LEAVE | offset cancels between treated and control
+wavelength_off_nm | MARK | off-peak reading lowers absorbance within range
+path_cm | MARK | shorter path shrinks the difference within range
+stray_frac | LEAVE | only slight compression at these absorbances
+turbidity_a | LEAVE | 657 nm correction and subtraction largely remove it

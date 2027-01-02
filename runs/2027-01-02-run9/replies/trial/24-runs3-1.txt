@@ -1,0 +1,34 @@
+naoh_molar | MARK | Drift after standardisation cut the result to 60, with no reading out.
+air_in_line_ml | LEAVE | Even a large bubble barely moved the result.
+fitting_leak_frac | LEAVE | Caught at standardisation; a later leak should inflate the rate, not flatten it.
+burette_gain | LEAVE | Standardising with the same burette should cancel it.
+balance_gain | LEAVE | Even the largest error is only about 0.5%.
+khp_spilled_g | LEAVE | Large spills should push the NaOH value out of range.
+khp_purity | LEAVE | The NaOH range limits how much can slip through.
+electrode_zero_mv | LEAVE | Calibration absorbs early error; large later shifts show in the post-run buffer.
+electrode_slope_frac | MARK | A large later change would shift the held pH, and the pH 7 check would miss it (inferred; only a small size was tried).
+buffer7_ph | LEAVE | Large errors trip the slope check; those that pass should cost little.
+buffer10_ph | LEAVE | The slope check limits the pH error at 8.
+buffer_c | LEAVE | Large errors show on the temperature reading; small ones matter little.
+temp_probe_off_c | LEAVE | Practice runs showed almost no loss of activity.
+bath_off_c | LEAVE | A meaningful temperature error should show on the vessel readings.
+jacket_loss_c | LEAVE | A meaningful temperature error should show on the vessel readings.
+vessel_c | LEAVE | A 12-unit upward error had no effect; downward was not tried.
+substrate_mm | MARK | Low substrate gave zero activity with every reading in range.
+stir_coupling | MARK | Lost activity unseen, since only drive speed is shown; larger slip should be worse.
+emulsion_start_ph | LEAVE | The emulsion is titrated to pH 8 before the blank and enzyme.
+vessel_ph | MARK | A later upward error cut the result to 80 unseen.
+vessel_buffer_umol_per_ph | LEAVE | Buffering should not much change a steady pH-stat rate.
+co2_uptake_umol_min | LEAVE | The blank covers early error; a later rise would not flatten the result.
+spontaneous_acid_umol_min | LEAVE | The blank covers early error; a later rise would not flatten the result.
+tip_diffusion_umol_min | LEAVE | The blank covers early error; later effects should be small.
+stock_mg_ml | LEAVE | The A280 measurement corrects for it.
+spectro_gain | LEAVE | The A280 range limits the loss to roughly 10%.
+pipette_gain | MARK | Under-delivery cut the result to 68 unseen.
+stock_off_ice_h | MARK | Warm stock cut the result to 59 unseen.
+enzyme_added_mg | MARK | Less enzyme cut the result to 39 unseen.
+timer_gain | LEAVE | The loss is at most about 10%.
+enzyme_loss_per_min | MARK | Cut the result to 74 unseen.
+electrode_film_mv | LEAVE | Shifts large enough to matter show in the post-run buffer.
+counter_residue_ml | MARK | Cut the result to 85 at half the maximum size, unseen.
+entered_mass_error_mg | MARK | A large mass entry error could halve the specific activity, and nothing checks it (not tried).

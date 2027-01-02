@@ -1,0 +1,34 @@
+naoh_molar | MARK | Strengthening after standardisation means less volume is dosed, understating activity unseen
+air_in_line_ml | LEAVE | At most about 10% of the roughly 2 ml dosed
+fitting_leak_frac | LEAVE | A later leak inflates the rate; an earlier one cancels in standardisation
+burette_gain | LEAVE | Cancels, since the same burette standardises and doses
+balance_gain | LEAVE | At most 0.5% error
+khp_spilled_g | LEAVE | Raises the assigned molarity, so it inflates activity rather than flattening it
+khp_purity | LEAVE | Impurity overstates molarity, and the molarity range limits the error
+electrode_zero_mv | LEAVE | A large later shift shows in the pH 7 check or hold pH
+electrode_slope_frac | MARK | Later slope change moves true pH from 8, invisible to the pH 7 check
+buffer7_ph | LEAVE | Calibration limits keep the pH error at 8 small
+buffer10_ph | LEAVE | Slope limit keeps the pH error at 8 small
+buffer_c | LEAVE | Temperature range limits it, with little effect on buffer pH
+temp_probe_off_c | LEAVE | A large offset puts the vessel temperature readings out of range
+bath_off_c | LEAVE | Vessel temperature reading catches it
+jacket_loss_c | LEAVE | Vessel temperature reading catches it
+vessel_c | LEAVE | Caught by the temperature readings, including during the hold
+substrate_mm | MARK | Little or no tributyrin flattens the rate, and nothing measures it
+stir_coupling | MARK | Poor emulsification, while the displayed drive speed can look normal
+emulsion_start_ph | LEAVE | Titration corrects it, or the pH reading catches it
+vessel_ph | LEAVE | A real pH departure shows on the displayed pH
+vessel_buffer_umol_per_ph | LEAVE | Buffering barely affects the steady rate at constant pH
+co2_uptake_umol_min | LEAVE | Blank limit caps any loss; a later rise inflates the rate
+spontaneous_acid_umol_min | LEAVE | Blank limit caps any loss; a later rise inflates the rate
+tip_diffusion_umol_min | LEAVE | At most about 10% of the expected rate
+stock_mg_ml | LEAVE | A280 range catches large errors
+spectro_gain | LEAVE | A large error pushes A280 out of range
+pipette_gain | MARK | Under-delivery of enzyme is not measured
+stock_off_ice_h | MARK | Enzyme can lose activity while A280 stays unchanged
+enzyme_added_mg | MARK | Less enzyme in the vessel than assumed, with no reading
+timer_gain | LEAVE | At most about 10% error
+enzyme_loss_per_min | MARK | Fast inactivation during the hold can remove over half the rate
+electrode_film_mv | LEAVE | A large film offset shows in the post-run buffer check or hold pH
+counter_residue_ml | LEAVE | Leftover volume adds to the count, so it inflates rather than flattens
+entered_mass_error_mg | MARK | Overstated mass can halve the specific activity, unchecked

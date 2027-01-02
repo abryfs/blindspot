@@ -1,0 +1,33 @@
+balance_span_err | MARK | drift after the check passes; cost about 9 points at size 100
+balance_zero_g | LEAVE | check weight and empty-pan readings catch meaningful shifts
+flask_g | MARK | wrong tare stays within the wide saved range and shifts yield greatly
+flask_damp_g | MARK | practice run lost 25 points with every reading in range
+solution_ml | MARK | a moderate shortfall loses product while level and distillate stay in range
+transfer_left_frac | MARK | slightly below the tested size, distillate passes but yield loss is large
+drying_agent_g | LEAVE | carried solid would add mass, not hide yield
+bath_c | LEAVE | bath display catches it, and little product is at risk
+bath_probe_off_c | LEAVE | heavy bumping would show in the trap; underheating loses no product
+coolant_c | LEAVE | affects solvent recovery, not product mass
+coolant_probe_off_c | LEAVE | affects solvent recovery, not product mass
+bath_level_frac | LEAVE | little effect on product mass
+rpm | LEAVE | practice run showed no loss
+drive_slip_frac | LEAVE | acts like slow rotation, which showed no loss
+joint_leak_mbar_l_s | LEAVE | largest leak tested showed no loss
+flask_immersion_frac | LEAVE | affects evaporation rate, little product loss
+pressure_mbar | LEAVE | controller display, distillate and trap cover it
+gauge_off_mbar | LEAVE | low reading showed no loss; a high reading should cause visible bumping
+pump_ultimate_mbar | LEAVE | shows on the vacuum display and loses no product
+pump_speed_l_s | LEAVE | affects pumping rate, not product mass
+distil_time_err_min | LEAVE | leftover solvent is removed in drying
+vapour_c | LEAVE | temperature indication only, no product loss
+distillate_ml | LEAVE | solvent volume does not change product mass
+solvent_left_ml | LEAVE | drying removes it, and excess would not lower yield
+bumped_frac | LEAVE | trap reading catches any sizeable loss
+dry_pressure_mbar | LEAVE | poor drying raises apparent mass rather than lowering it
+dry_time_err_min | LEAVE | short drying does not lower yield
+solvent_left_g | LEAVE | residual solvent adds mass
+occluded_solvent_g | LEAVE | trapped solvent adds mass
+bath_water_on_flask_g | LEAVE | water adds mass
+flask_temp_c | LEAVE | tested warm flask cost under 2 points
+balance_draft_g | LEAVE | small effect, and large offsets show on the empty pan
+vent_blown_frac | MARK | product blown out on venting is seen by no reading

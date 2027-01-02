@@ -1,0 +1,56 @@
+TRY | balance_span_err | up | 100
+  Set 0.001 too high at its own step: the result was 86.91. Every reading was in range.
+  Set 0.001 too high later, after the readings at its step: the result was 96.27. Every reading was in range.
+TRY | balance_zero_g | down | 100
+  Set 0.1 too low at its own step: the result was 86.91. Every reading was in range.
+  Set 0.1 too low later, after the readings at its step: the result was 81.91. Out of range: balance display with the pan empty, g read -0.1, accepted -0.01 to 0.01.
+TRY | flask_g | up | 20
+  Set 10 too high at its own step: the result was 86.91. Every reading was in range.
+TRY | flask_damp_g | up | 100
+  Set 0.5 too high at its own step: the result was 61.91. Every reading was in range.
+TRY | transfer_left_frac | up | 30
+  Set 0.3 too high at its own step: the result was 60.97. Out of range: distillate in the receiving flask, ml read 97.48, accepted 115 to 165.
+TRY | drying_agent_g | up | 100
+  Set 0.5 too high at its own step: the result was 111.9. Every reading was in range.
+TRY | solution_ml | down | 20
+  Set 40 too low at its own step: the result was 63.85. Out of range: distillate in the receiving flask, ml read 102.3, accepted 115 to 165.
+TRY | bath_c | up | 20
+  Set 20 too high at its own step: the result was 66.46. Out of range: bath display, C read 70, accepted 48 to 52; bath display during distillation, C read 70, accepted 47 to 53; liquid seen in the bump trap, ml read 34.84, accepted -0.1 to 3.
+  Set 20 too high later, after the readings at its step: the result was 86.75. Every reading was in range.
+TRY | bath_probe_off_c | up | 15
+  Set 15 too high at its own step: the result was 77.33. Out of range: liquid seen in the bump trap, ml read 16.28, accepted -0.1 to 3.
+TRY | coolant_c | up | 20
+  Set 20 too high at its own step: the result was 86.91. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | coolant_probe_off_c | up | 30
+  Set 15 too high at its own step: the result was 86.91. Every reading was in range.
+TRY | drive_slip_frac | up | 40
+  Set 0.8 too high at its own step: the result was 86.91. Every reading was in range.
+TRY | joint_leak_mbar_l_s | up | 100
+  Set 5 too high at its own step: the result was 86.91. Every reading was in range.
+  Set 5 too high later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | flask_immersion_frac | down | 15
+  Set 0.75 too low at its own step: the result was 86.91. Every reading was in range.
+TRY | gauge_off_mbar | up | 30
+  Set 60 too high at its own step: the result was 86.91. Every reading was in range.
+  Set 60 too high later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | gauge_off_mbar | down | 30
+  Set 60 too low at its own step: the result was 86.91. Every reading was in range.
+  Set 60 too low later, after the readings at its step: the result was 86.91. Every reading was in range.
+TRY | pump_ultimate_mbar | up | 50
+  Set 100 too high at its own step: the result was 86.91. Every reading was in range.
+TRY | pump_speed_l_s | down | 20
+  Set 0.8 too low at its own step: the result was 86.92. Every reading was in range.
+TRY | bumped_frac | up | 20
+  Set 0.2 too high at its own step: the result was 69.69. Out of range: liquid seen in the bump trap, ml read 29.7, accepted -0.1 to 3.
+TRY | dry_time_err_min | down | 20
+  Set 20 too low at its own step: the result was 97.37. Every reading was in range.
+TRY | occluded_solvent_g | up | 100
+  Set 0.5 too high at its own step: the result was 111.9. Every reading was in range.
+TRY | flask_temp_c | up | 40
+  Set 40 too high at its own step: the result was 85.31. Every reading was in range.
+TRY | vent_blown_frac | up | 50
+  Set 0.25 too high at its own step: the result was 65.39. Every reading was in range.
+TRY | bath_water_on_flask_g | up | 100
+  Set 0.5 too high at its own step: the result was 111.9. Every reading was in range.
+For comparison: a run with nothing off gives 86.91. A run with no real effect gives 2.791.

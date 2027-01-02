@@ -1,0 +1,46 @@
+air_c | LEAVE | panel and logger read it again during the hold
+air_probe_off_c | LEAVE | large errors show on logger; small ones cost little
+logger_off_c | LEAVE | only affects a saved reading, not the plants
+rh_pct | LEAVE | panel bounds it; weak influence on anthocyanin
+rh_probe_off_pct | LEAVE | weak influence on anthocyanin
+lamp_umol_per_pct | LEAVE | handheld sensor at tray height catches light errors
+par_umol | MARK | light can drop after its only reading
+quantum_gain | LEAVE | practice run showed no loss; affects the sensor reading
+soil_dry_g | LEAVE | practice run showed no loss
+pot_scale_off_g | LEAVE | small watering shift, little effect on the difference
+pot_water_g | LEAVE | practice run showed no loss
+germ_frac | LEAVE | seedling count catches it
+timer_err_h | LEAVE | logger lights-on time shows large errors
+day_h | MARK | can change after the day-length readings
+emitter_frac | LEAVE | drip volume and pot weight catch it
+irrigation_ml | LEAVE | pot weight bounds it; affects both trays alike
+thrips_per_leaf | MARK | loses signal in range, and can worsen unseen later
+stock_mm | MARK | weak elicitor dose has no reading
+pipette_gain | MARK | wrong dilution has no reading
+spray_mm | MARK | wrong spray concentration has no reading
+nozzle_frac | LEAVE | spray-used weight should catch large faults
+spray_ml | LEAVE | spray-used weight bounds it
+spray_drift_frac | MARK | induces the control unseen
+swapped_frac | MARK | mixed-up pots shrink the difference unseen
+late_h | LEAVE | practice run showed no loss even at 8 h
+hold_h | LEAVE | written hold time catches it
+treated_light_rel | MARK | shading of the treated tray loses signal unseen
+washoff_frac | MARK | elicitor washed off with no reading
+disc_mg | LEAVE | discs are weighed, so mass is corrected
+tissue_t_mg | LEAVE | weighed and range-checked, result is per gram
+tissue_c_mg | LEAVE | weighed and range-checked, result is per gram
+leaf_rank_off | MARK | a shift just inside range can still lose much
+bench_min | LEAVE | time is checked; short delays degrade little
+surface_water_mg | LEAVE | tissue weight range limits the loss
+balance_off_mg | LEAVE | check weight catches it
+dispenser_gain | MARK | extra solvent dilutes while nominal volume is used
+solvent_ml | MARK | extra solvent dilutes the result unseen
+hcl_pct | MARK | too little acid lowers anthocyanin absorbance
+extract_h | MARK | short extraction recovers less, with no reading
+cold_c | MARK | warming after the display reading can degrade pigment
+evaporated_ml | LEAVE | evaporation concentrates, so it does not flatten the result
+blank_off_a | LEAVE | blank reread catches it, and it largely cancels
+wavelength_off_nm | MARK | off-peak reading loses signal while staying in range
+path_cm | MARK | shorter path scales the result down unseen
+stray_frac | LEAVE | little compression at these absorbances
+turbidity_a | LEAVE | 657 nm correction largely removes it

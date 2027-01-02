@@ -1,0 +1,34 @@
+naoh_molar | MARK | stronger after standardising means less volume, up to about half the activity
+air_in_line_ml | LEAVE | small share of volume, tends to raise the rate
+fitting_leak_frac | LEAVE | leak inflates counted base, doesn't hide activity
+burette_gain | LEAVE | cancels through KHP standardisation on same burette
+balance_gain | LEAVE | at most a fraction of a percent
+khp_spilled_g | LEAVE | NaOH range limits the error to a few percent
+khp_purity | LEAVE | NaOH range limits the error to a few percent
+electrode_zero_mv | LEAVE | calibrated out; later shifts show in post-run buffer
+electrode_slope_frac | MARK | later slope loss moves true pH; pH 7 check blind
+buffer7_ph | LEAVE | slope range limits the resulting pH error
+buffer10_ph | LEAVE | slope range limits it; little effect at pH 8
+buffer_c | LEAVE | probe reading bounds it; buffer pH barely shifts
+temp_probe_off_c | LEAVE | large offset trips the vessel temperature range
+bath_off_c | LEAVE | vessel temperature reading catches it
+jacket_loss_c | LEAVE | vessel temperature reading catches it
+vessel_c | LEAVE | temperature checked at start and during hold
+substrate_mm | MARK | too little substrate lowers rate; nothing measures it
+stir_coupling | MARK | drive speed hides slip; poor emulsion slows lipolysis
+emulsion_start_ph | LEAVE | titrated to 8.0 or stopped by pH check
+vessel_ph | LEAVE | shown pH would reveal it or titrator corrects it
+vessel_buffer_umol_per_ph | LEAVE | pH window limits uncounted acid to a modest share
+co2_uptake_umol_min | LEAVE | blank limit bounds it; later uptake only adds base
+spontaneous_acid_umol_min | LEAVE | blank limit bounds it; later acid only adds base
+tip_diffusion_umol_min | LEAVE | too small against the enzyme rate
+stock_mg_ml | LEAVE | A280 measures it and range stops large errors
+spectro_gain | LEAVE | A280 range limits error to about 10 percent
+pipette_gain | MARK | less enzyme delivered than assumed; no reading
+stock_off_ice_h | MARK | enzyme inactivates while A280 stays unchanged
+enzyme_added_mg | MARK | actual enzyme in vessel can be far short, unseen
+timer_gain | LEAVE | at most about 10 percent
+enzyme_loss_per_min | MARK | activity decays during hold with pH still held
+electrode_film_mv | LEAVE | a meaningful shift shows in post-run buffer
+counter_residue_ml | LEAVE | leftover count adds volume, or cancels in the rate
+entered_mass_error_mg | MARK | overstated mass can halve specific activity unseen

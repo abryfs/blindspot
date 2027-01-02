@@ -1,0 +1,24 @@
+animal_mass_g | MARK | 8 g high lost 22% with all readings in range
+balance_off_g | MARK | a few grams of offset stays in range and dilutes mass-specific EE
+balance_span_err | MARK | large span error inflates mass while display stays in range
+flow_true_lpm | LEAVE | flow meter window limits the loss to about 10%
+mfc_off_lpm | LEAVE | flow meter window limits the loss to about 10%
+mfc_gain_err | LEAVE | flow meter window limits the loss to about 10%
+leak_lpm | LEAVE | near the seal limit it lost only about 3%; larger leaks stop the run
+chamber_temp_c | LEAVE | no loss at 3 C, early or late, which is about the accepted limit
+chamber_rh_frac | LEAVE | untested; judged to have little effect on the result, like temperature
+o2_sensor_gain_err | LEAVE | incurrent O2 window keeps gain error too small to matter
+o2_sensor_off | MARK | a late shift of 0.002 lost two thirds with all readings in range
+co2_sensor_gain_err | LEAVE | CO2 has only a weak effect on EE
+co2_sensor_off | LEAVE | untested; CO2 effects on VO2 and VCO2 should largely cancel in EE
+span_gas_o2_true | LEAVE | acts as a gain error, bounded by the incurrent O2 window
+span_gas_co2_true | LEAVE | CO2 scaling has only a weak effect on EE
+o2_ref_true | MARK | shifts within the incurrent window could remove much of the O2 drawdown
+co2_ref_true | LEAVE | CO2 reference has only a weak effect on EE
+water_vapor_dilution | LEAVE | errors large enough to matter push O2 readings out of range
+dose_delivered_frac | MARK | an underdose flattens the effect and no reading checks the dose
+drug_absorb_frac | MARK | poor absorption flattens the effect and no reading checks it
+acclimation_frac | LEAVE | plateau reading catches losses above about 10%
+o2_excurrent_true | MARK | a small shift within the window removes much of the drawdown
+co2_excurrent_true | LEAVE | CO2 has only a weak effect on EE
+recording_stability | MARK | 0.3 low lost 30% with all readings in range

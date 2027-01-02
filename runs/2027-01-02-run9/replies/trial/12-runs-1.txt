@@ -1,0 +1,41 @@
+stock_mM | MARK | wrong dose; pH and level readings don't check concentration
+pipette_off_frac | MARK | stock volume error changes dose unseen
+cylinder_off_ml | LEAVE | level reading limits volume error to about 10%
+medium_ml | LEAVE | level reading bounds concentration shift
+bottle_uM | MARK | can drift later, unchecked by any reading
+medium_ph | LEAVE | pH reading checks it and the effect is small
+ph_meter_off | LEAVE | tested at both times, no change
+tube_ml_per_rev | LEAVE | delivery is robust to flow changes
+occlusion_frac | LEAVE | flow is not critical
+pump_speed_gain | LEAVE | flow is not critical
+balance_gain | LEAVE | only affects the calibration reading
+line_air_ml | LEAVE | small volume, minor effect
+line_dead_ml | LEAVE | tested, no effect
+chamber_ml | LEAVE | small effect
+leak_frac | LEAVE | minor, and the fittings check catches leaks
+cells_treated_k | MARK | cell number scales the signal and confluence allows about 30% error
+cells_control_k | MARK | cell number directly changes the ratio
+viability_frac | LEAVE | likely affects both chambers equally
+incubator_c | LEAVE | display reading checks it
+temp_sensor_off_c | MARK | hides real temperature error; a tested fault cut the result
+co2_pct | LEAVE | display checks it, small effect
+co2_sensor_off_pct | LEAVE | small effect
+valve_to_treatment_frac | MARK | can divert flow from the treatment bottle, unchecked
+sorption_frac | MARK | compound lost to the tubing, unseen
+mixing_frac | LEAVE | tested, no effect
+exchanged_ml | MARK | incomplete exchange dilutes dose, readings don't show it
+chamber_uM | MARK | chamber concentration can change unseen
+low_speed_slip_frac | LEAVE | flow is not critical
+kink_frac | LEAVE | flow is not critical
+hold_flow_ml_h | LEAVE | flow is not critical
+hold_h | LEAVE | clock reading bounds it
+pump_stopped_h | LEAVE | tested, no effect
+compound_loss_per_h | LEAVE | tested, little effect
+cells_lost_treated_frac | MARK | tested, cut the result; smaller losses pass the readings
+lysate_treated_ul | MARK | changes the treated signal within the eye-judged range
+lysate_control_ul | MARK | changes the vehicle signal and so the ratio
+substrate_activity | LEAVE | same for both wells, cancels
+reaction_min | LEAVE | same for both wells, cancels
+reader_gain | LEAVE | cancels in the ratio
+background_rfu | LEAVE | tested, no effect
+crosstalk_frac | MARK | tested, cut the result with all readings in range

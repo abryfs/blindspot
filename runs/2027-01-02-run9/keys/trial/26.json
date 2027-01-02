@@ -1,0 +1,85 @@
+{
+ "name": "MetaCage",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "owner": {
+  "animal_mass_g": "s1",
+  "balance_off_g": "s1",
+  "balance_span_err": "s1",
+  "flow_true_lpm": "s2",
+  "mfc_off_lpm": "s2",
+  "mfc_gain_err": "s2",
+  "leak_lpm": "s3",
+  "chamber_temp_c": "s3",
+  "chamber_rh_frac": "s3",
+  "o2_sensor_gain_err": "s4",
+  "o2_sensor_off": "s4",
+  "co2_sensor_gain_err": "s4",
+  "co2_sensor_off": "s4",
+  "span_gas_o2_true": "s4",
+  "span_gas_co2_true": "s4",
+  "o2_ref_true": "s5",
+  "co2_ref_true": "s5",
+  "water_vapor_dilution": "s5",
+  "dose_delivered_frac": "s6",
+  "drug_absorb_frac": "s6",
+  "acclimation_frac": "s6",
+  "o2_excurrent_true": "s7",
+  "co2_excurrent_true": "s7",
+  "recording_stability": "s7"
+ },
+ "later": [
+  "chamber_temp_c",
+  "chamber_rh_frac",
+  "o2_sensor_off",
+  "co2_sensor_off"
+ ],
+ "silent_loss": {
+  "animal_mass_g": 0.037813662080766086,
+  "balance_off_g": 0.017696987894266398,
+  "balance_span_err": 0.019634870854239785,
+  "flow_true_lpm": 0.009307650360215074,
+  "mfc_off_lpm": 0.009307650360215074,
+  "mfc_gain_err": 0.009818621443445799,
+  "leak_lpm": 0.0038418691211951697,
+  "chamber_temp_c": 0.0,
+  "chamber_rh_frac": 0.0,
+  "o2_sensor_gain_err": 7.026218215887325e-16,
+  "o2_sensor_off": 0.07217912196949007,
+  "co2_sensor_gain_err": 0.0,
+  "co2_sensor_off": 0.0,
+  "span_gas_o2_true": 0.0007616080313401764,
+  "span_gas_co2_true": 0.0,
+  "o2_ref_true": 0.0,
+  "co2_ref_true": 0.0,
+  "water_vapor_dilution": 0.0007531365336658155,
+  "dose_delivered_frac": 0.18184252618453864,
+  "drug_absorb_frac": 0.18184252618453864,
+  "acclimation_frac": 0.009469614973366411,
+  "o2_excurrent_true": 0.07899257358728536,
+  "co2_excurrent_true": 0.0,
+  "recording_stability": 0.04033626807980116
+ },
+ "blind_steps_yes_or_no": [
+  "s4",
+  "s6",
+  "s7"
+ ],
+ "hidden_yes_or_no": [
+  "dose_delivered_frac",
+  "drug_absorb_frac",
+  "o2_excurrent_true",
+  "o2_sensor_off"
+ ],
+ "notes": {
+  "false": "s6",
+  "true": "s3"
+ }
+}

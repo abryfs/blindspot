@@ -1,0 +1,24 @@
+animal_mass_g | LEAVE | scales EE for every animal and the display reading bounds it
+balance_off_g | LEAVE | only rescales mass, does not remove a treatment difference
+balance_span_err | LEAVE | only rescales mass, does not remove a treatment difference
+flow_true_lpm | LEAVE | multiplicative scale and the flow meter reading bounds it
+mfc_off_lpm | LEAVE | multiplicative scale and the flow meter reading bounds it
+mfc_gain_err | LEAVE | multiplicative scale and the flow meter reading bounds it
+leak_lpm | LEAVE | the seal test caps it at a few percent dilution
+chamber_temp_c | LEAVE | shifts baseline EE in both arms, does not cancel the drug effect
+chamber_rh_frac | LEAVE | acts as a common additive offset on O2, not an attenuation
+o2_sensor_gain_err | LEAVE | the incurrent range check caps it near 1%
+o2_sensor_off | LEAVE | additive offset shared by both arms
+co2_sensor_gain_err | LEAVE | VO2 comes from O2, so CO2 is secondary
+co2_sensor_off | LEAVE | VO2 comes from O2, so CO2 is secondary
+span_gas_o2_true | LEAVE | acts as a gain error and the incurrent range check caps it
+span_gas_co2_true | LEAVE | CO2 is secondary for VO2
+o2_ref_true | LEAVE | additive shift that the in-range readings bound
+co2_ref_true | LEAVE | CO2 is secondary for VO2
+water_vapor_dilution | LEAVE | acts on incurrent and excurrent gas alike and the ref range bounds it
+dose_delivered_frac | MARK | an under-delivered dose removes the real effect and no reading checks it
+drug_absorb_frac | MARK | poor absorption removes the effect and no reading checks it
+acclimation_frac | MARK | an unsettled mouse swamps the drug effect while the plateau reading stays in range
+o2_excurrent_true | LEAVE | it is the signal itself, and the range check bounds it
+co2_excurrent_true | LEAVE | CO2 is secondary for VO2
+recording_stability | MARK | an unstable recording can average away the effect while readings stay in range

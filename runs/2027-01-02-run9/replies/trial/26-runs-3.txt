@@ -1,0 +1,24 @@
+animal_mass_g | MARK | 40× high cost about 22% with every reading in range
+balance_off_g | MARK | a large offset inflates mass within range, diluting mass-specific EE
+balance_span_err | MARK | a large span error can inflate mass several grams and stay in range
+flow_true_lpm | LEAVE | flow meter window limits the error to about 10%
+mfc_off_lpm | LEAVE | flow meter window limits the loss to about 10%
+mfc_gain_err | LEAVE | flow meter window limits the loss to about 10%
+leak_lpm | LEAVE | seal test caps an unnoticed leak at a few percent of flow
+chamber_temp_c | LEAVE | 30× low had no effect, at its step or later
+chamber_rh_frac | LEAVE | expected to have little effect on the result (not tested)
+o2_sensor_gain_err | LEAVE | incurrent O2 window limits gain error to a small scaling
+o2_sensor_off | MARK | a smaller late drift could erase much of the O2 drawdown while in range
+co2_sensor_gain_err | LEAVE | CO2 has only a modest weight in EE
+co2_sensor_off | LEAVE | CO2 has only a modest weight in EE, even with late drift
+span_gas_o2_true | LEAVE | acts like gain error, which the incurrent O2 window limits
+span_gas_co2_true | LEAVE | only scales CO2, with modest effect on EE
+o2_ref_true | MARK | a shift within the incurrent window can remove much of the drawdown
+co2_ref_true | LEAVE | CO2 reference has little leverage on EE
+water_vapor_dilution | MARK | could shift O2 by a good part of the drawdown while in range (inferred, not tested)
+dose_delivered_frac | MARK | 30× low lost 60% with no reading out of range
+drug_absorb_frac | MARK | 30× low lost 60% with no reading out of range
+acclimation_frac | LEAVE | plateau reading flags any loss beyond about 10%
+o2_excurrent_true | MARK | can shrink the O2 drawdown greatly while staying in range
+co2_excurrent_true | LEAVE | CO2 has only a modest weight in EE
+recording_stability | MARK | 30× low lost 30% with every reading in range

@@ -1,0 +1,22 @@
+TRY | stir_coupling | down | 12
+  Set 0.36 too low at its own step: the result was 92.91. Every reading was in range.
+  Set 0.36 too low later, after the readings at its step: the result was 92.91. Every reading was in range.
+TRY | substrate_mm | down | 30
+  Set 75 too low at its own step: the result was 0. Every reading was in range.
+TRY | buffer7_ph | up | 20
+  Set 0.4 too high at its own step: the result was 93.48. Out of range: electrode slope from calibration, percent of theory read 85.41, accepted 95 to 102.
+TRY | buffer7_ph | down | 20
+  Set 0.4 too low at its own step: the result was 93.41. Out of range: electrode slope from calibration, percent of theory read 111.6, accepted 95 to 102.
+TRY | electrode_zero_mv | up | 20
+  Set 40 too high at its own step: the result was 97.66. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was 72.21. Out of range: pH shown in pH 7.00 buffer after the run read 6.314, accepted 6.9 to 7.1.
+TRY | electrode_film_mv | down | 30
+  Set 30 too low at its own step: the result was 82.27. Out of range: pH shown in pH 7.00 buffer after the run read 7.515, accepted 6.9 to 7.1.
+  Set 30 too low later, after the readings at its step: the result was 97.66. Out of range: pH shown in pH 7.00 buffer after the run read 7.515, accepted 6.9 to 7.1.
+TRY | fitting_leak_frac | up | 60
+  Set 0.3 too high at its own step: the result was 97.66. Out of range: NaOH concentration found against KHP, M read 0.035, accepted 0.048 to 0.052.
+  Set 0.3 too high later, after the readings at its step: the result was 97.66. Out of range: NaOH concentration found against KHP, M read 0.035, accepted 0.048 to 0.052.
+TRY | air_in_line_ml | up | 50
+  Set 0.1 too high at its own step: the result was 97.16. Out of range: length of air seen in the dosing tube, mm read 127.4, accepted 0 to 5.
+  Set 0.1 too high later, after the readings at its step: the result was 97.16. Every reading was in range.
+For comparison: a run with nothing off gives 97.66. A run with no real effect gives 0.

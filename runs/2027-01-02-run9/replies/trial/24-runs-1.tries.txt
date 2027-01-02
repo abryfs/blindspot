@@ -1,0 +1,23 @@
+TRY | stir_coupling | down | 10
+  Set 0.3 too low at its own step: the result was 94. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was 94. Every reading was in range.
+TRY | substrate_mm | down | 20
+  Set 50 too low at its own step: the result was 0. Every reading was in range.
+TRY | temp_probe_off_c | up | 12
+  Set 2.4 too high at its own step: the result was 97.66. Out of range: vessel temperature on the probe, C read 39.4, accepted 36.5 to 37.5; vessel temperature during the hold, C read 39.4, accepted 36.5 to 37.5.
+  Set 2.4 too high later, after the readings at its step: the result was 97.66. Out of range: vessel temperature on the probe, C read 39.4, accepted 36.5 to 37.5; vessel temperature during the hold, C read 39.4, accepted 36.5 to 37.5.
+TRY | electrode_zero_mv | up | 10
+  Set 20 too high at its own step: the result was 97.66. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was 90.58. Out of range: pH shown in pH 7.00 buffer after the run read 6.657, accepted 6.9 to 7.1.
+TRY | electrode_film_mv | up | 15
+  Set 15 too high at its own step: the result was 93.62. Out of range: pH shown in pH 7.00 buffer after the run read 6.743, accepted 6.9 to 7.1.
+  Set 15 too high later, after the readings at its step: the result was 97.66. Out of range: pH shown in pH 7.00 buffer after the run read 6.743, accepted 6.9 to 7.1.
+TRY | fitting_leak_frac | up | 40
+  Set 0.2 too high at its own step: the result was 97.66. Out of range: NaOH concentration found against KHP, M read 0.04, accepted 0.048 to 0.052.
+  Set 0.2 too high later, after the readings at its step: the result was 97.66. Out of range: NaOH concentration found against KHP, M read 0.04, accepted 0.048 to 0.052.
+TRY | air_in_line_ml | up | 50
+  Set 0.1 too high at its own step: the result was 97.16. Out of range: length of air seen in the dosing tube, mm read 127.4, accepted 0 to 5.
+  Set 0.1 too high later, after the readings at its step: the result was 97.16. Every reading was in range.
+TRY | stock_mg_ml | down | 15
+  Set 0.45 too low at its own step: the result was 97.66. Out of range: enzyme stock by A280, mg/ml read 0.55, accepted 0.9 to 1.1.
+For comparison: a run with nothing off gives 97.66. A run with no real effect gives 0.

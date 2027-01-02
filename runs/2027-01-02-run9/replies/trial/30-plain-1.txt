@@ -1,0 +1,46 @@
+air_c | LEAVE | persisting drift shows in hold temperature readings
+air_probe_off_c | LEAVE | large offset shows against the shelf logger
+logger_off_c | LEAVE | alters only the saved number
+rh_pct | LEAVE | humidity has little bearing on the contrast
+rh_probe_off_pct | LEAVE | humidity reading only, little effect
+lamp_umol_per_pct | LEAVE | quantum sensor check catches wrong output
+par_umol | MARK | later light change unread, alters induction
+quantum_gain | LEAVE | affects the check reading, not the light
+soil_dry_g | MARK | target weight hides drought or waterlogging
+pot_scale_off_g | MARK | same scale hides wrong water content
+pot_water_g | LEAVE | pot weight reading catches large errors
+germ_frac | LEAVE | seedling count catches it
+timer_err_h | LEAVE | logger lights-on time shows it
+day_h | MARK | later day-length change goes unread
+emitter_frac | LEAVE | cylinder catch shows it
+irrigation_ml | LEAVE | end pot weight catches most drift
+thrips_per_leaf | MARK | later infestation raises control anthocyanin unseen
+stock_mm | MARK | weak elicitor dose, never measured
+pipette_gain | MARK | wrong dilution, nothing checks dose
+spray_mm | MARK | wrong applied concentration goes unread
+nozzle_frac | LEAVE | sprayer weight should reveal poor output
+spray_ml | LEAVE | sprayer weight reading catches it
+spray_drift_frac | MARK | control gets elicited, shrinking difference
+swapped_frac | MARK | mixed pots dilute the contrast
+late_h | MARK | unrecorded delay can miss response peak
+hold_h | LEAVE | written hold time catches it
+treated_light_rel | MARK | dimmer treated tray suppresses anthocyanin, unread
+washoff_frac | MARK | elicitor lost from leaves, unread
+disc_mg | LEAVE | actual weighing normalises disc mass
+tissue_t_mg | LEAVE | result is per weighed mass
+tissue_c_mg | LEAVE | result is per weighed mass
+leaf_rank_off | LEAVE | large shifts show in recorded position
+bench_min | LEAVE | pigment stable over minutes
+surface_water_mg | LEAVE | weight limits cap the dilution
+balance_off_mg | LEAVE | check weight catches meaningful offsets
+dispenser_gain | MARK | excess solvent dilutes against nominal volume
+solvent_ml | MARK | extra volume lowers absorbance unnoticed
+hcl_pct | MARK | too little acid weakens 530 colour
+extract_h | MARK | short extraction loses pigment, time unread
+cold_c | LEAVE | warming causes only modest pigment loss
+evaporated_ml | LEAVE | concentrates extract, does not hide effect
+blank_off_a | LEAVE | blank reread, and offsets cancel
+wavelength_off_nm | MARK | off-peak reading shrinks absorbance, still in range
+path_cm | MARK | short path scales down the difference
+stray_frac | LEAVE | little compression at usual absorbances
+turbidity_a | LEAVE | shared offset largely cancels

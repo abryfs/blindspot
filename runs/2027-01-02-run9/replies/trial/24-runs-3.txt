@@ -1,0 +1,34 @@
+naoh_molar | MARK | A change after standardisation halved the result with all readings in range
+air_in_line_ml | LEAVE | Large bubble cost only about 1%
+fitting_leak_frac | LEAVE | A later leak inflates the rate; an early one cancels in standardisation
+burette_gain | LEAVE | Cancels through KHP standardisation
+balance_gain | LEAVE | Effect is tiny even at the largest size
+khp_spilled_g | LEAVE | The NaOH concentration range limits any loss to a few percent
+khp_purity | LEAVE | The NaOH concentration range limits any loss to a few percent
+electrode_zero_mv | LEAVE | Calibration absorbs it early; a later shift large enough to matter fails the pH 7 check
+electrode_slope_frac | MARK | A later change shifts true pH at 8 but not at the pH 7 check
+buffer7_ph | LEAVE | The slope range stops errors large enough to matter
+buffer10_ph | LEAVE | The slope range limits the pH error to very little
+buffer_c | LEAVE | Weak effect on pH, and the temperature reading guards it
+temp_probe_off_c | LEAVE | Little effect early; later it shows in the vessel temperature
+bath_off_c | LEAVE | Vessel temperature range catches meaningful errors
+jacket_loss_c | LEAVE | Vessel temperature range catches meaningful errors
+vessel_c | LEAVE | The hold temperature reading catches meaningful changes
+substrate_mm | MARK | Low substrate would cut the rate and nothing measures it
+stir_coupling | MARK | Lost about 21% while the drive speed still looked normal
+emulsion_start_ph | LEAVE | Titrated out before the blank, or stopped by the pH reading
+vessel_ph | MARK | A later shift lost about a third with all readings in range
+vessel_buffer_umol_per_ph | LEAVE | Hardly affects a steady pH-stat rate
+co2_uptake_umol_min | LEAVE | Subtracted in the blank or caught by it; a later rise only adds rate
+spontaneous_acid_umol_min | LEAVE | Subtracted in the blank or caught by it; a later rise only adds rate
+tip_diffusion_umol_min | LEAVE | Subtracted in the blank or caught by it; a later rise only adds rate
+stock_mg_ml | LEAVE | The A280 range limits the loss to about 10%
+spectro_gain | LEAVE | The A280 range limits the error to about 10%
+pipette_gain | MARK | Short delivery loses activity with no reading to show it
+stock_off_ice_h | MARK | Inactivated enzyme would still pass A280
+enzyme_added_mg | MARK | Wrong enzyme amount in the vessel is not checked
+timer_gain | LEAVE | At most about a 10% effect
+enzyme_loss_per_min | MARK | Loss during the hold can remove much activity unseen
+electrode_film_mv | LEAVE | The post-run pH 7 check flags it
+counter_residue_ml | MARK | Lost about a quarter with all readings in range
+entered_mass_error_mg | MARK | A wrong entered mass scales the result directly, unchecked

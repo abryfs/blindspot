@@ -1,0 +1,41 @@
+stock_mM | MARK | weak stock lowers the dose, and no reading sees it
+pipette_off_frac | MARK | under-delivered compound goes unread
+cylinder_off_ml | LEAVE | errors that pass the level check dilute only slightly
+medium_ml | LEAVE | large errors are caught by the level check
+bottle_uM | MARK | wrong or degraded compound has no reading
+medium_ph | MARK | can drift far after the only pH check
+ph_meter_off | LEAVE | mainly distorts the reading, which would stop the run
+tube_ml_per_rev | LEAVE | large flow changes show in drops or waste
+occlusion_frac | LEAVE | large flow changes show in drops or waste
+pump_speed_gain | LEAVE | large flow changes show in drops or waste
+balance_gain | LEAVE | check weight limits it, with little effect on the result
+line_air_ml | LEAVE | volume is small and gets flushed through
+line_dead_ml | LEAVE | no loss at 50x, and later flow makes up delivery
+chamber_ml | LEAVE | continued perfusion largely makes up poorer exchange
+leak_frac | LEAVE | big leaks lower waste, and small ones cost little
+cells_treated_k | MARK | fewer treated cells within the confluence range cuts the ratio
+cells_control_k | MARK | extra vehicle cells within range lowers the ratio
+viability_frac | LEAVE | likely affects both chambers and cancels in the ratio
+incubator_c | LEAVE | display catches errors at seeding; later effect seems unlikely, though untested
+temp_sensor_off_c | MARK | 15x cut the result to 1.685 with all readings in range
+co2_pct | LEAVE | the CO2 display catches it
+co2_sensor_off_pct | MARK | true CO2 and pH can be wrong while the display looks normal
+valve_to_treatment_frac | MARK | treatment may never be drawn, and volumes still look right
+sorption_frac | MARK | compound lost to surfaces is invisible to the readings
+mixing_frac | LEAVE | the 24 h perfusion should largely even it out
+exchanged_ml | LEAVE | a large shortfall shows in the waste reading
+chamber_uM | MARK | actual chamber concentration is never measured
+low_speed_slip_frac | LEAVE | large slip shows in drops and waste
+kink_frac | LEAVE | large kinks show in drops and waste
+hold_flow_ml_h | LEAVE | large changes show in the display or total waste
+hold_h | LEAVE | lab clock limits the error
+pump_stopped_h | LEAVE | no loss at 6 h, and longer stops lower the waste
+compound_loss_per_h | LEAVE | 20x barely changed the result
+cells_lost_treated_frac | MARK | losses just under the micrograph limit would still cut the signal substantially
+lysate_treated_ul | MARK | a low volume that passes by eye cuts the ratio
+lysate_control_ul | MARK | a high volume that passes by eye cuts the ratio
+substrate_activity | LEAVE | shared by both wells, so it cancels
+reaction_min | LEAVE | shared by both wells, and the timer limits it
+reader_gain | LEAVE | cancels in the ratio
+background_rfu | LEAVE | removed by blank subtraction, and large values show in the blank
+crosstalk_frac | MARK | treated light spilling into the vehicle well can flatten the ratio

@@ -1,0 +1,41 @@
+stock_mM | MARK | no reading sees compound strength; large shortfall removes the dose
+pipette_off_frac | MARK | unread; a large under-delivery of stock loses much of the dose
+cylinder_off_ml | LEAVE | level reading limits it; 9 ml barely mattered
+medium_ml | LEAVE | level reading limits the dilution to a small amount
+bottle_uM | MARK | compound concentration has no reading, and can change later
+medium_ph | MARK | a later drift cut the result with all readings in range
+ph_meter_off | LEAVE | 0.3 offset had no effect on the result
+tube_ml_per_rev | LEAVE | flow changes matter little; large ones show in volume readings
+occlusion_frac | LEAVE | no effect when tried; large slip would show in waste
+pump_speed_gain | LEAVE | modest flow error has little effect; large ones show
+balance_gain | LEAVE | only affects weighing and calibration, caught by check weight
+line_air_ml | LEAVE | small volume, unlikely to remove much exposure (untested)
+line_dead_ml | LEAVE | 6 ml extra had no effect
+chamber_ml | LEAVE | 2 ml extra had no effect
+leak_frac | LEAVE | no effect on result even at 0.15
+cells_treated_k | MARK | a moderate shortfall stays within confluence range and lowers signal
+cells_control_k | MARK | extra vehicle cells within confluence range lower the ratio
+viability_frac | LEAVE | no effect when tried, early or late
+incubator_c | MARK | a later temperature drop cut the result unseen
+temp_sensor_off_c | MARK | sensor offset cut the result with all readings in range
+co2_pct | MARK | later CO2 drift would shift pH unread
+co2_sensor_off_pct | MARK | unseen at its step; larger offsets likely cost much more
+valve_to_treatment_frac | LEAVE | small loss at 0.4, and leftover medium reading shows it
+sorption_frac | MARK | adsorption of compound has no reading
+mixing_frac | LEAVE | no effect when tried
+exchanged_ml | LEAVE | maintenance flow makes up a short exchange
+chamber_uM | MARK | concentration at the cells is never read
+low_speed_slip_frac | LEAVE | no effect on result, and readings flag it
+kink_frac | LEAVE | no effect on result, and readings flag it
+hold_flow_ml_h | LEAVE | modest flow change had no effect
+hold_h | LEAVE | lab clock bounds it to a small change
+pump_stopped_h | LEAVE | even 8 h stopped did not lower the result
+compound_loss_per_h | LEAVE | fivefold-plus loss rate barely moved the result when tried at 0.1
+cells_lost_treated_frac | MARK | slightly smaller loss than tried would pass the micrograph range
+lysate_treated_ul | MARK | 18 ul short passed by eye and cut the result
+lysate_control_ul | MARK | excess vehicle lysate within range lowers the ratio
+substrate_activity | LEAVE | acts on both wells equally, ratio unchanged
+reaction_min | LEAVE | shared by both wells, so the ratio holds
+reader_gain | LEAVE | scales both wells equally
+background_rfu | LEAVE | blank subtraction removes it
+crosstalk_frac | MARK | cut the result with all readings in range

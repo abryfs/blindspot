@@ -1,0 +1,34 @@
+naoh_molar | MARK | A later change cost over a third, with all readings in range
+air_in_line_ml | LEAVE | Even the largest error barely moved the result
+fitting_leak_frac | LEAVE | Standardisation catches it; a later leak should only raise the result
+burette_gain | LEAVE | Standardisation compensates or flags it
+balance_gain | LEAVE | Effect is tiny even at the largest size
+khp_spilled_g | LEAVE | Molarity window limits any hidden error to a few percent
+khp_purity | LEAVE | Molarity window limits any hidden error to a few percent
+electrode_zero_mv | LEAVE | Calibrated out early; a large later shift shows in the post-run buffer
+electrode_slope_frac | MARK | A large later change moves the pH held, and the pH 7 check would barely see it
+buffer7_ph | LEAVE | The slope window catches all but modest errors
+buffer10_ph | LEAVE | The slope window catches all but modest errors
+buffer_c | LEAVE | Temperature window bounds it, and the expected effect is small
+temp_probe_off_c | LEAVE | Little effect on the result, even at a large offset
+bath_off_c | LEAVE | A meaningful error should show on the vessel temperature reading
+jacket_loss_c | LEAVE | A meaningful error should show on the vessel temperature reading
+vessel_c | LEAVE | A large upward error had no effect; downward was not tested
+substrate_mm | MARK | A low substrate level gave zero activity with all readings in range
+stir_coupling | MARK | Poor stirring lowers the result, and the drive speed does not reveal it
+emulsion_start_ph | LEAVE | The titration to pH 8 removes it
+vessel_ph | MARK | A later change cost about a third, with all readings in range
+vessel_buffer_umol_per_ph | LEAVE | No effect, even at a large error
+co2_uptake_umol_min | LEAVE | Blank covers it early; a later increase raises the result
+spontaneous_acid_umol_min | LEAVE | Blank covers it early; later changes should cost little
+tip_diffusion_umol_min | LEAVE | A later increase should cost only about a tenth at most
+stock_mg_ml | LEAVE | A280 measures the actual concentration
+spectro_gain | LEAVE | The A280 window limits the hidden loss to about a tenth
+pipette_gain | MARK | A short delivery loses enzyme, and no reading checks the volume
+stock_off_ice_h | MARK | Enzyme can lose activity that A280 would not detect
+enzyme_added_mg | MARK | A shortfall in enzyme added is not seen by any reading
+timer_gain | LEAVE | At most about a tenth, even at the largest size
+enzyme_loss_per_min | MARK | Activity lost during the hold has no reading to catch it
+electrode_film_mv | LEAVE | An error large enough to matter shows in the post-run buffer
+counter_residue_ml | MARK | A low-direction error takes away a good part unseen
+entered_mass_error_mg | MARK | A wrong mass cut the result by over a third unseen

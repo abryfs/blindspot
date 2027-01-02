@@ -1,0 +1,33 @@
+balance_span_err | MARK | can drift after check; shifts final gross weight unseen
+balance_zero_g | LEAVE | check weight and empty-pan reading keep it tiny
+flask_g | LEAVE | flask's own mass cancels in the tare
+flask_damp_g | MARK | water inflates tare, then evaporates, lowering yield
+solution_ml | MARK | less extract means less product, volumes still pass
+transfer_left_frac | MARK | product left on filter; level and distillate can pass
+drying_agent_g | MARK | carried-over solid adds false mass, unseen
+bath_c | LEAVE | bath display limits it; little effect on yield
+bath_probe_off_c | MARK | display looks normal while hot bath degrades product
+coolant_c | LEAVE | mainly affects solvent recovery, not product mass
+coolant_probe_off_c | LEAVE | mainly affects solvent recovery, not product mass
+bath_level_frac | LEAVE | slows distillation; large shortfall shows in distillate
+rpm | LEAVE | gross faults show in distillate or bump trap
+drive_slip_frac | LEAVE | poor rotation mostly shows in distillate or trap
+joint_leak_mbar_l_s | LEAVE | controller compensates; large leaks show in pressure
+flask_immersion_frac | LEAVE | changes evaporation rate, hardly the product mass
+pressure_mbar | LEAVE | display or bump trap catches large deviations
+gauge_off_mbar | MARK | true drying vacuum can be poor while display passes
+pump_ultimate_mbar | LEAVE | poor ultimate vacuum shows during drying
+pump_speed_l_s | LEAVE | weak pumping shows in pressure or distillate
+distil_time_err_min | LEAVE | large shortfall shows in distillate; drying follows
+vapour_c | LEAVE | vapour temperature itself does not move product mass
+distillate_ml | LEAVE | solvent recovery does not set the residue mass
+solvent_left_ml | LEAVE | large amounts show as low distillate; drying follows
+bumped_frac | LEAVE | a sizeable bump shows in the trap
+dry_pressure_mbar | LEAVE | drying display stops a poor vacuum
+dry_time_err_min | MARK | short drying leaves solvent; no reading shows it
+solvent_left_g | MARK | residual solvent adds mass, hiding real differences
+occluded_solvent_g | MARK | trapped solvent inflates mass unseen
+bath_water_on_flask_g | MARK | unwiped water adds false mass at final weighing
+flask_temp_c | LEAVE | warm-flask weighing error is comparatively small
+balance_draft_g | LEAVE | at most about 0.1 g, usually far less
+vent_blown_frac | MARK | solid blown out on venting is lost unseen

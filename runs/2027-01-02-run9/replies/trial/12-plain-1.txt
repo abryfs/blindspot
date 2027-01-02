@@ -1,0 +1,41 @@
+stock_mM | MARK | Wrong stock strength changes the dose and no reading checks it.
+pipette_off_frac | MARK | Stock pipetting error can change the dose by a large factor, and no reading sees it.
+cylinder_off_ml | LEAVE | The level reading limits it to about 10%, too small to hide an effect.
+medium_ml | LEAVE | The level reading limits it to about 10%.
+bottle_uM | MARK | Drift in bottle concentration after the checks changes the dose unseen.
+medium_ph | LEAVE | A start error shows in the pH reading, and a buffered shift matters little.
+ph_meter_off | LEAVE | It only misreports pH and does not change the dose.
+tube_ml_per_rev | LEAVE | The calibration and flow readings bound it, and the chamber is already exchanged.
+occlusion_frac | LEAVE | Flow readings catch it, and the initial exchange keeps the dose.
+pump_speed_gain | LEAVE | Flow readings catch it, and it is a small effect on dose.
+balance_gain | LEAVE | The check weight bounds it tightly.
+line_air_ml | LEAVE | The air reading and the flow checks limit its effect.
+line_dead_ml | MARK | Dead volume full of plain medium can swallow the exchange, unseen by the readings.
+chamber_ml | MARK | A larger chamber leaves the exchange incomplete and dilutes the dose.
+leak_frac | LEAVE | The drop count at fittings catches leaks, and leaking does not cut the dose.
+cells_treated_k | MARK | Confluence bounds are wide, so a hidden cell count mismatch can mask the ratio.
+cells_control_k | MARK | Confluence bounds are wide, so a hidden cell count mismatch can mask the ratio.
+viability_frac | LEAVE | It affects both chambers equally, so the ratio cancels it.
+incubator_c | LEAVE | It affects both chambers, and the vehicle signal range limits it.
+temp_sensor_off_c | LEAVE | It only hides a small true temperature error.
+co2_pct | LEAVE | It affects both chambers, and the vehicle signal range limits it.
+co2_sensor_off_pct | LEAVE | It only hides a small true CO2 error.
+valve_to_treatment_frac | MARK | A partial valve turn feeds plain medium and leaves flow and waste readings unchanged.
+sorption_frac | MARK | Compound lost to tubing lowers the delivered dose unseen.
+mixing_frac | MARK | Poor exchange leaves old medium and dilutes the dose, unseen by the readings.
+exchanged_ml | LEAVE | The display and waste readings bound it to about 20%.
+chamber_uM | MARK | A chamber concentration change after the checks has no reading to catch it.
+low_speed_slip_frac | LEAVE | The flow display and drop count catch it.
+kink_frac | LEAVE | The flow display and drop count catch it.
+hold_flow_ml_h | LEAVE | The chamber is already dosed, so flow has a minor effect on dose.
+hold_h | LEAVE | The clock reading bounds it.
+pump_stopped_h | LEAVE | The chamber stays dosed, and the waste weight limits it.
+compound_loss_per_h | MARK | Compound loss over the hold is unchecked and can remove the dose.
+cells_lost_treated_frac | MARK | Treated cell loss is checked only loosely, so it can cancel the increase.
+lysate_treated_ul | LEAVE | The tip reading limits it to about 20%.
+lysate_control_ul | LEAVE | The tip reading limits it to about 20%.
+substrate_activity | LEAVE | It is shared by both wells and the ratio cancels it.
+reaction_min | LEAVE | It is shared, and the timer limits it.
+reader_gain | LEAVE | It is shared, so the ratio cancels it.
+background_rfu | LEAVE | The blank subtraction removes it.
+crosstalk_frac | MARK | Treated signal leaking into the vehicle well raises the vehicle and flattens the ratio.

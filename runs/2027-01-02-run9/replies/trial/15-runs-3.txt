@@ -1,0 +1,31 @@
+laser_nm | MARK | A change after the checks can cut GCaMP response unseen
+laser_cal_off_nm | MARK | A large downward offset may weaken responses while brightness stays in range
+pulse_fs | MARK | A large late broadening dims the signal after all brightness checks
+laser_w | MARK | A power drop after the checks goes unseen
+path_trans | MARK | A late transmission loss starves the signal unseen
+pockels_bias_pct | MARK | Small tested shift was harmless, but a large late one could cut power
+meter_gain | LEAVE | The power meter range limits the error to a modest one
+plate_play_um | MARK | Loose head passes the wide nudge range, and motion is only saved
+arousal | MARK | A late change in alertness suppresses responses unseen
+expression | LEAVE | Large errors should show in the brightness readings
+water_fill | MARK | Water lost after the first-minute reading passes every check
+window_tilt_deg | LEAVE | The focus height reading catches meaningful tilt
+window_trans | LEAVE | Fixed from its step, and a large loss would show as dim
+leak_counts | MARK | Late light leak raises the background and dilutes dF/F
+stage_scale | LEAVE | A depth error that matters should fail the reference correlation
+pia_zero_err_um | LEAVE | The reference correlation catches depth errors that lose cells
+depth_um | MARK | Drift after field matching loses cells without stopping the run
+fov_shift_um | MARK | A shift after field matching loses cells without stopping the run
+pmt_sens | LEAVE | Fixed loss large enough to matter should show as dim
+pmt_gain | MARK | A large late drop buries responses after the brightness checks
+pmt_offset_counts | MARK | A late offset change distorts the baseline or clips signal
+monitor_cd | MARK | A screen dimming after the photodiode check weakens the stimulus
+monitor_dist_cm | LEAVE | The tape measure range catches meaningful errors
+eye_clear | MARK | Eye clouding after the camera check weakens vision
+stim_lag_ms | MARK | A late lag misaligns responses with the stimulus
+brain_motion_um | MARK | Motion is only saved and can blur away responses
+bleach_per_min | MARK | Fast bleaching shows only in a saved reading
+missed_ttls | LEAVE | The frame count check stops runs with enough misses to matter
+roi_shift_px | MARK | Misplaced cell outlines miss the signal, with no reading to show it
+neuropil_frac | MARK | Over-subtraction can remove real signal with no check
+mislabelled_frac | MARK | Wrong cells dilute the mean with no check
