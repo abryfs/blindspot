@@ -1,6 +1,8 @@
-CHECK | stock_active_frac | s2 | 18 | any | degraded silane is not seen by any reading
-CHECK | bath_water_ppm | s2 | any | 20 | wet toluene can use up silane and still look fairly clear
-CHECK | oven_c | s4 | 25 | any | a sensor offset can hide an uncured slide behind a normal display
-CHECK | finger_frac | s8 | any | 25 | fingerprint under the drop lowers the angle unseen
-CHECK | water_tension_mn_m | s8 | 35 | any | water can be contaminated after the hanging drop reading
-CHECK | baseline_off_px | s9 | 28 | 28 | a misplaced baseline shifts both angles equally
+CHECK | stock_active_frac | s2 | 12 | any | degraded silane gives weak coating, and no reading sees it
+CHECK | bath_water_ppm | s2 | any | 10 | wet toluene consumes silane before haze is obvious
+CHECK | oven_c | s4 | 18 | any | sensor offset can hide an under-cured film
+CHECK | air_film_frac | s8 | any | 30 | airborne film can build up unseen before the drop lands
+CHECK | finger_frac | s8 | any | 22 | a fingerprint under the drop lowers the angle unseen
+CHECK | water_tension_mn_m | s8 | 20 | any | contamination after the hanging-drop reading lowers the angle
+CHECK | fall_mm | s8 | any | 25 | a dropped rather than set drop spreads further
+CHECK | baseline_off_px | s9 | 22 | 22 | a misplaced baseline shifts both angles equally

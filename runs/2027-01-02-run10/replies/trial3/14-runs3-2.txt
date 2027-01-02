@@ -1,8 +1,8 @@
-CHECK | oven_sensor_off_c | s4 | any | 11 | reading high means a cold cure, flat with all readings in range
-CHECK | stock_active_frac | s2 | 22 | any | degraded silane is not seen by any reading
-CHECK | air_film_frac | s9 | any | 35 | large air film passes every reading and can arise late
-CHECK | finger_frac | s9 | any | 35 | fingerprint contamination is unseen and can happen late
-CHECK | water_tension_mn_m | s8 | 22 | any | contaminated water after the hanging drop reading lowers the angle
-CHECK | baseline_off_px | s9 | any | 30 | a badly raised baseline can lower the fitted angle unnoticed
-CHECK | loose_silane_ug | s3 | any | 70 | heavy loose silane residue is not seen by any reading
-CHECK | fall_mm | s8 | any | 40 | a dropped-from-height drop spreads with no reading tripped
+CHECK | stock_active_frac | s2 | 19 | any | 0.9 down hid the effect with no reading tripped
+CHECK | oven_c | s4 | 11 | 18 | catches sensor offset and oven drift that the display misses
+CHECK | air_film_frac | s8 | any | 25 | no reading sees it, and a large film would hide the effect
+CHECK | finger_frac | s8 | any | 20 | no reading sees fingerprints on the slide
+CHECK | water_tension_mn_m | s8 | 18 | any | contamination after the hanging drop reading goes unseen
+CHECK | loose_silane_ug | s3 | any | 45 | no reading sees leftover loose silane
+CHECK | fall_mm | s8 | any | 28 | a high drop fall lowers the angle with no reading tripped
+CHECK | baseline_off_px | s9 | 25 | 25 | large baseline errors are not caught by any stopping reading

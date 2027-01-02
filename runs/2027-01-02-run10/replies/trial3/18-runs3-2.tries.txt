@@ -1,57 +1,57 @@
+TRY | powder_purity | down | 5
+  Set 0.05 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | probe_offset_c | up | 8
+  Set 4 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | probe_offset_c | down | 8
+  Set 4 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 4 too low later, after the readings at its step: the result was about as normal. Out of range: probe display once steady, C read 56, accepted 59 to 61; lowest probe display noted during the hold, C read 56, accepted 58 to 62.
+TRY | probe_immersed | down | 10
+  Set 0.2 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.2 too low later, after the readings at its step: the result was about as normal. Out of range: probe display once steady, C read 52.2, accepted 59 to 61; lowest probe display noted during the hold, C read 52.2, accepted 58 to 62; highest probe display noted during the hold, C read 57.66, accepted 58 to 62.
 TRY | bar_coupling | down | 10
   Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
   Set 0.3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
 TRY | bar_coupling | down | 25
   Set 0.75 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: depth of the vortex by eye, mm read 0.75, accepted 4 to 40.
   Set 0.75 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
-TRY | probe_offset_c | up | 4
-  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
-  Set 2 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | probe_offset_c | up | 12
-  Set 6 too high at its own step: the result was about as normal. Every reading was in range.
-  Set 6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | probe_immersed | down | 5
-  Set 0.1 too low at its own step: the result was about as normal. Every reading was in range.
-  Set 0.1 too low later, after the readings at its step: the result was about as normal. Out of range: probe display once steady, C read 56.1, accepted 59 to 61; lowest probe display noted during the hold, C read 56.1, accepted 58 to 62.
-TRY | probe_immersed | down | 25
-  Set 0.5 too low at its own step: the result was higher than normal. Out of range: probe display once steady, C read 58.5, accepted 59 to 61.
-  Set 0.5 too low later, after the readings at its step: the result was higher than normal. Out of range: probe display once steady, C read 58.5, accepted 59 to 61.
+TRY | motor_rpm | down | 20
+  Set 160 too low at its own step: the result was a little lower than normal. Out of range: stirrer speed display, sensed at the motor, rpm read 240, accepted 380 to 420; stirrer speed display at the end of the hold, rpm read 240, accepted 380 to 420.
+  Set 160 too low later, after the readings at its step: the result was a little lower than normal. Out of range: stirrer speed display at the end of the hold, rpm read 240, accepted 380 to 420.
+TRY | clumped_frac | up | 8
+  Set 0.16 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | late_min | up | 20
+  Set 3 too high at its own step: the result was higher than normal. Out of range: bench timer when the sample is drawn, min read 13, accepted 9.5 to 10.5.
+TRY | late_min | down | 15
+  Set 2.25 too low at its own step: the result was a little lower than normal. Out of range: bench timer when the sample is drawn, min read 7.75, accepted 9.5 to 10.5.
+TRY | water_c | down | 10
+  Set 5 too low at its own step: the result was about as normal. Out of range: probe display once steady, C read 55, accepted 59 to 61; lowest probe display noted during the hold, C read 55, accepted 58 to 62.
+  Set 5 too low later, after the readings at its step: the result was about as normal. Out of range: lowest probe display noted during the hold, C read 55, accepted 58 to 62.
 TRY | plate_heat_frac | down | 8
   Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.
   Set 0.4 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | room_c | down | 9
-  Set 13.5 too low at its own step: the result was about as normal. Out of range: probe display before heating, C read 7.5, accepted 16 to 27.
-  Set 13.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | draught_c | up | 10
-  Set 5 too high at its own step: the result was about as normal. Out of range: lowest probe display noted during the hold, C read 55, accepted 58 to 62.
-TRY | motor_rpm | down | 30
-  Set 240 too low at its own step: the result was a little lower than normal. Out of range: stirrer speed display, sensed at the motor, rpm read 160, accepted 380 to 420; depth of the vortex by eye, mm read 1.92, accepted 4 to 40; stirrer speed display at the end of the hold, rpm read 160, accepted 380 to 420.
-  Set 240 too low later, after the readings at its step: the result was a little lower than normal. Out of range: stirrer speed display at the end of the hold, rpm read 160, accepted 380 to 420.
-TRY | clumped_frac | up | 10
-  Set 0.2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | water_ml | up | 10
+  Set 30 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | cylinder_err_ml | up | 20
+  Set 40 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | water_lost_ml | up | 25
+  Set 50 too high at its own step: the result was higher than normal. Every reading was in range.
+  Set 50 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | filter_held_frac | up | 10
+  Set 0.1 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | filter_leak_frac | up | 40
+  Set 0.2 too high at its own step: the result was about as normal. Out of range: cloudiness of the filtrate by eye, as g/L of solid read 0.391, accepted 0 to 0.3.
+TRY | aliquot_ml | down | 8
+  Set 0.08 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | pipette_gain | down | 8
+  Set 0.08 too low at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | cuvette_path_cm | down | 8
+  Set 0.08 too low at its own step: the result was a little lower than normal. Out of range: absorbance of the 80 mg/L control standard read 0.5514, accepted 0.57 to 0.63.
+TRY | blank_off_abs | up | 20
+  Set 0.06 too high at its own step: the result was higher than normal. Out of range: blank read again as a sample, absorbance read 0.06, accepted -0.01 to 0.01; absorbance of the 80 mg/L control standard read 0.6594, accepted 0.57 to 0.63.
+TRY | stray_frac | up | 40
+  Set 0.02 too high at its own step: the result was about as normal. Every reading was in range.
 TRY | powder_in_frac | down | 20
   Set 0.1 too low at its own step: the result was a little lower than normal. Out of range: weighing boat after tipping, g read 0.44, accepted -0.02 to 0.12.
-TRY | powder_purity | down | 10
-  Set 0.1 too low at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | water_ml | up | 12
-  Set 36 too high at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | cylinder_err_ml | up | 15
-  Set 30 too high at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | late_min | down | 6
-  Set 0.9 too low at its own step: the result was about as normal. Out of range: bench timer when the sample is drawn, min read 9.1, accepted 9.5 to 10.5.
-TRY | timer_gain | up | 40
-  Set 0.08 too high at its own step: the result was about as normal. Every reading was in range.
-TRY | filter_held_frac | up | 12
-  Set 0.12 too high at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | pipette_gain | down | 10
-  Set 0.1 too low at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | aliquot_ml | down | 10
-  Set 0.1 too low at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | photometer_gain | down | 6
-  Set 0.06 too low at its own step: the result was about as normal. Out of range: absorbance of the 80 mg/L control standard read 0.5634, accepted 0.57 to 0.63.
-TRY | stray_frac | up | 60
-  Set 0.03 too high at its own step: the result was about as normal. Out of range: absorbance of the 80 mg/L control standard read 0.5633, accepted 0.57 to 0.63.
-TRY | balance_zero_g | up | 20
-  Set 0.04 too high at its own step: the result was about as normal. Out of range: balance display with the 5 g check weight, g read 5.04, accepted 4.98 to 5.02.
-TRY | diluted_ml | up | 4
-  Set 0.8 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | draught_c | up | 10
+  Set 5 too high at its own step: the result was about as normal. Out of range: lowest probe display noted during the hold, C read 55, accepted 58 to 62.

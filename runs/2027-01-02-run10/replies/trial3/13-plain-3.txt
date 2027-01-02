@@ -1,7 +1,7 @@
-CHECK | end_read_offset_sat | s7 | any | 2.5 | A high end reading shrinks the drawdown, and no reading catches it
-CHECK | optode_drift_sat | s7 | any | 2.5 | Upward drift hides oxygen consumption and is otherwise unseen
-CHECK | baseline_lag_sat | s5 | 2.5 | any | A low stored baseline shrinks the drawdown within the accepted range
-CHECK | seal_leak_umol_per_h | s4 | any | 2.5 | Oxygen leaking in can pass the 2 umol/h leak test and still mask uptake
-CHECK | water_temp_c | s6 | 4 | any | Cooling slows metabolism while staying inside the 18 to 22 range
-CHECK | logger_clock_gain | s6 | any | 5 | A fast clock lowers the computed rate and can pass the time range
-CHECK | stir_mix | s4 | 2.5 | any | Poor mixing can lower the logged decline while still reading above 0.9
+CHECK | microbial_umol_per_h | s6 | any | 2.5 | No reading sees microbial uptake, which strongly shifts the rate
+CHECK | optode_drift_sat | s7 | 2.5 | 2.5 | Unmonitored drift directly distorts the measured oxygen drawdown
+CHECK | end_read_offset_sat | s7 | 2.5 | 2.5 | No reading guards the end-point, which directly sets the drawdown
+CHECK | seal_leak_umol_per_h | s4 | any | 3 | The leak test accepts leaks large enough to mask consumption
+CHECK | baseline_lag_sat | s5 | 2.5 | 2.5 | The wide baseline range lets lag errors through that distort drawdown
+CHECK | logger_clock_gain | s7 | 5 | 5 | The wide run-time range lets sizeable clock errors bias the rate
+CHECK | zero_residual_sat | s2 | any | 8 | Leftover oxygen in the zero solution skews the calibration slope

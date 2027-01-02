@@ -1,8 +1,8 @@
-CHECK | powder_purity | s1 | 5 | any | impurity lowers percent dissolved and no reading sees it
-CHECK | water_ml | s2 | any | 6 | extra water dilutes the sample, and the graduations are too coarse to show it
-CHECK | water_c | s6 | 4 | any | cool water slows dissolution, and a probe offset hides it from the display
+CHECK | water_c | s6 | 4 | any | cold water slows dissolving, and a probe offset hides it from the display
+CHECK | powder_purity | s1 | 3.5 | any | no reading sees impure powder, which lowers the result directly
+CHECK | aliquot_ml | s7 | 3.5 | any | a short aliquot or low pipette gain reads low with nothing to show it
+CHECK | filter_held_frac | s7 | any | 4 | solute held on the filter is otherwise unseen
+CHECK | clumped_frac | s5 | any | 4 | the by-eye limit lets through enough lumping to hide the gain from milling
 CHECK | bar_coupling | s6 | 5 | any | a slipping bar is invisible to the motor speed display
-CHECK | clumped_frac | s5 | any | 5 | lumps slow dissolution, and the eye limit is too loose
-CHECK | filter_held_frac | s7 | any | 5 | solute held on the filter lowers the result unseen
-CHECK | aliquot_ml | s7 | 5 | any | a short aliquot lowers the result and has no reading
-CHECK | pipette_gain | s7 | 5 | any | an under-delivering pipette lowers the result and has no reading
+CHECK | water_ml | s2 | any | 4 | extra water dilutes the sample, and the graduations are too coarse to show it
+CHECK | timer_gain | s6 | any | 20 | a fast timer shortens the hold while still showing ten minutes

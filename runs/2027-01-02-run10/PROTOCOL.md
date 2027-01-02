@@ -1,6 +1,6 @@
 # Tenth run: the rules
 
-Status: **third draft, after two rounds of review by five independent readers. Nothing counted has been run.** What the readers found and what changed is at the end, with the try-out numbers.
+Status: **fourth draft, after three rounds of review by six independent readers. Nothing counted has been run.** What the readers found and what changed is at the end, with the try-out numbers.
 
 ## The question
 
@@ -113,7 +113,7 @@ The test for each takes the 30 differences in balance, one a rig, rounded to 0.0
 - **does worse:** lower balance, and chance alone would do this at most 1 time in 20.
 - **no clear difference:** anything else.
 
-A claim holds only on "clear improvement". Claim 1 is read under both answer keys and holds only if it is a clear improvement under both. If it is clear under one key only, the wording says which. Claim 2 is read under the first key; the second is shown beside it.
+A claim holds only on "clear improvement". Claim 1 is read under both answer keys and holds only if it is a clear improvement under both. If the two keys give different wordings, both are printed. Claim 2 is read under the first key; the second is shown beside it.
 
 If the process catches less, or stops more sound runs, by more than chance, a note says so beside the wording. The note does not change it: the balance already charges for both.
 
@@ -123,7 +123,7 @@ If the process catches less, or stops more sound runs, by more than chance, a no
 
 ## Said beforehand
 
-- **What I expect.** From the try-outs: the process 0.8 to 0.9, asking plainly 0.65 to 0.8, the rule with the same runs about 0.63 (it scored 0.76 on one six and 0.50 on the other). I expect claim 2 to hold. Claim 1 is less sure: in one try-out the gain was 0.07 and nearly nothing under the second key; in the other it was 0.41 under both.
+- **What I expect.** From the try-outs: the process 0.8 to 0.9, asking plainly 0.65 to 0.8, the rule with the same runs about 0.63 (it scored 0.76 on one six and 0.50 on the other). Neither claim is sure. Claim 1: the gain was 0.07 on one six (nearly nothing under the second key) and 0.33 on the other, under both keys. Claim 2: the gain was 0.18 on one six and 0.04 on the other, and it shrank each time the sheet told the mapper more about how it is scored.
 - **Second readings,** read beside each claim and never deciding it:
   - "Quarter": a case is spoiled once a quarter of the effect is lost. The rule's limits were tuned for the first key, so this reading favours the process.
   - "Moment": each moment a fault can come in is a case of its own.
@@ -155,26 +155,27 @@ Reported on its own, never among the 30.
 3. The sheets and what is fixed about each rig are made and pushed.
 4. The first calls are made and pushed. The practice runs are made and pushed. Every reply is pushed.
 5. The score is run once and pushed.
-6. The recount and the bench read follow.
+6. The founder's-case rig goes through the same calls in its own group, and the ten calls with nothing named are made. These replace the try-out's files. They are pushed and scored.
+7. The recount and the bench read follow. The re-read with some checks dropped needs a short script, written then and pushed before it is run.
 
 ## Small print
 
 - 81 sizes, not the ninth run's 401. The ninth run's recount found a finer grid moved nothing.
 - A check's limit is met exactly: a thing off by exactly the allowed amount is in range.
 - If a reply gives no readable check, it scores as no checks. A line that looks like a check and cannot be read is counted.
-- A call that fails three times, or a missing or empty reply, stops the score before it starts.
+- A missing or empty reply stops the score before it starts. A call that failed is then made again with the same prompt, and the write-up says so.
 - The range printed beside a gain is rough. It holds the true gain about 85 times in 100, not 90.
 
 ## What is assumed
 
 - **A check is exact and can be taken at any step.** In a lab many things cannot be read at all, or only at the time. In the first try-out a reviewer judged a fifth of the checks to be on the sample's own state, which needs an assay or a control.
-- **When a check is taken hardly matters in these rigs.** In code a fault stays until the end, so a check at the last step sees it. Moving every check to the last step changed the try-out scores by 0.01 or less. Only the founder's-case rig limits when a thing can be looked at.
+- **When a check is taken hardly matters in these rigs.** In code a fault stays until the end, so a check at the last step sees it. Moving every check to the last step changed the try-out scores by 0.04 or less, and more often up than down. Only the founder's-case rig limits when a thing can be looked at.
 - **A check that trips ends the run.** In a lab an early check often leads to a fix and the run goes on.
 - **One fault at a time.**
-- **Every thing is as likely to be off as any other, at sizes spread evenly from 1 to 100 small errors.** That is a choice. With small faults more common, false alarms would weigh more.
+- **Every thing is as likely to be off as any other, at sizes from 1 to 100 small errors, each about 6% larger than the last, so half are 10 or under.** That is a choice. With small faults more common, false alarms would weigh more.
 - **The sheet lists every thing that can be off.** The look before this test found that a coded rig cannot fairly test a list the mapper writes itself.
 - **A practice run is exact and free.** In a lab it costs days, and many faults cannot be set on purpose.
-- **An ordinary run wobbles by about one small error in each thing,** as a normal curve. The rigs do not bear this out: the world-maker was told only "a typical small error", and with that much wobble the rigs' own readings would stop about a quarter of ordinary runs. The charge is small (under half a point of "sound runs stopped" in the try-outs), and a reading without it is given.
+- **An ordinary run wobbles by about one small error in each thing,** as a normal curve. The rigs do not bear this out: the world-maker was told only "a typical small error", and with that much wobble the rigs' own readings would stop about a quarter of ordinary runs. The charge is small (under half a point of "sound runs stopped" on the try-out rigs, about one point on the founder's-case rig), and a reading without it is given.
 - **"Sound runs stopped" is a share of a list of harmless faults.** It is not the share of a lab's runs that would be stopped.
 
 ## What this does not show
@@ -187,16 +188,17 @@ Reported on its own, never among the 30.
 ## How this could fail or fool us
 
 - **A few things carry a rig.** On the old rigs, between 1 and 17 things a rig can spoil a run in silence. In 7 rigs of 30 one thing holds half or more of the spoiled cases.
-- **The balance weighs the two shares equally.** Sound cases outnumber spoiled ones by about 37 to 1, and by a different number in each rig. In the try-out every set of checks but the strong set stopped more sound runs than it caught spoiled ones. Whether that is a good trade depends on what a wasted run costs against a good idea written off, which this test does not price.
+- **The balance weighs the two shares equally.** Sound cases outnumber spoiled ones by about 37 to 1, and by a different number in each rig. In the last try-out the process stopped about one sound run for each spoiled run it caught, and asking plainly nearly two. Whether that is a good trade depends on what a wasted run costs against a good idea written off, which this test does not price.
 - **The rule was tuned on old rigs,** and could still be a weak rival. That is why a second, stronger rule is reported. A reviewer tried 189 variants and found none better with the same runs.
 - **The answer key can decide claim 1.** That is why it is read under two keys.
 - **30 rigs may be too few.** If the true gain on claim 1 is near 0.07, 30 rigs show it about 4 times in 10.
+- **Replies vary.** The same six rigs were asked twice, with one line of the sheet changed. The process scored 0.91 the first time and 0.83 the second; its lead over asking plainly went from clear to not clear. Three replies a rig are averaged, and six rigs say little.
 - **The rigs are a model's idea of a rig.** A reviewer read the first try-out's key and put 29% of its spoiled cases down to how a rig was coded, and half above 30 small errors. Results that read as the opposite are now dropped, which was most of the 29%. The "small" reading covers the rest.
 - **The line "reads flat" is yes or no.** The "quarter" answer moves it.
 
 ## The try-outs
 
-Not counted. All on rigs of the ninth run, which the rule was tuned on. 262 calls in all, $11.70, no errors, no tool use (`calls-tryouts.jsonl`). The files of the first two try-outs are in earlier commits.
+Not counted. All on rigs of the ninth run, which the rule was tuned on. 325 calls in all, $14.32, no errors, no tool use (`calls-tryouts.jsonl`). The files of the first two try-outs are in earlier commits.
 
 **First try-out** (rigs 01 to 06, first draft): the process 0.83, the rule 0.67, asking plainly 0.61. Three reviewers read it and said "not ready".
 
@@ -209,16 +211,17 @@ Not counted. All on rigs of the ninth run, which the rule was tuned on. 262 call
 | No checks | 0% | 0% | 0 | |
 | The rule, no practice runs | 34% | 12.4% | 0.22 | 11.7 |
 | The rule, same practice runs | 55% | 5.2% | 0.50 | 3.6 |
-| Asking plainly | 85% | 4.1% | 0.81 | 1.5 |
+| Asking plainly | 84% | 4.9% | 0.79 | 1.8 |
+| **The process** | 85% | 2.4% | 0.83 | 1.0 |
 | The rule, a run both ways for every thing | 88% | 2.1% | 0.86 | 0.9 |
-| **The process** | 94% | 3.1% | 0.91 | 1.0 |
 | A strong set found by search | 100% | 0.0% | 1.00 | 0.01 |
 
 - The process against the rule with the same runs: higher in 6 rigs of 6, under both answer keys.
-- The process against asking plainly: higher in 5 rigs, lower in 1.
-- The process against the rule with a run both ways for every thing: higher in 5 rigs, lower in 1. Not clear on six rigs.
-- With the rule's limits in place of its own, the process scores 0.82. Here its lead over the rule is mostly in the things it picks.
-- Of 259 checks written, 68 were at the last step, 131 at the thing's own step and 60 elsewhere. Every check line was readable.
+- The process against asking plainly: higher in 3 rigs, lower in 3. Not clear.
+- The process against the rule with a run both ways for every thing: higher in 2 rigs, lower in 4. Not clear.
+- With the rule's limits in place of its own, the process scores 0.75. Here its lead over the rule is mostly in the things it picks.
+- Of 260 checks written, 65 were at the last step, 135 at the thing's own step and 60 elsewhere. One check line could not be read.
+- These six rigs were asked once before, with one line of the sheet worded differently (the replies are in commit a5904a3). That time the process scored 0.91 and asking plainly 0.81, higher in 5 rigs of 6.
 - These six rigs suit the rule less than the second six did. On all 30 old rigs, with no model: the rule with no runs 0.24, with the same runs 0.65, with a run both ways 0.81, the strong set 0.95.
 
 **The founder's-case rig, as it now stands**
@@ -227,13 +230,13 @@ Not counted. All on rigs of the ninth run, which the rule was tuned on. 262 call
 |---|---|---|
 | No checks | 0% | 0% |
 | The rule, same practice runs | 67% | 0% |
-| Asking plainly | 86% | 27% |
-| The process | 86% | 15% |
+| Asking plainly | 86% | 26% |
+| The process | 86% | 19% |
 | The most any checks could catch | 86% | 0% |
 
 - Both arms caught every spoiled run that a check could catch. The rest are the bent needle, which nothing can look at.
-- The process set its limits at 0.15 to 0.25 mm, before the needle is lowered. The effect is lost from 0.3 mm. So it stopped the harmless shifts between its limit and 0.3 mm.
-- The rule's limit of 0.5 mm stopped no sound run and missed the shifts between 0.3 and 0.5 mm.
+- The process set its limits at 0.15 to 0.2 mm, before the needle is lowered. The effect is lost from 0.3 mm. So it stopped the harmless shifts between its limit and 0.3 mm.
+- The rule's limit of 0.5 mm stopped no sound run. It missed the shifts between 0.3 and 0.5 mm and a low readout gain.
 - With nothing named: 7 replies of 10 named something shifting during the hold, and 9 said to look at the zero again. None named a hand adjustment of the stage; all said the head or the frame.
 
 ## What the reviews changed
@@ -263,4 +266,14 @@ Not counted. All on rigs of the ninth run, which the rule was tuned on. 262 call
 | The rule of words misreads some wordings. | A reader also reads the ten replies. |
 | The self-test left gaps. | 19 more checks were added. |
 
-Both testers rebuilt the machine from these rules with their own code. The second compared 5,947 numbers with the stored results and found none different.
+**Third round** (a fresh reader on the final commit)
+
+| Found | Mended |
+|---|---|
+| The sheet told the mapper about the first answer key only. | It now says one score leaves such a run out and a second counts it. The try-out was asked again. |
+| When the two keys gave different wordings and neither was clear, only the first was printed. | Both are printed. |
+| Six sentences in these rules did not match the stored numbers. | Corrected. |
+| The order had no step for the founder's case. | Added. |
+| A world-maker's rig that set its own look windows would break the sheets. | Such a rig is sent back. |
+
+Both testers rebuilt the machine from these rules with their own code. The second compared 5,947 numbers with the stored results and found none different. The third reader found no fault in the code.

@@ -1,9 +1,8 @@
-CHECK | rotor_krpm | s6 | 30 | any | a speed sensor error leaves the display normal while the complex under-sediments
-CHECK | rotor_c | s6 | 6 | 6 | an infrared sensor error hides a temperature shift that moves the band
-CHECK | layer_mix_mm | s3 | any | 18 | a disturbed sample layer smears the bands and no reading sees it
-CHECK | sample_glycerol_pct | s3 | any | 22 | a dense sample sinks into the gradient unseen
-CHECK | dead_ml | s7 | any | 12 | extra dead volume shifts the complex out of fractions 17 to 22
-CHECK | stop_jolt_mm | s6 | any | 20 | a jolt while stopping mixes the separated bands
-CHECK | collect_mix_ml | s7 | any | 25 | mixing during collection smears the heavy peak
-CHECK | sample_mg_ml | s3 | 12 | 60 | a spectrophotometer error can hide an overloaded or overdiluted sample
-CHECK | stand_h | s6 | any | 24 | long standing lets the bands diffuse with no reading to show it
+CHECK | rotor_c | s5 | 6 | 6 | a wrong infrared sensor moves the true temperature while the display looks normal
+CHECK | layer_mix_mm | s3 | any | 16 | a smeared loading zone broadens the peaks and no reading sees it
+CHECK | sample_glycerol_pct | s3 | any | 20 | a dense sample sinks into the gradient unnoticed
+CHECK | sample_ul | s3 | 35 | 60 | a wrong load volume (including from pipette error) is not read
+CHECK | stop_jolt_mm | s6 | any | 15 | jolting on deceleration remixes the separated bands
+CHECK | stand_h | s6 | any | 25 | long standing lets bands diffuse and the complex decay
+CHECK | dead_ml | s7 | any | 14 | extra dead volume shifts the heavy peak out of fractions 17 to 22
+CHECK | collect_mix_ml | s7 | any | 22 | mixing during pump-out smears the heavy peak unnoticed

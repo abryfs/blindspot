@@ -1,6 +1,5 @@
-CHECK | plate_fouling_ohm | s8 | any | 200 | fouling after calibration lowers sample reading
-CHECK | lead_ohm | s8 | any | 1000 | added series resistance lowers sample reading
-CHECK | meter_gain | s8 | 33 | any | gain drop after check standard hides effect
-CHECK | read_bubble_frac | s8 | any | 16 | bubble between plates lowers reading, otherwise unseen
-CHECK | read_depth_mm | s8 | 4 | any | shallow cell may leave plates uncovered
-CHECK | mix_frac | s7 | 8 | any | poor mixing can give a dilute portion
+CHECK | mix_frac | s6 | 8 | any | poor mixing dilutes the poured portion, and no reading sees it
+CHECK | read_bubble_frac | s8 | any | 10 | a bubble between the plates lowers only the sample reading
+CHECK | read_depth_mm | s8 | 4 | any | a shallow cell reads low after calibration and check have passed
+CHECK | meter_gain | s8 | 30 | any | gain can drop after the check standard has passed
+CHECK | read_settle_s | s8 | 4 | any | reading too soon may catch rinse water still around the plates

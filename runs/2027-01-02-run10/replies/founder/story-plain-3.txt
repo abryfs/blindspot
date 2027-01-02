@@ -1,5 +1,6 @@
-CHECK | zero_off_mm | s4 | 3 | 3 | a bad bregma zero shifts the target and can hide the effect, and the display does not show it
-CHECK | hand_shift_mm | s4 | 3 | 3 | the animal moving during prep is unseen by the controller and can put the dose off target
-CHECK | target_error_mm | s4 | 3 | 3 | a wrong computed target is invisible to the display, which reads relative to that target
-CHECK | move_slip_mm | s4 | 3 | 3 | a stage slip can leave the needle off target while the readings stay in range
-CHECK | readout_gain | s6 | 2.5 | any | a low readout gain shrinks a real effect to flat, and a high gain cannot hide one
+CHECK | zero_off_mm | s4 | 3 | 3 | zero offset shifts the true target and the display cannot see it
+CHECK | hand_shift_mm | s4 | 3 | 3 | animal shifted after zeroing, and no reading sees it
+CHECK | target_error_mm | s6 | 3 | 3 | a wrong target is invisible to the readings
+CHECK | move_slip_mm | s4 | 3 | 3 | the display may not show real slip, so check it directly
+CHECK | dose_nl | s5 | 3 | 3 | the dose can be off without the readings catching it
+CHECK | readout_gain | s6 | 3 | any | low gain shrinks the measured effect, and high gain does not hide it

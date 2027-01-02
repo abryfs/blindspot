@@ -1,7 +1,5 @@
-CHECK | optode_drift_sat | s7 | any | 2.5 | upward drift flattens the result and no reading sees it
-CHECK | end_read_offset_sat | s7 | any | 2.5 | high end-point hides consumption and no reading sees it
-CHECK | baseline_lag_sat | s5 | 2.5 | any | low stored baseline can pass the saturation range yet hide the effect
-CHECK | seal_leak_umol_per_h | s4 | any | 4 | leaks under the 2 umol/h limit still lower the rate
-CHECK | logger_clock_gain | s6 | any | 5 | fast clock lowers the rate while logged time stays in range
-CHECK | water_temp_c | s7 | 7 | any | late cooling after the logger reading lowers consumption
-CHECK | incubation_h | s6 | any | 6 | a long incubation within the time range may lower the reported rate
+CHECK | optode_drift_sat | s7 | any | 7 | Upward drift raises the end-point and hides uptake with no reading tripped
+CHECK | end_read_offset_sat | s7 | any | 7 | A high end read shrinks the draw-down unseen
+CHECK | baseline_lag_sat | s5 | 7 | any | A low stored baseline shrinks the draw-down
+CHECK | zero_residual_sat | s2 | any | 14 | A large zero error may distort calibration while phase stays in range
+CHECK | seal_leak_umol_per_h | s4 | any | 7 | A leak replaces consumed oxygen; backs up the saved leak test

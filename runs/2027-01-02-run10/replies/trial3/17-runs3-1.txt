@@ -1,4 +1,4 @@
-CHECK | meter_gain | s8 | 25 | any | a drift after calibration can flatten the result with every reading in range
-CHECK | mix_frac | s6 | 9 | any | poor mixing flattens the result and no reading shows it
-CHECK | read_bubble_frac | s8 | any | 14 | bubbles at the sample read hide the effect unseen
-CHECK | read_depth_mm | s8 | 4 | any | a shallow cell at the sample read gives a flat result with all readings normal
+CHECK | read_depth_mm | s8 | 3.5 | any | shallow cell read flat with every reading in range
+CHECK | mix_frac | s6 | 8 | any | poor mixing reads flat and no reading sees it
+CHECK | read_bubble_frac | s8 | any | 13 | bubbles on the plates lower the result unseen
+CHECK | meter_gain | s8 | 45 | any | gain drop after calibration and check standard goes unseen

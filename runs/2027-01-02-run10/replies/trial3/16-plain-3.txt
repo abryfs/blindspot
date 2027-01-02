@@ -1,8 +1,8 @@
-CHECK | label_swap_frac | s6 | any | 6 | swapped labels shrink the difference and no reading sees it
-CHECK | electrode_area_cm2 | s2 | 3.5 | any | small area scales responses down while level stays in range
-CHECK | electrode_contact_frac | s7 | 5 | any | partial or lifting contact weakens responses, checked after recording
-CHECK | skin_residue_frac | s2 | any | 5 | residue damps the signal unnoticed
-CHECK | site_off_cm | s2 | any | 7 | poorly responsive skin site gives weak responses
-CHECK | score_window_err_s | s8 | 9 | 9 | misplaced scoring window misses the responses
-CHECK | file_marker_shift_s | s7 | 16 | 16 | shifted saved markers misalign scoring
-CHECK | smooth_width_s | s8 | any | 25 | heavy smoothing flattens response peaks
+CHECK | label_swap_frac | s8 | any | 5 | swapped labels cancel the difference and no reading sees it
+CHECK | file_marker_shift_s | s8 | 18 | 18 | shifted markers misplace scoring windows without changing marker count
+CHECK | score_window_err_s | s8 | 10 | 10 | wrong window misses responses; peak time catches it only partly
+CHECK | electrode_contact_frac | s7 | 5 | any | lifting electrode shrinks responses while skin level stays in range
+CHECK | skin_residue_frac | s2 | any | 5 | residue weakens responses and can pass the level readings
+CHECK | site_off_cm | s2 | any | 6 | poor site gives small responses that no reading isolates
+CHECK | screen_lum_cd | s6 | 8 | 25 | dim or glaring pictures weaken arousal and luminance is never read
+CHECK | electrode_area_cm2 | s2 | 3.5 | any | small gel area scales responses down within accepted levels

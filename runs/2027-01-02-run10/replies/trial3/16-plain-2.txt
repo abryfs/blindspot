@@ -1,8 +1,8 @@
-CHECK | label_swap_frac | s8 | any | 7 | swapped labels cancel the arousing minus neutral difference
-CHECK | file_marker_shift_s | s7 | 18 | 18 | shifted markers score the wrong part of the trace
-CHECK | score_window_err_s | s8 | 12 | 12 | a misplaced window misses the response
-CHECK | electrode_contact_frac | s6 | 5 | any | poor contact shrinks responses while level stays in range
-CHECK | electrode_area_cm2 | s2 | 3.5 | any | a small area scales down every response
-CHECK | clock_rate_err | s6 | 35 | 35 | drift misaligns later markers and trace length won't show it
-CHECK | skin_residue_frac | s2 | any | 6 | residue on the skin damps responses
-CHECK | smooth_width_s | s8 | any | 35 | heavy smoothing flattens the response peaks
+CHECK | label_swap_frac | s6 | any | 6 | swapped labels shrink the difference and no reading sees it
+CHECK | file_marker_shift_s | s8 | 14 | 14 | shifted markers misplace scoring windows while the marker count stays normal
+CHECK | score_window_err_s | s8 | 10 | 10 | a misplaced scoring window misses the responses
+CHECK | clock_rate_err | s6 | 20 | 20 | clock drift misaligns later markers but passes the trace length reading
+CHECK | electrode_area_cm2 | s6 | 3.5 | any | small electrodes scale responses down while the level stays in range
+CHECK | electrode_contact_frac | s6 | 5.5 | any | partial or later lifting contact shrinks responses
+CHECK | skin_residue_frac | s2 | any | 6 | residue on the skin damps conductance unnoticed
+CHECK | screen_lum_cd | s6 | 9 | any | a dim screen weakens arousal and nothing else reads it

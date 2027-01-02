@@ -1,8 +1,8 @@
-CHECK | label_swap_frac | s6 | any | 5 | swapped labels cancel the difference and no reading sees it
-CHECK | screen_lum_cd | s6 | 6 | any | a dim screen weakens arousal and nothing reads it
-CHECK | smooth_width_s | s8 | any | 20 | heavy smoothing flattens responses
-CHECK | electrode_contact_frac | s7 | 5 | any | poor or lifting contact shrinks responses, checked after the task
-CHECK | electrode_area_cm2 | s2 | 4 | any | a small area shrinks conductance while the level stays in range
-CHECK | site_off_cm | s2 | any | 6 | a wrong site gives weaker responses
-CHECK | skin_residue_frac | s2 | any | 5 | residue blocks conduction and passes the gel offset test
-CHECK | score_window_err_s | s8 | 12 | 12 | a misplaced scoring window misses the responses
+CHECK | label_swap_frac | s6 | any | 6 | swapped labels shrink the difference and no reading shows it
+CHECK | electrode_area_cm2 | s2 | 3 | any | small area scales responses down while the level stays in range
+CHECK | electrode_contact_frac | s7 | 5 | any | catches contact lost at any point up to the end of recording
+CHECK | skin_residue_frac | s2 | any | 5 | residue weakens the signal and can pass the level readings
+CHECK | file_marker_shift_s | s7 | 18 | 20 | shifted markers move the scoring window off the responses
+CHECK | score_window_err_s | s8 | 12 | 15 | a misplaced window misses the response peaks
+CHECK | clock_rate_err | s7 | 25 | 25 | clock drift gradually misaligns markers and responses
+CHECK | smooth_width_s | s8 | any | 30 | heavy smoothing flattens the response peaks

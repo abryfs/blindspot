@@ -1,6 +1,7 @@
-CHECK | seal_leak_umol_per_h | s4 | any | 3.5 | leak adds oxygen and lowers the rate; the saved test allows too much
-CHECK | baseline_lag_sat | s5 | 4 | 4 | a wrong stored start value shifts the drawdown within the accepted baseline range
-CHECK | water_temp_c | s6 | 6 | any | cold water slows metabolism while still inside the 18 to 22 range
-CHECK | logger_clock_gain | s6 | any | 7 | a fast clock inflates elapsed time and lowers the rate
-CHECK | optode_drift_sat | s7 | any | 4 | upward drift shrinks the measured drawdown and no reading sees it
-CHECK | end_read_offset_sat | s7 | any | 4 | a high end-point shrinks the drawdown and no reading sees it
+CHECK | optode_drift_sat | s7 | any | 2.5 | upward drift shrinks the measured draw-down, and no reading sees it
+CHECK | end_read_offset_sat | s7 | any | 2.5 | high end-point directly lowers the reported rate
+CHECK | baseline_lag_sat | s5 | 2.5 | any | low stored baseline hides draw-down within the accepted range
+CHECK | seal_leak_umol_per_h | s4 | any | 3 | oxygen leaking in masks consumption below the leak-test limit
+CHECK | water_temp_c | s7 | 4 | any | late cooling slows metabolism and can pass the temperature readings
+CHECK | logger_clock_gain | s6 | any | 4 | fast clock overstates elapsed time and lowers the rate
+CHECK | sensor_temp_offset_c | s5 | 6 | 6 | compensation error biases oxygen values inside the wide temperature window

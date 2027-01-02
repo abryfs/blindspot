@@ -52,6 +52,8 @@ def verdict(source):
     try:
         rig = cr.load(source)
         bad = cr.problems(rig)
+        if "READ" in cr.fresh(rig):
+            bad = bad + ["READ is not part of the form: leave it out"]
         if not bad and "LIMITS" not in cr.fresh(rig):
             bad = ["LIMITS is missing"]
         if bad:

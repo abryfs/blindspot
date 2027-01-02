@@ -1,6 +1,6 @@
-CHECK | zero_off_mm | s4 | 3 | 3 | a wrong zero shifts the needle, and the controller display cannot see it
-CHECK | hand_shift_mm | s4 | 3 | 3 | a shift while holding moves the animal, and no reading sees it
-CHECK | target_error_mm | s6 | 3 | 3 | a wrong target is invisible to the display, which is measured against that target
-CHECK | move_slip_mm | s4 | 3 | 3 | a slip in the stage move can leave the needle off target while the readings stay in range
-CHECK | dose_nl | s5 | 3 | any | a low dose loses effect, and the pump display may only show the commanded value
-CHECK | readout_gain | s6 | 2.5 | any | low gain shrinks the measured effect, and no reading covers it
+CHECK | zero_off_mm | s4 | 3 | 3 | a bad zero shifts the needle and the readings may not show it
+CHECK | hand_shift_mm | s4 | 3 | 3 | a shift during prep moves the animal, and no reading sees it
+CHECK | target_error_mm | s4 | 3 | 3 | wrong target coordinates are invisible to the display
+CHECK | move_slip_mm | s4 | 3 | 3 | stage slip leaves the needle off target
+CHECK | dose_nl | s5 | 4 | any | a low dose hides the effect, and the syringe range is loose
+CHECK | readout_gain | s6 | 2.5 | any | a low gain shrinks the measured effect

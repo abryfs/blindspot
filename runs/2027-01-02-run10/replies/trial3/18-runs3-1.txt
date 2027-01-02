@@ -1,8 +1,8 @@
-CHECK | water_c | s6 | 8 | any | catches probe offset or heating faults that leave the water cold
-CHECK | clumped_frac | s5 | any | 5 | lumps cut dissolution but pass the by-eye reading
-CHECK | powder_purity | s1 | 7 | any | no reading sees impure powder
-CHECK | bar_coupling | s6 | 15 | any | weak stirring can pass all readings late in the run
+CHECK | powder_purity | s1 | 7 | any | no reading sees purity, and low purity lowers the result
+CHECK | clumped_frac | s5 | any | 5 | lumps slow dissolving well before the by-eye limit
+CHECK | filter_held_frac | s7 | any | 8 | solute held on the filter shows in no reading
 CHECK | aliquot_ml | s7 | 7 | any | a short aliquot lowers the result unseen
-CHECK | pipette_gain | s7 | 7 | any | same loss as a short aliquot, with no reading
-CHECK | filter_held_frac | s7 | any | 8 | solute held on the filter is unseen
-CHECK | timer_gain | s6 | any | 40 | a fast timer shortens the hold but still reads ten minutes
+CHECK | pipette_gain | s7 | 7 | any | a pipette delivering low shows in no reading
+CHECK | bar_coupling | s6 | 12 | any | a late loss of stirring passes the motor speed reading
+CHECK | water_c | s6 | 16 | any | catches cold water hidden by a probe or heating fault
+CHECK | water_ml | s2 | any | 11 | extra water within the graduation limits lowers the result

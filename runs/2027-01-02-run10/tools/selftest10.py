@@ -241,6 +241,19 @@ rows = [{"markers": {"a": {"balance": 0.5, "caught": 0.5 - 0.01 * (i + 1), "stop
 c = score10.compare(rows, "a", "b")
 assert c["says"] == "clear improvement" and c["note"] == "catches less", c
 
+# The wording of a claim read under two answer keys.
+w = lambda s, n="": {"says": s, "note": n}
+ci, nd, dw = "clear improvement", "no clear difference", "does worse"
+assert score10.claim_words(w(ci), w(ci), True) == ci and score10.claim_words(w(nd), w(nd), True) == nd
+for x, y in ((ci, nd), (nd, ci), (ci, dw)):
+    got = score10.claim_words(w(x), w(y), True)
+    assert got.startswith(x + " if a result below no treatment is left out; " + y) and got.endswith("under both."), got
+got = score10.claim_words(w(nd), w(dw), True)
+assert nd in got and dw in got and "does not hold" not in got, got
+assert score10.claim_words(w(ci, "catches less"), w(ci), True).count("catches less") == 1
+assert score10.claim_words(w(ci, "catches less"), w(ci, "catches less"), True) == ci + " (note: catches less)"
+assert score10.claim_words(w(ci), w(nd), False) == ci      # claim 2 is read under the first key alone
+
 # The rule of words for the founder's case with nothing named.
 yes = "Stage | s2 | repositioned by hand in the pause | CHECK: touch bregma again before the move, accept 0.05 mm"
 no = "Body temperature | s2 | heating pad not adjusted | CHECK: rectal probe, accept 36 to 38"

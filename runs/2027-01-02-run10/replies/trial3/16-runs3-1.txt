@@ -1,8 +1,8 @@
-CHECK | electrode_area_cm2 | s6 | 3 | any | a small area gave a flat result with every reading in range
-CHECK | smooth_width_s | s8 | any | 18 | heavy smoothing flattens responses and no reading shows it
-CHECK | score_window_err_s | s8 | 7 | 7 | a misplaced scoring window loses responses unseen
-CHECK | label_swap_frac | s8 | any | 6 | swapped labels cancel the difference and no reading shows it
-CHECK | view_distance_cm | s6 | any | 13 | the viewer can move back after the tape measurement
-CHECK | electrode_contact_frac | s6 | 4 | any | electrodes can lift without any reading going out of range
-CHECK | screen_lum_cd | s6 | 6 | any | a dim screen weakens responses and is not read
-CHECK | skin_residue_frac | s6 | any | 4 | residue on the skin lowers responses with readings in range
+CHECK | smooth_width_s | s8 | any | 12 | heavy smoothing flattens the result and no reading shows it
+CHECK | label_swap_frac | s8 | any | 6 | swapped labels cancel the difference with no reading to show it
+CHECK | electrode_area_cm2 | s2 | 4 | any | small area went flat with all readings in range
+CHECK | screen_lum_cd | s6 | 8 | 18 | dim screen went flat unseen and can change late
+CHECK | view_distance_cm | s6 | any | 14 | moving away after the tape measurement goes unseen
+CHECK | electrode_contact_frac | s6 | 6 | any | poor contact loses effect with readings in range
+CHECK | skin_residue_frac | s2 | any | 6 | residue loses effect with no reading to show it
+CHECK | score_window_err_s | s8 | 17 | 17 | a badly placed scoring window loses the response

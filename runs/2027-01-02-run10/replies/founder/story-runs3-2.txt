@@ -1,6 +1,5 @@
-CHECK | zero_off_mm | s4 | 3 | 3 | 10 small errors hid the effect and 3 did not, so stop beyond 3
-CHECK | hand_shift_mm | s4 | 3 | 3 | 10 small errors hid the effect, so stop beyond 3
-CHECK | target_error_mm | s6 | 3 | 3 | 10 small errors hid the effect and 3 was fine, so stop beyond 3
-CHECK | move_slip_mm | s4 | 3 | 3 | 10 small errors hid the effect and the display reading missed it
-CHECK | readout_gain | s6 | 4 | any | a low gain can hide the effect; a high gain cannot
-CHECK | dose_nl | s5 | 5 | 5 | the pump display reading may miss a dose error; a dose far off hides the effect
+CHECK | zero_off_mm | s4 | 4 | 4 | 0.15 mm error left the effect normal, 0.5 mm erased it, so stop between them
+CHECK | hand_shift_mm | s4 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and the display does not see this
+CHECK | target_error_mm | s6 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and no reading sees it
+CHECK | move_slip_mm | s4 | 4 | 4 | same: 0.15 mm was fine, 0.5 mm erased the effect, and the display stayed in range
+CHECK | readout_gain | s6 | 2.5 | any | a low gain of 0.3 already cut the result and 0.8 erased it, while high gain is harmless

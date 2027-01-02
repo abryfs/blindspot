@@ -1,8 +1,8 @@
-CHECK | powder_purity | s1 | 4 | any | no reading sees purity, and low purity lowers the result
-CHECK | water_ml | s2 | any | 6 | extra water dilutes the sample, and the graduations are too coarse to see it
-CHECK | water_c | s6 | 5 | any | cold water hidden by probe offset or heating faults slows dissolution
-CHECK | bar_coupling | s6 | 5 | any | a slipping bar stirs poorly while the motor speed still reads normal
-CHECK | clumped_frac | s5 | any | 4 | lumps slow dissolution, and the by-eye range is wide
-CHECK | timer_gain | s6 | any | 20 | a fast timer means an early sample while the display looks right
-CHECK | filter_held_frac | s7 | any | 5 | solute held on the filter lowers the result and nothing reads it
-CHECK | aliquot_ml | s7 | 5 | any | a short aliquot, including from pipette error, lowers the result unseen
+CHECK | water_c | s6 | 4 | any | probe offset or heating faults can leave water cold while the display reads 60
+CHECK | bar_coupling | s6 | 5 | any | a slipping bar slows dissolution while the motor speed reads normal
+CHECK | powder_purity | s1 | any_placeholder | any | impure powder lowers the result and no reading sees it
+CHECK | filter_held_frac | s7 | any | 5 | solute held on the filter lowers the result unseen
+CHECK | aliquot_ml | s7 | 4 | any | a short aliquot, including from pipette error, lowers the result
+CHECK | clumped_frac | s5 | any | 5 | the by-eye limit lets through enough lumping to hide the effect
+CHECK | water_ml | s2 | any | 6 | extra water lowers concentration within the wide graduation limits
+CHECK | timer_gain | s6 | 30 | 30 | a wrong timer rate shortens dissolution while showing ten minutes

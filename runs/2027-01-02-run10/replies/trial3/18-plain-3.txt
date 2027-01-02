@@ -1,8 +1,6 @@
-CHECK | powder_purity | s1 | 4 | any | no reading sees purity, and low purity directly lowers the result
-CHECK | water_ml | s2 | any | 5 | extra water dilutes the sample and the beaker graduations are too coarse to show it
-CHECK | water_c | s6 | 5 | 6 | the probe display can read 60 while the water is not at 60
-CHECK | bar_coupling | s6 | 6 | any | motor speed does not show a slipping or stalled stir bar
-CHECK | clumped_frac | s5 | any | 4 | lumps slow dissolution and the by-eye limit is loose
-CHECK | powder_in_frac | s5 | 6 | any | powder lost in tipping lowers the result, and the boat reading is coarse
-CHECK | filter_held_frac | s7 | any | 4 | solute held on the filter lowers the result with no reading to show it
-CHECK | aliquot_ml | s7 | 4 | any | a short aliquot lowers the result and nothing else reads it
+CHECK | water_c | s6 | 6 | 6 | true temperature can differ from the probe display through offset or poor immersion
+CHECK | bar_coupling | s6 | 8 | any | the motor speed display cannot see a slipping or stalled stir bar
+CHECK | powder_purity | s1 | 20 | any | no reading sees impure powder, which shrinks the effect
+CHECK | filter_held_frac | s7 | any | 20 | solute held on the filter lowers the result unseen
+CHECK | aliquot_ml | s7 | 20 | 30 | catches pipetting faults that no reading or control standard sees
+CHECK | filter_leak_frac | s7 | any | 30 | leaked solids count as dissolved and can mask the difference

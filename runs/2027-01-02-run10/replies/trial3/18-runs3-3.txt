@@ -1,8 +1,8 @@
-CHECK | powder_purity | s1 | 6 | any | impure powder lowers the result and no reading shows it
-CHECK | water_c | s6 | 8 | any | cold water from probe, heater or draught faults can pass the readings
-CHECK | bar_coupling | s6 | 14 | any | weak stirring arising after the vortex reading goes unseen
-CHECK | clumped_frac | s5 | any | 5 | the by-eye lump limit is too loose
-CHECK | filter_held_frac | s7 | any | 6 | solute held on the filter has no reading
-CHECK | aliquot_ml | s7 | 6 | any | a short aliquot or low pipette gain has no reading
-CHECK | water_ml | s2 | any | 9 | extra water within the graduation limits lowers the result
-CHECK | timer_gain | s6 | any | 40 | a fast timer shortens the hold while still reading ten minutes
+CHECK | powder_purity | s1 | 5 | any | no reading sees it, and it lowers the result directly
+CHECK | aliquot_ml | s7 | 5 | any | a short aliquot lowers the result unseen
+CHECK | pipette_gain | s7 | 5 | any | a low pipette delivery is unseen by any reading
+CHECK | filter_held_frac | s7 | any | 6 | dissolved material held on the filter is unseen
+CHECK | clumped_frac | s5 | any | 6 | moderate clumping passes the by-eye reading
+CHECK | bar_coupling | s6 | 14 | any | late loss of stirring passes every reading
+CHECK | water_c | s6 | 12 | any | catches a late probe offset that cools the water
+CHECK | photometer_gain | s8 | 5 | any | backs up the control standard against a low reading

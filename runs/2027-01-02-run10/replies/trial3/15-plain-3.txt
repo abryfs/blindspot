@@ -1,7 +1,9 @@
-CHECK | sample_glycerol_pct | s3 | any | 18 | dense sample sinks into the gradient, and no reading sees it
-CHECK | layer_mix_mm | s3 | any | 20 | a disturbed sample layer smears the bands unseen
-CHECK | rotor_c | s6 | 6 | 11 | an infrared sensor offset can hide a wrong true temperature
-CHECK | stop_jolt_mm | s6 | any | 26 | hard stopping remixes the separated bands
-CHECK | stand_h | s7 | any | 40 | long standing lets bands diffuse and the complex decay
-CHECK | dead_ml | s7 | any | 12 | extra dead volume shifts the heavy peak out of fractions 17 to 22
-CHECK | collect_mix_ml | s7 | any | 24 | mixing in the collection line flattens the peaks
+CHECK | sample_glycerol_pct | s3 | any | 20 | dense sample sinks into the gradient and no reading sees it
+CHECK | layer_mix_mm | s3 | any | 18 | disturbed loading smears the starting band unseen
+CHECK | sample_ul | s3 | 25 | 35 | very small or large loads lose signal or broaden bands
+CHECK | rotor_c | s6 | 7 | 8 | a temperature sensor offset can hide a wrong real temperature and shift the complex
+CHECK | rotor_start_c | s4 | any | 16 | a warm rotor at loading may take the complex apart
+CHECK | stop_jolt_mm | s6 | any | 20 | a jolt while stopping remixes separated bands
+CHECK | stand_h | s6 | any | 30 | long standing lets bands spread and the complex fall apart
+CHECK | collect_mix_ml | s7 | any | 20 | mixing during collection smears the heavy peak into other fractions
+CHECK | assay_ul | s8 | 25 | 30 | wrong assay volume gives noise or substrate depletion that flattens peaks

@@ -1,56 +1,59 @@
-TRY | exc_volt_v | down | 30
-  Set 0.09 too low at its own step: the result was about as normal. Out of range: excitation voltage on the handheld meter, V read 0.41, accepted 0.48 to 0.52; calibration factor found on the reference resistor read 1.22, accepted 0.95 to 1.05.
-  Set 0.09 too low later, after the readings at its step: the result was a little lower than normal. Out of range: reference resistor read again after the run, uS read 8.2, accepted 9.5 to 10.5.
+TRY | exc_volt_v | down | 60
+  Set 0.18 too low at its own step: the result was about as normal. Out of range: excitation voltage on the handheld meter, V read 0.32, accepted 0.48 to 0.52; calibration factor found on the reference resistor read 1.562, accepted 0.95 to 1.05.
+  Set 0.18 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: reference resistor read again after the run, uS read 6.4, accepted 9.5 to 10.5.
 TRY | amp_gain_err | down | 50
   Set 0.5 too low at its own step: the result was about as normal. Out of range: calibration factor found on the reference resistor read 2, accepted 0.95 to 1.05.
   Set 0.5 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Out of range: reference resistor read again after the run, uS read 5, accepted 9.5 to 10.5.
-TRY | ref_resistor_kohm | up | 10
-  Set 5 too high at its own step: the result was about as normal. Every reading was in range.
-TRY | electrode_area_cm2 | down | 8
-  Set 0.32 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | amp_zero_us | up | 100
+  Set 5 too high at its own step: the result was about as normal. Out of range: amplifier reading with the input open, uS read 5, accepted -0.5 to 0.5.
+  Set 5 too high later, after the readings at its step: the result was about as normal. Out of range: reference resistor read again after the run, uS read 15, accepted 9.5 to 10.5.
+TRY | adc_top_us | down | 60
+  Set 30 too low at its own step: the result was about as normal. Every reading was in range.
 TRY | electrode_contact_frac | down | 10
   Set 0.5 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
   Set 0.5 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
-TRY | gel_salt_molar | up | 60
-  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.
-TRY | skin_residue_frac | up | 10
-  Set 0.5 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
-TRY | site_off_cm | up | 15
-  Set 4.5 too high at its own step: the result was flat: read as no effect. Out of range: resting skin conductance level on the screen, uS read 1.847, accepted 2 to 20; rise after a deep breath, uS read 0.2306, accepted 0.3 to 5.
+TRY | gel_salt_molar | up | 40
+  Set 0.2 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | electrode_area_cm2 | down | 7
+  Set 0.28 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | skin_residue_frac | up | 12
+  Set 0.6 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | site_off_cm | up | 20
+  Set 6 too high at its own step: the result was flat: read as no effect. Out of range: resting skin conductance level on the screen, uS read 1.276, accepted 2 to 20; rise after a deep breath, uS read 0.1594, accepted 0.3 to 5.
+TRY | room_temp_c | up | 10
+  Set 7 too high at its own step: the result was higher than normal. Out of range: room temperature on the thermostat display, C read 30, accepted 21 to 25.
+  Set 7 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
 TRY | room_temp_c | down | 10
   Set 7 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: room temperature on the thermostat display, C read 16, accepted 21 to 25.
   Set 7 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
 TRY | room_humidity_pct | down | 7
   Set 35 too low at its own step: the result was a little lower than normal. Out of range: room humidity on the hygrometer, % read 10, accepted 25 to 65.
   Set 35 too low later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
-TRY | gel_soak_min | down | 8
-  Set 8 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: time since the electrodes went on, by the clock, min read 2, accepted 8 to 20.
-TRY | lead_series_kohm | up | 100
-  Set 30 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
-  Set 30 too high later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
 TRY | lead_leak_us | up | 100
   Set 5 too high at its own step: the result was about as normal. Every reading was in range.
   Set 5 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | adc_top_us | down | 60
-  Set 30 too low at its own step: the result was about as normal. Every reading was in range.
-TRY | marker_lag_s | up | 100
-  Set 2 too high at its own step: the result was flat: read as no effect. Out of range: photodiode onset after the marker in the test run, s read 2.03, accepted -0.02 to 0.1; median time of the scored peak after the marker, s read 5, accepted 2 to 4.5.
-  Set 2 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: median time of the scored peak after the marker, s read 5, accepted 2 to 4.5.
+TRY | mains_pickup_us | up | 30
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: fast ripple on the unsmoothed trace, uS read 0.62, accepted 0 to 0.15.
+  Set 0.6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | marker_lag_s | up | 60
+  Set 1.2 too high at its own step: the result was about as normal. Out of range: photodiode onset after the marker in the test run, s read 1.23, accepted -0.02 to 0.1.
+  Set 1.2 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
 TRY | clock_rate_err | up | 50
   Set 0.005 too high at its own step: the result was about as normal. Every reading was in range.
   Set 0.005 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
 TRY | screen_lum_cd | down | 12
   Set 96 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
   Set 96 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | view_distance_cm | up | 40
+  Set 160 too high at its own step: the result was flat: read as no effect. Out of range: eye to screen distance by tape measure, cm read 230, accepted 60 to 80.
+  Set 160 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
 TRY | hand_motion_us | up | 20
   Set 1 too high at its own step: the result was a little lower than normal. Out of range: sudden jumps on the live trace, uS read 1.05, accepted 0 to 1; trials rejected as artefact, % read 47.25, accepted 0 to 25.
   Set 1 too high later, after the readings at its step: the result was a little lower than normal. Out of range: trials rejected as artefact, % read 47.25, accepted 0 to 25.
-TRY | trial_interval_s | down | 40
-  Set 8 too low at its own step: the result was a little lower than normal. Out of range: length of the saved trace, min read 2.667, accepted 7.5 to 9.
-TRY | label_swap_frac | up | 20
-  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
-TRY | file_marker_shift_s | up | 40
-  Set 2 too high at its own step: the result was flat: read as no effect. Out of range: median time of the scored peak after the marker, s read 5, accepted 2 to 4.5.
+TRY | trial_interval_s | down | 30
+  Set 6 too low at its own step: the result was a little lower than normal. Out of range: length of the saved trace, min read 4, accepted 7.5 to 9.
+TRY | file_marker_shift_s | up | 30
+  Set 1.5 too high at its own step: the result was a little lower than normal. Out of range: median time of the scored peak after the marker, s read 4.53, accepted 2 to 4.5.
 TRY | score_window_err_s | up | 20
   Set 2 too high at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
 TRY | smooth_width_s | up | 60

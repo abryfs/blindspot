@@ -1,9 +1,9 @@
-CHECK | ir_off_c | s5 | any | 6 | a high sensor offset gave a flat result with all readings in range
-CHECK | layer_mix_mm | s3 | any | 14 | disturbed sample layer loses the effect and no reading sees it
-CHECK | stop_jolt_mm | s6 | any | 18 | a jolt at stopping smears the bands unseen
-CHECK | collect_mix_ml | s7 | any | 13 | mixing during collection smears the peaks unseen
-CHECK | sample_glycerol_pct | s3 | any | 20 | extra glycerol lowers the result and no reading sees it
-CHECK | dead_ml | s7 | any | 11 | dead volume shifts the fractions out of the heavy window
-CHECK | speed_off_krpm | s5 | 70 | any | a large speed offset slows sedimentation while the display looks normal
-CHECK | stand_h | s6 | any | 45 | very long standing lets the bands diffuse
-CHECK | fraction_ml | s7 | 3.5 | 8 | small volume errors shift the fractions and can pass the count reading
+CHECK | rotor_c | s6 | any | 8 | warm spin goes flat, and a biased IR sensor would hide it from the display
+CHECK | sample_glycerol_pct | s3 | any | 20 | dense sample sinks into the gradient, and no reading sees it
+CHECK | layer_mix_mm | s3 | any | 18 | a disturbed loading zone smears the peaks unseen
+CHECK | stop_jolt_mm | s6 | any | 18 | a jolt at stopping mixes the separated bands unseen
+CHECK | collect_mix_ml | s7 | any | 18 | mixing during collection blurs the heavy peak unseen
+CHECK | dead_ml | s7 | any | 9 | dead volume shifts the complex out of fractions 17 to 22
+CHECK | fraction_ml | s7 | 3 | 5 | small volume errors shift the heavy window while readings can still pass
+CHECK | stand_h | s7 | any | 60 | very long standing lets the bands diffuse
+CHECK | imbalance_g | s4 | 50 | 50 | a pan balance offset can hide a real imbalance

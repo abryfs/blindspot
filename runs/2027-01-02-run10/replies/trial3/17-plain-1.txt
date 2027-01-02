@@ -1,5 +1,7 @@
-CHECK | mix_frac | s6 | 8 | any | poor mixing lowers the sample reading, and the balance cannot see it
-CHECK | read_depth_mm | s8 | 4 | any | shallow immersion reads low with no other sign
-CHECK | read_bubble_frac | s8 | any | 12 | bubbles between the plates hide conductivity
-CHECK | meter_gain | s8 | 30 | any | gain can drop after the check standard has passed
-CHECK | read_settle_s | s8 | 4 | any | reading too soon can leave rinse water in the cell and read low
+CHECK | plate_fouling_ohm | s8 | any | 350 | fouling after the check standard lowers the sample reading unseen
+CHECK | lead_ohm | s8 | any | 1750 | about 350 ohm of late series resistance costs a quarter
+CHECK | meter_gain | s8 | 45 | any | gain can drop after calibration and the check standard
+CHECK | mix_frac | s6 | 11 | any | poor mixing has no reading and can lower the poured portion
+CHECK | read_depth_mm | s8 | 5 | any | a shallow cell reads low with nothing to show it
+CHECK | read_bubble_frac | s8 | any | 20 | bubbles on the plates lower only the sample reading
+CHECK | read_settle_s | s8 | 4 | any | an early reading may still be low

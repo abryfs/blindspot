@@ -1,7 +1,9 @@
-CHECK | stock_active_frac | s2 | 12 | any | degraded silane gives weak coating, and no reading sees it
-CHECK | bath_water_ppm | s2 | any | 14 | wet bath polymerises the silane, and haze by eye is crude
-CHECK | oven_c | s4 | 15 | 40 | sensor offset can hide an under-cured or overheated film
-CHECK | finger_frac | s8 | any | 15 | fingerprint under the drop lowers the angle unseen
-CHECK | water_tension_mn_m | s8 | 20 | any | water can be contaminated after the hanging-drop reading
-CHECK | fall_mm | s8 | any | 20 | a dropped drop spreads and reads low
-CHECK | baseline_off_px | s9 | 12 | 12 | misplaced baseline shifts the angle with no reading to catch it
+CHECK | stock_active_frac | s2 | 9 | any | degraded silane gives a weak coating and no reading shows it
+CHECK | bath_water_ppm | s2 | any | 10 | wet toluene polymerises the silane and haze by eye is coarse
+CHECK | oven_c | s4 | 13 | any | a sensor offset can hide an under-cure from the display
+CHECK | baseline_off_px | s9 | 18 | 18 | a misplaced baseline shifts the angle without left-right asymmetry
+CHECK | fall_mm | s8 | any | 20 | impact spreading lowers the angle and nothing reads it
+CHECK | water_tension_mn_m | s8 | 16 | any | water can be contaminated after the hanging-drop reading
+CHECK | finger_frac | s8 | any | 20 | a fingerprint under the drop can mask the coating
+CHECK | soil_frac | s2 | any | 14 | residual soil blocks silane and the water-break test is coarse
+CHECK | air_film_frac | s8 | any | 35 | a heavy adsorbed film can mask the coated surface

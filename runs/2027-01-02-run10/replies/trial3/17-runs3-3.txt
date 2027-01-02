@@ -1,4 +1,4 @@
-CHECK | read_depth_mm | s8 | 3.5 | any | shallow cell flattens result with no reading tripped
-CHECK | read_bubble_frac | s8 | any | 13 | bubbles lower the reading unseen
-CHECK | mix_frac | s6 | 7 | any | poor mixing lowers result, balance cannot see it
-CHECK | meter_gain | s8 | 28 | any | gain drift after check standard goes unseen
+CHECK | mix_frac | s6 | 7 | any | poor mixing lowers the sample reading and no reading shows it
+CHECK | read_depth_mm | s8 | 4 | any | a shallow cell read flat with every reading in range
+CHECK | read_bubble_frac | s8 | any | 15 | bubbles on the plates lower the reading unseen
+CHECK | meter_gain | s8 | 30 | any | gain can drop after calibration and the check standard

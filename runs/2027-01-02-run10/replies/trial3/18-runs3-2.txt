@@ -1,8 +1,8 @@
-CHECK | water_c | s6 | 14 | any | catches hidden cooling, such as a high-reading probe; 3 C low showed no loss
-CHECK | bar_coupling | s6 | 14 | any | a late decoupling shows on no reading
-CHECK | clumped_frac | s5 | any | 7 | lumps within the by-eye range can still cost much of the result
-CHECK | powder_purity | s1 | 7 | any | no reading sees purity
-CHECK | filter_held_frac | s7 | any | 8 | solute held on the filter shows on no reading
-CHECK | aliquot_ml | s7 | 7 | any | a short aliquot lowers the result unseen
-CHECK | pipette_gain | s7 | 7 | any | a pipette delivering low is unseen by any reading
-CHECK | timer_gain | s6 | any | 60 | a fast timer shortens the real hold and still reads in range
+CHECK | clumped_frac | s5 | any | 4 | lumps slow dissolution and the eye reading misses moderate clumping
+CHECK | bar_coupling | s6 | 15 | any | a late loss of stirring shows on no reading
+CHECK | water_c | s6 | 11 | any | catches cold water from probe offset, draught or weak heating
+CHECK | water_ml | s2 | any | 5 | extra water lowers the result within the beaker reading
+CHECK | filter_held_frac | s7 | any | 5 | solute held by the filter shows on no reading
+CHECK | aliquot_ml | s7 | 4 | any | a short aliquot lowers the result unseen
+CHECK | pipette_gain | s7 | 4 | any | a pipette delivering low shows on no reading
+CHECK | powder_purity | s1 | 5 | any | impure powder lowers the result unseen

@@ -1,60 +1,63 @@
-TRY | soil_frac | up | 20
-  Set 0.2 too high at its own step: the result was a little lower than normal. Out of range: water-break test, fraction of slide holding an even film read 0.7929, accepted 0.9 to 1.
-TRY | soil_start_frac | up | 7
-  Set 0.7 too high at its own step: the result was about as normal. Every reading was in range.
-TRY | uv_lamp_rel | down | 8
-  Set 0.8 too low at its own step: the result was a little lower than normal. Out of range: water-break test, fraction of slide holding an even film read 0.8583, accepted 0.9 to 1.
-TRY | uv_extra_min | up | 60
-  Set 30 too high at its own step: the result was about as normal. Out of range: UV-ozone elapsed timer, min read 45, accepted 14 to 17.
+TRY | soil_frac | up | 30
+  Set 0.3 too high at its own step: the result was a little lower than normal. Out of range: water-break test, fraction of slide holding an even film read 0.6929, accepted 0.9 to 1.
+TRY | uv_lamp_rel | down | 7
+  Set 0.7 too low at its own step: the result was about as normal. Every reading was in range.
 TRY | stock_active_frac | down | 20
   Set 0.6 too low at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | silane_ml | down | 25
-  Set 0.75 too low at its own step: the result was a little lower than normal. Out of range: silane volume on the glass syringe scale, ml read 0.25, accepted 0.9 to 1.1.
-TRY | bath_water_ppm | up | 20
-  Set 1000 too high at its own step: the result was about as normal. Out of range: bath haze by eye, grade 0 to 3 read 2, accepted 0 to 1.
-TRY | dip_extra_min | down | 25
-  Set 7.5 too low at its own step: the result was a little lower than normal. Out of range: dip timer, min read 2.5, accepted 9 to 12.
-TRY | oven_sensor_off_c | up | 25
-  Set 50 too high at its own step: the result was flat: read as no effect. Every reading was in range.
-TRY | oven_sensor_off_c | down | 30
-  Set 60 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | stock_active_frac | down | 30
+  Set 0.9 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | bath_water_ppm | up | 30
+  Set 1500 too high at its own step: the result was about as normal. Out of range: bath haze by eye, grade 0 to 3 read 3, accepted 0 to 1.
+TRY | bath_water_ppm | down | 2
+  Set 100 too low at its own step: the result was about as normal. Every reading was in range.
 TRY | loose_silane_ug | up | 50
   Set 1 too high at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | cure_extra_min | up | 100
-  Set 100 too high at its own step: the result was about as normal. Out of range: cure timer, min read 130, accepted 28 to 40.
+TRY | oven_sensor_off_c | up | 25
+  Set 50 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | oven_c | down | 30
+  Set 60 too low at its own step: the result was flat: read as no effect. Out of range: oven display after loading, C read 50, accepted 106 to 114; oven display at the end of the cure, C read 50, accepted 106 to 114.
+  Set 60 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: oven display at the end of the cure, C read 50, accepted 106 to 114.
 TRY | air_film_frac | up | 30
   Set 0.3 too high at its own step: the result was a little lower than normal. Every reading was in range.
   Set 0.3 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
-TRY | finger_frac | up | 30
-  Set 0.3 too high at its own step: the result was a little lower than normal. Every reading was in range.
-  Set 0.3 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
-TRY | water_tension_mn_m | down | 30
-  Set 15 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: surface tension from the hanging drop shape, mN/m read 57.4, accepted 70.5 to 74.
-  Set 15 too low later, after the readings at its step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
-TRY | baseline_off_px | up | 15
-  Set 15 too high at its own step: the result was about as normal. Every reading was in range.
-TRY | baseline_off_px | down | 15
-  Set 15 too low at its own step: the result was higher than normal. Every reading was in range.
-TRY | baseline_rot_deg | up | 25
-  Set 5 too high at its own step: the result was about as normal. Out of range: left minus right contact angle, deg read -10, accepted -4 to 4.
-TRY | threshold_off_frac | up | 6
-  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
-TRY | threshold_off_frac | down | 6
-  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | finger_frac | up | 20
+  Set 0.2 too high at its own step: the result was a little lower than normal. Every reading was in range.
+  Set 0.2 too high later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | water_tension_mn_m | down | 20
+  Set 10 too low at its own step: the result was a little lower than normal. Out of range: surface tension from the hanging drop shape, mN/m read 62.4, accepted 70.5 to 74.
+  Set 10 too low later, after the readings at its step: the result was a little lower than normal. Every reading was in range.
+TRY | baseline_off_px | up | 10
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_off_px | down | 10
+  Set 10 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_rot_deg | up | 15
+  Set 3 too high at its own step: the result was about as normal. Out of range: left minus right contact angle, deg read -6, accepted -4 to 4.
+TRY | threshold_off_frac | up | 5
+  Set 0.25 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | threshold_off_frac | down | 5
+  Set 0.25 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | pixel_aspect | down | 30
+  Set 0.15 too low at its own step: the result was a little lower than normal. Out of range: angle read on the 90 degree standard, deg read 80.73, accepted 88.5 to 91.5; drop volume from the captured image, ul read 4.215, accepted 4.3 to 5.6.
 TRY | settle_extra_s | up | 300
   The size must be from 1 to 100. Nothing was run.
-TRY | humidity_pct | up | 10
-  Set 50 too high at its own step: the result was about as normal. Out of range: room hygrometer, percent RH read 95, accepted 30 to 65.
-  Set 50 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
-TRY | pixel_aspect | down | 40
-  Set 0.2 too low at its own step: the result was a little lower than normal. Out of range: angle read on the 90 degree standard, deg read 77.32, accepted 88.5 to 91.5; drop volume from the captured image, ul read 3.967, accepted 4.3 to 5.6.
 TRY | drop_offset_mm | up | 10
   Set 5 too high at its own step: the result was about as normal. Every reading was in range.
 TRY | fall_mm | up | 30
   Set 6 too high at its own step: the result was a little lower than normal. Every reading was in range.
-TRY | blur_px | up | 30
-  Set 9 too high at its own step: the result was about as normal. Out of range: edge width on the ball, pixels read 10, accepted 0 to 3; drop edge width in the image, pixels read 10, accepted 0 to 4; outline fit residual, pixels read 3, accepted 0 to 1.5.
-  Set 9 too high later, after the readings at its step: the result was about as normal. Out of range: drop edge width in the image, pixels read 10, accepted 0 to 4; outline fit residual, pixels read 3, accepted 0 to 1.5.
-TRY | stage_tilt_deg | up | 50
-  Set 5 too high at its own step: the result was about as normal. Out of range: bubble level on the stage, deg read 5, accepted -0.3 to 0.3; left minus right contact angle, deg read 15, accepted -4 to 4.
-  Set 5 too high later, after the readings at its step: the result was about as normal. Out of range: left minus right contact angle, deg read 15, accepted -4 to 4.
+TRY | stage_tilt_deg | up | 30
+  Set 3 too high at its own step: the result was about as normal. Out of range: bubble level on the stage, deg read 3, accepted -0.3 to 0.3; left minus right contact angle, deg read 9, accepted -4 to 4.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Out of range: left minus right contact angle, deg read 9, accepted -4 to 4.
+TRY | camera_roll_deg | up | 30
+  Set 6 too high at its own step: the result was about as normal. Out of range: lean of the needle in the image, deg read 6, accepted -1 to 1; left minus right contact angle, deg read 12, accepted -4 to 4.
+  Set 6 too high later, after the readings at its step: the result was about as normal. Out of range: left minus right contact angle, deg read 12, accepted -4 to 4.
+TRY | blur_px | up | 10
+  Set 3 too high at its own step: the result was about as normal. Out of range: edge width on the ball, pixels read 4, accepted 0 to 3.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | humidity_pct | down | 7
+  Set 35 too low at its own step: the result was about as normal. Out of range: room hygrometer, percent RH read 10, accepted 30 to 65.
+  Set 35 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | drop_ul | down | 30
+  Set 3 too low at its own step: the result was about as normal. Out of range: hanging drop volume from the image, ul read 2, accepted 4.5 to 5.5; drop volume from the captured image, ul read 1.959, accepted 4.3 to 5.6.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Out of range: drop volume from the captured image, ul read 1.959, accepted 4.3 to 5.6.
+TRY | uv_extra_min | up | 100
+  Set 50 too high at its own step: the result was about as normal. Out of range: UV-ozone elapsed timer, min read 65, accepted 14 to 17.

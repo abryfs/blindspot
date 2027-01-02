@@ -1,9 +1,9 @@
-CHECK | layer_mix_mm | s3 | any | 20 | sample stirred into the gradient smears the bands, and no reading sees it
-CHECK | sample_glycerol_pct | s3 | any | 20 | a dense sample sinks into the gradient instead of layering on top
-CHECK | stop_jolt_mm | s7 | any | 16 | a jolt at stopping disturbs the separated bands unseen
-CHECK | stand_h | s7 | any | 20 | long standing lets bands spread and the complex fall apart
-CHECK | collect_mix_ml | s7 | any | 15 | carryover during pumping smears the heavy peak into other fractions
-CHECK | rotor_c | s6 | 6 | 10 | an infrared sensor error can leave the true temperature wrong while the display looks normal
-CHECK | mixed_frac | s7 | any | 6 | partial gradient mixing can pass both fraction refractometer readings
-CHECK | gradient_c | s3 | any | 16 | a warm gradient at loading can break up the complex, and nothing reads it
-CHECK | sample_ul | s3 | any | 50 | an overloaded sample gives a broad zone that hides the shift
+CHECK | layer_mix_mm | s3 | any | 20 | Disturbed loading smears the bands and no reading sees it
+CHECK | sample_glycerol_pct | s3 | any | 18 | Dense sample sinks into the gradient, unseen by any reading
+CHECK | rotor_krpm | s6 | 30 | 20 | True speed can differ from the display and shift the complex
+CHECK | rotor_c | s6 | 6 | 7 | Infrared sensor error can leave the true temperature wrong
+CHECK | stop_jolt_mm | s6 | any | 20 | Jolt at stopping mixes the separated bands
+CHECK | dead_ml | s7 | any | 13 | Extra dead volume shifts the complex out of fractions 17 to 22
+CHECK | collect_mix_ml | s7 | any | 24 | Mixing during pumping blurs the peaks but passes the refractometer
+CHECK | stand_h | s6 | any | 30 | Long standing lets bands diffuse before collection
+CHECK | sample_ul | s3 | any | 60 | Overloaded volume broadens the starting band

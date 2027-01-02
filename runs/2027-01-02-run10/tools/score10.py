@@ -168,6 +168,18 @@ def compare(rows, a, b, where="markers"):
             "gain_rough_range": likely_range(d["balance"])}
 
 
+def claim_words(main, other, both):
+    """A claim's wording. Claim 1 (both) is read under two answer keys said beforehand, and holds only if it is a
+    clear improvement under both. If the two keys give different wordings or notes, both are printed."""
+    note = lambda c: " (note: " + c["note"] + ")" if c["note"] else ""
+    if not both or (main["says"] == other["says"] and main["note"] == other["note"]):
+        return main["says"] + note(main)
+    out = f"{main['says']}{note(main)} if a result below no treatment is left out; {other['says']}{note(other)} if it counts as flat."
+    if "clear improvement" in (main["says"], other["says"]) and main["says"] != other["says"]:
+        out += " The claim does not hold: it must be a clear improvement under both."
+    return out
+
+
 def pooled(rows, name, where="markers"):
     ms = [r[where][name] for r in rows]
     tot = {f: sum(x[f] for x in ms) for f in ("catch", "miss", "false_alarm", "right")}
@@ -208,15 +220,9 @@ if __name__ == "__main__":
         for a, b in pairs[:2]:
             res["compare"][f"{a} against {b}, answer '{answer}'"] = compare(rows, a, b, "markers_" + answer.replace(" ", "_"))
     def claim(a, b, both):
-        """A claim's wording. Claim 1 is read under two answer keys said beforehand, and holds only if both agree."""
         if len(rows) != 30:
             return "not read: not exactly 30 rigs"
-        main, other = res["compare"][f"{a} against {b}"], res["compare"][f"{a} against {b}, answer 'opposite'"]
-        says = main["says"]
-        if both and "clear improvement" in (main["says"], other["says"]) and main["says"] != other["says"]:
-            says = ("clear improvement only if a result below no treatment counts as " + ("seen by the lab" if main["says"] == "clear improvement" else "flat")
-                    + "; otherwise " + (other["says"] if main["says"] == "clear improvement" else main["says"]))
-        return says + (" (note: " + main["note"] + ")" if main["note"] else "")
+        return claim_words(res["compare"][f"{a} against {b}"], res["compare"][f"{a} against {b}, answer 'opposite'"], both)
 
     res["claims"] = {"1. checks written after practice runs against the rule with the same practice runs": claim(top, f"rule with {top}'s runs", True),
                      "2. checks written after practice runs against checks from asking plainly": claim(top, "plain", False)}

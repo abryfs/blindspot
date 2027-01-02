@@ -1,6 +1,6 @@
-CHECK | optode_drift_sat | s7 | any | 2.5 | an upward drift hid the whole effect with every reading in range
-CHECK | end_read_offset_sat | s7 | any | 2.5 | a high end-point read hides the drawdown and nothing else reads it
-CHECK | water_temp_c | s7 | 4 | any | a late cooling went flat without tripping any reading
-CHECK | baseline_lag_sat | s5 | 2.5 | any | a low stored baseline shrinks the drawdown before the saturation reading trips
-CHECK | seal_leak_umol_per_h | s4 | any | 4 | a moderate leak lowers the rate but passes the leak test
-CHECK | baro_kpa | s7 | any | 7 | a late pressure rise could mask the oxygen decline unseen
+CHECK | optode_drift_sat | s7 | any | 2.8 | no reading sees drift, and it flattens the result
+CHECK | end_read_offset_sat | s7 | any | 2.8 | no reading sees an end-point offset
+CHECK | seal_leak_umol_per_h | s4 | any | 2.8 | leaks under the 2 umol/h test limit can still hide the effect
+CHECK | baseline_lag_sat | s5 | 2.8 | any | a moderate low lag stays within the baseline range
+CHECK | baro_kpa | s7 | any | 8 | a pressure rise after s1 is never read again
+CHECK | sensor_temp_offset_c | s5 | 18 | 18 | no reading sees it, so only large errors are stopped

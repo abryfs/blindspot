@@ -1,8 +1,8 @@
-CHECK | stock_active_frac | s2 | 16 | any | clearly lowers result at 25, no reading shows it
-CHECK | oven_c | s4 | 14 | any | true cure temperature, catches hidden sensor offset
-CHECK | loose_silane_ug | s3 | any | 45 | excess loose silane lowers angle unseen
-CHECK | water_tension_mn_m | s8 | 16 | any | contaminated water after the hanging drop reading
-CHECK | fall_mm | s8 | any | 25 | drop falling lowers angle unseen
-CHECK | air_film_frac | s8 | any | 28 | film on surface lowers angle unseen
-CHECK | finger_frac | s8 | any | 28 | fingerprint lowers angle unseen
-CHECK | baseline_off_px | s9 | any | 30 | large baseline error may flatten the angle
+CHECK | oven_sensor_off_c | s4 | any | 15 | a high offset overheats the cure and went flat with every reading in range
+CHECK | stock_active_frac | s2 | 18 | any | weak silane stock lowers the result and no reading sees it
+CHECK | loose_silane_ug | s3 | any | 40 | leftover loose silane lowered the result unseen
+CHECK | water_tension_mn_m | s8 | 20 | any | contamination after the s7 reading can flatten the result
+CHECK | finger_frac | s8 | any | 22 | a touched surface lowers the angle and no reading sees it
+CHECK | air_film_frac | s8 | any | 22 | a film picked up after curing lowers the angle unseen
+CHECK | fall_mm | s8 | any | 25 | a high drop release lowered the result unseen
+CHECK | baseline_off_px | s9 | 16 | 16 | a large baseline misplacement could hide the effect

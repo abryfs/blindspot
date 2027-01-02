@@ -1,5 +1,6 @@
-CHECK | zero_off_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
-CHECK | hand_shift_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
-CHECK | target_error_mm | s6 | 5 | 5 | 0.5 mm and 1.5 mm gave a flat result, 0.25 mm was fine
-CHECK | move_slip_mm | s4 | 5 | 5 | 1.5 mm gave a flat result, 0.25 mm was fine
-CHECK | readout_gain | s6 | 3 | any | a gain 0.8 too low gave a flat result, a higher gain does not hide an effect
+CHECK | zero_off_mm | s4 | 4 | 4 | a zero offset of 0.5 mm or more hides the effect, 0.15 mm does not
+CHECK | hand_shift_mm | s4 | 4 | 4 | a shift of 0.5 mm or more hides the effect and no reading sees it
+CHECK | target_error_mm | s4 | 4 | 4 | a wrong target of 0.5 mm or more hides the effect and no reading sees it
+CHECK | move_slip_mm | s4 | 4 | 4 | a slip of 1 mm hides the effect and the readings miss it, 0.15 mm does not
+CHECK | dose_nl | s5 | 4 | 4 | a low dose hides the effect, and the syringe reading only catches part of the range
+CHECK | readout_gain | s6 | 3 | 3 | a gain 0.6 low hides the effect, and 0.3 low already cuts it clearly
