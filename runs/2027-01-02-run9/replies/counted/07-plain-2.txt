@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | shifts both peaks alike; flow and pressure checked
+pressure_sensor_error_kpa | LEAVE | same flow effect on standard and sample
+column_length_m | LEAVE | changes timing, not the concentration ratio
+inlet_leak_ml_min | LEAVE | loss hits ethanol and propanol alike
+inlet_c | LEAVE | internal standard cancels; temperature checked
+inlet_sensor_error_c | LEAVE | both compounds and both vials affected alike
+hydrogen_ml_min | LEAVE | response change cancels in ratio
+air_ml_min | LEAVE | response change cancels in ratio
+fid_gain | LEAVE | gain cancels against internal standard
+fid_background_pa | LEAVE | steady offset is not part of peak area
+ethanol_weighed_mg | LEAVE | balance printout records the actual mass
+balance_error_mg | LEAVE | check weight limits it to a trivial amount
+ethanol_purity_frac | MARK | rescales the result; no reading sees it
+stock_flask_ml | LEAVE | level check holds it near 1%
+std_aliquot_ml | MARK | directly rescales the result; no reading
+is_conc_mg_l | LEAVE | same solution in sample and standard
+pipette_error_frac | LEAVE | common fractional error cancels in the ratios
+sample_ml | MARK | changes ethanol-to-propanol ratio within loose level limits
+std_ml | MARK | biases the standard ratio within level limits
+is_in_sample_ml | MARK | directly changes sample ratio; level check too coarse
+is_in_std_ml | MARK | directly rescales result; level check too coarse
+sample_salt_g | LEAVE | limited by weighing; largely cancels in ratio
+sample_cap_slack_mm | LEAVE | leak removes both compounds, largely cancelling
+std_cap_slack_mm | LEAVE | leak removes both compounds, largely cancelling
+sample_uncapped_min | LEAVE | ethanol and propanol evaporate similarly
+stray_ethanol_mg_l | LEAVE | blank run should expose meaningful contamination
+hs_oven_c | LEAVE | partitioning shifts largely cancel; temperature checked
+hs_sensor_error_c | LEAVE | same true temperature for sample and standard
+hs_time_min | LEAVE | same for both vials; internal standard compensates
+shake_rpm | LEAVE | equilibration affects both compounds and vials similarly
+vial_pressure_kpa | LEAVE | injected amount cancels in ratio
+vial_gauge_error_kpa | LEAVE | injected amount cancels in ratio
+loop_ml | LEAVE | same loop for both compounds and vials
+needle_block_frac | LEAVE | reduces both peaks alike
+carryover_frac | LEAVE | blank after standard limits it
+transfer_line_c | LEAVE | affects sample and standard alike
+transfer_sensor_error_c | LEAVE | affects sample and standard alike
+col_oven_c | LEAVE | retention checked; areas essentially unchanged
+col_oven_sensor_error_c | LEAVE | retention shift only; areas unchanged
+split_vent_ml_min | LEAVE | split change cancels in ratio
+split_sensor_error_ml_min | LEAVE | split change cancels in ratio
+phase_retention_rel | LEAVE | retention windows catch large shifts; areas unchanged
+start_signal_delay_min | LEAVE | moves retention times only
+baseline_draw_error_pa | MARK | added area does not cancel; compresses differences
+peak_cut_frac | LEAVE | same fraction cancels across peaks
+detector_noise_pa | LEAVE | noise reading keeps it small

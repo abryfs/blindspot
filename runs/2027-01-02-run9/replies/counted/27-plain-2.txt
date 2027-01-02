@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | shifts feed strength in both tanks, iron contrast survives
+ec_std_ms | LEAVE | common to both tanks, bounded by calibration factor
+std_temp_c | LEAVE | small shared conductivity shift
+probe_temp_off_c | LEAVE | minor shared compensation error
+ph_slope_mv | LEAVE | shared pH shift, limited by acid totals and logs
+ph_offset_mv | LEAVE | shared pH shift, limited by acid totals and logs
+ph_buffer7 | LEAVE | offset limit keeps the shared pH error modest
+ph_buffer4 | LEAVE | slope limits keep the pH error small
+fill_meter_gain | LEAVE | sight tubes limit volume error
+ctrl_water_l | LEAVE | sight tube limits dilution change
+treat_water_l | LEAVE | sight tube limits dilution change
+source_ec_ms | LEAVE | conductivity limit keeps it trivial
+chiller_off_c | LEAVE | water temperature readings bound it
+water_c | LEAVE | held within a narrow logged range
+stock_a_g_l | LEAVE | both tanks dosed alike to set point
+stock_b_g_l | LEAVE | both tanks dosed alike to set point
+pump_a_ml_s | LEAVE | shared, small change in salt ratio
+pump_b_ml_s | LEAVE | shared, small change in salt ratio
+ctrl_salt_a_g | LEAVE | conductivity readings bound the excess or shortfall
+ctrl_salt_b_g | LEAVE | conductivity readings bound the excess or shortfall
+treat_salt_a_g | LEAVE | conductivity readings bound the excess or shortfall
+treat_salt_b_g | LEAVE | conductivity readings bound the excess or shortfall
+raw_ph | LEAVE | dosing still brings pH to set point
+acid_mol_l | LEAVE | only changes acid volume used
+ctrl_ph | LEAVE | controller and logged pH bound it
+treat_ph | LEAVE | controller and logged pH bound it
+supp_cylinder_gain | MARK | level reads right while delivered volume is short
+supp_stock_mg_ml | MARK | weak chelate stock is never measured
+supp_active_frac | MARK | degraded iron is invisible to every reading
+treat_supp_mg | MARK | lost or precipitated dose goes unseen
+ctrl_supp_mg | MARK | iron contaminating control erases the contrast
+ctrl_seedling_g | LEAVE | seedling mass range limits head start
+treat_seedling_g | LEAVE | seedling mass range limits handicap
+ctrl_flow_l_min | LEAVE | rotameters bound it, little growth impact
+treat_flow_l_min | LEAVE | rotameters bound it, little growth impact
+quantum_gain | MARK | true light can be far too low while reading normal
+ctrl_ppfd | MARK | later brighter control lamp goes unmeasured
+treat_ppfd | MARK | later dimming of treated lamp goes unmeasured
+air_sensor_off_c | MARK | assumed shared sensor hides a growth-limiting room temperature
+air_c | LEAVE | room temperature readings bound it
+oxygen_mg_l | LEAVE | handheld meter range bounds it
+photoperiod_h | LEAVE | light logger bounds it
+harvest_slip_days | LEAVE | harvest log allows only half a day
+ctrl_wet_g | MARK | unblotted water inflates control mass
+treat_wet_g | LEAVE | can only remove about a gram
+balance_gain | LEAVE | check weight bounds it tightly
+balance_zero_g | LEAVE | taring removes the zero error
+tub_g | LEAVE | tared out before weighing
+ctrl_wilt_frac | LEAVE | less wilting adds only about 1%
+treat_wilt_frac | MARK | wilted treated shoots lose mass unnoticed

@@ -1,0 +1,41 @@
+balance_off_g | LEAVE | Medium-only error, hits both arms alike
+powder_g | LEAVE | Medium strength is the same for both arms
+pourer_off_ml | LEAVE | Plate volume is shared by both arms
+agar_ml | LEAVE | Same for both arms, and plate weight is checked
+surface_water_ul | LEAVE | Affects both plates alike, so the ratio holds
+contaminant_cfu | MARK | Added colonies swamp the sparse treated plate, shrinking the reduction
+densitometer_off_od | LEAVE | Scales both arms equally
+suspension_od | LEAVE | Scales both arms equally
+cfu_per_ml_per_od | LEAVE | Scales both arms equally
+cells_per_clump | MARK | Clumps survive if any cell survives, which hides the kill and is not read
+bath_probe_off_c | MARK | A cold bath slows the kill while the display still reads in range
+bath_c | LEAVE | A large error would show on the display; a small one changes little
+agent_stock_mg_ml | MARK | Weak stock lowers the dose, with no reading to catch it
+agent_pipette_off_ul | MARK | Under-dosing lowers the kill and is not read
+contact_late_min | MARK | Shorter contact cuts the kill, and the timer is only saved
+neutraliser_active_frac | LEAVE | Poor neutralising adds kill, not less
+transfer_off_ul | LEAVE | Same for both arms, and the water weight is checked
+diluent_off_ul | LEAVE | Same for both arms
+settled_frac | LEAVE | Same for both arms
+control_dilution | MARK | A more dilute control plates fewer colonies, shrinking the gap
+treated_dilution | MARK | A more concentrated treated arm plates more colonies, so the result looks flat
+spread_pipette_off_ul | LEAVE | Shifts both plates alike
+control_plated_ul | MARK | A smaller control volume shrinks the apparent reduction
+treated_plated_ul | MARK | A larger treated volume raises its count
+spreader_c | LEAVE | Affects both arms alike
+spread_cover_frac | LEAVE | Affects both arms alike
+incubator_probe_off_c | LEAVE | Growth change hits both arms alike
+incubator_c | LEAVE | Growth change hits both arms alike, and the chart is checked
+incubation_off_h | LEAVE | Hits both arms alike, and the log sheet is checked
+agar_loss_frac | LEAVE | Same for both arms
+condensate_frac | LEAVE | Modest effect on both plates
+colony_mm | MARK | Big colonies merge on the dense control plate, undercounting it while the count stays in range
+lamp_rel | LEAVE | Hits both plates alike
+stray_light_gl | LEAVE | Hits both plates alike
+camera_height_off_mm | LEAVE | Hits both plates alike
+focus_off_mm | LEAVE | Hits both plates alike
+scale_target_mm | LEAVE | Hits both plates alike
+stage_specks | MARK | Fixed false counts inflate the treated plate, and the blank-plate check is done before they can change
+plate_offset_mm | LEAVE | Hits both plates alike
+lens_smear_frac | LEAVE | Hits both plates alike
+marker_spots | MARK | Spots counted as colonies add a fixed number to the treated plate

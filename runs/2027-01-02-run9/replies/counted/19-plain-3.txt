@@ -1,0 +1,43 @@
+medium_ph | MARK | can drift after the only pH check, possibly slowing dissolution
+ph_meter_off | LEAVE | check buffer limits the offset to a small pH error
+medium_gas_mg_l | MARK | regassing after the oxygen check can put bubbles on the tablet
+vacuum_left_frac | LEAVE | poor degassing shows on the oxygen reading
+o2_meter_gain | LEAVE | alone, it changes nothing in the medium
+medium_ml | LEAVE | a shortfall big enough to matter shows in the pool weight
+std_mg | LEAVE | balance printout limits the error to a few percent
+balance_off_mg | LEAVE | check weight and small later shifts keep the effect minor
+std_purity | LEAVE | can only lower the result very slightly
+std_flask_ml | LEAVE | standard absorbance window caps the loss at about 6%
+std_pipette_ml | LEAVE | standard absorbance window caps the loss at about 6%
+std_flask2_ml | LEAVE | standard absorbance window caps the loss at about 6%
+std_dissolved_frac | LEAVE | incomplete dissolving raises the result
+std_conc_mg_ml | LEAVE | opening and closing standard readings limit any loss
+bath_c | LEAVE | cell probe and run log hold temperature close
+bath_sensor_off_c | LEAVE | resulting temperature error shows on the cell probe
+line_loss_c | LEAVE | heat loss shows on the cell probe
+probe_off_c | LEAVE | alone, it does not change the real temperature
+stroke_ml | LEAVE | large flow changes show in flow or pool weight
+pump_speed_ratio | LEAVE | large flow changes show in flow or pool weight
+valve_backflow_frac | LEAVE | lost flow shows in flow or pool weight
+top_balance_gain | LEAVE | pool weight window caps the error at about 6%
+stopwatch_ratio | LEAVE | affects only the flow check
+tablet_mg | LEAVE | tablet weighing limits it to about 5%
+tablet_drug_frac | MARK | low drug content lowers the result, and no reading sees it
+beads_g | LEAVE | a meaningful error shows in the saved bead mass
+seal_leak_frac | LEAVE | larger leaks show in the pool weight
+filter_resist_bar_min_ml | LEAVE | little effect on the result with piston-pumped flow
+cell_residue_mg | LEAVE | residue can only raise the result
+run_min | LEAVE | large timing errors show on the clock and pool readings
+timer_ratio | LEAVE | large timing errors show on the clock and pool readings
+pool_spilled_ml | LEAVE | pool weight window caps the loss at about 6%
+pool_ml | MARK | dilution after weighing would go unseen
+pool_tare_off_g | LEAVE | pool weight window caps the error at about 6%
+lamp_counts | LEAVE | shifts show on the blank or standard rechecks
+dark_counts | LEAVE | small effect, and checked by the standard rechecks
+stray_frac | LEAVE | affects sample and standard nearly alike
+wavelength_off_nm | LEAVE | self test and closing standard limit it
+cuvette_cm | LEAVE | same cuvette, so it cancels in the ratio
+rinse_left_frac | MARK | leftover rinse can dilute only the sample, unseen
+carryover_frac | LEAVE | carried-over standard is close to a high sample
+cuvette_smear_abs | LEAVE | a smear can only raise the result
+sample_haze_abs | LEAVE | haze can only raise the result

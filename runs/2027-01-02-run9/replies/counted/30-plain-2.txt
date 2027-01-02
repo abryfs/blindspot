@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and the mix compensates
+lysate_treat_mg_ml | LEAVE | BCA measures it and the mix compensates
+bca_std_ratio | LEAVE | Shifts both lanes alike, so it cancels
+bca_interf_treat_abs | LEAVE | Underloads treated lane; loading control normalisation corrects it
+heat_block_off_c | LEAVE | Acts on both samples alike
+mix_ctrl_ug_ul | LEAVE | Normalisation corrects it; Ponceau limits large errors
+mix_treat_ug_ul | LEAVE | Normalisation corrects it; Ponceau limits large errors
+load_pipette_ratio | LEAVE | Same scaling in both lanes
+load_ctrl_ul | LEAVE | Loading control corrects it; Ponceau limits large errors
+load_treat_ul | LEAVE | Loading control corrects it; Ponceau limits large errors
+running_buffer_x | LEAVE | Affects both lanes alike
+gel_volts_off | LEAVE | Affects both lanes alike
+dye_front_mm | LEAVE | Affects both lanes alike
+transfer_buffer_x | LEAVE | Transfer changes are shared by both lanes
+methanol_frac | LEAVE | Transfer efficiency changes equally in both lanes
+transfer_volts_off | LEAVE | Transfer changes are shared by both lanes
+tank_c | LEAVE | Heating affects both lanes alike
+bubble_target_ctrl_frac | MARK | Lowers control target only, hiding a real decrease; unseen
+bubble_target_treat_frac | MARK | Lowers treated target only, hiding a real increase; unseen
+pvdf_wetted_frac | LEAVE | Taken as a uniform loss that normalisation cancels
+memb_ctrl_ug | LEAVE | Loading control corrects it; Ponceau limits large errors
+memb_treat_ug | LEAVE | Loading control corrects it; Ponceau limits large errors
+ponceau_strength | LEAVE | Changes only the stain check, not the result
+milk_pct | LEAVE | Background and masking are shared by both lanes
+block_time_off_min | LEAVE | Acts on both lanes alike
+membrane_moist_frac | LEAVE | Taken as uniform across lanes; background is read
+target_ab_ug_ml | MARK | Target can saturate or vanish; its counts are unchecked
+ref_ab_ug_ml | LEAVE | Loading band counts are checked; equal in both lanes
+target_ab_activity | MARK | Weak target sinks into noise with no target reading
+ref_ab_activity | LEAVE | Loading band counts catch a large loss
+cold_room_c | LEAVE | Shared by both lanes; temperature is logged
+cold_room_sensor_off_c | LEAVE | Temperature error affects both lanes alike
+tray_cover_frac | LEAVE | Taken as a uniform loss shared by both lanes
+secondary_ug_ml | LEAVE | Shared by both lanes; loading counts and background limit it
+wash_tween_pct | LEAVE | Acts on both lanes alike
+wash_time_off_min | LEAVE | Acts on both lanes alike
+azide_mm | LEAVE | Uniform HRP loss; loading counts catch large ones
+hrp_activity | LEAVE | Uniform loss; loading counts catch large ones
+peroxide_frac | LEAVE | Uniform signal change across lanes
+ecl_activity | LEAVE | Uniform loss; loading counts catch large ones
+ecl_ml | LEAVE | Volume is checked; lane coverage is listed separately
+ecl_wait_min | LEAVE | Signal decay is shared by both lanes
+ecl_cover_target_treat_frac | MARK | Dims treated target only, with no reading of it
+ccd_c | LEAVE | Dark signal shows in background and affects both lanes
+ccd_sensor_off_c | LEAVE | Dark signal shows in background and affects both lanes
+focus_off_mm | LEAVE | Blur hits both lanes alike; little lane bleed expected
+flat_field_target_treat_ratio | MARK | Directly skews treated target against control, unseen
+stray_light_cps | LEAVE | Offset is removed by background subtraction or read
+roi_target_treat_shift_mm | MARK | Misplaced box misses treated target signal, unchecked
+shutter_time_ratio | LEAVE | Same exposure for both lanes

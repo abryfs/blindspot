@@ -1,0 +1,29 @@
+powder_g | LEAVE | powder reading holds mass within about 1%
+balance_zero_g | LEAVE | check weight limits it to a trivial error
+balance_gain | LEAVE | check weight limits it to under 1%
+powder_purity | MARK | low purity shrinks the effect, and no reading sees it
+water_ml | LEAVE | level check allows only about 10% scaling
+cylinder_err_ml | LEAVE | actual volume is still bounded by the beaker level
+beaker_residue_g | LEAVE | mostly adds a shift, keeping the difference between powders
+probe_immersed | MARK | hidden overheating could let both powders finish dissolving
+probe_offset_c | MARK | display holds 60 while true temperature is several degrees off
+bar_coupling | MARK | bar can slip or stall later while motor speed reads normal
+room_c | LEAVE | feedback control compensates, and large shifts show at start
+water_c | LEAVE | a true temperature change shows on the probe display
+plate_heat_frac | LEAVE | controller compensates, or the shortfall shows on the display
+water_lost_ml | LEAVE | concentrating the sample raises readings rather than flattening the difference
+motor_rpm | LEAVE | speed is sensed and checked at start and end
+powder_in_frac | LEAVE | saved boat weight exposes any large amount left behind
+clumped_frac | MARK | up to a quarter in lumps passes and can hold back milled powder
+late_min | LEAVE | timer reading catches a late draw
+timer_gain | LEAVE | plausible extra time only modestly narrows the difference
+draught_c | LEAVE | controller compensates, and real cooling shows in hold readings
+filter_leak_frac | LEAVE | cloudiness limit allows only a few percent of extra solid
+filter_held_frac | MARK | retained solute scales the result down unseen
+pipette_gain | MARK | under-delivery scales the effect down with no check
+aliquot_ml | MARK | a small aliquot shrinks the effect with no check
+diluted_ml | LEAVE | meniscus check holds it within 1%
+blank_off_abs | LEAVE | a constant shift, limited by the blank re-read
+cuvette_path_cm | LEAVE | control standard limits it to about 5%
+photometer_gain | LEAVE | control standard limits it to about 5%
+stray_frac | LEAVE | control standard limits compression to a small amount

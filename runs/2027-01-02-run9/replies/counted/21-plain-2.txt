@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | fill level reading limits it to modest dilution
+int_fill_ul | LEAVE | gross underfill breaks electrical readings; small errors barely matter
+electrode_offset_v | MARK | can drift after nulling, shifting true voltage unseen
+temp_c | MARK | can change after thermistor check, altering channel response
+holding_v | MARK | zero-current reading misses it; could inactivate channels or shrink drive
+amp_offset_i_pa | LEAVE | limited by offset reading; baseline shift spares evoked current
+dac_gain | MARK | scales holding and step voltages with no reading
+cell_count | LEAVE | having no cell would fail the seal check
+capture_suction_mbar | LEAVE | failed capture would show in seal resistance
+aperture_res_mohm | LEAVE | in-range values have little effect on current
+seal_suction_mbar | LEAVE | a poor seal is caught by seal readings
+seal_res_gohm | LEAVE | rechecked during recording; in-range leak spares evoked current
+leak_offset_pa | LEAVE | constant baseline shift, assuming evoked current is baseline-subtracted
+breakin_suction_mbar | LEAVE | failed or damaging break-in shows in later readings
+series_res_mohm | MARK | can rise after its check, attenuating the current
+membrane_cap_pf | MARK | a small cell passes the range but gives much less current
+compound_conc_um | MARK | wrong concentration is never measured
+dispense_volume_ul | LEAVE | accepted range allows only a modest dose change
+mix_fraction | MARK | poor mixing keeps compound from the cell, unread
+command_step_v | MARK | wrong step can remove driving force or activation, unread
+amp_gain | MARK | low gain shrinks the trace; seal reading still passes
+filter_fraction | MARK | heavy filtering flattens the peak, unread
+adc_gain | MARK | low gain shrinks digitised current; seal reading still passes

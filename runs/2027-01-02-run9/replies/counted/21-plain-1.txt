@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | Reading stays near 100, so dilution change is small
+int_fill_ul | LEAVE | No route to a large effect loss
+electrode_offset_v | MARK | Unread later drift shifts true voltage and driving force
+temp_c | MARK | Unread later drift changes channel current and kinetics
+holding_v | MARK | Unchecked shift changes channel availability
+amp_offset_i_pa | LEAVE | Additive baseline shift; peak effect is kept
+dac_gain | MARK | Scales the command voltage with no reading to catch it
+cell_count | LEAVE | Capture and seal readings would catch it
+capture_suction_mbar | LEAVE | Aperture and seal readings would catch it
+aperture_res_mohm | LEAVE | Reading is in range and the effect is small
+seal_suction_mbar | LEAVE | Seal reading checks the outcome
+seal_res_gohm | LEAVE | Leak is additive and the reading is bounded
+leak_offset_pa | LEAVE | Additive offset, not a loss of the effect
+breakin_suction_mbar | LEAVE | Series resistance and capacitance readings catch it
+series_res_mohm | MARK | Later rise causes voltage error and filtering, with no recheck
+membrane_cap_pf | LEAVE | In-range reading, and it only affects transients
+compound_conc_um | MARK | No reading covers it, and a low value removes the effect
+dispense_volume_ul | LEAVE | Reading range limits the error to a small concentration change
+mix_fraction | MARK | Unread, and poor mixing lowers the dose
+command_step_v | MARK | Unread, and a smaller step cuts the current
+amp_gain | MARK | Unread, and it scales the recorded current
+filter_fraction | MARK | Unread, and it attenuates the peak
+adc_gain | MARK | Unread, and it scales the digitised peak

@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | shared by both sets; caliper limits it
+glass_id_mm | LEAVE | shared by both sets; set A resistance limits the loss
+filament_offcentre_mm | LEAVE | affects both sets alike; checked by eye
+filament_gain | MARK | can drift before set B; heat time has slack
+ramp_trip_off_units | LEAVE | shifts program heat for both sets alike
+heat_shift_a_units | MARK | can raise set A resistance within range
+velocity_off_units | MARK | unread velocity error can raise set A resistance
+tip_a_um | MARK | finer A tip narrows difference, still passes
+cone_a_deg | MARK | narrower A taper raises A; angle not read
+heat_shift_b_units | MARK | can coarsen B tips within heat-time range
+velocity_shift_b_units | MARK | directly cancels the treatment; no velocity reading
+tip_b_um | MARK | wider B tip lowers B; width not read
+cone_b_deg | MARK | blunter B taper within range lowers B
+scope_scale | LEAVE | only changes a measurement, not the pipettes
+tip_chip_a_um | LEAVE | lowers A, which widens the difference
+tip_chip_b_um | MARK | lowers B resistance; no later check
+dust_a_frac | MARK | raises A resistance while still in range
+dust_b_frac | LEAVE | raises B, which widens the difference
+internal_mM | LEAVE | osmometer limits it; acts on both sets
+osmometer_off_mosm | LEAVE | only changes a reading, not the resistances
+fill_height_mm | LEAVE | little effect on resistance
+bubble_a_frac | MARK | raises A resistance while still in range
+bubble_b_frac | LEAVE | raises B, which widens the difference
+bath_temp_c | LEAVE | small effect within thermometer range
+wire_kohm | LEAVE | at most a small added series resistance
+ground_kohm | LEAVE | at most a small added series resistance
+holder_leak_ns | MARK | shunt compresses difference, especially if it starts before B
+pulse_gain | LEAVE | scales both alike; set A range limits the loss
+current_gain | MARK | can change after A and shrink B's value
+electrode_offset_mv | LEAVE | steady offset does not alter pulse-evoked current
+clog_a_frac | MARK | raises A resistance while still in range
+clog_b_frac | LEAVE | raises B, which widens the difference
+tip_depth_b_mm | LEAVE | depth barely affects resistance within range

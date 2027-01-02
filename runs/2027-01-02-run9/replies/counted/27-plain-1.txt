@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | Shifts both reservoirs alike; run times limit it
+ec_std_ms | LEAVE | Common dosing shift, bounded by run times
+std_temp_c | LEAVE | Small common shift in conductivity
+probe_temp_off_c | LEAVE | Common to both; temperature and dosing checks limit it
+ph_slope_mv | LEAVE | Common pH shift, bounded by calibration, acid totals, logs
+ph_offset_mv | LEAVE | Common pH shift, bounded by acid totals and logs
+ph_buffer7 | LEAVE | Calibration offset check limits the pH error
+ph_buffer4 | LEAVE | Calibration slope check limits the pH error
+fill_meter_gain | LEAVE | Sight tubes bound both volumes
+ctrl_water_l | LEAVE | Sight tube limits it to a minor change
+treat_water_l | LEAVE | Sight tube limits it to a minor change
+source_ec_ms | LEAVE | Direct reading keeps it low, same for both
+chiller_off_c | LEAVE | Separate water temperature readings catch large errors
+water_c | LEAVE | Logged and displayed within a narrow band
+stock_a_g_l | LEAVE | Affects both; run times limit the imbalance
+stock_b_g_l | LEAVE | Affects both; run times limit the imbalance
+pump_a_ml_s | LEAVE | Affects both; run times limit the imbalance
+pump_b_ml_s | LEAVE | Affects both; run times limit the imbalance
+ctrl_salt_a_g | LEAVE | Conductivity bounds it; modest growth effect
+ctrl_salt_b_g | LEAVE | Conductivity bounds it; modest growth effect
+treat_salt_a_g | LEAVE | Conductivity bounds it; modest growth effect
+treat_salt_b_g | LEAVE | Conductivity bounds it; modest growth effect
+raw_ph | LEAVE | Dosing to set point absorbs it
+acid_mol_l | LEAVE | Dosing to set point absorbs it
+ctrl_ph | LEAVE | Controller and logged pH bound it
+treat_ph | LEAVE | Controller and logged pH bound it
+supp_cylinder_gain | MARK | Level reads correct while delivered iron is wrong
+supp_stock_mg_ml | MARK | Weak stock gives little iron, volume looks right
+supp_active_frac | MARK | Inactive chelate is invisible to every reading
+treat_supp_mg | MARK | Iron lost or not delivered goes unseen
+ctrl_supp_mg | MARK | Iron contaminating control erases the difference
+ctrl_seedling_g | LEAVE | Seedling mass reading bounds the head start
+treat_seedling_g | LEAVE | Seedling mass reading bounds the handicap
+ctrl_flow_l_min | LEAVE | Rotameters bound it; little growth effect
+treat_flow_l_min | LEAVE | Rotameters bound it; little growth effect
+quantum_gain | MARK | Both canopies could be dim while reading normal
+ctrl_ppfd | MARK | Can brighten after the only light check
+treat_ppfd | MARK | Can dim after the only light check
+air_sensor_off_c | MARK | Room could stunt growth while displays look normal
+air_c | LEAVE | Room display and log would show it
+oxygen_mg_l | LEAVE | Handheld meter reading bounds it
+photoperiod_h | LEAVE | Light logger bounds it tightly
+harvest_slip_days | LEAVE | Harvest log bounds it to half a day
+ctrl_wet_g | MARK | Water left on control shoots hides the gain
+treat_wet_g | LEAVE | Drier treated shoots lose only about a gram
+balance_gain | LEAVE | Check weight bounds it
+balance_zero_g | LEAVE | Taring removes it
+tub_g | LEAVE | Taring removes the tub mass
+ctrl_wilt_frac | LEAVE | Less control wilting changes almost nothing
+treat_wilt_frac | MARK | Wilted treated shoots lose mass unseen

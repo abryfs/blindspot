@@ -1,0 +1,27 @@
+tc_off_c | MARK | Curie window and later drift allow a few degrees of temperature error
+tc_gap_mm | MARK | A later gap change alters thermal lag, possibly unseen by its own thermocouple
+curie_std_err_c | LEAVE | Affects only the verification reading, not the sample temperatures
+balance_gain | MARK | A drift after the check shifts the large pan load, faking early loss
+checkweight_err_mg | LEAVE | Affects only the check, not the sample data
+mfc_gain | MARK | Near-zero true flow can leave air in the furnace while the display reads normal
+cylinder_bar | LEAVE | Loss of supply would show on the gauge or logged flow
+n2_o2_pct | MARK | Oxygen in the gas lowers degradation temperature, and nothing measures it
+seal_leak_ml_min | MARK | Air ingress can cause early oxidative loss without any reading changing
+pan_mg | LEAVE | Tared out
+pan_residue_mg | MARK | Tared residue that burns off later counts as sample loss
+hang_drag_frac | MARK | A change after taring shifts the pan's weight and can mimic early loss
+balance_zero_mg | MARK | Drift during the ramp moves the 5 percent point unnoticed
+sample_mg | LEAVE | The accepted mass range limits it to a minor effect
+moisture_mg | LEAVE | Drying removes it, and large amounts fail the drying-loss limit
+static_mg | MARK | Charge decaying after the dry mass is stored looks like mass loss
+treated_frac | MARK | Untreated material dilutes the effect, and no reading checks identity
+furnace_c | LEAVE | A wrong drying temperature shows on the thermocouple
+heater_frac | LEAVE | A weak heater would fail the ramp rate or end temperature
+hold_timer_off_min | LEAVE | Hold length has little effect on the degradation temperature
+furnace_o2_pct | MARK | Oxygen causes early degradation and has no reading
+rate_scale | LEAVE | The rate limits keep the temperature shift negligible
+buoyancy_mg | MARK | A wrong baseline of up to about 1 mg can move the 5 percent point substantially
+vibration_mg | LEAVE | Noise within the accepted limit is too small to matter
+ref_err_c | MARK | The reference window allows several degrees of error, directly cancelling the shift
+cursor_off_pct | MARK | Reading at the wrong loss level changes the temperature with no check
+smoothing_shift_c | MARK | It shifts the result directly, and no reading tests it

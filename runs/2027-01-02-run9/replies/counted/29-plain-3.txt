@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | caliper-limited, and affects both sets alike
+glass_id_mm | LEAVE | shared by both sets; set A range limits the shrinkage
+filament_offcentre_mm | LEAVE | eye check limits it; common to both pulls
+filament_gain | MARK | can drift after set A, altering only B within time limits
+ramp_trip_off_units | LEAVE | shifts the program heat for both sets
+heat_shift_a_units | MARK | can raise A's resistance while A's checks pass
+velocity_off_units | LEAVE | taken as a puller-wide offset shared by both sets
+tip_a_um | MARK | narrower A tip raises A within accepted limits
+cone_a_deg | MARK | narrower A taper raises A; angle not read
+heat_shift_b_units | MARK | can widen B tips; heat time is a loose check
+velocity_shift_b_units | MARK | can cancel the treatment itself; no reading senses velocity
+tip_b_um | MARK | wider B tip lowers B; width and resistance unchecked
+cone_b_deg | MARK | accepted angle band still allows a sizeable drop in B
+scope_scale | LEAVE | changes only the reading, not resistance
+tip_chip_a_um | LEAVE | lowers A, which enlarges the difference
+tip_chip_b_um | MARK | lowers B, possibly after inspection
+dust_a_frac | MARK | raises A and can stay within A's range
+dust_b_frac | LEAVE | raises B, so does not flatten the result
+internal_mM | LEAVE | osmometer range holds it close to normal
+osmometer_off_mosm | LEAVE | reading error only, with negligible effect on resistance
+fill_height_mm | LEAVE | hardly affects resistance
+bubble_a_frac | MARK | raises A and can stay within A's range
+bubble_b_frac | LEAVE | raises B, so does not flatten the result
+bath_temp_c | LEAVE | within thermometer range, only a small change
+wire_kohm | LEAVE | small series addition; cancels or raises B
+ground_kohm | LEAVE | small series addition; cancels or raises B
+holder_leak_ns | MARK | parallel leak compresses the difference while A passes
+pulse_gain | LEAVE | scales both sets; set A range limits the loss
+current_gain | MARK | can rise after A, lowering only B's resistance
+electrode_offset_mv | LEAVE | DC offset drops out of the pulse-evoked current step
+clog_a_frac | MARK | raises A and can stay within A's range
+clog_b_frac | LEAVE | raises B, so does not flatten the result
+tip_depth_b_mm | LEAVE | depth barely affects resistance

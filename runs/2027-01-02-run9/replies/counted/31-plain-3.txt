@@ -1,0 +1,41 @@
+balance_off_g | LEAVE | Medium strength change hits both arms equally
+powder_g | LEAVE | Balance reading is tightly checked and affects both arms
+pourer_off_ml | LEAVE | Plate weight is checked and affects both arms
+agar_ml | LEAVE | Plate weight is checked and affects both arms
+surface_water_ul | LEAVE | Hits both arms alike, so the ratio holds
+contaminant_cfu | MARK | Extra colonies on the treated plate mask a low survivor count
+densitometer_off_od | LEAVE | Same start density in both arms, so the ratio is unchanged
+suspension_od | LEAVE | Same start density in both arms, so the ratio is unchanged
+cfu_per_ml_per_od | LEAVE | Scales both arms equally
+cells_per_clump | MARK | Clumps survive if any one cell survives, so kill looks smaller
+bath_probe_off_c | MARK | A cold true bath slows the agent while the display stays in range
+bath_c | LEAVE | Display is read in s2 and s3, so a large error would be caught
+agent_stock_mg_ml | MARK | A weak stock lowers the dose and no reading checks it
+agent_pipette_off_ul | MARK | A short dose lowers the effect and no reading checks it
+contact_late_min | LEAVE | The timer reading limits it, and a late neutraliser only adds kill
+neutraliser_active_frac | LEAVE | Poor neutralising adds carryover kill, not less
+transfer_off_ul | LEAVE | Checked by weighing and affects both arms
+diluent_off_ul | LEAVE | Hits both arms equally
+settled_frac | LEAVE | Affects both arms equally
+control_dilution | MARK | A control dilution below nominal lowers the control count and shrinks the reduction, with the control count still in range
+treated_dilution | MARK | A treated dilution above nominal raises the treated count, and no reading checks the treated plate
+spread_pipette_off_ul | LEAVE | Affects both plates equally
+control_plated_ul | MARK | Less control volume plated lowers the control count and shrinks the reduction, with the count still in range
+treated_plated_ul | LEAVE | Limited to at most 2× (about 0.3 log)
+spreader_c | LEAVE | Proportional loss on both plates
+spread_cover_frac | LEAVE | Affects both plates equally
+incubator_probe_off_c | LEAVE | Affects both arms equally
+incubator_c | LEAVE | Affects both arms equally
+incubation_off_h | LEAVE | Affects both arms equally
+agar_loss_frac | LEAVE | Affects both arms equally
+condensate_frac | LEAVE | Affects both arms equally
+colony_mm | MARK | Large colonies merge on the crowded control plate and undercount it, while the sparse treated plate is unaffected
+lamp_rel | LEAVE | Blank and dot checks constrain it, and it hits both plates alike
+stray_light_gl | LEAVE | Blank grey level and object count check it
+camera_height_off_mm | LEAVE | The scale and dot readings check it
+focus_off_mm | LEAVE | The dot count checks it
+scale_target_mm | LEAVE | The scale and dot readings check it
+stage_specks | MARK | Specks appearing after setup count as colonies on the treated plate
+plate_offset_mm | LEAVE | Affects both plates equally
+lens_smear_frac | LEAVE | Affects both plates equally
+marker_spots | MARK | Spots counted as colonies set a floor on the treated count while the control stays in range

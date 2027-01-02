@@ -1,0 +1,33 @@
+cell_temp_c | LEAVE | Probe readings at s5 and s7 would catch a real shift
+bath_sensor_off_c | LEAVE | Real temperature shift would show on the block probe
+block_probe_off_c | LEAVE | Only the probe reading is wrong, not the chemistry
+wavelength_off_nm | LEAVE | Changes amplitude, not the rate constant
+lamp_level | LEAVE | Amplitude only
+detector_dark_v | LEAVE | Offset only, rate constant unchanged
+stray_light_frac | LEAVE | Small effect on the fitted rate
+buffer_ph | LEAVE | pH meter reading catches it
+ph_meter_off | LEAVE | Would shift reference and activator rates alike, and the reference rate is range-checked
+enzyme_stock_um | LEAVE | A280 check, and the error is common to both arms
+enzyme_pipette_gain | LEAVE | A280 check, and the error is common to both arms
+enzyme_um | LEAVE | A280 check, and the error is common to both arms
+enzyme_active_frac | MARK | Loss of active enzyme after the reference shots cancels the increase, unread
+nadh_stock_um | LEAVE | Bench A340 reading catches it
+nadh_um | LEAVE | Rate constant barely depends on NADH
+activator_stock_mm | MARK | Too little activator kills the effect, and nothing reads its concentration
+activator_um | MARK | Too little activator kills the effect, and nothing reads its concentration
+activator_dissolved_frac | MARK | Precipitation removes activator, and turbidity is only saved
+dmso_extra_pct | MARK | Extra DMSO could inhibit the enzyme in the activator arm, and nothing reads it
+line_flush_ul | LEAVE | Flushed volume reading catches it
+bubble_ul | LEAVE | Drive time and jump checks, and the effect is mostly noise
+sample_lag_c | LEAVE | Shifts both arms equally, and the reference rate is range-checked
+regulator_off_bar | LEAVE | Drive time reading catches it
+plunger_leak_frac | LEAVE | Drive time reading catches it
+shot_volume_ul | LEAVE | Drive time reading catches it
+trigger_late_ms | LEAVE | Hits both arms equally, and the early absorbance reading checks it
+clock_scale | LEAVE | Scales both arms equally, so the increase is not removed
+swap_flush_ul | LEAVE | Flushed volume reading catches it
+swap_bubble_ul | LEAVE | Jump and drive time checks
+activator_adsorbed_frac | MARK | Activator lost to surfaces after the swap, unread
+mixer_blocked_frac | LEAVE | Drive time reading catches it
+room_light_v | LEAVE | Offset only, rate constant unchanged
+scatter_rise_a_per_s | MARK | A rising baseline distorts the activator-arm fit, and only a saved reading could hint at it

@@ -1,0 +1,34 @@
+soil_start_frac | LEAVE | UV clean removes it; water-break catches bad residue
+uv_lamp_rel | LEAVE | a weak lamp leaving much soil fails water-break
+uv_extra_min | LEAVE | timer limits the error to a minute or two
+soil_frac | LEAVE | water-break test limits leftover soil to little effect
+silane_ml | LEAVE | syringe scale holds it near 1 ml
+stock_active_frac | MARK | degraded silane gives a weak coating, and no reading tests activity
+bath_water_ppm | MARK | moderate water can use up silane before haze is visible
+dip_extra_min | LEAVE | dip timer catches a short dip
+oven_c | LEAVE | a wrong temperature shows on the oven display
+oven_sensor_off_c | MARK | display can read 110 while the true cure temperature is far lower
+loose_silane_ug | LEAVE | trace residue hardly lowers the angle
+cure_extra_min | LEAVE | cure timer catches a short cure
+air_film_frac | MARK | a film over the coating can mask it, unseen by any reading
+mm_per_px | LEAVE | angle does not depend on image scale
+ball_true_mm | LEAVE | affects only scale, not angle
+pixel_aspect | LEAVE | volume check limits distortion to a few degrees
+camera_roll_deg | LEAVE | tilts left and right oppositely, so the mean holds
+blur_px | LEAVE | edge-width checks limit it
+backlight_rel | LEAVE | grey-level checks catch it
+level_err_deg | LEAVE | small tilt barely changes the mean angle
+stage_tilt_deg | LEAVE | large tilt shows as left-right difference; mean barely moves
+finger_frac | MARK | skin oils and salts can spoil the drop spot unnoticed
+humidity_pct | LEAVE | little effect on a 10-second static angle
+room_c | LEAVE | water angle barely changes with room temperature
+water_tension_mn_m | MARK | contamination after the hanging-drop check would lower the angle
+syringe_air_ul | LEAVE | volume errors are caught, and angle is insensitive to volume
+pump_gain | LEAVE | drop volume readings catch it
+drop_ul | LEAVE | volume is checked, and angle barely depends on it
+settle_extra_s | LEAVE | volume check limits evaporation to a modest angle loss
+fall_mm | LEAVE | impact spreading costs only part of the hysteresis
+drop_offset_mm | LEAVE | little effect on angle; gross offset spoils image checks
+baseline_off_px | MARK | misplaced baseline lowers both angles equally, and no stopping check sees it
+baseline_rot_deg | LEAVE | shows as left-right difference; mean barely changes
+threshold_off_frac | LEAVE | with a sharp edge, outline shifts only slightly

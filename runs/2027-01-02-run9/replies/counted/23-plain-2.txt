@@ -1,0 +1,37 @@
+room_c | LEAVE | only affects the wall-temperature comparison
+body_c | LEAVE | real temperature is sensed and corrected for
+thermistor_off_c | MARK | late upward drift shrinks post volume, within limits
+pressure_hpa | LEAVE | negligible effect on volume correction
+baro_off_hpa | LEAVE | accepted range limits error to a trivial amount
+hours_since_inhaler | MARK | passing 4 h may leave bronchodilator still acting
+recall_off_h | LEAVE | misreports only; actual inhaler timing unchanged
+sensor_gain | MARK | drop after calibration is never rechecked
+screen_clog_frac | LEAVE | shared by both sessions, or later clogging raises post
+nonlin_per_l_s | MARK | change after verification can under-read post blows
+sensor_zero_l_s | MARK | drift after the second zero biases post volume
+filter_kpa_s_l | MARK | wet or blocked filter can impede post blows
+syringe_l | LEAVE | scales both results almost equally
+syringe_leak_l | LEAVE | scales both results almost equally
+pre_draft_l_s | MARK | draft captured in zeroing can inflate baseline
+pre_inhale_frac | LEAVE | shortfall lowers baseline, which does not hide gain
+pre_effort_frac | LEAVE | weak baseline does not hide a gain
+pre_leak_frac | LEAVE | leak lowers baseline, which does not hide gain
+pre_slow_start_l | LEAVE | little room to raise baseline FEV1
+pre_blow_s | LEAVE | blow length barely affects FEV1
+puff_miscount | LEAVE | counter error only; dose unchanged
+puffs_given | LEAVE | a meaningful shortfall stops at the counter
+puff_ug | MARK | weak or empty canister still counts puffs
+spacer_loss_frac | MARK | drug lost in spacer is unmeasured
+lung_frac | MARK | poor inhaler technique is unmeasured
+timer_off_min | LEAVE | display error only; actual wait unchanged
+wait_min | LEAVE | waits passing the timer still allow most response
+bench_warming_c | LEAVE | warming is sensed and corrected for
+smoked_cigs | MARK | smoking can constrict airways, no reading sees it
+post_draft_l_s | MARK | draft captured in zeroing can lower post volume
+post_inhale_frac | MARK | incomplete breath lowers post FEV1 unnoticed
+post_effort_frac | MARK | consistently weak blows still pass spread check
+post_leak_frac | MARK | mouth leak lowers post FEV1 unnoticed
+post_slow_start_l | LEAVE | back-extrapolation limit keeps FEV1 effect small
+post_blow_s | LEAVE | blow length barely affects FEV1
+copy_off_pre_l | MARK | transcription error is saved but doesn't stop
+copy_off_post_l | MARK | transcription error is saved but doesn't stop

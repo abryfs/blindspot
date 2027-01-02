@@ -1,0 +1,25 @@
+stock_ng_ul | LEAVE | concentration shifts that pass affect shearing only weakly
+stock_length_bp | MARK | degraded stock already fills the window, and nothing checks input length
+fluorometer_gain | LEAVE | at most a modest concentration error, little effect on shearing
+dna_ul | LEAVE | volume and tape checks limit it; concentration matters little
+te_ul | LEAVE | level check limits it to a mild dilution change
+pipette_gain | LEAVE | errors that pass the level check are too small to matter
+bath_c | LEAVE | thermometer readings catch large warming; small shifts matter little
+thermometer_off_c | LEAVE | distorts only the reading, not the ice bath's real temperature
+ice_gap_frac | MARK | tube can overheat while the bath thermometer reads normal
+tip_height_mm | MARK | probe can slip after the only height check, spoiling shearing
+wall_gap_mm | MARK | tip touching the wall loses shearing energy, and nothing reads it
+amplitude_gain | MARK | display shows the setting; wide power limits pass a weak output
+tip_pitting_frac | MARK | tolerated or later erosion can weaken cavitation unnoticed
+joint_loose_frac | MARK | can loosen mid-run, wasting power that still reads as normal
+pulse_on_s | LEAVE | timing limits keep the dose change modest
+pulse_off_s | MARK | short rests overheat the sample, and no reading times them
+foam_frac | MARK | foam can develop after the early look and stall shearing
+cycles_done | LEAVE | counter reads it directly with a tight limit
+lost_ul | LEAVE | losing some volume barely changes the fragment percentage
+sample_load_ul | LEAVE | percentage is a ratio, and tape concentration limits extremes
+buffer_load_ul | LEAVE | strip level check limits it; ratio is hardly affected
+unmixed_frac | LEAVE | mainly changes signal amount, not the size proportions
+ladder_scale | MARK | missizing moves the 150–700 bp window, with no sizing check
+dye_gain | LEAVE | scales all signal alike, so the percentage holds
+baseline_fu | MARK | added background dilutes the percentage and compresses differences

@@ -1,0 +1,29 @@
+powder_g | LEAVE | Powder display holds the mass close to 4 g
+balance_zero_g | LEAVE | Check weight limits it to a trivial error
+balance_gain | LEAVE | Check weight limits it to well under 1%
+powder_purity | MARK | No reading sees it; inert material shrinks the measured effect
+water_ml | LEAVE | Beaker graduations limit it to about 10%
+cylinder_err_ml | LEAVE | Beaker graduations limit it to about 10%
+beaker_residue_g | LEAVE | Small added offset, which does not shrink a between-run difference much
+probe_immersed | MARK | Display can read 60 while water runs much hotter, letting unmilled powder catch up
+probe_offset_c | MARK | Can drift after the cold check; controller holds display at 60 with wrong water temperature
+bar_coupling | MARK | Bar can stall after the vortex check while motor speed still reads 400
+room_c | LEAVE | Temperature control compensates for room changes
+water_c | LEAVE | Immersed probe would show it in the steady and hold readings
+plate_heat_frac | LEAVE | A damaging shortfall would show on the probe display
+water_lost_ml | LEAVE | Mainly concentrates the sample, which raises results rather than flattening them
+motor_rpm | LEAVE | Speed is read at the start and end of the hold
+powder_in_frac | LEAVE | Saved boat weight limits the loss to a few percent
+clumped_frac | LEAVE | Lump check caps it, leaving a limited loss of effect
+late_min | LEAVE | Bench timer reading would show a late sample
+timer_gain | LEAVE | Even a large timer error changes the difference only modestly
+draught_c | LEAVE | Heater compensates, and probe extremes would show a shortfall
+filter_leak_frac | LEAVE | Cloudiness limit allows only a few percentage points of solid
+filter_held_frac | MARK | Filter can retain dissolved material unseen, scaling down the effect
+pipette_gain | MARK | Nothing checks delivered volume; under-delivery shrinks the effect
+aliquot_ml | MARK | No reading checks the aliquot; a small one shrinks the effect
+diluted_ml | LEAVE | Meniscus check holds it within 1%
+blank_off_abs | LEAVE | Control standard limits it, and an offset barely affects differences
+cuvette_path_cm | LEAVE | Control standard limits it to about 5%
+photometer_gain | LEAVE | Control standard limits it to about 5%
+stray_frac | LEAVE | Control standard limits the compression to a small amount

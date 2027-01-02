@@ -1,0 +1,21 @@
+cells_per_well | MARK | In-range counts still allow much weaker signal, or O2 running out
+seed_pipette_off_ul | MARK | Counter likely misses delivery error; changes cells actually in well
+media_depth_mm | MARK | Unread; deeper media adds O2 and dilutes the depletion
+probe_vol_ul | LEAVE | Accepted range limits it to a modest change
+probe_conc | MARK | Unmeasured; weak probe shrinks the rise while baseline can pass
+probe_pipette_off_ul | MARK | Pipette's reported volume likely misses its own offset
+oil_vol_ul | LEAVE | Run-stopping range keeps an adequate overlay
+seal_gap_frac | MARK | Unread leak lets O2 back in and flattens the signal
+oil_pipette_off_ul | MARK | Reported volume may hide a thin overlay that leaks O2
+plate_c | LEAVE | Well temperature readings should hold it near 37 C
+thermostat_off_c | LEAVE | Well temperature readings should expose a meaningful shift, assuming independent probes
+temp_gradient_c | MARK | Sample wells can be off-temperature while the sensed spot passes
+reader_gain | MARK | Baseline range permits a large loss of signal scale
+lamp_intensity | MARK | Dim lamp shrinks the rise while baseline stays in range
+dark_offset | LEAVE | Constant offset cancels between baseline and endpoint
+elapsed_min | MARK | Unread; wrong duration shrinks the rise or exhausts O2
+o2_start_frac | MARK | Low starting O2 can run out and cap consumption
+photobleach_frac | MARK | Lowers endpoint glow after baseline, masking the rise
+refocus_off | MARK | Endpoint-only focus change can shrink the signal unseen
+stray_light | LEAVE | Mostly adds a constant, preserving the difference between wells
+endpoint_gain_drift | MARK | Rescales endpoint only, with no reading to catch it

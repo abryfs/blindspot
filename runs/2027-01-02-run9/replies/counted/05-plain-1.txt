@@ -1,0 +1,33 @@
+cell_temp_c | LEAVE | A hidden shift is at most about 1 C, which scales both rates equally
+bath_sensor_off_c | LEAVE | A small hidden temperature error scales both rates equally
+block_probe_off_c | LEAVE | A small hidden temperature error scales both rates equally
+wavelength_off_nm | LEAVE | Changes amplitude only, not the rate constant
+lamp_level | LEAVE | Changes amplitude only, not the rate constant
+detector_dark_v | LEAVE | Changes amplitude only, not the rate constant
+stray_light_frac | LEAVE | At these low absorbances it affects amplitude, not rate
+buffer_ph | LEAVE | The reference rate reading limits how far pH can drift
+ph_meter_off | LEAVE | The reference rate reading limits how far pH can drift
+enzyme_stock_um | LEAVE | Scales both rates, and the A280 and reference rate readings constrain it
+enzyme_pipette_gain | LEAVE | Scales both rates, and the reference rate reading constrains it
+enzyme_um | LEAVE | Scales both rates, and the reference rate reading constrains it
+enzyme_active_frac | MARK | It can drop after the reference fit, and the activator shots have no rate reading
+nadh_stock_um | LEAVE | The NADH A340 reading constrains it
+nadh_um | LEAVE | NADH is the limiting substrate, so the rate constant barely depends on it
+activator_stock_mm | MARK | Too little activator removes the effect, and no reading checks activator concentration
+activator_um | MARK | Too little activator removes the effect, and no reading checks activator concentration
+activator_dissolved_frac | MARK | Undissolved activator can appear after the turbidity check and removes the effect
+dmso_extra_pct | MARK | Extra DMSO in the activator portion can inhibit the enzyme and offset the gain
+line_flush_ul | LEAVE | The flushed volume reading constrains it
+bubble_ul | LEAVE | Adds noise, not a systematic loss of effect
+sample_lag_c | LEAVE | Scales both rates equally, and the reference rate reading constrains it
+regulator_off_bar | LEAVE | The drive time reading catches it
+plunger_leak_frac | LEAVE | The drive time reading catches it
+shot_volume_ul | LEAVE | Does not change the rate constant
+trigger_late_ms | LEAVE | Affects amplitude, not the rate constant
+clock_scale | LEAVE | At most about a 20% scaling of both rates
+swap_flush_ul | LEAVE | The flushed volume reading constrains it
+swap_bubble_ul | LEAVE | Adds noise, not a systematic loss of effect
+activator_adsorbed_frac | MARK | Adsorption can strip the activator after the checks, and no reading covers it
+mixer_blocked_frac | LEAVE | The drive time reading would catch it
+room_light_v | LEAVE | Adds an offset, with little effect on the rate constant
+scatter_rise_a_per_s | LEAVE | Too slow to matter over the millisecond trace

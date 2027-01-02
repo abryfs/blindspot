@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | gauge and log show it
+gauge_gain | LEAVE | alters only the gauge reading
+source_c | LEAVE | thermocouple and log show it
+source_tc_off_c | LEAVE | present before calibration, internal standard cancels it
+spray_kv | LEAVE | readback and log show it
+spray_off_kv | LEAVE | response change cancels in the ratio
+source_clean | LEAVE | analyte and internal standard lose equally
+calibrant_mass_off_da | LEAVE | both channels shift alike, ratio holds
+mass_shift_da | LEAVE | internal standard cancels the signal loss
+peak_width_da | LEAVE | ratio and calibration largely absorb it
+infusion_delivery | LEAVE | affects only the tuning infusion
+multiplier_gain | LEAVE | gain cancels in the ratio
+organic_frac | LEAVE | large shifts show in retention time
+pump_flow_ml_min | LEAVE | pressure and retention time show it
+leak_frac | LEAVE | pressure and retention time show it
+column_c | LEAVE | oven readings show it, ratio holds
+column_tc_off_c | LEAVE | calibration and internal standard absorb it
+column_block | LEAVE | pressure shows it, ratio holds
+stock_ng_ml | LEAVE | independent QC catches a large scale error
+cal_pipette_gain | LEAVE | water weighing and QC catch it
+balance_gain | LEAVE | check weight exposes any large error
+cal_is_ul | MARK | low volume shrinks sample results; QC shares it
+qc_ng_ml | LEAVE | changes only the QC, not samples
+sample_ul | MARK | by-eye limits allow 30% less plasma
+sample_is_ul | MARK | excess lowers results by a third within limits
+sample_dilution | MARK | shrinks the rise, no reading detects it
+sample_intact_frac | MARK | analyte lost before analysis, unseen
+sample_recovery | LEAVE | internal standard corrects for losses
+recon_ul | LEAVE | dilutes analyte and internal standard equally
+carryover_frac | LEAVE | post-calibrator blank catches large carryover
+inject_delivery | LEAVE | injection volume cancels in the ratio
+is_impurity_frac | LEAVE | constant offset cancels in the difference
+background_area | LEAVE | constant offset cancels in the difference
+autosampler_c | LEAVE | tray sensor and log show it
+autosampler_tc_off_c | LEAVE | closing QC exposes large degradation in vials
+swap_frac | MARK | mixed-up samples flatten the difference, unseen
+matrix_suppression | LEAVE | co-eluting internal standard corrects it
+queue_hours | LEAVE | closing QC shows time-related loss
+window_off_min | LEAVE | clips both peaks alike, ratio holds
+analyte_cut_frac | MARK | lowers sample results, no reading checks it
+is_cut_frac | LEAVE | raises the ratio, so cannot flatten the rise

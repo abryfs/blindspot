@@ -1,0 +1,40 @@
+room_c | LEAVE | shifts all wells alike; ratio to standards holds
+hvac_off_c | LEAVE | temperature change is common to all wells
+room_probe_off_c | LEAVE | only misreports temperature; no loss of extract signal
+lamp_aged_frac | LEAVE | scales all wells; standard line compensates
+lamp_output | LEAVE | common scaling cancels in the fit
+reagent_c | LEAVE | same dye temperature in every well
+manual_pip_gain | LEAVE | one shared dye mix; standards compensate
+dye_stock_ul | LEAVE | common to all wells; gross errors disturb readings
+buffer_ml | LEAVE | shared dilution cancels against standards
+dye_potency | LEAVE | weakens standards and extract alike
+trough_ml | LEAVE | volume only; checked and no selective loss
+disp_gain | LEAVE | all wells alike; large errors shift trough level
+lld_off_mm | LEAVE | acts on dispensing generally; trough level or standards expose it
+reagent_std_ul | LEAVE | distorts the line, which the control checks
+reagent_smp_ul | MARK | can spoil extract wells only; trough barely notices
+small_vol_gain | LEAVE | standards, control and extract scale together
+std_strength | LEAVE | control read-back limits the bias
+std_low_ul | LEAVE | fit and control checks limit the bias
+std_mid_ul | LEAVE | fit and control checks limit the bias
+std_high_ul | LEAVE | slope error is bounded by the control
+blank_dna_ng | LEAVE | large contamination upsets blank, fit or control
+sample_ul | MARK | under-delivers extract alone; control unaffected
+control_ul | LEAVE | touches only the control, not the extract
+control_strength | LEAVE | does not change the extract's signal
+tip_clog_frac | MARK | partial clog can short extract within pressure limits
+carryover_ng | LEAVE | adds DNA; does not remove extract signal
+shaker_motor_frac | LEAVE | tachometer catches meaningful speed errors
+plate_slip_frac | LEAVE | poor mixing hits standards and control too
+spin_frac | LEAVE | centrifuge display shows a weak spin
+mix_frac | LEAVE | assumed plate-wide, so largely cancels in the fit
+smp_bubble_frac | MARK | bubbles in extract wells escape every check
+plate_c | LEAVE | uniform temperature effect cancels
+edge_diff_c | LEAVE | modest temperature effect; control and standards constrain it
+stray_klux | LEAVE | photobleaching is shared across wells
+hold_timer_frac | LEAVE | same hold for all wells
+reader_gain | LEAVE | common gain cancels in the fit
+dark_counts | LEAVE | offset is absorbed by the intercept
+focus_off_mm | LEAVE | affects all wells similarly
+carrier_shift_mm | LEAVE | plate-wide signal loss cancels or shows in standards
+scan_lamp_drift | LEAVE | control read in the same scan exposes large drift

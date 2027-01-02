@@ -1,0 +1,40 @@
+room_c | LEAVE | bench logger sees it; temperature shifts all wells alike
+hvac_off_c | LEAVE | bench logger stops large shifts
+room_probe_off_c | LEAVE | only skews the logger, not the chemistry
+lamp_aged_frac | LEAVE | standards scale the same; self-test catches severe ageing
+lamp_output | LEAVE | common to all wells, so the standard line cancels it
+reagent_c | LEAVE | shared working dye affects all wells alike
+manual_pip_gain | LEAVE | changes dye strength for every well equally
+dye_stock_ul | LEAVE | shared by all wells; severe shortage disturbs standards
+buffer_ml | LEAVE | shared dilution; graduations catch large errors
+dye_potency | LEAVE | standards lose signal along with the extract
+trough_ml | LEAVE | volume checks catch meaningful errors
+disp_gain | LEAVE | same dispense error in all wells largely cancels
+lld_off_mm | LEAVE | gross dispensing failure should disturb level, standards or control
+reagent_std_ul | LEAVE | a large slope error pushes the control out of range
+reagent_smp_ul | MARK | short dye in sample wells can hide within leftover trough volume
+small_vol_gain | LEAVE | standards, control and extract shift together
+std_strength | LEAVE | control limits the hidden error to modest size
+std_low_ul | LEAVE | little leverage; R squared and control guard the line
+std_mid_ul | LEAVE | R squared and control catch damaging errors
+std_high_ul | LEAVE | control limits how far the slope can move
+blank_dna_ng | LEAVE | large contamination upsets the fit or control
+sample_ul | MARK | short extract volume lowers only the result; pressure doesn't measure volume
+control_ul | LEAVE | affects only the control, not the extract
+control_strength | LEAVE | affects only the control, not the extract
+tip_clog_frac | MARK | partial clog can cut extract volume with pressure still in range
+carryover_ng | LEAVE | adds DNA, so it does not erase a real rise
+shaker_motor_frac | LEAVE | tachometer catches meaningful speed errors
+plate_slip_frac | LEAVE | poor mixing hits standards and control too
+spin_frac | LEAVE | centrifuge display records it
+mix_frac | LEAVE | plate-wide undermixing largely cancels against standards
+smp_bubble_frac | MARK | bubbles in sample wells escape the tachometer, control and line
+plate_c | LEAVE | plate temperature shifts all wells together
+edge_diff_c | LEAVE | modest temperature effect on fluorescence; layout dependence not stated
+stray_klux | LEAVE | bleaching is shared with the standards
+hold_timer_frac | LEAVE | same hold for all wells; time is logged
+reader_gain | LEAVE | scales standards and extract alike
+dark_counts | LEAVE | constant offset is absorbed by the fitted line
+focus_off_mm | LEAVE | common signal loss cancels through standards
+carrier_shift_mm | LEAVE | misalignment hits standards and control too
+scan_lamp_drift | LEAVE | drift large enough to matter should show in the control

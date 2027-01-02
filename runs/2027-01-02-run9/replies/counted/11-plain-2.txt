@@ -1,0 +1,27 @@
+tc_off_c | MARK | Drift of a few C after the Curie check can pass the later temperature windows and cancel the shift
+tc_gap_mm | MARK | A thermocouple moved after verification misreports sample temperature, possibly unseen if it also controls the furnace
+curie_std_err_c | LEAVE | Only affects the verification reading, not the sample data
+balance_gain | MARK | A change after taring acts on the whole pan load and can distort the 5 percent point
+checkweight_err_mg | LEAVE | Only affects the check reading, not the result
+mfc_gain | LEAVE | Only a near-total loss of purge would matter much
+cylinder_bar | LEAVE | A supply failure before or during the ramp should show in the logged flow
+n2_o2_pct | LEAVE | Even the largest error leaves only a trace of oxygen, with little effect
+seal_leak_ml_min | MARK | Air ingress can cause early oxidative loss, and no reading senses oxygen
+pan_mg | LEAVE | Tared out, and large errors fail the gross mass check
+pan_residue_mg | MARK | Tared residue that burns off during the ramp looks like early sample loss
+hang_drag_frac | MARK | A change after taring shifts the mass signal by up to about a milligram
+balance_zero_mg | MARK | Zero drift after taring or drying mimics mass loss and lowers the 5 percent temperature
+sample_mg | LEAVE | The mass window limits it to a minor thermal lag effect
+moisture_mg | LEAVE | Drying removes it, and a large amount fails the drying loss check
+static_mg | MARK | Charge leaking away after the dry mass is stored looks like a real mass change
+treated_frac | MARK | Untreated or diluted powder gives a flat result with every reading normal
+furnace_c | LEAVE | Meaningful errors show in the hold or ramp temperatures
+heater_frac | LEAVE | A weak heater would show in the temperatures or heating rate
+hold_timer_off_min | LEAVE | Changes in drying time barely affect the 5 percent temperature
+furnace_o2_pct | MARK | Oxygen up to about 1 percent can erase the stabiliser's benefit without any reading showing it
+rate_scale | LEAVE | The heating rate check limits it to a negligible shift
+buoyancy_mg | MARK | An uncorrected apparent mass change moves the 5 percent point, and nothing checks it
+vibration_mg | LEAVE | Noise large enough to matter falls outside the saved noise range
+ref_err_c | MARK | A reference several C high can still pass its window and cancel the shift
+cursor_off_pct | MARK | Reading at a lower loss percentage gives a lower temperature, with no check
+smoothing_shift_c | MARK | It moves the reported temperature directly, and no reading tests it

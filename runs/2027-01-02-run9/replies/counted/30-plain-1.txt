@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and the mix corrects
+lysate_treat_mg_ml | LEAVE | BCA measures it and the mix corrects
+bca_std_ratio | LEAVE | Scales both lanes alike; slope guards large errors
+bca_interf_treat_abs | LEAVE | Treated underload is corrected by loading control
+heat_block_off_c | LEAVE | Both samples are heated alike
+mix_ctrl_ug_ul | LEAVE | Load imbalance is corrected by loading control
+mix_treat_ug_ul | LEAVE | Load imbalance is corrected by loading control
+load_pipette_ratio | LEAVE | Same factor in both lanes
+load_ctrl_ul | LEAVE | Loading control normalises the volume error
+load_treat_ul | LEAVE | Loading control normalises the volume error
+running_buffer_x | LEAVE | Affects both lanes alike
+gel_volts_off | LEAVE | Common to both lanes
+dye_front_mm | LEAVE | Common to both lanes; ruler guards overrun
+transfer_buffer_x | LEAVE | Transfer changes are shared by both lanes
+methanol_frac | LEAVE | Transfer changes are shared by both lanes
+transfer_volts_off | LEAVE | Shared by both lanes; display and ladder checked
+tank_c | LEAVE | Shared by both lanes
+bubble_target_ctrl_frac | MARK | Removes control target only, can hide a decrease
+bubble_target_treat_frac | MARK | Removes treated target only, can hide an increase
+pvdf_wetted_frac | LEAVE | General transfer loss, not specific to one lane's target
+memb_ctrl_ug | LEAVE | Lane amount is corrected by loading control
+memb_treat_ug | LEAVE | Lane amount is corrected by loading control
+ponceau_strength | LEAVE | Only changes the stain check
+milk_pct | LEAVE | Blocking acts on both lanes alike
+block_time_off_min | LEAVE | Blocking acts on both lanes alike
+membrane_moist_frac | LEAVE | No clear treated-versus-control bias
+target_ab_ug_ml | MARK | Target saturation or faintness goes unread
+ref_ab_ug_ml | LEAVE | Loading band counts guard it
+target_ab_activity | MARK | Target can vanish while loading bands look normal
+ref_ab_activity | LEAVE | Loading band counts guard it
+cold_room_c | LEAVE | Both lanes incubate alike
+cold_room_sensor_off_c | LEAVE | Both lanes incubate alike
+tray_cover_frac | LEAVE | No clear lane-specific bias
+secondary_ug_ml | LEAVE | Moves loading bands too, which are checked
+wash_tween_pct | LEAVE | Washing is common to both lanes
+wash_time_off_min | LEAVE | Washing is common to both lanes
+azide_mm | LEAVE | Inhibits all bands; loading counts show heavy loss
+hrp_activity | LEAVE | Common to all bands; loading counts guard it
+peroxide_frac | LEAVE | Common to all bands; loading counts guard it
+ecl_activity | LEAVE | Common to all bands; loading counts guard it
+ecl_ml | LEAVE | Volume is read and shared across lanes
+ecl_wait_min | LEAVE | Signal decay is shared by both lanes
+ecl_cover_target_treat_frac | MARK | Dims only the treated target, unread
+ccd_c | LEAVE | Display checked; noise is not lane-specific
+ccd_sensor_off_c | LEAVE | Dark signal is not lane-specific
+focus_off_mm | LEAVE | Blurs both lanes similarly
+flat_field_target_treat_ratio | MARK | Directly scales treated target against control
+stray_light_cps | LEAVE | Background is read and largely subtracted
+roi_target_treat_shift_mm | MARK | Box can miss the treated target band
+shutter_time_ratio | LEAVE | Same exposure for all bands

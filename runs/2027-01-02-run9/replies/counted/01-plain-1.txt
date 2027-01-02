@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | A280 top-up re-sets concentration
+cake_active_frac | MARK | inactive protein is invisible to A280 and every reading
+room_c | LEAVE | 30 min stand, short and brief
+room_probe_off_c | LEAVE | only shifts the thermometer reading
+vial_c | LEAVE | brief warm-up, no lasting effect
+spin_rpm | LEAVE | spin speed has no effect on activity
+tach_err_frac | LEAVE | display error only
+cake_lost_frac | LEAVE | loss is compensated by the A280 adjustment
+condensed_ul | LEAVE | extra volume is compensated by A280
+p1000_err_frac | LEAVE | volume error is compensated by A280
+diluent_ml | LEAVE | volume error is compensated by A280
+diluent_ph | LEAVE | a large pH error would fail the pH reading
+ph_electrode_off_mv | LEAVE | a real pH of 7.4 would read out of range
+wetted_frac | LEAVE | undissolved material is checked and A280 compensates
+stand_min | LEAVE | standing time has little effect on activity
+foam_denatured_frac | MARK | denatured protein still reads on A280 and passes the checks
+a280_path_mm | LEAVE | the concentration reading limits the error to about 20%
+a280_blank_abs | LEAVE | the diluent re-read catches any offset
+top_up_ml | MARK | sets the final concentration and nothing checks it afterwards
+repeater_err_frac | LEAVE | the tube weight limits the error to about 6%
+aliquot_ul | LEAVE | the tube weight limits the error to about 6%
+tube_bound_frac | MARK | protein lost to the tube wall is not seen by the weight
+rack_c | LEAVE | brief exposure in the rack
+balance_err_frac | LEAVE | the balance error does not change the real dose
+freezer_c | LEAVE | the freezer display and logger limit it to about -65 C
+freezer_probe_off_c | LEAVE | the logger would expose a real temperature change
+logger_off_c | LEAVE | the freezer display would expose a real temperature change
+freeze_min | LEAVE | slow freezing is unlikely to remove much activity
+buffer_ml | MARK | up to about 2x more dilution goes unchecked
+well_ul | MARK | well volume sets the amount of protein per well and is not checked
+incubator_c | LEAVE | the display and chart limit it to 36–38 C
+incubator_probe_off_c | MARK | the real temperature could be far off while the display reads in range
+thaw_stand_min | LEAVE | thaw stand time has little effect on activity
+incub_min | LEAVE | the time stamp limits it to about ±10%
+reader_gain_err_frac | MARK | lower gain cuts the signal while the vehicle reading stays in range
+stray_light_frac | MARK | compresses the high treated absorbance while the vehicle reading stays in range
+treated_haze_abs | LEAVE | haze adds to the treated signal rather than removing it

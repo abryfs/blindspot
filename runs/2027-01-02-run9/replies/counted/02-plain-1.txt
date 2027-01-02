@@ -1,0 +1,33 @@
+stock_mM | MARK | Weak stock lowers dose; no reading measures concentration
+stock_ul | MARK | Missed or short spike is invisible in 30 ml
+medium_ml | LEAVE | Level check limits dilution error to about 5%
+coating_ug_ml | LEAVE | Serious cell loss would fail the nuclei count
+channel_height_um | LEAVE | Pressure limits large errors; dose barely affected
+bubble_ul | LEAVE | A disruptive bubble should show in pressure or nuclei count
+leak_frac | LEAVE | Effluent weight limits leaks to a modest loss
+pressure_off_mbar | LEAVE | Affects only the pressure reading, not cells or dose
+chip_temp_c | LEAVE | Display and run log reveal meaningful temperature departures
+temp_sensor_off_c | MARK | Control follows the biased sensor, so display looks normal while cells run cold or hot
+co2_pct | LEAVE | Display and run log catch meaningful departures
+co2_sensor_off_pct | MARK | True CO2 and pH can be badly wrong while display and log look normal
+cells_M_ml | LEAVE | Density count and nuclei count bound it
+viability_frac | LEAVE | Trypan blue reading would show a meaningful fall
+counter_gain | LEAVE | Nuclei count catches large seeding errors; smaller ones matter little
+attach_h | LEAVE | Bench time and nuclei count expose harmful errors
+plunger_mm_min | LEAVE | Effluent weight and pressure bound the flow rate
+syringe_diam_mm | LEAVE | Effluent weight bounds the resulting flow error
+syringe_fill_ml | LEAVE | Barrel reading catches underfilling
+clog_factor | LEAVE | A significant clog raises logged pressure out of range
+lines_swapped_frac | MARK | Mixing or swapping channels flattens the ratio with normal flow readings
+perfusion_h | LEAVE | Run timer catches meaningful shortfalls
+sorbed_frac | MARK | Compound lost to chip or tubing goes unmeasured
+degraded_frac | MARK | Compound breakdown over 24 h goes unmeasured
+effluent_evap_ml | LEAVE | Affects collected effluent, not what cells received
+balance_off_g | LEAVE | Only biases the weighing
+pfa_pct | LEAVE | Acts on both channels; gross failure shows in brightness or nuclei
+wash_retained_frac | LEAVE | Major cell loss fails the nuclei count
+lamp_rel | LEAVE | Scales both channels, so the ratio holds
+exposure_ms | LEAVE | Scales both channels; vehicle grey range limits overexposure
+camera_dark_counts | LEAVE | Background subtraction removes the offset
+stray_light_counts | LEAVE | Background subtraction removes it, assuming background comes from the same image
+defocus_um | LEAVE | Sharpness score stops a badly focused image

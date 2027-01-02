@@ -1,0 +1,43 @@
+medium_ph | MARK | can drift after the pH check and change drug release
+ph_meter_off | LEAVE | check buffer limits it to a trivial pH error
+medium_gas_mg_l | MARK | gas can return after the reading; bubbles hinder dissolution
+vacuum_left_frac | LEAVE | poor degassing shows on the oxygen reading
+o2_meter_gain | MARK | low-reading meter passes gassy medium, since zero is accepted
+medium_ml | LEAVE | a shortfall big enough to matter fails pool weight
+std_mg | LEAVE | weighed value is recorded; range allows little error
+balance_off_mg | LEAVE | check weight and standard absorbance limit the effect to a few percent
+std_purity | LEAVE | can only lower the result very slightly
+std_flask_ml | LEAVE | standard absorbance limits bias to about 6%
+std_pipette_ml | LEAVE | standard absorbance limits bias to about 6%
+std_flask2_ml | LEAVE | standard absorbance limits bias to about 6%
+std_dissolved_frac | LEAVE | incomplete dissolution raises the result, not lowers it
+std_conc_mg_ml | LEAVE | opening and closing standard readings limit it
+bath_c | LEAVE | logged cell temperature catches it
+bath_sensor_off_c | LEAVE | cell probe catches the resulting temperature error
+line_loss_c | LEAVE | logged cell temperature catches it
+probe_off_c | LEAVE | only misreads; does not change the actual temperature
+stroke_ml | LEAVE | flow check and pool weight hold flow near normal
+pump_speed_ratio | LEAVE | flow check and pool weight hold flow near normal
+valve_backflow_frac | LEAVE | lost flow shows in flow check or pool weight
+top_balance_gain | LEAVE | pool weight range limits bias to about 6%
+stopwatch_ratio | LEAVE | only skews the flow check, within narrow limits
+tablet_mg | LEAVE | tablet weighing holds it within about 5%
+tablet_drug_frac | MARK | underdosed tablet lowers result; nothing measures content
+beads_g | LEAVE | saved bead mass limits it to a small change
+seal_leak_frac | LEAVE | a large leak fails the pool weight
+filter_resist_bar_min_ml | LEAVE | piston pump keeps flow; pressure and pool are checked
+cell_residue_mg | LEAVE | can only raise the result
+run_min | LEAVE | wall clock limits it to about 3%
+timer_ratio | LEAVE | wall clock limits it to about 3%
+pool_spilled_ml | LEAVE | pool weight limits loss to about 6%
+pool_ml | LEAVE | pool weight limits it to about 6%
+pool_tare_off_g | LEAVE | pool weight range limits bias to about 6%
+lamp_counts | LEAVE | a damaging shift shows in blank or closing standard
+dark_counts | LEAVE | closing standard and blank limit the effect
+stray_frac | LEAVE | largely cancels between sample and standard
+wavelength_off_nm | LEAVE | self test and standard ratio limit the effect
+cuvette_cm | LEAVE | same path for sample and standard cancels
+rinse_left_frac | MARK | leftover rinse dilutes the sample; closing standard may not show it
+carryover_frac | LEAVE | carried-over standard would not much lower a high sample
+cuvette_smear_abs | LEAVE | can only add absorbance, raising the result
+sample_haze_abs | LEAVE | can only add absorbance, raising the result

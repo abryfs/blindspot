@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | gauge and its log expose harmful excursions
+gauge_gain | LEAVE | distorts only the pressure reading, not results
+source_c | LEAVE | thermocouple shows it; internal standard compensates
+source_tc_off_c | LEAVE | hidden temperature error affects analyte and standard alike
+spray_kv | LEAVE | readback catches it; ratio compensates
+spray_off_kv | LEAVE | signal loss hits analyte and standard alike
+source_clean | LEAVE | ratio cancels sensitivity loss; area checks catch severe cases
+calibrant_mass_off_da | LEAVE | shifts both ions; severe loss fails area check
+mass_shift_da | LEAVE | ratio compensates; sample standard area catches large drift
+peak_width_da | LEAVE | added background is an offset, difference survives
+infusion_delivery | LEAVE | affects only the tuning infusion
+multiplier_gain | LEAVE | scales analyte and standard equally
+organic_frac | LEAVE | retention checks; co-eluting standard compensates
+pump_flow_ml_min | LEAVE | pressure and retention checks; ratio compensates
+leak_frac | LEAVE | shows in pressure and retention; ratio compensates
+column_c | LEAVE | oven and retention checks; little effect on ratio
+column_tc_off_c | LEAVE | only moves retention, which is checked
+column_block | LEAVE | pressure checks; ratio compensates
+stock_ng_ml | LEAVE | independent QC limits the bias to about 15%
+cal_pipette_gain | LEAVE | weighed water check limits it to a few percent
+balance_gain | LEAVE | check weight limits it
+cal_is_ul | MARK | low spike shrinks sample results; QC shares it, area limits are loose
+qc_ng_ml | LEAVE | affects only the QC check, not samples
+sample_ul | MARK | 30% short passes the eye check and lowers the rise
+sample_is_ul | MARK | excess standard shrinks ratios by up to a third unnoticed
+sample_dilution | MARK | diluted samples look normal and standard cannot correct
+sample_intact_frac | MARK | analyte lost before standard addition is invisible
+sample_recovery | LEAVE | standard is lost equally, so ratio holds
+recon_ul | LEAVE | concentrates or dilutes analyte and standard equally
+carryover_frac | LEAVE | enough to flatten groups would fail the blank
+inject_delivery | LEAVE | ratio is independent of injection volume
+is_impurity_frac | LEAVE | constant offset cancels between treated and control
+background_area | LEAVE | constant offset cancels between groups
+autosampler_c | LEAVE | labelled standard degrades alongside the analyte
+autosampler_tc_off_c | LEAVE | same; standard compensates any warming
+swap_frac | MARK | mixed-up groups flatten the difference with no reading
+matrix_suppression | LEAVE | co-eluting labelled standard compensates
+queue_hours | LEAVE | standard compensates losses while waiting
+window_off_min | LEAVE | cuts both co-eluting peaks; area check limits loss
+analyte_cut_frac | MARK | truncated analyte peaks lower results with nothing checking
+is_cut_frac | LEAVE | raises ratios, so does not hide a rise

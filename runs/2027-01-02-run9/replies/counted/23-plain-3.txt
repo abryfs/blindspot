@@ -1,0 +1,37 @@
+room_c | LEAVE | barely enters the volume correction
+body_c | LEAVE | thermistor tracks it, so correction follows
+thermistor_off_c | MARK | later upward shift shrinks post correction, passes 17–35
+pressure_hpa | LEAVE | negligible effect on volume correction
+baro_off_hpa | LEAVE | negligible effect on volume correction
+hours_since_inhaler | LEAVE | recent use is reported and stops run
+recall_off_h | MARK | hides recent inhaler use that blunts response
+sensor_gain | MARK | can drop after calibration, lowering post values
+screen_clog_frac | LEAVE | clogging over-reads, so doesn't hide a rise
+nonlin_per_l_s | MARK | can develop after verification, under-reading post flows
+sensor_zero_l_s | LEAVE | re-zeroed before each set of blows
+filter_kpa_s_l | MARK | later blockage limits post flow, unseen
+syringe_l | LEAVE | calibration limits make only a small scaling
+syringe_leak_l | LEAVE | calibration limits make only a small scaling
+pre_draft_l_s | MARK | false zero within limits shifts baseline FEV1
+pre_inhale_frac | LEAVE | poor baseline breath enlarges the change
+pre_effort_frac | LEAVE | weak baseline effort enlarges the change
+pre_leak_frac | LEAVE | baseline leak enlarges the change
+pre_slow_start_l | LEAVE | back-extrapolation and its limit contain it
+pre_blow_s | LEAVE | duration beyond first second leaves FEV1 alone
+puff_miscount | LEAVE | counting error alone doesn't change dose
+puffs_given | LEAVE | dose counter stops a short dose
+puff_ug | MARK | weak puffs still count normally
+spacer_loss_frac | MARK | drug lost in spacer, no reading
+lung_frac | MARK | poor inhalation technique, no reading
+timer_off_min | LEAVE | record times expose a badly short wait
+wait_min | LEAVE | timer and record times bound it
+bench_warming_c | LEAVE | temperature is re-read and corrected for
+smoked_cigs | MARK | smoking narrows airways, nothing records it
+post_draft_l_s | MARK | false zero within limits lowers post FEV1
+post_inhale_frac | MARK | incomplete breath lowers post FEV1, passes checks
+post_effort_frac | MARK | consistent weak effort passes spread check
+post_leak_frac | MARK | leak lowers post FEV1, FVC only saved
+post_slow_start_l | LEAVE | back-extrapolation and its limit contain it
+post_blow_s | LEAVE | duration beyond first second leaves FEV1 alone
+copy_off_pre_l | LEAVE | memory comparison catches copying errors
+copy_off_post_l | LEAVE | memory comparison catches copying errors

@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | Temperature errors large enough to matter would trip the thermometer range, and the KCl reference shares them.
+bath_c | LEAVE | A shift within 36–38 °C is small and affects KCl and compound alike.
+probe_off_c | LEAVE | A hidden ±1 °C or so is too small to remove a real effect.
+fill_mark_ml | LEAVE | The level reading limits the volume error to about 10–15%, a small concentration change.
+bath_ml | LEAVE | The level reading at s8 bounds it to about 15%.
+gas_ml_min | LEAVE | The flow gauge catches any large flow error.
+gas_co2_pct | LEAVE | It acts mostly on KCl and compound alike, and the effect is modest.
+bicarb_mM | LEAVE | It is present from the start, so it hits the KCl reference equally and largely cancels in the ratio.
+calcium_mM | LEAVE | It is present from the start, so it hits the KCl reference equally and largely cancels in the ratio.
+ph_meter_off | LEAVE | It only misreads pH, and the effect on the ratio is modest.
+sens_mv_mm | MARK | It can drift after the KCl read and rescale the compound shortening, with no later check.
+offset_mv | MARK | It can drift after the baseline mark and shift the apparent peak, with no later check.
+block_mm | LEAVE | A calibration scale error cancels in the ratio of the same strip.
+strip_mm | LEAVE | The ruler reading bounds it, and it cancels in the ratio.
+viable_frac | LEAVE | Lower viability reduces KCl and compound responses together.
+cold_h | LEAVE | Tissue aging affects KCl and compound together, and the ratio normalizes it.
+thread_arm_mm | MARK | A lever-arm change after the KCl read rescales the compound shortening, and no later reading catches it.
+knot_slip_mm | MARK | A slip after the baseline mark lengthens the thread and can cancel a 1.5–6 mm response unseen.
+load_g | LEAVE | The scale reading bounds it to about 10%.
+beam_off_g | MARK | It can change after the KCl read and raise the effective load unseen, suppressing shortening.
+friction_g | MARK | It can rise later, up to 100 times its small error, and suppress the compound shortening unseen.
+equil_min | LEAVE | The timer reading bounds it.
+kcl_pip_gain | LEAVE | A different KCl dose changes the reference, not the compound response.
+kcl_ul | LEAVE | A different KCl dose changes the reference, not the compound response.
+kcl_stock_mM | LEAVE | A different KCl dose changes the reference, not the compound response.
+kcl_wait_min | LEAVE | A shorter wait lowers the KCl reference, which would raise the ratio, not flatten it.
+wash_left_frac | LEAVE | Residual KCl is caught by the baseline check.
+rest_min | LEAVE | Incomplete recovery shows in the baseline check.
+cpd_pip_gain | MARK | It can cut the delivered dose sharply, with no reading of dose.
+cpd_ul | MARK | It can cut the delivered dose sharply, with no reading of dose.
+cpd_stock_mM | MARK | It can cut the delivered dose sharply, with no reading of dose.
+cpd_active_frac | MARK | Inactive compound removes the effect entirely, and nothing checks it.
+cpd_wait_min | MARK | Reading the peak too early misses it, and nothing checks the wait.
+hum_mv | LEAVE | Hum adds noise and does not remove a real peak.
+cursor_off_mm | MARK | A cursor offset of a few mm can cancel the peak reading against a 1.5–6 mm KCl plateau.

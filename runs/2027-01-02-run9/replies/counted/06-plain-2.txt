@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | drift after calibration leaves true pH off while the control trace looks fine
+ph_slope | LEAVE | slope reading is checked and stops the run outside 55–61
+buffer7_err | LEAVE | zero reading in range limits the error to about 0.5 pH
+buffer4_err | LEAVE | slope check catches it
+do_zero_true | LEAVE | zero reading in range limits the error to about 5% DO
+do_span | LEAVE | span reading is checked and stops the run outside 0.9–1.1
+do_air_err | LEAVE | span reading exposes it and stops the run
+broth_c | LEAVE | temperature readings catch it, and any drift in range is small
+rtd_off_c | MARK | true temperature can be far off while the RTD readings look fine
+medium_l | LEAVE | volume reading in range limits the error to about 6%
+inoculum_l | LEAVE | volume reading in range limits the error, and final titre barely depends on it
+seed_viability | MARK | dead seed kills growth, and no reading measures viability
+seed_od | LEAVE | OD reading in range limits the error, and final titre barely depends on it
+broth_ph | LEAVE | pH trace in range limits the error to about 0.3 pH
+broth_do | LEAVE | DO trace in range limits the error to a modest shift
+base_added_l | LEAVE | base reading in range, and it does not drive titre
+spec_path_cm | LEAVE | path length reading in range limits the error to about 10%
+spec_gain | MARK | no reading, and low gain scales the titre and the effect toward zero
+dil_err_frac | MARK | no reading, and dilution error scales the titre and the effect down
+sample_l | LEAVE | volume reading in range limits the error to about 20%

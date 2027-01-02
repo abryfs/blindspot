@@ -1,0 +1,37 @@
+block_c | LEAVE | display and probe both catch a real temperature error
+block_sensor_off_c | LEAVE | only the display is wrong; the real block temperature is fine
+probe_off_c | LEAVE | only the probe is wrong; the real temperature is fine
+pnpp_mg | LEAVE | the balance display limits the error to about 2%
+balance_off_mg | MARK | display can look right while the true substrate mass is far too low
+flask_ml | LEAVE | at most a 2-fold dilution of substrate, likely near saturation
+buffer_ph | LEAVE | the pH meter shows a real pH error
+ph_meter_off | MARK | display reads 9 while the true pH is far off, cutting enzyme activity
+free_pnp_frac | LEAVE | background is the same in candidate and blank, so it cancels
+bead_ul | LEAVE | the level check bounds it to about 25%
+bead_mg_ml | MARK | no reading checks it; low bead loading removes the catalyst
+bead_settled_frac | MARK | settled beads are unchecked and lose contact and mixing
+carryover_frac | MARK | candidate carried into blank wells cancels the difference
+substrate_ul | LEAVE | the level check bounds it, and the effect is modest
+start_lag_s | LEAVE | it shifts all times equally, so the slope is unchanged
+seal_open_frac | LEAVE | evaporation concentrates rather than dilutes the product
+shake_rpm | LEAVE | the speed display catches it, at start and at end
+tach_gain | MARK | the display can read 700 while the real speed is far lower
+clamp_grip | MARK | no reading checks it; a loose plate means poor mixing and heating
+well_contact | MARK | no reading checks it; poor contact cuts mixing and heating
+room_c | LEAVE | little effect on a heated, sealed plate
+t1_slip_s | LEAVE | the timer check limits it to about 30 s, a small slope effect
+t2_slip_s | LEAVE | the timer check limits it to about 30 s, a small slope effect
+t3_slip_s | LEAVE | the timer check limits it to about 30 s, a small slope effect
+aliquot_ul | MARK | the level check lets the aliquot shrink toward 0, killing the signal
+stop_ul | LEAVE | the level check bounds the dilution to about 20%
+stop_m | LEAVE | pH stays high enough for color development
+spin_rcf | LEAVE | the display reads the real speed and the error is small
+spin_min | LEAVE | the run-time reading checks it
+pellet_disturbed_frac | LEAVE | stray beads add signal rather than remove it
+transfer_ul | LEAVE | the level check bounds the loss to about 23%
+std_um | LEAVE | the standard reading bounds the error to about 15%
+std_ul | LEAVE | the standard reading bounds the error to about 15%
+reader_gain | LEAVE | the standard reading catches any real gain error
+reader_off_a | LEAVE | the offset cancels in the blank subtraction
+wavelength_off_nm | LEAVE | the standard reading catches a large shift, and small shifts matter little
+stray_frac | LEAVE | tiny effect

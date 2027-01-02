@@ -1,0 +1,33 @@
+cell_temp_c | LEAVE | shifts both shots' rates alike; reference rate range limits it
+bath_sensor_off_c | LEAVE | small real temperature shift, equal for both shots
+block_probe_off_c | LEAVE | shifts both rates together, so the effect is not erased
+wavelength_off_nm | LEAVE | changes amplitude, not rate constant
+lamp_level | LEAVE | amplitude only
+detector_dark_v | LEAVE | amplitude only
+stray_light_frac | LEAVE | amplitude only, not rate
+buffer_ph | LEAVE | pH meter reading and the reference rate range constrain it
+ph_meter_off | LEAVE | pH shift affects both shots, and the reference rate range constrains it
+enzyme_stock_um | LEAVE | same enzyme in both shots; reference rate checked
+enzyme_pipette_gain | LEAVE | same enzyme in both shots; reference rate checked
+enzyme_um | LEAVE | same enzyme in both shots; reference rate checked
+enzyme_active_frac | LEAVE | scales both rates, does not erase the delta
+nadh_stock_um | LEAVE | NADH A340 reading catches it
+nadh_um | LEAVE | enzyme in excess, so rate is barely sensitive to NADH
+activator_stock_mm | MARK | low stock means little activator, and no reading checks it
+activator_um | MARK | too little activator erases the effect, and no reading checks it
+activator_dissolved_frac | MARK | can drop after the turbidity check, leaving no active activator
+dmso_extra_pct | LEAVE | modest inhibition at most, partial offset
+line_flush_ul | LEAVE | flushed volume reading catches it
+bubble_ul | LEAVE | absorbance jump and drive readings catch it
+sample_lag_c | MARK | shifts only the reference rate within its wide range, biasing the delta
+regulator_off_bar | LEAVE | drive time reading catches it
+plunger_leak_frac | LEAVE | drive time reading catches it
+shot_volume_ul | LEAVE | drive time and early absorbance catch it
+trigger_late_ms | LEAVE | early absorbance reading catches it
+clock_scale | LEAVE | scales both rates equally
+swap_flush_ul | LEAVE | flushed volume reading catches it
+swap_bubble_ul | LEAVE | absorbance jump catches it
+activator_adsorbed_frac | MARK | can strip the activator from the line with no reading catching it
+mixer_blocked_frac | LEAVE | drive time reading catches it
+room_light_v | LEAVE | offset only, rate unaffected
+scatter_rise_a_per_s | MARK | slope biases the activator fit only, and no reading checks it

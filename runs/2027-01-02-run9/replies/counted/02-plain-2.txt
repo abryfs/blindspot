@@ -1,0 +1,33 @@
+stock_mM | MARK | Low stock gives a much lower dose, and no reading checks the stock strength
+stock_ul | MARK | Too little stock dilutes the dose, and the level reading doesn't check it
+medium_ml | LEAVE | The level reading limits it to about ±5%, too small to matter
+coating_ug_ml | LEAVE | Same in both channels, so it cancels in the ratio
+channel_height_um | LEAVE | Affects both channels equally and doesn't remove the compound effect
+bubble_ul | LEAVE | A bubble large enough to block flow would push pressure out of range
+leak_frac | LEAVE | A leak large enough to matter would pull pressure out of range, and the dose concentration is unchanged
+pressure_off_mbar | LEAVE | Only the sensor zero is off, so the cells see no change
+chip_temp_c | LEAVE | The display and log limit it to within about ±1 C
+temp_sensor_off_c | MARK | A hidden offset lets the real chip temperature drift far while the display stays in range
+co2_pct | LEAVE | The display and log limit it to a small error
+co2_sensor_off_pct | LEAVE | Hidden CO2 error is modest and affects both channels alike
+cells_M_ml | LEAVE | Both channels are seeded the same, and the density reading limits it
+viability_frac | LEAVE | Same seeding in both channels, and the viability reading limits it
+counter_gain | LEAVE | Affects both channels equally and cancels in the ratio
+attach_h | LEAVE | Same in both channels and limited to a modest range
+plunger_mm_min | LEAVE | The flow rate is limited by the pressure readings and the dose concentration is unchanged
+syringe_diam_mm | LEAVE | Only a modest flow change, with no loss of dose concentration
+syringe_fill_ml | LEAVE | The barrel volume reading limits it
+clog_factor | LEAVE | A clog large enough to matter would push pressure out of range
+lines_swapped_frac | MARK | Swapped lines put compound in the vehicle channel, which flattens the ratio, and no reading detects it
+perfusion_h | LEAVE | The run timer limits it
+sorbed_frac | MARK | Compound lost to the tubing can leave little dose, and nothing checks it
+degraded_frac | MARK | Compound breakdown can remove the dose later, and nothing checks it
+effluent_evap_ml | LEAVE | Happens after treatment and affects only the effluent weight
+balance_off_g | LEAVE | Affects only the weight reading
+pfa_pct | LEAVE | Fixation is the same in both channels and mostly cancels
+wash_retained_frac | LEAVE | Same in both channels and cancels in the ratio
+lamp_rel | LEAVE | Same lamp for both channels, so it cancels in the ratio
+exposure_ms | LEAVE | Same exposure for both channels, so it cancels in the ratio
+camera_dark_counts | MARK | A raised dark offset stays within the vehicle grey range and pulls the ratio toward 1
+stray_light_counts | MARK | An added offset in both channels dilutes the ratio and stays in range
+defocus_um | LEAVE | The sharpness reading catches it

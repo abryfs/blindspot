@@ -1,0 +1,37 @@
+block_c | LEAVE | display and end check confine it to about 0.5 C, a small rate change
+block_sensor_off_c | LEAVE | probe check limits true temperature error to about 1 C
+probe_off_c | LEAVE | affects only the probe reading, not the reaction
+pnpp_mg | LEAVE | balance reading keeps it within about 2%
+balance_off_mg | LEAVE | an offset shows on the balance display, so it is limited
+flask_ml | LEAVE | at most modest dilution of a probably saturating substrate
+buffer_ph | LEAVE | pH meter reading catches real pH shifts
+ph_meter_off | LEAVE | only about 0.1 pH of hidden error, too small to matter
+free_pnp_frac | LEAVE | background product cancels in the rate and blank subtraction
+bead_ul | LEAVE | the by-eye check limits the loss to about 25%
+bead_mg_ml | MARK | no reading checks bead loading, and low loading removes the activity
+bead_settled_frac | MARK | settling can leave few beads in the dispensed volume, and no reading checks it
+carryover_frac | MARK | candidate carryover into the blanks cancels the difference
+substrate_ul | LEAVE | the level check limits it to a small change in dilution
+start_lag_s | LEAVE | a lag shifts the timeline but not the slope
+seal_open_frac | LEAVE | evaporation would concentrate the product, not reduce it
+shake_rpm | LEAVE | speed display is checked at the start and at the end
+tach_gain | LEAVE | display limits true speed error to a few percent
+clamp_grip | MARK | a loose clamp hurts shaking and heating, and no reading checks it
+well_contact | MARK | poor thermal contact leaves the wells cool while the block reads 37 C
+room_c | LEAVE | at contact 0.95 it gives only about 1 C of well error
+t1_slip_s | LEAVE | the timer reading limits the slip to about 30 s
+t2_slip_s | LEAVE | the timer reading limits the slip to about 30 s
+t3_slip_s | LEAVE | the timer reading limits the slip to about 30 s
+aliquot_ul | MARK | a much smaller aliquot keeps the stop level in range but cuts the signal
+stop_ul | LEAVE | the level check limits it to about 15% dilution
+stop_m | LEAVE | pH 9 buffer still gives mostly ionized product
+spin_rcf | LEAVE | incomplete pelleting adds scatter equally to candidate and blank
+spin_min | LEAVE | incomplete pelleting adds scatter equally to candidate and blank
+pellet_disturbed_frac | LEAVE | bead carry-over adds to both arms and does not remove the effect
+transfer_ul | LEAVE | the level check limits it, and it affects both arms equally
+std_um | LEAVE | the standard reading limits the calibration error to about 15%
+std_ul | LEAVE | the standard reading limits the calibration error to about 15%
+reader_gain | LEAVE | the standard calibration cancels it
+reader_off_a | LEAVE | an offset cancels in the slopes and the blank subtraction
+wavelength_off_nm | LEAVE | the standard calibration cancels it
+stray_frac | LEAVE | stray light is negligible at these low absorbances

@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | pressure readings bound it; internal standard cancels
+pressure_sensor_error_kpa | LEAVE | retention limits it; affects both peaks alike
+column_length_m | LEAVE | shifts timing, not the peak ratio
+inlet_leak_ml_min | LEAVE | ethanol and propanol lost alike
+inlet_c | LEAVE | acts on sample and standard alike
+inlet_sensor_error_c | LEAVE | acts on sample and standard alike
+hydrogen_ml_min | LEAVE | response change cancels in the ratio
+air_ml_min | LEAVE | response change cancels in the ratio
+fid_gain | LEAVE | gain cancels in the ratio
+fid_background_pa | LEAVE | baseline is subtracted and checked
+ethanol_weighed_mg | LEAVE | actual mass is read and entered
+balance_error_mg | LEAVE | check weight limits it to a trace
+ethanol_purity_frac | LEAVE | low purity inflates results, unlikely to hide a rise
+stock_flask_ml | LEAVE | level check keeps error near 1%
+std_aliquot_ml | MARK | unread; a stronger standard lowers the result
+is_conc_mg_l | LEAVE | same solution in both vials cancels
+pipette_error_frac | LEAVE | common fraction largely cancels in ratios
+sample_ml | MARK | result scales with volume; eye check is loose
+std_ml | MARK | excess within eye limits lowers result substantially
+is_in_sample_ml | MARK | extra standard lowers result within area limits
+is_in_std_ml | MARK | short dose lowers result within area limits
+sample_salt_g | LEAVE | salt reading bounds a small effect
+sample_cap_slack_mm | LEAVE | leaking vapour loses both compounds similarly
+std_cap_slack_mm | LEAVE | leaking vapour loses both compounds similarly
+sample_uncapped_min | LEAVE | both alcohols evaporate similarly
+stray_ethanol_mg_l | LEAVE | small addition relative to culture ethanol
+hs_oven_c | LEAVE | same oven for both; ratio cancels
+hs_sensor_error_c | LEAVE | same shift for both vials
+hs_time_min | LEAVE | both vials and compounds affected alike
+shake_rpm | LEAVE | equilibration change largely cancels
+vial_pressure_kpa | LEAVE | same for both vials
+vial_gauge_error_kpa | LEAVE | same for both vials
+loop_ml | LEAVE | injected volume cancels in the ratio
+needle_block_frac | LEAVE | reduces both peaks alike
+carryover_frac | LEAVE | blank run exposes any large carryover
+transfer_line_c | LEAVE | affects both compounds and vials alike
+transfer_sensor_error_c | LEAVE | affects both compounds and vials alike
+col_oven_c | LEAVE | retention checked; ratio unaffected
+col_oven_sensor_error_c | LEAVE | retention checked; ratio unaffected
+split_vent_ml_min | LEAVE | split change cancels in the ratio
+split_sensor_error_ml_min | LEAVE | split change cancels in the ratio
+phase_retention_rel | LEAVE | retention windows catch meaningful shifts
+start_signal_delay_min | LEAVE | moves times, not areas
+baseline_draw_error_pa | MARK | can shave sample ethanol area unchecked
+peak_cut_frac | MARK | sample ethanol area has no check
+detector_noise_pa | LEAVE | noise is logged and small beside peaks

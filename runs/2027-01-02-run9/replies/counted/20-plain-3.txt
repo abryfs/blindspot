@@ -1,0 +1,37 @@
+block_c | LEAVE | display and probe catch any shift, and a drift later shows on the end display
+block_sensor_off_c | LEAVE | probe limits the real temperature error to about 1 C, a small rate change
+probe_off_c | LEAVE | only the probe reading is affected, not the real temperature
+pnpp_mg | LEAVE | balance display catches any real weighing error
+balance_off_mg | MARK | the display can read normal while the real mass is far too low, cutting substrate
+flask_ml | LEAVE | at most about 2x dilution, so the rate loss is modest
+buffer_ph | LEAVE | pH meter display catches it
+ph_meter_off | MARK | the real pH could be far from 9 while the display is in range, cutting enzyme activity
+free_pnp_frac | LEAVE | constant background that cancels in the rate and the blank subtraction
+bead_ul | LEAVE | the by-eye range limits the loss to about 25%
+bead_mg_ml | MARK | not read, and low bead loading directly shrinks the effect
+bead_settled_frac | MARK | settled beads are not delivered, and nothing checks it
+carryover_frac | MARK | candidate carried into the blanks cancels the difference
+substrate_ul | LEAVE | the fill level limits it, and a modest dilution has little effect
+start_lag_s | LEAVE | shifts the start time only, and the slope is unchanged
+seal_open_frac | LEAVE | evaporation would concentrate the wells, not cut the effect
+shake_rpm | LEAVE | speed displays at start and end catch it
+tach_gain | MARK | the display can read 700 while real mixing is far slower
+clamp_grip | MARK | a loose clamp reduces shaking and is not read
+well_contact | MARK | poor well-to-block heat transfer lowers the real well temperature, and the block reading doesn't see it
+room_c | LEAVE | the heated block dominates, so the room has little effect
+t1_slip_s | LEAVE | the timer reading catches it and a slope tolerates small slips
+t2_slip_s | LEAVE | the timer reading catches it and a slope tolerates small slips
+t3_slip_s | LEAVE | the timer reading catches it and a slope tolerates small slips
+aliquot_ul | MARK | a near-zero aliquot still gives an in-range stop plate level and scales the signal down
+stop_ul | LEAVE | the level check limits it to about 20% dilution
+stop_m | LEAVE | weak stop solution would also depress the standard reading, so the range catches it
+spin_rcf | LEAVE | leftover beads add turbidity rather than removing the effect
+spin_min | LEAVE | leftover beads add turbidity rather than removing the effect
+pellet_disturbed_frac | LEAVE | added turbidity, not a loss of signal
+transfer_ul | LEAVE | the level check limits it to about 25%
+std_um | LEAVE | the standard reading range catches it
+std_ul | LEAVE | the standard reading range catches it
+reader_gain | LEAVE | scales the standard and samples together, so it calibrates out
+reader_off_a | LEAVE | the blank subtraction cancels the offset
+wavelength_off_nm | LEAVE | the standard is shifted equally, so it calibrates out
+stray_frac | MARK | up to about 5% stray light passes the standard check but flattens high sample absorbances

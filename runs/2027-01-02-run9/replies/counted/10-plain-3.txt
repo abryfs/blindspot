@@ -1,0 +1,25 @@
+stock_ng_ul | LEAVE | Fluorometer bounds it; modest effect on shearing
+stock_length_bp | MARK | Pre-degraded DNA can saturate the window; length never read
+fluorometer_gain | LEAVE | Changes the stock reading, little effect on shearing
+dna_ul | LEAVE | Level and tape concentration limit it; small effect
+te_ul | LEAVE | Level check limits the volume change
+pipette_gain | LEAVE | Level check limits it to a modest change
+bath_c | LEAVE | Start and end temperatures bound it closely enough
+thermometer_off_c | LEAVE | Misreads the bath without changing the sample
+ice_gap_frac | MARK | Sample can overheat while the bath reads normal
+tip_height_mm | MARK | Can shift after the eye check; energy may still pass
+wall_gap_mm | MARK | Wall contact weakens shearing and nothing reads it
+amplitude_gain | MARK | Display shows the setting; weak output can pass power limits
+tip_pitting_frac | MARK | Can worsen after inspection, cutting cavitation with readings in range
+joint_loose_frac | MARK | Power is drawn but poorly delivered to the liquid
+pulse_on_s | LEAVE | Wall-clock timing limits it to a modest change
+pulse_off_s | LEAVE | Mostly changes heating, limited by the ice bath
+foam_frac | MARK | Foaming after the early check can stall shearing
+cycles_done | LEAVE | Counter holds it to the set number
+lost_ul | LEAVE | Lost volume does not change the size distribution
+sample_load_ul | LEAVE | Percentage is a ratio, largely independent of load
+buffer_load_ul | LEAVE | Percentage is largely unaffected by dilution
+unmixed_frac | LEAVE | Mainly changes signal strength, not size proportions
+ladder_scale | MARK | Shifts the true size window; no reading checks sizing
+dye_gain | LEAVE | Scales all signal equally, so the percentage holds
+baseline_fu | MARK | Added background pulls percentages together, flattening differences

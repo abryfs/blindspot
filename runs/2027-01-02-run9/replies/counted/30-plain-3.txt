@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and mixing compensates
+lysate_treat_mg_ml | LEAVE | BCA measures it and mixing compensates
+bca_std_ratio | LEAVE | Scales both lanes alike
+bca_interf_treat_abs | LEAVE | Unequal load largely corrected by loading control
+heat_block_off_c | LEAVE | Affects both samples alike
+mix_ctrl_ug_ul | LEAVE | Loading normalisation covers it; gross errors show on Ponceau
+mix_treat_ug_ul | LEAVE | Loading normalisation covers it; gross errors show on Ponceau
+load_pipette_ratio | LEAVE | Loading control normalises volume differences
+load_ctrl_ul | LEAVE | Normalised; large imbalance shows on Ponceau
+load_treat_ul | LEAVE | Normalised; large imbalance shows on Ponceau
+running_buffer_x | LEAVE | Shared by lanes; current and dye front check it
+gel_volts_off | LEAVE | Shared by lanes; dye front checks migration
+dye_front_mm | LEAVE | Measured directly and common to both lanes
+transfer_buffer_x | LEAVE | Shared by lanes; current checks gross errors
+methanol_frac | LEAVE | Changes transfer of both lanes alike
+transfer_volts_off | LEAVE | Shared by lanes; display and ladder check it
+tank_c | LEAVE | Heating acts on both lanes alike
+bubble_target_ctrl_frac | MARK | Local loss on one target band, unseen by readings
+bubble_target_treat_frac | MARK | Can erase treated target signal while ladder looks fine
+pvdf_wetted_frac | LEAVE | Not lane-specific; gross loss shows on stain
+memb_ctrl_ug | LEAVE | Normalised; large imbalance shows on Ponceau
+memb_treat_ug | LEAVE | Normalised; large imbalance shows on Ponceau
+ponceau_strength | LEAVE | Only affects the visual check
+milk_pct | LEAVE | Acts on both lanes; background is read
+block_time_off_min | LEAVE | Acts on both lanes; background is read
+membrane_moist_frac | LEAVE | Not lane-specific
+target_ab_ug_ml | MARK | Can saturate or starve target; no target intensity check
+ref_ab_ug_ml | LEAVE | Loading control counts check it; same for both lanes
+target_ab_activity | MARK | Target can vanish into noise with no reading
+ref_ab_activity | LEAVE | Loading control counts catch major loss
+cold_room_c | LEAVE | Acts on both lanes; logged
+cold_room_sensor_off_c | LEAVE | Modest temperature shifts act on both lanes
+tray_cover_frac | LEAVE | Not lane-specific, though unchecked after setup
+secondary_ug_ml | LEAVE | Common to both lanes; counts and background limit it
+wash_tween_pct | LEAVE | Acts on both lanes; background is read
+wash_time_off_min | LEAVE | Acts on both lanes; background is read
+azide_mm | LEAVE | Common inhibition; heavy loss fails loading counts
+hrp_activity | LEAVE | Common to both lanes; loading counts catch major loss
+peroxide_frac | LEAVE | Common to all bands; loading counts check it
+ecl_activity | LEAVE | Common to all bands; loading counts check it
+ecl_ml | LEAVE | Volume checked; lane-specific coverage listed separately
+ecl_wait_min | LEAVE | Decay is common to both lanes
+ecl_cover_target_treat_frac | MARK | Dims only the treated target, with no reading of it
+ccd_c | LEAVE | Displayed, and affects the whole image
+ccd_sensor_off_c | LEAVE | Dark current is common and shows in background
+focus_off_mm | LEAVE | Blurs both lanes alike
+flat_field_target_treat_ratio | MARK | Directly biases treated target, unseen by readings
+stray_light_cps | LEAVE | Background reading limits it
+roi_target_treat_shift_mm | MARK | Misplaced box loses treated target signal unnoticed
+shutter_time_ratio | LEAVE | Same exposure for both lanes

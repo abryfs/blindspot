@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | A fill error large enough to matter would show in the fill level reading
+int_fill_ul | LEAVE | Same; a large error would show in the fill level reading
+electrode_offset_v | MARK | It can drift after the null check, and a large offset shifts the true voltage
+temp_c | MARK | It can drift after the thermistor check, and temperature changes the evoked current
+holding_v | MARK | No reading checks it, and a shifted hold changes channel availability
+amp_offset_i_pa | LEAVE | Additive offset, and the zero-current reading catches large values
+dac_gain | MARK | It scales the command voltage and no reading checks it
+cell_count | LEAVE | A wrong cell count would show in the aperture and seal readings
+capture_suction_mbar | LEAVE | A failed capture would show in the aperture and seal readings
+aperture_res_mohm | LEAVE | The aperture resistance reading checks it
+seal_suction_mbar | LEAVE | Its effect shows in the seal resistance readings
+seal_res_gohm | LEAVE | Checked again during recording, and leak adds current rather than removing it
+leak_offset_pa | LEAVE | Additive offset, so it does not remove the effect
+breakin_suction_mbar | LEAVE | Its effect shows in the series resistance and capacitance readings
+series_res_mohm | MARK | It can rise after the check, causing voltage error and filtering that cut the peak
+membrane_cap_pf | LEAVE | The capacitance reading checks it
+compound_conc_um | MARK | No reading checks the concentration, and a low value weakens the effect
+dispense_volume_ul | LEAVE | The dispense reading catches large errors, and small errors are minor
+mix_fraction | MARK | No reading checks it, and poor mixing cuts the delivered dose
+command_step_v | MARK | No reading checks it, and a wrong step changes the drive
+amp_gain | MARK | No reading checks it, and it scales the recorded current
+filter_fraction | MARK | No reading checks it, and heavy filtering cuts the peak
+adc_gain | MARK | No reading checks it, and it scales the digitised peak

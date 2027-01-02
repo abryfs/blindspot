@@ -1,0 +1,21 @@
+cells_per_well | MARK | counts within the accepted range can shift rate enough to offset an effect
+seed_pipette_off_ul | MARK | changes cells delivered; suspension count likely misses it
+media_depth_mm | MARK | deeper medium adds oxygen, slowing the signal rise; unmonitored
+probe_vol_ul | LEAVE | accepted volume range limits the loss to about 20%
+probe_conc | MARK | weaker probe shrinks the rise while baseline can stay in range
+probe_pipette_off_ul | MARK | pipette's own report likely misses its calibration error
+oil_vol_ul | LEAVE | the run-stopping range still gives an adequate overlay
+seal_gap_frac | MARK | air leaking in replaces consumed oxygen; no reading sees it
+oil_pipette_off_ul | LEAVE | even a thinner overlay should largely cover the well
+plate_c | LEAVE | well temperature is checked through to the endpoint
+thermostat_off_c | LEAVE | well temperature readings should expose a real temperature shift
+temp_gradient_c | MARK | sample wells can differ in temperature from the sensed spot
+reader_gain | MARK | low gain can shrink the rise while baseline stays accepted
+lamp_intensity | MARK | dim lamp can shrink the rise while baseline stays accepted
+dark_offset | LEAVE | constant offset cancels between baseline and endpoint
+elapsed_min | MARK | wrong incubation time distorts the per-minute rate, with no time check
+o2_start_frac | MARK | low starting oxygen can run out and cap the rate
+photobleach_frac | MARK | fading probe cancels the brightness rise, unmonitored
+refocus_off | MARK | focus shift between reads can distort the rise, unseen
+stray_light | LEAVE | additive light leaves the treated-control difference intact
+endpoint_gain_drift | MARK | rescales only the endpoint, which can compress the effect

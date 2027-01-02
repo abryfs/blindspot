@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | calibration or reference recheck exposes scaling
+meter_off_v | LEAVE | only the meter reading is wrong
+amp_zero_us | LEAVE | constant offset cancels in response scores
+amp_gain_err | LEAVE | calibration factor and recheck catch it
+ref_resistor_kohm | LEAVE | calibration limits the error to about 5%
+electrode_area_cm2 | MARK | small area shrinks responses, level stays plausible
+electrode_contact_frac | MARK | partial contact shrinks responses within wide ranges
+gel_salt_molar | MARK | wrong gel can blunt responses, never checked
+electrode_bias_mv | LEAVE | checked at start; later drift costs about a fifth at most
+skin_residue_frac | MARK | residue damps signal, level can stay in range
+site_off_cm | MARK | less responsive skin, nothing checks placement
+room_temp_c | MARK | can drift after the only temperature reading
+room_thermostat_off_c | MARK | room truly hot or cold while display looks normal
+room_humidity_pct | LEAVE | weak influence on gelled-site responses
+gel_soak_min | LEAVE | clock reading catches a short soak
+lead_series_kohm | LEAVE | modest loss even at its largest
+lead_leak_us | LEAVE | adds an offset that cancels in differences
+mains_pickup_us | LEAVE | ripple is smoothed out, adds little bias
+adc_top_us | MARK | low ceiling can clip later responses unnoticed
+marker_lag_s | MARK | later lag moves responses partly outside scoring window
+clock_rate_err | MARK | markers drift progressively, short test misses it
+screen_lum_cd | MARK | screen can dim after test, weakening pictures
+view_distance_cm | MARK | participant can move back, pictures lose impact
+hand_motion_us | LEAVE | mostly noise, large jumps are recorded
+trial_interval_s | LEAVE | trace length exposes meaningful changes
+arousing_shown | LEAVE | marker count limits missing trials
+neutral_shown | LEAVE | marker count limits missing trials
+label_swap_frac | MARK | mixed labels cancel the difference invisibly
+file_saved_frac | LEAVE | marker count and length catch losses
+file_marker_shift_s | MARK | misaligned markers miss responses, count unchanged
+score_window_err_s | MARK | wrong window misses peaks, median may pass
+smooth_width_s | MARK | heavy smoothing flattens responses, no check
+artefact_missed_frac | LEAVE | adds noise rather than removing the effect

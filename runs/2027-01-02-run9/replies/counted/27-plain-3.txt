@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | shifts feed strength; logs and run times limit it
+ec_std_ms | LEAVE | calibration factor limits it to a modest shift
+std_temp_c | LEAVE | only a slight conductivity shift
+probe_temp_off_c | LEAVE | small compensation effect on both reservoirs
+ph_slope_mv | LEAVE | little leverage at pH 5.8; affects both
+ph_offset_mv | LEAVE | shifts both pH values; acid totals limit it
+ph_buffer7 | LEAVE | offset and slope checks limit it
+ph_buffer4 | LEAVE | slope check limits it
+fill_meter_gain | LEAVE | sight tubes limit volume error
+ctrl_water_l | LEAVE | sight tube allows only a small change
+treat_water_l | LEAVE | sight tube allows only a small dilution
+source_ec_ms | LEAVE | source water reading limits it
+chiller_off_c | LEAVE | water temperature readings limit it
+water_c | LEAVE | held within a narrow logged range
+stock_a_g_l | LEAVE | dosing to conductivity compensates; run times watch it
+stock_b_g_l | LEAVE | dosing to conductivity compensates; run times watch it
+pump_a_ml_s | LEAVE | run time limits the nutrient imbalance
+pump_b_ml_s | LEAVE | run time limits the nutrient imbalance
+ctrl_salt_a_g | LEAVE | conductivity readings limit extra or missing salt
+ctrl_salt_b_g | LEAVE | conductivity readings limit extra or missing salt
+treat_salt_a_g | LEAVE | conductivity readings limit extra or missing salt
+treat_salt_b_g | LEAVE | conductivity readings limit extra or missing salt
+raw_ph | LEAVE | dosing to set point corrects it
+acid_mol_l | LEAVE | dosing to set point corrects it
+ctrl_ph | LEAVE | pH readings hold it near target
+treat_ph | LEAVE | pH readings hold it near target
+supp_cylinder_gain | MARK | level reads right while delivered volume is wrong
+supp_stock_mg_ml | MARK | weak stock under-doses iron unseen
+supp_active_frac | MARK | inactive chelate leaves treated plants without iron
+treat_supp_mg | MARK | iron can be missing or lost unseen
+ctrl_supp_mg | MARK | iron reaching the control erases the contrast
+ctrl_seedling_g | MARK | heavier control starts pass the range and carry through growth
+treat_seedling_g | MARK | lighter treated starts pass the range and carry through growth
+ctrl_flow_l_min | LEAVE | rotameter range keeps flow adequate
+treat_flow_l_min | LEAVE | rotameter range keeps flow adequate
+quantum_gain | MARK | both canopies can be dim, suppressing the iron response
+ctrl_ppfd | MARK | control light can rise later unmeasured
+treat_ppfd | MARK | treated light can fall later unmeasured
+air_sensor_off_c | MARK | room can be far too hot or cold while displays look normal
+air_c | LEAVE | room readings limit it
+oxygen_mg_l | LEAVE | accepted oxygen range has little growth effect
+photoperiod_h | LEAVE | light logger limits it
+harvest_slip_days | LEAVE | logged days limit it; both groups share it
+ctrl_wet_g | MARK | leftover water inflates control mass unseen
+treat_wet_g | LEAVE | less water can remove only about 1 g
+balance_gain | LEAVE | check weight limits it tightly
+balance_zero_g | LEAVE | taring removes it
+tub_g | LEAVE | taring removes it
+ctrl_wilt_frac | LEAVE | less wilting adds only about 1% to control
+treat_wilt_frac | MARK | treated shoots can lose much water unseen

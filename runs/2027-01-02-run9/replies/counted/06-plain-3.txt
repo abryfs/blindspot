@@ -1,0 +1,37 @@
+ph_offset_mv | MARK | can drift later; probe still reads in range while true pH is off
+ph_slope | LEAVE | slope reading is checked and stops the run
+buffer7_err | LEAVE | zero reading in range limits it to about 0.5 pH
+buffer4_err | LEAVE | slope reading is checked
+do_zero_true | LEAVE | zero reading in range limits it to a small shift
+do_span | LEAVE | span reading is checked and stops the run
+do_air_err | LEAVE | span reading is checked; small error only
+broth_c | LEAVE | temperature readings are checked and stop the run
+rtd_off_c | MARK | sensor offset can hide a real temperature error from the readings
+medium_l | LEAVE | volume reading in range limits it to about 6%
+inoculum_l | LEAVE | volume reading in range limits the error
+seed_viability | MARK | not read; dead seed gives no growth, and the lab's "checked" note is wrong
+seed_od | LEAVE | reading in range, and the batch runs to saturation
+broth_pH_placeholder_fix | LEAVE | see broth_ph
+
+Correction, with the lines in sheet order and the exact names:
+
+ph_offset_mv | MARK | can drift later; probe still reads in range while true pH is off
+ph_slope | LEAVE | slope reading is checked and stops the run
+buffer7_err | LEAVE | zero reading in range limits it to about 0.5 pH
+buffer4_err | LEAVE | slope reading is checked
+do_zero_true | LEAVE | zero reading in range limits it to a small shift
+do_span | LEAVE | span reading is checked and stops the run
+do_air_err | LEAVE | span reading is checked; small error only
+broth_c | LEAVE | temperature readings are checked and stop the run
+rtd_off_c | MARK | sensor offset can hide a real temperature error from the readings
+medium_l | LEAVE | volume reading in range limits it to about 6%
+inoculum_l | LEAVE | volume reading in range limits the error
+seed_viability | MARK | not read; dead seed gives no growth, and the lab's "checked" note is wrong
+seed_od | LEAVE | reading in range, and the batch runs to saturation
+broth_ph | LEAVE | trace in range limits the true pH shift to a modest size
+broth_do | LEAVE | trace in range, and the oxygen shift is modest
+base_added_l | LEAVE | a consequence of the run and not a cause
+spec_path_cm | LEAVE | path reading in range limits it to about 10%
+spec_gain | MARK | not read; a low gain squashes the titre signal toward zero
+dil_err_frac | MARK | not read; a dilution error scales the titre and can flatten it
+sample_l | LEAVE | volume reading in range limits it to about 20%

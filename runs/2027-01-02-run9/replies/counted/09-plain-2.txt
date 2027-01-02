@@ -1,0 +1,30 @@
+cell_viable | MARK | fewer live cells, so fewer colonies, and no reading checks it
+competency | MARK | lower transformation efficiency cuts the count, unread
+thaw_warm_c | MARK | warm thaw damages cells, and the ice probe doesn't measure it
+ice1_c | MARK | can warm after the probe reading and damage the cells
+dna_volume_ul | MARK | less DNA means fewer transformants, and the nanodrop reads stock, not the volume added
+dna_conc | MARK | a 2.5-fold drop still reads in range (10–100) and cuts the effect
+mix_fraction | MARK | poor mixing means less DNA contact, unread
+ice2_c | MARK | can drift warm with no later check
+bath_offset_c | LEAVE | the independent bath thermometer reading would catch a large offset
+bath_c | LEAVE | the bath thermometer constrains it to 41–43
+tube_lag_c | MARK | the tube could stay well below 42 C while the bath reads fine
+tube_c | MARK | the actual tube temperature isn't read, and a poor shock kills the effect
+shock_seconds | LEAVE | the stopwatch range of 30–60 s limits the effect
+ice3_c | MARK | a warm recovery can hurt uptake, unread and able to drift
+ice_recovery_seconds | LEAVE | the stopwatch range of 60–300 s keeps it within tolerance
+membrane_reseal | MARK | poor resealing loses cells, unread
+soc_volume_ul | MARK | a large volume dilutes the cells and cuts the plated count, unread
+outgrow_offset_c | MARK | the setpoint display hides the actual temperature
+outgrow_c | MARK | the real temperature can drift while the display stays in range
+outgrow_seconds | MARK | a short outgrowth means little antibiotic-resistance expression, unread
+spread_volume_ul | MARK | less volume plated means fewer colonies, unread
+plate_abx_conc | MARK | excess antibiotic kills transformants, unread
+agar_c | MARK | hot agar can kill cells after the IR reading
+spread_survival | MARK | cell loss while spreading, unread
+plate_incubator_offset_c | LEAVE | the chart-logger probe would catch a large offset
+plate_incubator_c | MARK | can change after the probe reading and stop growth
+plate_incubate_seconds | MARK | a short incubation leaves colonies too small to count, unread
+counter_gain | MARK | low gain scales the count down, unread
+counter_threshold_offset | MARK | a high threshold misses colonies, unread
+counter_background | LEAVE | additive offset, so it doesn't remove a real effect

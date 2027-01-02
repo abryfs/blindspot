@@ -1,0 +1,21 @@
+water_temp_c | LEAVE | bath and logger limits keep the error modest
+salinity_psu | LEAVE | accepted range allows only a few percent solubility error
+baro_kpa | LEAVE | plausible pressure shifts only slightly rescale oxygen
+dye_ksv | LEAVE | two-point calibration absorbs it, and phase limits bound it
+phase_offset_deg | LEAVE | largely calibrated out within the phase limits
+optode_gain | LEAVE | largely calibrated out within the phase limits
+zero_residual_sat | LEAVE | zero phase limits it, and it slightly inflates the drawdown
+air_sat_true | LEAVE | baseline saturation check limits it to a few percent
+air_cal_temp_c | LEAVE | saved calibration temperature limits it to a small error
+humidity_frac | LEAVE | shifts span oxygen by only about 2%
+chamber_vol_ml | LEAVE | fill volume check limits it to about 4%
+seal_leak_umol_per_h | LEAVE | leak test reads it directly and caps it at a small flux
+stir_mix | LEAVE | mixing check allows at most a 10% shortfall
+baseline_sat_true | LEAVE | the measured baseline captures it, within a narrow range
+sensor_temp_offset_c | LEAVE | temperature and baseline readings keep the error small
+baseline_lag_sat | LEAVE | baseline range limits the start error to about 5%
+incubation_h | LEAVE | logged time range limits it to about 12%
+microbial_umol_per_h | MARK | unread background uptake can swamp the signal or exhaust the oxygen
+logger_clock_gain | LEAVE | logged time range limits it to about 12%
+optode_drift_sat | MARK | end-point drift can cancel the drawdown, and no reading checks it
+end_read_offset_sat | MARK | directly distorts the drawdown, and run time checks cannot see it

@@ -1,0 +1,21 @@
+cells_per_well | LEAVE | counter catches large errors; in-range drift only partly scales signal
+seed_pipette_off_ul | MARK | changes cells actually delivered, which the suspension count likely misses
+media_depth_mm | MARK | extra oxygen reservoir slows depletion; nothing measures depth
+probe_vol_ul | LEAVE | volume and baseline checks limit how far it can stray
+probe_conc | LEAVE | baseline counts catch large errors; in-range loss is limited
+probe_pipette_off_ul | LEAVE | pipette may miss it, but baseline catches a large shortfall
+oil_vol_ul | LEAVE | run stops outside 80–120; in-range changes barely matter
+seal_gap_frac | MARK | air leaking back flattens the oxygen fall, unseen
+oil_pipette_off_ul | LEAVE | even a thinner overlay should still cover the well
+plate_c | LEAVE | temperature readings at three stages hold it near 37
+thermostat_off_c | LEAVE | well temperature readings would expose a meaningful offset
+temp_gradient_c | MARK | a single-point temperature probe can miss a cold or hot well
+reader_gain | LEAVE | baseline window limits the gain error
+lamp_intensity | LEAVE | baseline window limits the intensity error
+dark_offset | LEAVE | constant offset cancels between baseline and endpoint
+elapsed_min | MARK | wrong incubation time distorts the rise per minute, untimed by any reading
+o2_start_frac | MARK | low starting oxygen can run out; set after the baseline read
+photobleach_frac | MARK | dims the endpoint, cancelling the rise, with no signal check
+refocus_off | MARK | alters only the endpoint counts, which have no range check
+stray_light | MARK | added endpoint background can dilute the relative treatment difference
+endpoint_gain_drift | MARK | low endpoint gain can erase the rise, unchecked

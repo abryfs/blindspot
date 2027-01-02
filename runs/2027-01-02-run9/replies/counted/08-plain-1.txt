@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | Readable text keeps the effect; a blank screen should fail drift checks
+text_contrast | LEAVE | Faint text tends to preserve or enlarge the frequency effect
+px_per_cm | LEAVE | Mainly rescales degree values; text and regions stay in pixels
+eye_screen_cm | MARK | Later movement rescales gaze positions; central drift checks miss it
+eye_cam_cm | MARK | Later change alters gaze gain away from the checked centre
+room_lux | LEAVE | Changes pupil size, with little effect on word timing
+focus_err_mm | LEAVE | Mostly adds noise; large early errors fail the image readings
+ir_power_frac | LEAVE | Large changes should show as image, tracking or drift failures
+pupil_thresh_off | LEAVE | Harmful shifts should show in pupil area, loss or drift checks
+stray_glint_frac | MARK | Intermittent gaze jumps can break up word gazes without counting as loss
+cal_look_x_deg | LEAVE | Validation catches a miscalibration that matters
+cal_look_y_deg | LEAVE | Validation catches a miscalibration that matters
+cal_undershoot_frac | LEAVE | Validation catches the resulting scale error
+val_look_x_deg | LEAVE | Affects only the check, and large errors stop the run
+val_look_y_deg | LEAVE | Affects only the check, and large errors stop the run
+val_undershoot_frac | LEAVE | Affects only the check, not the recorded data
+list_match_frac | MARK | Mismatched sentences scramble rare and common labels unnoticed
+text_shift_x_px | MARK | Text misaligned with regions scores the wrong words
+text_shift_y_px | LEAVE | Small shifts stay on the line; large ones empty the regions
+head_shift_x_mm | MARK | Offset under the drift limit can move gaze onto neighbouring words
+head_shift_y_mm | LEAVE | Offsets passing drift checks mostly stay within the single line
+track_loss_frac | LEAVE | Loss within the 20% limit removes only part of the data
+sample_hz | LEAVE | Rates near the accepted range barely change durations
+trials_cut_frac | LEAVE | Mostly drops data; rarely truncates enough target gazes
+sacc_thresh_deg_s | LEAVE | Damaging values should push fixation duration out of range
+region_shift_px | MARK | Shifted regions score neighbouring words while fixation share stays high
+region_pad_px | LEAVE | Padding adds noise but largely keeps the target's extra time

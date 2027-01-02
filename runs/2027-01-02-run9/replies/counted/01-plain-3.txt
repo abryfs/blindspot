@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | The A280 readback and top-up correct the concentration.
+cake_active_frac | MARK | Inactive protein still reads as protein by A280, so activity can be lost unseen.
+room_c | LEAVE | A short warm-up at room temperature does little harm.
+room_probe_off_c | LEAVE | It only shifts the thermometer reading, not the reagent.
+vial_c | LEAVE | A brief vial temperature change has little effect.
+spin_rpm | LEAVE | The spin speed does not affect the protein.
+tach_err_frac | LEAVE | It only changes the speed display.
+cake_lost_frac | LEAVE | Lost cake is compensated by the A280 adjustment.
+condensed_ul | LEAVE | A small volume change is corrected by the A280 adjustment.
+p1000_err_frac | LEAVE | Volume errors are corrected by the A280 adjustment.
+diluent_ml | LEAVE | Volume errors are corrected by the A280 adjustment.
+diluent_ph | LEAVE | A large pH error would stop the run, and a small one is harmless.
+ph_electrode_off_mv | LEAVE | It only distorts the pH reading, not the reagent.
+wetted_frac | LEAVE | Undissolved protein is not counted, so A280 compensates.
+stand_min | LEAVE | The standing time has little effect.
+foam_denatured_frac | MARK | Denatured protein still absorbs at A280, so activity is lost unseen.
+a280_path_mm | LEAVE | Only a misread within ±20% can pass, which is too small.
+a280_blank_abs | LEAVE | Only a shift within ±20% can pass, which is too small.
+top_up_ml | MARK | The top-up volume sets the final concentration, and no reading checks it.
+repeater_err_frac | LEAVE | The tube weight check limits this to about 6%.
+aliquot_ul | LEAVE | The tube weight check limits this to about 6%.
+tube_bound_frac | MARK | Protein bound to the tube walls is lost and the weight check cannot see it.
+rack_c | LEAVE | The rack exposure is brief.
+balance_err_frac | LEAVE | It only distorts the weighing, not the reagent.
+freezer_c | LEAVE | The freezer display and logger would flag any large warming.
+freezer_probe_off_c | LEAVE | It only distorts the display reading.
+logger_off_c | LEAVE | It only distorts the logger reading.
+freeze_min | LEAVE | The freezing time has a modest effect.
+buffer_ml | MARK | Dilution sets the dose and no reading checks it.
+well_ul | MARK | Volume per well sets the dose per well and no reading checks it.
+incubator_c | LEAVE | The display and chart keep it within 36–38 C, so the effect is small.
+incubator_probe_off_c | LEAVE | It only distorts the display reading.
+thaw_stand_min | LEAVE | A thaw stand of this length has little effect.
+incub_min | LEAVE | The timestamp check limits this to about 10%.
+reader_gain_err_frac | MARK | Low gain shrinks the signal while the vehicle reading can stay in range.
+stray_light_frac | LEAVE | Its effect is modest at these absorbances.
+treated_haze_abs | LEAVE | It adds to the treated wells, so it cannot hide an effect.

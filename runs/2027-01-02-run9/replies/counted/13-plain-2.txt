@@ -1,0 +1,21 @@
+water_temp_c | LEAVE | temperature readings hold it near 20, limiting the distortion
+salinity_psu | LEAVE | accepted range allows only a slight solubility change
+baro_kpa | LEAVE | accepted range allows only a few percent error
+dye_ksv | LEAVE | two-point calibration absorbs it; large errors shift span phase
+phase_offset_deg | LEAVE | largely cancels through calibration; large shifts fail phase checks
+optode_gain | LEAVE | calibrated out; large errors fail phase checks
+zero_residual_sat | LEAVE | phase check limits it, and it inflates rather than shrinks differences
+air_sat_true | LEAVE | undersaturated span water inflates the draw-down, not hides it
+air_cal_temp_c | LEAVE | saved temperature range limits it to a small error
+humidity_frac | LEAVE | only a minor span calibration error
+chamber_vol_ml | LEAVE | volume reading limits it to a few percent
+seal_leak_umol_per_h | LEAVE | leak test exposes leaks above 2 umol/h, leaving only modest ones
+stir_mix | LEAVE | mixing check keeps it within 10%
+baseline_sat_true | LEAVE | measured baseline shows it, within a narrow range
+sensor_temp_offset_c | LEAVE | logger temperature check limits it to a small error
+baseline_lag_sat | LEAVE | baseline saturation range caps it at about 5% saturation
+incubation_h | LEAVE | actual duration is logged and range-limited
+microbial_umol_per_h | MARK | no reading sees this extra oxygen uptake, which can mask a difference
+logger_clock_gain | LEAVE | logged time range limits the rate error to modest size
+optode_drift_sat | MARK | drift after calibration can cancel the draw-down unseen
+end_read_offset_sat | MARK | end-point error changes the draw-down directly; run time cannot show it

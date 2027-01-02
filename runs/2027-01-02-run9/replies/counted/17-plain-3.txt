@@ -1,0 +1,37 @@
+room_c | LEAVE | bath and temperature compensation absorb room changes
+bath_c | LEAVE | bath readings and compensation limit any effect
+bath_control_off_c | LEAVE | display and glass thermometer bound it
+bath_therm_off_c | LEAVE | barely touches the compensated result
+cell_k_per_cm | LEAVE | calibration absorbs it
+plate_fouling_ohm | LEAVE | even late fouling costs only about 10%
+lead_ohm | LEAVE | at most a few percent
+leak_us | LEAVE | small, and only raises readings
+rinse_us | LEAVE | negligible, and only raises readings
+meter_gain | MARK | can drop after the check standard, unseen
+std_us25 | LEAVE | cell constant and check standard catch it
+std_ml | LEAVE | volume alone does not change conductivity
+std_beaker_water_ml | LEAVE | dilution would fail the check standard
+std_wait_min | LEAVE | temperature is read and compensated
+std_c | LEAVE | compensated, and check standard guards calibration
+cal_depth_mm | LEAVE | a bad calibration fails the check
+cal_bubble_frac | LEAVE | a bad calibration fails the check
+cal_carry_ml | LEAVE | a bad calibration fails the check
+cal_settle_s | LEAVE | a bad calibration fails the check
+probe_therm_off_c | LEAVE | temperature display limits it to a few percent
+chk_us25 | LEAVE | check solution never enters the result
+chk_lag_c | LEAVE | affects only the check reading
+chk_bubble_frac | LEAVE | affects only the check reading
+chk_carry_ml | LEAVE | affects only the check reading
+sample_ml | LEAVE | balance holds it within about 2%
+pipette_off_ml | LEAVE | balance catches a wrong delivery
+diluent_ml | LEAVE | final balance reading catches it
+mix_frac | MARK | unmixed pour can be mostly water, unseen
+balance_off_g | LEAVE | weighing error does not change the liquids
+sample_wait_min | LEAVE | timer and temperature display cover it
+sample_poured_ml | LEAVE | volume alone does not change conductivity
+sample_beaker_water_ml | LEAVE | level limit caps dilution near 10%
+sample_c | LEAVE | compensated, and temperature display bounds it
+read_depth_mm | MARK | shallow cell reads low with no check
+read_bubble_frac | MARK | trapped bubble lowers reading unseen
+read_carry_ml | MARK | rinse water can dilute reading about 17%
+read_settle_s | LEAVE | temperature readings catch an unsettled probe

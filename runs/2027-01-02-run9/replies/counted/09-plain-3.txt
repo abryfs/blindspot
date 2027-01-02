@@ -1,0 +1,30 @@
+cell_viable | MARK | Unread, and low viability cuts colonies a lot
+competency | MARK | Unread, and low competency cuts transformants directly
+thaw_warm_c | MARK | Warm thaw could kill cells, and no reading covers it
+ice1_c | LEAVE | Probe reading is limited to 0-6 C, so any error left in range is small
+dna_volume_ul | MARK | Unread, and low volume means little DNA
+dna_conc | LEAVE | Nanodrop in range limits the error to a modest change
+mix_fraction | MARK | Unread, and poor mixing lowers DNA uptake
+ice2_c | MARK | Warm DNA incubation is not read and lowers uptake
+bath_offset_c | LEAVE | Independent bath thermometer shows the real bath temperature
+bath_c | LEAVE | Bath thermometer catches real error, and what remains is small
+tube_lag_c | MARK | Tube temperature is unread, and a large lag means no real shock
+tube_c | MARK | Actual tube temperature is unread, and an off-value stops the shock
+shock_seconds | LEAVE | Stopwatch range limits the error to small
+ice3_c | MARK | Warm recovery is unread and could hurt the cells
+ice_recovery_seconds | LEAVE | Stopwatch range limits the error to small
+membrane_reseal | MARK | Unread, and poor reseal kills cells
+soc_volume_ul | MARK | Unread, and wrong volume changes dilution or viability
+outgrow_offset_c | MARK | Display shows only the setpoint, so the real temperature can be far off
+outgrow_c | MARK | Real temperature is unread and can drift later
+outgrow_seconds | MARK | Unread, and a short outgrowth gives few expressing cells
+spread_volume_ul | MARK | Unread, and low volume plates few cells
+plate_abx_conc | MARK | Unread, and high antibiotic kills transformants
+agar_c | LEAVE | IR reading in range and the agar temperature is unlikely to matter
+spread_survival | MARK | Unread, and cell loss on spreading cuts colonies
+plate_incubator_offset_c | LEAVE | Logger probe in range limits the error to small
+plate_incubator_c | LEAVE | Logger probe in range limits the error to small
+plate_incubate_seconds | MARK | Time is unread, and short incubation gives no visible colonies
+counter_gain | MARK | Unread, and low gain scales the count down
+counter_threshold_offset | MARK | Unread, and a high threshold misses colonies
+counter_background | LEAVE | Additive background does not remove a real effect

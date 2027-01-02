@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | Dimming barely erases a word-frequency effect
+text_contrast | LEAVE | Fainter text tends to preserve or enlarge the effect
+px_per_cm | LEAVE | Mainly rescales degree measures; word assignment barely changes
+eye_screen_cm | MARK | Later movement rescales gaze; central drift checks miss it
+eye_cam_cm | MARK | Later movement changes gain; off-centre words get misassigned
+room_lux | LEAVE | Pupil-related shifts are modest and drift-checked
+focus_err_mm | LEAVE | Large defocus shows in reflection width or sample loss
+ir_power_frac | LEAVE | Large faults show in reflection brightness or sample loss
+pupil_thresh_off | LEAVE | Shows in pupil area, sample loss or drift
+stray_glint_frac | LEAVE | Enough bad samples to matter should trip drift checks
+cal_look_x_deg | LEAVE | Validation error would expose it
+cal_look_y_deg | LEAVE | Validation error would expose it
+cal_undershoot_frac | LEAVE | Validation and calibration gain would expose it
+val_look_x_deg | LEAVE | Changes only the reported error, not gaze data
+val_look_y_deg | LEAVE | Changes only the reported error, not gaze data
+val_undershoot_frac | LEAVE | Changes only the reported error, not gaze data
+list_match_frac | MARK | Wrong rare/common labels dilute the difference, unseen by any reading
+text_shift_x_px | MARK | Regions land on neighbouring words; drift target unaffected
+text_shift_y_px | LEAVE | Large shifts empty regions; small ones stay on the line
+head_shift_x_mm | MARK | Offsets under the drift limit can still miss target words
+head_shift_y_mm | LEAVE | Vertical offset doesn't swap words on a single line
+track_loss_frac | LEAVE | Read directly as samples without a pupil
+sample_hz | LEAVE | Meaningful errors show in the sample-rate reading
+trials_cut_frac | LEAVE | Mostly loses trials rather than shrinking the difference
+sacc_thresh_deg_s | LEAVE | Large errors show in mean fixation duration
+region_shift_px | MARK | Scores neighbouring words while the fixated share can stay high
+region_pad_px | LEAVE | Padding adds similar time to both word types; heavy shrinking lowers fixated share

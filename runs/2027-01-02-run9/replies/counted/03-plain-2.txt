@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | Labels follow positions, so the scan matches while groups mix
+hand_swapped_frac | MARK | Swapped before labelling, so no later check sees it
+tubes_loaded | LEAVE | Photocell stops any missing tube
+sample_ml | LEAVE | Fill volume barely affects concentration
+printhead_c | LEAVE | Bad printing would fail decoding
+printhead_sensor_off_c | LEAVE | Hidden temperature error still shows as decode failures
+label_feed_off_mm | LEAVE | Misplaced print would fail decoding
+dead_dots_frac | LEAVE | Damaged codes would fail decoding
+print_contrast | LEAVE | Caught at scan; later fading doesn't affect sorting
+label_skew_deg | LEAVE | Harmful skew would fail decoding
+label_lag_tubes | LEAVE | Codes would mismatch worklist positions
+line_bar | LEAVE | Gauges, decoding and tube count expose harmful pressure
+gauge_off_bar | LEAVE | Gauge error alone doesn't mix groups or alter samples
+label_adhesion_frac | LEAVE | Loss before scan is caught; later loss doesn't matter
+scan_focus_off_mm | LEAVE | Poor focus stops on decode rate
+scanner_window_clear_frac | LEAVE | Obscured window shows in decoding and contrast
+tube_turns | LEAVE | Unseen labels lower the decode rate
+gripper_x_off_mm | LEAVE | Missed or dropped tubes show in the count
+sort_lag_tubes | MARK | Wrong tube gets each decision; counts can stay normal
+racks_swapped_frac | MARK | Mixes groups after the last identity check
+deck_c | LEAVE | Display and temperature log would show it
+deck_sensor_off_c | MARK | Deck can be warm while readings look cold, degrading marker
+treated_bay_extra_c | MARK | Unsensed warming can selectively degrade treated samples
+hold_h | LEAVE | Long holds show; in-range cold holds matter little
+pipette_off_ul | LEAVE | Large errors trip the aspiration trace or QC
+aliquot_ul | LEAVE | Large errors should trip the aspiration trace or QC
+mix_turns | MARK | Unmixed settled blood gives unrepresentative aliquots, unseen by readings
+lamp_rel | LEAVE | Zeroing compensates; lamp reading and QC guard it
+blank_au | LEAVE | Blank limit and QC catch harmful shifts
+colour_yield_rel | LEAVE | QC sample catches any large loss
+stray_light_frac | LEAVE | Even 100 times normal compresses only slightly

@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | labels follow position, so groups mix while scan still matches
+hand_swapped_frac | MARK | swapped before labelling, so no reading can see it
+tubes_loaded | LEAVE | any missing tube stops the photocell check
+sample_ml | LEAVE | harmful fill errors fail the fill check
+printhead_c | LEAVE | bad printing shows in thermistor or decoding
+printhead_sensor_off_c | LEAVE | bad print from wrong heat fails decoding
+label_feed_off_mm | LEAVE | clipped barcodes fail decoding
+dead_dots_frac | LEAVE | unreadable codes fail decoding
+print_contrast | LEAVE | poor print fails decoding; later fading doesn't affect sorting
+label_skew_deg | LEAVE | harmful skew fails decoding
+label_lag_tubes | LEAVE | codes mismatch worklist positions and stop the run
+line_bar | LEAVE | gauges at labelling and sorting catch it
+gauge_off_bar | LEAVE | pressure effects would show in decoding or tube counts
+label_adhesion_frac | LEAVE | early loss fails scanning; later loss doesn't change groups
+scan_focus_off_mm | LEAVE | failed reads stop the run
+scanner_window_clear_frac | LEAVE | failed reads stop the run; later fouling is harmless
+tube_turns | LEAVE | unseen codes lower the decode rate
+gripper_x_off_mm | LEAVE | missed grips show in the output count
+sort_lag_tubes | MARK | wrong tubes go to each group, with counts still normal
+racks_swapped_frac | MARK | mixes groups without changing the total count
+deck_c | LEAVE | start display and hold log catch it
+deck_sensor_off_c | MARK | deck regulating on a false sensor can run warm while showing normal
+treated_bay_extra_c | MARK | treated marker can degrade where the deck sensor doesn't see
+hold_h | LEAVE | harmfully long holds show in the saved timestamps
+pipette_off_ul | LEAVE | large volume errors fail the pressure trace
+aliquot_ul | LEAVE | large volume errors fail the pressure trace
+mix_turns | MARK | unmixed blood gives unrepresentative aliquots, and no reading checks mixing
+lamp_rel | LEAVE | zeroing cancels it, and large drift fails the lamp check
+blank_au | LEAVE | cancels in the difference, and large values fail the blank check
+colour_yield_rel | LEAVE | a large scale loss fails the quality control sample
+stray_light_frac | LEAVE | only slight compression within its possible range

@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | shared signal change, internal standard cancels it
+gauge_gain | LEAVE | changes only the gauge reading
+source_c | LEAVE | analyte and internal standard affected alike
+source_tc_off_c | LEAVE | hidden temperature error, but ratio cancels it
+spray_kv | LEAVE | ratio cancels sensitivity changes
+spray_off_kv | LEAVE | ratio cancels sensitivity changes
+source_clean | LEAVE | signal loss shared with internal standard
+calibrant_mass_off_da | LEAVE | both transitions shift, ratio largely holds
+mass_shift_da | LEAVE | both transitions lose signal together
+peak_width_da | LEAVE | width is checked, ratio holds
+infusion_delivery | LEAVE | affects only the tuning intensity
+multiplier_gain | LEAVE | common gain cancels in ratio
+organic_frac | LEAVE | co-eluting standard follows, retention is checked
+pump_flow_ml_min | LEAVE | co-eluting standard follows, retention is checked
+leak_frac | LEAVE | pressure and retention checks, ratio holds
+column_c | LEAVE | shifts both peaks together
+column_tc_off_c | LEAVE | shifts both peaks together
+column_block | LEAVE | pressure checked, ratio holds
+stock_ng_ml | LEAVE | QC limits the scale error
+cal_pipette_gain | LEAVE | water weighing holds it to a few percent
+balance_gain | LEAVE | check weight exposes it, no effect on samples
+cal_is_ul | MARK | QC shares the error; samples can read substantially low
+qc_ng_ml | LEAVE | affects QC only, not sample results
+sample_ul | MARK | crude visual check allows about 30% loss
+sample_is_ul | MARK | up to 1.5-fold excess passes, lowering results
+sample_dilution | MARK | diluted plasma looks normal, internal standard misses it
+sample_intact_frac | MARK | analyte lost before internal standard is invisible
+sample_recovery | LEAVE | internal standard corrects extraction losses
+recon_ul | LEAVE | concentrates analyte and standard equally
+carryover_frac | LEAVE | post-calibrator blank limits it
+inject_delivery | LEAVE | internal standard corrects injection volume
+is_impurity_frac | LEAVE | constant offset, cancels between groups
+background_area | LEAVE | offset applies to both groups
+autosampler_c | LEAVE | labelled standard degrades alongside analyte
+autosampler_tc_off_c | LEAVE | labelled standard degrades alongside analyte
+swap_frac | MARK | mixed-up labels dilute the group difference, unseen
+matrix_suppression | LEAVE | co-eluting standard corrects it
+queue_hours | LEAVE | vial losses affect both alike, closing QC
+window_off_min | LEAVE | clips both peaks alike, standard area checked
+analyte_cut_frac | MARK | lowers sample results with no reading affected
+is_cut_frac | LEAVE | raises the ratio, so enlarges the rise

@@ -1,0 +1,29 @@
+powder_g | LEAVE | balance display stops any meaningful mass error
+balance_zero_g | LEAVE | 5 g check limits it to a trivial amount
+balance_gain | LEAVE | 5 g check limits it to under 1%
+powder_purity | MARK | unread; impurity shrinks the dissolved share and the effect
+water_ml | LEAVE | level check limits it to about 10%
+cylinder_err_ml | LEAVE | beaker graduations catch any large volume error
+beaker_residue_g | MARK | unread leftover solute inflates a run, can mask the difference
+probe_immersed | MARK | display holds 60 while water runs hotter, so both may dissolve fully
+probe_offset_c | MARK | can drift after the cold check; display hides the true temperature
+bar_coupling | MARK | bar can slip after vortex check; motor speed still looks normal
+room_c | LEAVE | feedback control holds the water temperature
+water_c | LEAVE | probe readings at heating and hold would show it
+plate_heat_frac | LEAVE | weak heating would show on the probe
+water_lost_ml | MARK | unchecked evaporation concentrates the sample and can mask the difference
+motor_rpm | LEAVE | speed is read at start and end of hold
+powder_in_frac | MARK | powder spilled outside the beaker leaves the boat looking empty
+clumped_frac | MARK | lumps within the accepted limit can cancel milling's speed gain
+late_min | LEAVE | timer reading at sampling shows a late draw
+timer_gain | MARK | wrong timer reads 10 min while true time lets both converge
+draught_c | LEAVE | controller compensates, and hold temperatures would show a drop
+filter_leak_frac | LEAVE | cloudiness limit caps leaked solid at a few percent
+filter_held_frac | MARK | retained solute lowers the result and is not read
+pipette_gain | MARK | wrong delivery scales the result and effect, unread
+aliquot_ml | MARK | wrong aliquot scales the result and effect, unread
+diluted_ml | LEAVE | flask meniscus check stops it
+blank_off_abs | LEAVE | control standard limits it to a few points
+cuvette_path_cm | LEAVE | control standard limits it to about 5%
+photometer_gain | LEAVE | control standard limits it to about 5%
+stray_frac | LEAVE | control standard limits the compression to a modest amount

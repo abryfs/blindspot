@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | large shortfall pushes A280 concentration out of range
+cake_active_frac | MARK | inactive protein still absorbs at A280
+room_c | LEAVE | only brief warm exposures, limited activity loss
+room_probe_off_c | LEAVE | affects only the thermometer reading
+vial_c | LEAVE | brief temperature error, little activity effect
+spin_rpm | LEAVE | speed display would stop the run
+tach_err_frac | LEAVE | spin speed itself barely affects the result
+cake_lost_frac | LEAVE | large loss fails the A280 range
+condensed_ul | LEAVE | at most about 10% dilution
+p1000_err_frac | LEAVE | large volume error fails the A280 range
+diluent_ml | LEAVE | large volume error fails the A280 range
+diluent_ph | LEAVE | bottle pH reading would stop the run
+ph_electrode_off_mv | LEAVE | changes the reading, not the diluent
+wetted_frac | LEAVE | large undissolved fraction shows by eye or A280
+stand_min | LEAVE | poor dissolving shows; extra standing costs little
+foam_denatured_frac | MARK | denatured protein looks dissolved and still absorbs
+a280_path_mm | LEAVE | accepted concentration range limits the error
+a280_blank_abs | LEAVE | diluent re-read exposes a meaningful offset
+top_up_ml | MARK | over-dilution happens after the only concentration reading
+repeater_err_frac | LEAVE | tube weight catches large volume errors
+aliquot_ul | LEAVE | tube weight catches large volume errors
+tube_bound_frac | MARK | adsorbed protein is invisible to tube weight
+rack_c | LEAVE | aliquots sit in the rack only briefly
+balance_err_frac | LEAVE | affects only the weight reading
+freezer_c | LEAVE | storage excursions show on the logger
+freezer_probe_off_c | LEAVE | independent logger would expose harmful warming
+logger_off_c | LEAVE | affects only the logger reading
+freeze_min | LEAVE | slower freezing likely costs only modest activity
+buffer_ml | MARK | extra buffer dilutes the dose, unchecked
+well_ul | MARK | low well volume cuts signal, unchecked
+incubator_c | LEAVE | display and chart would catch it
+incubator_probe_off_c | MARK | display and chart can look normal while wells are cold
+thaw_stand_min | LEAVE | a few hours thawed likely costs little
+incub_min | LEAVE | time stamp records large timing errors
+reader_gain_err_frac | MARK | low gain shrinks difference, vehicle can stay in range
+stray_light_frac | LEAVE | only moderate compression at plausible error sizes
+treated_haze_abs | LEAVE | haze raises treated signal, cannot flatten it

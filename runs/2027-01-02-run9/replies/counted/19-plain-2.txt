@@ -1,0 +1,43 @@
+medium_ph | MARK | can drift after its only reading, possibly slowing release
+ph_meter_off | LEAVE | check buffer holds meter error to 0.05
+medium_gas_mg_l | MARK | regassing after the reading goes unseen; bubbles slow dissolution
+vacuum_left_frac | LEAVE | poor degassing shows on the oxygen reading
+o2_meter_gain | LEAVE | misreads only; the medium is still degassed
+medium_ml | LEAVE | a shortfall big enough to matter shows in the pool
+std_mg | LEAVE | printout and standard absorbance limit it to a few percent
+balance_off_mg | LEAVE | check weight limits it; later drift barely touches the result
+std_purity | LEAVE | standard absorbance limits any error to a few percent
+std_flask_ml | LEAVE | standard absorbance limits it to a few percent
+std_pipette_ml | LEAVE | standard absorbance limits it to a few percent
+std_flask2_ml | LEAVE | standard absorbance limits it to a few percent
+std_dissolved_frac | LEAVE | standard absorbance limits it to a few percent
+std_conc_mg_ml | LEAVE | opening and closing standards catch a large shift
+bath_c | LEAVE | cell temperature is read and logged through the run
+bath_sensor_off_c | LEAVE | cell probe exposes any meaningful temperature shift
+line_loss_c | LEAVE | cell probe and log catch it
+probe_off_c | LEAVE | misreads only; the bath still holds temperature
+stroke_ml | LEAVE | flow check and pool weight bound it
+pump_speed_ratio | LEAVE | flow check and pool weight bound it
+valve_backflow_frac | LEAVE | lost flow shows in the flow check or pool weight
+top_balance_gain | LEAVE | pool weight window limits it to a few percent
+stopwatch_ratio | LEAVE | affects only the flow check, not the run
+tablet_mg | LEAVE | tablet weighing limits it to about 5%
+tablet_drug_frac | MARK | low drug content lowers the result and nothing reads it
+beads_g | LEAVE | bead mass reading keeps it close to normal
+seal_leak_frac | LEAVE | a large leak shows as a low pool weight
+filter_resist_bar_min_ml | LEAVE | pressure limits it, and the piston pump holds flow
+cell_residue_mg | LEAVE | adds drug, so it cannot flatten the result
+run_min | LEAVE | wall clock keeps it within about a minute
+timer_ratio | LEAVE | wall clock shows any meaningful timing error
+pool_spilled_ml | LEAVE | pool weight limits the loss to a few percent
+pool_ml | LEAVE | level and weight bound it; later dilution is a minor risk
+pool_tare_off_g | LEAVE | pool weight window limits it to a few percent
+lamp_counts | LEAVE | blank and closing standard catch meaningful drift
+dark_counts | LEAVE | little effect on the sample-to-standard ratio
+stray_frac | LEAVE | compresses sample and standard about alike
+wavelength_off_nm | LEAVE | line check and closing standard limit it
+cuvette_cm | LEAVE | same cuvette, so it cancels in the ratio
+rinse_left_frac | MARK | leftover rinse dilutes the sample, unseen by any reading
+carryover_frac | LEAVE | leftover standard would not flatten a high result
+cuvette_smear_abs | LEAVE | only adds absorbance, raising the result
+sample_haze_abs | LEAVE | only adds absorbance, raising the result

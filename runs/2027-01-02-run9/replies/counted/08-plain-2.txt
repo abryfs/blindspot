@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | text stays readable unless extreme; extremes disrupt drift checks
+text_contrast | LEAVE | faint text tends to enlarge frequency effects, not erase them
+px_per_cm | LEAVE | mainly rescales degree values; word regions are in pixels
+eye_screen_cm | MARK | later movement rescales gaze; central drift checks can miss it
+eye_cam_cm | MARK | change after calibration alters gain, misassigning words away from centre
+room_lux | LEAVE | pupil-size drift is modest and should show at drift checks
+focus_err_mm | LEAVE | mostly adds jitter; severe blur trips tracking or drift limits
+ir_power_frac | LEAVE | large changes lose tracking and trip the limits
+pupil_thresh_off | LEAVE | serious bias or dropout should show in drift or loss readings
+stray_glint_frac | MARK | off-centre glint captures can scramble fixations while central checks pass
+cal_look_x_deg | LEAVE | damaging offsets fail validation
+cal_look_y_deg | LEAVE | damaging offsets fail validation
+cal_undershoot_frac | LEAVE | gain errors show in validation or fitted gain
+val_look_x_deg | LEAVE | changes only the validation score, not recorded gaze
+val_look_y_deg | LEAVE | changes only the validation score, not recorded gaze
+val_undershoot_frac | LEAVE | changes only the validation score, not recorded gaze
+list_match_frac | MARK | wrong regions or conditions dilute the difference unnoticed
+text_shift_x_px | MARK | text slides off its word regions; no reading checks this
+text_shift_y_px | LEAVE | enough shift to matter should lower the target-fixation share
+head_shift_x_mm | MARK | error within the 1 deg drift limit can still cross word boundaries
+head_shift_y_mm | LEAVE | single line tolerates small vertical error; large error fails drift checks
+track_loss_frac | LEAVE | loss within the 20% limit removes little of the effect
+sample_hz | LEAVE | within accepted rate, timing error is about 1%
+trials_cut_frac | LEAVE | mostly removes data rather than cancelling the difference
+sacc_thresh_deg_s | LEAVE | gaze duration tolerates split or merged fixations; extremes shift mean duration
+region_shift_px | MARK | regions miss the target words while fixation share stays acceptable
+region_pad_px | MARK | wide regions mix in neighbouring words and swamp the effect

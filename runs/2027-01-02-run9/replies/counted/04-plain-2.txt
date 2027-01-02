@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | thermometer reading catches any large temperature shift
+bath_c | LEAVE | thermometer in range at s8, and a small temperature drift is minor
+probe_off_c | LEAVE | only distorts the temperature reading, not the tissue
+fill_mark_ml | LEAVE | level reading is bounded, so concentration changes little
+bath_ml | LEAVE | level reading limits the volume error to about 15%
+gas_ml_min | LEAVE | flow gauge is checked in range and flow has little effect
+gas_co2_pct | MARK | a later CO2 error shifts pH, with no pH check after s1 and only the compound step affected
+bicarb_mM | LEAVE | pH check at s1, and it affects KCl and compound alike so the ratio cancels
+calcium_mM | LEAVE | it affects KCl and compound alike, and a big error would show in the plateau
+ph_meter_off | LEAVE | only the meter reading is off, not the bath
+sens_mv_mm | MARK | sensitivity can drift after the KCl reading and rescale the compound response
+offset_mv | MARK | baseline drift after s7 can subtract several mm from the peak unseen
+block_mm | LEAVE | scales KCl and compound alike, so the ratio cancels
+strip_mm | LEAVE | same strip for both measurements, so the ratio cancels
+viable_frac | LEAVE | affects KCl and compound together
+cold_h | LEAVE | affects KCl and compound together
+thread_arm_mm | MARK | arm change after the KCl reading rescales the compound shortening
+knot_slip_mm | MARK | later slip absorbs shortening and stays undetected
+load_g | LEAVE | scale reading checks it, and it affects both contractions alike
+beam_off_g | MARK | hidden true load can rise later and suppress shortening
+friction_g | MARK | later friction up to several g can suppress shortening
+equil_min | LEAVE | timer reading is in range
+kcl_pip_gain | LEAVE | the KCl plateau is saturating and range-checked
+kcl_ul | LEAVE | the KCl plateau is saturating and range-checked
+kcl_stock_mM | LEAVE | the KCl plateau is saturating and range-checked
+kcl_wait_min | LEAVE | the KCl plateau is read at its own time, so it is unaffected
+wash_left_frac | LEAVE | residual KCl would show in the baseline check
+rest_min | LEAVE | poor recovery would show in the baseline check
+cpd_pip_gain | MARK | under-dosing of the compound has no reading to catch it
+cpd_ul | MARK | under-dosing of the compound has no reading to catch it
+cpd_stock_mM | MARK | under-dosing of the compound has no reading to catch it
+cpd_active_frac | MARK | inactive compound has no reading to catch it
+cpd_wait_min | MARK | reading too early misses the peak
+hum_mv | LEAVE | noise adds to the reading and does not remove effect
+cursor_off_mm | MARK | cursor offset subtracts directly from the peak reading

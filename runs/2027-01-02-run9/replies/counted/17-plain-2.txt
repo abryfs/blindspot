@@ -1,0 +1,37 @@
+room_c | LEAVE | meter compensates temperature; samples sit in bath
+bath_c | LEAVE | temperature limits and compensation keep effect small
+bath_control_off_c | LEAVE | bath readings and compensation limit it
+bath_therm_off_c | LEAVE | thermometer and meter temperature limit it
+cell_k_per_cm | LEAVE | calibrated out, or calibration stops
+plate_fouling_ohm | LEAVE | even late fouling costs only a small share
+lead_ohm | LEAVE | few ohms against about a thousand
+leak_us | LEAVE | adds conductance, and only slightly
+rinse_us | LEAVE | dirtier water raises the result slightly
+meter_gain | MARK | can drop after the check, unseen
+std_us25 | LEAVE | large error fails the 500 check
+std_ml | LEAVE | level limited; no real effect on result
+std_beaker_water_ml | LEAVE | would raise results, and check catches it
+std_wait_min | LEAVE | temperature is compensated and displayed
+std_c | LEAVE | compensated, with display limits
+cal_depth_mm | LEAVE | shallow cell raises later readings; check catches
+cal_bubble_frac | LEAVE | raises later readings; check catches
+cal_carry_ml | LEAVE | dilutes standard, which raises later readings
+cal_settle_s | LEAVE | temperature display and check limit it
+probe_therm_off_c | LEAVE | display range limits it to about 2%
+chk_us25 | LEAVE | affects only the check, not the result
+chk_lag_c | LEAVE | affects only the check
+chk_bubble_frac | LEAVE | affects only the check
+chk_carry_ml | LEAVE | affects only the check
+sample_ml | LEAVE | balance limits it to about 2%
+pipette_off_ml | LEAVE | balance catches any large error
+diluent_ml | LEAVE | total mass limits it to small error
+mix_frac | MARK | poor mixing can pour mostly water, unseen
+balance_off_g | LEAVE | only shifts readings, not the actual volumes
+sample_wait_min | LEAVE | temperature is checked and compensated
+sample_poured_ml | LEAVE | volume poured does not change concentration
+sample_beaker_water_ml | LEAVE | level limit keeps dilution near 10%
+sample_c | LEAVE | compensated, with display limits
+read_depth_mm | MARK | shallow immersion reads low with no check
+read_bubble_frac | MARK | trapped bubbles read low, unseen
+read_carry_ml | MARK | rinse water can dilute sample after level check
+read_settle_s | LEAVE | temperature and drift readings would catch it

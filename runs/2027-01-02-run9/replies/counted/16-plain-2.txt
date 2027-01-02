@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | meter catches early error; resistor recheck catches later drift
+meter_off_v | LEAVE | only misreads the meter, not the signal
+amp_zero_us | LEAVE | constant offset cancels in response differences
+amp_gain_err | LEAVE | calibration and resistor recheck expose large errors
+ref_resistor_kohm | LEAVE | calibration limits any unnoticed error to about 5%
+electrode_area_cm2 | MARK | small area shrinks responses; level stays plausible
+electrode_contact_frac | MARK | poor contact scales responses down within range
+gel_salt_molar | MARK | salt-poor gel can damp responses, unchecked by bias test
+electrode_bias_mv | LEAVE | plausible bias changes amplitude only modestly
+skin_residue_frac | MARK | residue weakens conductance while level passes
+site_off_cm | MARK | less sweat-active skin gives smaller responses
+room_temp_c | MARK | later cooling suppresses sweating, no further temperature reading
+room_thermostat_off_c | MARK | display can look normal while room is cold
+room_humidity_pct | LEAVE | only a weak effect on responses
+gel_soak_min | LEAVE | clock shows soak time; modest effect otherwise
+lead_series_kohm | MARK | added resistance compresses responses, level still passes
+lead_leak_us | LEAVE | adds an offset, responses preserved
+mains_pickup_us | LEAVE | ripple is smoothed out, little bias to difference
+adc_top_us | MARK | low ceiling can clip responses as level rises
+marker_lag_s | MARK | later lag moves responses out of scoring window
+clock_rate_err | MARK | accumulating drift misaligns later trials, short test misses it
+screen_lum_cd | MARK | later dimming weakens arousal, no recheck
+view_distance_cm | MARK | moving far back after measurement weakens picture impact
+hand_motion_us | LEAVE | mostly noise; large movements show as jumps
+trial_interval_s | LEAVE | trace length exposes substantially shortened intervals
+arousing_shown | LEAVE | marker count limits shortfall; mean barely changes
+neutral_shown | LEAVE | marker count limits shortfall; mean barely changes
+label_swap_frac | MARK | swapped labels cancel the difference, no reading sees it
+file_saved_frac | LEAVE | marker count and length catch real losses
+file_marker_shift_s | MARK | shifted markers misplace windows while counts pass
+score_window_err_s | MARK | offset window misses responses, peak times may pass
+smooth_width_s | MARK | heavy smoothing flattens responses, unchecked
+artefact_missed_frac | LEAVE | adds noise rather than removing the effect

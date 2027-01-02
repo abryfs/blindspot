@@ -1,0 +1,30 @@
+cell_viable | MARK | fewer live cells cuts colonies, and no reading checks it
+competency | MARK | lower transformation efficiency gives fewer colonies, and no reading checks it
+thaw_warm_c | MARK | a warm thaw kills or disables cells, and the ice probe doesn't see it
+ice1_c | MARK | can warm after the probe reading and spoil the cells
+dna_volume_ul | MARK | too little DNA means fewer transformants, and the nanodrop reads stock concentration, not volume
+dna_conc | MARK | a several-fold low concentration still passes the 10–100 range and cuts yield
+mix_fraction | MARK | poor mixing lowers DNA uptake, and nothing reads it
+ice2_c | MARK | a warm DNA incubation lowers uptake, and the temperature isn't read later
+bath_offset_c | LEAVE | the independent bath thermometer sees the real bath temperature
+bath_c | MARK | can drift after the reading and ruin the shock
+tube_lag_c | MARK | a large lag means the tube never reaches shock temperature, and it isn't read
+tube_c | MARK | the tube temperature isn't read and can go off after the bath check
+shock_seconds | LEAVE | the stopwatch range of 30–60 s is harmless to the effect
+ice3_c | MARK | warm recovery can cut survival and isn't read
+ice_recovery_seconds | LEAVE | the stopwatch range of 60–300 s is tolerable
+membrane_reseal | MARK | poor resealing kills cells, and nothing reads it
+soc_volume_ul | MARK | excess SOC dilutes the cells plated, and nothing reads it
+outgrow_offset_c | MARK | the setpoint display doesn't show a real offset
+outgrow_c | MARK | can change after the setpoint display and hurt the outgrowth
+outgrow_seconds | MARK | a short outgrowth gives no time to express resistance, and it isn't read
+spread_volume_ul | MARK | a small spread volume means fewer colonies, and it isn't read
+plate_abx_conc | MARK | too much antibiotic kills transformants, and it isn't read
+agar_c | MARK | hot agar can kill cells after the IR reading
+spread_survival | MARK | cell loss on spreading cuts colonies, and nothing reads it
+plate_incubator_offset_c | LEAVE | the chart logger reads the real temperature, and the lab checked this step
+plate_incubator_c | MARK | can change after the logger reading and stop colony growth
+plate_incubate_seconds | MARK | too short an incubation leaves no visible colonies, and it isn't read
+counter_gain | MARK | low gain scales the count down, and nothing reads it
+counter_threshold_offset | MARK | a high threshold drops real colonies, and nothing reads it
+counter_background | LEAVE | a background offset adds counts and doesn't remove a real effect

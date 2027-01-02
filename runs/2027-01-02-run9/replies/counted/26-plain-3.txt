@@ -1,0 +1,40 @@
+room_c | LEAVE | logger catches big shifts; all wells share it
+hvac_off_c | LEAVE | shifts all wells alike; temperature is logged
+room_probe_off_c | LEAVE | only skews temperature readings, little effect on result
+lamp_aged_frac | LEAVE | dims all wells; standard line cancels it
+lamp_output | LEAVE | common to all wells; standards cancel it
+reagent_c | LEAVE | affects standards, control and extract alike
+manual_pip_gain | LEAVE | changes the shared dye mix; standards compensate
+dye_stock_ul | LEAVE | shared dye strength, calibrated out
+buffer_ml | LEAVE | shared dilution; volume check catches large errors
+dye_potency | LEAVE | weakens all wells alike; standards compensate
+trough_ml | LEAVE | volume checks catch a meaningful shortfall
+disp_gain | LEAVE | same dispense error in all wells
+lld_off_mm | MARK | some wells could get short dye while leftover volume still passes
+reagent_std_ul | LEAVE | control and standard checks limit the bias
+reagent_smp_ul | MARK | short dye can clip a rich extract; trough barely changes
+small_vol_gain | LEAVE | scales standards and samples together
+std_strength | LEAVE | control limits the bias to a small loss
+std_low_ul | LEAVE | little leverage on the fitted slope
+std_mid_ul | LEAVE | modest leverage; control and R squared limit it
+std_high_ul | MARK | steepens the line at high values while the control can still pass
+blank_dna_ng | LEAVE | small offset for a rich extract; control catches large ones
+sample_ul | MARK | short extract volume is invisible to the control
+control_ul | LEAVE | does not change the extract's reading
+control_strength | LEAVE | does not change the extract's reading
+tip_clog_frac | MARK | partial clog can short the extract within the pressure range
+carryover_ng | LEAVE | adds DNA rather than flattening the extract
+shaker_motor_frac | LEAVE | tachometer limits it; mixing is common to all wells
+plate_slip_frac | LEAVE | poor mixing hits standards and control too
+spin_frac | LEAVE | display shows it; sample bubbles are listed separately
+mix_frac | LEAVE | incomplete mixing largely cancels against standards
+smp_bubble_frac | MARK | disturbs only extract wells, with no reading on it
+plate_c | LEAVE | whole plate shifts together; bench stays logged
+edge_diff_c | LEAVE | modest temperature effect unless extreme
+stray_klux | LEAVE | bleaches standards and control along with extract
+hold_timer_frac | LEAVE | same hold for all wells
+reader_gain | LEAVE | scales all wells; standard line cancels it
+dark_counts | LEAVE | constant offset absorbed by the intercept
+focus_off_mm | LEAVE | same optical loss in every well
+carrier_shift_mm | LEAVE | same misalignment across wells; signal checks catch large ones
+scan_lamp_drift | LEAVE | control read catches a large drift

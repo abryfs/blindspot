@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | drift after calibration shifts true pH while the trace holds the set point
+ph_slope | LEAVE | slope reading limits it to about ±7%, too small to matter
+buffer7_err | LEAVE | zero reading exposes any large error
+buffer4_err | LEAVE | slope reading exposes it, and the effect near pH 7 is small
+do_zero_true | LEAVE | zero reading bounds it to a small DO error
+do_span | LEAVE | span reading is checked and stops the run
+do_air_err | LEAVE | span reading bounds it
+broth_c | LEAVE | temperature readings catch any real change
+rtd_off_c | MARK | sensor offset hides a real temperature error while readings look fine
+medium_l | LEAVE | charge reading bounds it to a small error
+inoculum_l | LEAVE | reading bounds it, and final titre depends little on it
+seed_viability | MARK | not read, and dead seed means no growth
+seed_od | LEAVE | reading is checked, and final titre depends little on it
+broth_ph | LEAVE | trace reading keeps any in-range shift modest
+broth_do | LEAVE | trace reading bounds it to a modest effect
+base_added_l | LEAVE | only a consequence of control, not a cause
+spec_path_cm | LEAVE | path reading bounds it to ±10%
+spec_gain | MARK | not read, and a low gain can flatten the titre
+dil_err_frac | MARK | not read, and a large dilution error can swamp the signal
+sample_l | LEAVE | volume reading bounds it to a small error

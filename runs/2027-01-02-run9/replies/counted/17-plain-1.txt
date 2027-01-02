@@ -1,0 +1,37 @@
+room_c | LEAVE | bath and temperature checks hold the liquids near 25 C
+bath_c | LEAVE | bath readings and meter temperature limit any shift
+bath_control_off_c | LEAVE | display and thermometer limits catch any large shift
+bath_therm_off_c | LEAVE | glass thermometer limits the hidden temperature error
+cell_k_per_cm | LEAVE | calibration absorbs it, or the cell-constant limit catches it
+plate_fouling_ohm | LEAVE | even late fouling costs under about a tenth
+lead_ohm | LEAVE | at most about 20 ohm, a negligible loss
+leak_us | LEAVE | only a small additive shift
+rinse_us | LEAVE | too small to offset a tripling
+meter_gain | MARK | can drop after the check standard, with nothing to catch it
+std_us25 | LEAVE | a large error fails the 500 check
+std_ml | LEAVE | level limits hold it, with little effect on conductivity
+std_beaker_water_ml | LEAVE | diluted standard raises readings, and the check catches large errors
+std_wait_min | LEAVE | temperature is displayed and compensated
+std_c | LEAVE | compensated, and the display limits it
+cal_depth_mm | LEAVE | calibration scale error shows in the 500 check
+cal_bubble_frac | LEAVE | raises later readings and fails the check if large
+cal_carry_ml | LEAVE | raises later readings, and the check limits it
+cal_settle_s | LEAVE | resulting calibration error is limited by the check
+probe_therm_off_c | LEAVE | temperature display limits it to a few percent
+chk_us25 | LEAVE | affects only the check, not the result
+chk_lag_c | LEAVE | affects only the check reading
+chk_bubble_frac | LEAVE | affects only the check reading
+chk_carry_ml | LEAVE | affects only the check reading
+sample_ml | LEAVE | balance limits hold it to about 2%
+pipette_off_ml | LEAVE | balance limits hold it to about 2%
+diluent_ml | LEAVE | final balance limits hold it to a few percent
+mix_frac | MARK | unmixed pour can be mostly water, and no reading sees it
+balance_off_g | LEAVE | changes the weighing readings, not the solution
+sample_wait_min | LEAVE | temperature readings catch a meaningful effect
+sample_poured_ml | LEAVE | volume alone does not change conductivity much
+sample_beaker_water_ml | LEAVE | level limit caps the dilution near a tenth
+sample_c | LEAVE | compensated, and the display limits it
+read_depth_mm | MARK | shallow cell reads low with no check standard to reveal it
+read_bubble_frac | MARK | bubbles on the plates directly lower the sample reading
+read_carry_ml | MARK | rinse water can dilute the sample by about 17%, unseen
+read_settle_s | LEAVE | temperature and stability limits catch an early reading

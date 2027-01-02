@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | thermometer catches it; a shift within ±1 °C is minor
+bath_c | LEAVE | thermometer reads it at each step; in-range drift is minor
+probe_off_c | LEAVE | only the reading is wrong; real temperature is unaffected
+fill_mark_ml | LEAVE | level reading limits it to about 10%; small dose change
+bath_ml | LEAVE | level reading limits dilution to about 15%; minor
+gas_ml_min | LEAVE | flow gauge checks it; only in-range flows are possible
+gas_co2_pct | MARK | can drift after the pH check; acidosis is unchecked
+bicarb_mM | LEAVE | pH reading limits the shift; small effect
+calcium_mM | LEAVE | same in both contractions, so it mostly cancels against the KCl reference
+ph_meter_off | LEAVE | meter error only; bath chemistry is unchanged
+sens_mv_mm | MARK | gain can drift after the KCl read and shrink the compound response
+offset_mv | MARK | offset can shift after the baseline is marked and cut the peak
+block_mm | LEAVE | scales KCl and compound equally, so it cancels
+strip_mm | LEAVE | same in both contractions; cancels
+viable_frac | LEAVE | same in both contractions; cancels
+cold_h | LEAVE | shared tissue factor; KCl reference normalizes it
+thread_arm_mm | MARK | can change after the KCl read and scale the compound response down
+knot_slip_mm | MARK | slip after the baseline is marked cuts shortening by mm
+load_g | LEAVE | load scale reading keeps it within ±10%; same for both
+beam_off_g | MARK | can add load later without any reading catching it
+friction_g | MARK | can grow later and resist shortening unchecked
+equil_min | LEAVE | timer reading checks it; same for both contractions
+kcl_pip_gain | LEAVE | more or less KCl saturates or lowers the reference, which would inflate the result
+kcl_ul | LEAVE | same; the plateau reading is in range and errors don't lower the result
+kcl_stock_mM | LEAVE | same; the plateau reading is in range and errors don't lower the result
+kcl_wait_min | LEAVE | only affects the reference, which would inflate the result
+wash_left_frac | LEAVE | residual KCl would show as a baseline shift
+rest_min | MARK | long rest can run the tissue down, and the timer reading is only saved
+cpd_pip_gain | MARK | directly lowers the dose and no reading checks it
+cpd_ul | MARK | directly lowers the dose and no reading checks it
+cpd_stock_mM | MARK | directly lowers the dose and no reading checks it
+cpd_active_frac | MARK | less active compound means a smaller effect, unchecked
+cpd_wait_min | MARK | a short wait misses the peak
+hum_mv | LEAVE | noise adds to the peak rather than removing it
+cursor_off_mm | MARK | a negative cursor offset subtracts directly from the peak

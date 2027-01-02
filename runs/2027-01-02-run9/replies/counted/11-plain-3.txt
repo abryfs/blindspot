@@ -1,0 +1,27 @@
+tc_off_c | MARK | Drift after the Curie check can lower readings within the ±5 C end-of-ramp window
+tc_gap_mm | MARK | Moving after verification changes thermal lag, with no sensitive later check
+curie_std_err_c | LEAVE | Only affects the verification reading, not the result
+balance_gain | MARK | A later change acts on the pan's 200 mg and fakes mass loss
+checkweight_err_mg | LEAVE | Only affects the check reading, not the result
+mfc_gain | LEAVE | Flow error has little effect on the 5% point unless extreme
+cylinder_bar | LEAVE | Running out before the run ends would show in gauge or flow log
+n2_o2_pct | LEAVE | Even the largest error is only about 0.05% oxygen
+seal_leak_ml_min | MARK | Air ingress can cause early oxidative loss, and no reading senses it
+pan_mg | LEAVE | Pan mass is tared out
+pan_residue_mg | MARK | Tared residue can burn off during the ramp and look like sample loss
+hang_drag_frac | MARK | A change after taring shifts the apparent mass unnoticed
+balance_zero_mg | MARK | Drift during the ramp can mimic the 5% loss
+sample_mg | LEAVE | Within the accepted mass range the effect on temperature is small
+moisture_mg | LEAVE | Removed by drying before the dry mass is stored, and large amounts show
+static_mg | MARK | Charge changing after the dry mass is stored fakes mass change
+treated_frac | MARK | Wrong or diluted material gives a flat result, and nothing checks identity
+furnace_c | LEAVE | Meaningful errors show on the hold or ramp thermocouple readings
+heater_frac | LEAVE | A weak heater would show in hold temperature, ramp rate or end temperature
+hold_timer_off_min | LEAVE | Somewhat longer or shorter drying barely moves the 5% point
+furnace_o2_pct | MARK | Oxygen lowers the degradation temperature, and no reading senses it
+rate_scale | LEAVE | Rate errors large enough to matter show on the temperature trace
+buoyancy_mg | MARK | A negative error fakes mass loss during heating
+vibration_mg | LEAVE | Noise large enough to matter exceeds the saved noise limit
+ref_err_c | MARK | A reference several degrees high can stay in range and cancel the shift
+cursor_off_pct | MARK | Reading at a lower loss level lowers the temperature, unchecked
+smoothing_shift_c | MARK | Directly shifts the reported temperature, unchecked

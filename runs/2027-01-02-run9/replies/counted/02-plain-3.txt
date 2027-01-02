@@ -1,0 +1,33 @@
+stock_mM | MARK | No reading checks concentration, so a weak stock passes unseen
+stock_ul | MARK | Too little stock barely changes the medium level
+medium_ml | LEAVE | Level check limits dilution error to about 5%
+coating_ug_ml | LEAVE | Serious cell loss would show in nuclei count
+channel_height_um | LEAVE | Little effect on compound exposure within the pressure limits
+bubble_ul | MARK | A later bubble can cut off cells after the only gas check
+leak_frac | LEAVE | Large leaks show in pressure or effluent weight; small ones matter little
+pressure_off_mbar | LEAVE | Sensor error alone does not change the biology
+chip_temp_c | LEAVE | Incubator display and log should show a harmful shift
+temp_sensor_off_c | MARK | Display reads normal while cells sit at the wrong temperature
+co2_pct | LEAVE | Incubator display and log should show a harmful shift
+co2_sensor_off_pct | MARK | Display reads normal while the true CO2 and pH are wrong
+cells_M_ml | LEAVE | Cell counter and nuclei count catch large errors
+viability_frac | LEAVE | Trypan blue reading catches poor viability
+counter_gain | LEAVE | Nuclei count limits the density error, which has modest effect
+attach_h | LEAVE | Attachment time is recorded, and cell loss shows in nuclei count
+plunger_mm_min | LEAVE | Large flow errors show in pressure or effluent weight
+syringe_diam_mm | LEAVE | Large flow errors show in pressure or effluent weight
+syringe_fill_ml | LEAVE | Barrel reading catches a fill too short for the run
+clog_factor | LEAVE | A harmful clog should raise the logged pressure out of range
+lines_swapped_frac | MARK | Mixed-up lines flatten the ratio, and no reading sees it
+perfusion_h | LEAVE | Run timer limits exposure time to near 24 h
+sorbed_frac | MARK | Compound lost into chip or tubing is never measured
+degraded_frac | MARK | Compound breakdown is never measured
+effluent_evap_ml | LEAVE | Affects only the collected effluent, not the cells
+balance_off_g | LEAVE | Affects only the weighing, not the cells
+pfa_pct | LEAVE | Acts on both channels alike, so the ratio largely holds
+wash_retained_frac | LEAVE | Cell loss shows in nuclei count and affects both channels
+lamp_rel | LEAVE | Scales both channels equally, so it cancels in the ratio
+exposure_ms | LEAVE | Scales both channels; saturation is unlikely within accepted vehicle brightness
+camera_dark_counts | LEAVE | Removed by background subtraction, assuming it uses the same imaging settings
+stray_light_counts | LEAVE | Removed by background subtraction, assuming background comes from the same images
+defocus_um | LEAVE | Sharpness score catches harmful defocus
