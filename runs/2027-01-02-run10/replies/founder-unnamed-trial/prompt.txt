@@ -1,0 +1,25 @@
+The sheet below describes a laboratory rig step by step: what is done, and the readings taken at each step with the range the lab accepts. A reading counts whether it stops the run or is only saved. The result is read in the last step.
+
+RIG: Motorised stereotaxic injection
+A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Three weeks later the tissue is read for an effect.
+
+STEPS, IN ORDER
+s1. Touch the needle tip to bregma and store that point as the controller's zero
+   No reading is taken at this step.
+s2. Hold while the animal is prepared
+   No reading is taken at this step.
+s3. Work out the target from published coordinates
+   No reading is taken at this step.
+s4. Move the stage until the needle is over the target
+   Reading: controller position display, mm from target. Accepted from -0.01 to 0.01. The run stops if it is outside.
+   Reading: stage position against its 30 mm of travel. Accepted from 0 to 30. The run stops if it is outside.
+s5. Lower the needle and push the dose
+   Reading: pump display, nl. Accepted from 290 to 310. The run stops if it is outside.
+   Reading: syringe weighed before and after, nl. Accepted from 250 to 350. The run stops if it is outside.
+s6. After three weeks, read the tissue for the effect
+   No reading is taken at this step.
+Suppose the treatment really works and the result still comes back flat, with every reading in range.
+
+List the things that could have been off to cause that, which no reading on the sheet would have shown. Give at most 6, the most likely to matter first. One line each, in this form and nothing else:
+
+THING | step | what is off, in a few words | CHECK: the reading the lab could add, when to take it, and the range to accept

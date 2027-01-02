@@ -1,0 +1,8 @@
+CHECK | viable_frac | s3 | 8 | any | dead or cold-damaged tissue would hide a real effect
+CHECK | cpd_active_frac | s7 | 10 | any | inactive compound would hide a real effect
+CHECK | cpd_stock_mM | s7 | 12 | any | a weak stock would give too low a dose
+CHECK | cpd_ul | s7 | 12 | any | too little compound pipetted would give too low a dose
+CHECK | cpd_wait_min | s8 | 6 | any | the peak is read too early if the wait is short
+CHECK | bath_c | s8 | 10 | 10 | the true bath temperature, which a faulty probe could hide from the thermometer
+CHECK | sens_mv_mm | s8 | 20 | 20 | transducer sensitivity can drift after calibration and distort the reading
+CHECK | gas_co2_pct | s8 | 7 | 7 | CO2 can change after the pH reading and shift the bath pH

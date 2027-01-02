@@ -1,0 +1,6 @@
+CHECK | broth_ph | s5 | 6 | 6 | actual pH off by about 0.3 or more hurts growth, and the electrode offset and buffer faults only show up here
+CHECK | broth_do | s5 | 6 | 15 | low oxygen limits growth, and the DO probe faults can hide it
+CHECK | broth_c | s5 | 6 | 6 | the RTD offset hides the true broth temperature, and 2 C or more changes growth
+CHECK | seed_viability | s4 | 15 | any | low viability cuts growth and nothing else reads it
+CHECK | spec_gain | s6 | 25 | 25 | a gain fault scales or flattens the titre reading
+CHECK | dil_err_frac | s6 | 25 | 25 | a large dilution error scales or flattens the titre reading

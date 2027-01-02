@@ -1,0 +1,98 @@
+{
+ "name": "Motorised stereotaxic injection",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "owner": {
+  "zero_off_mm": "s1",
+  "hand_shift_mm": "s2",
+  "target_error_mm": "s3",
+  "move_slip_mm": "s4",
+  "site_off_mm": "s5",
+  "dose_nl": "s5",
+  "readout_gain": "s6"
+ },
+ "later": [
+  "zero_off_mm",
+  "hand_shift_mm"
+ ],
+ "things": {
+  "zero_off_mm": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 98,
+   "sound": 64,
+   "spoils_from": {
+    "up": 6.3096,
+    "down": 6.3096
+   }
+  },
+  "hand_shift_mm": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 98,
+   "sound": 64,
+   "spoils_from": {
+    "up": 6.3096,
+    "down": 6.3096
+   }
+  },
+  "target_error_mm": {
+   "cannot": 0,
+   "shown": 4,
+   "spoiled": 94,
+   "sound": 64,
+   "spoils_from": {
+    "up": 6.3096,
+    "down": 6.3096
+   }
+  },
+  "move_slip_mm": {
+   "cannot": 0,
+   "shown": 4,
+   "spoiled": 94,
+   "sound": 64,
+   "spoils_from": {
+    "up": 6.3096,
+    "down": 6.3096
+   }
+  },
+  "site_off_mm": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 98,
+   "sound": 64,
+   "spoils_from": {
+    "up": 6.3096,
+    "down": 6.3096
+   }
+  },
+  "dose_nl": {
+   "cannot": 21,
+   "shown": 32,
+   "spoiled": 0,
+   "sound": 109,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "readout_gain": {
+   "cannot": 80,
+   "shown": 0,
+   "spoiled": 13,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": 5.0119
+   }
+  }
+ },
+ "spoiled": 495,
+ "sound": 498
+}

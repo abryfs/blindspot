@@ -1,0 +1,8 @@
+CHECK | lines_swapped_frac | s5 | any | 10 | swapped lines mix the channels and flatten the result, and no reading sees it
+CHECK | channel_height_um | s2 | 8 | 15 | height changes shear and cell count, and a flat result can slip past the nuclei reading
+CHECK | stock_mM | s1 | 25 | any | a weak stock lowers the dose and no reading sees it
+CHECK | stock_ul | s1 | 20 | any | too little stock lowers the dose and no reading sees it
+CHECK | sorbed_frac | s6 | any | 25 | heavy sorption removes compound and no reading sees it
+CHECK | degraded_frac | s8 | any | 25 | degradation can change any time and can remove the compound with no reading
+CHECK | chip_temp_c | s8 | 15 | 15 | true chip temperature can drift later while the logs are only saved
+CHECK | co2_pct | s8 | 20 | 20 | true CO2 can drift later while the logs are only saved

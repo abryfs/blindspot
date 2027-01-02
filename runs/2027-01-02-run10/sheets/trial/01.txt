@@ -1,0 +1,63 @@
+RIG: Lyophilised reagent reconstitution and aliquoting
+A 1 mg vial of lyophilised protein is brought to room temperature, reconstituted, adjusted to 0.5 mg/ml by A280, split into 50 ul aliquots and stored at -80 C. One aliquot is then thawed, diluted and tested in a colour assay. The result is the mean A450 of the treated wells minus that of the vehicle wells.
+
+STEPS, IN ORDER
+s1. Take the sealed vial from the -20 C freezer and let it stand 30 min at room temperature
+   Can be off here: vial_fill_ug. Normally 1000. A small error is 30. It cannot go below 0 or above 5000.
+   Can be off here: cake_active_frac. Normally 0.97. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: room_c. Normally 21. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: room_probe_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: vial_c. Normally 20.7237. A small error is 1. It cannot go below -30 or above 45. It can still change later.
+   Reading: room thermometer, C. Accepted from 18 to 25. The run stops if it is outside.
+s2. Spin the vial briefly to bring the cake down, then open it
+   Can be off here: spin_rpm. Normally 6000. A small error is 50. It cannot go below 0 or above 15000.
+   Can be off here: tach_err_frac. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 0.5.
+   Can be off here: cake_lost_frac. Normally 0.005. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: condensed_ul. Normally 0. A small error is 0.5. It cannot go below 0 or above 100.
+   Reading: centrifuge speed display, rpm. Accepted from 5700 to 6300. The run stops if it is outside.
+s3. Add 1.00 ml of pH 7.4 diluent with a P1000 pipette
+   Can be off here: p1000_err_frac. Normally 0. A small error is 0.01. It cannot go below -1 or above 0.5.
+   Can be off here: diluent_ml. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Can be off here: diluent_ph. Normally 7.4. A small error is 0.05. It cannot go below 0 or above 14.
+   Can be off here: ph_electrode_off_mv. Normally 0. A small error is 2. It cannot go below -400 or above 400.
+   Reading: pH meter on the diluent bottle, pH. Accepted from 7.2 to 7.6. The run stops if it is outside.
+s4. Swirl gently, stand 15 min and look for undissolved material
+   Can be off here: wetted_frac. Normally 0.995. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: stand_min. Normally 15. A small error is 1. It cannot go below 0 or above 1440.
+   Can be off here: foam_denatured_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: undissolved material seen against the light, score 0 to 3. Accepted from 0 to 0.5. The run stops if it is outside.
+s5. Read A280 on a microvolume spectrophotometer and top up with diluent to 0.5 mg/ml
+   Can be off here: a280_path_mm. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: a280_blank_abs. Normally 0. A small error is 0.001. It cannot go below -1 or above 1.
+   Can be off here: top_up_ml. Normally 0.973696. A small error is 0.01. It cannot go below 0 or above 3.
+   Reading: stock concentration from A280, mg/ml. Accepted from 0.8 to 1.2. The run stops if it is outside.
+   Reading: diluent re-read as a sample, A280 at 1 mm. Accepted from -0.005 to 0.005. The number is only saved.
+s6. Dispense 30 aliquots of 50 ul into low-bind tubes in a cold rack and weigh one tube
+   Can be off here: repeater_err_frac. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Can be off here: aliquot_ul. Normally 50. A small error is 0.5. It cannot go below 0 or above 500.
+   Can be off here: tube_bound_frac. Normally 0.02. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: rack_c. Normally 1. A small error is 1. It cannot go below -20 or above 45. It can still change later.
+   Can be off here: balance_err_frac. Normally 0. A small error is 0.001. It cannot go below -0.5 or above 0.5.
+   Reading: net weight of one filled tube, mg. Accepted from 47 to 53. The run stops if it is outside.
+s7. Snap freeze the aliquots and put them in the -80 C freezer for 14 days
+   Can be off here: freezer_c. Normally -80. A small error is 2. It cannot go below -90 or above 45. It can still change later.
+   Can be off here: freezer_probe_off_c. Normally 0. A small error is 1. It cannot go below -30 or above 30.
+   Can be off here: logger_off_c. Normally 0. A small error is 0.5. It cannot go below -30 or above 30.
+   Can be off here: freeze_min. Normally 1.5. A small error is 0.5. It cannot go below 0 or above 600.
+   Reading: freezer door display, C. Accepted from -86 to -70. The run stops if it is outside.
+s8. Thaw one aliquot, dilute all of it in 4.95 ml assay buffer, load 100 ul per well onto substrate and place the plate at 37 C
+   Can be off here: buffer_ml. Normally 4.95. A small error is 0.05. It cannot go below 0 or above 10.
+   Can be off here: well_ul. Normally 100. A small error is 2. It cannot go below 0 or above 250.
+   Can be off here: incubator_c. Normally 37. A small error is 0.3. It cannot go below 5 or above 60. It can still change later.
+   Can be off here: incubator_probe_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20.
+   Can be off here: thaw_stand_min. Normally 10. A small error is 2. It cannot go below 0 or above 1440.
+   Reading: freezer monitoring logger over the storage period, C. Accepted from -88 to -65. The run stops if it is outside.
+   Reading: incubator display, C. Accepted from 36 to 38. The run stops if it is outside.
+s9. After 30 min read the plate at 450 nm and subtract the vehicle wells from the treated wells
+   Can be off here: incub_min. Normally 30. A small error is 0.5. It cannot go below 0 or above 600.
+   Can be off here: reader_gain_err_frac. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Can be off here: stray_light_frac. Normally 0.001. A small error is 0.0005. It cannot go below 0 or above 1.
+   Can be off here: treated_haze_abs. Normally 0. A small error is 0.005. It cannot go below 0 or above 3.
+   Reading: incubator chart over the incubation, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: incubation time from plate reader time stamp, min. Accepted from 27 to 33. The number is only saved.
+   Reading: mean A450 of the vehicle wells. Accepted from 0.04 to 0.2. The run stops if it is outside.

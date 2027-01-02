@@ -1,0 +1,7 @@
+CHECK | dmso_extra_pct | s3 | 10 | 15 | 30x high lowered the result, and a larger excess likely flattens it
+CHECK | mixer_blocked_frac | s7 | any | 6 | 15x high gave a flat result with every reading in range
+CHECK | enzyme_active_frac | s7 | 8 | any | it can drop after its step, and 5x low already lowers the result
+CHECK | activator_um | s3 | 20 | 25 | near-zero activator would hide the effect, and 10x low was still fine
+CHECK | nadh_um | s7 | 20 | 20 | it can change after the A340 reading, and a large substrate change breaks the fit
+CHECK | ph_meter_off | s2 | 15 | 15 | a big meter offset hides a real pH error, and 10x was still fine
+CHECK | wavelength_off_nm | s7 | 15 | 15 | it can change later, and a large wavelength shift kills the 340 nm signal

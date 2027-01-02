@@ -1,0 +1,243 @@
+{
+ "name": "FermBatch-pHDO",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "owner": {
+  "ph_offset_mv": "s1",
+  "ph_slope": "s1",
+  "buffer7_err": "s1",
+  "buffer4_err": "s1",
+  "do_zero_true": "s2",
+  "do_span": "s2",
+  "do_air_err": "s2",
+  "broth_c": "s3",
+  "rtd_off_c": "s3",
+  "medium_l": "s3",
+  "inoculum_l": "s4",
+  "seed_viability": "s4",
+  "seed_od": "s4",
+  "broth_ph": "s5",
+  "broth_do": "s5",
+  "base_added_l": "s5",
+  "spec_path_cm": "s6",
+  "spec_gain": "s6",
+  "dil_err_frac": "s6",
+  "sample_l": "s6"
+ },
+ "later": [
+  "ph_offset_mv",
+  "broth_c",
+  "broth_ph",
+  "broth_do"
+ ],
+ "things": {
+  "ph_offset_mv": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 68,
+   "sound": 94,
+   "spoils_from": {
+    "up": 14.9624,
+    "down": 14.9624
+   }
+  },
+  "ph_slope": {
+   "cannot": 38,
+   "shown": 94,
+   "spoiled": 0,
+   "sound": 30,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "buffer7_err": {
+   "cannot": 0,
+   "shown": 94,
+   "spoiled": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "buffer4_err": {
+   "cannot": 0,
+   "shown": 94,
+   "spoiled": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "do_zero_true": {
+   "cannot": 0,
+   "shown": 80,
+   "spoiled": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "do_span": {
+   "cannot": 13,
+   "shown": 93,
+   "spoiled": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "do_air_err": {
+   "cannot": 26,
+   "shown": 80,
+   "spoiled": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "broth_c": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rtd_off_c": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 74,
+   "sound": 88,
+   "spoils_from": {
+    "up": 12.5893,
+    "down": 12.5893
+   }
+  },
+  "medium_l": {
+   "cannot": 0,
+   "shown": 49,
+   "spoiled": 0,
+   "sound": 113,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "inoculum_l": {
+   "cannot": 0,
+   "shown": 25,
+   "spoiled": 0,
+   "sound": 137,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "seed_viability": {
+   "cannot": 94,
+   "shown": 0,
+   "spoiled": 12,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": 25.1189
+   }
+  },
+  "seed_od": {
+   "cannot": 28,
+   "shown": 28,
+   "spoiled": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "broth_ph": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "broth_do": {
+   "cannot": 23,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 139,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "base_added_l": {
+   "cannot": 28,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "spec_path_cm": {
+   "cannot": 0,
+   "shown": 80,
+   "spoiled": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "spec_gain": {
+   "cannot": 13,
+   "shown": 0,
+   "spoiled": 12,
+   "sound": 137,
+   "spoils_from": {
+    "up": null,
+    "down": 25.1189
+   }
+  },
+  "dil_err_frac": {
+   "cannot": 13,
+   "shown": 0,
+   "spoiled": 13,
+   "sound": 136,
+   "spoils_from": {
+    "up": 50.1187,
+    "down": null
+   }
+  },
+  "sample_l": {
+   "cannot": 28,
+   "shown": 28,
+   "spoiled": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "spoiled": 179,
+ "sound": 2012
+}

@@ -1,0 +1,6 @@
+CHECK | activator_um | s7 | 10 | any | too little activator hides the effect, and nothing else reads its level
+CHECK | activator_dissolved_frac | s7 | 15 | any | undissolved activator lowers the effective dose, and turbidity is only saved
+CHECK | activator_adsorbed_frac | s7 | any | 10 | activator lost on the syringe and lines lowers the delivered dose
+CHECK | dmso_extra_pct | s7 | any | 15 | extra DMSO could inhibit the enzyme, and no reading covers it
+CHECK | nadh_um | s7 | 15 | 15 | NADH drift after the s3 reading breaks the excess-enzyme rate fit
+CHECK | scatter_rise_a_per_s | s7 | any | 15 | a scatter drift distorts the fitted activator rate

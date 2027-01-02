@@ -1,0 +1,395 @@
+{
+ "name": "Stopped-flow enzyme kinetics",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "owner": {
+  "cell_temp_c": "s1",
+  "bath_sensor_off_c": "s1",
+  "block_probe_off_c": "s1",
+  "wavelength_off_nm": "s1",
+  "lamp_level": "s1",
+  "detector_dark_v": "s1",
+  "stray_light_frac": "s1",
+  "buffer_ph": "s2",
+  "ph_meter_off": "s2",
+  "enzyme_stock_um": "s2",
+  "enzyme_pipette_gain": "s2",
+  "enzyme_um": "s2",
+  "enzyme_active_frac": "s2",
+  "nadh_stock_um": "s3",
+  "nadh_um": "s3",
+  "activator_stock_mm": "s3",
+  "activator_um": "s3",
+  "activator_dissolved_frac": "s3",
+  "dmso_extra_pct": "s3",
+  "line_flush_ul": "s4",
+  "bubble_ul": "s4",
+  "sample_lag_c": "s4",
+  "regulator_off_bar": "s5",
+  "plunger_leak_frac": "s5",
+  "shot_volume_ul": "s5",
+  "trigger_late_ms": "s5",
+  "clock_scale": "s5",
+  "swap_flush_ul": "s6",
+  "swap_bubble_ul": "s6",
+  "activator_adsorbed_frac": "s6",
+  "mixer_blocked_frac": "s7",
+  "room_light_v": "s7",
+  "scatter_rise_a_per_s": "s7"
+ },
+ "later": [
+  "cell_temp_c",
+  "wavelength_off_nm",
+  "lamp_level",
+  "detector_dark_v",
+  "enzyme_active_frac",
+  "nadh_um",
+  "activator_dissolved_frac",
+  "bubble_ul",
+  "regulator_off_bar",
+  "plunger_leak_frac",
+  "swap_bubble_ul",
+  "activator_adsorbed_frac"
+ ],
+ "things": {
+  "cell_temp_c": {
+   "cannot": 0,
+   "shown": 1,
+   "spoiled": 0,
+   "sound": 161,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_sensor_off_c": {
+   "cannot": 0,
+   "shown": 118,
+   "spoiled": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "block_probe_off_c": {
+   "cannot": 0,
+   "shown": 118,
+   "spoiled": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wavelength_off_nm": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_level": {
+   "cannot": 26,
+   "shown": 71,
+   "spoiled": 0,
+   "sound": 65,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "detector_dark_v": {
+   "cannot": 68,
+   "shown": 1,
+   "spoiled": 0,
+   "sound": 93,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stray_light_frac": {
+   "cannot": 68,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "buffer_ph": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ph_meter_off": {
+   "cannot": 18,
+   "shown": 34,
+   "spoiled": 0,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "enzyme_stock_um": {
+   "cannot": 32,
+   "shown": 88,
+   "spoiled": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "enzyme_pipette_gain": {
+   "cannot": 26,
+   "shown": 62,
+   "spoiled": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "enzyme_um": {
+   "cannot": 23,
+   "shown": 32,
+   "spoiled": 0,
+   "sound": 107,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "enzyme_active_frac": {
+   "cannot": 98,
+   "shown": 0,
+   "spoiled": 9,
+   "sound": 55,
+   "spoils_from": {
+    "up": null,
+    "down": 11.2202
+   }
+  },
+  "nadh_stock_um": {
+   "cannot": 20,
+   "shown": 93,
+   "spoiled": 0,
+   "sound": 49,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "nadh_um": {
+   "cannot": 20,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 142,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "activator_stock_mm": {
+   "cannot": 28,
+   "shown": 0,
+   "spoiled": 2,
+   "sound": 132,
+   "spoils_from": {
+    "up": null,
+    "down": 18.8365
+   }
+  },
+  "activator_um": {
+   "cannot": 25,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": 23.7137
+   }
+  },
+  "activator_dissolved_frac": {
+   "cannot": 93,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": 47.3151
+   }
+  },
+  "dmso_extra_pct": {
+   "cannot": 40,
+   "shown": 0,
+   "spoiled": 12,
+   "sound": 110,
+   "spoils_from": {
+    "up": 53.0884,
+    "down": null
+   }
+  },
+  "line_flush_ul": {
+   "cannot": 44,
+   "shown": 27,
+   "spoiled": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_ul": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_lag_c": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "regulator_off_bar": {
+   "cannot": 44,
+   "shown": 26,
+   "spoiled": 0,
+   "sound": 92,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plunger_leak_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 5,
+   "sound": 76,
+   "spoils_from": {
+    "up": 79.4328,
+    "down": null
+   }
+  },
+  "shot_volume_ul": {
+   "cannot": 30,
+   "shown": 82,
+   "spoiled": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "trigger_late_ms": {
+   "cannot": 13,
+   "shown": 18,
+   "spoiled": 0,
+   "sound": 131,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clock_scale": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "swap_flush_ul": {
+   "cannot": 44,
+   "shown": 27,
+   "spoiled": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "swap_bubble_ul": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "activator_adsorbed_frac": {
+   "cannot": 101,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 60,
+   "spoils_from": {
+    "up": 31.6228,
+    "down": null
+   }
+  },
+  "mixer_blocked_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "spoiled": 28,
+   "sound": 40,
+   "spoils_from": {
+    "up": 10.0,
+    "down": null
+   }
+  },
+  "room_light_v": {
+   "cannot": 81,
+   "shown": 13,
+   "spoiled": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "scatter_rise_a_per_s": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "spoiled": 59,
+ "sound": 3116
+}

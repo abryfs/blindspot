@@ -1,0 +1,392 @@
+{
+ "name": "Microfluidic chip perfusion run",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "stock_mM": "s1",
+  "stock_ul": "s1",
+  "medium_ml": "s1",
+  "coating_ug_ml": "s2",
+  "channel_height_um": "s2",
+  "bubble_ul": "s2",
+  "leak_frac": "s2",
+  "pressure_off_mbar": "s2",
+  "chip_temp_c": "s3",
+  "temp_sensor_off_c": "s3",
+  "co2_pct": "s3",
+  "co2_sensor_off_pct": "s3",
+  "cells_M_ml": "s4",
+  "viability_frac": "s4",
+  "counter_gain": "s4",
+  "attach_h": "s4",
+  "plunger_mm_min": "s5",
+  "syringe_diam_mm": "s5",
+  "syringe_fill_ml": "s5",
+  "clog_factor": "s5",
+  "lines_swapped_frac": "s5",
+  "perfusion_h": "s6",
+  "sorbed_frac": "s6",
+  "degraded_frac": "s6",
+  "effluent_evap_ml": "s7",
+  "balance_off_g": "s7",
+  "pfa_pct": "s7",
+  "wash_retained_frac": "s7",
+  "lamp_rel": "s8",
+  "exposure_ms": "s8",
+  "camera_dark_counts": "s8",
+  "stray_light_counts": "s8",
+  "defocus_um": "s8"
+ },
+ "later": [
+  "bubble_ul",
+  "leak_frac",
+  "pressure_off_mbar",
+  "chip_temp_c",
+  "co2_pct",
+  "plunger_mm_min",
+  "clog_factor",
+  "degraded_frac"
+ ],
+ "things": {
+  "stock_mM": {
+   "cannot": 20,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 141,
+   "spoils_from": {
+    "up": null,
+    "down": 31.6228
+   }
+  },
+  "stock_ul": {
+   "cannot": 9,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 152,
+   "spoils_from": {
+    "up": null,
+    "down": 59.5662
+   }
+  },
+  "medium_ml": {
+   "cannot": 0,
+   "shown": 52,
+   "spoiled": 0,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "coating_ug_ml": {
+   "cannot": 32,
+   "shown": 3,
+   "spoiled": 0,
+   "sound": 127,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "channel_height_um": {
+   "cannot": 26,
+   "shown": 34,
+   "spoiled": 0,
+   "sound": 102,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_ul": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pressure_off_mbar": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chip_temp_c": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "temp_sensor_off_c": {
+   "cannot": 26,
+   "shown": 40,
+   "spoiled": 0,
+   "sound": 96,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "co2_pct": {
+   "cannot": 13,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "co2_sensor_off_pct": {
+   "cannot": 26,
+   "shown": 8,
+   "spoiled": 0,
+   "sound": 128,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cells_M_ml": {
+   "cannot": 34,
+   "shown": 28,
+   "spoiled": 0,
+   "sound": 100,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "viability_frac": {
+   "cannot": 75,
+   "shown": 40,
+   "spoiled": 0,
+   "sound": 47,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "counter_gain": {
+   "cannot": 34,
+   "shown": 57,
+   "spoiled": 0,
+   "sound": 71,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "attach_h": {
+   "cannot": 28,
+   "shown": 25,
+   "spoiled": 0,
+   "sound": 109,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plunger_mm_min": {
+   "cannot": 3,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 159,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "syringe_diam_mm": {
+   "cannot": 0,
+   "shown": 59,
+   "spoiled": 0,
+   "sound": 103,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "syringe_fill_ml": {
+   "cannot": 2,
+   "shown": 51,
+   "spoiled": 0,
+   "sound": 109,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clog_factor": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lines_swapped_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 25,
+   "sound": 56,
+   "spoils_from": {
+    "up": 25.1189,
+    "down": null
+   }
+  },
+  "perfusion_h": {
+   "cannot": 0,
+   "shown": 53,
+   "spoiled": 0,
+   "sound": 109,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sorbed_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 80,
+   "spoils_from": {
+    "up": 29.8538,
+    "down": null
+   }
+  },
+  "degraded_frac": {
+   "cannot": 78,
+   "shown": 0,
+   "spoiled": 1,
+   "sound": 83,
+   "spoils_from": {
+    "up": 47.3151,
+    "down": null
+   }
+  },
+  "effluent_evap_ml": {
+   "cannot": 68,
+   "shown": 35,
+   "spoiled": 0,
+   "sound": 59,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_off_g": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pfa_pct": {
+   "cannot": 16,
+   "shown": 2,
+   "spoiled": 0,
+   "sound": 144,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wash_retained_frac": {
+   "cannot": 86,
+   "shown": 20,
+   "spoiled": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_rel": {
+   "cannot": 28,
+   "shown": 68,
+   "spoiled": 0,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "exposure_ms": {
+   "cannot": 0,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "camera_dark_counts": {
+   "cannot": 13,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stray_light_counts": {
+   "cannot": 81,
+   "shown": 0,
+   "spoiled": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "defocus_um": {
+   "cannot": 0,
+   "shown": 106,
+   "spoiled": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "spoiled": 29,
+ "sound": 3533
+}

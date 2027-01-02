@@ -1,0 +1,9 @@
+CHECK | cake_active_frac | s1 | 15 | any | no reading sees the active fraction, and a low value would shrink the effect
+CHECK | foam_denatured_frac | s4 | any | 30 | denatured protein still counts in A280 and is not visible
+CHECK | a280_path_mm | s5 | 10 | 10 | a wrong path length gives a wrong final concentration
+CHECK | top_up_ml | s5 | 20 | 20 | top-up volume sets the final protein concentration
+CHECK | tube_bound_frac | s6 | any | 30 | protein lost to the tube walls is not seen by any reading
+CHECK | aliquot_ul | s6 | 10 | 10 | aliquot size sets the dose, and the weight reading can be fooled by balance error
+CHECK | buffer_ml | s8 | 10 | 10 | dilution volume sets the dose in the wells
+CHECK | reader_gain_err_frac | s9 | 30 | 30 | gain error scales the result difference and the vehicle reading is too loose to catch it
+CHECK | treated_haze_abs | s9 | any | 10 | haze adds to the treated wells only and could mask or mimic the effect

@@ -1,0 +1,6 @@
+CHECK | broth_c | s6 | 4 | 4 | a temperature fault that turns the result flat, including one arising after the s5 trace
+CHECK | rtd_off_c | s3 | 6 | 6 | a sensor offset hides a true temperature error and no reading sees it
+CHECK | broth_ph | s6 | 15 | 15 | a late pH shift is invisible to the pH trace and could flatten the result
+CHECK | seed_viability | s4 | 6 | any | low viability cuts growth and no reading sees it
+CHECK | spec_gain | s6 | 15 | 30 | a low gain shrinks the titre read and no reading sees it
+CHECK | ph_offset_mv | s6 | 20 | 20 | a late electrode offset shifts the real pH and no reading sees it

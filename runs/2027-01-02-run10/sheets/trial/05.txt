@@ -1,0 +1,63 @@
+RIG: Stopped-flow enzyme kinetics
+A stopped-flow spectrophotometer mixes a dehydrogenase with a smaller amount of NADH in milliseconds and follows the loss of absorbance at 340 nm. Shots without and then with a candidate activator are each fitted to a single exponential. The result is the increase in observed rate constant with the activator, in per second.
+
+STEPS, IN ORDER
+s1. Warm up the lamp, set the monochromator to 340 nm and the circulator to 25 C, then store the detector dark level and the buffer blank
+   Can be off here: cell_temp_c. Normally 25. A small error is 0.2. It cannot go below 2 or above 90. It can still change later.
+   Can be off here: bath_sensor_off_c. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: block_probe_off_c. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: wavelength_off_nm. Normally 0. A small error is 1. It cannot go below -140 or above 400. It can still change later.
+   Can be off here: lamp_level. Normally 1. A small error is 0.02. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: detector_dark_v. Normally 0.02. A small error is 0.01. It cannot go below 0 or above 10. It can still change later.
+   Can be off here: stray_light_frac. Normally 0.002. A small error is 0.001. It cannot go below 0 or above 1.
+   Reading: circulator display, C. Accepted from 24.7 to 25.3. The run stops if it is outside.
+   Reading: cell block probe, C. Accepted from 24.3 to 25.7. The run stops if it is outside.
+   Reading: detector dark level, V. Accepted from -0.05 to 0.1. The run stops if it is outside.
+   Reading: detector voltage on buffer, V. Accepted from 7 to 9. The run stops if it is outside.
+s2. Adjust the buffer to pH 7.5 and dilute the enzyme stock into it
+   Can be off here: buffer_ph. Normally 7.5. A small error is 0.05. It cannot go below 0 or above 14.
+   Can be off here: ph_meter_off. Normally 0. A small error is 0.05. It cannot go below -3 or above 3.
+   Can be off here: enzyme_stock_um. Normally 400. A small error is 20. It cannot go below 0 or above 2000.
+   Can be off here: enzyme_pipette_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: enzyme_um. Normally 40. A small error is 1.5. It cannot go below 0 or above 2000.
+   Can be off here: enzyme_active_frac. Normally 0.9. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Reading: pH meter in the buffer. Accepted from 7.45 to 7.55. The run stops if it is outside.
+   Reading: enzyme A280 on the bench spectrophotometer. Accepted from 1.5 to 2.1. The run stops if it is outside.
+s3. Dilute NADH and split it into a reference portion with DMSO and a portion with the activator in DMSO
+   Can be off here: nadh_stock_um. Normally 2000. A small error is 60. It cannot go below 0 or above 20000.
+   Can be off here: nadh_um. Normally 20. A small error is 0.6. It cannot go below 0 or above 20000. It can still change later.
+   Can be off here: activator_stock_mm. Normally 10. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: activator_um. Normally 100. A small error is 4. It cannot go below 0 or above 100000.
+   Can be off here: activator_dissolved_frac. Normally 0.98. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: dmso_extra_pct. Normally 0. A small error is 0.1. It cannot go below -1 or above 99.
+   Reading: NADH A340 on the bench spectrophotometer. Accepted from 0.11 to 0.14. The run stops if it is outside.
+   Reading: activator solution turbidity, A600. Accepted from -0.01 to 0.03. The number is only saved.
+s4. Load the enzyme and the reference NADH into the drive syringes, flush the lines, clear bubbles and let them reach temperature
+   Can be off here: line_flush_ul. Normally 400. A small error is 30. It cannot go below 0 or above 2000.
+   Can be off here: bubble_ul. Normally 0. A small error is 0.2. It cannot go below 0 or above 200. It can still change later.
+   Can be off here: sample_lag_c. Normally -0.384628. A small error is 0.3. It cannot go below -88 or above 40.
+   Reading: flushed volume from ram travel, ul. Accepted from 320 to 480. The run stops if it is outside.
+   Reading: absorbance jump after a test push, A. Accepted from -0.002 to 0.003. The run stops if it is outside.
+s5. Fire the reference shots, average the traces and fit the reference rate constant
+   Can be off here: regulator_off_bar. Normally 0. A small error is 0.2. It cannot go below -8 or above 4. It can still change later.
+   Can be off here: plunger_leak_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: shot_volume_ul. Normally 120. A small error is 5. It cannot go below 0 or above 500.
+   Can be off here: trigger_late_ms. Normally 0. A small error is 0.2. It cannot go below -10 or above 100.
+   Can be off here: clock_scale. Normally 1. A small error is 0.002. It cannot go below 0.5 or above 2.
+   Reading: cell block probe during reference shots, C. Accepted from 24.3 to 25.7. The run stops if it is outside.
+   Reading: drive time from ram position trace, ms. Accepted from 10 to 14. The run stops if it is outside.
+   Reading: early absorbance of reference trace, A. Accepted from 0.025 to 0.055. The run stops if it is outside.
+   Reading: fitted reference rate constant, per s. Accepted from 33 to 60. The run stops if it is outside.
+s6. Change the NADH syringe to the portion with activator and flush the line
+   Can be off here: swap_flush_ul. Normally 400. A small error is 30. It cannot go below 0 or above 2000.
+   Can be off here: swap_bubble_ul. Normally 0. A small error is 0.2. It cannot go below 0 or above 200. It can still change later.
+   Can be off here: activator_adsorbed_frac. Normally 0.02. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: flushed volume after syringe change from ram travel, ul. Accepted from 320 to 480. The run stops if it is outside.
+   Reading: absorbance jump after a test push, A. Accepted from -0.002 to 0.003. The run stops if it is outside.
+s7. Fire the activator shots, average and fit the traces, and read the increase in rate constant over the reference
+   Can be off here: mixer_blocked_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: room_light_v. Normally 0. A small error is 0.02. It cannot go below 0 or above 10.
+   Can be off here: scatter_rise_a_per_s. Normally 0. A small error is 0.005. It cannot go below 0 or above 5.
+   Reading: cell block probe during activator shots, C. Accepted from 24.3 to 25.7. The run stops if it is outside.
+   Reading: drive time from ram position trace, ms. Accepted from 10 to 14. The run stops if it is outside.
+   Reading: detector voltage between shots, V. Accepted from 7 to 9. The number is only saved.

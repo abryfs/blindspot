@@ -1,0 +1,6 @@
+CHECK | broth_c | s6 | 3 | 3 | Temperature can drift after the s5 readings; 3 °C high gave a flat result, so stop it before that
+CHECK | rtd_off_c | s3 | 10 | 10 | A large RTD offset puts the true temperature off, and no reading sees it; 2 °C already lowered the result
+CHECK | seed_viability | s4 | 15 | any | Poor seed viability lowers the result and no reading sees it; a large drop would flatten it
+CHECK | spec_gain | s6 | 15 | any | A low spectrophotometer gain would shrink the titre toward flat and no reading covers it
+CHECK | dil_err_frac | s6 | 20 | 20 | A dilution error scales the titre and no reading covers it; 0.2 already lowered it
+CHECK | ph_offset_mv | s6 | 20 | 20 | A pH offset that arises after calibration lowered the result and no reading sees it; a larger one could flatten it

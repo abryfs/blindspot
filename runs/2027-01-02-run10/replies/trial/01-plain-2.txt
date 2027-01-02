@@ -1,0 +1,9 @@
+CHECK | cake_active_frac | s1 | 12 | any | unread activity loss; A280 cannot see inactive protein
+CHECK | foam_denatured_frac | s4 | any | 25 | denatured protein still counts at A280
+CHECK | top_up_ml | s5 | any | 45 | over-dilution after the concentration reading
+CHECK | tube_bound_frac | s8 | any | 25 | protein lost to tube walls is never read
+CHECK | buffer_ml | s8 | any | 35 | excess assay buffer weakens the dose
+CHECK | well_ul | s8 | 15 | any | underfilled wells lower the signal
+CHECK | incubator_c | s9 | 12 | 20 | display probe error can hide the true temperature
+CHECK | reader_gain_err_frac | s9 | 25 | any | low gain shrinks the treated-vehicle difference
+CHECK | stray_light_frac | s9 | any | 150 | stray light compresses high absorbance

@@ -1,0 +1,6 @@
+CHECK | broth_c | s6 | 3.5 | 3.5 | temperature 3 C high gave a flat result and it can drift after the s5 readings
+CHECK | broth_ph | s5 | 5 | 5 | pH 0.5 low gave a flat result, so catch it slightly inside the reading range
+CHECK | broth_do | s5 | 5 | 8 | DO 30 low gave a flat result, so catch it slightly inside the reading range
+CHECK | seed_viability | s4 | 15 | any | large loss of viability would give a flat result and no reading sees it
+CHECK | seed_od | s4 | 12 | any | seed density near zero would give a flat result and the reading is only saved
+CHECK | spec_gain | s6 | 30 | 30 | no reading sees the gain and a large drop would flatten the result

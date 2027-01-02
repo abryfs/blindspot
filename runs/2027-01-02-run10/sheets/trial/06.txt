@@ -1,0 +1,44 @@
+RIG: FermBatch-pHDO
+A 5-litre stirred fermenter runs a batch culture under pH control (acid/base addition against a glass electrode) and dissolved-oxygen control (stirrer/air against a DO probe), both held against calibrated set points at 37 C. At the end a broth sample is diluted and the product titre is read on a spectrophotometer, giving grams per litre of product.
+
+STEPS, IN ORDER
+s1. Calibrate the pH electrode in buffer 7 and buffer 4 and store zero and slope
+   Can be off here: ph_offset_mv. Normally 0. A small error is 2. It cannot go below -200 or above 200. It can still change later.
+   Can be off here: ph_slope. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.5.
+   Can be off here: buffer7_err. Normally 0. A small error is 0.02. It cannot go below -2 or above 2.
+   Can be off here: buffer4_err. Normally 0. A small error is 0.02. It cannot go below -2 or above 2.
+   Reading: pH calibration slope, mV per pH. Accepted from 55 to 61. The run stops if it is outside.
+   Reading: pH calibration zero, mV. Accepted from -30 to 30. The number is only saved.
+s2. Calibrate the DO probe: zero in nitrogen, span in air, and store zero and span
+   Can be off here: do_zero_true. Normally 0. A small error is 0.5. It cannot go below -50 or above 50.
+   Can be off here: do_span. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: do_air_err. Normally 0. A small error is 2. It cannot go below -100 or above 100.
+   Reading: DO sensor zero current, nA. Accepted from -5 to 5. The number is only saved.
+   Reading: DO calibration span, nA per percent. Accepted from 0.9 to 1.1. The run stops if it is outside.
+s3. Charge medium and heat the vessel to the temperature set point
+   Can be off here: broth_c. Normally 37. A small error is 0.3. It cannot go below 0 or above 130. It can still change later.
+   Can be off here: rtd_off_c. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: medium_l. Normally 5. A small error is 0.05. It cannot go below 0 or above 10.
+   Reading: broth temperature, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: medium charge, L. Accepted from 4.7 to 5.3. The number is only saved.
+s4. Inoculate with seed culture
+   Can be off here: inoculum_l. Normally 0.25. A small error is 0.002. It cannot go below 0 or above 2.
+   Can be off here: seed_viability. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: seed_od. Normally 1. A small error is 0.05. It cannot go below 0 or above 20.
+   Reading: inoculum volume, L. Accepted from 0.2 to 0.3. The number is only saved.
+   Reading: seed optical density. Accepted from 0.5 to 3. The number is only saved.
+s5. Run the controlled batch, holding pH and DO to set point over the fermentation
+   Can be off here: broth_ph. Normally 6.8. A small error is 0.05. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: broth_do. Normally 40. A small error is 3. It cannot go below 0 or above 300. It can still change later.
+   Can be off here: base_added_l. Normally 0.2. A small error is 0.01. It cannot go below 0 or above 2.
+   Reading: pH trace, pH. Accepted from 6.5 to 7.1. The number is only saved.
+   Reading: dissolved oxygen trace, percent. Accepted from 20 to 80. The number is only saved.
+   Reading: batch temperature trace, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: base added, L. Accepted from 0 to 0.5. The number is only saved.
+s6. Take a broth sample, dilute it and read the product titre on the spectrophotometer
+   Can be off here: spec_path_cm. Normally 1. A small error is 0.01. It cannot go below 0 or above 10.
+   Can be off here: spec_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: dil_err_frac. Normally 0. A small error is 0.02. It cannot go below -0.99 or above 20.
+   Can be off here: sample_l. Normally 0.01. A small error is 0.0005. It cannot go below 0 or above 0.1.
+   Reading: cuvette path length, cm. Accepted from 0.9 to 1.1. The number is only saved.
+   Reading: sample volume, mL. Accepted from 8 to 12. The number is only saved.

@@ -1,0 +1,7 @@
+CHECK | cell_temp_c | s7 | 6 | 6 | Temperature sets both rate constants, and the probes could be offset or drift after the reference shots
+CHECK | buffer_ph | s2 | 3 | 3 | The pH meter may carry an offset, and pH changes the rate
+CHECK | enzyme_active_frac | s7 | 5 | any | Active enzyme can drop after the reference shots and lower the rate; nothing else reads it
+CHECK | activator_um | s3 | 10 | 10 | No reading sees activator concentration, and too little hides the effect
+CHECK | activator_dissolved_frac | s7 | 10 | any | Undissolved activator lowers the effective dose unseen
+CHECK | activator_adsorbed_frac | s7 | any | 10 | Adsorption to the line or syringe removes activator unseen
+CHECK | scatter_rise_a_per_s | s7 | any | 10 | A scatter rise distorts the activator fit and can mask the rate change

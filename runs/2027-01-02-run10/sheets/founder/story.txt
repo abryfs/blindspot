@@ -1,0 +1,25 @@
+RIG: Motorised stereotaxic injection
+A motorised stereotaxic rig places a needle in a mouse brain and injects a dose. Three weeks later the tissue is read for an effect.
+
+STEPS, IN ORDER
+s1. Touch the needle tip to bregma and store that point as the controller's zero
+   Can be off here: zero_off_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5. It can still change later.
+   No reading is taken at this step.
+s2. Hold while the animal is prepared
+   Can be off here: hand_shift_mm. Normally 0. A small error is 0.05. It cannot go below -24 or above 6. It can still change later.
+   No reading is taken at this step.
+s3. Work out the target from published coordinates
+   Can be off here: target_error_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5.
+   No reading is taken at this step.
+s4. Move the stage until the needle is over the target
+   Can be off here: move_slip_mm. Normally 0. A small error is 0.05. It cannot go below -5 or above 5.
+   Reading: controller position display, mm from target. Accepted from -0.01 to 0.01. The run stops if it is outside.
+   Reading: stage position against its 30 mm of travel. Accepted from 0 to 30. The run stops if it is outside.
+s5. Lower the needle and push the dose
+   Can be off here: site_off_mm. Normally 0. A small error is 0.05. It cannot go below -30 or above 30.
+   Can be off here: dose_nl. Normally 300. A small error is 10. It cannot go below 0 or above 1000.
+   Reading: pump display, nl. Accepted from 290 to 310. The run stops if it is outside.
+   Reading: syringe weighed before and after, nl. Accepted from 250 to 350. The run stops if it is outside.
+s6. After three weeks, read the tissue for the effect
+   Can be off here: readout_gain. Normally 1. A small error is 0.1. It cannot go below 0 or above 2.
+   No reading is taken at this step.

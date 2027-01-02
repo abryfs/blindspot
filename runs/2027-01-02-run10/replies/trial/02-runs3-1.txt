@@ -1,0 +1,8 @@
+CHECK | defocus_um | s8 | 6 | 6 | defocus of 30 um gave a flat result, so stop it before it flattens the ratio
+CHECK | lines_swapped_frac | s5 | 0 | 30 | swapped lines mix the channels toward a flat ratio, and no reading sees it
+CHECK | sorbed_frac | s6 | 0 | 20 | compound lost to sorption can erase the effect, and no reading sees it
+CHECK | degraded_frac | s8 | 0 | 25 | compound degradation can erase the effect and can change after s6, so check it at the last step
+CHECK | stock_mM | s1 | 12 | 40 | a weak stock lowers the dose, and the level reading cannot see it
+CHECK | stock_ul | s1 | 30 | 40 | too little stock volume lowers the dose, and the level reading cannot see it
+CHECK | bubble_ul | s8 | 0 | 40 | a large bubble can reduce the effect, and it can grow after the s2 reading
+CHECK | stray_light_counts | s8 | 0 | 50 | stray light can compress the ratio toward 1, and the readings barely see it

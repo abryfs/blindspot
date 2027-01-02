@@ -1,0 +1,6 @@
+CHECK | zero_off_mm | s6 | 7 | 7 | 0.25 mm is harmless, 1 mm hides the effect; this also catches a change after s1
+CHECK | hand_shift_mm | s6 | 7 | 7 | 0.25 mm is harmless, 1 mm hides the effect; this also catches a change after s2
+CHECK | target_error_mm | s6 | 7 | 7 | the s4 display is measured against the wrong target, so it cannot see this
+CHECK | move_slip_mm | s6 | 7 | 7 | no reading caught a 1 mm slip
+CHECK | site_off_mm | s6 | 7 | 7 | no reading caught a 1 mm site offset
+CHECK | readout_gain | s6 | 7 | any | a gain near 0 would flatten a real effect, while a high gain only raises the result

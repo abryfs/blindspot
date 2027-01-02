@@ -1,0 +1,59 @@
+RIG: Automated tube labelling and sorting line
+Blood tubes from treated and control subjects are labelled, scanned and sorted into group racks, held on a cooled deck, then sampled and read by a colour assay. The result is the mean marker concentration of the tubes sorted as treated minus that of the tubes sorted as control, in ng/ml.
+
+STEPS, IN ORDER
+s1. Load 96 filled tubes into the input rack in worklist order and import the worklist
+   Can be off here: tube_shift_pos. Normally 0. A small error is 1. It cannot go below -95 or above 95.
+   Can be off here: hand_swapped_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: tubes_loaded. Normally 96. A small error is 1. It cannot go below 0 or above 96.
+   Can be off here: sample_ml. Normally 2. A small error is 0.1. It cannot go below 0 or above 5.
+   Reading: input rack photocell, tubes present. Accepted from 95.5 to 96.5. The run stops if it is outside.
+   Reading: fill level against the tube mark, ml. Accepted from 1.5 to 2.5. The run stops if it is outside.
+s2. Heat the thermal transfer printhead and print the barcode labels
+   Can be off here: printhead_c. Normally 150. A small error is 3. It cannot go below 15 or above 300. It can still change later.
+   Can be off here: printhead_sensor_off_c. Normally 0. A small error is 3. It cannot go below -100 or above 100.
+   Can be off here: label_feed_off_mm. Normally 0. A small error is 0.3. It cannot go below -25 or above 25.
+   Can be off here: dead_dots_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: print_contrast. Normally 0.9. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: printhead thermistor, C. Accepted from 140 to 160. The run stops if it is outside.
+s3. Set the compressed air and press one label onto each tube
+   Can be off here: label_skew_deg. Normally 0. A small error is 1. It cannot go below -90 or above 90.
+   Can be off here: label_lag_tubes. Normally 0. A small error is 1. It cannot go below -95 or above 95.
+   Can be off here: line_bar. Normally 5. A small error is 0.1. It cannot go below 0 or above 8. It can still change later.
+   Can be off here: gauge_off_bar. Normally 0. A small error is 0.1. It cannot go below -3 or above 3.
+   Can be off here: label_adhesion_frac. Normally 0.999447. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: air line gauge at labelling, bar. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s4. Spin each tube in front of the barcode scanner and compare the code with the worklist
+   Can be off here: scan_focus_off_mm. Normally 0. A small error is 2. It cannot go below -100 or above 100.
+   Can be off here: scanner_window_clear_frac. Normally 0.95. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: tube_turns. Normally 1.5. A small error is 0.1. It cannot go below 0 or above 10.
+   Reading: barcodes decoded, percent of tubes. Accepted from 97 to 100. The run stops if it is outside.
+   Reading: scanner symbol contrast, percent. Accepted from 55 to 100. The number is only saved.
+   Reading: decoded codes not matching the worklist position, percent. Accepted from 0 to 0.5. The run stops if it is outside.
+s5. Pick up each tube and sort it into the treated or control output rack
+   Can be off here: gripper_x_off_mm. Normally 0. A small error is 0.3. It cannot go below -50 or above 50.
+   Can be off here: sort_lag_tubes. Normally 0. A small error is 1. It cannot go below -95 or above 95.
+   Can be off here: racks_swapped_frac. Normally 0. A small error is 0.05. It cannot go below 0 or above 1.
+   Reading: output rack photocells, tubes counted. Accepted from 92.5 to 96.5. The run stops if it is outside.
+   Reading: air line gauge at sorting, bar. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s6. Hold the sorted racks on the cooled deck until the assay is ready
+   Can be off here: deck_c. Normally 4. A small error is 0.5. It cannot go below -5 or above 40. It can still change later.
+   Can be off here: deck_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: treated_bay_extra_c. Normally 0. A small error is 0.5. It cannot go below -15 or above 30. It can still change later.
+   Can be off here: hold_h. Normally 2. A small error is 0.2. It cannot go below 0 or above 72. It can still change later.
+   Reading: cooled deck display at the start of the hold, C. Accepted from 2 to 8. The run stops if it is outside.
+s7. End the hold, invert the tubes and pipette an aliquot of each into the assay plate
+   Can be off here: pipette_off_ul. Normally 0. A small error is 0.7. It cannot go below -50 or above 50.
+   Can be off here: aliquot_ul. Normally 50. A small error is 0.7. It cannot go below 0 or above 200.
+   Can be off here: mix_turns. Normally 8. A small error is 1. It cannot go below 0 or above 50.
+   Reading: deck temperature log over the hold, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: hold time from the sorter and pipettor timestamps, h. Accepted from 0 to 4. The number is only saved.
+   Reading: aspiration pressure trace, percent of a full liquid draw. Accepted from 80 to 120. The run stops if it is outside.
+s8. Zero the plate photometer, read the plate and report treated minus control
+   Can be off here: lamp_rel. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: blank_au. Normally 0.05. A small error is 0.005. It cannot go below 0 or above 3.
+   Can be off here: colour_yield_rel. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: stray_light_frac. Normally 0.0001. A small error is 0.0001. It cannot go below 0 or above 1.
+   Reading: photometer lamp energy, relative. Accepted from 0.7 to 1.3. The run stops if it is outside.
+   Reading: blank well absorbance, AU. Accepted from 0 to 0.12. The run stops if it is outside.
+   Reading: quality control sample, ng/ml. Accepted from 25.5 to 34.5. The run stops if it is outside.

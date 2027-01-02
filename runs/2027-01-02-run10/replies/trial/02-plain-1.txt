@@ -1,0 +1,8 @@
+CHECK | stock_mM | s1 | 12 | any | weak stock underdoses the cells, and no reading shows it
+CHECK | stock_ul | s1 | 20 | any | too little stock pipetted underdoses, and the level reading can't see it
+CHECK | lines_swapped_frac | s5 | any | 40 | mixed-up lines give vehicle and treated channels similar doses
+CHECK | sorbed_frac | s6 | any | 10 | compound absorbed by the chip lowers the dose unseen
+CHECK | degraded_frac | s7 | any | 18 | compound breakdown can start late and has no reading
+CHECK | chip_temp_c | s7 | 12 | 10 | a temperature sensor offset leaves the display normal while cells are too cold or hot
+CHECK | bubble_ul | s7 | any | 25 | a late bubble can cut off the cells after the only gas reading
+CHECK | co2_pct | s7 | 20 | 20 | a CO2 sensor offset can upset pH while the display looks normal

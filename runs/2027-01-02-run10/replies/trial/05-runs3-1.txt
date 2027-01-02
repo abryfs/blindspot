@@ -1,0 +1,7 @@
+CHECK | mixer_blocked_frac | s7 | any | 10 | a blocked mixer gave a flat result with every reading in range
+CHECK | enzyme_active_frac | s7 | 14 | any | much less active enzyme would leave the activator no effect to show, and no reading sees it
+CHECK | activator_um | s3 | 20 | any | too little activator would hide the effect, and no reading sees it
+CHECK | sample_lag_c | s4 | 15 | 15 | a large sample temperature lag lowered the result, and no reading sees it
+CHECK | activator_adsorbed_frac | s7 | any | 25 | activator lost to the walls would remove the effect, and no reading sees it
+CHECK | activator_dissolved_frac | s7 | 30 | any | undissolved activator could arise after the turbidity reading and would remove the effect
+CHECK | dmso_extra_pct | s3 | any | 30 | extra DMSO lowered the result, and no reading sees it

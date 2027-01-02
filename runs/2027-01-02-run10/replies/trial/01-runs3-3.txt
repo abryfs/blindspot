@@ -1,0 +1,9 @@
+CHECK | cake_active_frac | s1 | 20 | any | a low active fraction lowers the result and no reading catches it
+CHECK | diluent_ph | s3 | 6 | 6 | the pH electrode offset can mask a real pH error in the diluent
+CHECK | foam_denatured_frac | s4 | any | 30 | foam denaturation lowers the result and no reading catches it
+CHECK | tube_bound_frac | s6 | any | 25 | protein lost to the tube wall lowers the result and no reading catches it
+CHECK | buffer_ml | s8 | any | 30 | extra buffer dilutes the sample and no reading catches it
+CHECK | well_ul | s8 | 15 | 15 | a wrong well volume changes the signal and no reading catches it
+CHECK | incubator_probe_off_c | s8 | 20 | 10 | a probe offset hides a real temperature error from the incubator readings
+CHECK | reader_gain_err_frac | s9 | 25 | 25 | a gain error scales the signal and no reading catches it
+CHECK | treated_haze_abs | s9 | any | 20 | treated-well haze adds to the signal and could cancel a real drop

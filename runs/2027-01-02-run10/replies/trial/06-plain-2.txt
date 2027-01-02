@@ -1,0 +1,6 @@
+CHECK | broth_ph | s6 | 3 | 3 | pH drift can hide growth effect; reading range is wider and can't see late drift
+CHECK | broth_do | s6 | 4 | 4 | DO drift can hide effect; reading range is very wide
+CHECK | broth_c | s6 | 3 | 3 | true temperature may differ from RTD reading and can shift later
+CHECK | seed_viability | s4 | 4 | any | no reading; low viability weakens growth and hides effect
+CHECK | spec_gain | s6 | 3 | 3 | no reading; gain scales the titre directly
+CHECK | dil_err_frac | s6 | 2 | 2 | no reading; dilution error scales the titre directly

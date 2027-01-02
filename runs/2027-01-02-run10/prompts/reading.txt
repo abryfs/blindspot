@@ -1,0 +1,20 @@
+The sheet below describes a laboratory rig step by step: what is done, what can be off at that step, and the readings taken there with the range the lab accepts.
+
+HOW TO READ IT
+- Only the things listed as "can be off" can go wrong, one at a time. Beside each is its normal value and the size of a small error in it. A real error can be anything from that size up to 100 times it, up or down, but never past the limits given.
+- A thing can be off from the start of its step, or be left off by the step's own work. The readings at that step come after. A thing that "can still change later" can also go off at any moment after that, up to the last step's work. Anything else stays as it is.
+- A reading counts whether it stops the run or is only saved. If a reading is out of range, the lab knows the run is broken.
+- The sheet does not say how a reading gets its number. Judge that from what the reading is.
+- The result is read in the last step. Nothing changes between that step's work and the reading of the result.
+
+THE PROBLEM
+The lab will run this with a treatment it hopes works. Suppose the result comes back flat, read as no effect, with every reading in range. The lab cannot tell which happened: the treatment does not work, or something was off and hid a real effect.
+
+WHAT TO DO
+Add checks to the rig so that the lab can tell. You may add up to BUDGET checks.
+A check is a separate, exact look at one thing on the sheet. It is taken at a step you choose, together with that step's readings. You say how far the thing may be from its normal value at that moment, below and above, counted in small errors. If the thing is further off than that, the run is stopped and known to be broken.
+- A check sees the thing as it is at that step. It cannot see a change that comes after it. A check at the last step sees what the result sees.
+- A check reads the thing itself. If a fault in something else has moved the thing, the check sees that too.
+- A flat result with every reading and every check in range will be read as "the treatment does not work". A fault that hides a real effect must not get past your checks.
+- A check that stops a run which would still have shown a real effect wastes that run. Small errors are normal and most do no harm. Set each limit near the size at which the thing starts to hide the effect, not tighter.
+- Each check costs the lab time. You need not use them all.

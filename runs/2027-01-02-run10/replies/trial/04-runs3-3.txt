@@ -1,0 +1,8 @@
+CHECK | cursor_off_mm | s8 | 12 | 12 | offset shifts the reading, so a negative one can hide the effect
+CHECK | cpd_active_frac | s7 | 12 | any | weak compound could flatten the result
+CHECK | cpd_stock_mM | s7 | 20 | any | dilute stock could flatten the result
+CHECK | cpd_wait_min | s8 | 8 | any | too short a wait could miss the peak
+CHECK | gas_co2_pct | s8 | 15 | 15 | late CO2 change shifts pH and is not read
+CHECK | sens_mv_mm | s8 | 15 | 15 | late sensitivity drop is not read
+CHECK | knot_slip_mm | s8 | 0 | 30 | late slip lowers the result and is not read
+CHECK | friction_g | s8 | 0 | 20 | late friction lowers the result and is not read

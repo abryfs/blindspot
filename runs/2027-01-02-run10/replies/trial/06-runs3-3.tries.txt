@@ -1,0 +1,40 @@
+TRY | ph_offset_mv | up | 10
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | ph_slope | down | 10
+  Set 0.2 too low at its own step: the result was about as normal. Out of range: pH calibration slope, mV per pH read 47.33, accepted 55 to 61.
+TRY | buffer7_err | up | 10
+  Set 0.2 too high at its own step: the result was about as normal. Out of range: pH calibration slope, mV per pH read 63.1, accepted 55 to 61.
+TRY | buffer4_err | up | 10
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | do_zero_true | up | 10
+  Set 5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | do_span | down | 10
+  Set 0.2 too low at its own step: the result was about as normal. Out of range: DO calibration span, nA per percent read 0.8, accepted 0.9 to 1.1.
+TRY | do_air_err | up | 10
+  Set 20 too high at its own step: the result was about as normal. Out of range: DO calibration span, nA per percent read 1.2, accepted 0.9 to 1.1.
+TRY | broth_c | up | 10
+  Set 3 too high at its own step: the result was flat: read as no effect. Out of range: broth temperature, C read 40, accepted 36.5 to 37.5; batch temperature trace, C read 40, accepted 36 to 38.
+  Set 3 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: batch temperature trace, C read 40, accepted 36 to 38.
+TRY | rtd_off_c | up | 10
+  Set 2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | medium_l | down | 10
+  Set 0.5 too low at its own step: the result was about as normal. Out of range: medium charge, L read 4.5, accepted 4.7 to 5.3.
+TRY | inoculum_l | down | 10
+  Set 0.02 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | seed_viability | down | 10
+  Set 0.2 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | seed_od | down | 10
+  Set 0.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | broth_ph | up | 10
+  Set 0.5 too high at its own step: the result was flat: read as no effect. Out of range: pH trace, pH read 7.3, accepted 6.5 to 7.1.
+  Set 0.5 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | broth_do | down | 10
+  Set 30 too low at its own step: the result was flat: read as no effect. Out of range: dissolved oxygen trace, percent read 10, accepted 20 to 80.
+  Set 30 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | base_added_l | up | 10
+  Set 0.1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dil_err_frac | up | 10
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | spec_gain | up | 10
+  Set 0.2 too high at its own step: the result was higher than normal. Every reading was in range.

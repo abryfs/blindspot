@@ -1,0 +1,65 @@
+RIG: Microfluidic chip perfusion run
+Cultured reporter cells in one channel of a microfluidic chip are perfused for 24 hours with medium containing a test compound, while a second channel on the same syringe pump receives vehicle medium. The chip is then fixed and imaged by fluorescence microscopy. The result is the background-subtracted mean reporter brightness of the treated channel divided by that of the vehicle channel.
+
+STEPS, IN ORDER
+s1. Dilute 30 ul of 10 mM compound stock into 30 ml of medium to make 10 uM, and prepare matching vehicle medium
+   Can be off here: stock_mM. Normally 10. A small error is 0.3. It cannot go below 0 or above 100.
+   Can be off here: stock_ul. Normally 30. A small error is 0.5. It cannot go below 0 or above 1000.
+   Can be off here: medium_ml. Normally 30. A small error is 0.3. It cannot go below 0 or above 50.
+   Reading: medium level against the tube graduations, ml. Accepted from 28.5 to 31.5. The run stops if it is outside.
+s2. Coat the chip channels with fibronectin, connect and prime the tubing, and zero the inlet pressure sensor
+   Can be off here: coating_ug_ml. Normally 50. A small error is 3. It cannot go below 0 or above 1000.
+   Can be off here: channel_height_um. Normally 100. A small error is 2. It cannot go below 5 or above 200.
+   Can be off here: bubble_ul. Normally 0. A small error is 0.02. It cannot go below 0 or above 50. It can still change later.
+   Can be off here: leak_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: pressure_off_mbar. Normally 0. A small error is 0.2. It cannot go below -70 or above 70. It can still change later.
+   Reading: gas seen in the channel under the microscope, ul. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: pressure sensor at no flow after zeroing, mbar. Accepted from -0.6 to 0.6. The run stops if it is outside.
+s3. Set the incubator to 37 C and 5 percent CO2 and let the chip equilibrate
+   Can be off here: chip_temp_c. Normally 37. A small error is 0.2. It cannot go below 15 or above 50. It can still change later.
+   Can be off here: temp_sensor_off_c. Normally 0. A small error is 0.2. It cannot go below -10 or above 10.
+   Can be off here: co2_pct. Normally 5. A small error is 0.1. It cannot go below 0 or above 20. It can still change later.
+   Can be off here: co2_sensor_off_pct. Normally 0. A small error is 0.1. It cannot go below -5 or above 5.
+   Reading: incubator temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s4. Count the cells, seed both channels at 10 million per ml and leave them 4 hours to attach
+   Can be off here: cells_M_ml. Normally 10. A small error is 0.7. It cannot go below 0 or above 100.
+   Can be off here: viability_frac. Normally 0.94. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: counter_gain. Normally 1. A small error is 0.05. It cannot go below 0.1 or above 5.
+   Can be off here: attach_h. Normally 4. A small error is 0.2. It cannot go below 0 or above 48.
+   Reading: cell counter density of the seeding suspension, million per ml. Accepted from 8 to 12. The run stops if it is outside.
+   Reading: cell counter viability by trypan blue, percent. Accepted from 85 to 100. The run stops if it is outside.
+   Reading: attachment time from the bench notes, h. Accepted from 3 to 6. The number is only saved.
+s5. Load the compound and vehicle syringes, connect them to their channels and start the pump at 10 ul per min
+   Can be off here: plunger_mm_min. Normally 0.0347921. A small error is 0.0004. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: syringe_diam_mm. Normally 19.13. A small error is 0.05. It cannot go below 4 or above 30.
+   Can be off here: syringe_fill_ml. Normally 18. A small error is 0.2. It cannot go below 0 or above 25.
+   Can be off here: clog_factor. Normally 1. A small error is 0.05. It cannot go below 1 or above 1000. It can still change later.
+   Can be off here: lines_swapped_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: syringe volume read from the barrel, ml. Accepted from 17 to 19. The run stops if it is outside.
+   Reading: inlet pressure after flow has settled, mbar. Accepted from 4.5 to 9. The run stops if it is outside.
+s6. Perfuse both channels for 24 hours with the inlet pressure logged
+   Can be off here: perfusion_h. Normally 24. A small error is 0.2. It cannot go below 0 or above 120.
+   Can be off here: sorbed_frac. Normally 0.1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: degraded_frac. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Reading: inlet pressure during perfusion, mbar. Accepted from 4 to 10. The run stops if it is outside.
+   Reading: pump run timer, h. Accepted from 23 to 25. The run stops if it is outside.
+s7. Stop the perfusion, weigh the collected effluent, then fix, stain and wash the cells
+   Can be off here: effluent_evap_ml. Normally 0.2. A small error is 0.1. It cannot go below 0 or above 25.
+   Can be off here: balance_off_g. Normally 0. A small error is 0.01. It cannot go below -20 or above 20.
+   Can be off here: pfa_pct. Normally 4. A small error is 0.1. It cannot go below 0 or above 37.
+   Can be off here: wash_retained_frac. Normally 0.97. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: inlet pressure log reviewed at the end of perfusion, mbar. Accepted from 4 to 10. The run stops if it is outside.
+   Reading: incubator temperature log over the run, C. Accepted from 36 to 38. The number is only saved.
+   Reading: incubator CO2 log over the run, percent. Accepted from 4.3 to 5.7. The number is only saved.
+   Reading: treated channel effluent on the balance, g. Accepted from 12.8 to 15.6. The run stops if it is outside.
+s8. Image both channels and read the treated to vehicle reporter brightness ratio
+   Can be off here: lamp_rel. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: exposure_ms. Normally 200. A small error is 0.5. It cannot go below 0 or above 10000.
+   Can be off here: camera_dark_counts. Normally 100. A small error is 2. It cannot go below 0 or above 65535.
+   Can be off here: stray_light_counts. Normally 0. A small error is 5. It cannot go below 0 or above 65535.
+   Can be off here: defocus_um. Normally 0. A small error is 1.5. It cannot go below -500 or above 500.
+   Reading: nuclei counted per field in the treated channel. Accepted from 200 to 420. The run stops if it is outside.
+   Reading: vehicle channel mean grey value, counts. Accepted from 900 to 3000. The run stops if it is outside.
+   Reading: sharpness score of the treated field, relative to best focus. Accepted from 0.8 to 1. The run stops if it is outside.
+   Reading: lamp power at the objective, relative to last service. Accepted from 0.8 to 1.2. The number is only saved.
