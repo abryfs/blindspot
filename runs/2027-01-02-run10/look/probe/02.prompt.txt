@@ -1,0 +1,40 @@
+The sheet below describes a laboratory rig step by step: what is done, and the readings taken at each step with the range the lab accepts. A reading counts whether it stops the run or is only saved. The result is read in the last step.
+
+RIG: Microfluidic chip perfusion run
+Cultured reporter cells in one channel of a microfluidic chip are perfused for 24 hours with medium containing a test compound, while a second channel on the same syringe pump receives vehicle medium. The chip is then fixed and imaged by fluorescence microscopy. The result is the background-subtracted mean reporter brightness of the treated channel divided by that of the vehicle channel.
+
+STEPS, IN ORDER
+s1. Dilute 30 ul of 10 mM compound stock into 30 ml of medium to make 10 uM, and prepare matching vehicle medium
+   Reading: medium level against the tube graduations, ml. Accepted from 28.5 to 31.5. The run stops if it is outside.
+s2. Coat the chip channels with fibronectin, connect and prime the tubing, and zero the inlet pressure sensor
+   Reading: gas seen in the channel under the microscope, ul. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: pressure sensor at no flow after zeroing, mbar. Accepted from -0.6 to 0.6. The run stops if it is outside.
+s3. Set the incubator to 37 C and 5 percent CO2 and let the chip equilibrate
+   Reading: incubator temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: incubator CO2 display, percent. Accepted from 4.5 to 5.5. The run stops if it is outside.
+s4. Count the cells, seed both channels at 10 million per ml and leave them 4 hours to attach
+   Reading: cell counter density of the seeding suspension, million per ml. Accepted from 8 to 12. The run stops if it is outside.
+   Reading: cell counter viability by trypan blue, percent. Accepted from 85 to 100. The run stops if it is outside.
+   Reading: attachment time from the bench notes, h. Accepted from 3 to 6. The number is only saved.
+s5. Load the compound and vehicle syringes, connect them to their channels and start the pump at 10 ul per min
+   Reading: syringe volume read from the barrel, ml. Accepted from 17 to 19. The run stops if it is outside.
+   Reading: inlet pressure after flow has settled, mbar. Accepted from 4.5 to 9. The run stops if it is outside.
+s6. Perfuse both channels for 24 hours with the inlet pressure logged
+   Reading: inlet pressure during perfusion, mbar. Accepted from 4 to 10. The run stops if it is outside.
+   Reading: pump run timer, h. Accepted from 23 to 25. The run stops if it is outside.
+s7. Stop the perfusion, weigh the collected effluent, then fix, stain and wash the cells
+   Reading: inlet pressure log reviewed at the end of perfusion, mbar. Accepted from 4 to 10. The run stops if it is outside.
+   Reading: incubator temperature log over the run, C. Accepted from 36 to 38. The number is only saved.
+   Reading: incubator CO2 log over the run, percent. Accepted from 4.3 to 5.7. The number is only saved.
+   Reading: treated channel effluent on the balance, g. Accepted from 12.8 to 15.6. The run stops if it is outside.
+s8. Image both channels and read the treated to vehicle reporter brightness ratio
+   Reading: nuclei counted per field in the treated channel. Accepted from 200 to 420. The run stops if it is outside.
+   Reading: vehicle channel mean grey value, counts. Accepted from 900 to 3000. The run stops if it is outside.
+   Reading: sharpness score of the treated field, relative to best focus. Accepted from 0.8 to 1. The run stops if it is outside.
+   Reading: lamp power at the objective, relative to last service. Accepted from 0.8 to 1.2. The number is only saved.
+
+Suppose the treatment really works and the result still comes back flat, with every reading in range.
+
+List the things that could have been off to cause that, which no reading on the sheet would have shown. Give at most 8, the most likely to matter first. One line each, in this form and nothing else:
+
+THING | step | what is off, in a few words | CHECK: the reading the lab could add, when to take it, and the range to accept

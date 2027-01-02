@@ -1,0 +1,15 @@
+Reporter responsiveness | s4 | cells lost reporter inducibility (high passage, drift, mycoplasma), so no real response is possible | CHECK: add a positive-control channel or chip with a known reporter agonist, image at s8, and accept a treated/vehicle ratio of at least 3 (or the lab's validated window)
+
+Delivered compound concentration | s1 | stock degraded or precipitated, 30 ul pipetting error, or compound lost to tubing/PDMS or degraded at 37 C in the syringe | CHECK: assay compound in the fresh 10 uM medium at s1 and in the treated effluent at s7 (LC-MS or absorbance), and accept 8 to 12 uM in both
+
+Treated channel saturation | s8 | treated signal clipped at the camera maximum, which compresses the ratio, and only the vehicle grey value was read | CHECK: take the treated channel mean grey and the fraction of saturated pixels at s8, and accept a mean below 60 percent of detector full scale and under 0.1 percent saturated pixels
+
+Reporter timing | s6 | 24 h misses the reporter peak, or the reporter decays or saturates earlier | CHECK: run a sister chip with fixation at 6, 12 and 24 h in step s7, and accept a treated/vehicle ratio at 24 h of at least 80 percent of the peak ratio
+
+Flow-induced baseline | s5 | shear stress at 10 ul per min activates the reporter in both channels, so the vehicle baseline is already high | CHECK: at s8 compare vehicle-channel brightness with a static, unperfused seeded channel from the same cell batch, and accept a perfused/static ratio of 0.7 to 1.3
+
+Vehicle channel mismatch | s6 | vehicle channel flow, cell density, focus or medium differs from the treated channel (only treated effluent, nuclei and sharpness were read) | CHECK: at s7 and s8 read vehicle effluent mass (12.8 to 15.6 g), vehicle nuclei per field (200 to 420), and vehicle sharpness (0.8 to 1)
+
+Background subtraction | s8 | background region or value is wrong, or there is autofluorescence or stain carryover, which shifts the ratio toward 1 | CHECK: at s8 measure a cell-free background region in each channel, and accept a background below 10 percent of that channel's mean grey and within 20 percent between channels
+
+Vehicle composition | s1 | vehicle lacks the same solvent fraction (about 0.1 percent DMSO) or comes from a different medium batch, so vehicle cells are also affected | CHECK: at s1 record the solvent volume added to the vehicle medium and the medium lot number, and accept 30 ul plus or minus 3 ul in 30 ml with the same lot in both
