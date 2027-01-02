@@ -1,0 +1,8 @@
+s1 | BLIND | A large `link_swap_frac` error (around half the samples mislinked) would cancel the group difference, while the scanner would still decode all 40 codes and no other reading checks which sample each code belongs to.
+s2 | BLIND | The try showed that `store_c` drifting too high after this step's readings can erase the effect with every reading still in range.
+s3 | WATCHED | Bench delay did not remove the effect, a long load would show in the airlock log, and a badly seated rack would trip the height or switch readings without any clear route to a hidden null.
+s4 | BLIND | The try showed that `shelf_off_c` too high erases the effect from 28.9 times the small error with every reading in range.
+s5 | WATCHED | Picking chamber temperature did not remove the effect, wrong tubes would fail the code match, and long pick times or robot misalignment are read directly by the job log and home flag.
+s6 | WATCHED | Walk time did not remove the effect at any size, and a long wait in the hatch is read directly by the door sensor.
+s7 | BLIND | Poor mixing, or the bath temperature drifting after the display is read, can erase the effect with every reading in range.
+s8 | BLIND | The try showed that too little sample in the wells (`sample_well_ul` low) erases the effect while the blank, standard and control readings stay in range.

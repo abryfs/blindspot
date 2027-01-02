@@ -1,0 +1,64 @@
+Workings:
+
+home_switch_shift_mm | arm's zero shifts, so later placements are off, and the chemistry is unaffected | the s1 encoder travel from home switch to index reads the switch position directly, and the s4 and s7 following errors would show a misplacement | nothing (it does not change later)
+
+arm_frame_off_mm | arm positions are off, and the result is probably unaffected unless a misplacement spoils the plate | the s4 and s7 following errors and jaw widths, but they share only the arm, not the frame offset | nothing after s7 (not sure)
+
+incubator_c | true temperature is off, so growth is slower and the untreated OD and the difference are smaller | the s2 and s5 displays come from the probe, not the true temperature, and the s8 untreated OD is a partial check | the s5 display, but only if the probe tracks it (not sure)
+
+probe_off_c | the display is shifted while the true temperature is correct or also shifted (not sure) | the s2 and s5 displays share the probe | nothing
+
+culture_start_od | the starting density is off, which changes growth and the untreated OD | the s3 cuvette OD shares the culture dilution, and the s8 untreated OD would also show it | nothing
+
+stock_mm | the compound concentration is off, so an inhibiting effect may be lost | nothing, because the cuvette reading has only culture | nothing
+
+culture_pipette_gain | the culture amount is off, which changes the starting OD | the s3 cuvette reading (partly) and the s8 untreated OD | nothing
+
+compound_pipette_gain | the compound amount is off, so the effect may be lost | nothing | nothing
+
+well_ul | the volume is off, so the concentration and path length change | the s8 blank and untreated ODs (weakly) | nothing
+
+dose_um | the dose is off, so the effect shrinks or vanishes | nothing | nothing
+
+shelf_shift_mm | the plate sits off the shelf | the s4 following error and jaw width share the arm and plate | the s7 jaw width
+
+gripper_n_per_a | the grip force is off, so the plate may slip or the jaw width may shift | the s4 jaw width and the s7 jaw width | the s7 jaw width
+
+pad_friction | the plate may slip | the s4 and s7 jaw widths (not sure) | the s7 readings
+
+plate_held | the plate is held poorly | the s4 jaw width | not sure
+
+liquid_left | liquid is lost or spilled, so the well volumes change | nothing directly; the s8 blank and untreated ODs are weak | the s8 ODs (weak)
+
+retrieval_delay_h | incubation runs longer, so more growth | the s5 timestamp time shares it | the s5 timestamp
+
+incubated_h | the incubation time is off, so growth changes | the s5 time reading shares it | nothing
+
+shaker_motor_rpm | the shaking speed is off, so aeration and growth change | the s5 tachometer shares the motor | nothing
+
+shaker_coupling | the actual shaking is off while the motor rpm is fine | nothing, because the tach reads the motor | nothing
+
+doublings | the growth amount is off, so the untreated OD changes | the s8 untreated OD (partial) | nothing
+
+lamp_counts | the reference light level is off, which scales the OD | the s6 air counts share the lamp | the s8 untreated OD (weak)
+
+dark_counts | the dark offset is off, which shifts the OD | the s6 dark counts share it | the s8 blank OD (weak)
+
+stray_fraction | stray light compresses the OD, so the difference shrinks | nothing (not sure) | nothing
+
+nest_shift_mm | the plate sits off the nest | the s7 following error and jaw width | nothing
+
+seat_off_mm | the plate is seated off, so the optical path is shifted | the s7 following error and jaw width share the seat | nothing after s7 (not sure)
+
+carriage_off_mm | the wells are misaligned with the beam | the s8 blank and untreated ODs (partial) | nothing
+
+beam_clipped | the beam is clipped, so the OD is biased | the s8 blank and untreated ODs (partial) | nothing
+
+TRY | arm_frame_off_mm
+TRY | incubator_c
+TRY | dose_um
+TRY | liquid_left
+TRY | shaker_coupling
+TRY | stray_fraction
+TRY | seat_off_mm
+TRY | beam_clipped

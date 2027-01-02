@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | a warm or cold aliquot loses titer, so the positive fraction falls and a real effect can read as none | the block probe shares only the thaw environment, not the aliquot itself | nothing
+thaw_block_off_c | a wrong block temperature degrades the vector and lowers the titer | the block probe reads the block, so it shows the error while it is outside 30–40 C | nothing
+transfer_ul | a wrong stock volume shifts the true dilution, so the back-calculated titer is off | the gravimetric pipette check shares the dispensed volume, so it shows large errors | nothing
+transfer_off_ul | same as transfer_ul | the gravimetric pipette check shares the volume | nothing
+stock_particles_per_ml | a lower stock concentration gives fewer positives | nothing | nothing
+diluent_ul | a wrong diluent volume shifts the dilution factor | the filled tube volume shares the volume, so it shows large errors | nothing
+diluent_off_ul | same as diluent_ul | the filled tube volume shares the volume | nothing
+seeded_cells | a wrong true cell number changes the positive fraction relative to the recorded count | the automated count shares it, but the range is wide, so only large errors show | nothing
+seed_off_cells | same as seeded_cells | the automated count, wide range | nothing
+counter_gain | the recorded count is scaled, so the titer back-calculation is off | the automated count is the same scaled number, so it cannot show a scale error except at the extremes | nothing
+virus_ul | a wrong volume added changes the true dose per cell | the vector volume reading shares the volume, so it shows errors outside 90–110 | nothing
+virus_off_ul | same as virus_ul | the vector volume reading shares the volume | nothing
+incubator_c | a wrong temperature reduces transduction | the incubator probe at s6 shares it, but it cannot show a change made after that reading | nothing
+incubator_off_c | the same effect, present from the start of the step | the incubator probe shares it and shows it outside 35–39 C | nothing
+imager_gain | scaled positive counts | the imaged nuclei count shares the gain, so it shows large errors outside 70000–130000 | nothing
+camera_dark_offset | a count offset of at most about 2000 | the imaged nuclei count shares it, but the offset is small against a range of 70000–130000 | nothing
+
+TRY | aliquot_c
+TRY | stock_particles_per_ml
+TRY | diluent_off_ul
+TRY | counter_gain
+TRY | virus_off_ul
+TRY | incubator_c
+TRY | camera_dark_offset

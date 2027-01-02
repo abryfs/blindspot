@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | a warm or cold aliquot would degrade the vector and lower the true titer | not sure, the block probe reads the block, not the aliquot, so it shares only the thaw step with it | nothing
+thaw_block_off_c | a wrong block temperature would change thaw and vector survival | the heated block probe at s1 reads the block itself, and a large error goes out of 30–40 and stops the run | nothing
+transfer_ul | a wrong stock volume in the first tube gives a wrong real dilution against the nominal one | the gravimetric pipette check at s2 reads the same transferred volume | nothing
+transfer_off_ul | same as transfer_ul, a shifted transfer volume | the gravimetric check at s2 reads the same volume | nothing
+stock_particles_per_ml | changes the real stock concentration, which is the quantity being measured, so the positive fraction and titer follow it | the imaged positive fraction at s7 carries it, but no reading is taken of it directly | nothing
+diluent_ul | a wrong diluent volume gives a wrong real dilution | the filled tube volume at s3 reads the same volume | nothing
+diluent_off_ul | same as diluent_ul | the filled tube volume at s3 | nothing
+seeded_cells | a wrong number of cells seeded changes the positive count and the fraction | the automated cell count at s4, and the imaged nuclei count at s7 | nothing
+seed_off_cells | same as seeded_cells | the automated cell count at s4, and the imaged nuclei count at s7 | nothing
+counter_gain | the recorded cell count is scaled wrongly, so the back-calculated titer is scaled the same way | the automated count at s4 shares the gain, and the imaged nuclei count at s7 uses a different instrument and would disagree | nothing
+virus_ul | a wrong volume of vector added to the wells changes the real dose against the recorded volume | the vector volume reading at s5 reads the same volume | nothing
+virus_off_ul | same as virus_ul | the vector volume reading at s5 | nothing
+incubator_c | a wrong temperature changes transduction efficiency, so a real titer effect reads differently | the incubator probe at s6 shares it at that moment | nothing, because no later reading shows it if it changes after the probe reading
+incubator_off_c | a shifted incubator temperature changes transduction | the incubator probe at s6, and a large error goes out of 35–39 and stops the run | nothing
+imager_gain | scales positive and nuclei counts alike, so the fraction largely cancels | the imaged nuclei count at s7 shares it, and a large error goes out of 70000–130000 | nothing, it is the last step
+camera_dark_offset | adds spurious counts to the positive count, which distorts the positive fraction | the imaged nuclei count at s7 shares it, but the largest offset (about 2000) is far too small to leave 70000–130000 | nothing, it is the last step
+
+s1 | BLIND | aliquot_c can be off or change later, and the block probe reads the block rather than the aliquot, so nothing shows a degraded vector.
+s2 | WATCHED | A wrong transfer volume shows in the gravimetric check, and the stock concentration is the quantity being measured, so the result follows it.
+s3 | WATCHED | Diluent volume errors show in the filled tube volume reading.
+s4 | WATCHED | Seeding errors show in the automated count, and counter gain is cross-checked by the independent imaged nuclei count at s7.
+s5 | WATCHED | Vector volume errors show in the volume-added reading, so the lab's note is right.
+s6 | BLIND | The incubator probe is read once at s6, and incubator_c can change afterwards with no later reading to show it, so the lab's note is wrong.
+s7 | BLIND | The dark offset adds at most about 2000 counts, which cannot push the nuclei count out of 70000–130000 even though it distorts the positive fraction.

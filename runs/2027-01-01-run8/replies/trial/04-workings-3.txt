@@ -1,0 +1,53 @@
+**Workings**
+
+pfa_g | less or more PFA than intended, so fixation is stronger or weaker | balance reading, which shares the true mass. It would catch a large error, and a small one barely matters | nothing
+chem_balance_off_g | true mass differs while the display reads in range, so fixative strength is off by at most about 5% | nothing, because the display carries the same offset | nothing
+solution_c | wrong dissolving temperature, which gives undissolved powder or degraded PFA | the hotplate display and the undissolved-powder reading | nothing
+hotplate_probe_off_c | the display is in range while the true temperature is off | nothing, because the display is the thing that is wrong | nothing
+pfa_dissolved_frac | less PFA in solution, so weaker fixation | the undissolved-powder reading | nothing
+pfa_ph | fixative pH is off, which harms antigen preservation | the pH meter reading, if the meter is right | nothing
+ph_meter_off | the meter reads in range while the true pH is off by up to about 3 units, which can damage antigen and weaken labelling | nothing, because the meter is the only pH reading | nothing
+tubing_ml_per_rev | delivered flow is off | the cylinder volume, and the bottle drops at s5 and s6 | bottle drop, liver and stiffness
+cylinder_err_frac | the calibration is wrong, so the real flow is off while the pump display agrees | not sure, as no reading measures true flow; the bottle drops, liver paleness and stiffness show delivery | bottle drop, liver and stiffness
+line_air_ml | air blocks flow, so perfusion is poor | air seen in the tubing; later, the nose fluid, liver paleness and stiffness | liver and stiffness
+mouse_g | the dose is off, with no effect on the marker | animal scale | toe pinch
+mouse_scale_off_g | the dose is off | nothing on the scale itself, but toe pinch shows depth | toe pinch
+drug_stock_mg_ml | the anaesthetic depth is off | toe pinch | heartbeat and stiffness
+injected_ml | the dose is off | syringe volume, which is only saved, and toe pinch | toe pinch
+injected_ip_frac | the dose absorbed is off | toe pinch | toe pinch
+drug_mg_kg | the depth is off | toe pinch | heartbeat
+heart_bpm | the heart is weak or stopped, so perfusion is poor | heartbeat count | liver paleness and stiffness
+needle_off_mm | the needle is mispositioned | needle depth from the sleeve | liver and stiffness
+needle_depth_mm | the needle is in the wrong place or has slipped, so flow is poor | depth from the sleeve; later, nose fluid, liver and stiffness | liver and stiffness
+aorta_share | less of the flow reaches the body and head | nose fluid, liver paleness and neck stiffness | neck stiffness
+atrium_cut_mm | drainage is poor | nose fluid and liver paleness | liver and stiffness
+chest_to_flow_min | blood clots during the delay | the bench timer, which is only saved, and liver paleness | liver paleness
+heparin_u_ml | clots remain | liver paleness | stiffness
+flush_ml | too little or too much flush | bottle drop (only saved) and liver paleness | stiffness
+vessels_open_frac | vessels close, so flow is poor | nose fluid and liver paleness | stiffness
+blood_left_frac | residual blood | liver paleness | stiffness
+switch_air_ml | air blocks the fixative | fixative bottle drop and stiffness | stiffness
+fix_ml | too little fixative | fixative bottle drop and stiffness | stiffness
+fixed_frac | the body is under-fixed | stiffness | stiffness
+postfix_h | postfixation is too short or too long | the vial times, which are only saved | nothing, but this mainly matters within s7
+fridge_c | the temperature is off | the fridge display | not sure, as the brain is no longer in the fridge after s7
+fridge_sensor_off_c | the display is wrong while the real temperature is fine | the display | nothing, and it is harmless
+brain_damage_frac | the tissue is torn | the nicked or torn percentage, and whole sections at s8 | whole sections
+vibratome_off_um | the true section thickness differs from the command | the display shows only the command; whole sections count | nothing
+section_um | the thickness is off | whole sections counted | nothing
+antibody_stock_ug_ml | the antibody is too weak or too strong | tissue background mean, which shares the stain only weakly | nothing
+antibody_ug_ml | weak staining | tissue background mean, which is mostly autofluorescence | nothing
+antigen_kept_frac | less antigen means less labelled signal, while the background is unchanged | nothing | nothing
+lamp_rel | signal and background scale together | tissue background mean | tissue background mean
+camera_dark_counts | an offset in the counts | dark frame mean | dark frame mean
+focus_off_um | blurred cells lower the contrast while the uniform background is unchanged | nothing | nothing
+
+s1 | BLIND | A faulty pH meter lets the true fixative pH be wrong while every reading looks fine, and a later pH or dissolution change is never read.
+s2 | WATCHED | Flow errors, including a bad cylinder calibration, show up as changes in bottle drop, liver paleness and stiffness at s5 and s6, and the air reading covers the line.
+s3 | WATCHED | Dose errors show in the toe pinch, and anaesthetic depth does not control the marker contrast, while heart failure later shows in the flush and stiffness readings.
+s4 | WATCHED | Needle, drainage and delay faults show in the needle depth reading, nose fluid, liver paleness and neck stiffness.
+s5 | WATCHED | Flush faults show in liver paleness, nose fluid and the bottle drop.
+s6 | WATCHED | Air, volume and under-fixation faults show in the fixative bottle drop and body stiffness.
+s7 | WATCHED | The fridge display, vial times and brain damage reading cover the faults that matter here, and the sensor offset is harmless.
+s8 | BLIND | Antibody concentration errors and antigen loss reduce the labelled signal, but no reading tracks specific staining, because the background reading is mostly autofluorescence.
+s9 | BLIND | Defocus lowers the contrast without changing the dark frame or the uniform background reading, so the lab note that a fault would show is wrong.

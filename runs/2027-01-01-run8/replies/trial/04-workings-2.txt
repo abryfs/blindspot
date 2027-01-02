@@ -1,0 +1,83 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+*s1*
+
+pfa_g | Too little PFA under-fixes and too much over-fixes, which can weaken contrast. | s1 balance shows it but shares the balance; s6 stiffness shows gross under-fixation. | Cannot change later.
+chem_balance_off_g | At most about 2 g in 40 g, so little effect. | Nothing: the s1 balance reading shares the offset. | Cannot change later.
+solution_c | Too hot degrades the fixative; too cold leaves powder undissolved. | s1 probe display (shares the probe); undissolved powder by eye shows the cold side. | Cannot change later.
+hotplate_probe_off_c | The solution is much hotter or colder than displayed. | Undissolved powder shows the cold side; nothing clearly shows overheating, and the display shares the probe. | Cannot change later.
+pfa_dissolved_frac | Weak fixative and poor fixation. | s1 powder by eye (independent); s6 stiffness. | s6 stiffness (body only).
+pfa_ph | Wrong pH impairs fixation and may lose antigen. | s1 pH meter, which shares the meter's offset; s6 stiffness shows only some failures. | s6 stiffness, partly; otherwise nothing.
+ph_meter_off | The pH is set wrongly, possibly by several units. | Nothing reliable: the s1 pH reading comes from the same meter. | Nothing.
+
+*s2*
+
+tubing_ml_per_rev | Wrong flow rate, giving a poor flush or fixation. | s2 cylinder volume (shares the tubing, but measures it directly); the pump display does not measure flow. | s5 bottle drop and liver; s6 bottle drop and stiffness.
+cylinder_err_frac | Wrong calibration and flow. | Nothing at s2, as the volume reading shares the cylinder; s5 and s6 bottle marks and tissue signs show gross effects. | Cannot change later.
+line_air_ml | Air emboli block perfusion. | s2 air by eye. | s5 liver paleness and s6 stiffness.
+
+*s3*
+
+mouse_g | Wrong dose if misread; a real weight difference is allowed for in dosing. | s3 scale (shares the scale). | Cannot change later.
+mouse_scale_off_g | Under- or overdose. | s3 toe pinch and s4 heartbeat; the scale reading shares the offset. | Cannot change later.
+drug_stock_mg_ml | Under- or overdose. | s3 toe pinch; s4 heartbeat. | Cannot change later.
+injected_ml | Under- or overdose. | s3 syringe volume (shares the syringe); toe pinch; heartbeat. | Cannot change later.
+injected_ip_frac | Weak anaesthesia. | s3 toe pinch. | Cannot change later.
+drug_mg_kg | Pain, or death before perfusion. | s3 toe pinch; s4 heartbeat. | s5 liver paleness.
+heart_bpm | A failing heart means a poor flush. | s4 heartbeat by eye. | s5 liver paleness.
+
+*s4*
+
+needle_off_mm | Fluid misses the systemic circulation. | s5 nose fluid and liver; s6 stiffness. | Cannot change later.
+needle_depth_mm | Fluid goes to the lungs or leaks. | s4 sleeve (shares the sleeve); s5 nose fluid and liver. | s6 stiffness.
+aorta_share | Less perfusate reaches the body and brain. | s5 liver and nose fluid; s6 stiffness. | s6 stiffness.
+atrium_cut_mm | Poor outflow and high pressure. | s5 nose fluid and liver. | Cannot change later.
+chest_to_flow_min | Hypoxia and clotting before the flush. | s4 bench timer (saved); s5 liver. | Cannot change later.
+
+*s5*
+
+heparin_u_ml | Clots block vessels. | s5 liver paleness. | Cannot change later.
+flush_ml | Blood is left behind. | s5 bottle drop and liver. | Cannot change later.
+vessels_open_frac | Patchy flush and fixation. | s5 liver; s6 stiffness. Both are body proxies for the brain. | s6 stiffness.
+blood_left_frac | Raises background and lowers contrast. | s5 liver (proxy); s9 background if large. | Cannot change later.
+
+*s6*
+
+switch_air_ml | Emboli cause patchy fixation. | s6 stiffness, if the air is enough to matter (proxy for the brain). | Cannot change later.
+fix_ml | Under-fixation. | s6 bottle drop and stiffness. | Cannot change later.
+fixed_frac | Poorly preserved antigen and tissue. | s6 stiffness; s7 tearing, partly. | Cannot change later.
+
+*s7*
+
+postfix_h | Under-fixation, or over-fixation that masks antigen. | s7 vial times (saved). | Cannot change later.
+fridge_c | Warmth damages tissue or reagents; freezing damages tissue. | s7 display, which shares the fridge sensor. | Nothing.
+fridge_sensor_off_c | The fridge runs far too warm or cold while displaying an accepted value. | Nothing: the display reads through this sensor. | Nothing.
+brain_damage_frac | Lost tissue. | s7 surface by eye. | Cannot change later.
+
+*s8*
+
+vibratome_off_um | Wrong section thickness. | s8 whole-section count, for gross errors only; the display shows only the command. | Cannot change later.
+section_um | Thin sections break and thick ones stain unevenly. | s8 whole-section count, partly. | Cannot change later.
+antibody_stock_ug_ml | Little or no labelling. | Nothing; s9 background is not a test of specific staining. | Nothing.
+antibody_ug_ml | Weak labelling or high background. | Nothing reliable; s9 background only for gross excess. | Cannot change later.
+antigen_kept_frac | The labelled signal is lost. | Nothing. | Nothing.
+
+*s9*
+
+lamp_rel | Weak or saturating illumination. | s9 background mean (shares lamp and camera, but responds to the lamp). | Cannot change later.
+camera_dark_counts | An offset changes the contrast. | s9 dark frame. | Cannot change later.
+focus_off_um | Blur removes cell contrast. | Nothing: the background mean barely changes with focus. | Cannot change later.
+
+**Verdicts**
+
+s1 | BLIND | A pH meter offset puts the fixative at the wrong pH while the same meter reads it as acceptable.
+s2 | WATCHED | Air and tubing faults are read directly, and gross flow errors would show later in bottle levels, liver colour or stiffness.
+s3 | WATCHED | Dosing faults large enough to matter would show in the toe pinch, the heartbeat or the later flush.
+s4 | WATCHED | Placement and outflow faults would show in nose fluid, liver colour or stiffness, and delay is recorded by the timer.
+s5 | WATCHED | A failed flush would show in liver paleness or the bottle drop, although the liver is only a proxy for the brain.
+s6 | WATCHED | Short delivery or failed fixation would show in the bottle drop or body stiffness, on the judgement that harmful switching air would also affect stiffness.
+s7 | BLIND | A faulty fridge sensor can leave the fridge at a damaging temperature while the display looks normal.
+s8 | BLIND | A failed antibody or lost antigen would remove the labelled signal with no positive control or other reading to reveal it.
+s9 | BLIND | Poor focus can erase cell contrast while the dark frame and background mean stay in range.

@@ -1,0 +1,23 @@
+**Workings**
+
+cell_conc | changes the cell density in the cuvette, which changes loading and the transfected fraction | the s1 cell counter reads concentration directly (3 to 8, stops the run), and the s8 viable events also track it | it is not changed later
+chamber_depth_um | a wrong counting-chamber depth scales the counter number, so the cells end up at the wrong real density | the s1 counter reading is built on this depth, so a large error pushes it out of range, and the s8 viable events would also be off | it is not changed later
+buffer_cond_mS | changes the current and pulse decay, so it changes permeabilization | the s2 conductivity meter reads it directly, and the s5 time constant depends on it | it is not changed later
+sample_temp_c | changes membrane state and uptake | the s3 ice-bath thermometer reads it directly at that moment | nothing, because no later reading looks at the sample temperature and the incubator display is a different thing
+cuvette_gap_cm | changes field strength (V/gap) and the time constant | the s3 caliper reads the gap directly (only saved), and the s5 time constant shares the geometry | it is not changed later
+cap_offset_uF | changes the capacitance and so the pulse energy and time constant | the s5 time constant (RC) shares it | it is not changed later
+set_voltage_off_v | shifts the delivered field | the s5 peak voltage shares it | it is not changed later
+delivered_v | changes the field the cells actually see | the s5 generator peak voltage records the pulse itself | it is not changed later
+tau_ms | changes pulse duration | the s5 generator time constant records it directly | it is not changed later
+recovery_frac | changes how many pulsed cells reach recovery | the s8 viable events per mL scale with it | it is not changed later
+incubator_temp_c | changes recovery and expression | the s7 incubator display reads it directly, at that step only | nothing, because no reading comes after s7 and the incubator can drift afterwards
+cyto_gain | shifts the fluorescence scale, so positives can fall below the threshold and a real effect reads as none | not sure, since the viable-events count is not set by fluorescence gain | it is the last step, so nothing comes after it
+
+s1 | WATCHED | The cell counter reading shares both the concentration and the chamber depth, and a large error in either goes out of range and stops the run.
+s2 | WATCHED | The conductivity meter reads the buffer conductivity directly, and the s5 time constant also depends on it.
+s3 | BLIND | The sample temperature can change after its only reading at s3, and nothing later reads the sample temperature.
+s4 | WATCHED | A voltage or capacitance setting fault would show in the s5 peak voltage and time constant readings.
+s5 | WATCHED | The generator's peak voltage and time constant readings record the delivered pulse itself, so a fault here shows in them.
+s6 | WATCHED | A wrong recovery fraction would shift the s8 viable events count, which shares it.
+s7 | BLIND | The incubator temperature can drift after the s7 display reading and nothing later reads it, so the lab's claim that it is checked does not hold.
+s8 | BLIND | A gain error can hide a real effect in the percent-positive result, and the viable-events count does not track gain and nothing comes after it.

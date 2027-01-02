@@ -1,0 +1,8 @@
+s1 | BLIND | cell_conc was not tried, and a moderate error could stay inside the wide 3–8 counter range while still hurting the transfected fraction, and the chamber_depth try showed nothing.
+s2 | WATCHED | Only too-low conductivity loses the effect, and it always pushes the conductivity or time-constant reading out of range, while too-high never loses it.
+s3 | BLIND | sample_temp_c warming after its reading loses the effect from 24.2 times while every reading stays in range, and the cuvette gap reading is only saved.
+s4 | BLIND | The voltage offset is caught by the peak-voltage reading, but cap_offset_uF was not tried and there is no reading at this step, so a capacitance error could go unseen in the wide time-constant range.
+s5 | WATCHED | delivered_v always trips the peak-voltage reading when it kills the effect, and tau_ms is read directly by the time-constant reading.
+s6 | BLIND | A too-low recovery_frac loses the effect at 30 to 39.8 times while every reading stays in range, and this step has no reading.
+s7 | BLIND | incubator_temp_c drifting after the display reading loses the effect from 10 times with all readings in range, so the lab's "checked" claim does not hold.
+s8 | BLIND | A too-low cyto_gain loses the effect at 20 to 26.6 times while the only reading, which is just saved, stays in range.

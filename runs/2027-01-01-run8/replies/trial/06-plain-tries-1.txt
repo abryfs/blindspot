@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the concentration directly, so a cell_conc error shows in the reading, and chamber_depth_um errors never removed the effect.
+s2 | WATCHED | Low conductivity that removes the effect pushes the conductivity and time-constant readings out of range, and high conductivity never removes it.
+s3 | BLIND | sample_temp_c can drift too high after the thermometer reading, removing the effect from 24.2 times its small error with every reading still in range.
+s4 | WATCHED | A low cap_offset_uF that removes the effect pushes the time-constant reading out of range, and a voltage setting error would show in the peak-voltage reading at s5.
+s5 | WATCHED | Delivered voltage errors that remove the effect push the peak-voltage reading out of range, and tau_ms is itself the recorded time constant.
+s6 | BLIND | A low recovery_frac removes the effect from 30 to 39.8 times its small error with every reading still in range.
+s7 | BLIND | incubator_temp_c can drift after the display reading, removing the effect from 10 times its small error with every reading still in range.
+s8 | BLIND | A low cyto_gain removes the effect from 20 to 26.6 times its small error with every reading still in range.

@@ -1,0 +1,25 @@
+Workings:
+aliquot_c | vector warmer or colder than intended, which changes infectivity and the apparent titer | not sure: the block probe reads the block, not the aliquot | nothing
+thaw_block_off_c | block off 37 C, which changes vector loss, so the titer is biased | the block probe at s1 reads the block itself, but only shows large errors within 30-40 | nothing
+transfer_ul | wrong stock volume in the first tube, which shifts the true dilution against the nominal one | the gravimetric pipette check at s2 shares the volume, but the range is loose | nothing
+transfer_off_ul | same as transfer_ul, an offset in the volume drawn | the gravimetric check at s2 shares it, only for large errors | nothing
+stock_particles_per_ml | the stock's actual concentration differs, which is the quantity being measured | not sure: no reading is taken on it | nothing
+diluent_ul | wrong dilution factor | the filled tube volume at s3 shares it, within 95-105 | nothing
+diluent_off_ul | same as diluent_ul, an offset | the filled tube volume at s3 shares it, only for large errors | nothing
+seeded_cells | real cell number differs from the recorded one | the automated count at s4 and the imaged nuclei at s7 share the real cell number | nothing
+seed_off_cells | same as seeded_cells, an offset | the automated count at s4 and the imaged nuclei at s7 share it | nothing
+counter_gain | the recorded cell count is scaled wrongly, so the back-calculated titer is scaled | the automated count at s4 is this very reading and cannot expose its own gain; the imaged nuclei at s7 count real cells | nothing
+virus_ul | real volume added differs from the recorded one | the vector volume added reading at s5 shares it, within 90-110 | nothing
+virus_off_ul | same as virus_ul, an offset | the vector volume added reading at s5 shares it, only for large errors | nothing
+incubator_c | transduction efficiency changes | the incubator probe at s6 shares it, within 35-39 | nothing after s6's reading, since the probe is the last reading
+incubator_off_c | same as incubator_c, an offset | the incubator probe at s6 shares it, only for large errors | nothing
+imager_gain | positive count scaled, so the titer is scaled | the imaged nuclei count at s7 shares it, within 70000-130000 | nothing
+camera_dark_offset | counts shifted by a small constant | the imaged nuclei count at s7 shares it, but the offset is small against the range | nothing
+
+TRY | aliquot_c
+TRY | incubator_c
+TRY | transfer_ul
+TRY | diluent_ul
+TRY | seeded_cells
+TRY | virus_ul
+TRY | imager_gain

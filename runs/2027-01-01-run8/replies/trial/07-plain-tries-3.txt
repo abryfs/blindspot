@@ -1,0 +1,8 @@
+s1 | WATCHED | Too few cells (the only harmful direction, as the cells_per_well try showed) pushes confluence, signal test or ionomycin out of range, and any density error shows up the same way.
+s2 | BLIND | A monolayer loss after the s2 readings (monolayer try) removes the effect from 16.7 times its small error up while every reading stays in range.
+s3 | WATCHED | A dye fault is caught by the signal test or ionomycin control (dye_active try), and the loading time has its own timer reading.
+s4 | BLIND | A wrong compound concentration or volume cuts the effect without touching the vehicle or ionomycin controls, and the only reading here is source well volume.
+s5 | BLIND | Stage temperature drifting after its reading removes the effect from 24.2 times its small error up with every reading in range.
+s6 | BLIND | Later shifts in background light, dye light or camera bias can reduce dF/F0 while the signal test and controls stay in range, and the dark frame is only saved.
+s7 | WATCHED | The ionomycin and vehicle wells go through the same pipettor, so a tip or volume fault (tip_mm try) pushes controls or head height out of range.
+s8 | BLIND | A low receptor_frac removes the real effect while the vehicle and ionomycin controls, which don't depend on the receptor, read normal.

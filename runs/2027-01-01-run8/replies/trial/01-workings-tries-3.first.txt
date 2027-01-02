@@ -1,0 +1,38 @@
+Workings (thing | effect on result | what would show it | what would show a later change):
+
+- home_switch_shift_mm | arm position is shifted, little direct effect on OD | s1 encoder travel, which shares the home switch | nothing
+- arm_frame_off_mm | arm position is shifted, little direct effect on OD | not sure, since the s1 travel reading may not include the frame | s4/s7 following error and jaw width, partly
+- incubator_c | cooler or hotter incubator changes growth, so the untreated-minus-treated difference changes | s2 display and s5 display, which share the probe | s5 display
+- probe_off_c | the display reads right while the true temperature is off, so growth is off | nothing, because the display comes from the same probe | nothing
+- culture_start_od | wrong starting density changes growth | s3 photometer and untreated OD | untreated OD
+- stock_mm | weaker compound gives a smaller effect | nothing, since the photometer only reads the culture | nothing
+- culture_pipette_gain | wrong culture amount changes starting density | s3 photometer | untreated OD
+- compound_pipette_gain | less compound gives a smaller effect | nothing | nothing
+- well_ul | volume changes path length and dose | untreated OD, partly | untreated OD
+- dose_um | lower dose gives a smaller effect | nothing | nothing
+- shelf_shift_mm | plate is placed off position | s4 following error | s7 readings, partly
+- gripper_n_per_a | grip force is off | s4 jaw width | s7 jaw width
+- pad_friction | plate slips in the grip | s4 jaw width and following error | s7 readings
+- plate_held | plate is held wrongly | s4 jaw width | nothing
+- liquid_left | liquid is spilled or left behind | not sure | untreated OD only, and only if untreated wells are affected
+- retrieval_delay_h | more or less time before retrieval | s5 time reading, which is only saved | nothing
+- incubated_h | growth time is off | s5 time reading, which is only saved, and untreated OD | nothing
+- shaker_motor_rpm | shaking speed is off | s5 tachometer, which shares the motor | nothing
+- shaker_coupling | actual shaking differs from the tachometer, so growth is off | nothing, because the tachometer reads the motor | nothing
+- doublings | growth is off | untreated OD only | nothing
+- lamp_counts | light level changes OD scale | s6 air counts | nothing
+- dark_counts | offset in OD | s6 dark counts | nothing
+- stray_fraction | stray light compresses high OD, so the difference shrinks | nothing | nothing
+- nest_shift_mm | plate is off position in the nest | s7 following error | nothing
+- seat_off_mm | plate is not seated flat | s7 following error and jaw width | nothing
+- carriage_off_mm | wells are read off centre | untreated and blank OD, partly | nothing
+- beam_clipped | clipped beam compresses OD | untreated OD and blank OD, partly | nothing
+
+TRY | arm_frame_off_mm
+TRY | probe_off_c
+TRY | dose_um
+TRY | liquid_left
+TRY | shaker_coupling
+TRY | stray_fraction
+TRY | seat_off_mm
+TRY | beam_clipped

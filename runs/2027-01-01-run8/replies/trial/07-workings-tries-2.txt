@@ -1,0 +1,8 @@
+s1 | WATCHED | Too few cells (cells_per_well, and a counter_bias dilution error) pushes confluence, signal test and ionomycin out of range, and too many cells never hides the effect.
+s2 | BLIND | monolayer lost after the s2 readings hides the effect from 15.4 times, and from 16.7 times every reading stays in range.
+s3 | WATCHED | dye_active and dye_um errors large enough to hide the effect always push the signal test and ionomycin out of range, and load_min would show the same way.
+s4 | BLIND | stock_mm, transferred_nl, diluent_ul and comp_in_solution can lower the compound dose, and no reading measures the compound (the acoustic survey reads only source volume).
+s5 | BLIND | stage_c changing after the s5 display check hides the effect from 24.2 times with every reading still in range, and stage_off_c is invisible to the display.
+s6 | WATCHED | Dye-light, LED and camera-bias faults show in the signal test, the ionomycin wells or the brightest well, and a late ca_rest_nm rise shows in the vehicle wells.
+s7 | BLIND | tip_seal and added_ul can cut the compound delivered, and the encoder reads only head height while saturating ionomycin controls would likely stay in range.
+s8 | BLIND | receptor_frac removes the real compound effect, but ionomycin bypasses the receptor and no reading depends on it.

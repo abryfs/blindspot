@@ -1,0 +1,42 @@
+Workings (thing | effect on result | what would show it | what would show a later change):
+
+- susp_per_ml | changes cell density and signal, with a small effect on dF/F0 | cell counter viable cells/ml, which shares the quantity | nothing
+- viability | fewer live cells, weaker response | trypan blue viability reading, which shares the quantity | nothing
+- counter_bias | counter misreads density, so the true density is off while the reading looks normal | nothing, because the counter is the biased instrument | nothing
+- cells_per_well | wrong cell number per well, with a possible change in signal | signal test and confluence partly; not sure | nothing
+- incubator_c | cell health and dye loading drift | temperature display (shares the quantity), but only at its own step | nothing after s2
+- incubator_off_c | actual temperature differs from the display | nothing, because the display is the thing that is off | nothing
+- co2_pct | pH and cell state drift | CO2 display (shares the quantity) | nothing after s2
+- co2_off_pct | actual CO2 differs from the display | nothing | nothing
+- monolayer | patchy cells, smaller response | confluence reading at s2, which shares the quantity | nothing after s2, though the ionomycin control might show it
+- dye_active | less active dye, weaker signal | signal test and ionomycin control, partly | nothing after s3
+- dye_um | wrong dye load, changing the signal | signal test counts, partly; not sure | nothing
+- load_min | wrong loading time | bench timer, which shares the quantity | nothing
+- stock_mm | wrong compound concentration, so the effect is scaled down | nothing | nothing
+- source_ul | source volume is off, which could affect transfer | acoustic survey, which shares the quantity | nothing
+- transferred_nl | wrong compound amount | nothing | nothing
+- diluent_ul | compound diluted wrongly | nothing | nothing
+- comp_in_solution | compound degraded or precipitated, so the effect is lost | nothing | nothing
+- stage_c | temperature shifts the response | stage display, which shares the quantity | nothing after s5
+- stage_off_c | actual temperature differs from the display | nothing | nothing
+- source_shift_mm | compound plate misaligned, so delivery is off | not sure; possibly the pipettor height | nothing
+- ca_rest_nm | resting calcium is off, so baseline and response change | signal test and vehicle wells, partly | nothing
+- dye_light | extra light in F0 lowers dF/F0 | signal test counts, ionomycin control | ionomycin control, brightest well
+- bg_light | background adds to F0 and lowers dF/F0 | signal test, ionomycin control | ionomycin control
+- led_frac | changes the counts but mostly cancels in the ratio | signal test counts, brightest well | brightest well
+- camera_bias | offset in counts | dark frame, which shares the quantity | dark frame is only saved, and it is taken before the change
+- tip_seal | wrong volume delivered | pipettor height, partly; not sure | nothing
+- tip_off_mm | height offset | encoder reading is off too; not sure | nothing
+- tip_mm | tip position | pipettor height encoder, which shares the quantity | nothing
+- added_ul | wrong dispensed volume, diluting the compound | nothing | nothing
+- receptor_frac | fewer receptors, so the effect is scaled down | ionomycin control, which bypasses the receptor; so not shown | nothing
+- record_s | wrong record length | trace length, which shares the quantity | nothing
+
+TRY | cells_per_well
+TRY | monolayer
+TRY | dye_active
+TRY | comp_in_solution
+TRY | stage_c
+TRY | dye_light
+TRY | added_ul
+TRY | receptor_frac

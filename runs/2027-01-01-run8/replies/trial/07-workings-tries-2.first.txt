@@ -1,0 +1,61 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- susp_per_ml | Wrong number of cells plated. Too few gives a weak signal, and too many may blunt the response. | The s1 cell count shows it if it is measured on the same suspension (it shares the sample and counter). s2 confluence is an independent check. | Does not change later.
+- viability | Fewer healthy cells and a smaller response. | s1 trypan viability (same counter and sample); s2 confluence and s8 ionomycin, both independent. | Does not change later.
+- counter_bias | The dilution is wrong, so cell density is wrong. | Not the s1 count, which carries the same bias. s2 confluence would show a large error. | Does not change later.
+- cells_per_well | Wrong density in the wells and a changed response. | s2 confluence (judged by eye, and it may saturate at high density); s8 ionomycin. The s1 readings are upstream and would not show it. | Does not change later.
+
+**s2**
+- incubator_c | Stresses the cells or changes receptor expression, weakening the response. | s2 and s3 temperature displays (they may share the control sensor); s2 confluence. | The s3 display during loading (saved only). After that, not sure; possibly ionomycin.
+- incubator_off_c | The true temperature differs from the displayed one. | Not the display, which shares the offset. Confluence or ionomycin only if the error is large. | Does not change later.
+- co2_pct | pH shifts and the cells are stressed. | s2 CO2 display (may share the sensor); confluence. | Nothing direct; ionomycin if the damage is severe.
+- co2_off_pct | The true CO2 differs from the displayed one. | Not the display. Confluence or ionomycin if large. | Does not change later.
+- monolayer | Cells lift or are patchy, so the signal is lower. | s2 confluence. | s6 signal test and s8 ionomycin, if the loss is large or hits those wells. Loss caused by the s7 addition may show only in ionomycin.
+
+**s3**
+- dye_active | Less calcium-sensitive dye and a poorer signal. | s6 signal test (total counts include background); s8 ionomycin, which uses the same dye. | s8 ionomycin.
+- dye_um | Under-loading, or overloading that buffers calcium and blunts the peak. | s6 signal test; s8 ionomycin. | Does not change later.
+- load_min | Under-loading, or compartmentalisation and leakage of dye. | s3 timer (accepts 45 to 75); s6 signal test; s8 ionomycin. The timer may not reflect the true time if it was started wrongly. | Does not change later.
+
+**s4**
+- stock_mm | Wrong compound dose. If too low, there is no effect. | Nothing. Ionomycin and vehicle wells do not use this stock. | Does not change later.
+- source_ul | Source volume is wrong, which may affect acoustic transfer. | s4 acoustic survey (it measures this volume). | Does not change later.
+- transferred_nl | Wrong compound dose. | Nothing; the survey reads the source volume, not the amount transferred. | Does not change later.
+- diluent_ul | Wrong dilution. | Nothing. | Does not change later.
+- comp_in_solution | Compound precipitates, lowering the effective dose. | Nothing. | Nothing.
+
+**s5**
+- stage_c | Wrong assay temperature, changing response kinetics or size. | s5 stage display (may share the sensor). | Nothing direct; ionomycin if the effect is large.
+- stage_off_c | The true stage temperature differs from the displayed one. | Not the display. Ionomycin only if large. | Does not change later.
+- source_shift_mm | The compound plate is misaligned, so tips may miss liquid or draw less. | Nothing direct; the encoder reads head height, not plate position. Not sure whether control additions would be affected. | Does not change later.
+
+**s6**
+- ca_rest_nm | Raised resting calcium gives a higher baseline and a smaller dF/F0. | s6 signal test (weakly); s8 ionomycin. | s8 ionomycin.
+- dye_light | Changes the fluorescence signal relative to background and noise, or saturates the camera. | s6 signal test; s8 brightest well and ionomycin. | s8 brightest well and ionomycin.
+- bg_light | Added background compresses dF/F0. | s6 signal test (cannot separate background from dye); s8 ionomycin. | s8 ionomycin.
+- led_frac | Weaker or stronger excitation. | s6 signal test; s8 brightest well and ionomycin. | s8 readings.
+- camera_bias | An offset in the counts distorts dF/F0. | s6 dark frame (same camera, saved only); ionomycin. | s8 ionomycin and brightest well, only if large.
+
+**s7**
+- tip_seal | Less compound delivered. | Nothing; the encoder does not sense volume. Not sure whether ionomycin goes through the same head. | Does not change later.
+- tip_off_mm | The true tip height differs from the encoder's, giving a poor addition or disturbed cells. | Not the encoder, which shares the offset. Possibly ionomycin. | Does not change later.
+- tip_mm | Wrong dispense height. | s7 encoder height (same motor). | Does not change later.
+- added_ul | Wrong compound dose. | Nothing. | Does not change later.
+
+**s8**
+- receptor_frac | Little receptor means a real compound effect is lost. | Nothing; ionomycin bypasses the receptor. | Does not change later.
+- record_s | A short record may miss the peak. | s8 trace length from frame times (same recording, saved only). | Does not change later.
+
+The tries go to the less certain cases. I have skipped s4, s7 and receptor_frac, where no reading appears to measure the fault.
+
+TRY | monolayer
+TRY | incubator_c
+TRY | dye_active
+TRY | stage_c
+TRY | ca_rest_nm
+TRY | cells_per_well
+TRY | bg_light
+TRY | dye_um

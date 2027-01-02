@@ -1,0 +1,75 @@
+**Workings**
+
+dispenser_off_ml | Wrong plasma volume; concentration is essentially unchanged, and a gross shortfall leaves too little to assay | Level by eye (s1), for gross errors only, sharing nothing with the dispenser; plunger travel shares the dispenser and may not see it | Cannot change later
+
+fill_ml | Wrong volume in the tube; little effect on concentration | Level by eye (s1), independent but coarse; plunger volume (s1) shares the dispensing mechanism | Cannot change later
+
+cap_gap_mm | Loose cap allows drying or contamination; drying would raise concentrations and is unlikely to erase a difference | Cap height at the light beam (s3), for gaps that raise the cap above 2 mm; independent of capping | Cannot change later
+
+link_swap_frac | Samples are assigned to the wrong subjects, and about half swapped between groups erases the difference | Nothing: the rack scanner and pick-list match check codes, not which sample is in the tube | Cannot change later
+
+store_probe_off_c | Controller holds the store at the wrong temperature while displaying an acceptable one | Independent probe (s2, s4), for large warm errors; shares the store air but not the controller probe | Cannot change later
+
+monitor_off_c | Only the monitoring reading is wrong; the result is unaffected | Independent probe reading (s2, s4) for large errors; it is the thing that is off | Nothing needed for the result
+
+store_c | Warm store degrades the marker | Controller display and independent probe (s2, s4); the display shares the control probe, the independent probe does not | End display and highest logged temperature (s4); after that the tubes are leaving the store
+
+bench_min | Long wait at room temperature before loading degrades the marker and can shrink the difference to nothing | Nothing: the airlock log does not cover bench time | Cannot change later
+
+load_min | Long time in the airlock warms the tubes | Airlock time from the software log (s3), which times this interval | Cannot change later
+
+rack_seat_off_mm | Rack is badly seated | Seated switch (s3), and possibly cap height, which shares the rack position | Cannot change later
+
+hold_days | Storage is shorter or longer than planned; little effect at -80 C | Days from the inventory record (s4), which relies on the system's records | Cannot change later
+
+warm_hours | A warm spell during the hold degrades the marker | Highest logged temperature on the independent probe (s4), which shares the store air | Cannot change later
+
+shelf_off_c | The tubes' shelf is warmer than the rest of the store, degrading the marker | Nothing: neither the controller nor the independent probe reads the shelf | Nothing
+
+pick_probe_off_c | Chamber is controlled to the wrong temperature and may thaw or heat the tubes | Nothing: the chamber display shares the probe | Cannot change later
+
+pick_chamber_c | Warm picking chamber thaws the tubes | Chamber display (s5), which shares the chamber probe | Nothing, if it changes while the rack is still waiting there
+
+pick_min | Longer time in the picking chamber | Pick job time from the software log (s5) | Cannot change later
+
+robot_off_mm | Mispicks or damaged tubes | Home flag position error (s5), which shares the robot's positioning; code match for mispicks | Cannot change later
+
+right_tubes | Wrong or missing tubes are picked | Code match against the pick list (s5), which shares the scanned codes and inventory links | Cannot change later
+
+hatch_min | Rack warms in the open hatch | Door sensor time (s6), which times this interval | Cannot change later
+
+walk_min | Long carry at room temperature thaws the tubes and may degrade an unstable marker | Nothing: no reading times the walk, and the ice check expects thawed tubes | Cannot change later
+
+bath_probe_off_c | Bath is much hotter than displayed and can denature the marker | Nothing: the display shares the probe, and a hot bath passes the ice check | Cannot change later
+
+bath_c | Bath is too hot or too cold | Bath display (s7), which shares the bath probe; ice check for a cold bath | Nothing, but the thaw is already over
+
+thaw_min | Too short leaves ice; too long leaves thawed plasma warm | Ice by eye (s7) for short thaws; nothing for long ones | Cannot change later
+
+mixed_frac | Poorly mixed tubes give uneven aliquots and a noisier or biased difference | Nothing, unless ice or layering is noticed by eye (not sure) | Cannot change later
+
+sample_well_ul | Wrong volume in the wells; a gross shortfall flattens the sample signals | Control sample on the plate (s8), assuming it is pipetted the same way as the samples | Cannot change later
+
+standard_rel | Concentrations are scaled wrongly | Control sample (s8), which is read against the standard but is not made from it (assumed) | Cannot change later
+
+reader_gain | Absorbances are scaled | Top standard absorbance (s8), read on the same reader; the standard curve largely cancels it | Cannot change later
+
+reader_dark_od | Absorbances are offset | Blank well absorbance (s8), read on the same reader | Cannot change later
+
+**Verdicts**
+
+s1 | BLIND | Swapped sample-to-code links can erase the group difference while every code still scans and matches.
+
+s2 | WATCHED | A warm store or a wrong controller probe is exposed by the independent probe when large enough to matter, and a wrong monitor does not alter the result.
+
+s3 | BLIND | Time on the bench before the airlock is not recorded and could degrade the marker.
+
+s4 | BLIND | A warm shelf could degrade the tubes while both store probes read normally.
+
+s5 | BLIND | A wrong picking-chamber probe could let the tubes thaw or heat while the display reads in range, so the lab's note that this step is checked does not hold.
+
+s6 | BLIND | A long walk to the bench is not timed and could degrade an unstable marker, though the sheet does not say how stable this marker is.
+
+s7 | BLIND | A wrong bath probe could overheat the samples while the display and ice check both pass.
+
+s8 | WATCHED | The blank, top standard and plate control cover the listed assay faults, assuming the control is loaded like the samples and is independent of the standard.

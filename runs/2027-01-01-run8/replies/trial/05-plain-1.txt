@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c can drift after the block probe is read, and the probe measures the block rather than the aliquot, so a degraded stock would go unseen.
+s2 | WATCHED | The gravimetric pipette check shows any transfer volume error, and a change in stock particle concentration is a real change in the quantity the titer is meant to measure.
+s3 | WATCHED | The filled tube volume reading reflects diluent volume errors, so a dilution fault would show.
+s4 | BLIND | A counter_gain error corrupts the recorded cell count used in the titer calculation, and the count reading cannot be told apart from true seeding, so only large errors would leave the accepted range.
+s5 | WATCHED | The vector volume added reading directly measures virus volume errors, so a fault would show.
+s6 | BLIND | incubator_c can go off after the probe reading is taken, so the lab's belief that this step is checked is wrong and a later drift would go unseen.
+s7 | WATCHED | The imaged nuclei count passes through the same imager gain and dark offset, so these faults show up in that reading.

@@ -1,0 +1,22 @@
+Workings:
+cell_conc | changes the cells per pulse, which could shift the transfected fraction | cell counter concentration at s1 shares it directly, but the 3 to 8 range is wide | nothing
+chamber_depth_um | a miscalibrated counting depth makes the counted concentration wrong, so the true concentration is off | the cell counter reading uses the same depth, so it may not reveal the error | nothing
+buffer_cond_mS | changes the current and pulse decay, which could shift uptake | the conductivity meter at s2 shares it directly, range 12 to 18 | nothing
+sample_temp_c | changes membrane permeabilization and uptake | the ice-bath thermometer at s3 shares it, range 0 to 10; it could drift after that reading | nothing
+cuvette_gap_cm | changes the field (V/cm) for a given voltage | the caliper gap at s3 shares it but is only saved, so it does not stop the run | nothing
+cap_offset_uF | changes the capacitance and so the pulse energy and time constant | the s5 time constant reading shares it, range 5 to 40 | nothing
+set_voltage_off_v | changes the delivered field | the s5 peak voltage reading shares it, range 270 to 330 | nothing
+delivered_v | changes the actual pulse voltage | the s5 peak voltage reading shares it directly | nothing
+tau_ms | changes the pulse duration | the s5 time constant reading shares it directly, but the range is wide | nothing
+recovery_frac | changes the fraction of cells transferred to recovery, so survival and transfected counts shift | nothing | nothing
+incubator_temp_c | changes recovery and expression | the incubator display at s7 shares it, range 36 to 38; a later change would not be read | nothing
+cyto_gain | shifts the positive gate and so the percentage-positive result | not sure; the viable events reading is a count and may not share it | nothing
+
+TRY | chamber_depth_um
+TRY | buffer_cond_mS
+TRY | sample_temp_c
+TRY | set_voltage_off_v
+TRY | tau_ms
+TRY | recovery_frac
+TRY | incubator_temp_c
+TRY | cyto_gain

@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | vector loses infectivity, so the titer reads low | nothing; the block probe reads the block, not the aliquot | nothing
+thaw_block_off_c | the thaw runs too hot or cold and infectivity falls | heated block probe, which reads the block temperature that is off | not sure
+transfer_ul | the first dilution tube gets the wrong stock volume, so every later dilution is scaled wrongly | gravimetric pipette check, which weighs the same transferred volume | nothing
+transfer_off_ul | same as transfer_ul, with an offset in the transferred volume | gravimetric pipette check, which weighs the same volume | nothing
+stock_particles_per_ml | the stock concentration differs from what is assumed, so the true titer shifts | nothing | nothing
+diluent_ul | the dilution factor is wrong, so the titer is scaled wrongly | filled tube volume, which measures the same volume | nothing
+diluent_off_ul | same as diluent_ul, with an offset in the diluent volume | filled tube volume, which measures the same volume | nothing
+seeded_cells | the real cell number differs from the one used in the calculation | automated cell count at s4, and the imaged nuclei count at s7, both of which see the true cell number | nothing
+seed_off_cells | same as seeded_cells, with an offset in the seeded number | automated cell count and imaged nuclei count | nothing
+counter_gain | the recorded cell count is scaled wrongly, so the back-calculated titer is scaled the same way | automated cell count, which is read through the same gain | nothing
+virus_ul | the wells get the wrong vector volume, so the positive fraction and titer shift | vector volume added reading, which measures the same volume | nothing
+virus_off_ul | same as virus_ul, with an offset in the added volume | vector volume added reading, which measures the same volume | nothing
+incubator_c | transduction efficiency shifts | incubator probe, but only at the moment it is read | nothing; a change after the s6 reading is never seen
+incubator_off_c | same effect on transduction | incubator probe, which reads the same temperature | nothing
+imager_gain | the positive count and nuclei count are scaled wrongly | imaged nuclei count, which is read through the same gain | nothing
+camera_dark_offset | background shifts, which can misclassify positives and distort the positive count | not sure; the nuclei count is too coarse to show a small offset | nothing
+
+s1 | BLIND | aliquot_c can degrade the vector and change the titer, and the block probe does not read the aliquot, so nothing shows it.
+s2 | BLIND | stock_particles_per_ml can be off and nothing in the run reads it, even though the gravimetric check covers the transfer volumes.
+s3 | WATCHED | The filled tube volume reading measures the same volume that diluent_ul and diluent_off_ul alter.
+s4 | WATCHED | The automated cell count reflects both the seeded cell number and the counter gain, and it stops the run when out of range.
+s5 | WATCHED | The vector volume added reading measures the same volume that virus_ul and virus_off_ul alter.
+s6 | BLIND | incubator_c can change after the probe reading and no later reading shows temperature, so the lab's "checked" note does not hold.
+s7 | BLIND | camera_dark_offset can distort the positive count while the imaged nuclei count stays within range and does not show it.

@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c drifting low after its step's reading makes the effect read as no effect from 46.2x, and every reading stays in range.
+s2 | BLIND | A stock_particles_per_ml that is too low erases the effect from 19.8x with all readings in range, because the pipette check doesn't measure stock concentration.
+s3 | WATCHED | Diluent too low only erases the effect at 100x, and there the filled tube volume reading is out of range; diluent_off_ul is the same kind of volume fault and the same reading would show it.
+s4 | WATCHED | Seeding too low erases the effect only where the cell count and nuclei count readings are out of range, and the untried seed offset and counter gain would push the automated count out of range the same way.
+s5 | WATCHED | A vector volume too low erases the effect only at sizes where the vector volume reading is out of range, and the offset fault would show in the same reading.
+s6 | BLIND | incubator_c going off after its step's reading erases the effect from 30.3x in either direction, and every reading stays in range.
+s7 | BLIND | imager_gain is caught by the nuclei count, but camera_dark_offset is untried, and an additive offset of up to about 2000 counts could distort the positive count without leaving the wide 70000–130000 range.

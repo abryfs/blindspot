@@ -1,0 +1,26 @@
+**Workings**
+
+aliquot_c | The aliquot's own temperature is off and the vector is damaged, so the titer reads low. | nothing. The block probe reads the block, not the aliquot, and no later reading shares it. | nothing
+thaw_block_off_c | The block runs hot or cold and thaw is altered, which is only a small effect unless it is large. | The block probe at s1 reads the block directly and stops the run outside 30–40 C. | nothing
+transfer_ul | The stock volume drawn differs from nominal, which shifts the true dilution. | The gravimetric pipette check at s2 reads the drawn volume directly (9–11 mg). It is only saved, but it still counts. | nothing
+transfer_off_ul | Same effect as transfer_ul. | The same gravimetric check, which shares the drawn volume. | nothing
+stock_particles_per_ml | The real stock concentration differs, which is the quantity being measured. | The final positive count and titer carry it through, so it is not masked. | nothing
+diluent_ul | The dilution factor differs from nominal. | The filled tube volume at s3 (95–105 ul) shares the diluent volume. | nothing
+diluent_off_ul | Same effect as diluent_ul. | The same filled tube volume reading. | nothing
+seeded_cells | The true cell number differs from the number assumed. | The automated count at s4 (stops outside 70000–130000) and the imaged nuclei count at s7 both share the cell number. | nothing
+seed_off_cells | Same effect as seeded_cells. | The same two readings. | nothing
+counter_gain | The recorded cell count is scaled wrongly, so the titer is scaled wrongly. | The automated count at s4 reads through the counter itself and stops the run outside its range. The s7 nuclei count also gives a cross-check. | nothing
+virus_ul | The volume of vector added differs, which changes the positive fraction. | The vector volume added reading at s5 (90–110 ul) shares it. | nothing
+virus_off_ul | Same effect as virus_ul. | The same vector volume reading. | nothing
+incubator_c | The incubation temperature drifts and transduction falls, so the titer reads low. | The incubator probe at s6 shares it, but only at that moment. | nothing. Nothing is read after s6, so a later drift goes unseen.
+incubator_off_c | The incubator runs off-temperature from the start. | The incubator probe at s6 (stops outside 35–39 C) shares it. | nothing
+imager_gain | It scales positive and total counts alike, so the positive fraction mostly cancels. | The imaged nuclei count at s7 (stops outside its range) shares it. | nothing
+camera_dark_offset | It adds a background count to the positives, so a weak or absent signal reads higher. | The imaged nuclei count at s7 shares it. An offset of at most about 2000 on roughly 100000 nuclei stays inside 70000–130000, so it is not caught. | nothing
+
+s1 | BLIND | aliquot_c can damage the vector, the block probe does not read the aliquot, and nothing later reads it.
+s2 | WATCHED | The gravimetric check reads the drawn volume, so transfer errors show, and stock concentration is the measured quantity itself.
+s3 | WATCHED | The filled tube volume reading shares the diluent volume, so errors of consequence show.
+s4 | WATCHED | The automated count, with its stop range, and the later nuclei count both share seeding and counter errors.
+s5 | WATCHED | The vector volume reading shares both volume faults, so the lab note is right.
+s6 | BLIND | incubator_c can drift after the s6 probe reading and nothing afterwards would show it, so the lab note is wrong.
+s7 | BLIND | A camera dark offset of up to about 2000 adds false positives yet leaves the nuclei count within its accepted range, so nothing shows it.

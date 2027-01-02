@@ -1,0 +1,38 @@
+TRY sample_temp_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 24.2 to 100 times its small error. Every time, a reading is out of range (ice-bath thermometer, C).
+    too low: the result still shows the effect at every size up to 100 times.
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 24.2 to 100 times its small error. From 24.2 to 100 times, every reading is still in range.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY incubator_temp_c
+  Set off at its own step:
+    too high: the result comes out as no effect from 10 to 100 times its small error. Every time, a reading is out of range (incubator display, C).
+    too low: the result comes out as no effect from 10 to 100 times its small error. Every time, a reading is out of range (incubator display, C).
+  Going off later, after the readings at its step:
+    too high: the result comes out as no effect from 10 to 100 times its small error. From 10 to 100 times, every reading is still in range.
+    too low: the result comes out as no effect from 10 to 100 times its small error. From 10 to 100 times, every reading is still in range.
+TRY chamber_depth_um
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result still shows the effect at every size up to 100 times.
+TRY buffer_cond_mS
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 30 to 100 times its small error. Every time, a reading is out of range (conductivity meter, mS/cm; pulse generator time constant, ms).
+TRY set_voltage_off_v
+  Set off at its own step:
+    too high: the result comes out as no effect from 36 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V; flow cytometer viable events, million/mL).
+    too low: the result comes out as no effect from 16.8 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V).
+TRY delivered_v
+  Set off at its own step:
+    too high: the result comes out as no effect from 36 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V; flow cytometer viable events, million/mL).
+    too low: the result comes out as no effect from 16.8 to 100 times its small error. Every time, a reading is out of range (pulse generator peak voltage, V).
+TRY recovery_frac
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 30 to 100 times its small error. From 30 to 39.8 times, every reading is still in range. At the other sizes a reading is out of range (flow cytometer viable events, million/mL).
+TRY cyto_gain
+  Set off at its own step:
+    too high: the result still shows the effect at every size up to 100 times.
+    too low: the result comes out as no effect from 20 to 100 times its small error. From 20 to 26.6 times, every reading is still in range. At the other sizes a reading is out of range (flow cytometer viable events, million/mL).

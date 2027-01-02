@@ -1,0 +1,75 @@
+**Workings**
+
+dispenser_off_ml | Changes the volume in the tubes but not the marker concentration, so it does not erase the effect unless tubes are nearly empty. | The liquid level by eye shows large errors independently of the plunger. Plunger travel shares the dispenser and may not show it. | Cannot change later.
+
+fill_ml | Same as above: volume changes, concentration does not. | The liquid level by eye (outside 0.35 to 0.65 ml) is independent of the plunger. | Cannot change later.
+
+cap_gap_mm | A loose cap could allow drying during the hold or water entry in the bath, distorting levels. | Cap height at the s3 light beam shows gaps that raise the cap above 2 mm and is independent of the capping. Nothing shows smaller gaps. | Cannot change later.
+
+link_swap_frac | Mixes treated and control identities, so the difference can fall to zero. | Nothing. The rack scan and pick-list match check codes, not which sample each code holds. | Cannot change later.
+
+store_probe_off_c | The store could be held at the wrong temperature and degrade the marker. | The independent monitor shows a harmfully warm store. The controller display shares the faulty probe. | Cannot change later.
+
+monitor_off_c | Does not affect the samples or the result. | The monitor reading shows only large offsets, and it shares the faulty probe. | Nothing, if it drifts after its last reading, but this does not affect the result.
+
+store_c | A warm store degrades the marker and shrinks the difference. | The controller display and the independent monitor, neither of which shares the store temperature fault. | The s4 end display and highest logged temperature cover the hold. After picking, it no longer matters.
+
+bench_min | Long standing before freezing can degrade the marker. | Nothing. The airlock log times the airlock, not the bench. | Cannot change later.
+
+load_min | A long load warms the tubes. | The airlock time log, which shares the timing of the load itself. | Cannot change later.
+
+rack_seat_off_mm | A badly seated rack could disrupt storage or picking. | The seated switch and the cap height at the light beam. | Cannot change later.
+
+hold_days | A different storage time, with little effect at -80 C. | Days in store from the inventory record, which shares the record's dates. | Cannot change later.
+
+warm_hours | A warm spell degrades the marker. | The highest logged temperature on the independent probe, assuming the spell warms the store air that it samples. | Cannot change later.
+
+shelf_off_c | A warm shelf degrades the marker in the tubes on it. | Nothing. The controller and monitor read the store, not this shelf (not sure where they sit, but neither is stated to be on it). | Nothing while the tubes are on the shelf.
+
+pick_probe_off_c | By the stated error range, the chamber could be far above room temperature and damage the marker during the pick. | Nothing. The chamber display shares the probe. | Cannot change later.
+
+pick_chamber_c | A warm chamber could damage the marker. | The picking chamber display. | Nothing after the reading, though a change after the tubes leave does not matter.
+
+pick_min | A long stay in the chamber warms the tubes. | The pick job time in the software log, which is saved. | Cannot change later.
+
+robot_off_mm | Mispicks or handling failures. | The home flag position error and the picked-code match. | Cannot change later.
+
+right_tubes | Wrong tubes dilute or erase the group difference. | The picked codes matched to the pick list. This relies on the s1 links, which are a separate fault. | Cannot change later.
+
+hatch_min | A long wait in the open hatch warms the tubes. | The door sensor time. | Cannot change later.
+
+walk_min | A long carry lets the tubes thaw and stand warm, which can degrade the marker. | Nothing. | Cannot change later.
+
+bath_probe_off_c | The bath could be hot enough to destroy the marker. | Nothing. The display shares the probe, and a hot bath still leaves no ice. | Cannot change later.
+
+bath_c | A hot bath damages the marker, and a cold one leaves ice. | The water bath display, and the ice check for a cold bath. | A change after thawing does not matter.
+
+thaw_min | A short thaw leaves ice, and a long one extends time at 22 C. | The ice check shows a short thaw. Nothing shows a long one. | Cannot change later.
+
+mixed_frac | Poorly mixed plasma gives unrepresentative aliquots. | Nothing. | Cannot change later.
+
+sample_well_ul | Wrong sample volumes can flatten the difference. | The control sample on the plate, assuming it is pipetted the same way as the samples. | Cannot change later.
+
+standard_rel | Rescales the calculated concentrations. | The control sample in ng/ml, for errors large enough to leave its range. The control does not share the standard's preparation. | Cannot change later.
+
+reader_gain | Distorts absorbances, partly cancelled by the standard curve. | The top standard absorbance and the control sample, both read by the same reader, which would show large errors. | Cannot change later.
+
+reader_dark_od | Adds an offset to all wells, which largely cancels in the group difference. | The blank absorbance shows large positive offsets. It is read by the same reader. | Cannot change later.
+
+**Verdicts**
+
+s1 | BLIND | Swapped code-to-sample links can erase the group difference while every code still scans and matches.
+
+s2 | WATCHED | A harmfully warm store shows on the controller display or the independent monitor, and a monitor fault alone does not harm samples.
+
+s3 | BLIND | Excess bench time before loading can degrade the marker, and no reading times it.
+
+s4 | BLIND | A warm shelf can degrade the tubes while the store-level temperature readings stay in range.
+
+s5 | BLIND | A chamber probe offset can leave the chamber harmfully warm while its display, fed by that probe, reads normal, so the lab note is wrong.
+
+s6 | BLIND | The walk to the bench is untimed, and a long one could degrade a temperature-sensitive marker (the sheet does not give its stability).
+
+s7 | BLIND | A bath probe reading low can hide a hot bath that destroys the marker and leaves no ice.
+
+s8 | WATCHED | Faults large enough to flatten the difference should show in the blank, top standard or control, assuming the control is pipetted like the samples.

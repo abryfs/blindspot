@@ -1,0 +1,22 @@
+Workings:
+cell_conc | too many or too few cells per pulse shifts the transfected fraction, and could mask an effect | cell counter concentration at s1 shares it directly, but 3 to 8 is wide, so small and moderate errors pass | nothing (fixed after s1)
+chamber_depth_um | the counter's chamber volume is wrong, so the true concentration is off while the counter reads normally | cell counter concentration at s1 uses the same chamber, so it shares the error and would not show it | nothing
+buffer_cond_mS | wrong conductivity changes the current, the time constant and the permeabilization, and could hide an effect | conductivity meter at s2 shares it directly, with a wide range of 12 to 18; the s5 time constant also partly reflects it | nothing (fixed after s2)
+sample_temp_c | a warm or cold sample changes the pore and uptake behaviour | ice-bath thermometer at s3 shares it, range 0 to 10 | nothing after s3, because no later reading covers the sample temperature
+cuvette_gap_cm | a wrong gap changes the field strength (V/cm) and could hide an effect | caliper gap at s3 shares it, but it is only saved and does not stop the run; the s5 peak voltage would not show a gap error | nothing
+cap_offset_uF | wrong capacitance changes the pulse energy and time constant | s5 time constant shares it, but 5 to 40 ms is wide, so only large errors show | nothing
+set_voltage_off_v | wrong set voltage changes the field | s5 peak voltage shares it, range 270 to 330 | nothing
+delivered_v | wrong delivered voltage changes the field | s5 peak voltage shares it directly, range 270 to 330 | nothing
+tau_ms | wrong pulse duration changes uptake | s5 time constant shares it directly, range 5 to 40 | nothing
+recovery_frac | wrong fraction of cells transferred changes viability and yield | not sure; the s8 viable events reading may partly reflect it, but it is only saved | nothing
+incubator_temp_c | wrong temperature changes recovery and expression | incubator display at s7 shares it, range 36 to 38 | nothing after s7 if it drifts later, since the display is read only at s7
+cyto_gain | wrong gain changes the percentage-positive call and could hide an effect | s8 viable events is only saved and shares little with the gain | nothing
+
+TRY | sample_temp_c
+TRY | incubator_temp_c
+TRY | chamber_depth_um
+TRY | buffer_cond_mS
+TRY | cap_offset_uF
+TRY | delivered_v
+TRY | recovery_frac
+TRY | cyto_gain

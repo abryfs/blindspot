@@ -1,0 +1,8 @@
+s1 | BLIND | A wrong chamber depth makes the counter misreport the true concentration, so a real error can still read inside 3 to 8 and go unnoticed.
+s2 | WATCHED | The conductivity meter reads the buffer directly and stops the run outside 12 to 18, and the time constant at s5 also reflects it.
+s3 | BLIND | The sample temperature can drift after the ice-bath reading and no later reading checks it, even though the gap is caught by its saved caliper reading.
+s4 | WATCHED | A bad voltage or capacitance setting shows in the s5 peak voltage and time constant readings, which stop the run if out of range.
+s5 | WATCHED | The generator's peak voltage and time constant readings measure the delivered pulse directly, so a large fault trips the accepted range.
+s6 | WATCHED | A wrong recovery fraction changes the cell count, which shows in the viable events reading at s8.
+s7 | BLIND | The incubator can drift after the s7 display reading and nothing later checks it, so the lab's "checked" note does not hold.
+s8 | BLIND | The cytometer gain is not tied to the viable events reading, so a gain fault can hide a real transfection effect without showing anywhere.

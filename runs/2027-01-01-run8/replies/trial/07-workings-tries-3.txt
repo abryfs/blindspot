@@ -1,0 +1,8 @@
+s1 | WATCHED | Seeding and cell-health faults act through the number of working cells, and the low `cells_per_well` try only lost the effect when confluence, signal test or ionomycin was out of range.
+s2 | BLIND | A loss of monolayer after the microscope check removed the effect from 16.7 to 100 times its small error with every reading still in range.
+s3 | WATCHED | The `dye_active` try was always caught by the signal test or ionomycin, and I expect `dye_um` and `load_min`, which also act through dye loading, to show in the same readings.
+s4 | BLIND | A compound lost to precipitation, a failed transfer or wrong dilution would leave compound wells flat, and the source volume survey and the controls would not reveal it.
+s5 | BLIND | A stage temperature change after the display is read, from 24.2 to 100 times its small error either way, removed the effect with every reading in range.
+s6 | WATCHED | The tried `ca_rest_nm` faults that hid the effect were caught, `bg_light` never hid it, and I expect large dye light, LED or camera faults to show in the signal test, brightest well or ionomycin.
+s7 | WATCHED | A delivery failure by the shared pipettor head should also depress the ionomycin wells, as the `tip_seal` try showed.
+s8 | BLIND | Loss of functional receptors would flatten the compound response while ionomycin, which bypasses the receptor, and the other readings stayed normal.

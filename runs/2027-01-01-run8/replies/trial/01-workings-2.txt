@@ -1,0 +1,38 @@
+**Workings**
+
+home_switch_shift_mm | arm zero is displaced, so later arm positions are displaced; this does not change the OD directly | s1 encoder travel from switch to index shares the home switch, so a shift shows | nothing needed, it is fixed at s1 and only affects placement, which later following-error readings watch
+arm_frame_off_mm | arm positions are displaced, so the plate is misplaced on the shelf or nest | s4 and s7 servo following error and jaw width share the arm's position | s7 following error and jaw width show a later change
+incubator_c | wrong temperature changes growth in both sets of wells, so the difference shrinks | s2 display and s5 display share the incubator probe | the s5 display shows a later change, and the s8 untreated OD shows the growth
+probe_off_c | only the displayed temperature is wrong, and the real temperature is fine, so the result is unchanged | s2 and s5 displays show it, but it has no effect on the result | nothing needed
+culture_start_od | the starting density is wrong, so growth and both ODs shift | s3 cuvette photometer OD of the diluted culture shares the culture density | s8 untreated OD and blank show it
+stock_mm | the compound stock is weaker, so the dose is too low and the effect vanishes | nothing, because no reading measures compound concentration or the treated wells | nothing
+culture_pipette_gain | the culture volume is wrong, so the starting density in the wells is wrong | s3 photometer partly, and s8 untreated OD | s8 untreated OD
+compound_pipette_gain | the compound volume is wrong, so the dose is too low and the effect is hidden | nothing | nothing
+well_ul | the liquid volume is wrong, so path length and OD change | s8 untreated OD and blank share the well volume | s8 untreated OD
+dose_um | the dose is too low, so treated wells grow like untreated ones and the difference goes to zero | nothing | nothing
+shelf_shift_mm | the plate sits displaced on the shelf | s4 following error entering the shelf shares the shelf position | it has no effect on the result after placement
+gripper_n_per_a | the grip force is wrong, so the plate slips or deforms | s4 and s7 jaw width share the gripper | s7 jaw width
+pad_friction | the plate slips in the grip | s4 and s7 jaw width share the grip | s7 jaw width
+plate_held | the plate is held crooked or wrongly | s4 jaw width shares the hold | s7 jaw width
+liquid_left | liquid is lost from wells, so OD changes | s8 untreated OD and blank share the well contents | s8 untreated OD
+retrieval_delay_h | the plate stays in the incubator longer, so there is more growth | s5 scheduler time shares the time in the incubator | nothing needed, it acts within s5
+incubated_h | the growth time is wrong | s5 scheduler time shares the incubation time | s8 untreated OD
+shaker_motor_rpm | the shaking speed is wrong, so growth changes | s5 tachometer shares the motor | s8 untreated OD
+shaker_coupling | the plate shakes less than the motor does, so growth falls | s5 tachometer does not see the coupling, but s8 untreated OD shows the low growth | s8 untreated OD
+doublings | the growth amount is wrong | s8 untreated OD shares the growth | s8 untreated OD
+lamp_counts | the reference light level is wrong, so the OD scale shifts | s6 air counts share the lamp | s8 blank OD shows a later drift, and it cancels in the difference
+dark_counts | the reference dark level is wrong, so the OD is offset | s6 dark counts share the dark level | s8 blank OD shows a later change
+stray_fraction | stray light compresses high OD slightly, and the effect is too small to hide a real effect | nothing, but it cannot erase the difference | nothing
+nest_shift_mm | the plate sits displaced in the nest | s7 following error lowering into the nest shares the nest position | s8 blank and untreated ODs
+seat_off_mm | the plate is not seated properly, so the readings shift | s8 blank and untreated ODs share the plate seating | s8 blank and untreated ODs
+carriage_off_mm | the reader samples the wrong part of the wells | s8 blank and untreated ODs share the carriage position | nothing needed, it acts at s8 and those readings show it
+beam_clipped | the beam is partly blocked, so OD reads high | s8 blank OD shares the beam | s8 blank OD
+
+s1 | WATCHED | the home-switch shift shows in the s1 travel reading, and arm-frame offset would show as following error or jaw-width errors at s4 and s7.
+s2 | WATCHED | incubator temperature shows in the s2 and s5 displays, and probe error does not affect the result.
+s3 | BLIND | compound stock, compound pipetting and dose can be too low to have any effect, and no reading measures them or the treated wells, so the lab note is wrong.
+s4 | WATCHED | grip, plate hold and shelf position show in jaw width and following error, and liquid loss shows in the later untreated OD.
+s5 | WATCHED | time and shaker speed show in the timestamps and tachometer, and weak coupling or growth errors show as low untreated OD at s8.
+s6 | WATCHED | lamp and dark levels show in the s6 counts and later in the blank OD, and stray light is too small to hide an effect.
+s7 | WATCHED | nest shift and seating errors show in jaw width, following error and the s8 blank and untreated ODs.
+s8 | WATCHED | carriage offset and beam clipping show in the blank and untreated control readings.

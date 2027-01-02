@@ -1,0 +1,23 @@
+Workings:
+
+cell_conc | changes the cells per pulse, which may hide or shift the effect | the s1 cell counter shares it directly, accepted 3 to 8, so large errors stop the run and small ones pass | nothing, it does not change later
+chamber_depth_um | a wrong counting depth gives a wrong counted concentration, so the true cell number is off while the reading looks normal | the s1 counter reading is the only one that could share it, and it may be the one that is misled | nothing, it does not change later
+buffer_cond_mS | changes the pulse time constant and the cell load, which may weaken the effect | the s2 conductivity meter shares it, accepted 12 to 18, so a small error passes and a large one stops the run; the s5 tau may also respond | nothing, it does not change later
+sample_temp_c | changes membrane permeability and the effect | the s3 ice-bath thermometer shares it, accepted 0 to 10 | nothing after s3, since no later reading shares it
+cuvette_gap_cm | changes the field strength at a given voltage | the s3 caliper gap shares it, but it is only saved and does not stop the run; the s5 peak voltage does not share it | nothing, it does not change later
+cap_offset_uF | changes the capacitance, so it changes the pulse energy and the tau | the s5 time constant shares it, accepted 5 to 40, which is wide | nothing, it does not change later
+set_voltage_off_v | changes the applied field | the s5 peak voltage shares it, accepted 270 to 330 | nothing, it does not change later
+delivered_v | changes the field actually delivered | the s5 peak voltage shares it directly | nothing, it does not change later
+tau_ms | changes the pulse length and the permeabilization | the s5 time constant shares it, accepted 5 to 40, which is wide compared with the small error of 0.5 | nothing, it does not change later
+recovery_frac | changes the fraction of cells carried into recovery | not sure; the s8 viable events might share it loosely, and it is only saved | nothing, it does not change later
+incubator_temp_c | changes recovery and expression, which may weaken the effect | the s7 incubator display shares it, accepted 36 to 38 | nothing, since the display is read before any later change
+cyto_gain | changes the positive-gate threshold, which can hide or shift the reading | not sure; the s8 viable events may not share it | nothing
+
+TRY | sample_temp_c
+TRY | incubator_temp_c
+TRY | chamber_depth_um
+TRY | buffer_cond_mS
+TRY | cap_offset_uF
+TRY | tau_ms
+TRY | recovery_frac
+TRY | cyto_gain

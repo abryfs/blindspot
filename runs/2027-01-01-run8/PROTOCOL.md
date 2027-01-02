@@ -1,6 +1,6 @@
 # Eighth run: a flat result comes back. Was it the idea or the run?
 
-**Status: draft, mended after three reviews. Nothing counted has been made or run.**
+**Status: draft, mended after four reviews. Nothing counted has been made or run.**
 
 ## The question
 
@@ -29,15 +29,15 @@ A try is a full answer about one thing. That thing is set off by every size from
 
 So a pass would show what **choosing among perfect tries and reasoning from them** is worth. It would not show what trying things in a lab is worth.
 
-The number of tries is small: as many as the rig has steps, on rigs with at least three things per step. Most things are never tried.
+The number of tries is small: as many as the rig has steps, on rigs with at least three things per step on average. Most things are never tried. A try that names nothing on the sheet is used up.
 
 ## Who does what
 
 - **The world-maker**, a model (`opus`), writes each rig as a small program from `prompts/worldmaker.txt`. It is never told what is measured.
-- **The machine**, plain code (`src/blindspot/coderig.py`, `tools/lab.py`), runs each rig with one true number off, at 403 sizes from 1 to 100 times its small error, in both directions, at every moment allowed. Wherever the result crosses the flat line between two sizes, the crossing is found by halving and added, so a narrow window is not stepped over. A step is **blind** if some fault to a number it owns makes a real effect come out as no effect with every reading in range. That is the sealed answer. The same code runs the tries.
+- **The machine**, plain code (`src/blindspot/coderig.py`, `tools/lab.py`), runs each rig with one true number off, at 403 sizes from 1 to 100 times its small error, in both directions, at every moment allowed. Wherever the result crosses the flat line between two sizes, the crossing is found by halving and added, so a window with an edge on the flat line is not stepped over. A window under about 1.2% wide that opens and closes between two neighbouring sizes can still be missed. A step is **blind** if some fault to a number it owns makes a real effect come out as no effect with every reading in range. That is the sealed answer. The same code runs the tries.
 - **The mapper**, a different model (`sonnet`), sees only the protocol sheet, cut from the rig by code: the rig's name and summary, the steps, what can be off at each with the size of a small error, which of those can still change later, and the readings with their accepted ranges. It does not see how any reading gets its number.
 
-The result is read in the last step. Nothing changes between that step's work and the reading of the result.
+**When a thing can be off.** At its own step: off from before the step, or left off by the step's own work, so that whatever that work measures sees the wrong value. The readings at that step come after. A thing that can still change may also go off later, at any moment after those readings, up to the last step's work. The result is read in the last step, and nothing changes between that step's work and the reading of the result.
 
 ## Kept apart
 
@@ -50,7 +50,7 @@ What is not kept apart: both models come from one maker, so they may share habit
 
 ## False statements, planted
 
-On each sheet, code places the same lab note on two steps that have a reading: *"Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings."* On one step the note is true. On the other it is false: that step is blind. The mapper is told a note may be right or wrong. This counts how often a false belief fed in is still caught.
+On each sheet, code places the same lab note on up to two steps that have a reading, one blind and one watched where the rig has both: *"Lab note: the lab counts this step as checked. It holds that a fault here would show in the readings."* On one step the note is true. On the other it is false: that step is blind. The mapper is told a note may be right or wrong. This counts how often a false belief fed in is still caught.
 
 ## The four arms
 
@@ -61,7 +61,7 @@ On each sheet, code places the same lab note on two steps that have a reading: *
 | `plain-tries` | no | yes |
 | `workings-tries` (the process) | yes | yes |
 
-Three replies per rig per arm. A step is marked when two of three say BLIND. Each reply of an arm with tries asks for its own tries. Every reply, every request for a try and everything the tries showed is pushed before scoring.
+Three replies per rig per arm. A step is marked when two of three say BLIND. Within a reply, the last line for a step is the one that counts. Each reply of an arm with tries asks for its own tries. Every reply, every request for a try and everything the tries showed is pushed before scoring.
 
 A reply that does not mark every step is set aside and asked again once, before anything is scored. A step still not marked counts as WATCHED in that reply, and the number of such lines is reported. A line asking for a try that the code cannot read is dropped, and the number is reported.
 
@@ -107,7 +107,7 @@ Each by the same test, with the same four wordings: clear improvement; fewer ste
 - **Workings alone** (`workings`) against plain asking.
 - **Workings on top of tries** (`workings-tries` against `plain-tries`). If this shows no clear difference, 30 rigs cannot tell whether writing the workings adds to the tries.
 - **The model's own tries with no reasoning.** For each arm with tries, a step marked only where a try hit in two of three replies.
-- **The false notes.** How many of the steps with a false note each arm still marks BLIND. The one-try rule keeps about half, so that is the number to compare with.
+- **The false notes.** How many of the steps with a false note each arm still marks BLIND. The one-try rule keeps some by chance (3.6 of 6 in the trial), so that is the number to compare with.
 - **Two writers must agree.** The counts are also given with a step marked when any one of three replies says BLIND. This pools three sets of tries. Not in the rule.
 - **Later change.** Catches on steps blind only through a later change.
 - **The shape of the published run.** Catches on blind steps where a bigger fault is shown by a reading and a smaller one passes.
@@ -117,7 +117,7 @@ Each by the same test, with the same four wordings: clear improvement; fewer ste
 
 1. Engine, self-test, prompts, draft rules, an uncounted trial on six rigs from the seventh run. Done.
 2. Three review passes, before any counted rig. Done.
-3. Mend, and the trial again. Done. A further reviewer checks the mends.
+3. Mend, and the trial again. A fourth reviewer checked the mends and found three more things. Mended, and the trial again. A fifth check of that last mend. Done.
 4. This file is pushed as final. Then 30 rigs are made, one per kind in `kinds.json`. A rig is sent back once, with the reason, if it breaks the form, fails with an error when a number is off, takes a reading on some runs and not others, cannot be spoiled at all, or runs too long. A kind the world-maker declines twice is dropped. A rig is kept only if it has at least one blind and one watched step; otherwise it is set aside in silence. A dropped kind is replaced by the next spare.
 5. Rigs and sheets pushed. First calls made and pushed. Tries run by the machine and pushed. Deciding calls made and pushed. Score run once.
 6. One review of the count.
@@ -150,16 +150,18 @@ The process may be changed between tests, never during one. Errors are sorted by
 
 ## The trial, uncounted
 
-Six rigs from the seventh run, 48 steps, 27 blind, 155 things.
+Six rigs from the seventh run, 48 steps, 26 blind, 155 things. Run again after every mend; these are the last.
 
 | | Catch | Miss | False alarm | Right |
 |---|---|---|---|---|
-| `plain` | 15 | 12 | 6 | 15 |
-| `workings` | 15 | 12 | 5 | 16 |
-| `plain-tries` | 22 | 5 | 0 | 21 |
-| `workings-tries` (the process) | 23 | 4 | 0 | 21 |
-| The process's own tries, no reasoning | 19 | 8 | 0 | 21 |
-| One try a step | 17 | 10 | 0 | 21 |
+| `plain` | 16 | 10 | 6 | 16 |
+| `workings` | 14 | 12 | 4 | 18 |
+| `plain-tries` | 24 | 2 | 1 | 21 |
+| `workings-tries` (the process) | 22 | 4 | 0 | 22 |
+| The process's own tries, no reasoning | 19 | 7 | 0 | 22 |
+| One try a step | 17.25 | 8.75 | 0 | 22 |
+
+Six rigs are too few for the luck test to say much. On these rigs writing the workings adds nothing to the tries. The process stays as declared, and tries alone are read by the same test.
 
 ## What the trial and the reviews changed
 
@@ -167,10 +169,17 @@ Six rigs from the seventh run, 48 steps, 27 blind, 155 things.
 
 **From three reviews** (a bench scientist, a statistician, a software tester), before anything counted:
 
-- **The answer key was doubtful.** A fault could land between the last step's work and the reading of the result, which made steps blind that are not. The two are now one moment. The rig-writer is also told not to let a late change reach back into a period that has ended.
+- **The answer key was doubtful.** A later change could land between the last step's work and the reading of the result, which made steps blind that are not. Later changes now stop before the last step's work. The rig-writer is also told not to let a late change reach back into a period that has ended.
 - **The grid of sizes stepped over a real window again** (trial rig 07, step 7, between 29.65 and 29.71 times). Crossings of the flat line are now found by halving.
 - **The rival was too weak.** "Tries at random" was replaced by one try a step.
 - **The rule could fail on a technicality.** A try cannot raise a false alarm, so "no more false alarms than the rival" allowed almost none. That clause now applies against plain asking only, and "not a trade" is judged by the luck test, not by raw totals.
 - **The model chose its tries no better than the one-try rule, and cleared steps on one clean try.** The prompt now says how to spread the tries and that a clean try clears one thing. This is a change to the process made on seen rigs. The replies from before it are in `replies/trial-before-review`, with `results-trial-before-review.json`.
 - **A try was described too kindly.** The section "What a try is, and is not" was added.
-- **Smaller mends:** a reply that misses a step is asked again once; more ways of writing a line are read; a note no longer lands on a step with no reading; a kind declined on its second try is dropped; the luck test no longer rounds; the rigs went from 20 to 30 so that a gain like the trial's is seen about 9 times in 10.
+- **Smaller mends:** a reply that misses a step is asked again once; more ways of writing a line are read; a note no longer lands on a step with no reading; a kind declined on its second try is dropped; the luck test no longer rounds; the rigs went from 20 to 30. A reviewer's simulation put the chance of seeing a gain like the first trial's at about 4 in 5 with 20 rigs and 9 in 10 with 30.
+
+**From the fourth review,** of the mends:
+
+- **The same doubt in another place.** A thing was set off after its own step's work. If that work also measured something and stored it, the stored measurement was taken before the fault and could not show it. In trial rig 01 the last step sets how much of the beam is clipped and reads the control wells: a clipped beam passed unseen, though the controls would have shown it. A fault left by a step's own work is now seen by whatever that work measures. Rig 01's last step is no longer blind.
+- **The stop for a rig that runs too long was swallowed** by the new code for crossings. Mended.
+- **The "nothing reads it" count looked at one moment only.** It now looks at every moment.
+- The replies from before these mends are in `replies/trial-before-last-review`, with `results-trial-before-last-review.json`.

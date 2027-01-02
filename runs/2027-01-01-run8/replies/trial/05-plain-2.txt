@@ -1,0 +1,7 @@
+s1 | BLIND | The block probe reads the heater, not the aliquot, so an aliquot temperature fault (which can also arise later) could degrade the vector without any reading showing it.
+s2 | WATCHED | The gravimetric pipette check measures the transferred volume directly, so a large transfer error falls outside 9 to 11 mg, and a change in stock concentration is the effect being measured rather than a hidden fault.
+s3 | WATCHED | The filled tube volume reading measures the combined diluent and stock volume, so a large diluent error falls outside 95 to 105 ul.
+s4 | BLIND | A counter gain error scales the recorded cell count, which is also the only reading, so a biased count can stay inside 70000 to 130000 and skew the titer without showing.
+s5 | WATCHED | The vector volume added reading measures the delivered volume directly, so a large virus volume error falls outside 90 to 110 ul.
+s6 | BLIND | The incubator probe is read once at the start, so the incubator temperature can drift afterwards without any reading catching it, despite the lab's belief that the step is checked.
+s7 | BLIND | Imager gain and dark offset distort the nuclei count, which is the imager's own output and the only reading, so a modest distortion stays inside 70000 to 130000 and biases the titer unseen.

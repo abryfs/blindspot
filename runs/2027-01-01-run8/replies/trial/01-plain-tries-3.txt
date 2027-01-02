@@ -1,0 +1,8 @@
+s1 | WATCHED | The arm_frame_off_mm try showed readings out of range at every size that gave no effect, and a home_switch_shift_mm fault would shift the travel reading the same way.
+s2 | WATCHED | The incubator_c try always showed out-of-range readings, and probe_off_c would change the real temperature in the same way and show up in the untreated OD.
+s3 | BLIND | Errors in stock_mm, compound_pipette_gain or dose_um can cut the compound dose so treated wells grow like untreated ones, while the culture-only photometer reading and the untreated OD stay in range.
+s4 | WATCHED | The liquid_left try was caught by the untreated OD, and the other gripper and shelf faults would show in the jaw width and following error readings.
+s5 | WATCHED | The doublings try was caught by the untreated OD, and timing or shaking faults would show in the saved time reading, the tachometer or the untreated OD.
+s6 | WATCHED | The lamp_counts try was caught by the reference counts and later by the OD readings, dark_counts would leave its 50–500 range, and stray_fraction is too small to erase the effect unseen.
+s7 | WATCHED | The seat_off_mm try showed the untreated OD out of range at every no-effect size, and nest_shift_mm should act the same way alongside the jaw width and following error readings.
+s8 | WATCHED | The beam_clipped try was caught by the untreated OD, and carriage_off_mm would misread the wells in the same way and show up there.

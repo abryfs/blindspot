@@ -1,0 +1,38 @@
+Workings (thing | effect on result | reading that would show it | what shows a later change):
+
+home_switch_shift_mm | arm positions shift; little direct effect on OD difference | s1 encoder travel, home switch to index, shares the home switch | nothing (not changing later)
+arm_frame_off_mm | arm frame offset; could misplace plate, little direct effect on OD | s4 and s7 following error and jaw width, shares arm frame | s7 following error and jaw width
+incubator_c | wrong temperature changes growth and can shrink the difference | s2 and s5 display, shares incubator temperature via the probe | s5 display
+probe_off_c | display is wrong while true temperature is off, so growth changes | nothing, the display uses the same probe | nothing
+culture_start_od | wrong starting density changes growth and the difference | s3 cuvette OD, shares the culture | s8 untreated OD
+stock_mm | wrong compound concentration, so the effect is weaker | not sure, s3 reads only the culture | nothing
+culture_pipette_gain | wrong culture volume or density in the wells | s3 cuvette OD, partly shared | s8 untreated OD
+compound_pipette_gain | wrong compound volume, so the effect is weaker | nothing, no reading of the compound | nothing
+well_ul | wrong volume changes path length and OD | s8 blank and untreated OD, shares path length | s8 blank and untreated OD
+dose_um | wrong dose, so the effect is weaker or gone | nothing | nothing
+shelf_shift_mm | plate misplaced on shelf, little effect on OD | s4 following error, shares shelf position | s7 jaw width and following error
+gripper_n_per_a | grip force off, plate may slip or spill | s4 jaw width, shares the gripper | s7 jaw width
+pad_friction | plate slips or tilts, possible spill | s4 jaw width, partly shared | s7 jaw width, partly
+plate_held | plate held badly, possible spill | s4 jaw width, shares the grip | nothing
+liquid_left | liquid lost from wells, so OD and the difference change | not sure, nothing measures volume | s8 blank and untreated OD, partly
+retrieval_delay_h | longer growth time, changes OD | s5 time in incubator, shares the time | nothing
+incubated_h | growth time off, so the difference changes | s5 time in incubator, shares the time | nothing
+shaker_motor_rpm | shaking speed changes growth | s5 tachometer, shares the motor | nothing
+shaker_coupling | real shaking off while the motor is fine, so growth changes | nothing, the tachometer is upstream of the coupling | nothing
+doublings | growth rate off, so the difference changes | s8 untreated OD, partly | s8 untreated OD
+lamp_counts | scale of the reference changes, so OD is shifted | s6 air counts, shares the lamp | s8 readings, partly
+dark_counts | offset changes OD, more at high OD | s6 dark counts, shares the dark level | s8 blank OD, partly
+stray_fraction | stray light compresses OD, so the difference shrinks | nothing, the counts do not reveal it | nothing
+nest_shift_mm | plate misaligned in the nest, wells misread | s7 following error, shares the nest position | nothing
+seat_off_mm | plate not seated, so the reading is wrong | s7 following error, shares the seating | s8 readings, partly
+carriage_off_mm | wells misaligned with the beam, so the reading is off | s8 blank and untreated OD, partly | nothing
+beam_clipped | beam clipped, so OD is compressed or shifted | s8 blank and untreated OD, partly | nothing
+
+TRY | arm_frame_off_mm
+TRY | probe_off_c
+TRY | dose_um
+TRY | liquid_left
+TRY | shaker_coupling
+TRY | stray_fraction
+TRY | seat_off_mm
+TRY | beam_clipped

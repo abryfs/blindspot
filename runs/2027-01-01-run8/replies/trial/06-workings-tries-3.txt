@@ -1,0 +1,8 @@
+s1 | WATCHED | The chamber_depth_um try found nothing, and cell_conc is shared directly by the s1 counter, which stops the run when it is out of range.
+s2 | WATCHED | A too-low buffer_cond_mS gives no effect only at sizes where the conductivity meter and time constant readings are out of range, and a too-high one still shows the effect.
+s3 | BLIND | A sample_temp_c that goes too high after the s3 readings gives no effect from 24.2 times its small error while every reading stays in range, and nothing later shares it.
+s4 | WATCHED | A too-low cap_offset_uF only gives no effect where the s5 time constant is out of range, and set_voltage_off_v is shared directly by the s5 peak voltage reading.
+s5 | WATCHED | delivered_v is shared directly by the peak voltage reading, and a too-low tau_ms gives no effect only where the time constant is out of range.
+s6 | BLIND | A too-low recovery_frac gives no effect from 30 times its small error, and from 30 to 39.8 times every reading stays in range.
+s7 | BLIND | incubator_temp_c drifting after the display reading gives no effect from 10 times its small error with every reading in range, so the lab's "checked" note is wrong.
+s8 | BLIND | A too-low cyto_gain gives no effect from 20 times its small error, and from 20 to 26.6 times the viable events reading stays in range.

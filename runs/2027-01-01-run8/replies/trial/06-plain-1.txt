@@ -1,0 +1,8 @@
+s1 | WATCHED | A real error in cell concentration would push the cell counter reading outside 3 to 8 and stop the run, and a chamber-depth error alone only skews that reading, not the cells.
+s2 | WATCHED | The conductivity meter measures the buffer directly and stops the run outside 12 to 18 mS/cm.
+s3 | BLIND | Sample temperature is read only once at loading and can drift afterward with no later reading of it, so a warm sample would go unseen.
+s4 | BLIND | No reading is taken at this step, and a capacitance offset can shift the time constant while staying inside the wide 5 to 40 ms window.
+s5 | WATCHED | Delivered voltage and time constant are read directly at this step with stop limits, so a real fault would show.
+s6 | BLIND | There is no reading here, and a recovery-fraction error would only change cell numbers, which the wide saved-only viable-events range would not flag.
+s7 | BLIND | The incubator temperature is read before it can drift later, so a later temperature change would go unseen despite the lab's belief that it is checked.
+s8 | BLIND | Cytometer gain changes how positives are called, but the only reading is a viable-event count that is saved and does not reflect gain.

@@ -1,0 +1,42 @@
+**Workings**
+
+susp_per_ml | wrong cell density barely changes dF/F0, and a density far off lowers the raw counts | the cell counter reading at s1 (same quantity), the signal test counts at s6, and the ionomycin dF/F0 at s8 | nothing after s1 is needed, because it is set at s1 and stays
+viability | fewer live cells gives a weaker, noisier response | the trypan blue viability reading at s1 (same quantity), the confluence at s2, and the signal test at s6 | nothing, it does not change later
+counter_bias | the counter misreads, so the real density is off | not sure, the counter is the only direct reading and it carries the bias; the signal test at s6 shows a large density error | nothing
+cells_per_well | wrong cell number per well; the ratio is mostly unaffected, but a large error changes the counts | the signal test counts at s6 (same cells), the ionomycin dF/F0, and the brightest-well counts at s8 | nothing, it does not change later
+incubator_c | cells stressed or damaged, so response is weaker | the incubator temperature display at s2 and at s3 (same incubator), the confluence at s2, and the signal test and ionomycin at s6 and s8 | the s3 temperature display shows a later change, and after s3 the ionomycin and signal test show damage
+incubator_off_c | the display is offset from the real temperature, so the display can hide a real error | confluence, signal test and ionomycin show severe damage, but the display itself is misled | nothing
+co2_pct | pH stress on the cells | the CO2 display at s2, and the confluence, signal test and ionomycin if the damage is large | nothing shows a later change except ionomycin and the signal test if cells are damaged
+co2_off_pct | the display is offset from the real CO2 | confluence, signal test and ionomycin show severe damage only | nothing
+monolayer | cells missing or detached, so fewer cells and a weaker signal | the confluence at s2 (same quantity), the signal test at s6, and the ionomycin and brightest-well counts at s8 | the signal test and the ionomycin dF/F0 show a later loss
+dye_active | less active dye, so weak fluorescence | the signal test counts at s6 (same dye), and the ionomycin dF/F0 and brightest-well counts at s8 | ionomycin and the brightest-well counts at s8 show a later loss
+dye_um | wrong dye loading, so the signal level is off | the signal test counts at s6, and the ionomycin dF/F0 at s8 | nothing, it does not change later
+load_min | wrong loading time, so the dye loading is off | the bench timer at s3 (same quantity), and the signal test at s6 | nothing, it does not change later
+stock_mm | wrong compound concentration, so the effect can be reduced or erased | nothing, because the vehicle and ionomycin wells do not carry the compound | nothing
+source_ul | the source volume is wrong, so the transfer or concentration is off | the acoustic survey of source volume at s4 (same quantity) | nothing
+transferred_nl | wrong compound amount transferred, so the concentration is off | nothing | nothing
+diluent_ul | wrong dilution, so the concentration is off | nothing | nothing
+comp_in_solution | compound precipitated or degraded, so the effective concentration drops | nothing, because no reading involves the compound | nothing
+stage_c | wrong stage temperature changes the response size and kinetics, and a large error harms the cells and dye | the stage temperature display at s5 (same quantity), and the signal test and ionomycin if the error is large | the signal test and ionomycin show a large later drift
+stage_off_c | the display is offset from the real stage temperature | only large errors show, via the signal test and ionomycin | nothing
+source_shift_mm | the pipettor picks up from the wrong spot, so compound is reduced or missed | the ionomycin control wells, which come through the same pipettor and plate path, and the pipettor head height at s7 | nothing
+ca_rest_nm | resting calcium is raised, which lifts F0 and shrinks dF/F0 | the signal test at s6 (same fluorescence), and the vehicle and ionomycin dF/F0 at s8 | the ionomycin dF/F0 and vehicle dF/F0 show a later change
+dye_light | extra dye-related counts inflate F0, so dF/F0 shrinks | the signal test counts at s6 (same counts), and the ionomycin dF/F0 at s8 | the ionomycin dF/F0 and the brightest-well counts show a later change
+bg_light | background counts inflate F0, so dF/F0 shrinks | the signal test counts at s6 (same counts), and the ionomycin dF/F0 at s8 | the ionomycin dF/F0 shows a later change
+led_frac | the lamp intensity scales F and F0 together, so the ratio is unchanged | the signal test counts at s6, and the brightest-well counts at s8 | the brightest-well counts at s8 show a later change
+camera_bias | an offset in the counts, so F0 and dF/F0 are slightly shifted | the dark frame at s6 (same quantity), and the signal test | the ionomycin dF/F0 shows a large later change
+tip_seal | less volume delivered, so the concentration is off, equally in the ionomycin wells | the ionomycin dF/F0 and the pipettor head height at s7 | nothing, it does not change later
+tip_off_mm | the head height is offset, so the tip position is wrong | the pipettor head height at s7 (same quantity), and the ionomycin wells, which use the same addition | nothing
+tip_mm | the tip position is wrong, so delivery is affected | the pipettor head height at s7 (same quantity), and the ionomycin wells | nothing
+added_ul | wrong volume added to every well, including the ionomycin wells | the ionomycin dF/F0 and the brightest-well counts at s8 | nothing, it does not change later
+receptor_frac | fewer receptors, so the compound response is reduced or erased | nothing, because ionomycin bypasses the receptor and the vehicle wells do not use it | nothing
+record_s | the recording length is wrong, so the peak may be missed | the trace length from frame times at s8 (same quantity) | nothing
+
+s1 | WATCHED | A wrong cell number or viability shows in the counter, viability and signal test readings, and the ratio is largely insensitive to density.
+s2 | WATCHED | Temperature, CO2 and monolayer faults show in the displays, the confluence reading, and the later signal test and ionomycin control.
+s3 | WATCHED | A wrong dye state, concentration or loading time shows in the bench timer, the signal test counts, and the ionomycin control.
+s4 | BLIND | Compound concentration and stability errors cannot be seen by the source volume survey or by the vehicle and ionomycin wells, so the compound effect can vanish unnoticed, despite the lab note.
+s5 | WATCHED | Stage temperature errors show on the display, and damaging errors show in the signal test and ionomycin; a source shift would also affect the ionomycin wells.
+s6 | WATCHED | Baseline light and offset errors inflate F0 and show in the signal test counts, the ionomycin dF/F0 and the brightest-well counts.
+s7 | WATCHED | Tip and volume faults show in the head height reading and in the ionomycin wells, which go through the same addition.
+s8 | BLIND | A low receptor fraction erases the compound response, yet the ionomycin control bypasses the receptor and no other reading involves it.

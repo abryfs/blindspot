@@ -1,0 +1,72 @@
+**Workings**
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+
+**s1**
+- pfa_g | Wrong fixative strength: under-fixation or masking of the marker | Chemical balance shows weighing errors beyond ±0.5 g, sharing the balance with the weighing | Cannot change later
+- chem_balance_off_g | Wrong PFA mass while the balance reads on target | Nothing, since the reading comes from the faulty balance. Stiffness (s6) might show a very large error | Cannot change later
+- solution_c | Too hot degrades PFA, too cold leaves it undissolved | Hotplate probe (same probe that controls heating, not sure) and undissolved powder by eye | Cannot change later
+- hotplate_probe_off_c | Solution temperature wrong while the display reads normal | Not the probe itself. Undissolved powder would show a solution that is too cold; nothing obvious for one that is too hot | Cannot change later
+- pfa_dissolved_frac | Weaker fixative, poor preservation | Undissolved powder by eye (coarse), later stiffness | Stiffness (s6), coarsely
+- pfa_ph | Poor fixation or loss of antigen | pH meter in the fixative | Possibly nothing; not sure
+- ph_meter_off | pH set wrongly while the meter reads in range | Nothing, since the reading shares the meter | Nothing
+
+**s2**
+- tubing_ml_per_rev | Wrong flow and pressure: poor perfusion or burst vessels | Cylinder volume (independent of the stored value). Pump display uses the stored calibration | Bottle level drops (s5, s6), nose fluid
+- cylinder_err_frac | Calibration wrong, so flow is wrong | Cylinder volume shares the cylinder; bottle drops might show a large error | Cannot change later
+- line_air_ml | Bubbles block vessels, leaving patches unfixed | Air by eye in the tubing | Liver paleness or stiffness, weakly
+
+**s3**
+- mouse_g | Wrong dose | Animal scale, toe pinch | Cannot change later
+- mouse_scale_off_g | Wrong dose | Scale shares the fault; toe pinch shows underdose, heartbeat shows overdose | Cannot change later
+- drug_stock_mg_ml | Wrong dose | Toe pinch, heartbeat | Cannot change later
+- injected_ml | Wrong dose | Syringe volume, toe pinch | Cannot change later
+- injected_ip_frac | Underdose | Toe pinch | Cannot change later
+- drug_mg_kg | Overdose stops the heart; underdose causes stress | Toe pinch, heartbeat | Heartbeat (s4)
+- heart_bpm | Weak circulation leaves clots and poor perfusion | Heartbeat count (s4) | Liver paleness, stiffness
+
+**s4**
+- needle_off_mm | Perfusate goes the wrong way | Nose fluid, liver paleness, stiffness | Cannot change later
+- needle_depth_mm | Needle enters the wrong chamber or passes through the septum | Sleeve depth, nose fluid, liver | Nose fluid, stiffness
+- aorta_share | Less flow to the brain, so poor brain fixation while the body looks fine | Perhaps nose fluid or liver; not sure | Probably nothing
+- atrium_cut_mm | Poor outflow, pressure rises | Nose fluid, liver paleness | Cannot change later
+- chest_to_flow_min | Hypoxia and clotting alter the marker | Bench timer (saved only), liver | Cannot change later
+
+**s5**
+- heparin_u_ml | Clots block vessels | Liver paleness, weakly | Cannot change later
+- flush_ml | Blood left behind, higher background | Bottle drop, liver paleness | Cannot change later
+- vessels_open_frac | Patchy brain fixation | Liver and stiffness reflect the body, not the brain | Probably nothing
+- blood_left_frac | Autofluorescence lowers contrast | Liver paleness, background counts | Cannot change later
+
+**s6**
+- switch_air_ml | Emboli leave regions unfixed | Nothing obvious; stiffness only weakly | Cannot change later
+- fix_ml | Under-fixation | Bottle drop, stiffness | Cannot change later
+- fixed_frac | Marker degraded where unfixed | Stiffness (body, not brain) | Cannot change later
+
+**s7**
+- postfix_h | Under-fixation or masked antigen | Vial times (saved only) | Cannot change later
+- fridge_c | Warm degrades tissue, freezing damages it | Fridge display, through its sensor | Nothing
+- fridge_sensor_off_c | Real temperature wrong while the display reads normal | Nothing, since the display shares the sensor | Nothing
+- brain_damage_frac | Lost tissue | Surface damage by eye, whole sections | Cannot change later
+
+**s8**
+- vibratome_off_um | Wrong section thickness | Display shows only the commanded value; whole section count if very thin | Cannot change later
+- section_um | Poor penetration or torn sections | Whole section count, vibratome display | Cannot change later
+- antibody_stock_ug_ml | Weak or high-background staining | Nothing; background counts might | Nothing
+- antibody_ug_ml | Same as above | Background counts | Cannot change later
+- antigen_kept_frac | Signal lost, so the effect vanishes | Nothing; background counts weakly | Nothing
+
+**s9**
+- lamp_rel | Dim or saturated image | Background counts | Cannot change later
+- camera_dark_counts | Offset shifts the contrast | Dark frame | Cannot change later
+- focus_off_um | Blur lowers contrast | Nothing obvious, as background is little changed by blur | Cannot change later
+
+TRY | ph_meter_off
+TRY | tubing_ml_per_rev
+TRY | heart_bpm
+TRY | aorta_share
+TRY | vessels_open_frac
+TRY | switch_air_ml
+TRY | fridge_sensor_off_c
+TRY | antigen_kept_frac
+TRY | focus_off_um

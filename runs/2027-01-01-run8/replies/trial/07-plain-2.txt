@@ -1,0 +1,8 @@
+s1 | WATCHED | A wrong cell number is caught by the counter and viability limits, and a bad dispense (cells_per_well) is caught by the signal test and the ionomycin control, so it cannot hide quietly.
+s2 | WATCHED | Temperature, CO2 and monolayer faults are caught by the displays, the confluence check, and later by the signal test and ionomycin control if cells are lost.
+s3 | WATCHED | Poor dye loading lowers the signal test counts and the ionomycin response, and loading time is read off the timer, so the lab note is right that this would show.
+s4 | BLIND | A wrong stock concentration, transfer volume, diluent volume or degraded compound weakens only the compound wells, while the only reading here (source volume) and the vehicle and ionomycin controls stay normal, so the lab note is wrong.
+s5 | WATCHED | A bad stage temperature is caught by the display, and a shifted source plate would also make the ionomycin control fail.
+s6 | WATCHED | Baseline, light or bias faults move the signal test counts, the ionomycin dF/F0 or the brightest-well check, and they cannot shrink a real effect to nothing without tripping one of these.
+s7 | BLIND | A short or leaking add (added_ul, tip_seal, or a tip offset the encoder cannot see) cuts the compound dose, yet the saturating ionomycin control and vehicle wells still read normally.
+s8 | BLIND | A reduced receptor fraction abolishes the compound response while the receptor-independent ionomycin, vehicle and brightness checks all stay in range.

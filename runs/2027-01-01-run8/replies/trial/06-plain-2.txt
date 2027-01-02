@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reads the concentration directly, and a large cell_conc or chamber-depth error would push the reading out of 3 to 8 and stop the run.
+s2 | WATCHED | The conductivity meter reads the buffer conductivity directly, so a large error falls outside 12 to 18 and stops the run.
+s3 | BLIND | The ice-bath thermometer is read only at this step, so sample_temp can drift later with no reading to catch it, even though the gap itself is measured by the caliper.
+s4 | WATCHED | Errors in the voltage setting and capacitance show up in the s5 peak voltage and time constant readings.
+s5 | WATCHED | The generator's peak voltage and time constant are read from the delivered pulse, so faults in delivered_v or tau_ms appear in them.
+s6 | WATCHED | A wrong recovery fraction changes the number of cells that survive, which the s8 viable-events reading reflects.
+s7 | BLIND | The incubator temperature is read only at this step and can drift afterward with nothing to show it, despite the lab note.
+s8 | BLIND | Cytometer gain shifts the percent-positive result, but the only reading is the viable-event count, which gain does not affect.

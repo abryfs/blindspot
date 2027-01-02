@@ -1,0 +1,7 @@
+s1 | BLIND | aliquot_c drifting low after the block-probe reading gives no effect from 46.2 times its small error with every reading still in range, and nothing reads the aliquot's own temperature afterward.
+s2 | BLIND | stock_particles_per_ml is untried and no reading is taken on it, so a wrong stock concentration could erase the effect unseen, even though transfer_ul errors were caught by the pipette check.
+s3 | WATCHED | A too-low diluent volume only kills the effect at 100 times, where the filled tube volume is out of range, and the too-high direction still shows the effect.
+s4 | WATCHED | A too-low seeded cell count that erases the effect pushes both the automated and imaged counts out of range, and the counter gain is not expected to escape either.
+s5 | WATCHED | A too-low virus volume only erases the effect from 49.5 times, where the vector volume reading is out of range, and too-high still shows the effect.
+s6 | BLIND | incubator_c shifting after the probe reading erases the effect from 30.3 times with every reading still in range, and nothing afterward checks it.
+s7 | BLIND | camera_dark_offset, untried, shifts the positive count by up to about 2000 while the imaged nuclei count stays well inside 70000–130000, so it could hide the effect unseen, even though imager_gain errors are caught.

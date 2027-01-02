@@ -1,0 +1,24 @@
+aliquot_c | vector heated or degraded, so fewer transducing particles and a weaker or absent effect | not sure; the block probe reads the block, not the aliquot, so it shares almost nothing with it | nothing
+thaw_block_off_c | block off 37 C, possibly degrading the vector | heated block probe at s1 shares the block temperature, and it stops the run if outside 30-40; a small offset passes | nothing
+transfer_ul | wrong stock volume into tube 1, so the dilution is off and the titer reads wrong | gravimetric pipette check at s2 shares the volume, but it is only saved and is wide (9-11) | nothing
+transfer_off_ul | same as transfer_ul | gravimetric check at s2, saved only | nothing
+stock_particles_per_ml | stock has fewer particles, so the real effect shrinks or vanishes | nothing reads it | nothing
+diluent_ul | wrong diluent volume, so the dilution factor is off | filled tube volume at s3 shares it, saved only, range 95-105 | nothing
+diluent_off_ul | same as diluent_ul | filled tube volume at s3, saved only | nothing
+seeded_cells | true cell number differs, so the positive fraction changes | automated cell count at s4 shares it, and it stops the run if outside | nothing
+seed_off_cells | same as seeded_cells | automated cell count at s4 | nothing
+counter_gain | the recorded cell count is wrong, so the titer is miscalculated | automated cell count at s4 shares it, but within 70000-130000 a small gain error passes; the imaged nuclei count at s7 is independent of it | nothing
+virus_ul | wrong vector volume added, so transduction and titer are off | vector volume added at s5 shares it, saved only, range 90-110 | nothing
+virus_off_ul | same as virus_ul | vector volume added at s5, saved only | nothing
+incubator_c | incubation temperature drifts, so transduction is reduced | incubator probe at s6 shares it and stops the run outside 35-39, but a drift after the s6 reading is not read | nothing
+incubator_off_c | incubation offset, so transduction changes | incubator probe at s6 shares it, stops the run outside 35-39 | nothing
+imager_gain | positive-cell count scaled up or down | imaged nuclei count at s7 shares the gain and stops the run outside 70000-130000; small errors pass | nothing
+camera_dark_offset | background counts added or subtracted, which can hide or mimic positives | imaged nuclei count at s7 shares it loosely; an offset of up to 2000 stays within range | nothing
+
+TRY | aliquot_c
+TRY | incubator_c
+TRY | stock_particles_per_ml
+TRY | diluent_ul
+TRY | counter_gain
+TRY | virus_ul
+TRY | camera_dark_offset

@@ -1,0 +1,48 @@
+**How the rig works**
+
+The result is compound dF/F0 minus vehicle dF/F0. It reads as no effect if the compound wells don't rise, through loss of compound, delivery, receptor response, dye signal or capture of the peak. Ionomycin wells share the cells, dye and optics, but they bypass the receptor and say nothing about the test compound.
+
+thing | what being off would do to the result | which reading would show it, and what it shares with the thing | what would show it if it changed after its last reading
+--- | --- | --- | ---
+susp_per_ml | Wrong seeding density; too few or too many cells weakens the response | Cell counter viable cells/ml (same counter, so shares its bias); later confluence and ionomycin | Cannot change later
+viability | Fewer healthy cells, smaller response | Trypan blue viability (same counter and sample); confluence, ionomycin | Cannot change later
+counter_bias | True density differs from the reported one | Not the counter, which carries the bias; confluence and ionomycin, roughly | Cannot change later
+cells_per_well | Sparse or crowded wells, smaller response | Confluence (judged by eye); ionomycin (same cells) | Cannot change later
+incubator_c | Cells stressed or poorly grown, weaker response | Temperature display (may share the incubator's sensor), confluence, ionomycin | Loading temperature display (same sensor, only saved); ionomycin
+incubator_off_c | True temperature differs from the display | Not the display; confluence, ionomycin | Cannot change later
+co2_pct | pH stress, weaker response | CO2 display (may share the sensor), confluence, ionomycin | Ionomycin, not sure how sensitive
+co2_off_pct | True CO2 differs from the display | Not the display; confluence, ionomycin | Cannot change later
+monolayer | Cells lost or patchy, smaller response | Confluence under the microscope; ionomycin | Ionomycin, if the loss is plate-wide
+dye_active | Less Ca-sensitive signal, lower dF/F0 | Signal test (raw counts include background and LED), ionomycin (same dye) | Ionomycin
+dye_um | Under-loading, or over-loading that buffers calcium | Signal test, ionomycin | Cannot change later
+load_min | Poor loading or dye leakage and compartmentalisation | Bench timer (may not reflect the actual time), signal test, ionomycin | Cannot change later
+stock_mm | Wrong compound concentration, possibly too little to act | Nothing | Cannot change later
+source_ul | Poor acoustic transfer | Acoustic survey (measures this volume directly) | Cannot change later
+transferred_nl | Little or no compound in the compound plate | Nothing; the survey reads source volume, not what was transferred | Cannot change later
+diluent_ul | Compound over-diluted or concentrated | Nothing | Cannot change later
+comp_in_solution | Compound precipitates, so there is a lower dose or none | Nothing | Nothing
+stage_c | Altered cell and receptor response | Stage temperature display (may share the sensor); ionomycin | Ionomycin, weakly
+stage_off_c | True stage temperature differs from the display | Not the display; ionomycin, weakly | Cannot change later
+source_shift_mm | Tips may miss or poorly aspirate from the compound plate | Ionomycin, if it comes from the same plate and is affected alike; otherwise nothing | Cannot change later
+ca_rest_nm | High resting calcium raises F0 and lowers dF/F0 | Signal test, ionomycin | Ionomycin
+dye_light | Changes signal relative to background, or saturates | Signal test, brightest control well | Brightest well, ionomycin
+bg_light | Raises F0 and dilutes dF/F0 | Signal test; ionomycin. The dark frame may not include this light | Ionomycin
+led_frac | Dim or bright excitation, so noise or saturation | Signal test, brightest well | Brightest well, ionomycin
+camera_bias | An offset in F0 distorts dF/F0 | Dark frame (same camera, only saved) | Ionomycin, if the shift is large
+tip_seal | Less or no compound delivered | Nothing from the encoder; ionomycin, if added by the same head | Cannot change later
+tip_off_mm | Tips at the wrong height, so poor delivery or disturbed cells | Not sure the encoder sees it, as it reads the motor and not the tips; ionomycin | Cannot change later
+tip_mm | Wrong tip length, with the same consequences | Not the encoder; ionomycin | Cannot change later
+added_ul | Wrong compound dose | Nothing direct; ionomycin, weakly, as it is probably saturating | Cannot change later
+receptor_frac | Fewer functional receptors, so no compound response | Nothing; ionomycin bypasses receptors | Cannot change later
+record_s | Trace too short and the peak could be missed | Trace length from frame times (only saved) | Cannot change later
+
+For the tries, I skip a dedicated try on s4 and s8. Each already has an evident unseen fault (comp_in_solution or transferred_nl, and receptor_frac). I use those tries on the less certain steps.
+
+TRY | cells_per_well
+TRY | monolayer
+TRY | dye_active
+TRY | stage_c
+TRY | source_shift_mm
+TRY | bg_light
+TRY | ca_rest_nm
+TRY | tip_seal

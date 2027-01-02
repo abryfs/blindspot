@@ -1,0 +1,8 @@
+s1 | WATCHED | The cell counter reading shares cell_conc directly, and the chamber_depth_um try showed the effect at every size, so no fault there hides a lost effect.
+s2 | WATCHED | A too-low buffer_cond_mS that abolishes the effect always pushes the conductivity meter or time constant out of range, and a too-high value never abolishes it.
+s3 | BLIND | sample_temp_c drifting too high after its reading abolishes the effect from 24.2 times while every reading stays in range, and cuvette_gap_cm is only saved.
+s4 | WATCHED | A set_voltage_off_v fault that abolishes the effect always puts the s5 peak voltage out of range, and cap_offset_uF shares the s5 time constant reading.
+s5 | WATCHED | The peak voltage and time constant readings share delivered_v and tau_ms, and every size that abolished the effect also put a reading out of range.
+s6 | BLIND | A too-low recovery_frac abolishes the effect at 30 to 39.8 times with every reading still in range, and this step takes no reading.
+s7 | BLIND | incubator_temp_c changing after the display reading abolishes the effect from 10 times with all readings in range, so the lab's claim that it is checked is wrong.
+s8 | BLIND | A too-low cyto_gain abolishes the effect at 20 to 26.6 times while every reading stays in range, and the viable events count does not track the gate.

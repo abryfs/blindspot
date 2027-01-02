@@ -1,0 +1,8 @@
+s1 | WATCHED | The try on arm_frame_off_mm always left a reading out of range whenever the result was lost, and the home-to-index travel reading sees home_switch_shift_mm directly.
+s2 | WATCHED | The try on incubator_c always left a reading out of range, and probe_off_c would change the true temperature the same way, so the untreated OD would catch it.
+s3 | BLIND | The try on dose_um set too low lost the effect from 15.4 times its small error with every reading still in range, and stock_mm and compound_pipette_gain are likewise unseen by the culture-only reading.
+s4 | WATCHED | The jaw width and following-error readings cover the arm faults, and the try on liquid_left always left the untreated OD out of range whenever the effect was lost.
+s5 | WATCHED | The try on shaker_coupling always left the untreated OD out of range, and the timing and speed readings plus the untreated OD cover the growth-related faults.
+s6 | WATCHED | The dark and air count readings cover lamp_counts and dark_counts, and the try on stray_fraction showed nothing, so it cannot cause a lost effect.
+s7 | WATCHED | The try on seat_off_mm always left the untreated OD out of range, and the jaw width and following-error readings cover nest_shift_mm.
+s8 | WATCHED | The try on beam_clipped always left the untreated OD out of range, and carriage_off_mm would also show in the blank and untreated ODs.

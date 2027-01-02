@@ -1,0 +1,36 @@
+**Workings**
+
+cell_conc | changes the number of cells pulsed, so the transfected fraction shifts | the s1 cell counter reads the actual concentration, and the s8 viable events reading also tracks it | nothing once s8 is read, but it is fixed at s1 and doesn't change later
+
+chamber_depth_um | the counter's conversion is wrong, so the real concentration differs from the displayed one and can sit inside 3–8 | the s8 viable events reading comes from the cytometer, independent of the chamber, and shares the real cell concentration | nothing, but it is fixed at s1 and doesn't change later
+
+buffer_cond_mS | changes the pulse time constant and the permeabilization | the s2 conductivity meter reads the buffer directly, and the s5 time constant shares conductivity | nothing, but it is fixed at s2 and doesn't change later
+
+sample_temp_c | changes membrane response to the pulse | the s3 ice-bath thermometer shares it, but only at s3 | nothing, because the incubator display at s7 is a different temperature and the sample can drift after s3
+
+cuvette_gap_cm | changes field strength (V/cm) and the time constant | the s3 caliper gap (saved, counted) shares it directly, and the s5 time constant shares the cuvette resistance | nothing, but it is fixed at s3 and doesn't change later
+
+cap_offset_uF | changes the capacitance, so the time constant and pulse energy shift | the s5 time constant shares capacitance (tau = R·C) | nothing, but it is fixed at s4 and doesn't change later
+
+set_voltage_off_v | changes the delivered field | the s5 peak voltage reading shares the voltage | nothing, but it is fixed at s4 and doesn't change later
+
+delivered_v | changes the field actually applied | the s5 peak voltage reading shares it | nothing, but it is fixed at s5 and doesn't change later
+
+tau_ms | changes the pulse duration and the dose | the s5 time constant reading shares it | nothing, but it is fixed at s5 and doesn't change later
+
+recovery_frac | changes the fraction of pulsed cells carried into recovery | the s8 viable events reading shares the cell count | nothing, but it is fixed at s6 and doesn't change later
+
+incubator_temp_c | changes recovery and expression | the s7 incubator display shares it at s7 | nothing after the s7 reading, because it can drift later and the lab note is not a reading
+
+cyto_gain | shifts the percent-positive gating | not sure, since a viable-event count probably doesn't depend on gain | nothing
+
+**Steps**
+
+s1 | WATCHED | The counter reads concentration at s1, and the s8 viable events reading catches a wrong chamber depth that the counter would hide.
+s2 | WATCHED | The conductivity meter reads the buffer directly, and the s5 time constant also depends on it.
+s3 | BLIND | Sample temperature can drift after its only reading with nothing later to show it, even though the gap is caught by the caliper and the s5 time constant.
+s4 | WATCHED | The s5 peak voltage and time constant readings share the set voltage and capacitance.
+s5 | WATCHED | The peak voltage and time constant readings at this step directly share the delivered voltage and tau, so the lab note holds.
+s6 | WATCHED | A wrong recovery fraction would show in the s8 viable events reading, which is saved but still counts.
+s7 | BLIND | The incubator temperature can drift after the s7 display reading with nothing later to show it, so the lab note is wrong.
+s8 | BLIND | A wrong cytometer gain changes the percent-positive result, and the viable events reading doesn't depend on gain.

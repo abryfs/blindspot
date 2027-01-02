@@ -1,0 +1,7 @@
+s1 | BLIND | A too-low aliquot_c drifting after the thaw reading gives no effect at 46.2x or more with every reading still in range.
+s2 | BLIND | A too-low stock_particles_per_ml gives no effect from 19.8x with every reading in range, since the pipette check doesn't track the stock's particle content.
+s3 | WATCHED | A too-low diluent_ul only gives no effect at 100x and the filled tube volume reading is out of range every time, and diluent_off_ul would show in the same reading.
+s4 | WATCHED | A seeded_cells error large enough to give no effect pushes the cell count and nuclei count out of range, and seed_off_cells and counter_gain would show in those same readings.
+s5 | WATCHED | A too-low virus_ul gives no effect only with the vector volume reading out of range, and virus_off_ul would show in that same reading.
+s6 | BLIND | incubator_c drifting after the probe reading gives no effect from 30.3x with every reading still in range.
+s7 | BLIND | camera_dark_offset was not tried and can shift fluorescence positives without moving the wide-range nuclei count, so it can mask a real effect unseen.

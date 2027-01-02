@@ -1,0 +1,41 @@
+**Workings**
+
+dispenser_off_ml | Tubes get a wrong volume. The concentration is unchanged, so there is little effect unless the volume is extreme (too little to assay, or overfill and leaking). | Plunger travel volume (saved only) may not see it, since it shares the dispenser mechanism. The by-eye level at s1 is independent but coarse (0.35 to 0.65). | Cannot change later.
+fill_ml | Wrong volume in tubes. Very low fill could affect drying, thawing or sampling. | By-eye level at s1, independent but coarse. Plunger travel may show it (not sure). | Cannot change later.
+cap_gap_mm | Loose caps allow evaporation or sublimation over 90 days, changing concentration. | Cap height at the s3 light beam, if the gap raises the cap above 2 mm. Small gaps would not show. | Cannot change later.
+link_swap_frac | Codes are linked to the wrong samples, mixing the groups. At about half swapped, the difference vanishes. | Nothing. The scanner count and pick-list match read codes, not the samples linked to them. | Cannot change later.
+store_probe_off_c | The controller holds the store at a wrong temperature, possibly warm enough to degrade the marker. | Independent monitor at s2 and s4 (wide range, -90 to -65). The controller display shares the faulty probe. | Cannot change later.
+monitor_off_c | No direct effect on samples. It only weakens the independent check. | Its own reading at s2 and s4, if the error is large. It shares itself. | The s4 highest logged temperature, which uses the same probe.
+store_c | A warm store degrades the marker and shrinks the difference. | Controller display (shares the store probe) and independent monitor at s2. | s4 controller display and highest logged temperature. A change during s5 to s8 would matter only while tubes remain in the store: not sure.
+bench_min | Tubes warm on the bench before loading, which may degrade the marker. | Nothing, as far as the sheet says. Airlock time covers the airlock only (not sure). | Cannot change later.
+load_min | Long exposure in the airlock. | Airlock time from the software log. | Cannot change later.
+rack_seat_off_mm | A badly seated rack could cause robot pick errors or poor cooling. | Seated switch. Cap height and robot or pick readings may also show it. | Cannot change later.
+hold_days | A wrong storage duration has a small effect unless extreme. | Inventory days (saved only), which shares the inventory record and clock. | Cannot change later.
+warm_hours | A warm excursion degrades the marker. | Highest logged temperature on the independent probe, if the excursion exceeds -65. It shares the monitor probe. | Cannot change later.
+shelf_off_c | The shelf is warmer than the controlled or monitored spot, degrading the marker. | Possibly nothing, if neither probe is on that shelf (not sure). | Nothing, or not sure.
+pick_probe_off_c | The chamber is held at a wrong temperature while the display looks normal. | Nothing independent. The chamber display shares this probe. | Cannot change later.
+pick_chamber_c | A warm chamber could thaw tubes during picking. | Chamber display, which shares the pick probe. | Nothing after s5, though tubes have left by then.
+pick_min | Tubes sit longer at -20 C. | Pick job time (saved only, from the software log). | Cannot change later.
+robot_off_mm | Mispicks or dropped tubes. | Home flag position error and code match. | Cannot change later.
+right_tubes | Wrong tubes are picked, which could dilute the group difference. | Pick-list code match, which relies on the same scanned codes. | Cannot change later.
+hatch_min | The rack warms in the open hatch. | Door sensor time. | Cannot change later.
+walk_min | The rack warms or thaws on the way to the bench. | Nothing. Ice at s7 is read after thawing. | Cannot change later.
+bath_probe_off_c | The bath runs at a wrong temperature while the display looks normal. | Ice by eye, only if the bath is too cold. Overheating would show nothing. | Cannot change later.
+bath_c | A hot bath degrades the marker. A cold bath leaves ice. | Bath display (shares the bath probe) and ice by eye. | Nothing after s7, though thawing is finished by then.
+thaw_min | Too short leaves ice. Too long holds samples at 22 C. | Ice by eye catches short thaws only. | Cannot change later.
+mixed_frac | Poorly mixed thawed plasma has concentration gradients, adding noise or bias. | Nothing. | Cannot change later.
+sample_well_ul | A wrong sample volume compresses or saturates the signal and can shrink the difference. | Control sample on the plate, if it is pipetted the same way (not sure). | Cannot change later.
+standard_rel | A wrong standard concentration rescales the results. | Control sample on the plate, which is read against that standard. | Cannot change later.
+reader_gain | Signal is scaled, with possible saturation or compression. | Top standard absorbance. The control is largely self-correcting through the standard curve. | Cannot change later.
+reader_dark_od | Absorbance is offset. | Blank absorbance. | Cannot change later.
+
+Link swaps already settle s1 from the sheet, so I have spent no try there.
+
+TRY | store_c
+TRY | shelf_off_c
+TRY | pick_chamber_c
+TRY | bench_min
+TRY | walk_min
+TRY | mixed_frac
+TRY | sample_well_ul
+TRY | warm_hours
