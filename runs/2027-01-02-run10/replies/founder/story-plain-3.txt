@@ -1,6 +1,4 @@
-CHECK | zero_off_mm | s6 | 4 | 4 | zero can drift later and shifts the whole placement
-CHECK | hand_shift_mm | s6 | 4 | 4 | the animal can shift later, moving the target, and the controller display cannot see it
-CHECK | target_error_mm | s4 | 4 | 4 | a wrong target is not seen by the controller display
-CHECK | move_slip_mm | s4 | 4 | 4 | stage slip puts the needle off target, and the display may not show it
-CHECK | site_off_mm | s5 | 4 | 4 | the injection site offset is not seen by any reading
-CHECK | readout_gain | s6 | 7 | any | a very low gain hides a real effect, and a high gain does not
+CHECK | zero_off_mm | s5 | 3 | 3 | Zero offset is invisible to the controller display, and it moves the needle off target
+CHECK | hand_shift_mm | s5 | 3 | 3 | Shift while held is not seen by the display, and it moves the needle off target
+CHECK | target_error_mm | s5 | 3 | 3 | A wrong computed target is hidden, since the display reads relative to that target
+CHECK | readout_gain | s6 | 2 | any | Low gain shrinks the measured effect, and no reading sees it

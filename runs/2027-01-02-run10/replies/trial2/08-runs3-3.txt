@@ -1,0 +1,8 @@
+CHECK | list_match_frac | s8 | 10 | any | mismatched sentences flatten the result and no reading shows it
+CHECK | region_pad_px | s8 | 7 | any | narrow regions lose fixations before the share reading trips
+CHECK | region_shift_px | s8 | 12 | 12 | moderate region shifts can pass the share reading
+CHECK | text_shift_x_px | s8 | 12 | 12 | moderate text offsets can pass the share reading
+CHECK | head_shift_x_mm | s8 | 6 | 6 | head movement under the drift limit still misplaces words
+CHECK | sacc_thresh_deg_s | s8 | 6 | any | low thresholds break up fixations while the mean may stay in range
+CHECK | text_contrast | s8 | 14 | any | faint text weakens the effect and has no reading
+CHECK | trials_cut_frac | s8 | any | 40 | heavy trial loss weakens the result unseen

@@ -2,12 +2,14 @@
 
     python selftest10.py
 
-The rig: a volume, a bath temperature and a reader gain.
-- The volume is weighed. More than 30 small errors off is shown. Less than that loses at most 30% of the effect.
-  So no fault in the volume spoils the run in silence.
+The rig: a volume, a bath temperature, a dose and a reader gain.
+- The volume is weighed. More than 30 small errors off is shown. Low by 25 to 30 loses a quarter or more of the
+  effect and still reads as an effect: in between. Anything else is sound. No fault in the volume spoils the run.
 - The bath must stay within 8 small errors or the effect is gone. Its display is read once, at the warming step,
   and shows only more than 14 small errors. The bath can still change later. So every size over 8 spoils in
   silence at some moment, and only a check at the last step sees them all.
+- The dose is set afresh by the warming step's own work. A fault set before that is wiped out and is not a run.
+  Low by more than 50 small errors reads flat. Low by 25 to 50 is in between.
 - The gain is never read. More than 50 small errors low reads flat. High never hides an effect.
 """
 import math
@@ -16,55 +18,73 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import lab10  # noqa: E402
-from lab10 import cr  # noqa: E402
+import unnamed10  # noqa: E402
+from lab10 import cr, lab9, moments  # noqa: E402
 
 RIG = '''
 NAME = "Hand-made"
 SUMMARY = "A reagent is added, the tube is warmed, and a reader gives the result."
 STEPS = [{"id": "s1", "does": "Add the reagent"}, {"id": "s2", "does": "Warm the tube"}, {"id": "s3", "does": "Read the tube"}]
 def start():
-    return {"vol": 10.0, "temp": 37.0, "gain": 1.0}, {}
-OWNS = {"s1": ["vol"], "s2": ["temp"], "s3": ["gain"]}
-TYPICAL = {"vol": 0.1, "temp": 0.5, "gain": 0.01}
-LIMITS = {"vol": (0.0, 20.0), "temp": (0.0, 100.0), "gain": (0.0, 2.0)}
+    return {"vol": 10.0, "temp": 37.0, "dose": 5.0, "gain": 1.0}, {}
+OWNS = {"s1": ["vol"], "s2": ["temp", "dose"], "s3": ["gain"]}
+TYPICAL = {"vol": 0.1, "temp": 0.5, "dose": 0.05, "gain": 0.01}
+LIMITS = {"vol": (0.0, 20.0), "temp": (0.0, 100.0), "dose": (0.0, 10.0), "gain": (0.0, 2.0)}
 DRIFTS = ["temp"]
 def act_s1(w, d):
     pass
 def check_s1(w, d, look):
     look("tube weighed", w["vol"], 7.0, 13.0)
 def act_s2(w, d):
-    pass
+    w["dose"] = 5.0
 def check_s2(w, d, look):
     look("bath display", w["temp"], 30.0, 44.0)
 def act_s3(w, d):
     pass
+def check_s3(w, d, look):
+    check_s1(w, d, look)
 def result(w, d, effect):
     warm = 1.0 if 33.0 <= w["temp"] <= 41.0 else 0.0
-    return effect * (w["vol"] / 10.0) * warm * w["gain"]
+    return effect * (w["vol"] / 10.0) * warm * min(1.0, w["dose"] / 5.0) * w["gain"]
 FLAT = 0.5
 '''
 
 rig = cr.load(RIG)
+ns = cr.fresh(rig)
 cs = lab10.cases(rig)
 k = lab10.key(rig, cs)
 S = lab10.SIZES
 inf = math.inf
+near = lambda a, b, tol=1e-9: abs(a - b) <= tol
 
-# The volume: silent up to 30 small errors, shown beyond, never spoiled.
-assert k["things"]["vol"]["spoiled"] == 0
-assert k["things"]["vol"]["sound"] == 2 * sum(m <= 30 for m in S), k["things"]["vol"]
-assert k["things"]["vol"]["shown"] == 2 * sum(m > 30 for m in S)
+
+def count(test):
+    return sum(1 for m in S if test(m))
+
+
+# The trace: the last step's check calls the first step's check. That is still one snapshot a step.
+assert len(lab10.traced(rig)[2]) == 3
+
+# The volume.
+v = k["things"]["vol"]
+assert v["spoiled"] == 0 and v["between"] == count(lambda m: 25 <= m <= 30), v
+assert v["sound"] == count(lambda m: m < 25) + count(lambda m: m <= 30) and v["shown"] == 2 * count(lambda m: m > 30), v
 
 # The bath: every size over 8 spoils in silence, up or down, as far as its limits go (74 small errors down).
-up, down = sum(m > 8 for m in S), sum(8 < m <= 74 for m in S)
-assert k["things"]["temp"]["spoiled"] == up + down, (k["things"]["temp"], up, down)
-assert k["things"]["temp"]["sound"] == 2 * sum(m <= 8 for m in S)
-assert k["things"]["temp"]["cannot"] == sum(m > 74 for m in S)
-assert k["things"]["temp"]["spoils_from"] == {"up": min(m for m in S if m > 8), "down": min(m for m in S if m > 8)}
+up, down = count(lambda m: m > 8), count(lambda m: 8 < m <= 74)
+t = k["things"]["temp"]
+assert t["spoiled"] == up + down and t["sound"] == 2 * count(lambda m: m <= 8) and t["cannot"] == count(lambda m: m > 74), t
+assert t["spoils_from"] == {"up": min(m for m in S if m > 8), "down": min(m for m in S if m > 8)}
 
-# The gain: more than 50 low spoils; high is sound.
-assert k["things"]["gain"]["spoiled"] == sum(m > 50 for m in S), k["things"]["gain"]
-assert k["things"]["gain"]["sound"] == len(S) + sum(m <= 50 for m in S)
+# The dose: only the fault left by the step's own work is a run. One moment, not four.
+d = k["things"]["dose"]
+assert all(c["possible"] == 1 and sum(r["n"] for r in c["runs"]) == 1 for c in cs if c["thing"] == "dose")
+assert d["spoiled"] == count(lambda m: m > 50) and d["between"] == count(lambda m: 25 <= m <= 50), d
+assert d["sound"] == count(lambda m: m < 25) + len(S), d
+
+# The gain.
+g = k["things"]["gain"]
+assert g["spoiled"] == count(lambda m: m > 50) and g["between"] == count(lambda m: 25 <= m <= 50) and g["sound"] == count(lambda m: m < 25) + len(S), g
 n_sp, n_so = k["spoiled"], k["sound"]
 
 # No checks: every spoiled run is a miss.
@@ -72,53 +92,100 @@ o = lab10.outcome(cs, [])
 assert (o["catch"], o["miss"], o["false_alarm"], o["right"]) == (0, n_sp, 0, n_so) and o["balance"] == 0
 
 # A check on the bath at the warming step sees a fault that is there then, and not one that comes later.
-# Every spoiling size can also come later, so not one case is caught.
 o = lab10.outcome(cs, [("temp", 2, 8, 8)])
-assert o["catch"] == 0 and o["false_alarm"] == 0, o
-# With each moment counted by itself, the share that comes before the check is caught.
-assert 0 < lab10.outcome(cs, [("temp", 2, 8, 8)], "moment")["catch"] < up + down
+assert o["catch"] == 0 and near(o["false_alarm"], 0), o
+# With each moment counted by itself: a size from 8 to 14 has three moments the check sees (before the warming
+# step's work; that work does not set the bath, so it cannot leave it off) and the later ones it does not.
+own, later = moments(ns, "temp")
+assert len(own) == 4 and len(later) >= 1
+o = lab10.outcome(cs, [("temp", 2, 8, 8)], "moment")
+assert near(o["catch"], 2 * count(lambda m: 8 < m <= 14) * 3 / (3 + len(later)), 1e-6), o
 
 # The same check at the last step catches every bath fault and stops no sound run.
 o = lab10.outcome(cs, [("temp", 3, 8, 8)])
-assert o["catch"] == up + down and o["false_alarm"] == 0, o
+assert o["catch"] == up + down and near(o["false_alarm"], 0), o
+# A limit is met exactly: a thing off by exactly the allowed amount is in range.
+edge = min(m for m in S if m > 8)
+assert lab10.outcome(cs, [("temp", 3, edge, edge)])["catch"] == up + down - 2
 # Set tighter, at 5, it also stops the sound runs between 5 and 8.
 o = lab10.outcome(cs, [("temp", 3, 5, 5)])
-assert o["catch"] == up + down and o["false_alarm"] == 2 * sum(5 < m <= 8 for m in S), o
+assert o["catch"] == up + down and near(o["false_alarm"], 2 * count(lambda m: 5 < m <= 8), 1e-3), o
+# Set at 1 small error, it would stop about a third of ordinary runs, and is charged for them.
+w = lab10.wobble([("temp", 3, 1, 1)])
+assert near(w, 0.3173, 1e-4) and near(lab10.wobble([("temp", 3, 2, inf)]), 0.02275, 1e-5) and lab10.wobble([("temp", 3, 10, 10)]) < 1e-20
+o = lab10.outcome(cs, [("temp", 3, 1, 1)])
+fa = 2 * count(lambda m: 1 < m <= 8)
+assert near(o["false_alarm"], fa + w * (n_so - fa), 1e-9) and near(o["false_alarm"] + o["right"], n_so), o
 # One-sided: only the low side is caught.
 assert lab10.outcome(cs, [("temp", 3, 8, inf)])["catch"] == down
 
-# The gain needs a check of its own. Both together catch everything and stop nothing sound.
-o = lab10.outcome(cs, [("temp", 3, 8, 8), ("gain", 3, 50, inf)])
-assert (o["catch"], o["miss"], o["false_alarm"]) == (n_sp, 0, 0) and abs(o["balance"] - 1) < 1e-12, o
+# Three checks catch everything and stop nothing sound. Stopping a run in between is neither.
+o = lab10.outcome(cs, [("temp", 3, 8, 8), ("gain", 3, 24, inf), ("dose", 2, 24, inf)])
+assert (o["catch"], o["miss"]) == (n_sp, 0) and near(o["false_alarm"], 0) and near(o["balance"], 1), o
 # A check on the volume can only stop sound runs.
 o = lab10.outcome(cs, [("vol", 1, 10, 10)])
-assert o["catch"] == 0 and o["false_alarm"] == 2 * sum(10 < m <= 30 for m in S), o
+assert o["catch"] == 0 and near(o["false_alarm"], count(lambda m: 10 < m < 25) + count(lambda m: 10 < m <= 30)), o
 
-# The second answer: a quarter of the effect lost counts as spoiled. The volume then spoils from 25 small errors low.
+# The second answer: a quarter of the effect lost counts as spoiled, and nothing is in between.
 q = lab10.outcome(cs, [], "quarter")
-assert q["miss"] == n_sp + sum(25 <= m <= 30 for m in S) + sum(25 <= m <= 50 for m in S), q
+assert q["miss"] == n_sp + k["between"] and q["right"] == n_so, q
+q = lab10.outcome(cs, [("temp", 3, 8, 8), ("gain", 3, 24, inf), ("dose", 2, 24, inf), ("vol", 1, 24, inf)], "quarter")
+assert q["miss"] == 0 and near(q["false_alarm"], 0), q
+# Only sizes up to 30.
+o = lab10.outcome(cs, [], "flat", 30)
+assert o["miss"] == 2 * count(lambda m: 8 < m <= 30), o
 
 # Reading a reply.
-things, steps = {"vol", "temp", "gain"}, ["s1", "s2", "s3"]
+things, steps = {"vol", "temp", "dose", "gain"}, ["s1", "s2", "s3"]
 assert lab10.read_check("CHECK | temp | s3 | 8 | any | late drift", things, steps) == ("temp", 3, 8.0, inf)
 assert lab10.read_check("- **CHECK** | `gain` | S3 | 50 small errors | 12.5x | x", things, steps) == ("gain", 3, 50.0, 12.5)
 for bad in ("CHECK | temp | s3 | 8", "CHECK | temp | s9 | 8 | 8 | x", "CHECK | heat | s3 | 8 | 8 | x", "CHECK | temp | s3 | 5-8 | 8 | x",
-            "CHECK | temp | s3 | 1e2 | 8 | x", "CHECK | temp | s3 | | 8 | x", "temp | s3 | 8 | 8 | x"):
+            "CHECK | temp | s3 | 1e2 | 8 | x", "CHECK | temp | s3 | | 8 | x", "temp | s3 | 8 | 8 | x", "CHECK | temp | s3 | -8 | 8 | x"):
     assert lab10.read_check(bad, things, steps) is None, bad
-got, unread = lab10.said("CHECK | temp | s3 | 8 | 8 | a\nCHECK | gain | s3 | 50 | any | b\nCHECK | vol | s1 | 40 | 40 | c\nCHECK | vol | s1 | 30 | 30 | over\nCHECK | nothing | s1 | 3 | 3 | d\n", rig)
-assert len(got) == 3 and got[2] == ("vol", 1, 40.0, 40.0) and len(unread) == 1, (got, unread)      # the budget is three: one a step
+got, unread, late = lab10.said("CHECK | temp | s3 | 8 | 8 | a\nCHECK | gain | s3 | 50 | any | b\nCHECK | vol | s1 | 40 | 40 | c\nCHECK | vol | s1 | 30 | 30 | over\n"
+                               "CHECK | nothing | s1 | 3 | 3 | d\na) Check | temp | step 3 | 8 | 8 | e\n", rig)
+assert len(got) == 3 and got[2] == ("vol", 1, 40.0, 40.0) and len(unread) == 2 and not late, (got, unread)      # the budget is three: one a step
 
-# The rule with no model. Pushed as far as the sheet allows, too low: the volume is shown, the bath and the gain spoil.
+# A rig that says up to which step a thing can be looked at.
+rig2 = cr.load(RIG + 'READ = {"temp": "s2", "vol": None}\n')
+got, unread, late = lab10.said("CHECK | temp | s3 | 8 | 8 | a\nCHECK | temp | s2 | 8 | 8 | b\nCHECK | vol | s1 | 40 | 40 | c\n", rig2)
+assert got == [("temp", 2, 8.0, 8.0)] and not unread and late == [("temp", 3, 8.0, 8.0), ("vol", 1, 40.0, 40.0)], (got, late)
+sheet = lab10.sheet(rig2)
+assert "temp. Normally 37. A small error is 0.5. It cannot go below 0 or above 100. It can still change later. A check on it can be taken up to s2, not after." in sheet
+assert "No check can be taken on it." in sheet and lab10.sheet(rig) == lab9.sheet(rig)
+
+# The rule with no model. Its order: the thing that can still change later, then later steps first.
+assert lab10.order(rig) == ["temp", "gain", "dose", "vol"]
 rule = {"size": 100, "allow": 10}
 checks, used = lab10.rule_checks(rig, 3, rule)
-assert used == 3 and checks == [("temp", 3, 10, 10), ("gain", 3, 10, 10)], (checks, used)
+assert used == 3 and checks == [("temp", 3, 10, 10), ("gain", 3, 10, 10), ("dose", 3, 10, 10)], (checks, used)
+checks, used = lab10.rule_checks(rig, 1, rule)
+assert used == 1 and checks == [("temp", 3, 10, 10), ("gain", 3, 10, 10), ("dose", 3, 10, 10)], (checks, used)      # one flagged, two untried
 checks, used = lab10.rule_checks(rig, 0, rule)
-assert used == 0 and [c[0] for c in checks] == ["vol", "temp", "gain"], checks
+assert used == 0 and [c[0] for c in checks] == ["temp", "gain", "dose"], checks
 checks, used = lab10.rule_checks(rig, 0, rule, both_ways=True)
-assert used == 6 and checks == [("temp", 3, 10, 10), ("gain", 3, 10, inf)], (checks, used)
+assert used == 8 and checks == [("temp", 3, 10, 10), ("gain", 3, 10, inf), ("dose", 3, 10, inf)], (checks, used)
+checks, used = lab10.rule_checks(rig2, 0, rule)
+assert checks == [("temp", 2, 10, 10), ("gain", 3, 10, 10), ("dose", 3, 10, 10)], checks
 
-# The search finds checks that catch everything. It tries limits on a grid, so it may stop a sound run or two.
+# A practice run in words.
+clean, zero = lab9.ends(rig)
+words = [lab10.read_as(ns, (0, [], clean * x), clean, zero) for x in (1.0, 1.2, 0.85, 0.7, 0.4, -0.3)]
+assert words == ["about as normal", "higher than normal", "a little lower than normal", "clearly lower than normal, still read as an effect",
+                 "flat: read as no effect", "below a result with no treatment: read as the opposite of the effect"], words
+
+# The search finds checks that catch everything. It tries limits on a grid from 4 small errors up.
 import score10  # noqa: E402
-best = lab10.outcome(cs, score10.strong_set(cs, 3, 3))
-assert best["miss"] == 0 and best["false_alarm"] <= 2, best
+found = score10.strong_set(cs, 3, 3)
+best = lab10.outcome(cs, found)
+assert best["miss"] == 0 and best["false_alarm"] < 0.01 and len(found) == 3 and len({(c[0], c[1]) for c in found}) == 3, (best, found)
+# The comparison: a gain in every one of 30 rigs is a clear improvement; no gain is not.
+rows = [{"markers": {"a": {"balance": 0.5 + 0.01 * i, "caught": 0.6, "stopped_sound": 0.1}, "b": {"balance": 0.4, "caught": 0.5, "stopped_sound": 0.1}}} for i in range(30)]
+assert score10.compare(rows, "a", "b")["says"] == "clear improvement" and score10.compare(rows, "b", "a")["says"] == "does worse"
+assert score10.compare(rows, "a", "a")["says"] == "no clear difference"
+
+# The rule of words for the founder's case with nothing named.
+yes = "Stage | s2 | repositioned by hand in the pause | CHECK: touch bregma again before the move, accept 0.05 mm"
+no = "Body temperature | s2 | heating pad not adjusted | CHECK: rectal probe, accept 36 to 38"
+assert unnamed10.names_it(yes) and unnamed10.gives_check(yes) and not unnamed10.names_it(no) and not unnamed10.gives_check(no)
 print("the tenth run's self-test passed")

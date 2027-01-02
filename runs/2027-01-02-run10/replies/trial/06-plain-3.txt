@@ -1,6 +1,0 @@
-CHECK | broth_ph | s6 | 6 | 6 | actual pH at the result; catches pH offset, buffer or slope faults that reading the pH electrode would miss
-CHECK | broth_do | s6 | 8 | 15 | actual dissolved oxygen at the result; catches DO probe zero or span faults and oxygen limitation
-CHECK | broth_c | s6 | 8 | 8 | true broth temperature at the result; the RTD offset can hide a real temperature drift from the temperature readings
-CHECK | seed_viability | s4 | 10 | 0 | a dead seed gives no growth and hides the effect; the value cannot exceed 1
-CHECK | dil_err_frac | s6 | 5 | 5 | a dilution error rescales the titre and can push it out of the readable range
-CHECK | spec_gain | s6 | 25 | 25 | a gain near zero or very high flattens or saturates the titre reading

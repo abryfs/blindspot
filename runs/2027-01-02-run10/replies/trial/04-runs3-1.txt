@@ -1,8 +1,0 @@
-CHECK | cpd_wait_min | s8 | 4 | any | waiting too short gave a flat result with every reading in range
-CHECK | knot_slip_mm | s8 | any | 8 | a knot that slips after the readings can flatten the result unseen
-CHECK | cpd_active_frac | s7 | 8 | any | a weak compound lowers the effect and no reading shows it
-CHECK | cpd_stock_mM | s7 | 8 | any | a weak stock lowers the dose and no reading shows it
-CHECK | cpd_pip_gain | s7 | 20 | any | a pipetting shortfall lowers the dose and no reading shows it
-CHECK | sens_mv_mm | s8 | 8 | any | sensitivity that drifts low after calibration shrinks the signal unseen
-CHECK | gas_co2_pct | s8 | any | 8 | CO2 that rises after the readings lowers the response unseen
-CHECK | cursor_off_mm | s8 | 15 | 15 | a cursor offset shifts the peak reading and no reading shows it

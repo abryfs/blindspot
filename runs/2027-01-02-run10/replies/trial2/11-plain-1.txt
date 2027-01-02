@@ -1,0 +1,7 @@
+CHECK | treated_frac | s4 | 9 | any | untreated or diluted powder dilutes the effect, and no reading sees it
+CHECK | furnace_o2_pct | s6 | any | 12 | oxygen from gas, leak or low flow lowers the loss temperature
+CHECK | ref_err_c | s7 | any | 3 | a stored reference reading high cancels a real shift but can pass its range
+CHECK | tc_off_c | s7 | 3 | any | the thermocouple can drift low after the Curie verification
+CHECK | balance_zero_mg | s7 | 7 | any | downward zero drift looks like early mass loss
+CHECK | cursor_off_pct | s7 | 5 | any | reading below 5 percent loss lowers the reported temperature
+CHECK | smoothing_shift_c | s7 | 6 | any | a downward smoothing shift hides the effect and nothing else reads it

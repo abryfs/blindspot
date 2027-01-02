@@ -1,0 +1,6 @@
+CHECK | list_match_frac | s6 | 12 | any | mismatched list went flat at 30 with no reading out of range
+CHECK | text_contrast | s1 | 13 | any | low contrast weakens the effect and no reading sees it
+CHECK | sacc_thresh_deg_s | s8 | any | 30 | high threshold clearly lowered the effect with readings in range
+CHECK | trials_cut_frac | s7 | any | 40 | heavy trial cutting removes the effect without any reading
+CHECK | region_pad_px | s8 | 14 | 60 | very wide or shrunken regions could dilute the effect unseen
+CHECK | screen_lum_cd | s7 | 23 | any | screen could go nearly dark after the photometer reading

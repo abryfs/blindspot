@@ -1,0 +1,7 @@
+CHECK | treated_frac | s4 | 9 | any | wrong or diluted powder would look like no effect
+CHECK | pan_residue_mg | s3 | any | 10 | residue burning off mimics early mass loss
+CHECK | furnace_o2_pct | s6 | any | 15 | oxygen from leak, gas or flow faults lowers the 5% temperature
+CHECK | tc_off_c | s6 | 3 | any | a late low temperature offset hides the shift
+CHECK | balance_zero_mg | s6 | 8 | any | zero drifting down after taring mimics early loss
+CHECK | cursor_off_pct | s7 | 5 | any | reading below 5% loss lowers the result
+CHECK | smoothing_shift_c | s7 | 8 | any | smoothing can shift the reported temperature down

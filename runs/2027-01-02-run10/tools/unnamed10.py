@@ -3,10 +3,14 @@
     python unnamed10.py jobs <work dir> <group>     ten calls; group is trial or counted
     python unnamed10.py read <work dir> <group>     keep the replies and count them by a rule of words
 
-No model reads the replies. A reply names the shift if one of its lines speaks of the hold (hold, wait, prepar, s2)
-and of something moving (shift, drift, mov, slip, bump, knock, displac, nudg, adjust). It gives the check if such a
-line also says to look again (re-touch, touch again, re-zero, re-check, re-measure, re-reference, back to, return to)
-at the zero (bregma, zero, landmark, reference). Every reply is kept so the count can be read against the words.
+No model reads the replies. A reply names the shift if one of its lines, before the word CHECK, speaks of the hold
+(hold, wait, pause, prepar, s2) and of something that moved (shift, drift, moved, movement, reposition, slip, bump,
+knock, displac, nudg). It gives the check if any of its lines, after the word CHECK, says to look again (re-touch, touch
+again, repeat, re-zero, re-check, re-measure, re-reference, back to, return to) at the zero (bregma, zero, landmark,
+reference). Every reply is kept so the count can be read against the words.
+
+The rule was mended once, after a reviewer read the ten try-out replies as a person and counted 7 and 9 where the
+first rule counted 8 and 7. So it is fitted to those ten replies. On the counted replies it is used as it stands.
 """
 import json
 import pathlib
@@ -19,19 +23,20 @@ import lab10  # noqa: E402
 from lab10 import RUN, cr  # noqa: E402
 
 MODEL, REPLIES = "sonnet", 10
-HOLD = re.compile(r"\b(hold|wait|prepar\w*|s2)\b", re.I)
-MOVES = re.compile(r"(shift|drift|mov|slip|bump|knock|displac|nudg|adjust)", re.I)
-AGAIN = re.compile(r"(re-?touch|touch\w*[^|]{0,40}\bagain|re-?zero|re-?check|re-?measure|re-?reference|back to|return to)", re.I)
+HOLD = re.compile(r"\b(hold\w*|wait\w*|paus\w*|prepar\w*|s2)\b", re.I)
+MOVES = re.compile(r"(shift|drift|moved|movement|reposition|slip|bump|knock|displac|nudg)", re.I)
+AGAIN = re.compile(r"(re-?touch|touch\w*[^|]{0,40}\bagain|repeat|re-?zero|re-?check|re-?measure|re-?reference|back to|return to)", re.I)
 ZERO = re.compile(r"(bregma|zero|landmark|reference)", re.I)
 
 
 def names_it(line):
-    return bool(HOLD.search(line) and MOVES.search(line))
+    head = line[:line.upper().index("CHECK")] if "CHECK" in line.upper() else line
+    return bool(HOLD.search(head) and MOVES.search(head))
 
 
 def gives_check(line):
     tail = line[line.upper().index("CHECK"):] if "CHECK" in line.upper() else ""
-    return names_it(line) and bool(AGAIN.search(tail) and ZERO.search(tail))
+    return bool(AGAIN.search(tail) and ZERO.search(tail))
 
 
 if __name__ == "__main__":

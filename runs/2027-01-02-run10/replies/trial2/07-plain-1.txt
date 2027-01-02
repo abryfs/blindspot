@@ -1,0 +1,8 @@
+CHECK | stray_ethanol_mg_l | s4 | any | 8 | added ethanol in the sample can mask a fall, and no reading isolates it
+CHECK | std_aliquot_ml | s2 | 6 | 6 | biases the standard and so the result, with no direct reading
+CHECK | sample_ml | s3 | 6 | 6 | scales the result directly, and the by-eye level is too coarse
+CHECK | std_ml | s3 | 6 | 6 | biases the calibration, and the by-eye level is too coarse
+CHECK | is_in_sample_ml | s3 | 7 | 7 | shifts the sample ratio within the wide IS area limits
+CHECK | is_in_std_ml | s3 | 7 | 7 | shifts the standard ratio within the wide IS area limits
+CHECK | baseline_draw_error_pa | s8 | 6 | 6 | integration offset distorts peak ratios and no reading sees it
+CHECK | sample_uncapped_min | s4 | any | 10 | ethanol can evaporate from the open sample before capping

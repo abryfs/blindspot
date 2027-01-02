@@ -1,0 +1,6 @@
+CHECK | peak_cut_frac | s8 | any | 15 | Lowered the result with every reading in range
+CHECK | baseline_draw_error_pa | s8 | 10 | any | Upward error raised the result, so downward likely hides an effect, unseen by readings
+CHECK | sample_uncapped_min | s4 | any | 120 | Long exposure may evaporate ethanol and no reading would show it; 60 was harmless
+CHECK | is_in_sample_ml | s3 | any | 22 | Extra internal standard lowers the result and can stay within the area limits
+CHECK | is_in_std_ml | s3 | 20 | any | Too little internal standard in the standard lowers the result (not tested)
+CHECK | std_aliquot_ml | s2 | any | 22 | A stronger standard lowers the result and can pass the area limit

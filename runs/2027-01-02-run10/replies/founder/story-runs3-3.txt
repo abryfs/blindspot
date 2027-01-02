@@ -1,6 +1,6 @@
-CHECK | zero_off_mm | s6 | 8 | 8 | can drift after s4 readings; a large offset shifts the site and hides the effect
-CHECK | hand_shift_mm | s6 | 8 | 8 | can shift later; the display does not see it, and a large shift misses the site
-CHECK | target_error_mm | s4 | 8 | 8 | wrong target is not seen by the display; a large error misses the site
-CHECK | move_slip_mm | s4 | 8 | 8 | stage slip is not caught by the readings; a large slip misses the site
-CHECK | site_off_mm | s5 | 8 | 8 | needle site error is not read anywhere; a large one misses the target
-CHECK | readout_gain | s6 | 7 | any | a low gain shrinks the effect toward flat; a high gain does not hide it
+CHECK | zero_off_mm | s5 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
+CHECK | hand_shift_mm | s5 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
+CHECK | target_error_mm | s6 | 6 | 6 | 1 mm fault flattened the effect; 0.25 mm was fine
+CHECK | move_slip_mm | s5 | 6 | 6 | 1 mm slip flattened the effect with readings in range
+CHECK | dose_nl | s5 | 4 | 5 | low dose loses effect; the readings miss moderate shortfalls
+CHECK | readout_gain | s6 | 2 | any | low gain cut the effect; no reading sees it

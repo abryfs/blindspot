@@ -11,20 +11,28 @@ import lab9  # noqa: E402
 from lab9 import cr, moments, lab8  # noqa: E402
 
 SIZES = lab9.GRID[::5]     # 81 sizes from 1 to 100 times the small error, evenly spread on a log scale
-QUARTER = 0.25             # the second answer: a run counts as spoiled once a quarter of the effect is lost
+QUARTER = 0.25             # a run that has lost less than a quarter of the effect is sound
+SMALL = 30                 # a second reading counts only sizes up to 30 small errors
 EPS = 1e-9
 
 
 def traced(rig, fault=None, lim=None):
     """One run, and what every thing really was at each step, at the moment that step's readings are taken."""
-    ns, snaps = cr.fresh(rig), []
+    ns, snaps, inside = cr.fresh(rig), [], []
     for s in ns["STEPS"]:
         def both(w, d, look, inner=ns.get("check_" + s["id"])):
-            snaps.append(dict(w))
-            if inner:
-                inner(w, d, look)
+            if not inside:      # a rig's own check may call another step's check to take a reading again: not a new step
+                snaps.append(dict(w))
+            inside.append(1)
+            try:
+                if inner:
+                    inner(w, d, look)
+            finally:
+                inside.pop()
         ns["check_" + s["id"]] = both
     res, looks, _ = cr.run(rig, fault, ns=ns, limits=lim)
+    if len(snaps) != len(ns["STEPS"]):
+        raise RuntimeError("the trace does not hold one snapshot for each step")
     return res, looks, snaps
 
 
@@ -32,35 +40,45 @@ def cases(rig):
     """Every fault the rig's own readings do not show.
 
     A case is one thing, one direction, one size. The fault can come in at several moments. A moment at which some
-    reading of the rig goes out of range is dropped: the rig shows that one by itself. What is left is kept as runs:
-    was the result flat, how much of the effect was lost, and how far every thing was from its normal value at each
-    step, in small errors. Runs that are the same in all of this are kept once, with a count.
+    reading of the rig goes out of range is dropped: the rig shows that one by itself. A fault set before a step
+    whose own work then sets the thing afresh never took hold, and is not a run at all. Dropped too is a moment at which the
+    result reads as the opposite of the effect, below a no-effect result by more than a quarter of the effect: that
+    is not a flat result. What is left is kept as runs: was the result flat, how much of the effect was lost, and
+    how far every thing was from its normal value at each step, in small errors. Runs that are the same in all of
+    this are kept once, with a count.
     A case with no run left is not a case: it cannot happen, or the rig always shows it."""
     ns = cr.fresh(rig)
     clean, zero = lab9.ends(rig)
-    base = traced(rig)[2]
+    _, base_looks, base = traced(rig)
+    seen = [x["value"] for x in base_looks]
+    owner = {v: k for k, s in enumerate(ns["STEPS"], 1) for v in ns["OWNS"][s["id"]]}
     typ, out = ns["TYPICAL"], []
     for v in ns["start"]()[0]:
         own, later = moments(ns, v)
         for sign in (1, -1):
             for m in SIZES:
-                runs, possible = {}, 0
+                runs, possible, opposite = {}, 0, 0
                 for moment in own + later:
                     try:
                         res, looks, snaps = traced(rig, (v, moment, sign * m * typ[v]), lab9.limits(ns, v))
-                    except TimeoutError:
+                    except (TimeoutError, RuntimeError):
                         raise
                     except Exception:
                         continue
+                    dev = tuple(sorted(((k, t), (a[t] - b[t]) / typ[t]) for k, (a, b) in enumerate(zip(snaps, base), 1)
+                                       for t in a if a[t] != b[t]))
+                    if res == clean and [x["value"] for x in looks] == seen and not any(k >= owner[v] for (k, _), _ in dev):
+                        continue      # wiped out by the step's own work: the fault never took hold
                     possible += 1
                     if not all(x["ok"] for x in looks):
                         continue
-                    dev = tuple(sorted(((k, t), (a[t] - b[t]) / typ[t]) for k, (a, b) in enumerate(zip(snaps, base), 1)
-                                       for t in a if a[t] != b[t]))
-                    loss = min(1.0, max(0.0, (clean - res) / (clean - zero)))
-                    key = (res < ns["FLAT"], loss, dev)
+                    lost = (clean - res) / (clean - zero)
+                    if lost > 1 + QUARTER:
+                        opposite += 1
+                        continue
+                    key = (res < ns["FLAT"], min(1.0, max(0.0, lost)), dev)
                     runs[key] = runs.get(key, 0) + 1
-                out.append({"thing": v, "sign": sign, "size": m, "possible": possible,
+                out.append({"thing": v, "sign": sign, "size": m, "possible": possible, "opposite": opposite,
                             "runs": [{"flat": f, "loss": loss, "dev": dict(dev), "n": n} for (f, loss, dev), n in runs.items()]})
     return out
 
@@ -71,36 +89,59 @@ def trips(check, run):
     return off < -check[2] - EPS or off > check[3] + EPS
 
 
-def spoiled(run, answer):
-    return run["loss"] >= QUARTER if answer == "quarter" else run["flat"]
+def kind(run, answer):
+    """One run as spoiled, sound, or between the two.
+    Spoiled: a real effect reads flat. Sound: less than a quarter of the effect is lost. Between: the result still
+    reads as an effect but a quarter or more of it is gone; stopping such a run is neither a catch nor a false alarm.
+    With answer 'quarter' there is no between: a quarter or more lost counts as spoiled."""
+    if run["flat"] or (answer == "quarter" and run["loss"] >= QUARTER):
+        return "spoiled"
+    return "sound" if run["loss"] < QUARTER else "between"
 
 
-def outcome(cs, checks, answer="flat"):
+def wobble(checks):
+    """The share of ordinary runs a set of checks stops. In an ordinary run every thing is a little off: about one
+    small error, as often up as down, spread as a normal curve. A check that allows 2 small errors each side stops
+    about 1 ordinary run in 20; one that allows 3, about 1 in 400."""
+    passed = 1.0
+    for _, _, below, above in checks:
+        passed *= max(0.0, 1.0 - 0.5 * math.erfc(below / math.sqrt(2)) - 0.5 * math.erfc(above / math.sqrt(2)))
+    return 1.0 - passed
+
+
+def outcome(cs, checks, answer="flat", upto=None):
     """The four outcomes for one rig and one set of checks.
 
     A flat result comes back with every reading of the rig in range. With the checks added:
       catch        a spoiled run that a check stops.      miss    a spoiled run no check stops.
       false alarm  a sound run that a check stops.         right   a sound run no check stops.
     A case counts as spoiled if the fault spoils the run at some moment. It is caught only if a check stops it at
-    every moment at which it spoils. A sound case is a false alarm if a check stops it at any moment.
+    every moment at which it spoils. A case that never spoils and is sound at every moment is a false alarm if a
+    check stops it at any moment. A case in between is left out.
+    Checks set so tight that they stop ordinary runs are charged for it: see wobble. That share of the sound cases
+    no check stopped counts as false alarms too.
     With answer 'moment', every moment is a case of its own, and the moments of one case share its weight.
-    With answer 'quarter', spoiled means a quarter of the effect lost, in place of a result read as flat."""
+    With answer 'quarter', spoiled means a quarter of the effect lost, in place of a result read as flat.
+    With upto, only sizes up to that many small errors are counted."""
     c = {"catch": 0.0, "miss": 0.0, "false_alarm": 0.0, "right": 0.0}
     for case in cs:
         runs = case["runs"]
-        if not runs:
+        if not runs or (upto is not None and case["size"] > upto):
             continue
         if answer == "moment":
             total = sum(r["n"] for r in runs)
             for r in runs:
-                hit = any(trips(ch, r) for ch in checks)
-                c[("catch" if hit else "miss") if r["flat"] else ("false_alarm" if hit else "right")] += r["n"] / total
+                hit, k = any(trips(ch, r) for ch in checks), kind(r, answer)
+                if k != "between":
+                    c[("catch" if hit else "miss") if k == "spoiled" else ("false_alarm" if hit else "right")] += r["n"] / total
             continue
-        bad = [r for r in runs if spoiled(r, answer)]
-        if bad:
-            c["catch" if all(any(trips(ch, r) for ch in checks) for r in bad) else "miss"] += 1
-        else:
+        kinds = [kind(r, answer) for r in runs]
+        if "spoiled" in kinds:
+            c["catch" if all(any(trips(ch, r) for ch in checks) for r, k in zip(runs, kinds) if k == "spoiled") else "miss"] += 1
+        elif "between" not in kinds:
             c["false_alarm" if any(trips(ch, r) for r in runs for ch in checks) else "right"] += 1
+    w = wobble(checks)
+    c["false_alarm"], c["right"] = c["false_alarm"] + w * c["right"], (1 - w) * c["right"]
     sp, so = c["catch"] + c["miss"], c["false_alarm"] + c["right"]
     c["caught"] = c["catch"] / sp if sp else 0.0
     c["stopped_sound"] = c["false_alarm"] / so if so else 0.0
@@ -110,21 +151,25 @@ def outcome(cs, checks, answer="flat"):
 
 
 def key(rig, cs=None):
-    """What is fixed about one rig before the mapper is asked: for each thing, how many of its cases the rig shows by
-    itself, how many spoil the run in silence, how many are sound, and the smallest size that spoils in each direction."""
+    """What is fixed about one rig before the mapper is asked: for each thing, how many of its cases cannot happen,
+    how many the rig shows by itself, how many only ever read as the opposite of the effect, how many spoil the run
+    in silence, how many are sound, how many lie between, and the smallest size that spoils in each direction."""
     ns = cr.fresh(rig)
     cs = cases(rig) if cs is None else cs
     owner = {v: s for s, vs in ns["OWNS"].items() for v in vs}
-    things = {v: {"cannot": 0, "shown": 0, "spoiled": 0, "sound": 0, "spoils_from": {"up": None, "down": None}} for v in ns["start"]()[0]}
+    names = ("cannot", "shown", "opposite", "spoiled", "between", "sound")
+    things = {v: dict({n: 0 for n in names}, spoils_from={"up": None, "down": None}) for v in ns["start"]()[0]}
     for case in cs:
         t = things[case["thing"]]
-        kind = "cannot" if not case["possible"] else "shown" if not case["runs"] else "spoiled" if any(r["flat"] for r in case["runs"]) else "sound"
-        t[kind] += 1
+        kinds = [kind(r, "flat") for r in case["runs"]]
+        k = ("cannot" if not case["possible"] else ("opposite" if case["opposite"] else "shown") if not kinds else
+             "spoiled" if "spoiled" in kinds else "between" if "between" in kinds else "sound")
+        t[k] += 1
         way = "up" if case["sign"] > 0 else "down"
-        if kind == "spoiled" and (t["spoils_from"][way] is None or case["size"] < t["spoils_from"][way]):
+        if k == "spoiled" and (t["spoils_from"][way] is None or case["size"] < t["spoils_from"][way]):
             t["spoils_from"][way] = case["size"]
-    return {"name": ns["NAME"], "steps": [s["id"] for s in ns["STEPS"]], "owner": owner, "later": lab8.later_things(ns), "things": things,
-            "spoiled": sum(t["spoiled"] for t in things.values()), "sound": sum(t["sound"] for t in things.values())}
+    return dict({"name": ns["NAME"], "steps": [s["id"] for s in ns["STEPS"]], "owner": owner, "later": lab8.later_things(ns), "things": things},
+                **{n: sum(t[n] for t in things.values()) for n in names})
 
 
 def budget(rig):
@@ -132,9 +177,41 @@ def budget(rig):
     return len(cr.fresh(rig)["STEPS"])
 
 
+def window(ns, v):
+    """The number of the last step at which a separate look at this thing can be taken. A rig written by the
+    world-maker sets no such limit: the last step. The hand-made rig of the founder's case sets one for each thing."""
+    ids = [s["id"] for s in ns["STEPS"]]
+    if v not in ns.get("READ", {}):
+        return len(ids)
+    return ids.index(ns["READ"][v]) + 1 if ns["READ"][v] else 0      # 0: no look can be taken at all
+
+
 def sheet(rig):
-    """The ninth run's sheet, with no lab note."""
-    return lab9.sheet(rig)
+    """The ninth run's sheet, with no lab note. Where the rig says up to which step a thing can be looked at, so does the sheet."""
+    ns, out = cr.fresh(rig), []
+    for line in lab9.sheet(rig).splitlines():
+        m = re.match(r"   Can be off here: (\w+)\.", line)
+        if m and m.group(1) in ns.get("READ", {}):
+            line += f" A check on it can be taken up to {ns['READ'][m.group(1)]}, not after." if ns["READ"][m.group(1)] else " No check can be taken on it."
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def read_as(ns, run, clean, zero):
+    """A practice run's result as a lab would read it, not as an exact number."""
+    lost, res = (clean - run[2]) / (clean - zero), run[2]
+    if lost > 1 + QUARTER:
+        return "below a result with no treatment: read as the opposite of the effect"
+    if res < ns["FLAT"]:
+        return "flat: read as no effect"
+    if lost >= QUARTER:
+        return "clearly lower than normal, still read as an effect"
+    if lost > lab9.SHOWN:
+        return "a little lower than normal"
+    return "higher than normal" if lost < -lab9.SHOWN else "about as normal"
+
+
+lab9.read_as = read_as      # the ninth run's practice runs, told in this run's words
 
 
 CHECKISH = re.compile(r"^[\W_]*(?:\d+[\W_]+)?CHECK\b", re.I)
@@ -163,30 +240,36 @@ def read_check(line, things, steps):
 
 
 def said(reply, rig):
-    """The checks a reply gives, in order, up to the budget; and the CHECK lines that could not be read."""
+    """The checks a reply gives, in order, up to the budget; the CHECK lines that could not be read; and the checks
+    set at a step after the last one at which that thing can be looked at. Those are not used and still count
+    towards the budget."""
     ns = cr.fresh(rig)
     things, steps = set(ns["start"]()[0]), [s["id"].lower() for s in ns["STEPS"]]
-    lines = [x for x in reply.splitlines() if CHECKISH.match(x.replace("\\_", "_").strip()) and not re.search(r"name of the thing", x, re.I)]
+    lines = [x for x in reply.splitlines() if (CHECKISH.match(x.replace("\\_", "_").strip()) or (x.count("|") >= 4 and re.search(r"check", x, re.I)))
+             and not re.search(r"name of the thing", x, re.I)]
     got = [read_check(x, things, steps) for x in lines]
-    return [g for g in got if g][:budget(rig)], [x for x, g in zip(lines, got) if not g]
+    kept = [g for g in got if g][:budget(rig)]
+    return [g for g in kept if g[1] <= window(ns, g[0])], [x for x, g in zip(lines, got) if not g], [g for g in kept if g[1] > window(ns, g[0])]
 
 
 def order(rig):
-    """The order in which a rule with no model takes the things: one thing a step in turn, in the order of the sheet,
-    a thing that cannot change later first."""
+    """The order in which a rule with no model takes the things. First the things that can still change later, those
+    of later steps first. Then the rest, those of later steps first. Within a step, the order of the sheet.
+    Of nine orders tried on the ninth run's 30 rigs, this one gave the rule its highest score."""
     ns = cr.fresh(rig)
     late = lab8.later_things(ns)
-    per = [sorted(ns["OWNS"][s["id"]], key=lambda v: v in late) for s in ns["STEPS"]]
-    return [p[d] for d in range(max(map(len, per))) for p in per if len(p) > d]
+    things = [(v in late, k) for k, s in enumerate(ns["STEPS"]) for v in ns["OWNS"][s["id"]]]
+    names = [v for s in ns["STEPS"] for v in ns["OWNS"][s["id"]]]
+    return [names[i] for i in sorted(range(len(names)), key=lambda i: (not things[i][0], -things[i][1], i))]
 
 
 def rule_checks(rig, runs_allowed, rule, both_ways=False):
-    """The rival with no model. Every check it adds is at the last step.
+    """The rival with no model. Every check it adds is at the last step at which the thing can be looked at.
 
     With practice runs: it takes the things in order and gives each one run, too low, at the largest size the sheet
     allows (100 small errors, or as far as the thing's limit if that is nearer); if the thing cannot go even one
-    small error lower, too high. A thing whose run came back flat with every reading in range gets
-    a check, which allows a fixed number of small errors on both sides. When the runs or the things are used up and
+    small error lower, too high. A thing whose run came back flat, or as the opposite
+    of the effect, with every reading in range gets a check, which allows a fixed number of small errors on both sides. When the runs or the things are used up and
     checks are left over, things it had no run for get them, in order. With no practice runs it checks the first
     things in order.
 
@@ -194,7 +277,7 @@ def rule_checks(rig, runs_allowed, rule, both_ways=False):
     A check then limits only the side, or sides, on which the run came back flat in silence."""
     ns = cr.fresh(rig)
     clean, zero = lab9.ends(rig)
-    usual, last = lab9.normal(rig), len(ns["STEPS"])
+    usual = lab9.normal(rig)
     flagged, tried, used = {}, set(), 0
     for v in order(rig):
         if used >= runs_allowed and not both_ways:
@@ -211,12 +294,13 @@ def rule_checks(rig, runs_allowed, rule, both_ways=False):
             if rs:
                 used += 1
                 tried.add(v)
-                if any(not r[1] and r[2] < ns["FLAT"] for r in rs):
+                if any(not r[1] and r[2] < ns["FLAT"] for r in rs):      # flat, or the opposite of the effect
                     flagged.setdefault(v, set()).add(sign)
                 if not both_ways:
                     break
     a = rule["allow"]
     if both_ways:
-        return [(v, last, a if -1 in flagged[v] else math.inf, a if 1 in flagged[v] else math.inf) for v in list(flagged)[:budget(rig)]], used
-    picks = (list(flagged) + [v for v in order(rig) if v not in tried])[:budget(rig)]
-    return [(v, last, a, a) for v in picks], used
+        return [(v, window(ns, v), a if -1 in flagged[v] else math.inf, a if 1 in flagged[v] else math.inf)
+                for v in [v for v in flagged if window(ns, v)][:budget(rig)]], used
+    picks = [v for v in list(flagged) + [v for v in order(rig) if v not in tried] if window(ns, v)][:budget(rig)]
+    return [(v, window(ns, v), a, a) for v in picks], used

@@ -1,8 +1,0 @@
-CHECK | stock_mM | s1 | 10 | 10 | stock concentration is not read and sets the dose
-CHECK | stock_ul | s1 | 10 | 10 | stock volume is not read and sets the dose
-CHECK | lines_swapped_frac | s5 | any | 15 | swapped lines mix treated and vehicle and are not read
-CHECK | leak_frac | s8 | any | 15 | a leak cuts compound delivery and can develop after the pressure readings
-CHECK | degraded_frac | s8 | any | 15 | compound breakdown lowers the dose and is not read
-CHECK | sorbed_frac | s8 | any | 8 | compound lost to tubing or chip walls lowers the dose and is not read
-CHECK | chip_temp_c | s8 | 10 | 10 | the display can hide a real chip temperature shift through sensor offset
-CHECK | stray_light_counts | s8 | any | 20 | stray light adds equally to both channels and squeezes the ratio toward 1

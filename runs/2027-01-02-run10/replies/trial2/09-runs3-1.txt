@@ -1,0 +1,8 @@
+CHECK | tube_c | s3 | 3 | 3 | tube temperature; also catches bath and lag faults
+CHECK | cell_viable | s1 | 3 | any | fewer live cells lowers count silently
+CHECK | competency | s1 | 2.5 | any | low competency lowers count silently
+CHECK | thaw_warm_c | s1 | any | 4 | warm thaw kills cells, no reading sees it
+CHECK | mix_fraction | s2 | 4 | any | poor DNA mixing lowers count, unseen
+CHECK | membrane_reseal | s4 | 4 | any | poor reseal lowers count, unseen
+CHECK | spread_survival | s6 | 4 | any | cell loss on spreading is unseen
+CHECK | counter_gain | s8 | 4 | any | low gain undercounts colonies, unseen

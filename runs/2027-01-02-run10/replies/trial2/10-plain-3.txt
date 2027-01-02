@@ -1,0 +1,8 @@
+CHECK | stock_length_bp | s1 | 3 | any | degraded input already sits in the window and no reading sees it
+CHECK | ladder_scale | s8 | 3.5 | 3.5 | mis-sizing moves the 150-700 bp window unnoticed
+CHECK | baseline_fu | s8 | 5 | 5 | baseline offset distorts the lane percentage and can flatten differences
+CHECK | joint_loose_frac | s6 | any | 5 | a loose probe can draw normal power but shear poorly
+CHECK | amplitude_gain | s6 | 4 | 4 | the display shows the setting, not the true amplitude, which can drift
+CHECK | foam_frac | s6 | any | 4 | foam forming after the early look cuts shearing
+CHECK | tip_height_mm | s6 | 3 | 4 | the probe can move after it was judged by eye
+CHECK | tip_pitting_frac | s6 | any | 5 | a tip worn during the run delivers less energy

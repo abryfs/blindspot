@@ -1,0 +1,8 @@
+CHECK | stray_ethanol_mg_l | s4 | any | 8 | added ethanol in the sample can mask a fall, and no reading isolates it
+CHECK | sample_ml | s3 | 7 | 7 | result scales with sample volume, and the by-eye reading is too wide
+CHECK | std_ml | s3 | 7 | 7 | standard volume scales every result, and the by-eye reading is too wide
+CHECK | is_in_sample_ml | s3 | 7 | 7 | shifts the sample ratio while the internal standard area stays in range
+CHECK | is_in_std_ml | s3 | 7 | 7 | shifts the calibration ratio while the area stays in range
+CHECK | std_aliquot_ml | s2 | 7 | 7 | sets the standard concentration, also catching pipette bias
+CHECK | ethanol_purity_frac | s2 | 25 | any | impure ethanol biases the calibration and no reading sees it
+CHECK | baseline_draw_error_pa | s8 | 8 | 8 | integration offset distorts the sample ethanol area, which has no reading

@@ -1,7 +1,0 @@
-CHECK | cell_temp_c | s7 | 3 | 3 | true cell temperature sets both rates, and probe offsets can hide a drift
-CHECK | buffer_ph | s2 | 6 | 6 | the pH meter offset can hide a true pH shift that changes the enzyme rate
-CHECK | activator_um | s3 | 10 | any | too little activator hides the effect, and no reading looks at its concentration
-CHECK | activator_dissolved_frac | s7 | 10 | any | undissolved activator lowers the effective dose, and turbidity is only saved
-CHECK | activator_adsorbed_frac | s7 | any | 10 | activator lost to surfaces lowers the dose and can hide the effect
-CHECK | enzyme_active_frac | s7 | 5 | any | loss of active enzyme cuts the rates and can mask the increase
-CHECK | sample_lag_c | s4 | 3 | 3 | the sample temperature can differ from the block probes

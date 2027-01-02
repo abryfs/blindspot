@@ -1,0 +1,50 @@
+TRY | sample_ml | down | 30
+  Set 1.2 too low at its own step: the result was clearly lower than normal, still read as an effect. Out of range: liquid level in the sample vial by eye, ml read 4.3, accepted 4.5 to 6.5.
+TRY | is_in_sample_ml | up | 30
+  Set 0.15 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | is_in_std_ml | down | 30
+  Set 0.15 too low at its own step: the result was clearly lower than normal, still read as an effect. Every reading was in range.
+TRY | std_ml | up | 30
+  Set 1.2 too high at its own step: the result was a little lower than normal. Out of range: liquid level in the standard vial by eye, ml read 6.7, accepted 4.5 to 6.5.
+TRY | std_aliquot_ml | up | 30
+  Set 0.3 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | ethanol_weighed_mg | up | 8
+  Set 16 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | balance_error_mg | down | 60
+  Set 18 too low at its own step: the result was about as normal. Out of range: balance reading of a 1000 mg check weight, mg read 982, accepted 998.5 to 1002.
+TRY | stock_flask_ml | down | 30
+  Set 3 too low at its own step: the result was about as normal. Out of range: stock level against the flask mark by eye, ml read 97, accepted 99 to 101.
+TRY | ethanol_purity_frac | down | 50
+  Set 0.1 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | is_conc_mg_l | down | 30
+  Set 300 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | pipette_error_frac | down | 30
+  Set 0.18 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | sample_cap_slack_mm | up | 20
+  Set 0.6 too high at its own step: the result was higher than normal. Out of range: sample cap turns under the fingers, 1 is yes read 1, accepted 0 to 0.5; sampler pressure sensor while holding the sample vial, kPa read 54.88, accepted 85 to 115; internal standard area in the sample, pA s read 257.2, accepted 480 to 960.
+TRY | std_cap_slack_mm | up | 20
+  Set 0.6 too high at its own step: the result was a little lower than normal. Out of range: standard cap turns under the fingers, 1 is yes read 1, accepted 0 to 0.5; sampler pressure sensor while holding the standard vial, kPa read 54.88, accepted 85 to 115; ethanol area in the standard, pA s read 191.6, accepted 300 to 600; internal standard area in the standard, pA s read 257.7, accepted 480 to 960.
+TRY | sample_uncapped_min | up | 60
+  Set 60 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_ethanol_mg_l | up | 100
+  Set 50 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | carryover_frac | up | 50
+  Set 0.05 too high at its own step: the result was about as normal. Out of range: ethanol area in the blank run after a standard, pA s read 22.82, accepted 0 to 5.
+TRY | sample_salt_g | down | 20
+  Set 1 too low at its own step: the result was about as normal. Out of range: top-pan balance reading of salt for the sample vial, g read 1, accepted 1.8 to 2.2.
+TRY | needle_block_frac | up | 20
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: internal standard area in the sample, pA s read 287.6, accepted 480 to 960.
+TRY | shake_rpm | down | 20
+  Set 200 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | hs_time_min | down | 50
+  Set 10 too low at its own step: the result was about as normal. Out of range: vial heating time in the sampler log, min read 20, accepted 29 to 31.
+TRY | peak_cut_frac | up | 20
+  Set 0.2 too high at its own step: the result was a little lower than normal. Every reading was in range.
+TRY | baseline_draw_error_pa | up | 20
+  Set 10 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | inlet_leak_ml_min | up | 50
+  Set 10 too high at its own step: the result was about as normal. Out of range: inlet leak test, flow needed to hold pressure with the split closed, ml/min read 15, accepted 4 to 6.5.
+  Set 10 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | fid_gain | down | 10
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.

@@ -6,7 +6,7 @@
 The group is 'counted' unless given. A trial group takes its kinds from kinds-<group>.json.
 
 A rig that breaks the form or fails with an error is sent back once with the reason. A rig in which every
-step comes out watched, or every step blind, or no fault spoils the run in silence, is set aside without a word, so the world-maker is never told
+step comes out watched, or every step blind, or fewer than ten faults spoil the run in silence, is set aside without a word, so the world-maker is never told
 what the machine measures. A kind the world-maker declines to write, asked twice, is dropped. A dropped
 kind is replaced by the next spare kind.
 """
@@ -38,6 +38,9 @@ def source_of(path):
     if text.startswith("```"):
         text = "\n".join(line for line in text.splitlines() if not line.startswith("```"))
     return text + "\n"
+
+
+FEWEST = 10      # a rig is kept only if at least this many cases spoil the run in silence
 
 
 def verdict(source):
@@ -76,10 +79,12 @@ def verdict(source):
         if not lab9.can_rise(rig):
             return ("No error in any number of w ever makes the result read higher than a run with nothing wrong. result() must return the number "
                     "the instrument reports, which an error can push up as well as down. It must not be a score of how close the run came to an expected value.")
-        if not lab10.key(rig)["spoiled"]:
-            return "SET ASIDE: no fault spoils the run in silence"
+        if lab10.key(rig)["spoiled"] < FEWEST:
+            return f"SET ASIDE: fewer than {FEWEST} faults spoil the run in silence"
     except TimeoutError:
         return "It cannot be used: it runs for too long. Keep every act and check to plain arithmetic with no long loops."
+    except Exception as e:
+        return f"It cannot be used: {type(e).__name__}: {e}"
     finally:
         signal.alarm(0)
     return ""

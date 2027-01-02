@@ -1,9 +1,0 @@
-CHECK | cake_active_frac | s1 | 15 | any | low active fraction in the cake would hide a real effect, and no reading sees it
-CHECK | foam_denatured_frac | s4 | any | 25 | denatured protein still reads on A280 and is not seen in the reading
-CHECK | a280_path_mm | s5 | 15 | 15 | wrong path length gives the wrong stock concentration and final dose
-CHECK | top_up_ml | s5 | 25 | 25 | top-up volume sets the final concentration, and no reading tests it
-CHECK | tube_bound_frac | s6 | any | 20 | protein lost to the tube walls lowers the dose, and the tube weight does not show it
-CHECK | aliquot_ul | s6 | 20 | any | a small aliquot lowers the dose, and a balance error can hide it from the weight reading
-CHECK | diluent_ph | s3 | 10 | 10 | wrong pH harms the protein, and the electrode offset can hide it from the pH reading
-CHECK | freezer_c | s9 | any | 20 | a warm freezer degrades the protein, and probe offsets can hide it from the readings
-CHECK | incubator_c | s9 | 8 | 8 | wrong incubation temperature cuts enzyme activity, and the probe offset can hide it from the displays

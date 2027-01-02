@@ -1,8 +1,0 @@
-CHECK | lines_swapped_frac | s5 | any | 8 | a swap of 0.2 hid the effect with all readings in range; no reading sees it
-CHECK | stock_mM | s1 | 12 | any | too little compound could flatten the result; no reading sees it
-CHECK | stock_ul | s1 | 12 | any | too little compound could flatten the result; the medium-level reading does not see it
-CHECK | degraded_frac | s8 | any | 25 | heavy loss of compound could flatten the result; no reading sees it, and it can change later
-CHECK | sorbed_frac | s6 | any | 20 | heavy sorption could flatten the result; no reading sees it
-CHECK | chip_temp_c | s8 | 30 | 30 | chip temperature can drift or be hidden by a sensor offset, and the display does not see it
-CHECK | co2_pct | s8 | 30 | 30 | CO2 can drift or be hidden by a sensor offset, and the display does not see it
-CHECK | channel_height_um | s2 | 30 | any | a very shallow channel lowered the result with no reading out of range, and a larger fault could flatten it

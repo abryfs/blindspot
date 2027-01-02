@@ -1,0 +1,8 @@
+CHECK | list_match_frac | s6 | 18 | any | mismatched sentences dilute the rare-common difference, and no reading sees it
+CHECK | text_shift_x_px | s6 | 12 | 12 | text drawn sideways of its word regions misassigns target fixations
+CHECK | text_shift_y_px | s6 | 14 | 14 | vertical text offset can drop fixations out of the regions
+CHECK | region_shift_px | s8 | 12 | 12 | shifted parsing regions credit neighbouring words as targets
+CHECK | region_pad_px | s8 | 7 | 35 | shrunken or hugely padded regions weaken the target measure
+CHECK | eye_screen_cm | s8 | 10 | 10 | a later distance change rescales gaze, which a central drift check misses
+CHECK | eye_cam_cm | s8 | 10 | 10 | a later camera distance change alters gain away from the centre
+CHECK | text_contrast | s1 | 20 | any | very faint text disrupts reading, and the white-screen photometer cannot see it

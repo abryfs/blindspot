@@ -1,0 +1,7 @@
+CHECK | furnace_o2_pct | s6 | any | 5 | oxygen from leak, gas or low flow lowers the loss temperature
+CHECK | tc_off_c | s6 | 3 | 3 | thermocouple can drift after the Curie verification
+CHECK | treated_frac | s4 | 6 | any | diluted or wrong powder hides the effect
+CHECK | balance_zero_mg | s6 | 5 | any | downward zero drift after taring mimics early mass loss
+CHECK | hang_drag_frac | s6 | any | 5 | drag arising after taring distorts the mass curve
+CHECK | cursor_off_pct | s7 | 5 | any | reading below 5 percent loss gives too low a temperature
+CHECK | smoothing_shift_c | s7 | 7 | any | smoothing can pull the reported temperature down unseen

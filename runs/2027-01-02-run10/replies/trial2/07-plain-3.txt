@@ -1,0 +1,8 @@
+CHECK | stray_ethanol_mg_l | s4 | any | 8 | extra ethanol in the sample can mask a real drop, and no reading sees it
+CHECK | sample_uncapped_min | s4 | any | 10 | evaporation before capping lowers sample ethanol unseen
+CHECK | is_in_sample_ml | s3 | 6 | 6 | directly scales the result, and the area window is very wide
+CHECK | sample_ml | s3 | 7 | 7 | directly scales the result, and the by-eye level is too coarse
+CHECK | is_in_std_ml | s3 | 6 | 6 | biases the standard ratio used to calculate the result
+CHECK | std_ml | s3 | 7 | 7 | biases the standard response, and the by-eye level is too coarse
+CHECK | std_aliquot_ml | s2 | 6 | 6 | wrong standard concentration rescales the result
+CHECK | baseline_draw_error_pa | s8 | 8 | 8 | misdrawn baseline can shift the sample peak, whose area has no reading

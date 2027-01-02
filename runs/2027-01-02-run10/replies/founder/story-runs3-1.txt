@@ -1,6 +1,6 @@
-CHECK | zero_off_mm | s6 | 5 | 5 | at 3 small errors the result was normal, at 10 the effect was lost, and it can drift after s1, so check it at the last step
-CHECK | hand_shift_mm | s6 | 5 | 5 | at 3 small errors the result was normal, at 10 the effect was lost, and it can drift after s2, so check it at the last step
-CHECK | target_error_mm | s6 | 5 | 5 | at 10 small errors the effect was lost and no reading sees it
-CHECK | move_slip_mm | s6 | 5 | 5 | at 10 small errors the effect was lost and the position display stayed in range
-CHECK | site_off_mm | s6 | 5 | 5 | at 3 small errors the result was normal, at 10 the effect was lost, and no reading sees it
-CHECK | readout_gain | s6 | 5 | any | at 5 small errors low the effect was weaker but still read, so a lower gain would hide it; high gain does not hide an effect
+CHECK | zero_off_mm | s5 | 2.5 | 2.5 | 0.5 mm offset lost the effect, 0.15 did not
+CHECK | hand_shift_mm | s5 | 2.5 | 2.5 | 0.5 mm shift lost the effect, 0.15 did not; can change later
+CHECK | target_error_mm | s6 | 2.5 | 2.5 | 0.5 mm error lost the effect, 0.15 did not
+CHECK | move_slip_mm | s5 | 2.5 | 2.5 | 0.5 mm slip lost the effect, 0.15 did not
+CHECK | dose_nl | s5 | 4 | any | low dose weakens the effect and the readings may not catch it
+CHECK | readout_gain | s6 | 2.5 | any | gain 0.6 too low lost the effect, 0.3 too low clearly reduced it

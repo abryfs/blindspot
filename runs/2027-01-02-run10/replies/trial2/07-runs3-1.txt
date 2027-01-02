@@ -1,0 +1,6 @@
+CHECK | is_in_sample_ml | s3 | any | 16 | extra internal standard lowers the result unseen
+CHECK | is_in_std_ml | s3 | 16 | any | too little standard-vial IS lowers the result unseen
+CHECK | std_aliquot_ml | s2 | any | 16 | a strong standard lowers the reported value unseen
+CHECK | peak_cut_frac | s8 | any | 15 | cut peaks lose ethanol area with no reading
+CHECK | baseline_draw_error_pa | s8 | 12 | any | a wrong baseline can shrink the ethanol peak
+CHECK | std_ml | s3 | any | 20 | extra standard volume can pass the level reading

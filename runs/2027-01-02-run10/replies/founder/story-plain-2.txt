@@ -1,6 +1,6 @@
-CHECK | zero_off_mm | s6 | 6 | 6 | zero error shifts the whole injection site, and it can drift after s1
-CHECK | hand_shift_mm | s6 | 6 | 6 | animal shift moves the brain from the target, and it can drift after s2
-CHECK | target_error_mm | s6 | 6 | 6 | a wrong target puts the dose in the wrong place, and the display may not show it
-CHECK | move_slip_mm | s6 | 6 | 6 | stage slip puts the needle off target
-CHECK | site_off_mm | s6 | 6 | 6 | a site error at injection misplaces the dose, and no reading sees it
-CHECK | readout_gain | s6 | 5 | any | a low gain shrinks a real effect
+CHECK | zero_off_mm | s5 | 3 | 3 | a bad zero shifts the target, so the needle misses
+CHECK | hand_shift_mm | s5 | 3 | 3 | the animal moving during prep shifts the target, and no reading sees it
+CHECK | target_error_mm | s6 | 3 | 3 | a wrong computed target is invisible to the display readings
+CHECK | move_slip_mm | s5 | 3 | 3 | stage slip can put the needle off target
+CHECK | dose_nl | s5 | 3 | 3 | a wrong dose can reduce the effect
+CHECK | readout_gain | s6 | 3 | any | a low gain hides a real effect

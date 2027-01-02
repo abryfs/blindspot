@@ -1,8 +1,0 @@
-CHECK | tube_shift_pos | s1 | 0.5 | 0.5 | any whole-position shift misassigns identities, and the scan cannot see it
-CHECK | hand_swapped_frac | s1 | any | 10 | swaps above about 0.2 dilute the group difference, unseen by any reading
-CHECK | sort_lag_tubes | s5 | 0.5 | 0.5 | a lag sends tubes to the wrong group after the scan
-CHECK | racks_swapped_frac | s5 | any | 5 | swaps above about 0.25 strongly shrink the difference
-CHECK | treated_bay_extra_c | s7 | 12 | 12 | treated-only temperature bias that the deck log does not see
-CHECK | deck_c | s7 | 11 | 20 | a deck sensor offset can hide freezing or marker-degrading warmth
-CHECK | aliquot_ul | s7 | 30 | 50 | a badly wrong set volume can shrink or saturate the assay signal
-CHECK | mix_turns | s7 | 5 | any | poorly mixed tubes give unrepresentative aliquots, and nothing reads this

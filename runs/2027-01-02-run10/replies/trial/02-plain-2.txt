@@ -1,8 +1,0 @@
-CHECK | stock_mM | s1 | 10 | 10 | Compound dose wrong by more than about 30% would hide the effect; no reading covers it
-CHECK | stock_ul | s1 | 15 | 15 | Compound dose wrong by more than about 25% would hide the effect; no reading covers it
-CHECK | lines_swapped_frac | s5 | any | 20 | Swapped compound and vehicle lines hide the effect, and no reading sees this
-CHECK | sorbed_frac | s6 | any | 15 | Compound lost to sorption lowers the delivered dose and is not read
-CHECK | degraded_frac | s8 | any | 15 | Compound degradation, which can develop up to the end, lowers the effective dose and is not read
-CHECK | stray_light_counts | s8 | any | 40 | Stray light compresses the brightness ratio toward 1 and the grey-value reading does not catch it
-CHECK | chip_temp_c | s8 | 10 | 10 | True chip temperature can drift or be masked by the sensor offset, changing the cell response
-CHECK | co2_pct | s8 | 10 | 10 | True CO2 can drift or be masked by the sensor offset, changing the cell response
