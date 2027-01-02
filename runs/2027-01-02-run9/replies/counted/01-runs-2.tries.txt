@@ -1,0 +1,20 @@
+TRY | thaw_stand_min | up | 100
+  Set 200 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | rack_c | up | 40
+  Set 40 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | vial_c | up | 22
+  Set 22 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 22 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | stand_min | up | 100
+  Set 100 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | incubator_probe_off_c | up | 20
+  Set 6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | reader_gain_err_frac | down | 50
+  Set 0.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | well_ul | down | 25
+  Set 50 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | wetted_frac | down | 60
+  Set 0.3 too low at its own step: the result was about as normal. Out of range: undissolved material seen against the light, score 0 to 3 read 3, accepted 0 to 0.5; stock concentration from A280, mg/ml read 0.7793, accepted 0.8 to 1.2.
+TRY | freeze_min | up | 100
+  Set 50 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

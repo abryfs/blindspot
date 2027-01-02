@@ -1,0 +1,15 @@
+TRY | activator_dissolved_frac | down | 20
+  Set 0.4 too low at its own step: the result was about as normal. Out of range: activator solution turbidity, A600 read 0.084, accepted -0.01 to 0.03.
+  Set 0.4 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | mixer_blocked_frac | up | 15
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | swap_flush_ul | down | 2.5
+  Set 75 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | dmso_extra_pct | up | 30
+  Set 3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | shot_volume_ul | down | 10
+  Set 50 too low at its own step: the result was about as normal. Out of range: drive time from ram position trace, ms read 7, accepted 10 to 14; drive time from ram position trace, ms read 7, accepted 10 to 14.
+TRY | trigger_late_ms | up | 25
+  Set 5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Every reading was in range.

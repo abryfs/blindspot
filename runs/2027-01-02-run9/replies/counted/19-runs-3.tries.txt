@@ -1,0 +1,22 @@
+TRY | medium_gas_mg_l | up | 12
+  Set 4.8 too high at its own step: the result was about as normal. Out of range: dissolved oxygen meter in the degassed medium, mg/l read 8.2, accepted 0 to 5.
+  Set 4.8 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | medium_ph | down | 40
+  Set 0.8 too low at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter in the finished medium read 6, accepted 6.75 to 6.85.
+  Set 0.8 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | medium_ph | up | 40
+  Set 0.8 too high at its own step: the result was about as normal. Out of range: pH meter in the finished medium read 7.6, accepted 6.75 to 6.85.
+  Set 0.8 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | rinse_left_frac | up | 10
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | pool_ml | up | 100
+  Set 100 too high at its own step: the result was higher than normal. Out of range: pool level against the bottle graduations, ml read 580, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 580, accepted 450 to 510.
+  Set 100 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | filter_resist_bar_min_ml | up | 30
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: pump pressure gauge over the run, bar read 5.6, accepted 0.2 to 3.
+  Set 0.3 too high later, after the readings at its step: the result was about as normal. Out of range: pump pressure gauge over the run, bar read 5.6, accepted 0.2 to 3.
+TRY | wavelength_off_nm | up | 20
+  Set 6 too high at its own step: the result was about as normal. Out of range: deuterium line position from the self test, nm read 662.1, accepted 655.1 to 657.1; absorbance of the standard read 0.3871, accepted 0.47 to 0.53.
+  Set 6 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: closing standard as percent of the opening standard read 77.89, accepted 98 to 102.
+TRY | carryover_frac | up | 100
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.

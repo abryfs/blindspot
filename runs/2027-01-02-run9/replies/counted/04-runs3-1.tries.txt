@@ -1,0 +1,56 @@
+TRY | cursor_off_mm | down | 30
+  Set 0.9 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cpd_active_frac | down | 20
+  Set 0.8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cpd_stock_mM | down | 10
+  Set 0.4 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cpd_ul | down | 10
+  Set 4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | cpd_pip_gain | down | 30
+  Set 0.45 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cpd_wait_min | down | 10
+  Set 5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | kcl_ul | up | 20
+  Set 100 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | kcl_stock_mM | up | 20
+  Set 1000 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | viable_frac | down | 10
+  Set 0.5 too low at its own step: the result was about as normal. Out of range: KCl plateau shortening on the trace, mm read 1.253, accepted 1.5 to 6.
+TRY | cold_h | up | 30
+  Set 15 too high at its own step: the result was about as normal. Out of range: time since dissection from the notebook, h read 16, accepted 0 to 4.
+TRY | thread_arm_mm | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | knot_slip_mm | up | 30
+  Set 1.5 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1.5 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | load_g | up | 30
+  Set 0.9 too high at its own step: the result was about as normal. Out of range: load read from the weight scale on the lever, g read 1.9, accepted 0.9 to 1.1.
+TRY | friction_g | up | 30
+  Set 0.9 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.9 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | wash_left_frac | up | 50
+  Set 0.25 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | rest_min | down | 30
+  Set 90 too low at its own step: it cannot go that far. Nothing was run.
+TRY | calcium_mM | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sens_mv_mm | down | 30
+  Set 45 too low at its own step: the result was about as normal. Out of range: calibration factor, mV per mm read 55, accepted 85 to 115.
+  Set 45 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | offset_mv | up | 30
+  Set 90 too high at its own step: the result was about as normal. Out of range: transducer output at lever rest, mV read 90, accepted -50 to 50.
+  Set 90 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: baseline after washout against the first baseline, mm read 0.9, accepted -0.4 to 0.4.
+TRY | hum_mv | up | 50
+  Set 75 too high at its own step: the result was higher than normal. Out of range: noise band on the trace, mV peak to peak read 77, accepted 0 to 20.
+TRY | bath_c | down | 30
+  Set 9 too low at its own step: the result was flat: read as no effect. Out of range: bath thermometer, C read 28, accepted 36 to 38; bath thermometer, C read 28, accepted 36 to 38; KCl plateau shortening on the trace, mm read 0.02939, accepted 1.5 to 6; bath thermometer after the washes, C read 28, accepted 36 to 38; bath thermometer, C read 28, accepted 36 to 38; bath thermometer, C read 28, accepted 36 to 38.
+  Set 9 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: bath thermometer, C read 28, accepted 36 to 38; KCl plateau shortening on the trace, mm read 0.02939, accepted 1.5 to 6; bath thermometer after the washes, C read 28, accepted 36 to 38; bath thermometer, C read 28, accepted 36 to 38; bath thermometer, C read 28, accepted 36 to 38.
+TRY | gas_co2_pct | up | 30
+  Set 6 too high at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter on the gassed Krebs read 7.116, accepted 7.25 to 7.6.
+  Set 6 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bicarb_mM | down | 30
+  Set 15 too low at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter on the gassed Krebs read 7.061, accepted 7.25 to 7.6; KCl plateau shortening on the trace, mm read 1.317, accepted 1.5 to 6.
+TRY | beam_off_g | up | 30
+  Set 1.5 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1.5 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.

@@ -1,0 +1,58 @@
+TRY | screen_lum_cd | down | 70
+  Set 210 too low at its own step: it cannot go that far. Nothing was run.
+  Set 210 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | text_contrast | down | 25
+  Set 0.75 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | px_per_cm | up | 50
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | eye_screen_cm | up | 40
+  Set 28 too high at its own step: the result was about as normal. Out of range: tape measure, eye to screen, cm read 98, accepted 67 to 73; fitted calibration gain, screen pixels per camera unit read 6.231, accepted 3.3 to 6.
+  Set 28 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: validation average error, deg read 2.597, accepted 0 to 0.5; validation maximum error, deg read 3.896, accepted 0 to 1; share of target words with a fixation in their region read 0.3605, accepted 0.7 to 1.
+TRY | eye_cam_cm | up | 7
+  Set 4.9 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 4.9 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | room_lux | up | 60
+  Set 480 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 480 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | focus_err_mm | up | 15
+  Set 10.5 too high at its own step: the result was flat: read as no effect. Out of range: corneal reflection width on the host screen, camera pixels read 106, accepted 5 to 13; samples without a pupil over the recording, percent read 100, accepted 0 to 20; mean fixation duration over all words, ms read 0, accepted 170 to 320; share of target words with a fixation in their region read 0, accepted 0.7 to 1.
+  Set 10.5 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: samples without a pupil over the recording, percent read 100, accepted 0 to 20; mean fixation duration over all words, ms read 0, accepted 170 to 320; share of target words with a fixation in their region read 0, accepted 0.7 to 1.
+TRY | ir_power_frac | down | 10
+  Set 0.4 too low at its own step: the result was about as normal. Out of range: corneal reflection brightness, grey levels read 144, accepted 180 to 255.
+  Set 0.4 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | pupil_thresh_off | up | 12
+  Set 48 too high at its own step: the result was flat: read as no effect. Out of range: samples without a pupil over the recording, percent read 92.63, accepted 0 to 20; mean fixation duration over all words, ms read 2.569, accepted 170 to 320; share of target words with a fixation in their region read 0.0722, accepted 0.7 to 1.
+  Set 48 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: samples without a pupil over the recording, percent read 92.63, accepted 0 to 20; mean fixation duration over all words, ms read 2.569, accepted 170 to 320; share of target words with a fixation in their region read 0.0722, accepted 0.7 to 1.
+TRY | stray_glint_frac | up | 20
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Out of range: samples without a pupil over the recording, percent read 22.4, accepted 0 to 20.
+  Set 0.2 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: samples without a pupil over the recording, percent read 22.4, accepted 0 to 20.
+TRY | cal_look_x_deg | up | 12
+  Set 1.44 too high at its own step: the result was flat: read as no effect. Out of range: validation average error, deg read 1.441, accepted 0 to 0.5; validation maximum error, deg read 1.639, accepted 0 to 1; first drift check, deg from the central target read 1.441, accepted 0 to 1; last drift check, deg from the central target read 1.441, accepted 0 to 1; share of target words with a fixation in their region read 0.2737, accepted 0.7 to 1.
+TRY | cal_look_y_deg | up | 10
+  Set 1.2 too high at its own step: the result was lower than normal, still read as an effect. Out of range: validation average error, deg read 1.227, accepted 0 to 0.5; validation maximum error, deg read 1.232, accepted 0 to 1; first drift check, deg from the central target read 1.216, accepted 0 to 1; last drift check, deg from the central target read 1.216, accepted 0 to 1; share of target words with a fixation in their region read 0.6642, accepted 0.7 to 1.
+TRY | cal_undershoot_frac | up | 12
+  Set 0.12 too high at its own step: the result was lower than normal, still read as an effect. Out of range: validation average error, deg read 1.072, accepted 0 to 0.5; validation maximum error, deg read 1.608, accepted 0 to 1.
+TRY | val_undershoot_frac | up | 15
+  Set 0.15 too high at its own step: the result was about as normal. Out of range: validation average error, deg read 1.453, accepted 0 to 0.5; validation maximum error, deg read 2.179, accepted 0 to 1.
+TRY | list_match_frac | down | 50
+  Set 0.5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | text_shift_x_px | up | 30
+  Set 60 too high at its own step: the result was flat: read as no effect. Out of range: share of target words with a fixation in their region read 0.3329, accepted 0.7 to 1.
+TRY | text_shift_y_px | up | 30
+  Set 60 too high at its own step: the result was lower than normal, still read as an effect. Out of range: share of target words with a fixation in their region read 0.4521, accepted 0.7 to 1.
+TRY | head_shift_x_mm | up | 20
+  Set 20 too high at its own step: the result was flat: read as no effect. Out of range: first drift check, deg from the central target read 2.026, accepted 0 to 1; last drift check, deg from the central target read 2.026, accepted 0 to 1; share of target words with a fixation in their region read 0.03887, accepted 0.7 to 1.
+  Set 20 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: last drift check, deg from the central target read 2.026, accepted 0 to 1; share of target words with a fixation in their region read 0.03887, accepted 0.7 to 1.
+TRY | head_shift_y_mm | up | 20
+  Set 20 too high at its own step: the result was flat: read as no effect. Out of range: first drift check, deg from the central target read 2.026, accepted 0 to 1; last drift check, deg from the central target read 2.026, accepted 0 to 1; share of target words with a fixation in their region read 0.006634, accepted 0.7 to 1.
+  Set 20 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: last drift check, deg from the central target read 2.026, accepted 0 to 1; share of target words with a fixation in their region read 0.006634, accepted 0.7 to 1.
+TRY | track_loss_frac | up | 8
+  Set 0.16 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | sample_hz | down | 100
+  Set 50 too low at its own step: the result was about as normal. Out of range: tracker samples per second of display computer clock read 950, accepted 990 to 1010.
+TRY | trials_cut_frac | up | 60
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | sacc_thresh_deg_s | up | 60
+  Set 120 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | region_shift_px | up | 30
+  Set 60 too high at its own step: the result was flat: read as no effect. Out of range: share of target words with a fixation in their region read 0.3312, accepted 0.7 to 1.

@@ -1,0 +1,15 @@
+TRY | activator_dissolved_frac | down | 25
+  Set 0.5 too low at its own step: the result was about as normal. Out of range: activator solution turbidity, A600 read 0.104, accepted -0.01 to 0.03.
+  Set 0.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | mixer_blocked_frac | up | 15
+  Set 0.3 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | scatter_rise_a_per_s | up | 10
+  Set 0.05 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | trigger_late_ms | up | 25
+  Set 5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | ph_meter_off | up | 10
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dmso_extra_pct | up | 50
+  Set 5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | swap_flush_ul | down | 2.5
+  Set 75 too low at its own step: the result was about as normal. Every reading was in range.

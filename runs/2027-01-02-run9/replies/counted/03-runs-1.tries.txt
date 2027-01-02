@@ -1,0 +1,19 @@
+TRY | tube_shift_pos | up | 1
+  Set 1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | sort_lag_tubes | up | 1
+  Set 1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | treated_bay_extra_c | up | 30
+  Set 15 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 15 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | deck_sensor_off_c | down | 30
+  Set 15 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | mix_turns | down | 8
+  Set 8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.01 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | label_adhesion_frac | down | 10
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | hold_h | up | 100
+  Set 20 too high at its own step: the result was lower than normal, still read as an effect. Out of range: hold time from the sorter and pipettor timestamps, h read 22, accepted 0 to 4.
+  Set 20 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: hold time from the sorter and pipettor timestamps, h read 22, accepted 0 to 4.

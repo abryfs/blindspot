@@ -1,0 +1,18 @@
+TRY | balance_off_mg | down | 50
+  Set 10 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ph_meter_off | up | 20
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | block_sensor_off_c | down | 30
+  Set 9 too low at its own step: the result was lower than normal, still read as an effect. Out of range: handheld probe in the block, C read 28, accepted 36 to 38.
+TRY | bead_settled_frac | up | 20
+  Set 0.6 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | stop_m | down | 15
+  Set 0.15 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | well_contact | down | 20
+  Set 0.6 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | free_pnp_frac | up | 30
+  Set 0.03 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.03 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | bead_mg_ml | down | 10
+  Set 0.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

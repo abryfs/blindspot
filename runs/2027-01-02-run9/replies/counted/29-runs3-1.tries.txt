@@ -1,0 +1,56 @@
+TRY | velocity_shift_b_units | down | 5
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | heat_shift_b_units | down | 10
+  Set 20 too low at its own step: the result was flat: read as no effect. Out of range: heat-on time on the puller display, set B, s read 7.6, accepted 5 to 7.
+TRY | heat_shift_b_units | up | 10
+  Set 20 too high at its own step: the result was higher than normal. Out of range: heat-on time on the puller display, set B, s read 4.4, accepted 5 to 7.
+TRY | tip_b_um | up | 5
+  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | cone_b_deg | up | 7
+  Set 1.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | tip_chip_b_um | up | 5
+  Set 0.5 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | tip_a_um | down | 4
+  Set 0.32 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | cone_a_deg | down | 7
+  Set 1.4 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | dust_a_frac | up | 8
+  Set 0.24 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.24 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bubble_a_frac | up | 8
+  Set 0.24 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.24 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | clog_a_frac | up | 8
+  Set 0.24 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | holder_leak_ns | up | 20
+  Set 40 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | current_gain | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | pulse_gain | down | 30
+  Set 0.3 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | internal_mM | up | 30
+  Set 90 too high at its own step: the result was lower than normal, still read as an effect. Out of range: osmometer reading of the internal solution, mOsm read 470, accepted 280 to 300; seal test resistance of set A, Mohm read 2.254, accepted 2.5 to 5.5.
+TRY | osmometer_off_mosm | down | 20
+  Set 60 too low at its own step: the result was about as normal. Out of range: osmometer reading of the internal solution, mOsm read 230, accepted 280 to 300.
+TRY | electrode_offset_mv | up | 20
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Out of range: offset left since the null, mV read 20, accepted -3 to 3.
+TRY | tip_depth_b_mm | down | 4
+  Set 0.8 too low at its own step: the result was about as normal. Out of range: depth of the tip in the bath on the manipulator, mm read 0.2, accepted 0.3 to 2.5.
+TRY | velocity_off_units | up | 15
+  Set 15 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | filament_gain | up | 5
+  Set 0.1 too high at its own step: the result was about as normal. Out of range: ramp value on the puller display, units read 472.7, accepted 480 to 560.
+  Set 0.1 too high later, after the readings at its step: the result was higher than normal. Out of range: heat-on time on the puller display, set A, s read 1.8, accepted 5 to 7; heat-on time on the puller display, set B, s read 1.8, accepted 5 to 7; tip width of set A on the eyepiece graticule, um read 0.6309, accepted 1 to 2.2; taper half angle of set B in the saved image, deg read 2.9, accepted 3.5 to 6.5; seal test resistance of set A, Mohm read 16.5, accepted 2.5 to 5.5.
+TRY | glass_id_mm | up | 15
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: ramp value on the puller display, units read 475, accepted 480 to 560.
+TRY | heat_shift_a_units | up | 10
+  Set 20 too high at its own step: the result was flat: read as no effect. Out of range: heat-on time on the puller display, set A, s read 4.4, accepted 5 to 7; seal test resistance of set A, Mohm read 5.645, accepted 2.5 to 5.5.
+TRY | bath_temp_c | up | 10
+  Set 10 too high at its own step: the result was lower than normal, still read as an effect. Out of range: bath thermometer, C read 33, accepted 20 to 26; bath thermometer, C read 33, accepted 20 to 26.
+  Set 10 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: bath thermometer, C read 33, accepted 20 to 26.
+TRY | fill_height_mm | down | 4
+  Set 8 too low at its own step: the result was about as normal. Out of range: height of solution in the pipette by eye, mm read 12, accepted 14 to 30.

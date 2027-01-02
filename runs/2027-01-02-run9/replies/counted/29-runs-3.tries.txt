@@ -1,0 +1,18 @@
+TRY | heat_shift_b_units | down | 15
+  Set 30 too low at its own step: the result was flat: read as no effect. Out of range: heat-on time on the puller display, set B, s read 8.4, accepted 5 to 7.
+TRY | filament_gain | down | 5
+  Set 0.1 too low at its own step: the result was about as normal. Out of range: ramp value on the puller display, units read 577.8, accepted 480 to 560.
+  Set 0.1 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: heat-on time on the puller display, set A, s read 10.2, accepted 5 to 7; heat-on time on the puller display, set B, s read 10.2, accepted 5 to 7; taper half angle of set B in the saved image, deg read 7.1, accepted 3.5 to 6.5.
+TRY | holder_leak_ns | up | 40
+  Set 80 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 80 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | pulse_gain | up | 40
+  Set 0.4 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | velocity_off_units | down | 20
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Out of range: heat-on time on the puller display, set A, s read 4.8, accepted 5 to 7; heat-on time on the puller display, set B, s read 4.8, accepted 5 to 7.
+TRY | clog_a_frac | up | 10
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cone_a_deg | down | 7
+  Set 1.4 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | cone_b_deg | up | 7
+  Set 1.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.

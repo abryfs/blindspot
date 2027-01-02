@@ -1,0 +1,62 @@
+TRY | ph_buffer7 | up | 25
+  Set 0.5 too high at its own step: the result was about as normal. Out of range: pH electrode slope, percent of 59.16 mV read 114.4, accepted 92 to 103.
+TRY | ph_buffer7 | down | 25
+  Set 0.5 too low at its own step: the result was about as normal. Out of range: pH electrode slope, percent of 59.16 mV read 81.64, accepted 92 to 103.
+TRY | ph_buffer4 | up | 30
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: pH electrode slope, percent of 59.16 mV read 78.37, accepted 92 to 103.
+TRY | ph_offset_mv | up | 25
+  Set 75 too high at its own step: the result was about as normal. Out of range: pH electrode offset in pH 7 buffer, mV read 75, accepted -30 to 30.
+  Set 75 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: control reservoir pH on the controller read 5.307, accepted 5.6 to 6; control reservoir acid pump total, ml read 0, accepted 20 to 70; treated reservoir pH on the controller read 5.307, accepted 5.6 to 6; treated reservoir acid pump total, ml read 0, accepted 20 to 70; control reservoir logged pH read 5.307, accepted 5.4 to 6.3; treated reservoir logged pH read 5.307, accepted 5.4 to 6.3.
+TRY | ph_offset_mv | down | 25
+  Set 75 too low at its own step: the result was about as normal. Out of range: pH electrode offset in pH 7 buffer, mV read -75, accepted -30 to 30.
+  Set 75 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: control reservoir acid pump total, ml read 104.7, accepted 20 to 70; treated reservoir acid pump total, ml read 104.7, accepted 20 to 70.
+TRY | ph_slope_mv | down | 4
+  Set 4 too low at its own step: the result was about as normal. Out of range: pH electrode slope, percent of 59.16 mV read 91.28, accepted 92 to 103.
+  Set 4 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | ctrl_ph | down | 10
+  Set 1 too low at its own step: the result was higher than normal. Out of range: control reservoir pH on the controller read 4.8, accepted 5.6 to 6; control reservoir logged pH read 4.8, accepted 5.4 to 6.3.
+  Set 1 too low later, after the readings at its step: the result was higher than normal. Out of range: control reservoir logged pH read 4.8, accepted 5.4 to 6.3.
+TRY | treat_ph | up | 10
+  Set 1 too high at its own step: the result was flat: read as no effect. Out of range: treated reservoir pH on the controller read 6.8, accepted 5.6 to 6; treated reservoir logged pH read 6.8, accepted 5.4 to 6.3.
+  Set 1 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: treated reservoir logged pH read 6.8, accepted 5.4 to 6.3.
+TRY | ec_std_ms | down | 10
+  Set 0.14 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ec_cell_gain | up | 20
+  Set 0.4 too high at its own step: the result was about as normal. Out of range: conductivity cell factor found by calibration read 0.7143, accepted 0.85 to 1.15.
+  Set 0.4 too high later, after the readings at its step: the result was about as normal. Out of range: control reservoir stock pump run time, s read 117, accepted 130 to 200; treated reservoir stock pump run time, s read 117, accepted 130 to 200.
+TRY | stock_a_g_l | down | 30
+  Set 120 too low at its own step: the result was about as normal. Out of range: control reservoir stock pump run time, s read 235.1, accepted 130 to 200; treated reservoir stock pump run time, s read 235.1, accepted 130 to 200.
+TRY | ctrl_salt_a_g | up | 15
+  Set 30 too high at its own step: the result was about as normal. Out of range: control reservoir conductivity on the controller, mS/cm read 1.96, accepted 1.5 to 1.7; control reservoir logged conductivity, mS/cm read 1.96, accepted 1.35 to 1.85.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Out of range: control reservoir logged conductivity, mS/cm read 1.96, accepted 1.35 to 1.85.
+TRY | treat_salt_b_g | down | 15
+  Set 30 too low at its own step: the result was lower than normal, still read as an effect. Out of range: treated reservoir conductivity on the controller, mS/cm read 1.24, accepted 1.5 to 1.7; treated reservoir logged conductivity, mS/cm read 1.24, accepted 1.35 to 1.85.
+  Set 30 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: treated reservoir logged conductivity, mS/cm read 1.24, accepted 1.35 to 1.85.
+TRY | source_ec_ms | up | 5
+  Set 0.05 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | water_c | up | 10
+  Set 5 too high at its own step: the result was lower than normal, still read as an effect. Out of range: chiller display, C read 25, accepted 19 to 21; water temperature on the meter probe, C read 25, accepted 18 to 22; logged water temperature, C read 25, accepted 17.5 to 22.5.
+  Set 5 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: logged water temperature, C read 25, accepted 17.5 to 22.5.
+TRY | chiller_off_c | down | 15
+  Set 4.5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: water temperature on the meter probe, C read 24.5, accepted 18 to 22; logged water temperature, C read 24.5, accepted 17.5 to 22.5.
+  Set 4.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | oxygen_mg_l | down | 15
+  Set 4.5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: dissolved oxygen on the handheld meter, mg/L read 3.5, accepted 6 to 10.
+  Set 4.5 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: dissolved oxygen on the handheld meter, mg/L read 3.5, accepted 6 to 10.
+TRY | treat_flow_l_min | down | 15
+  Set 1.5 too low at its own step: the result was flat: read as no effect. Out of range: treated channel rotameter, L/min read 0.5, accepted 1.6 to 2.4; treated channel rotameter during growth, L/min read 0.5, accepted 1.5 to 2.5.
+  Set 1.5 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: treated channel rotameter during growth, L/min read 0.5, accepted 1.5 to 2.5.
+TRY | quantum_gain | up | 5
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | air_c | up | 8
+  Set 5.6 too high at its own step: the result was lower than normal, still read as an effect. Out of range: room controller display, C read 27.6, accepted 20.5 to 23.5; logged room temperature, C read 27.6, accepted 20 to 24.
+  Set 5.6 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: logged room temperature, C read 27.6, accepted 20 to 24.
+TRY | treat_seedling_g | down | 4
+  Set 0.2 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | harvest_slip_days | down | 50
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: days from transplant to harvest in the log read 16, accepted 20.5 to 21.5.
+TRY | treat_wet_g | down | 10
+  Set 4 too low at its own step: it cannot go that far. Nothing was run.
+  Set 4 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | treat_wilt_frac | up | 20
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

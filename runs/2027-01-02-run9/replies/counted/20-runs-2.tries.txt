@@ -1,0 +1,19 @@
+TRY | ph_meter_off | up | 30
+  Set 1.5 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | free_pnp_frac | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.1 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | tach_gain | up | 25
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | clamp_grip | down | 25
+  Set 0.75 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.75 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | stop_m | down | 18
+  Set 0.18 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | balance_off_mg | up | 100
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | well_contact | down | 30
+  Set 0.9 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.9 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | start_lag_s | up | 100
+  Set 500 too high at its own step: the result was about as normal. Every reading was in range.

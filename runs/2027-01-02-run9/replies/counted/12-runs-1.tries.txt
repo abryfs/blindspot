@@ -1,0 +1,20 @@
+TRY | bench_min | up | 40
+  Set 80 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | incubator_off_c | up | 24
+  Set 12 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | regulator_off_bar | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | slack_mm | up | 30
+  Set 3 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | initiator_ml | down | 25
+  Set 0.125 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | radiometer_gain | up | 20
+  Set 1 too high at its own step: the result was about as normal. Out of range: UV radiometer at the plate, mW/cm2 read 20, accepted 8.5 to 11.5.
+TRY | nick_mm | up | 5
+  Set 0.5 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | press_frac | up | 15
+  Set 0.3 too high at its own step: the result was higher than normal. Out of range: strip thickness, slides subtracted, mm read 1.38, accepted 1.8 to 2.2.
+TRY | room_rh | down | 6
+  Set 30 too low at its own step: the result was about as normal. Out of range: room hygrometer, percent read 15, accepted 30 to 65.
+  Set 30 too low later, after the readings at its step: the result was about as normal. Every reading was in range.

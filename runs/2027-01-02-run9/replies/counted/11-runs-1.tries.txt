@@ -1,0 +1,19 @@
+TRY | tc_off_c | up | 8
+  Set 8 too high at its own step: the result was higher than normal. Out of range: nickel Curie point on the temperature axis, C read 366.8, accepted 355.2 to 361.2.
+  Set 8 too high later, after the readings at its step: the result was higher than normal. Out of range: sample thermocouple at the end of the hold, C read 118, accepted 108 to 112.
+TRY | tc_gap_mm | up | 8
+  Set 4 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 4 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | balance_zero_mg | down | 30
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | static_mg | down | 30
+  Set 0.3 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | buoyancy_mg | up | 30
+  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | furnace_o2_pct | up | 100
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | mfc_gain | down | 25
+  Set 0.5 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.5 too low later, after the readings at its step: the result was about as normal. Every reading was in range.

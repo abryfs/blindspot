@@ -1,0 +1,18 @@
+TRY | thermistor_off_c | up | 20
+  Set 10 too high at its own step: the result was about as normal. Out of range: spirometer temperature minus wall thermometer, C read 10, accepted -2 to 2.
+  Set 10 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bench_warming_c | up | 10
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sensor_gain | down | 15
+  Set 0.15 too low at its own step: the result was about as normal. Out of range: calibration factor read 1.176, accepted 0.94 to 1.06.
+  Set 0.15 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | screen_clog_frac | up | 15
+  Set 0.15 too high at its own step: the result was about as normal. Out of range: calibration factor read 0.8696, accepted 0.94 to 1.06.
+  Set 0.15 too high later, after the readings at its step: the result was higher than normal. Every reading was in range.
+TRY | hours_since_inhaler | down | 4
+  Set 8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | pre_draft_l_s | up | 15
+  Set 0.15 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | sensor_zero_l_s | down | 15
+  Set 0.15 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.15 too low later, after the readings at its step: the result was about as normal. Every reading was in range.

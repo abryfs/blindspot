@@ -1,0 +1,20 @@
+TRY | oven_sensor_off_c | up | 30
+  Set 60 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | bath_water_ppm | up | 20
+  Set 1000 too high at its own step: the result was about as normal. Out of range: bath haze by eye, grade 0 to 3 read 2, accepted 0 to 1.
+TRY | baseline_off_px | up | 15
+  Set 15 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_off_px | down | 15
+  Set 15 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | water_tension_mn_m | down | 30
+  Set 15 too low at its own step: the result was lower than normal, still read as an effect. Out of range: surface tension from the hanging drop shape, mN/m read 57.4, accepted 70.5 to 74.
+  Set 15 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | air_film_frac | up | 40
+  Set 0.4 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.4 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | loose_silane_ug | up | 50
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | uv_lamp_rel | down | 7
+  Set 0.7 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | settle_extra_s | up | 100
+  Set 100 too high at its own step: the result was about as normal. Out of range: image time after the drop touched, s read 110, accepted 7 to 20.

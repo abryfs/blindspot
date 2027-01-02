@@ -1,0 +1,16 @@
+TRY | hours_since_inhaler | down | 4.5
+  Set 9 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | puff_miscount | up | 10
+  Set 3 too high at its own step: the result was about as normal. Out of range: puffs used on the inhaler dose counter read 7, accepted 3.5 to 4.5.
+TRY | smoked_cigs | up | 7
+  Set 2.1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | thermistor_off_c | up | 20
+  Set 10 too high at its own step: the result was about as normal. Out of range: spirometer temperature minus wall thermometer, C read 10, accepted -2 to 2.
+  Set 10 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bench_warming_c | up | 10
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | post_draft_l_s | down | 15
+  Set 0.15 too low at its own step: the result was higher than normal. Every reading was in range.
+TRY | filter_kpa_s_l | up | 50
+  Set 0.5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.5 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.

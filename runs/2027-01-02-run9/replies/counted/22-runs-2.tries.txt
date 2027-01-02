@@ -1,0 +1,18 @@
+TRY | sample_is_ul | up | 25
+  Set 10 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | window_off_min | up | 3
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | matrix_suppression | up | 14
+  Set 0.7 too high at its own step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 8.418, accepted 50 to 150.
+TRY | sample_recovery | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 19.8, accepted 50 to 150.
+TRY | carryover_frac | up | 100
+  Set 0.05 too high at its own step: the result was about as normal. Out of range: blank after top calibrator, percent of lowest calibrator area read 194.5, accepted 0 to 20.
+TRY | background_area | up | 100
+  Set 5000 too high at its own step: the result was about as normal. Out of range: blank after top calibrator, percent of lowest calibrator area read 51.02, accepted 0 to 20.
+  Set 5000 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | mass_shift_da | up | 5
+  Set 0.15 too high at its own step: the result was about as normal. Out of range: calibrant peak minus table mass, Da read 0.15, accepted -0.1 to 0.1.
+  Set 0.15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | is_impurity_frac | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Every reading was in range.

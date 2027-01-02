@@ -1,0 +1,14 @@
+TRY | ph_offset_mv | up | 15
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | broth_c | up | 10
+  Set 3 too high at its own step: the result was flat: read as no effect. Out of range: broth temperature, C read 40, accepted 36.5 to 37.5; batch temperature trace, C read 40, accepted 36 to 38.
+  Set 3 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: batch temperature trace, C read 40, accepted 36 to 38.
+TRY | seed_viability | down | 30
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | do_zero_true | up | 40
+  Set 20 too high at its own step: the result was about as normal. Out of range: DO sensor zero current, nA read 20, accepted -5 to 5.
+TRY | spec_gain | down | 30
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | dil_err_frac | down | 30
+  Set 0.6 too low at its own step: the result was higher than normal. Every reading was in range.

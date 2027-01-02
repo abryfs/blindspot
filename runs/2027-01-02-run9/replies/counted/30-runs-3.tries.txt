@@ -1,0 +1,17 @@
+TRY | bca_interf_treat_abs | up | 10
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | load_treat_ul | up | 40
+  Set 20 too high at its own step: the result was about as normal. Out of range: loading control treated over control read 2.327, accepted 0.5 to 2.
+TRY | transfer_volts_off | up | 20
+  Set 40 too high at its own step: the result was about as normal. Out of range: transfer power supply current, mA read 420, accepted 200 to 400.
+TRY | target_ab_ug_ml | up | 60
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | secondary_ug_ml | up | 50
+  Set 0.25 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_light_cps | up | 100
+  Set 100 too high at its own step: the result was about as normal. Out of range: empty membrane background, counts read 6802, accepted 0 to 6000.
+TRY | milk_pct | down | 20
+  Set 4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ecl_wait_min | up | 60
+  Set 30 too high at its own step: the result was about as normal. Out of range: time since ECL added on bench timer, min read 32, accepted 0.5 to 6; loading control band in control lane, peak counts read 3351, accepted 5000 to 6e+04; loading control band in treated lane, peak counts read 3351, accepted 5000 to 6e+04.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Out of range: loading control band in control lane, peak counts read 3351, accepted 5000 to 6e+04; loading control band in treated lane, peak counts read 3351, accepted 5000 to 6e+04.

@@ -1,0 +1,18 @@
+TRY | cpd_wait_min | down | 8
+  Set 4 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cursor_off_mm | up | 30
+  Set 0.9 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | sens_mv_mm | down | 30
+  Set 45 too low at its own step: the result was about as normal. Out of range: calibration factor, mV per mm read 55, accepted 85 to 115.
+  Set 45 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | viable_frac | down | 8
+  Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | kcl_ul | up | 20
+  Set 100 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | friction_g | up | 20
+  Set 0.6 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | calcium_mM | down | 8
+  Set 0.8 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | cpd_active_frac | down | 10
+  Set 0.4 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

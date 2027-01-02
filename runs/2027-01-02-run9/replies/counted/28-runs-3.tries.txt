@@ -1,0 +1,18 @@
+TRY | exhaust_gauge_err | down | 30
+  Set 0.9 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | carryover_fraction | up | 30
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | n_loaded | down | 20
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Out of range: insects counted into vials read 20, accepted 38 to 42; rows on the sheet run with odour on the left read 10, accepted 18 to 22; session length by the wall clock, min read 120, accepted 180 to 320.
+  Set 20 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: rows on the sheet run with odour on the left read 10, accepted 18 to 22; session length by the wall clock, min read 120, accepted 180 to 320.
+TRY | line_offset_mm | up | 20
+  Set 40 too high at its own step: the result was lower than normal, still read as an effect. Out of range: choice line from the arm mark in the video frame, mm read 40, accepted -8 to 8.
+TRY | bake_min | down | 22
+  Set 110 too low at its own step: the result was about as normal. Out of range: bake time on the oven timer, min read 10, accepted 90 to 240.
+TRY | gap_min | down | 5
+  Set 1 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | flow_left_ml_min | down | 20
+  Set 100 too low at its own step: the result was about as normal. Out of range: left mass flow controller readback, ml/min read 300, accepted 390 to 410; bubble meter at the left arm, ml/min read 300, accepted 370 to 430; left flow readback log, ml/min read 300, accepted 390 to 410.
+  Set 100 too low later, after the readings at its step: the result was about as normal. Out of range: left flow readback log, ml/min read 300, accepted 390 to 410.
+TRY | purge_min | down | 10
+  Set 10 too low at its own step: the result was flat: read as no effect. Out of range: purge time on the bench timer, min read 0, accepted 8 to 20.

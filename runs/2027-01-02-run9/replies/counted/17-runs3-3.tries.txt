@@ -1,0 +1,54 @@
+TRY | read_bubble_frac | up | 40
+  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | read_carry_ml | up | 100
+  Set 10 too high at its own step: it cannot go that far. Nothing was run.
+TRY | read_depth_mm | down | 10
+  Set 30 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | read_settle_s | down | 5
+  Set 75 too low at its own step: the result was about as normal. Out of range: meter temperature display in the sample, C read 23.66, accepted 24 to 26; change in the temperature display over the last ten seconds, C read 1.192, accepted -0.1 to 0.1.
+TRY | mix_frac | down | 30
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | meter_gain | down | 60
+  Set 0.3 too low at its own step: the result was about as normal. Out of range: cell constant found by the calibration, per cm read 1.437, accepted 0.9 to 1.1.
+  Set 0.3 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | plate_fouling_ohm | up | 100
+  Set 100 too high at its own step: the result was about as normal. Out of range: cell constant found by the calibration, per cm read 1.147, accepted 0.9 to 1.1; meter reading of the 500 uS/cm check standard, uS/cm read 546.9, accepted 485 to 515.
+  Set 100 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | sample_beaker_water_ml | up | 100
+  Set 10 too high at its own step: the result was lower than normal, still read as an effect. Out of range: sample level against the beaker graduations, ml read 60.1, accepted 45 to 55.
+TRY | sample_poured_ml | down | 10
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Out of range: sample level against the beaker graduations, ml read 30.1, accepted 45 to 55.
+TRY | pipette_off_ml | down | 100
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: balance after the sample is pipetted, g read 14.97, accepted 19.6 to 20.4; balance after the water is added, g read 94.81, accepted 98.5 to 101.5.
+TRY | sample_ml | down | 100
+  Set 10 too low at its own step: the result was flat: read as no effect. Out of range: balance after the sample is pipetted, g read 9.98, accepted 19.6 to 20.4; balance after the water is added, g read 89.82, accepted 98.5 to 101.5.
+TRY | balance_off_g | up | 100
+  Set 2 too high at its own step: the result was about as normal. Out of range: balance after the sample is pipetted, g read 21.96, accepted 19.6 to 20.4; balance after the water is added, g read 101.8, accepted 98.5 to 101.5.
+TRY | diluent_ml | up | 100
+  Set 30 too high at its own step: the result was lower than normal, still read as an effect. Out of range: balance after the water is added, g read 129.7, accepted 98.5 to 101.5.
+TRY | cal_depth_mm | down | 8
+  Set 24 too low at its own step: the result was about as normal. Out of range: cell constant found by the calibration, per cm read 1.954, accepted 0.9 to 1.1.
+TRY | cal_bubble_frac | up | 30
+  Set 0.3 too high at its own step: the result was higher than normal. Out of range: cell constant found by the calibration, per cm read 1.436, accepted 0.9 to 1.1; meter reading of the 500 uS/cm check standard, uS/cm read 718.9, accepted 485 to 515.
+TRY | cal_carry_ml | up | 100
+  Set 10 too high at its own step: it cannot go that far. Nothing was run.
+TRY | std_us25 | up | 30
+  Set 210 too high at its own step: the result was lower than normal, still read as an effect. Out of range: cell constant found by the calibration, per cm read 0.8761, accepted 0.9 to 1.1; meter reading of the 500 uS/cm check standard, uS/cm read 438.7, accepted 485 to 515.
+TRY | std_c | up | 20
+  Set 4 too high at its own step: the result was about as normal. Out of range: meter temperature display in the standard, C read 28.9, accepted 24 to 26.
+  Set 4 too high later, after the readings at its step: the result was about as normal. Out of range: meter temperature display in the standard, C read 28.9, accepted 24 to 26.
+TRY | probe_therm_off_c | up | 10
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | sample_c | down | 30
+  Set 6 too low at its own step: the result was about as normal. Out of range: meter temperature display in the sample, C read 18.92, accepted 24 to 26.
+  Set 6 too low later, after the readings at its step: the result was about as normal. Out of range: meter temperature display in the sample, C read 18.92, accepted 24 to 26.
+TRY | sample_wait_min | down | 7
+  Set 14 too low at its own step: the result was about as normal. Out of range: bench timer for the sample in the bath, min read 1, accepted 10 to 40; meter temperature display in the sample, C read 22.27, accepted 24 to 26.
+TRY | bath_therm_off_c | up | 50
+  Set 5 too high at its own step: the result was about as normal. Out of range: glass thermometer hung in the bath, C read 30, accepted 24.5 to 25.5.
+TRY | lead_ohm | up | 100
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | std_beaker_water_ml | up | 100
+  Set 10 too high at its own step: the result was higher than normal. Out of range: standard level against the beaker graduations, ml read 60.1, accepted 45 to 55; cell constant found by the calibration, per cm read 1.206, accepted 0.9 to 1.1; meter reading of the 500 uS/cm check standard, uS/cm read 603.6, accepted 485 to 515.

@@ -1,0 +1,18 @@
+TRY | autosampler_tc_off_c | up | 20
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | queue_hours | up | 60
+  Set 60 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | matrix_suppression | up | 14
+  Set 0.7 too high at its own step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 8.418, accepted 50 to 150.
+TRY | window_off_min | up | 3
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sample_recovery | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 19.8, accepted 50 to 150.
+TRY | autosampler_c | up | 25
+  Set 25 too high at its own step: the result was about as normal. Out of range: autosampler tray sensor, C read 31, accepted 2 to 10; autosampler tray log, C read 31, accepted 2 to 10.
+  Set 25 too high later, after the readings at its step: the result was about as normal. Out of range: autosampler tray log, C read 31, accepted 2 to 10.
+TRY | analyte_cut_frac | up | 20
+  Set 0.4 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | multiplier_gain | up | 30
+  Set 1.5 too high at its own step: the result was about as normal. Out of range: calibrant ion intensity, percent of reference tune read 250, accepted 60 to 160; internal standard area in calibrators, counts read 1.242e+05, accepted 2e+04 to 1.2e+05.
+  Set 1.5 too high later, after the readings at its step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 167.7, accepted 50 to 150.

@@ -1,0 +1,20 @@
+TRY | read_depth_mm | down | 7
+  Set 21 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | read_settle_s | down | 6
+  Set 90 too low at its own step: the result was higher than normal. Out of range: meter temperature display in the sample, C read 21.5, accepted 24 to 26.
+TRY | probe_therm_off_c | up | 100
+  Set 10 too high at its own step: the result was about as normal. Out of range: meter temperature display in the standard, C read 34.91, accepted 24 to 26; cell constant found by the calibration, per cm read 1.198, accepted 0.9 to 1.1; meter temperature display in the sample, C read 34.91, accepted 24 to 26.
+  Set 10 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: meter reading of the 500 uS/cm check standard, uS/cm read 419.5, accepted 485 to 515; meter temperature display in the sample, C read 34.91, accepted 24 to 26.
+TRY | plate_fouling_ohm | up | 100
+  Set 100 too high at its own step: the result was about as normal. Out of range: cell constant found by the calibration, per cm read 1.147, accepted 0.9 to 1.1; meter reading of the 500 uS/cm check standard, uS/cm read 546.9, accepted 485 to 515.
+  Set 100 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | lead_ohm | up | 100
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | read_carry_ml | up | 100
+  Set 10 too high at its own step: it cannot go that far. Nothing was run.
+TRY | sample_beaker_water_ml | up | 50
+  Set 5 too high at its own step: the result was lower than normal, still read as an effect. Out of range: sample level against the beaker graduations, ml read 55.1, accepted 45 to 55.
+TRY | sample_c | up | 100
+  Set 20 too high at its own step: the result was about as normal. Out of range: meter temperature display in the sample, C read 44.86, accepted 24 to 26.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Out of range: meter temperature display in the sample, C read 44.86, accepted 24 to 26.

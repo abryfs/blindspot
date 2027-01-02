@@ -1,0 +1,51 @@
+TRY | activator_dissolved_frac | down | 30
+  Set 0.6 too low at its own step: the result was lower than normal, still read as an effect. Out of range: activator solution turbidity, A600 read 0.124, accepted -0.01 to 0.03.
+  Set 0.6 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | swap_flush_ul | down | 2.5
+  Set 75 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | mixer_blocked_frac | up | 20
+  Set 0.4 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | trigger_late_ms | up | 60
+  Set 12 too high at its own step: the result was about as normal. Out of range: early absorbance of reference trace, A read 0.02272, accepted 0.025 to 0.055.
+TRY | shot_volume_ul | down | 12
+  Set 60 too low at its own step: the result was about as normal. Out of range: drive time from ram position trace, ms read 6, accepted 10 to 14; drive time from ram position trace, ms read 6, accepted 10 to 14.
+TRY | plunger_leak_frac | up | 15
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | buffer_ph | up | 20
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter in the buffer read 8.5, accepted 7.45 to 7.55.
+TRY | ph_meter_off | up | 20
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cell_temp_c | down | 20
+  Set 4 too low at its own step: the result was lower than normal, still read as an effect. Out of range: circulator display, C read 21, accepted 24.7 to 25.3; cell block probe, C read 21, accepted 24.3 to 25.7; cell block probe during reference shots, C read 21, accepted 24.3 to 25.7; cell block probe during activator shots, C read 21, accepted 24.3 to 25.7.
+  Set 4 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: cell block probe during reference shots, C read 21, accepted 24.3 to 25.7; cell block probe during activator shots, C read 21, accepted 24.3 to 25.7.
+TRY | bath_sensor_off_c | up | 20
+  Set 4 too high at its own step: the result was higher than normal. Out of range: cell block probe, C read 29, accepted 24.3 to 25.7; cell block probe during reference shots, C read 29, accepted 24.3 to 25.7; cell block probe during activator shots, C read 29, accepted 24.3 to 25.7.
+TRY | sample_lag_c | down | 30
+  Set 9 too low at its own step: the result was higher than normal. Out of range: fitted reference rate constant, per s read 24.41, accepted 33 to 60.
+TRY | enzyme_active_frac | down | 10
+  Set 0.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.5 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | enzyme_um | down | 10
+  Set 15 too low at its own step: the result was lower than normal, still read as an effect. Out of range: enzyme A280 on the bench spectrophotometer read 1.125, accepted 1.5 to 2.1.
+TRY | dmso_extra_pct | up | 50
+  Set 5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | swap_bubble_ul | up | 15
+  Set 3 too high at its own step: the result was about as normal. Out of range: absorbance jump after a test push, A read 0.009, accepted -0.002 to 0.003.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | scatter_rise_a_per_s | up | 20
+  Set 0.1 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | wavelength_off_nm | up | 15
+  Set 15 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | regulator_off_bar | down | 15
+  Set 3 too low at its own step: the result was about as normal. Out of range: drive time from ram position trace, ms read 15.18, accepted 10 to 14; drive time from ram position trace, ms read 15.18, accepted 10 to 14.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Out of range: drive time from ram position trace, ms read 15.18, accepted 10 to 14.
+TRY | activator_adsorbed_frac | up | 20
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.6 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | nadh_um | up | 30
+  Set 18 too high at its own step: the result was about as normal. Out of range: NADH A340 on the bench spectrophotometer read 0.2364, accepted 0.11 to 0.14; early absorbance of reference trace, A read 0.07676, accepted 0.025 to 0.055.
+  Set 18 too high later, after the readings at its step: the result was about as normal. Every reading was in range.

@@ -1,0 +1,15 @@
+TRY | seal_gap_frac | up | 20
+  Set 0.2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | seed_pipette_off_ul | down | 30
+  Set 30 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | media_depth_mm | up | 20
+  Set 4 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | thermostat_off_c | down | 25
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: reader block temperature, C read 32, accepted 36 to 38; logged well temperature during incubation, C read 32, accepted 36 to 38; endpoint well temperature, C read 32, accepted 36 to 38.
+TRY | temp_gradient_c | down | 25
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | photobleach_frac | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | o2_start_frac | down | 40
+  Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.

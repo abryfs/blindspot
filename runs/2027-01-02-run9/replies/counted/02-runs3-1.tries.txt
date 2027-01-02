@@ -1,0 +1,54 @@
+TRY | temp_sensor_off_c | up | 15
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | temp_sensor_off_c | down | 15
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | chip_temp_c | down | 15
+  Set 3 too low at its own step: the result was about as normal. Out of range: incubator temperature display, C read 34, accepted 36.5 to 37.5; incubator temperature log over the run, C read 34, accepted 36 to 38.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Out of range: incubator temperature log over the run, C read 34, accepted 36 to 38.
+TRY | co2_sensor_off_pct | up | 30
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | co2_pct | up | 30
+  Set 3 too high at its own step: the result was about as normal. Out of range: incubator CO2 display, percent read 8, accepted 4.5 to 5.5; incubator CO2 log over the run, percent read 8, accepted 4.3 to 5.7.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Out of range: incubator CO2 log over the run, percent read 8, accepted 4.3 to 5.7.
+TRY | bubble_ul | up | 50
+  Set 1 too high at its own step: the result was flat: read as no effect. Out of range: gas seen in the channel under the microscope, ul read 1, accepted 0 to 0.1; nuclei counted per field in the treated channel read 147.7, accepted 200 to 420.
+  Set 1 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: nuclei counted per field in the treated channel read 147.7, accepted 200 to 420.
+TRY | leak_frac | up | 50
+  Set 0.5 too high at its own step: the result was about as normal. Out of range: inlet pressure after flow has settled, mbar read 3.275, accepted 4.5 to 9; inlet pressure during perfusion, mbar read 3.275, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 3.275, accepted 4 to 10; treated channel effluent on the balance, g read 7, accepted 12.8 to 15.6.
+  Set 0.5 too high later, after the readings at its step: the result was about as normal. Out of range: inlet pressure after flow has settled, mbar read 3.275, accepted 4.5 to 9; inlet pressure during perfusion, mbar read 3.275, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 3.275, accepted 4 to 10; treated channel effluent on the balance, g read 7, accepted 12.8 to 15.6.
+TRY | clog_factor | up | 40
+  Set 2 too high at its own step: the result was about as normal. Out of range: inlet pressure after flow has settled, mbar read 19.65, accepted 4.5 to 9; inlet pressure during perfusion, mbar read 19.65, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 19.65, accepted 4 to 10.
+  Set 2 too high later, after the readings at its step: the result was about as normal. Out of range: inlet pressure during perfusion, mbar read 19.65, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 19.65, accepted 4 to 10.
+TRY | plunger_mm_min | down | 40
+  Set 0.016 too low at its own step: the result was about as normal. Out of range: inlet pressure after flow has settled, mbar read 3.538, accepted 4.5 to 9; inlet pressure during perfusion, mbar read 3.538, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 3.538, accepted 4 to 10; treated channel effluent on the balance, g read 7.578, accepted 12.8 to 15.6.
+  Set 0.016 too low later, after the readings at its step: the result was about as normal. Out of range: inlet pressure during perfusion, mbar read 3.538, accepted 4 to 10; inlet pressure log reviewed at the end of perfusion, mbar read 3.538, accepted 4 to 10; treated channel effluent on the balance, g read 7.578, accepted 12.8 to 15.6.
+TRY | syringe_diam_mm | down | 80
+  Set 4 too low at its own step: the result was about as normal. Out of range: inlet pressure after flow has settled, mbar read 4.097, accepted 4.5 to 9; treated channel effluent on the balance, g read 8.808, accepted 12.8 to 15.6.
+TRY | syringe_diam_mm | up | 60
+  Set 3 too high at its own step: the result was about as normal. Out of range: treated channel effluent on the balance, g read 17.8, accepted 12.8 to 15.6.
+TRY | channel_height_um | up | 30
+  Set 60 too high at its own step: the result was higher than normal. Out of range: nuclei counted per field in the treated channel read 473.1, accepted 200 to 420.
+TRY | coating_ug_ml | down | 16
+  Set 48 too low at its own step: the result was about as normal. Out of range: nuclei counted per field in the treated channel read 92.83, accepted 200 to 420; vehicle channel mean grey value, counts read 714.1, accepted 900 to 3000.
+TRY | cells_M_ml | down | 5
+  Set 3.5 too low at its own step: the result was about as normal. Out of range: cell counter density of the seeding suspension, million per ml read 6.5, accepted 8 to 12; nuclei counted per field in the treated channel read 192, accepted 200 to 420.
+TRY | counter_gain | up | 10
+  Set 0.5 too high at its own step: the result was about as normal. Out of range: nuclei counted per field in the treated channel read 196.9, accepted 200 to 420.
+TRY | viability_frac | down | 10
+  Set 0.2 too low at its own step: the result was about as normal. Out of range: cell counter viability by trypan blue, percent read 74, accepted 85 to 100.
+TRY | attach_h | down | 12
+  Set 2.4 too low at its own step: the result was about as normal. Out of range: attachment time from the bench notes, h read 1.6, accepted 3 to 6.
+TRY | pfa_pct | down | 30
+  Set 3 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | wash_retained_frac | down | 15
+  Set 0.3 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stray_light_counts | up | 60
+  Set 300 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | camera_dark_counts | up | 50
+  Set 100 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | exposure_ms | down | 100
+  Set 50 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | lamp_rel | down | 20
+  Set 0.6 too low at its own step: the result was higher than normal. Out of range: vehicle channel mean grey value, counts read 750.7, accepted 900 to 3000; lamp power at the objective, relative to last service read 0.4, accepted 0.8 to 1.2.
+TRY | defocus_um | up | 5
+  Set 7.5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

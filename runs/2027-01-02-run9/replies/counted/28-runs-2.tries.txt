@@ -1,0 +1,18 @@
+TRY | carryover_fraction | up | 30
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | residue_left_ng | up | 100
+  Set 500 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | exhaust_ml_min | down | 30
+  Set 600 too low at its own step: the result was flat: read as no effect. Out of range: exhaust rotameter, ml/min read 200, accepted 750 to 850.
+  Set 600 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | leak_left_fraction | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Out of range: bubble meter at the left arm, ml/min read 280, accepted 370 to 430; smoke boundary from the midline of the stem, mm read -2.643, accepted -2.5 to 2.5.
+  Set 0.3 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bubbler_fill | down | 8
+  Set 0.8 too low at its own step: the result was lower than normal, still read as an effect. Out of range: humidity probe in the air line, %RH read 15, accepted 45 to 75; humidity probe log, %RH read 15, accepted 45 to 75.
+TRY | stock_ug_ul | down | 20
+  Set 8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | line_offset_mm | up | 20
+  Set 40 too high at its own step: the result was lower than normal, still read as an effect. Out of range: choice line from the arm mark in the video frame, mm read 40, accepted -8 to 8.
+TRY | starved_h | down | 5
+  Set 5 too low at its own step: the result was about as normal. Every reading was in range.

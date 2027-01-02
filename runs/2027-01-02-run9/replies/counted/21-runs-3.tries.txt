@@ -1,0 +1,17 @@
+TRY | holding_v | up | 30
+  Set 0.03 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | electrode_offset_v | up | 30
+  Set 0.03 too high at its own step: the result was flat: read as no effect. Out of range: electrode offset after null, mV read 30, accepted -5 to 5.
+  Set 0.03 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | series_res_mohm | up | 60
+  Set 30 too high at its own step: the result was lower than normal, still read as an effect. Out of range: series resistance, MOhm read 38, accepted 2 to 15.
+  Set 30 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | temp_c | down | 40
+  Set 12 too low at its own step: the result was lower than normal, still read as an effect. Out of range: bath thermistor, C read 13, accepted 22 to 28.
+  Set 12 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | breakin_suction_mbar | down | 40
+  Set 200 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | capture_suction_mbar | down | 20
+  Set 60 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | dac_gain | down | 60
+  Set 0.3 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

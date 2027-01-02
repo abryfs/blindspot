@@ -1,0 +1,46 @@
+TRY | ext_fill_ul | down | 10
+  Set 20 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | int_fill_ul | down | 50
+  Set 100 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | electrode_offset_v | up | 60
+  Set 0.06 too high at its own step: the result was flat: read as no effect. Out of range: electrode offset after null, mV read 60, accepted -5 to 5.
+  Set 0.06 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | temp_c | down | 10
+  Set 3 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 3 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | holding_v | up | 50
+  Set 0.05 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | amp_offset_i_pa | up | 100
+  Set 500 too high at its own step: the result was higher than normal. Out of range: zero-current offset, pA read 500, accepted -50 to 50.
+TRY | dac_gain | down | 80
+  Set 0.4 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cell_count | down | 5
+  Set 5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | capture_suction_mbar | down | 20
+  Set 60 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | aperture_res_mohm | up | 10
+  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | seal_suction_mbar | down | 30
+  Set 150 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | seal_res_gohm | down | 9
+  Set 0.9 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.9 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | leak_offset_pa | up | 60
+  Set 600 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | breakin_suction_mbar | down | 40
+  Set 200 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | breakin_suction_mbar | up | 80
+  Set 400 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | series_res_mohm | up | 14
+  Set 7 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 7 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | membrane_cap_pf | up | 25
+  Set 25 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | dispense_volume_ul | down | 10
+  Set 10 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | mix_fraction | down | 35
+  Set 0.7 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | command_step_v | down | 30
+  Set 0.03 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | filter_fraction | down | 60
+  Set 0.6 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

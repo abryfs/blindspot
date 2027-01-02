@@ -1,0 +1,54 @@
+TRY | tube_shift_pos | up | 48
+  Set 48 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sort_lag_tubes | up | 1
+  Set 1 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | sort_lag_tubes | up | 48
+  Set 48 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | label_lag_tubes | up | 48
+  Set 48 too high at its own step: the result was about as normal. Out of range: decoded codes not matching the worklist position, percent read 100, accepted 0 to 0.5.
+TRY | treated_bay_extra_c | up | 30
+  Set 15 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 15 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | deck_sensor_off_c | down | 40
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | hold_h | up | 100
+  Set 20 too high at its own step: the result was lower than normal, still read as an effect. Out of range: hold time from the sorter and pipettor timestamps, h read 22, accepted 0 to 4.
+  Set 20 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: hold time from the sorter and pipettor timestamps, h read 22, accepted 0 to 4.
+TRY | mix_turns | down | 8
+  Set 8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.01 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_light_frac | up | 30
+  Set 0.003 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | colour_yield_rel | down | 20
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Out of range: quality control sample, ng/ml read 12, accepted 25.5 to 34.5.
+TRY | line_bar | down | 15
+  Set 1.5 too low at its own step: the result was about as normal. Out of range: air line gauge at labelling, bar read 3.5, accepted 4.5 to 5.5; air line gauge at sorting, bar read 3.5, accepted 4.5 to 5.5.
+  Set 1.5 too low later, after the readings at its step: the result was about as normal. Out of range: air line gauge at sorting, bar read 3.5, accepted 4.5 to 5.5.
+TRY | gauge_off_bar | up | 20
+  Set 2 too high at its own step: the result was about as normal. Out of range: output rack photocells, tubes counted read 88.72, accepted 92.5 to 96.5.
+TRY | label_adhesion_frac | down | 10
+  Set 0.3 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 0.3 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | gripper_x_off_mm | up | 20
+  Set 6 too high at its own step: the result was flat: read as no effect. Out of range: output rack photocells, tubes counted read 3.605, accepted 92.5 to 96.5.
+TRY | aliquot_ul | down | 30
+  Set 21 too low at its own step: the result was lower than normal, still read as an effect. Out of range: aspiration pressure trace, percent of a full liquid draw read 58, accepted 80 to 120.
+TRY | pipette_off_ul | down | 30
+  Set 21 too low at its own step: the result was lower than normal, still read as an effect. Out of range: quality control sample, ng/ml read 17.4, accepted 25.5 to 34.5.
+TRY | sample_ml | down | 4
+  Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | printhead_sensor_off_c | up | 15
+  Set 45 too high at its own step: the result was about as normal. Out of range: barcodes decoded, percent of tubes read 3.679, accepted 97 to 100; scanner symbol contrast, percent read 24.12, accepted 55 to 100; output rack photocells, tubes counted read 3.532, accepted 92.5 to 96.5.
+TRY | print_contrast | down | 15
+  Set 0.45 too low at its own step: the result was about as normal. Out of range: barcodes decoded, percent of tubes read 91.09, accepted 97 to 100; scanner symbol contrast, percent read 42.75, accepted 55 to 100; output rack photocells, tubes counted read 87.45, accepted 92.5 to 96.5.
+  Set 0.45 too low later, after the readings at its step: the result was about as normal. Out of range: barcodes decoded, percent of tubes read 91.09, accepted 97 to 100; scanner symbol contrast, percent read 42.75, accepted 55 to 100; output rack photocells, tubes counted read 87.45, accepted 92.5 to 96.5.
+TRY | label_feed_off_mm | up | 20
+  Set 6 too high at its own step: the result was flat: read as no effect. Out of range: barcodes decoded, percent of tubes read 1.538, accepted 97 to 100; output rack photocells, tubes counted read 1.477, accepted 92.5 to 96.5.
+TRY | scanner_window_clear_frac | down | 15
+  Set 0.45 too low at its own step: the result was about as normal. Out of range: barcodes decoded, percent of tubes read 95.26, accepted 97 to 100; scanner symbol contrast, percent read 45, accepted 55 to 100; output rack photocells, tubes counted read 91.45, accepted 92.5 to 96.5.
+  Set 0.45 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | lamp_rel | down | 25
+  Set 0.25 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | blank_au | up | 12
+  Set 0.06 too high at its own step: the result was about as normal. Every reading was in range.

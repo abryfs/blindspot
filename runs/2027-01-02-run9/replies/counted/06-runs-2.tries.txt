@@ -1,0 +1,16 @@
+TRY | seed_viability | down | 30
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | broth_c | up | 20
+  Set 6 too high at its own step: the result was flat: read as no effect. Out of range: broth temperature, C read 43, accepted 36.5 to 37.5; batch temperature trace, C read 43, accepted 36 to 38.
+  Set 6 too high later, after the readings at its step: the result was flat: read as no effect. Out of range: batch temperature trace, C read 43, accepted 36 to 38.
+TRY | broth_ph | down | 20
+  Set 1 too low at its own step: the result was flat: read as no effect. Out of range: pH trace, pH read 5.8, accepted 6.5 to 7.1.
+  Set 1 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | broth_do | down | 20
+  Set 60 too low at its own step: it cannot go that far. Nothing was run.
+  Set 60 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | ph_offset_mv | up | 20
+  Set 40 too high at its own step: the result was about as normal. Out of range: pH calibration zero, mV read 40, accepted -30 to 30.
+  Set 40 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | dil_err_frac | up | 20
+  Set 0.4 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.

@@ -1,0 +1,18 @@
+TRY | tc_off_c | down | 8
+  Set 8 too low at its own step: the result was lower than normal, still read as an effect. Out of range: nickel Curie point on the temperature axis, C read 350.8, accepted 355.2 to 361.2.
+  Set 8 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | tc_gap_mm | up | 6
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | hang_drag_frac | up | 100
+  Set 0.005 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.005 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | buoyancy_mg | down | 60
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | pan_residue_mg | up | 80
+  Set 0.8 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | cylinder_bar | down | 12
+  Set 120 too low at its own step: the result was flat: read as no effect. Out of range: mass flow controller display, ml/min read 0, accepted 95 to 105; nitrogen cylinder gauge, bar read 0, accepted 20 to 230; purge flow in the run log, ml/min read 0, accepted 95 to 105.
+  Set 120 too low later, after the readings at its step: the result was flat: read as no effect. Out of range: purge flow in the run log, ml/min read 0, accepted 95 to 105.
+TRY | hold_timer_off_min | up | 100
+  Set 10 too high at its own step: the result was about as normal. Out of range: length of the hold in the run log, min read 30, accepted 19 to 21.

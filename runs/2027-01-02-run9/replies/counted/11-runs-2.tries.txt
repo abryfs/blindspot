@@ -1,0 +1,20 @@
+TRY | mfc_gain | down | 40
+  Set 0.8 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.8 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | cylinder_bar | down | 9
+  Set 90 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 90 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | seal_leak_ml_min | up | 30
+  Set 0.9 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.9 too high later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | tc_off_c | down | 10
+  Set 10 too low at its own step: the result was lower than normal, still read as an effect. Out of range: nickel Curie point on the temperature axis, C read 348.8, accepted 355.2 to 361.2.
+  Set 10 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | tc_gap_mm | up | 12
+  Set 6 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | rate_scale | down | 30
+  Set 0.15 too low at its own step: the result was lower than normal, still read as an effect. Out of range: mean heating rate from the temperature trace, C/min read 8.5, accepted 9.8 to 10.2.
+TRY | static_mg | down | 40
+  Set 0.4 too low at its own step: the result was higher than normal. Every reading was in range.
+  Set 0.4 too low later, after the readings at its step: the result was higher than normal. Every reading was in range.

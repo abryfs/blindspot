@@ -1,0 +1,15 @@
+TRY | seal_gap_frac | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | photobleach_frac | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.3 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | thermostat_off_c | down | 25
+  Set 5 too low at its own step: the result was lower than normal, still read as an effect. Out of range: reader block temperature, C read 32, accepted 36 to 38; logged well temperature during incubation, C read 32, accepted 36 to 38; endpoint well temperature, C read 32, accepted 36 to 38.
+TRY | probe_conc | down | 30
+  Set 0.6 too low at its own step: the result was lower than normal, still read as an effect. Out of range: baseline phosphorescence, counts read 1, accepted 1.5 to 3.5.
+TRY | media_depth_mm | up | 15
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | stray_light | up | 50
+  Set 1 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | cells_per_well | down | 30
+  Set 1.5e+04 too low at its own step: the result was flat: read as no effect. Out of range: coulter counter cells per well read 5000, accepted 1.2e+04 to 2.8e+04.

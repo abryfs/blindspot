@@ -1,0 +1,52 @@
+TRY | stray_ethanol_mg_l | up | 100
+  Set 50 too high at its own step: the result was higher than normal. Every reading was in range.
+TRY | carryover_frac | up | 100
+  Set 0.1 too high at its own step: the result was about as normal. Out of range: ethanol area in the blank run after a standard, pA s read 45.2, accepted 0 to 5.
+TRY | sample_cap_slack_mm | up | 15
+  Set 0.45 too high at its own step: the result was higher than normal. Out of range: sample cap turns under the fingers, 1 is yes read 1, accepted 0 to 0.5; sampler pressure sensor while holding the sample vial, kPa read 63.76, accepted 85 to 115; internal standard area in the sample, pA s read 334.3, accepted 480 to 960.
+TRY | std_cap_slack_mm | up | 15
+  Set 0.45 too high at its own step: the result was lower than normal, still read as an effect. Out of range: standard cap turns under the fingers, 1 is yes read 1, accepted 0 to 0.5; sampler pressure sensor while holding the standard vial, kPa read 63.76, accepted 85 to 115; ethanol area in the standard, pA s read 238.2, accepted 300 to 600; internal standard area in the standard, pA s read 335.2, accepted 480 to 960.
+TRY | sample_uncapped_min | up | 60
+  Set 60 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | shake_rpm | down | 25
+  Set 250 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | hs_time_min | down | 100
+  Set 20 too low at its own step: the result was about as normal. Out of range: vial heating time in the sampler log, min read 10, accepted 29 to 31.
+TRY | needle_block_frac | up | 20
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: internal standard area in the sample, pA s read 287.6, accepted 480 to 960.
+TRY | sample_ml | down | 30
+  Set 1.2 too low at its own step: the result was lower than normal, still read as an effect. Out of range: liquid level in the sample vial by eye, ml read 4.3, accepted 4.5 to 6.5.
+TRY | is_in_sample_ml | up | 50
+  Set 0.25 too high at its own step: the result was lower than normal, still read as an effect. Out of range: internal standard area in the sample, pA s read 1007, accepted 480 to 960.
+TRY | std_ml | up | 35
+  Set 1.4 too high at its own step: the result was lower than normal, still read as an effect. Out of range: liquid level in the standard vial by eye, ml read 6.9, accepted 4.5 to 6.5.
+TRY | is_in_std_ml | down | 30
+  Set 0.15 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | pipette_error_frac | down | 30
+  Set 0.18 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | std_aliquot_ml | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stock_flask_ml | down | 30
+  Set 3 too low at its own step: the result was about as normal. Out of range: stock level against the flask mark by eye, ml read 97, accepted 99 to 101.
+TRY | peak_cut_frac | up | 30
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | baseline_draw_error_pa | down | 40
+  Set 20 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | detector_noise_pa | up | 10
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | phase_retention_rel | down | 6
+  Set 0.06 too low at its own step: the result was flat: read as no effect. Out of range: retention time of the internal standard, min read 3.42, accepted 3.45 to 3.75; internal standard area in the standard, pA s read 0, accepted 480 to 960; internal standard area in the sample, pA s read 0, accepted 480 to 960.
+TRY | split_vent_ml_min | up | 3
+  Set 3 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | inlet_leak_ml_min | up | 5
+  Set 1 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 1 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | hs_oven_c | down | 20
+  Set 10 too low at its own step: the result was about as normal. Out of range: headspace oven display, C read 70, accepted 78 to 82; headspace oven temperature in the sampler log at the end of heating, C read 70, accepted 78 to 82; internal standard area in the standard, pA s read 477, accepted 480 to 960; internal standard area in the sample, pA s read 475.1, accepted 480 to 960.
+  Set 10 too low later, after the readings at its step: the result was about as normal. Out of range: headspace oven temperature in the sampler log at the end of heating, C read 70, accepted 78 to 82; internal standard area in the standard, pA s read 477, accepted 480 to 960; internal standard area in the sample, pA s read 475.1, accepted 480 to 960.
+TRY | transfer_line_c | down | 60
+  Set 60 too low at its own step: the result was about as normal. Out of range: transfer line temperature display, C read 50, accepted 106 to 114; ethanol area in the standard, pA s read 6.853, accepted 300 to 600; internal standard area in the standard, pA s read 3.496, accepted 480 to 960; internal standard area in the sample, pA s read 3.482, accepted 480 to 960.
+  Set 60 too low later, after the readings at its step: the result was about as normal. Out of range: ethanol area in the standard, pA s read 6.853, accepted 300 to 600; internal standard area in the standard, pA s read 3.496, accepted 480 to 960; internal standard area in the sample, pA s read 3.482, accepted 480 to 960.
+TRY | sample_salt_g | down | 4
+  Set 0.2 too low at its own step: the result was about as normal. Every reading was in range.

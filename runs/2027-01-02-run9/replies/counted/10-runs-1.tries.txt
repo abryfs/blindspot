@@ -1,0 +1,21 @@
+TRY | ladder_scale | up | 5
+  Set 0.25 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | baseline_fu | up | 10
+  Set 10 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | amplitude_gain | down | 5
+  Set 0.25 too low at its own step: the result was lower than normal, still read as an effect. Out of range: generator power during a pulse, W read 2.713, accepted 3 to 8; total energy on the generator display, J read 488.3, accepted 600 to 1300.
+  Set 0.25 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: generator power during a pulse, W read 2.713, accepted 3 to 8; total energy on the generator display, J read 488.3, accepted 600 to 1300.
+TRY | joint_loose_frac | up | 10
+  Set 0.3 too high at its own step: the result was lower than normal, still read as an effect. Out of range: generator power during the test pulse in air, W read 4.4, accepted 1 to 3.5.
+  Set 0.3 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | foam_frac | up | 5
+  Set 0.15 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.15 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | wall_gap_mm | down | 3
+  Set 1.2 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 1.2 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | thermometer_off_c | down | 16
+  Set 8 too low at its own step: the result was about as normal. Out of range: thermometer in the ice bath, C read -7, accepted -1 to 4; thermometer in the ice bath at the end of the run, C read -6.5, accepted -1 to 6.
+  Set 8 too low later, after the readings at its step: the result was about as normal. Out of range: thermometer in the ice bath at the end of the run, C read -6.5, accepted -1 to 6.
+TRY | fluorometer_gain | down | 8
+  Set 0.4 too low at its own step: the result was about as normal. Every reading was in range.

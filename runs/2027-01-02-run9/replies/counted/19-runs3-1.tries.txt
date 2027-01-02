@@ -1,0 +1,64 @@
+TRY | medium_ph | down | 50
+  Set 1 too low at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter in the finished medium read 5.8, accepted 6.75 to 6.85.
+  Set 1 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | medium_ph | up | 50
+  Set 1 too high at its own step: the result was about as normal. Out of range: pH meter in the finished medium read 7.8, accepted 6.75 to 6.85.
+  Set 1 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | medium_gas_mg_l | up | 12
+  Set 4.8 too high at its own step: the result was about as normal. Out of range: dissolved oxygen meter in the degassed medium, mg/l read 8.2, accepted 0 to 5.
+  Set 4.8 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | medium_ml | down | 60
+  Set 600 too low at its own step: the result was lower than normal, still read as an effect. Out of range: medium level against the bottle graduations, ml read 400, accepted 900 to 1100; pool level against the bottle graduations, ml read 320, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 320, accepted 450 to 510.
+  Set 600 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: pool level against the bottle graduations, ml read 320, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 320, accepted 450 to 510.
+TRY | std_conc_mg_ml | up | 40
+  Set 0.004 too high at its own step: the result was lower than normal, still read as an effect. Out of range: absorbance of the standard read 0.5969, accepted 0.47 to 0.53.
+  Set 0.004 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: absorbance of the standard read 0.5969, accepted 0.47 to 0.53.
+TRY | std_dissolved_frac | down | 10
+  Set 0.05 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | bath_c | down | 20
+  Set 3 too low at its own step: the result was about as normal. Out of range: bath controller display, C read 34.5, accepted 37.2 to 37.8; thermometer probe in the cell, C read 34, accepted 36.5 to 37.5; logged probe temperature at the cell over the run, C read 34, accepted 36.5 to 37.5.
+  Set 3 too low later, after the readings at its step: the result was about as normal. Out of range: logged probe temperature at the cell over the run, C read 34, accepted 36.5 to 37.5.
+TRY | stroke_ml | down | 20
+  Set 0.04 too low at its own step: the result was about as normal. Out of range: flow from the timed and weighed collection, ml/min read 12, accepted 15.2 to 16.8; pool level against the bottle graduations, ml read 360, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 360, accepted 450 to 510.
+  Set 0.04 too low later, after the readings at its step: the result was about as normal. Out of range: pool level against the bottle graduations, ml read 360, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 360, accepted 450 to 510.
+TRY | pump_speed_ratio | down | 60
+  Set 0.3 too low at its own step: the result was about as normal. Out of range: flow from the timed and weighed collection, ml/min read 11.2, accepted 15.2 to 16.8; pool level against the bottle graduations, ml read 336, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 336, accepted 450 to 510.
+  Set 0.3 too low later, after the readings at its step: the result was about as normal. Out of range: pool level against the bottle graduations, ml read 336, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 336, accepted 450 to 510.
+TRY | valve_backflow_frac | up | 20
+  Set 0.2 too high at its own step: the result was about as normal. Out of range: flow from the timed and weighed collection, ml/min read 12.8, accepted 15.2 to 16.8; pool level against the bottle graduations, ml read 384, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 384, accepted 450 to 510.
+  Set 0.2 too high later, after the readings at its step: the result was about as normal. Out of range: pool level against the bottle graduations, ml read 384, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 384, accepted 450 to 510.
+TRY | tablet_drug_frac | down | 40
+  Set 0.028 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | beads_g | down | 3
+  Set 0.09 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | seal_leak_frac | up | 30
+  Set 0.09 too high at its own step: the result was lower than normal, still read as an effect. Out of range: pool level against the bottle graduations, ml read 436.8, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 436.8, accepted 450 to 510.
+  Set 0.09 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: pool level against the bottle graduations, ml read 436.8, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 436.8, accepted 450 to 510.
+TRY | filter_resist_bar_min_ml | up | 40
+  Set 0.4 too high at its own step: the result was about as normal. Out of range: pump pressure gauge over the run, bar read 7.2, accepted 0.2 to 3.
+  Set 0.4 too high later, after the readings at its step: the result was about as normal. Out of range: pump pressure gauge over the run, bar read 7.2, accepted 0.2 to 3.
+TRY | pool_ml | down | 50
+  Set 50 too low at its own step: the result was lower than normal, still read as an effect. Out of range: pool level against the bottle graduations, ml read 430, accepted 440 to 520; top-pan balance reading of the pooled eluate, as ml read 430, accepted 450 to 510.
+  Set 50 too low later, after the readings at its step: the result was about as normal. Out of range: top-pan balance reading of the pooled eluate, as ml read 430, accepted 450 to 510.
+TRY | pool_spilled_ml | up | 40
+  Set 40 too high at its own step: the result was lower than normal, still read as an effect. Out of range: top-pan balance reading of the pooled eluate, as ml read 440, accepted 450 to 510.
+TRY | lamp_counts | down | 100
+  Set 1.5e+04 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 1.5e+04 too low later, after the readings at its step: the result was higher than normal. Out of range: sample absorbance at 400 nm, where the drug does not absorb read 0.1549, accepted -0.01 to 0.02; closing standard as percent of the opening standard read 131.2, accepted 98 to 102.
+TRY | dark_counts | up | 60
+  Set 600 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 600 too high later, after the readings at its step: the result was about as normal. Out of range: closing standard as percent of the opening standard read 96.77, accepted 98 to 102.
+TRY | stray_frac | up | 100
+  Set 0.03 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | wavelength_off_nm | up | 20
+  Set 6 too high at its own step: the result was about as normal. Out of range: deuterium line position from the self test, nm read 662.1, accepted 655.1 to 657.1; absorbance of the standard read 0.3871, accepted 0.47 to 0.53.
+  Set 6 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: closing standard as percent of the opening standard read 77.89, accepted 98 to 102.
+TRY | rinse_left_frac | up | 12
+  Set 0.6 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | carryover_frac | up | 60
+  Set 0.18 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | cuvette_smear_abs | up | 20
+  Set 0.04 too high at its own step: the result was higher than normal. Out of range: sample absorbance at 400 nm, where the drug does not absorb read 0.03998, accepted -0.01 to 0.02; closing standard as percent of the opening standard read 108, accepted 98 to 102.
+TRY | balance_off_mg | up | 30
+  Set 0.9 too high at its own step: the result was about as normal. Out of range: analytical balance with the 100 mg check weight, mg read 100.9, accepted 99.9 to 100.1.
+  Set 0.9 too high later, after the readings at its step: the result was about as normal. Every reading was in range.

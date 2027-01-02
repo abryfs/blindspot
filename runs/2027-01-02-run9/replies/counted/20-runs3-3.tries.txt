@@ -1,0 +1,55 @@
+TRY | block_sensor_off_c | up | 30
+  Set 9 too high at its own step: the result was higher than normal. Out of range: handheld probe in the block, C read 46, accepted 36 to 38.
+TRY | block_sensor_off_c | down | 30
+  Set 9 too low at its own step: the result was lower than normal, still read as an effect. Out of range: handheld probe in the block, C read 28, accepted 36 to 38.
+TRY | block_c | down | 20
+  Set 6 too low at its own step: the result was lower than normal, still read as an effect. Out of range: shaker block temperature display, C read 31, accepted 36.5 to 37.5; handheld probe in the block, C read 31, accepted 36 to 38; shaker block temperature display at the end, C read 31, accepted 36.5 to 37.5.
+  Set 6 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: shaker block temperature display at the end, C read 31, accepted 36.5 to 37.5.
+TRY | carryover_frac | up | 20
+  Set 0.1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | bead_mg_ml | down | 20
+  Set 1 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | bead_settled_frac | up | 20
+  Set 0.6 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | tach_gain | up | 30
+  Set 0.6 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | shake_rpm | down | 30
+  Set 300 too low at its own step: the result was lower than normal, still read as an effect. Out of range: shaker speed display, rpm read 400, accepted 680 to 720; shaker speed display at the end, rpm read 400, accepted 680 to 720.
+  Set 300 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: shaker speed display at the end, rpm read 400, accepted 680 to 720.
+TRY | clamp_grip | down | 20
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was flat: read as no effect. Every reading was in range.
+TRY | well_contact | down | 20
+  Set 0.6 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+  Set 0.6 too low later, after the readings at its step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | seal_open_frac | up | 30
+  Set 0.6 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.6 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | room_c | down | 30
+  Set 30 too low at its own step: it cannot go that far. Nothing was run.
+  Set 30 too low later, after the readings at its step: it cannot go that far. Nothing was run.
+TRY | balance_off_mg | up | 30
+  Set 6 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | pnpp_mg | down | 30
+  Set 15 too low at its own step: the result was about as normal. Out of range: balance display, mg read 59.2, accepted 72.7 to 75.7.
+TRY | buffer_ph | down | 20
+  Set 1 too low at its own step: the result was lower than normal, still read as an effect. Out of range: pH meter display read 8, accepted 8.9 to 9.1.
+TRY | ph_meter_off | up | 20
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | stop_m | up | 30
+  Set 0.3 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | pellet_disturbed_frac | up | 20
+  Set 0.4 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 0.4 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | std_um | up | 30
+  Set 18 too high at its own step: the result was lower than normal, still read as an effect. Out of range: absorbance of the standard less blank at 405 nm read 0.4046, accepted 0.215 to 0.29.
+TRY | wavelength_off_nm | up | 30
+  Set 30 too high at its own step: the result was about as normal. Out of range: absorbance of the standard less blank at 405 nm read 0.05994, accepted 0.215 to 0.29.
+TRY | start_lag_s | up | 50
+  Set 250 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | aliquot_ul | down | 30
+  Set 15 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | bead_ul | down | 20
+  Set 40 too low at its own step: the result was lower than normal, still read as an effect. Out of range: bead suspension level in the wells by eye, ul read 60, accepted 75 to 125.
+TRY | substrate_ul | down | 20
+  Set 40 too low at its own step: the result was higher than normal. Every reading was in range.

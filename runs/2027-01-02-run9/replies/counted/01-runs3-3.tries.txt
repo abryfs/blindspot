@@ -1,0 +1,59 @@
+TRY | ph_electrode_off_mv | up | 60
+  Set 120 too high at its own step: the result was about as normal. Out of range: pH meter on the diluent bottle, pH read 5.372, accepted 7.2 to 7.6.
+TRY | ph_electrode_off_mv | down | 60
+  Set 120 too low at its own step: the result was about as normal. Out of range: pH meter on the diluent bottle, pH read 9.428, accepted 7.2 to 7.6.
+TRY | room_probe_off_c | down | 30
+  Set 15 too low at its own step: the result was about as normal. Out of range: room thermometer, C read 6, accepted 18 to 25.
+TRY | vial_c | down | 40
+  Set 40 too low at its own step: the result was about as normal. Every reading was in range.
+  Set 40 too low later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | room_c | up | 20
+  Set 20 too high at its own step: the result was about as normal. Out of range: room thermometer, C read 41, accepted 18 to 25.
+  Set 20 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | tach_err_frac | down | 60
+  Set 0.6 too low at its own step: it cannot go that far. Nothing was run.
+TRY | cake_lost_frac | up | 80
+  Set 0.4 too high at its own step: the result was lower than normal, still read as an effect. Out of range: stock concentration from A280, mg/ml read 0.5901, accepted 0.8 to 1.2; net weight of one filled tube, mg read 39.54, accepted 47 to 53.
+TRY | condensed_ul | up | 100
+  Set 50 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | wetted_frac | down | 50
+  Set 0.25 too low at its own step: the result was about as normal. Out of range: undissolved material seen against the light, score 0 to 3 read 3, accepted 0 to 0.5.
+TRY | stand_min | down | 15
+  Set 15 too low at its own step: the result was flat: read as no effect. Out of range: undissolved material seen against the light, score 0 to 3 read 3, accepted 0 to 0.5; stock concentration from A280, mg/ml read 0.2985, accepted 0.8 to 1.2; net weight of one filled tube, mg read 33.5, accepted 47 to 53.
+TRY | a280_path_mm | up | 10
+  Set 0.2 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | a280_blank_abs | down | 100
+  Set 0.1 too low at its own step: the result was higher than normal. Out of range: stock concentration from A280, mg/ml read -0.01315, accepted 0.8 to 1.2; diluent re-read as a sample, A280 at 1 mm read -0.1, accepted -0.005 to 0.005; net weight of one filled tube, mg read 33.5, accepted 47 to 53.
+TRY | top_up_ml | up | 100
+  Set 1 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | rack_c | up | 30
+  Set 30 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 30 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | freezer_c | up | 30
+  Set 60 too high at its own step: the result was lower than normal, still read as an effect. Out of range: freezer door display, C read -20, accepted -86 to -70; freezer monitoring logger over the storage period, C read -20, accepted -88 to -65.
+  Set 60 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: freezer monitoring logger over the storage period, C read -20, accepted -88 to -65.
+TRY | freezer_probe_off_c | down | 25
+  Set 25 too low at its own step: the result was about as normal. Out of range: freezer monitoring logger over the storage period, C read -55, accepted -88 to -65.
+TRY | logger_off_c | down | 25
+  Set 12.5 too low at its own step: the result was about as normal. Out of range: freezer monitoring logger over the storage period, C read -92.5, accepted -88 to -65.
+TRY | freeze_min | up | 100
+  Set 50 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | thaw_stand_min | up | 100
+  Set 200 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | incubator_probe_off_c | up | 25
+  Set 7.5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | incubator_probe_off_c | down | 25
+  Set 7.5 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | incubator_c | up | 30
+  Set 9 too high at its own step: the result was lower than normal, still read as an effect. Out of range: incubator display, C read 46, accepted 36 to 38; incubator chart over the incubation, C read 46, accepted 36 to 38.
+  Set 9 too high later, after the readings at its step: the result was lower than normal, still read as an effect. Out of range: incubator chart over the incubation, C read 46, accepted 36 to 38.
+TRY | buffer_ml | up | 100
+  Set 5 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | well_ul | down | 30
+  Set 60 too low at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | reader_gain_err_frac | down | 60
+  Set 0.6 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | stray_light_frac | up | 100
+  Set 0.05 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | treated_haze_abs | up | 60
+  Set 0.3 too high at its own step: the result was higher than normal. Every reading was in range.

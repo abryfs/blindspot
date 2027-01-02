@@ -1,0 +1,57 @@
+TRY | speed_off_krpm | down | 100
+  Set 5 too low at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | speed_off_krpm | down | 40
+  Set 2 too low at its own step: the result was about as normal. Every reading was in range.
+TRY | ir_off_c | up | 30
+  Set 15 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | ir_off_c | down | 30
+  Set 15 too low at its own step: the result was about as normal. Out of range: centrifuge display, rotor temperature by infrared sensor, C read 15, accepted 2 to 6; run log, rotor temperature, C read 15, accepted 2 to 6.
+TRY | timer_off_h | down | 100
+  Set 2 too low at its own step: the result was lower than normal, still read as an effect. Out of range: start and stop times written in the rotor logbook, h read 10, accepted 11.5 to 12.5.
+TRY | timer_off_h | up | 100
+  Set 2 too high at its own step: the result was flat: read as no effect. Out of range: start and stop times written in the rotor logbook, h read 14, accepted 11.5 to 12.5.
+TRY | stop_jolt_mm | up | 60
+  Set 30 too high at its own step: the result was flat: read as no effect. Every reading was in range.
+TRY | stand_h | up | 80
+  Set 24 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | mixed_frac | up | 20
+  Set 0.6 too high at its own step: the result was about as normal. Out of range: refractometer on fraction 2, percent sucrose read 9.94, accepted 4.5 to 7.5; refractometer on fraction 22, percent sucrose read 14.72, accepted 16.5 to 20.
+  Set 0.6 too high later, after the readings at its step: the result was about as normal. Out of range: refractometer on fraction 2, percent sucrose read 9.94, accepted 4.5 to 7.5; refractometer on fraction 22, percent sucrose read 14.72, accepted 16.5 to 20.
+TRY | sample_glycerol_pct | up | 40
+  Set 12 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | layer_mix_mm | up | 30
+  Set 15 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | sample_ul | up | 100
+  Set 600 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sample_mg_ml | up | 100
+  Set 10 too high at its own step: the result was about as normal. Out of range: microvolume spectrophotometer A280 protein, mg/ml read 12, accepted 1.5 to 2.5.
+TRY | nano_off_mg_ml | up | 30
+  Set 1.5 too high at its own step: the result was about as normal. Out of range: microvolume spectrophotometer A280 protein, mg/ml read 3.5, accepted 1.5 to 2.5.
+TRY | collect_mix_ml | up | 40
+  Set 2 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | dead_ml | up | 30
+  Set 1.5 too high at its own step: the result was flat: read as no effect. Out of range: refractometer on fraction 22, percent sucrose read 16.45, accepted 16.5 to 20.
+TRY | fraction_ml | down | 5
+  Set 0.05 too low at its own step: the result was lower than normal, still read as an effect. Out of range: number of fractions until air comes through read 27, accepted 22 to 26.
+TRY | pump_gain | up | 6
+  Set 0.12 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | substrate_od | down | 16
+  Set 2.4 too low at its own step: the result was about as normal. Out of range: plate reader, positive control well, OD read 0.478, accepted 0.5 to 0.95.
+TRY | read_late_min | up | 100
+  Set 100 too high at its own step: the result was about as normal. Out of range: plate reader, positive control well, OD read 2.034, accepted 0.5 to 0.95.
+TRY | reader_gain | down | 20
+  Set 0.4 too low at its own step: the result was about as normal. Out of range: plate reader, positive control well, OD read 0.428, accepted 0.5 to 0.95.
+TRY | blank_extra_od | up | 8
+  Set 0.08 too high at its own step: the result was about as normal. Out of range: plate reader, blank wells, OD read 0.13, accepted 0.02 to 0.12.
+TRY | plate_off_c | down | 30
+  Set 9 too low at its own step: the result was about as normal. Out of range: plate reader, positive control well, OD read 0.4262, accepted 0.5 to 0.95.
+TRY | heavy_pct | up | 3
+  Set 0.6 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | gradient_ml | down | 10
+  Set 1 too low at its own step: the result was about as normal. Out of range: ruler, liquid surface below the tube rim, mm read 20.17, accepted 11 to 16.5.
+TRY | rotor_c | up | 4
+  Set 2 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 2 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | vacuum_um | up | 8
+  Set 40 too high at its own step: the result was about as normal. Every reading was in range.
+  Set 40 too high later, after the readings at its step: the result was about as normal. Every reading was in range.

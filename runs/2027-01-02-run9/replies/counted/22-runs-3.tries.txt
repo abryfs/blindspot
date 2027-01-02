@@ -1,0 +1,19 @@
+TRY | mass_shift_da | up | 10
+  Set 0.3 too high at its own step: the result was about as normal. Out of range: calibrant peak minus table mass, Da read 0.3, accepted -0.1 to 0.1.
+  Set 0.3 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | window_off_min | up | 5
+  Set 0.25 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | sample_recovery | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Out of range: sample internal standard area, percent of calibrator mean read 19.8, accepted 50 to 150.
+TRY | sample_is_ul | up | 20
+  Set 8 too high at its own step: the result was lower than normal, still read as an effect. Every reading was in range.
+TRY | queue_hours | up | 40
+  Set 40 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | autosampler_tc_off_c | up | 20
+  Set 20 too high at its own step: the result was about as normal. Every reading was in range.
+TRY | background_area | up | 100
+  Set 5000 too high at its own step: the result was about as normal. Out of range: blank after top calibrator, percent of lowest calibrator area read 51.02, accepted 0 to 20.
+  Set 5000 too high later, after the readings at its step: the result was about as normal. Every reading was in range.
+TRY | source_clean | down | 12
+  Set 0.6 too low at its own step: the result was about as normal. Out of range: calibrant ion intensity, percent of reference tune read 40, accepted 60 to 160; internal standard area in calibrators, counts read 1.998e+04, accepted 2e+04 to 1.2e+05.
+  Set 0.6 too low later, after the readings at its step: the result was about as normal. Out of range: calibrant ion intensity, percent of reference tune read 40, accepted 60 to 160; internal standard area in calibrators, counts read 1.998e+04, accepted 2e+04 to 1.2e+05.
