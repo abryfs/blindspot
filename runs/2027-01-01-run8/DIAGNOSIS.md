@@ -71,13 +71,26 @@ A reply's breaks at a step covered a quarter of the step's things (median). What
 | Watched | All clean | 348 | 6% | 27% |
 | Watched | No break at the step | 39 | 3% | 3% |
 
-A clean break on one thing in four moves the mark for the whole step. On watched steps that is right, and it is where the 27 cleared false alarms come from: all 27 had a clean break at the step in at least two replies. On blind steps the same habit is wrong, and it is where the misses come from: in 9 of the 12 misses no reply tried the thing that hides the fault, and in the other 3 one reply found it and was outvoted by two that had a clean break on another thing.
+A clean break on one thing in four moves the mark for the whole step. On watched steps that is right, and it is where the 27 cleared false alarms come from: all 27 had a clean break at the step in at least two replies. On blind steps it looked like the cause of the misses: in 9 of the 12 misses no reply tried the thing that hides the fault, and in the other 3 one reply found it and was outvoted. The mini test below shows that reading was wrong for the misses.
 
 The rules told the mapper that a clean break clears one thing and not its step. It cleared the step anyway.
 
 ## Root cause 4. Too few breaks for the things there are
 
 A rig has 38 things (median) and the mapper had as many breaks as steps, 8. Of the 216 things that hide a fault, 99 were tried by any of the three replies. The mapper's breaks landed on a hiding thing 29% of the time. Chance is 18%.
+
+## The causes, checked by a mini test
+
+A diagnosis read off the counts is still a guess about cause. So two of the causes were checked by changing one thing and looking again, on three rigs where the process erred most (15, 24 and 30). On these the process had missed 8 blind steps. The predictions were written down before any call.
+
+| Cause | What was changed | Predicted if the cause is real | Came out |
+|---|---|---|---|
+| 3. One clean break clears a whole step | Same breaks as before. The deciding call had to judge each thing first, then the steps. | At least 4 of the 8 caught | **1 of 8 caught. Not the cause of the misses.** |
+| 4. Too few breaks | Same prompts. Three times the breaks. | Hiding things tried far more often, at most 4 of 8 still missed | **33 of 36 hiding things tried, against 13. 7 of the 8 caught. No false alarm. Confirmed.** |
+
+So root cause 3 was half wrong. A clean break does clear sound steps, and that is where the cleared false alarms come from. It is not why blind steps are missed. Made to judge each thing on its own, the mapper still called the thing that hides the fault "not tried, safe" in 29 of 39 lines. The misses come from believing an untried thing is safe on the sheet's word, which is what asking plainly does too: plain asking missed 6 of the same 8. A break on that thing is what changes the answer.
+
+Root cause 1 was checked by measurement, not by a new run. Scored by degree, the steps that are only just blind hold a third as much silent loss each as the clearly blind ones (0.17 against 0.51 of a thing's worth), and the steps that are only just watched hold eight times as much as the clearly watched ones (0.10 against 0.01). The yes-or-no key calls the first group wholly blind and the second wholly sound.
 
 ## Why five reviews did not stop it
 
