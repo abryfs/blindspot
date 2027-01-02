@@ -1,0 +1,493 @@
+{
+ "name": "Seed germination cabinet trial",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "chamber_c": "s1",
+  "control_probe_off_c": "s1",
+  "chamber_rh": "s1",
+  "control_rh_off": "s1",
+  "logger_off_c": "s1",
+  "logger_rh_off": "s1",
+  "ga_mass_mg": "s2",
+  "balance_off_mg": "s2",
+  "flask_ml": "s2",
+  "ga_active_frac": "s2",
+  "soak_h": "s3",
+  "soak_c": "s3",
+  "control_ga_mg_l": "s3",
+  "treated_submerged_frac": "s3",
+  "seeds_treated": "s4",
+  "seeds_control": "s4",
+  "dispenser_gain": "s4",
+  "water_treated_ml": "s4",
+  "water_control_ml": "s4",
+  "light_umol": "s5",
+  "light_meter_gain": "s5",
+  "treated_shelf_diff_c": "s5",
+  "lid_gap_frac": "s5",
+  "incubation_days": "s6",
+  "light_hours": "s6",
+  "condensate_drip_ml": "s6",
+  "bench_hold_h": "s7",
+  "bench_c": "s7",
+  "dishes_mixed_frac": "s7",
+  "lost_treated_frac": "s7",
+  "lost_control_frac": "s7",
+  "root_threshold_mm": "s8",
+  "missed_frac": "s8",
+  "false_sprout_frac": "s8",
+  "treated_favour_frac": "s8"
+ },
+ "later": [
+  "chamber_c",
+  "chamber_rh",
+  "logger_off_c",
+  "logger_rh_off",
+  "balance_off_mg",
+  "ga_active_frac",
+  "soak_c",
+  "light_umol",
+  "light_meter_gain",
+  "treated_shelf_diff_c",
+  "lid_gap_frac",
+  "condensate_drip_ml",
+  "bench_c"
+ ],
+ "things": {
+  "chamber_c": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_probe_off_c": {
+   "cannot": 16,
+   "shown": 90,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "chamber_rh": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_rh_off": {
+   "cannot": 50,
+   "shown": 62,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_off_c": {
+   "cannot": 16,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 146,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_rh_off": {
+   "cannot": 50,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ga_mass_mg": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_off_mg": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "flask_ml": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ga_active_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 5,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": 28.1838
+   }
+  },
+  "soak_h": {
+   "cannot": 13,
+   "shown": 99,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "soak_c": {
+   "cannot": 61,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_ga_mg_l": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 15,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_submerged_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 16,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": 31.6228
+   }
+  },
+  "seeds_treated": {
+   "cannot": 0,
+   "shown": 122,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 40,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "seeds_control": {
+   "cannot": 0,
+   "shown": 122,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 40,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dispenser_gain": {
+   "cannot": 26,
+   "shown": 79,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "water_treated_ml": {
+   "cannot": 16,
+   "shown": 0,
+   "opposite": 10,
+   "spoiled": 13,
+   "between": 10,
+   "sound": 113,
+   "spoils_from": {
+    "up": 50.1187,
+    "down": 23.7137
+   }
+  },
+  "water_control_ml": {
+   "cannot": 16,
+   "shown": 97,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 49,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "light_umol": {
+   "cannot": 45,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 117,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "light_meter_gain": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_shelf_diff_c": {
+   "cannot": 40,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 1,
+   "between": 4,
+   "sound": 117,
+   "spoils_from": {
+    "up": null,
+    "down": 31.6228
+   }
+  },
+  "lid_gap_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 20,
+   "between": 4,
+   "sound": 44,
+   "spoils_from": {
+    "up": 15.8489,
+    "down": null
+   }
+  },
+  "incubation_days": {
+   "cannot": 0,
+   "shown": 112,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "light_hours": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "condensate_drip_ml": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 9,
+   "between": 8,
+   "sound": 64,
+   "spoils_from": {
+    "up": 63.0957,
+    "down": null
+   }
+  },
+  "bench_hold_h": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bench_c": {
+   "cannot": 61,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dishes_mixed_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 9,
+   "spoiled": 12,
+   "between": 16,
+   "sound": 44,
+   "spoils_from": {
+    "up": 31.6228,
+    "down": null
+   }
+  },
+  "lost_treated_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 5,
+   "between": 15,
+   "sound": 61,
+   "spoils_from": {
+    "up": 79.4328,
+    "down": null
+   }
+  },
+  "lost_control_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "root_threshold_mm": {
+   "cannot": 57,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 8,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "missed_frac": {
+   "cannot": 81,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 26,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "false_sprout_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 9,
+   "between": 15,
+   "sound": 57,
+   "spoils_from": {
+    "up": 59.5662,
+    "down": null
+   }
+  },
+  "treated_favour_frac": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 4,
+   "spoiled": 13,
+   "between": 15,
+   "sound": 130,
+   "spoils_from": {
+    "up": null,
+    "down": 39.8107
+   }
+  }
+ },
+ "cannot": 1534,
+ "shown": 1050,
+ "opposite": 23,
+ "spoiled": 92,
+ "between": 131,
+ "sound": 2840
+}

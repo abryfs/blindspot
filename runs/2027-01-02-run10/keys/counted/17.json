@@ -1,0 +1,544 @@
+{
+ "name": "Tube rotator western blot antibody run",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "load_ratio": "s1",
+  "stain_err": "s1",
+  "milk_g": "s1",
+  "block_extra_min": "s1",
+  "blocked_frac": "s1",
+  "ab1_pip_err": "s2",
+  "ab1_buf_err_ml": "s2",
+  "ab1_ng_ml": "s2",
+  "ab1_ml": "s2",
+  "ab1_active": "s2",
+  "overlap_frac": "s2",
+  "cold_off_c": "s3",
+  "cold_c": "s3",
+  "rotor_dial_off_rpm": "s3",
+  "rotor_rpm": "s3",
+  "leak_ml_h": "s3",
+  "primary_extra_h": "s4",
+  "logger_off_c": "s4",
+  "wash1_short_ml": "s4",
+  "wash1_extra_min": "s4",
+  "tween_pct": "s4",
+  "ab2_pip_err": "s5",
+  "ab2_ng_ml": "s5",
+  "ab2_ml": "s5",
+  "hrp_active": "s5",
+  "room_c": "s5",
+  "secondary_extra_min": "s6",
+  "wash2_short_ml": "s6",
+  "wash2_extra_min": "s6",
+  "ecl_short_ml": "s7",
+  "ecl_ml": "s7",
+  "peroxide_frac": "s7",
+  "ecl_active": "s7",
+  "bubble_frac": "s7",
+  "wait_extra_min": "s8",
+  "camera_gain": "s8",
+  "stray_cps": "s8",
+  "flat_err": "s8",
+  "ccd_c": "s8"
+ },
+ "later": [
+  "ab1_ml",
+  "ab1_active",
+  "overlap_frac",
+  "cold_c",
+  "rotor_rpm",
+  "leak_ml_h",
+  "ab2_ml",
+  "hrp_active",
+  "room_c",
+  "ecl_ml",
+  "ecl_active",
+  "bubble_frac"
+ ],
+ "things": {
+  "load_ratio": {
+   "cannot": 28,
+   "shown": 65,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stain_err": {
+   "cannot": 30,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 16,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "milk_g": {
+   "cannot": 13,
+   "shown": 99,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "block_extra_min": {
+   "cannot": 37,
+   "shown": 61,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "blocked_frac": {
+   "cannot": 55,
+   "shown": 7,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 100,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab1_pip_err": {
+   "cannot": 40,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 121,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab1_buf_err_ml": {
+   "cannot": 13,
+   "shown": 77,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 72,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab1_ng_ml": {
+   "cannot": 25,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab1_ml": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab1_active": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "overlap_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 22,
+   "between": 16,
+   "sound": 30,
+   "spoils_from": {
+    "up": 10.5925,
+    "down": null
+   }
+  },
+  "cold_off_c": {
+   "cannot": 44,
+   "shown": 56,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 62,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cold_c": {
+   "cannot": 46,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 116,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rotor_dial_off_rpm": {
+   "cannot": 36,
+   "shown": 62,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rotor_rpm": {
+   "cannot": 36,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 126,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_ml_h": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "primary_extra_h": {
+   "cannot": 20,
+   "shown": 68,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_off_c": {
+   "cannot": 40,
+   "shown": 44,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 78,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wash1_short_ml": {
+   "cannot": 49,
+   "shown": 44,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wash1_extra_min": {
+   "cannot": 40,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tween_pct": {
+   "cannot": 40,
+   "shown": 10,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab2_pip_err": {
+   "cannot": 64,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab2_ng_ml": {
+   "cannot": 34,
+   "shown": 9,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 119,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ab2_ml": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "hrp_active": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_c": {
+   "cannot": 61,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "secondary_extra_min": {
+   "cannot": 28,
+   "shown": 65,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wash2_short_ml": {
+   "cannot": 49,
+   "shown": 44,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wash2_extra_min": {
+   "cannot": 40,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ecl_short_ml": {
+   "cannot": 16,
+   "shown": 52,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ecl_ml": {
+   "cannot": 16,
+   "shown": 4,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 142,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "peroxide_frac": {
+   "cannot": 50,
+   "shown": 4,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 108,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ecl_active": {
+   "cannot": 109,
+   "shown": 5,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 48,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 7,
+   "spoiled": 13,
+   "between": 15,
+   "sound": 46,
+   "spoils_from": {
+    "up": 33.4965,
+    "down": null
+   }
+  },
+  "wait_extra_min": {
+   "cannot": 49,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 113,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "camera_gain": {
+   "cannot": 13,
+   "shown": 6,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 7,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stray_cps": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "flat_err": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 7,
+   "spoiled": 12,
+   "between": 15,
+   "sound": 102,
+   "spoils_from": {
+    "up": null,
+    "down": 16.788
+   }
+  },
+  "ccd_c": {
+   "cannot": 21,
+   "shown": 59,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1749,
+ "shown": 1005,
+ "opposite": 14,
+ "spoiled": 47,
+ "between": 69,
+ "sound": 3434
+}

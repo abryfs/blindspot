@@ -1,0 +1,516 @@
+{
+ "name": "Blood gas analyser, arterial pO2",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "chamber_c": "s1",
+  "thermistor_err_c": "s1",
+  "warm_min": "s1",
+  "baro_mmhg": "s1",
+  "baro_err_mmhg": "s1",
+  "gas_hi_o2_frac": "s2",
+  "gas_lo_o2_frac": "s2",
+  "gas_humid_frac": "s2",
+  "electrode_pa_per_mmhg": "s2",
+  "electrode_zero_pa": "s2",
+  "electrode_tau_s": "s2",
+  "qc_po2_mmhg": "s3",
+  "qc_ampoule_c": "s3",
+  "qc_air_frac": "s3",
+  "inspired_o2_frac": "s4",
+  "o2_monitor_err_frac": "s4",
+  "body_c": "s4",
+  "body_probe_err_c": "s4",
+  "venous_frac": "s4",
+  "flush_frac": "s4",
+  "drawn_ml": "s4",
+  "heparin_iu": "s4",
+  "bubble_ml": "s5",
+  "mix_turns": "s5",
+  "clot_frac": "s5",
+  "delay_min": "s6",
+  "syringe_c": "s6",
+  "wall_leak_per_min": "s6",
+  "label_clock_err_min": "s6",
+  "pump_gain": "s7",
+  "aspirated_ul": "s7",
+  "intake_air_frac": "s7",
+  "rinse_left_frac": "s7",
+  "entry_err_c": "s7",
+  "read_s": "s8",
+  "amp_shift_pa": "s8",
+  "preheat_tau_s": "s8"
+ },
+ "later": [
+  "chamber_c",
+  "baro_mmhg",
+  "gas_humid_frac",
+  "electrode_pa_per_mmhg",
+  "electrode_zero_pa",
+  "electrode_tau_s",
+  "inspired_o2_frac",
+  "body_c",
+  "clot_frac",
+  "syringe_c"
+ ],
+ "things": {
+  "chamber_c": {
+   "cannot": 4,
+   "shown": 133,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 25,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "thermistor_err_c": {
+   "cannot": 4,
+   "shown": 20,
+   "opposite": 0,
+   "spoiled": 11,
+   "between": 15,
+   "sound": 112,
+   "spoils_from": {
+    "up": 33.4965,
+    "down": null
+   }
+  },
+  "warm_min": {
+   "cannot": 49,
+   "shown": 15,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 98,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baro_mmhg": {
+   "cannot": 56,
+   "shown": 30,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 76,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baro_err_mmhg": {
+   "cannot": 16,
+   "shown": 35,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 111,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gas_hi_o2_frac": {
+   "cannot": 0,
+   "shown": 65,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gas_lo_o2_frac": {
+   "cannot": 81,
+   "shown": 54,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 27,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gas_humid_frac": {
+   "cannot": 101,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "electrode_pa_per_mmhg": {
+   "cannot": 9,
+   "shown": 47,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "electrode_zero_pa": {
+   "cannot": 24,
+   "shown": 17,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 121,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "electrode_tau_s": {
+   "cannot": 54,
+   "shown": 24,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 84,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "qc_po2_mmhg": {
+   "cannot": 8,
+   "shown": 94,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "qc_ampoule_c": {
+   "cannot": 53,
+   "shown": 35,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "qc_air_frac": {
+   "cannot": 93,
+   "shown": 33,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 36,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "inspired_o2_frac": {
+   "cannot": 9,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 153,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "o2_monitor_err_frac": {
+   "cannot": 18,
+   "shown": 94,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "body_c": {
+   "cannot": 34,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 128,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "body_probe_err_c": {
+   "cannot": 18,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "venous_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 4,
+   "spoiled": 14,
+   "between": 14,
+   "sound": 36,
+   "spoils_from": {
+    "up": 17.7828,
+    "down": null
+   }
+  },
+  "flush_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "drawn_ml": {
+   "cannot": 68,
+   "shown": 54,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 40,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "heparin_iu": {
+   "cannot": 40,
+   "shown": 8,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 114,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_ml": {
+   "cannot": 80,
+   "shown": 56,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 26,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mix_turns": {
+   "cannot": 67,
+   "shown": 51,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clot_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "delay_min": {
+   "cannot": 68,
+   "shown": 41,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "syringe_c": {
+   "cannot": 71,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wall_leak_per_min": {
+   "cannot": 65,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "label_clock_err_min": {
+   "cannot": 0,
+   "shown": 71,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pump_gain": {
+   "cannot": 52,
+   "shown": 47,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 63,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "aspirated_ul": {
+   "cannot": 27,
+   "shown": 74,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "intake_air_frac": {
+   "cannot": 81,
+   "shown": 44,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rinse_left_frac": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "entry_err_c": {
+   "cannot": 0,
+   "shown": 16,
+   "opposite": 0,
+   "spoiled": 12,
+   "between": 15,
+   "sound": 119,
+   "spoils_from": {
+    "up": null,
+    "down": 35.4813
+   }
+  },
+  "read_s": {
+   "cannot": 32,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 130,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "amp_shift_pa": {
+   "cannot": 16,
+   "shown": 34,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "preheat_tau_s": {
+   "cannot": 49,
+   "shown": 0,
+   "opposite": 4,
+   "spoiled": 24,
+   "between": 11,
+   "sound": 74,
+   "spoils_from": {
+    "up": 21.1349,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1684,
+ "shown": 1272,
+ "opposite": 8,
+ "spoiled": 61,
+ "between": 55,
+ "sound": 2914
+}

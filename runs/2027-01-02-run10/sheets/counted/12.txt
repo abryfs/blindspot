@@ -1,0 +1,76 @@
+RIG: Treadmill VO2peak test with breath-by-breath gas analysis
+A participant runs an incline ramp to exhaustion on a treadmill while a metabolic cart measures expired volume with a turbine and O2 and CO2 with calibrated gas analysers. The result is the change in peak oxygen uptake, in ml/kg/min, from the same person's recorded test before an endurance training programme.
+
+STEPS, IN ORDER
+s1. Switch on the metabolic cart, let the analyser block warm for 40 minutes, and enter the barometric pressure from the room weather station
+   Can be off here: room_c. Normally 21. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: room_rh_pct. Normally 45. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: pb_mmhg. Normally 752. A small error is 2. It cannot go below 500 or above 810. It can still change later.
+   Can be off here: barometer_off_mmhg. Normally 0. A small error is 1. It cannot go below -200 or above 200.
+   Can be off here: analyser_block_c. Normally 44.8383. A small error is 0.3. It cannot go below 5 or above 70. It can still change later.
+   Reading: weather station temperature, C. Accepted from 18 to 24. The run stops if it is outside.
+   Reading: weather station humidity, percent. Accepted from 25 to 65. The number is only saved.
+   Reading: barometric pressure entered, mmHg. Accepted from 730 to 780. The run stops if it is outside.
+   Reading: analyser block temperature, C. Accepted from 43.5 to 46.5. The run stops if it is outside.
+s2. Calibrate the O2 and CO2 analysers on room air and certified cylinder gas, and measure the sample line delay
+   Can be off here: room_co2_pct. Normally 0.06. A small error is 0.03. It cannot go below 0.03 or above 5. It can still change later.
+   Can be off here: cyl_o2_pct. Normally 16. A small error is 0.02. It cannot go below 0 or above 100.
+   Can be off here: cyl_co2_pct. Normally 5. A small error is 0.02. It cannot go below 0 or above 100.
+   Can be off here: o2_cell_gain. Normally 1. A small error is 0.003. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: o2_cell_zero_pct. Normally 0. A small error is 0.02. It cannot go below -10 or above 10. It can still change later.
+   Can be off here: co2_cell_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: co2_cell_zero_pct. Normally 0. A small error is 0.02. It cannot go below -5 or above 5. It can still change later.
+   Can be off here: dryer_extra_h2o_frac. Normally 0. A small error is 0.001. It cannot go below 0 or above 0.06. It can still change later.
+   Can be off here: sample_flow_ml_min. Normally 200. A small error is 2. It cannot go below 0 or above 400. It can still change later.
+   Reading: O2 calibration gain factor. Accepted from 0.9 to 1.15. The run stops if it is outside.
+   Reading: CO2 calibration gain factor. Accepted from 0.9 to 1.15. The run stops if it is outside.
+   Reading: cylinder O2 re-read after calibration, percent. Accepted from 15.95 to 16.05. The run stops if it is outside.
+   Reading: cylinder CO2 re-read after calibration, percent. Accepted from 4.95 to 5.05. The run stops if it is outside.
+   Reading: sample line delay, s. Accepted from 1.2 to 1.8. The run stops if it is outside.
+s3. Calibrate the flow turbine with strokes of a 3 litre syringe
+   Can be off here: turbine_pulses_per_l. Normally 100. A small error is 1. It cannot go below 0 or above 150. It can still change later.
+   Can be off here: syringe_l. Normally 3. A small error is 0.015. It cannot go below 0 or above 3.3.
+   Can be off here: syringe_stroke_frac. Normally 1. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: turbine calibration factor, pulses per litre. Accepted from 95 to 105. The run stops if it is outside.
+   Reading: verification stroke volume, L. Accepted from 2.91 to 3.09. The run stops if it is outside.
+s4. Screen the participant for recent hard exercise, weigh them, and enter body mass
+   Can be off here: scale_off_kg. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Can be off here: clothing_kg. Normally 0.5. A small error is 0.2. It cannot go below 0 or above 10.
+   Can be off here: mass_entry_slip_kg. Normally 0. A small error is 0.1. It cannot go below -69 or above 700.
+   Can be off here: hours_since_hard_exercise. Normally 48. A small error is 6. It cannot go below 0 or above 1000.
+   Reading: body mass entered, against first visit, kg. Accepted from 67 to 73. The run stops if it is outside.
+   Reading: hours since hard exercise, as reported. Accepted from 24 to 336. The run stops if it is outside.
+s5. Fit the mask, sample line and heart rate strap, and check for leaks
+   Can be off here: mask_leak_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: port_room_air_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: strap_contact_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Reading: air felt escaping with mask outlet blocked, 0 no 1 yes. Accepted from 0 to 0. The run stops if it is outside.
+   Reading: resting heart rate from strap, bpm. Accepted from 45 to 100. The run stops if it is outside.
+   Reading: resting mixed expired CO2, percent. Accepted from 3 to 5. The number is only saved.
+s6. Start the belt and run a steady warm-up at 10 km/h and 1 percent grade
+   Can be off here: belt_kmh. Normally 10. A small error is 0.1. It cannot go below 0 or above 25. It can still change later.
+   Can be off here: belt_speed_err_frac. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 0.5.
+   Can be off here: grade_err_pct. Normally 0. A small error is 0.2. It cannot go below -10 or above 10. It can still change later.
+   Can be off here: rail_support_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 0.6. It can still change later.
+   Reading: treadmill speed display, km/h. Accepted from 9.8 to 10.2. The run stops if it is outside.
+   Reading: warm-up oxygen uptake, ml/kg/min. Accepted from 33 to 44. The run stops if it is outside.
+   Reading: warm-up respiratory exchange ratio. Accepted from 0.75 to 1. The run stops if it is outside.
+s7. Raise the grade by 1 percent each minute until the participant stops, recording gas exchange throughout
+   Can be off here: early_stop_min. Normally 0. A small error is 0.5. It cannot go below 0 or above 12.
+   Can be off here: turbine_spit_loss_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: line_water_block_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: ramp duration, min. Accepted from 8 to 14. The run stops if it is outside.
+   Reading: peak respiratory exchange ratio. Accepted from 1.05 to 1.35. The run stops if it is outside.
+   Reading: peak heart rate, bpm. Accepted from 172 to 208. The run stops if it is outside.
+   Reading: peak ventilation, L/min. Accepted from 80 to 160. The number is only saved.
+s8. Take a fingertip lactate sample and re-read the cylinder gas to check analyser drift
+   Can be off here: lactate_meter_err_frac. Normally 0. A small error is 0.05. It cannot go below -1 or above 1.
+   Can be off here: sweat_dilution_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: lactate_late_min. Normally 0. A small error is 0.5. It cannot go below 0 or above 60.
+   Reading: fingertip lactate, mmol/L. Accepted from 7 to 18. The number is only saved.
+   Reading: cylinder O2 after the test, percent. Accepted from 15.85 to 16.15. The run stops if it is outside.
+   Reading: cylinder CO2 after the test, percent. Accepted from 4.85 to 5.15. The run stops if it is outside.
+s9. Average the highest 30 seconds, divide by body mass, and read the change from the recorded pre-training value
+   Can be off here: baseline_record_err_mlkgmin. Normally 0. A small error is 0.8. It cannot go below -40 or above 40.
+   Can be off here: stray_breath_frac. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 1.
+   Reading: pre-training VO2peak on file, ml/kg/min. Accepted from 30 to 70. The number is only saved.

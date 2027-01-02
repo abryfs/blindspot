@@ -1,0 +1,65 @@
+RIG: Agarose gel with ladder
+A PCR sample and a 100 bp ladder are run side by side on a stained 1.5 percent agarose gel, and the gel is photographed. The band level with the 500 bp ladder rung is boxed, and its brightness is compared with that rung. The result is the estimated amount of 500 bp product in the sample lane, in ng.
+
+STEPS, IN ORDER
+s1. Weigh the agarose, add running buffer and melt it in the microwave
+   Can be off here: agarose_g. Normally 0.9. A small error is 0.01. It cannot go below 0 or above 10.
+   Can be off here: balance_off_g. Normally 0. A small error is 0.01. It cannot go below -5 or above 5.
+   Can be off here: gel_buffer_ml. Normally 60. A small error is 1. It cannot go below 0 or above 250.
+   Can be off here: gel_tae_x. Normally 1. A small error is 0.05. It cannot go below 0 or above 50.
+   Can be off here: boiled_off_ml. Normally 1. A small error is 1. It cannot go below 0 or above 250.
+   Can be off here: unmelted_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: balance display, g. Accepted from 0.88 to 0.92. The run stops if it is outside.
+   Reading: buffer in the measuring cylinder, ml. Accepted from 57 to 63. The run stops if it is outside.
+   Reading: unmelted flecks seen on swirling, fraction. Accepted from 0 to 0.05. The run stops if it is outside.
+s2. Cool the agarose, add the stain, pour it round the comb and let it set
+   Can be off here: pour_c. Normally 60. A small error is 4. It cannot go below 4 or above 100.
+   Can be off here: stain_ul. Normally 6. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: gel_thick_mm. Normally 5.9. A small error is 0.3. It cannot go below 0 or above 20.
+   Can be off here: comb_gap_mm. Normally 1. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: set_min. Normally 30. A small error is 5. It cannot go below 0 or above 1440.
+   Reading: thermometer in the flask before pouring, C. Accepted from 50 to 70. The run stops if it is outside.
+   Reading: gel thickness by ruler, mm. Accepted from 4 to 8. The number is only saved.
+   Reading: setting time by the wall clock, min. Accepted from 20 to 120. The run stops if it is outside.
+s3. Pull the comb, seat the gel in the tank and flood it with buffer
+   Can be off here: tank_tae_x. Normally 1. A small error is 0.05. It cannot go below 0 or above 50. It can still change later.
+   Can be off here: buffer_over_mm. Normally 4. A small error is 1. It cannot go below 0 or above 30. It can still change later.
+   Can be off here: gel_turn_deg. Normally 0. A small error is 1. It cannot go below -180 or above 180. It can still change later.
+   Can be off here: torn_well_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: buffer_start_c. Normally 22. A small error is 2. It cannot go below 2 or above 60.
+   Reading: buffer depth over the gel against the fill line, mm. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: torn part of the wells seen by eye, fraction. Accepted from 0 to 0.2. The run stops if it is outside.
+s4. Mix the sample with loading dye and load the sample and the ladder
+   Can be off here: pipette_off_ul. Normally 0. A small error is 0.2. It cannot go below -10 or above 10.
+   Can be off here: sample_ul. Normally 10. A small error is 0.3. It cannot go below 0 or above 20.
+   Can be off here: dye_ul. Normally 2. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: ladder_ul. Normally 5. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: ladder_ng_per_ul. Normally 100. A small error is 5. It cannot go below 0 or above 1000.
+   Can be off here: well_spill_frac. Normally 0. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Reading: depth of coloured sample in its well by eye, mm. Accepted from 0.8 to 3.5. The run stops if it is outside.
+s5. Connect the leads, set the power supply to 100 V and start the run
+   Can be off here: psu_off_v. Normally 0. A small error is 1. It cannot go below -100 or above 200. It can still change later.
+   Can be off here: lead_ohm. Normally 2. A small error is 2. It cannot go below 0 or above 1e+09. It can still change later.
+   Can be off here: tank_c. Normally 27.1078. A small error is 2. It cannot go below 2 or above 100. It can still change later.
+   Reading: power supply voltage display, V. Accepted from 95 to 105. The run stops if it is outside.
+   Reading: power supply current display, mA. Accepted from 35 to 90. The run stops if it is outside.
+s6. Let the gel run for 60 minutes, look at the dye front and stop
+   Can be off here: timer_rate. Normally 1. A small error is 0.01. It cannot go below 0 or above 5.
+   Can be off here: power_gap_min. Normally 0. A small error is 1. It cannot go below 0 or above 300.
+   Can be off here: ruler_off_mm. Normally 0. A small error is 1. It cannot go below -20 or above 20.
+   Reading: power supply current display at the end of the run, mA. Accepted from 30 to 100. The number is only saved.
+   Reading: dye front from the wells by ruler, mm. Accepted from 45 to 70. The run stops if it is outside.
+s7. Move the gel to the imager and photograph it
+   Can be off here: lamp_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: camera_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: focus_blur_mm. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: gel_wait_min. Normally 5. A small error is 5. It cannot go below 0 or above 2880.
+   Reading: brightest pixel in the ladder lane, counts. Accepted from 6000 to 60000. The run stops if it is outside.
+   Reading: empty gel background in the image, counts. Accepted from 500 to 8000. The number is only saved.
+s8. Call the ladder rungs, box the bands and read the amount of product
+   Can be off here: box_off_mm. Normally 0. A small error is 0.3. It cannot go below -80 or above 80.
+   Can be off here: box_half_mm. Normally 1.5. A small error is 0.2. It cannot go below 0 or above 40.
+   Can be off here: rung_slip. Normally 0. A small error is 0.05. It cannot go below -4 or above 5.
+   Can be off here: bg_resid_counts. Normally 0. A small error is 50. It cannot go below -5000 or above 20000.
+   Reading: distance of the rung called 500 bp in the image, mm. Accepted from 28 to 48. The number is only saved.
+   Reading: volume of the rung called 500 bp, thousand counts. Accepted from 50 to 400. The number is only saved.

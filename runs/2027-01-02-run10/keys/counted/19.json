@@ -1,0 +1,259 @@
+{
+ "name": "Mouse Open Field Video Tracking Rig",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "owner": {
+  "illumination_lux": "s1",
+  "lamp_offset_lux": "s1",
+  "floor_contrast": "s1",
+  "cm_per_pixel_true": "s2",
+  "lens_distortion_k": "s2",
+  "ref_object_cm": "s2",
+  "session_duration_true_s": "s3",
+  "clock_offset_s": "s3",
+  "frame_rate_true_fps": "s3",
+  "arena_side_cm_true": "s4",
+  "center_zone_line_offset_cm": "s4",
+  "reflection_artifact": "s4",
+  "detection_fraction_true": "s5",
+  "tracking_jitter_cm": "s5",
+  "frame_drop_fraction": "s5",
+  "software_scale_gain": "s6",
+  "center_sample_loss": "s6",
+  "report_rounding": "s6"
+ },
+ "later": [
+  "illumination_lux",
+  "tracking_jitter_cm"
+ ],
+ "things": {
+  "illumination_lux": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_offset_lux": {
+   "cannot": 32,
+   "shown": 48,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "floor_contrast": {
+   "cannot": 92,
+   "shown": 33,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cm_per_pixel_true": {
+   "cannot": 9,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 153,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lens_distortion_k": {
+   "cannot": 0,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 22,
+   "between": 17,
+   "sound": 122,
+   "spoils_from": {
+    "up": null,
+    "down": 28.1838
+   }
+  },
+  "ref_object_cm": {
+   "cannot": 0,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 22,
+   "between": 17,
+   "sound": 122,
+   "spoils_from": {
+    "up": null,
+    "down": 28.1838
+   }
+  },
+  "session_duration_true_s": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clock_offset_s": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "frame_rate_true_fps": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "arena_side_cm_true": {
+   "cannot": 0,
+   "shown": 96,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "center_zone_line_offset_cm": {
+   "cannot": 8,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 32,
+   "between": 18,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": 11.2202
+   }
+  },
+  "reflection_artifact": {
+   "cannot": 94,
+   "shown": 32,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 36,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "detection_fraction_true": {
+   "cannot": 78,
+   "shown": 32,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 52,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tracking_jitter_cm": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "frame_drop_fraction": {
+   "cannot": 81,
+   "shown": 21,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "software_scale_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 13,
+   "between": 15,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": 50.1187
+   }
+  },
+  "center_sample_loss": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 13,
+   "between": 15,
+   "sound": 53,
+   "spoils_from": {
+    "up": 50.1187,
+    "down": null
+   }
+  },
+  "report_rounding": {
+   "cannot": 18,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 5,
+   "sound": 139,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 602,
+ "shown": 370,
+ "opposite": 0,
+ "spoiled": 102,
+ "between": 87,
+ "sound": 1755
+}

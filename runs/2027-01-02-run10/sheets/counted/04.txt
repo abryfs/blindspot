@@ -1,0 +1,84 @@
+RIG: Automated capillary western
+Control and treated cell lysates are quantified, denatured and run in an automated capillary western instrument, which separates the proteins by size, fixes them to the capillary wall with UV and probes them with antibodies. The target protein is read by chemiluminescence and a loading control by near-infrared fluorescence in the same capillary. The result is the fold change of the normalised target peak area, treated over control.
+
+STEPS, IN ORDER
+s1. Measure the protein in both lysates by BCA assay and dilute each to 1 mg/ml
+   Can be off here: stock_c_mgml. Normally 4. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: stock_t_mgml. Normally 4.4. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: bca_gain. Normally 1. A small error is 0.04. It cannot go below 0 or above 3.
+   Can be off here: bca_blank_off_mgml. Normally 0. A small error is 0.03. It cannot go below -2 or above 2.
+   Can be off here: dil_pip_off_ul. Normally 0. A small error is 0.2. It cannot go below -50 or above 50.
+   Can be off here: dil_c_mgml. Normally 1. A small error is 0.03. It cannot go below 0 or above 20.
+   Can be off here: dil_t_mgml. Normally 1. A small error is 0.03. It cannot go below 0 or above 20.
+   Can be off here: intact_c_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: intact_t_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: BCA check standard, nominal 1 mg/ml BSA, mg/ml. Accepted from 0.85 to 1.15. The run stops if it is outside.
+   Reading: BCA plate reader, control lysate, mg/ml. Accepted from 1.5 to 10. The run stops if it is outside.
+   Reading: BCA plate reader, treated lysate, mg/ml. Accepted from 1.5 to 10. The run stops if it is outside.
+s2. Add fluorescent master mix with DTT and denature at 95 C for 5 minutes
+   Can be off here: mm_ul. Normally 2. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: mm_dtt_mM. Normally 200. A small error is 10. It cannot go below 0 or above 1000.
+   Can be off here: block_sensor_off_c. Normally 0. A small error is 1. It cannot go below -30 or above 15.
+   Can be off here: block_short_c. Normally 0. A small error is 0.5. It cannot go below 0 or above 75.
+   Can be off here: denature_min. Normally 5. A small error is 0.2. It cannot go below 0 or above 60.
+   Can be off here: samp_c_mgml. Normally 0.8. A small error is 0.02. It cannot go below 0 or above 20.
+   Can be off here: samp_t_mgml. Normally 0.8. A small error is 0.02. It cannot go below 0 or above 20.
+   Reading: heat block display, C. Accepted from 93 to 97. The run stops if it is outside.
+   Reading: bench timer at the end of heating, min. Accepted from 4.5 to 7. The run stops if it is outside.
+s3. Pipette samples, antibodies, luminol-peroxide and wash buffer into the assay plate
+   Can be off here: well_c_ul. Normally 3. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: well_t_ul. Normally 3. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: carry_c_in_t_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: ab1_well_ul. Normally 10. A small error is 0.3. It cannot go below 0 or above 20.
+   Can be off here: ab1_ugml. Normally 20. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: norm_ab_ugml. Normally 5. A small error is 0.25. It cannot go below 0 or above 1000.
+   Can be off here: hrp_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: lum_activity_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: wash_buf_ul. Normally 500. A small error is 10. It cannot go below 0 or above 1000.
+   Reading: control sample well filled, by eye, ul. Accepted from 1.5 to 5. The run stops if it is outside.
+   Reading: treated sample well filled, by eye, ul. Accepted from 1.5 to 5. The run stops if it is outside.
+   Reading: primary antibody well filled, by eye, ul. Accepted from 6 to 14. The run stops if it is outside.
+   Reading: wash buffer wells filled, by eye, ul. Accepted from 350 to 650. The run stops if it is outside.
+s4. Spin the plate to clear bubbles and load the plate and capillary cartridge
+   Can be off here: spin_short_g. Normally 0. A small error is 10. It cannot go below -2000 or above 1000.
+   Can be off here: spin_min. Normally 5. A small error is 0.2. It cannot go below 0 or above 60.
+   Can be off here: bubble_frac. Normally 0.00202138. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: cap_intact_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: centrifuge display from rotor speed, g. Accepted from 900 to 1100. The run stops if it is outside.
+   Reading: bubbles seen from under the plate, fraction of well. Accepted from 0 to 0.15. The run stops if it is outside.
+   Reading: capillaries whole and straight in the cartridge, by eye, fraction. Accepted from 0.9 to 1. The run stops if it is outside.
+s5. Instrument draws matrix and sample into the capillaries and separates at 375 V for 25 minutes
+   Can be off here: vac_leak_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: draw_c_nl. Normally 39.9191. A small error is 1. It cannot go below 0 or above 40.
+   Can be off here: draw_t_nl. Normally 39.9191. A small error is 1. It cannot go below 0 or above 40.
+   Can be off here: volt_off_v. Normally 0. A small error is 4. It cannot go below -375 or above 225.
+   Can be off here: sep_min. Normally 25. A small error is 0.1. It cannot go below 0 or above 120.
+   Can be off here: cabinet_c. Normally 25. A small error is 1. It cannot go below 4 or above 50. It can still change later.
+   Can be off here: run_buf_ionic_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 5. It can still change later.
+   Reading: separation current trace, uA. Accepted from 150 to 350. The run stops if it is outside.
+   Reading: vacuum manifold pressure sensor, percent of set. Accepted from 80 to 110. The run stops if it is outside.
+   Reading: instrument cabinet temperature sensor, C. Accepted from 18 to 30. The run stops if it is outside.
+   Reading: fluorescent standards position in the separation movie, relative to expected. Accepted from 0.8 to 1.2. The number is only saved.
+s6. Instrument fixes the proteins to the capillary wall with UV and washes out the matrix
+   Can be off here: uv_lamp_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: uv_s. Normally 200. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: matrix_left_frac. Normally 0.00247875. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: UV exposure time in the run log, s. Accepted from 180 to 220. The run stops if it is outside.
+   Reading: fluorescent standards peak height after fixing, counts. Accepted from 500 to 1400. The number is only saved.
+s7. Instrument incubates with primary then secondary antibodies, with washes
+   Can be off here: ab1_min. Normally 30. A small error is 0.2. It cannot go below 0 or above 240.
+   Can be off here: ab2_min. Normally 30. A small error is 0.2. It cannot go below 0 or above 240.
+   Can be off here: unbound_frac. Normally 0.02. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: primary incubation time in the run log, min. Accepted from 28 to 32. The run stops if it is outside.
+   Reading: secondary incubation time in the run log, min. Accepted from 28 to 32. The run stops if it is outside.
+   Reading: vacuum manifold pressure sensor during washes, percent of set. Accepted from 80 to 110. The run stops if it is outside.
+   Reading: instrument cabinet temperature sensor, C. Accepted from 18 to 30. The run stops if it is outside.
+s8. Instrument images the capillaries and the software reports the normalised fold change
+   Can be off here: ccd_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: nir_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: stray_counts. Normally 0. A small error is 50. It cannot go below 0 or above 60000.
+   Can be off here: exposure_off_s. Normally 0. A small error is 0.05. It cannot go below -16 or above 500.
+   Can be off here: baseline_err_counts. Normally 0. A small error is 800. It cannot go below -100000 or above 100000.
+   Reading: loading control peak area, control lane, counts. Accepted from 25000 to 110000. The run stops if it is outside.
+   Reading: loading control peak area, treated lane, counts. Accepted from 25000 to 110000. The run stops if it is outside.
+   Reading: chemiluminescence baseline level, counts. Accepted from 0 to 3000. The number is only saved.

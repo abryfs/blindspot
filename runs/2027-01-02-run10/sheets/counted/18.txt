@@ -1,0 +1,58 @@
+RIG: Microplate Bradford assay
+Control and treated cell lysates are diluted, mixed with Coomassie reagent in a 96-well plate beside a BSA dilution series, and read at 595 nm in a filter plate reader. A straight line fitted to the standards turns absorbance into protein concentration. The result is the protein concentration of the treated lysate minus that of the control lysate, in mg/ml.
+
+STEPS, IN ORDER
+s1. Take the Coomassie reagent from the fridge, let it warm on the bench for an hour and invert the bottle to mix
+   Can be off here: room_c. Normally 22. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: reagent_c. Normally 20.3671. A small error is 1.5. It cannot go below 0 or above 45. It can still change later.
+   Can be off here: dye_active. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: dye_suspended. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: wall thermometer in the lab, C. Accepted from 18 to 26. The run stops if it is outside.
+s2. Dilute the BSA stock to 1000 ug/ml and make a twofold dilution series in PBS, with a PBS blank
+   Can be off here: bsa_stock_ug_ml. Normally 2000. A small error is 40. It cannot go below 0 or above 10000.
+   Can be off here: p200_err. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Can be off here: p1000_err. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Can be off here: std_top_ug_ml. Normally 1000. A small error is 15. It cannot go below 0 or above 10000.
+   Can be off here: std_serial_frac. Normally 0.5. A small error is 0.007. It cannot go below 0 or above 1.
+   No reading is taken at this step.
+s3. Vortex the control and treated lysates and dilute each 1 to 5 in PBS
+   Can be off here: control_dil_frac. Normally 0.2. A small error is 0.004. It cannot go below 0 or above 1.
+   Can be off here: treated_dil_frac. Normally 0.2. A small error is 0.004. It cannot go below 0 or above 1.
+   Can be off here: lysate_detergent_pct. Normally 0.1. A small error is 0.02. It cannot go below 0 or above 10.
+   Can be off here: treated_homog. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   No reading is taken at this step.
+s4. Pipette 5 ul of each standard and each diluted lysate into the plate
+   Can be off here: p10_err_ul. Normally 0. A small error is 0.1. It cannot go below -5 or above 5.
+   Can be off here: std_well_ul. Normally 5. A small error is 0.15. It cannot go below 0 or above 10.
+   Can be off here: control_well_ul. Normally 5. A small error is 0.15. It cannot go below 0 or above 10.
+   Can be off here: treated_well_ul. Normally 5. A small error is 0.15. It cannot go below 0 or above 10.
+   Can be off here: cross_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   No reading is taken at this step.
+s5. Add 250 ul of Coomassie reagent to every well with a multichannel pipette
+   Can be off here: mc_err_ul. Normally 0. A small error is 3. It cannot go below -250 or above 50.
+   Can be off here: std_reagent_ul. Normally 250. A small error is 4. It cannot go below 0 or above 350.
+   Can be off here: sample_reagent_ul. Normally 250. A small error is 4. It cannot go below 0 or above 350.
+   Can be off here: treated_bubble_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: fill level of the standard wells by eye, ul. Accepted from 180 to 330. The run stops if it is outside.
+   Reading: fill level of the sample wells by eye, ul. Accepted from 180 to 330. The run stops if it is outside.
+   Reading: share of the treated wells covered by bubbles, by eye. Accepted from 0 to 0.15. The run stops if it is outside.
+s6. Shake the plate briefly and incubate for 10 minutes at room temperature
+   Can be off here: shake_mix_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: incub_min. Normally 10. A small error is 1. It cannot go below 0 or above 1440.
+   Can be off here: sample_lag_min. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 60.
+   Can be off here: plate_c. Normally 21.1616. A small error is 1. It cannot go below 0 or above 45. It can still change later.
+   Reading: bench timer at the end of the incubation, min. Accepted from 5 to 20. The run stops if it is outside.
+s7. Read the plate at 595 nm, fit the standard line and report the difference between treated and control
+   Can be off here: wl_off_nm. Normally 0. A small error is 1. It cannot go below -195 or above 200.
+   Can be off here: lamp_rel. Normally 1. A small error is 0.05. It cannot go below 0 or above 2.
+   Can be off here: stray_frac. Normally 0.0005. A small error is 0.0003. It cannot go below 0 or above 1.
+   Can be off here: dark_counts. Normally 100. A small error is 10. It cannot go below 0 or above 20000.
+   Can be off here: plate_bottom_abs. Normally 0.04. A small error is 0.004. It cannot go below 0 or above 4.
+   Can be off here: carrier_off_mm. Normally 0. A small error is 0.2. It cannot go below -9 or above 9.
+   Can be off here: read_delay_min. Normally 3. A small error is 1. It cannot go below 0 or above 1440.
+   Reading: reader lamp self-test, air counts. Accepted from 40000 to 180000. The run stops if it is outside.
+   Reading: blank well absorbance at 595 nm. Accepted from 0.3 to 0.65. The run stops if it is outside.
+   Reading: top standard minus blank, absorbance. Accepted from 0.5 to 1.1. The run stops if it is outside.
+   Reading: R squared of the standard line. Accepted from 0.98 to 1.0001. The run stops if it is outside.
+   Reading: diluted control lysate read from the line, ug/ml. Accepted from 62.5 to 1000. The run stops if it is outside.
+   Reading: slope of the standard line, absorbance per ug/ml. Accepted from 0.0005 to 0.0011. The number is only saved.

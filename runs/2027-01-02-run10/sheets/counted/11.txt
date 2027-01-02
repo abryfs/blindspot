@@ -1,0 +1,62 @@
+RIG: Barcode-scanned freezer pull
+Sixteen plasma aliquots, eight treated and eight control, are located from an inventory list, pulled from a -80 C freezer, and checked with a handheld barcode scanner. They are thawed on wet ice and run in a colorimetric plate assay beside a blank and a standard. The result is the treated mean minus the control mean of the marker, in ng/ml.
+
+STEPS, IN ORDER
+s1. Export the pick list of 16 aliquots from the inventory database and load it on the handheld scanner
+   Can be off here: rows_lost. Normally 0. A small error is 1. It cannot go below 0 or above 16.
+   Can be off here: db_position_wrong_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: label_swap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: prior_thaws. Normally 0. A small error is 1. It cannot go below 0 or above 20.
+   Reading: rows loaded, scanner screen. Accepted from 16 to 16. The run stops if it is outside.
+s2. Read the freezer display and monitoring log, open the door and find the rack
+   Can be off here: freezer_c. Normally -80. A small error is 2. It cannot go below -90 or above 35. It can still change later.
+   Can be off here: freezer_probe_off_c. Normally 0. A small error is 1.5. It cannot go below -30 or above 30.
+   Can be off here: monitor_probe_off_c. Normally 0. A small error is 1. It cannot go below -30 or above 30.
+   Can be off here: past_warm_h. Normally 0. A small error is 1. It cannot go below 0 or above 5000.
+   Can be off here: door_open_min. Normally 1.5. A small error is 1. It cannot go below 0 or above 240.
+   Reading: freezer door display, C. Accepted from -86 to -70. The run stops if it is outside.
+   Reading: independent monitoring probe, C. Accepted from -88 to -68. The number is only saved.
+   Reading: warm hours in the stored freezer log, h. Accepted from 0 to 2. The number is only saved.
+s3. Pull the box, scan its label and carry it to a dry ice tray
+   Can be off here: carry_min. Normally 1. A small error is 1. It cannot go below 0 or above 240.
+   Can be off here: room_c. Normally 21. A small error is 1.5. It cannot go below 10 or above 40. It can still change later.
+   Can be off here: dry_ice_kg. Normally 3. A small error is 0.5. It cannot go below 0 or above 10. It can still change later.
+   Can be off here: ice_contact_frac. Normally 0.9. A small error is 0.1. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: wrong_box_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: box label match, fraction of listed tubes. Accepted from 0.99 to 1. The run stops if it is outside.
+   Reading: dry ice in the tray by eye, kg. Accepted from 1.5 to 6. The run stops if it is outside.
+s4. Pick the tubes by listed position and scan each barcode against the list
+   Can be off here: tubes_picked. Normally 16. A small error is 1. It cannot go below 0 or above 81.
+   Can be off here: wrong_position_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: frosted_code_frac. Normally 0.05. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: code_contrast. Normally 0.7. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: scanner_light_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.2.
+   Can be off here: pick_min. Normally 8. A small error is 2. It cannot go below 0 or above 480.
+   Reading: tubes scanned or typed in, count. Accepted from 16 to 16. The run stops if it is outside.
+   Reading: codes not on the list, scanner alarms. Accepted from 0 to 0. The run stops if it is outside.
+   Reading: codes read on the first pass, count. Accepted from 12 to 16. The number is only saved.
+s5. Move the picked tubes to wet ice and start a 45 minute thaw
+   Can be off here: bath_c. Normally 2. A small error is 1. It cannot go below -20 or above 40. It can still change later.
+   Can be off here: thermometer_off_c. Normally 0. A small error is 0.5. It cannot go below -10 or above 10.
+   Can be off here: thaw_min. Normally 45. A small error is 3. It cannot go below 0 or above 1440.
+   Reading: dry ice left after picking by eye, kg. Accepted from 0.5 to 6. The number is only saved.
+   Reading: thermometer in the wet ice, C. Accepted from -1 to 6. The run stops if it is outside.
+s6. End the thaw, mix and spin the tubes, and pipette 50 ul of each into the assay plate
+   Can be off here: mix_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: sample_ul. Normally 50. A small error is 1. It cannot go below 0 or above 200.
+   Can be off here: well_swap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: bench timer at the end of the thaw, min. Accepted from 35 to 60. The run stops if it is outside.
+   Reading: sample level in the tips by eye, ul. Accepted from 40 to 60. The run stops if it is outside.
+s7. Add the standard and the colour reagent and start a 30 minute development
+   Can be off here: develop_min. Normally 30. A small error is 1. It cannot go below 0 or above 1440.
+   Can be off here: plate_c. Normally 21. A small error is 1. It cannot go below 4 or above 45. It can still change later.
+   Can be off here: standard_strength_frac. Normally 1. A small error is 0.04. It cannot go below 0 or above 5.
+   Can be off here: reagent_ul. Normally 100. A small error is 2. It cannot go below 0 or above 300.
+   Reading: volume shown on the reagent pipette, ul. Accepted from 98 to 102. The run stops if it is outside.
+s8. End the development, read absorbance and report treated minus control
+   Can be off here: reader_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: background_od. Normally 0.05. A small error is 0.01. It cannot go below 0 or above 4.
+   Can be off here: side_od. Normally 0. A small error is 0.01. It cannot go below 0 or above 4.
+   Reading: timer at the end of development, min. Accepted from 27 to 33. The run stops if it is outside.
+   Reading: blank well absorbance, OD. Accepted from 0 to 0.15. The run stops if it is outside.
+   Reading: standard well absorbance, OD. Accepted from 0.7 to 1.5. The run stops if it is outside.

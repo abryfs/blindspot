@@ -1,0 +1,74 @@
+RIG: Gravimetric pipette calibration check
+A 1000 ul air-displacement pipette is checked by weighing ten deliveries of pure water on an analytical balance. The mean net mass is corrected for evaporation and converted with the Z factor for water temperature and air pressure. The result is the mean delivered volume in microlitres, and a mean below the lower tolerance is read as the pipette not delivering its set volume.
+
+STEPS, IN ORDER
+s1. Leave water, pipette and tips in the weighing room overnight, then read water temperature, room temperature, humidity and air pressure
+   Can be off here: room_c. Normally 21. A small error is 0.5. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: water_c. Normally 21. A small error is 0.3. It cannot go below 0 or above 60. It can still change later.
+   Can be off here: pipette_c. Normally 21. A small error is 0.3. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: equilibration_h. Normally 12. A small error is 2. It cannot go below 0 or above 100.
+   Can be off here: humidity_pct. Normally 50. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: pressure_hpa. Normally 1013. A small error is 5. It cannot go below 600 or above 1085. It can still change later.
+   Can be off here: water_probe_off_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: room_sensor_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: hygrometer_off_pct. Normally 0. A small error is 2. It cannot go below -50 or above 50.
+   Can be off here: barometer_off_hpa. Normally 0. A small error is 1. It cannot go below -200 or above 200.
+   Reading: water thermometer at start, C. Accepted from 17 to 25. The run stops if it is outside.
+   Reading: room temperature on the thermohygrometer, C. Accepted from 17 to 25. The run stops if it is outside.
+   Reading: relative humidity on the thermohygrometer, %. Accepted from 40 to 80. The run stops if it is outside.
+   Reading: barometer, hPa. Accepted from 940 to 1060. The number is only saved.
+s2. Level the warmed-up balance, run its internal adjustment and weigh a 20 g check weight
+   Can be off here: tilt_mrad. Normally 0. A small error is 0.2. It cannot go below -100 or above 100. It can still change later.
+   Can be off here: warmup_h. Normally 24. A small error is 4. It cannot go below 0 or above 1000.
+   Can be off here: cell_sens. Normally 1. A small error is 1e-05. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: internal_weight_err_ppm. Normally 0. A small error is 5. It cannot go below -10000 or above 10000.
+   Can be off here: check_weight_err_mg. Normally 0. A small error is 0.05. It cannot go below -100 or above 100.
+   Reading: bubble level off centre, mrad. Accepted from -1 to 1. The run stops if it is outside.
+   Reading: 20 g check weight on the balance, mg. Accepted from 19998 to 20002. The run stops if it is outside.
+s3. Put the weighing vessel with a layer of water and its evaporation trap on the pan, close the draught shield and tare
+   Can be off here: vessel_water_ml. Normally 10. A small error is 1. It cannot go below 0 or above 50. It can still change later.
+   Can be off here: trap_open_frac. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: draught_mg. Normally 0. A small error is 0.02. It cannot go below -50 or above 50. It can still change later.
+   Can be off here: zero_creep_mg_min. Normally 0. A small error is 0.01. It cannot go below -20 or above 20. It can still change later.
+   Reading: water layer in the vessel by eye, ml. Accepted from 5 to 20. The run stops if it is outside.
+   Reading: tared display after one minute, mg. Accepted from -0.3 to 0.3. The run stops if it is outside.
+   Reading: spread of the display while settling, mg. Accepted from 0 to 0.1. The run stops if it is outside.
+s4. Set the pipette to 1000 ul, fit a new tip and watch a filled tip for drips
+   Can be off here: dial_ul. Normally 1000. A small error is 0.5. It cannot go below 100 or above 1050. It can still change later.
+   Can be off here: dial_misread_ul. Normally 0. A small error is 0.5. It cannot go below -900 or above 50.
+   Can be off here: tip_leak_frac. Normally 0. A small error is 0.0005. It cannot go below 0 or above 1. It can still change later.
+   Reading: volume counter as read by the operator, ul. Accepted from 999 to 1001. The run stops if it is outside.
+   Reading: drop on the filled tip after 20 s by eye, ul. Accepted from 0 to 10. The run stops if it is outside.
+s5. Pre-wet the tip and aspirate water for each of the ten deliveries
+   Can be off here: prewet_rinses. Normally 5. A small error is 1. It cannot go below 0 or above 20.
+   Can be off here: immersion_mm. Normally 3. A small error is 1. It cannot go below 0 or above 60.
+   Can be off here: dwell_s. Normally 1. A small error is 0.3. It cannot go below 0 or above 30.
+   Can be off here: hand_warming_c. Normally 0. A small error is 0.3. It cannot go below -5 or above 12.
+   Can be off here: plunger_overtravel_ul. Normally 0. A small error is 1. It cannot go below 0 or above 200.
+   Can be off here: aspirated_ul. Normally 999.909. A small error is 1. It cannot go below 0 or above 1250.
+   Reading: liquid level in the tip by eye, ul. Accepted from 950 to 1050. The run stops if it is outside.
+s6. Dispense each of the ten deliveries into the tared vessel and record the net masses
+   Can be off here: tip_film_ul. Normally 0. A small error is 0.5. It cannot go below 0 or above 1000.
+   Can be off here: outside_drop_ul. Normally 0. A small error is 0.3. It cannot go below 0 or above 50.
+   Can be off here: splash_ul. Normally 0. A small error is 0.2. It cannot go below 0 or above 1000.
+   Can be off here: static_shift_mg. Normally 0. A small error is 0.05. It cannot go below -100 or above 100.
+   Can be off here: cycle_min. Normally 0.5. A small error is 0.1. It cannot go below 0.1 or above 30.
+   Reading: spread of the display at each reading, mg. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: mean cycle time from the balance time stamps, min. Accepted from 0.2 to 1. The number is only saved.
+s7. Run a ten minute evaporation blank, then read the room, the water and the check weight again
+   Can be off here: blank_time_err_min. Normally 0. A small error is 0.2. It cannot go below -10 or above 60.
+   Can be off here: blank_disturb_mg. Normally 0. A small error is 0.05. It cannot go below -1000 or above 1000.
+   Can be off here: end_probe_err_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Reading: evaporation blank, mg per min. Accepted from -0.05 to 0.3. The run stops if it is outside.
+   Reading: water thermometer at end, C. Accepted from 17 to 25. The run stops if it is outside.
+   Reading: water temperature change from start to end, C. Accepted from -0.5 to 0.5. The run stops if it is outside.
+   Reading: room temperature at end, C. Accepted from 17 to 25. The run stops if it is outside.
+   Reading: relative humidity at end, %. Accepted from 40 to 80. The number is only saved.
+   Reading: 20 g check weight at end, mg. Accepted from 19998 to 20002. The run stops if it is outside.
+s8. Enter masses, temperature and pressure in the calibration sheet and read the mean volume
+   Can be off here: typed_temp_err_c. Normally 0. A small error is 0.1. It cannot go below -100 or above 100.
+   Can be off here: typed_pressure_err_hpa. Normally 0. A small error is 1. It cannot go below -1000 or above 1000.
+   Can be off here: reading_slip_mg. Normally 0. A small error is 0.1. It cannot go below -1000 or above 1000.
+   Can be off here: z_err_rel. Normally 0. A small error is 0.0001. It cannot go below -0.1 or above 0.1.
+   Reading: temperature in the calibration sheet, C. Accepted from 15 to 30. The run stops if it is outside.
+   Reading: pressure in the calibration sheet, hPa. Accepted from 800 to 1100. The run stops if it is outside.

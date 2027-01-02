@@ -1,0 +1,542 @@
+{
+ "name": "BCA protein assay",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "owner": {
+  "lamp_counts": "s1",
+  "dark_counts": "s1",
+  "wavelength_off_nm": "s1",
+  "stray_frac": "s1",
+  "bsa_stock_mg_ml": "s2",
+  "stock_pipette_gain": "s2",
+  "diluent_pipette_gain": "s2",
+  "std1_mg_ml": "s2",
+  "std2_mg_ml": "s2",
+  "std3_mg_ml": "s2",
+  "std4_mg_ml": "s2",
+  "spin_drive_gain": "s3",
+  "debris_a": "s3",
+  "treated_lysate_ul": "s3",
+  "control_lysate_ul": "s3",
+  "treated_buffer_ul": "s3",
+  "control_buffer_ul": "s3",
+  "dtt_mm": "s3",
+  "reagent_a_ml": "s4",
+  "reagent_b_ml": "s4",
+  "reagent_a_activity": "s4",
+  "reagent_b_copper": "s4",
+  "std_ul": "s5",
+  "treated_ul": "s5",
+  "control_ul": "s5",
+  "reagent_ml": "s5",
+  "bath_c": "s6",
+  "bath_probe_off_c": "s6",
+  "bath_contact": "s6",
+  "room_c": "s6",
+  "incubation_min": "s7",
+  "cooling_min": "s7",
+  "tube_c": "s7",
+  "path_cm": "s8",
+  "blank_cuvette_haze_a": "s8",
+  "std_cuvette_haze_a": "s8",
+  "sample_lag_min": "s9",
+  "treated_cuvette_haze_a": "s9",
+  "control_cuvette_haze_a": "s9"
+ },
+ "later": [
+  "lamp_counts",
+  "dark_counts",
+  "wavelength_off_nm",
+  "stray_frac",
+  "bath_c",
+  "bath_probe_off_c",
+  "bath_contact",
+  "room_c",
+  "tube_c"
+ ],
+ "things": {
+  "lamp_counts": {
+   "cannot": 13,
+   "shown": 8,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 141,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dark_counts": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wavelength_off_nm": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 14,
+   "sound": 144,
+   "spoils_from": {
+    "up": 94.4061,
+    "down": 94.4061
+   }
+  },
+  "stray_frac": {
+   "cannot": 72,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 90,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bsa_stock_mg_ml": {
+   "cannot": 13,
+   "shown": 58,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stock_pipette_gain": {
+   "cannot": 0,
+   "shown": 46,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 116,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "diluent_pipette_gain": {
+   "cannot": 0,
+   "shown": 29,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 133,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std1_mg_ml": {
+   "cannot": 16,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std2_mg_ml": {
+   "cannot": 13,
+   "shown": 61,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 88,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std3_mg_ml": {
+   "cannot": 13,
+   "shown": 81,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std4_mg_ml": {
+   "cannot": 13,
+   "shown": 76,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 73,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "spin_drive_gain": {
+   "cannot": 28,
+   "shown": 64,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 70,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "debris_a": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_lysate_ul": {
+   "cannot": 8,
+   "shown": 4,
+   "opposite": 7,
+   "spoiled": 13,
+   "between": 12,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": 21.1349
+   }
+  },
+  "control_lysate_ul": {
+   "cannot": 8,
+   "shown": 6,
+   "opposite": 0,
+   "spoiled": 10,
+   "between": 13,
+   "sound": 125,
+   "spoils_from": {
+    "up": 47.3151,
+    "down": null
+   }
+  },
+  "treated_buffer_ul": {
+   "cannot": 4,
+   "shown": 46,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 8,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_buffer_ul": {
+   "cannot": 4,
+   "shown": 46,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 4,
+   "sound": 108,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dtt_mm": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reagent_a_ml": {
+   "cannot": 0,
+   "shown": 98,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reagent_b_ml": {
+   "cannot": 13,
+   "shown": 7,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 142,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reagent_a_activity": {
+   "cannot": 68,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reagent_b_copper": {
+   "cannot": 40,
+   "shown": 7,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 115,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_ul": {
+   "cannot": 6,
+   "shown": 51,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 105,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_ul": {
+   "cannot": 6,
+   "shown": 0,
+   "opposite": 8,
+   "spoiled": 15,
+   "between": 12,
+   "sound": 121,
+   "spoils_from": {
+    "up": null,
+    "down": 19.9526
+   }
+  },
+  "control_ul": {
+   "cannot": 6,
+   "shown": 3,
+   "opposite": 0,
+   "spoiled": 18,
+   "between": 12,
+   "sound": 123,
+   "spoils_from": {
+    "up": 37.5837,
+    "down": null
+   }
+  },
+  "reagent_ml": {
+   "cannot": 0,
+   "shown": 56,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_c": {
+   "cannot": 8,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 154,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_probe_off_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bath_contact": {
+   "cannot": 101,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_c": {
+   "cannot": 71,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 91,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "incubation_min": {
+   "cannot": 9,
+   "shown": 103,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cooling_min": {
+   "cannot": 40,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 122,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tube_c": {
+   "cannot": 31,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 131,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "path_cm": {
+   "cannot": 16,
+   "shown": 16,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 130,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "blank_cuvette_haze_a": {
+   "cannot": 81,
+   "shown": 21,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_cuvette_haze_a": {
+   "cannot": 81,
+   "shown": 23,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 58,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_lag_min": {
+   "cannot": 65,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_cuvette_haze_a": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_cuvette_haze_a": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 12,
+   "sound": 61,
+   "spoils_from": {
+    "up": 66.8344,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1199,
+ "shown": 1028,
+ "opposite": 15,
+ "spoiled": 68,
+ "between": 87,
+ "sound": 3921
+}

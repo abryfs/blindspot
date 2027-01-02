@@ -1,0 +1,67 @@
+RIG: Seed germination cabinet trial
+Dormant seeds are soaked in gibberellic acid or in plain water, laid on moist paper in dishes and held for seven days in a humidity cabinet at 20 C. Sprouted seeds are then counted by eye. The result is the germination percentage of the treated seeds minus that of the water controls, in percentage points.
+
+STEPS, IN ORDER
+s1. Set the cabinet to 20 C and 90 % humidity, let it settle and place the logger on the control shelf
+   Can be off here: chamber_c. Normally 20. A small error is 0.3. It cannot go below 5 or above 50. It can still change later.
+   Can be off here: control_probe_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20.
+   Can be off here: chamber_rh. Normally 90. A small error is 2. It cannot go below 5 or above 100. It can still change later.
+   Can be off here: control_rh_off. Normally 0. A small error is 2. It cannot go below -50 or above 50.
+   Can be off here: logger_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: logger_rh_off. Normally 0. A small error is 2. It cannot go below -50 or above 50. It can still change later.
+   Reading: cabinet display temperature, C. Accepted from 19 to 21. The run stops if it is outside.
+   Reading: cabinet display humidity, %. Accepted from 85 to 95. The run stops if it is outside.
+   Reading: logger temperature after settling, C. Accepted from 18.5 to 21.5. The run stops if it is outside.
+   Reading: logger humidity after settling, %. Accepted from 82 to 98. The run stops if it is outside.
+s2. Weigh 50 mg of gibberellic acid and make it up to 100 ml
+   Can be off here: ga_mass_mg. Normally 50. A small error is 0.2. It cannot go below 0 or above 1000.
+   Can be off here: balance_off_mg. Normally 0. A small error is 0.1. It cannot go below -50 or above 50. It can still change later.
+   Can be off here: flask_ml. Normally 100. A small error is 0.2. It cannot go below 0 or above 120.
+   Can be off here: ga_active_frac. Normally 0.9. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: balance with the 100 mg check weight, mg. Accepted from 99.5 to 100.5. The run stops if it is outside.
+   Reading: balance display for the acid, mg. Accepted from 49 to 51. The run stops if it is outside.
+   Reading: liquid level from the flask mark by eye, ml. Accepted from -1 to 1. The run stops if it is outside.
+s3. Put the treated seeds to soak in the acid solution and the control seeds in water, at room temperature for 24 hours
+   Can be off here: soak_h. Normally 24. A small error is 0.5. It cannot go below 0 or above 168.
+   Can be off here: soak_c. Normally 21. A small error is 1. It cannot go below 5 or above 40. It can still change later.
+   Can be off here: control_ga_mg_l. Normally 0. A small error is 0.5. It cannot go below 0 or above 1000.
+   Can be off here: treated_submerged_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: room thermometer beside the soaking seeds, C. Accepted from 18 to 24. The number is only saved.
+s4. Lift out and rinse the seeds, lay 200 per group on filter paper in dishes and dispense 4 ml of water per dish
+   Can be off here: seeds_treated. Normally 200. A small error is 1. It cannot go below 0 or above 400.
+   Can be off here: seeds_control. Normally 200. A small error is 1. It cannot go below 0 or above 400.
+   Can be off here: dispenser_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: water_treated_ml. Normally 4. A small error is 0.1. It cannot go below 0 or above 30.
+   Can be off here: water_control_ml. Normally 4. A small error is 0.1. It cannot go below 0 or above 30.
+   Reading: soak time from the clock times in the book, h. Accepted from 22 to 26. The run stops if it is outside.
+   Reading: treated seeds counted on the dishes. Accepted from 197 to 203. The run stops if it is outside.
+   Reading: control seeds counted on the dishes. Accepted from 197 to 203. The run stops if it is outside.
+   Reading: weight gained by one control dish on dosing, g. Accepted from 3.6 to 4.4. The number is only saved.
+s5. Put the lids on, load the dishes on the cabinet shelves and switch on the lamps
+   Can be off here: light_umol. Normally 50. A small error is 3. It cannot go below 0 or above 200. It can still change later.
+   Can be off here: light_meter_gain. Normally 1. A small error is 0.05. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: treated_shelf_diff_c. Normally 0. A small error is 0.3. It cannot go below -10 or above 10. It can still change later.
+   Can be off here: lid_gap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Reading: light meter at shelf height, umol/m2/s. Accepted from 40 to 60. The run stops if it is outside.
+s6. Hold the dishes for seven days with 12 hours of light a day
+   Can be off here: incubation_days. Normally 7. A small error is 0.05. It cannot go below 0 or above 30.
+   Can be off here: light_hours. Normally 12. A small error is 0.25. It cannot go below 0 or above 24.
+   Can be off here: condensate_drip_ml. Normally 0. A small error is 0.1. It cannot go below 0 or above 20. It can still change later.
+   Reading: cabinet display temperature on the daily round, C. Accepted from 19 to 21. The run stops if it is outside.
+   Reading: cabinet display humidity on the daily round, %. Accepted from 85 to 95. The run stops if it is outside.
+   Reading: light hours entered on the lamp timer, h. Accepted from 11.5 to 12.5. The number is only saved.
+s7. Take the dishes out to the bench and download the logger
+   Can be off here: bench_hold_h. Normally 1. A small error is 0.5. It cannot go below 0 or above 96.
+   Can be off here: bench_c. Normally 21. A small error is 1. It cannot go below 5 or above 40. It can still change later.
+   Can be off here: dishes_mixed_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: lost_treated_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: lost_control_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Reading: days in the cabinet from the dates in the book. Accepted from 6.8 to 7.2. The run stops if it is outside.
+   Reading: downloaded logger temperature trace, C. Accepted from 18.5 to 21.5. The run stops if it is outside.
+   Reading: downloaded logger humidity trace, %. Accepted from 82 to 98. The number is only saved.
+s8. Count the seeds with a root of at least 2 mm and work out the difference in germination percentage
+   Can be off here: root_threshold_mm. Normally 2. A small error is 0.3. It cannot go below 0 or above 20.
+   Can be off here: missed_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: false_sprout_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: treated_favour_frac. Normally 0. A small error is 0.01. It cannot go below -1 or above 1.
+   Reading: share of sprouted seeds in a recounted dish that the first count had found. Accepted from 0.95 to 1. The run stops if it is outside.

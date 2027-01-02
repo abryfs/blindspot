@@ -1,0 +1,535 @@
+{
+ "name": "Refrigerated plasma shipment with temperature logger",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "treated_ml": "s1",
+  "control_ml": "s1",
+  "swap_frac": "s1",
+  "bench_h": "s1",
+  "fridge_off_c": "s1",
+  "fridge_c": "s1",
+  "room_c": "s2",
+  "freezer_off_c": "s2",
+  "condition_err_h": "s2",
+  "pack_kg": "s2",
+  "pack_c": "s2",
+  "frozen_frac": "s2",
+  "ir_off_c": "s2",
+  "logger_off_c": "s3",
+  "logger_clock_off_h": "s3",
+  "logger_battery_v": "s3",
+  "payload_c": "s4",
+  "payload_kg": "s4",
+  "probe_contact": "s4",
+  "tube_contact": "s4",
+  "lid_gap_frac": "s4",
+  "ambient_c": "s5",
+  "wall_ua_w_k": "s5",
+  "leak_frac": "s5",
+  "delay_h": "s6",
+  "unpack_h": "s6",
+  "rcv_fridge_off_c": "s6",
+  "rcv_fridge_c": "s6",
+  "pip_off_ul": "s7",
+  "treated_ul": "s7",
+  "control_ul": "s7",
+  "std_ul": "s7",
+  "std_strength": "s7",
+  "plate_off_c": "s7",
+  "plate_c": "s7",
+  "reader_gain": "s8",
+  "reader_zero_od": "s8",
+  "bubble_od": "s8"
+ },
+ "later": [
+  "fridge_c",
+  "room_c",
+  "pack_c",
+  "frozen_frac",
+  "logger_off_c",
+  "logger_clock_off_h",
+  "logger_battery_v",
+  "payload_c",
+  "probe_contact",
+  "tube_contact",
+  "lid_gap_frac",
+  "ambient_c",
+  "wall_ua_w_k",
+  "leak_frac",
+  "rcv_fridge_c",
+  "plate_c"
+ ],
+ "things": {
+  "treated_ml": {
+   "cannot": 13,
+   "shown": 67,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "control_ml": {
+   "cannot": 13,
+   "shown": 67,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "swap_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 8,
+   "spoiled": 18,
+   "between": 10,
+   "sound": 32,
+   "spoils_from": {
+    "up": 11.2202,
+    "down": null
+   }
+  },
+  "bench_h": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 2,
+   "sound": 92,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "fridge_off_c": {
+   "cannot": 37,
+   "shown": 61,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "fridge_c": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_c": {
+   "cannot": 61,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "freezer_off_c": {
+   "cannot": 42,
+   "shown": 35,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 85,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "condition_err_h": {
+   "cannot": 40,
+   "shown": 66,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pack_kg": {
+   "cannot": 18,
+   "shown": 38,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pack_c": {
+   "cannot": 4,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 158,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "frozen_frac": {
+   "cannot": 45,
+   "shown": 14,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 103,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ir_off_c": {
+   "cannot": 42,
+   "shown": 51,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_off_c": {
+   "cannot": 16,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 146,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_clock_off_h": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "logger_battery_v": {
+   "cannot": 58,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "payload_c": {
+   "cannot": 2,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 160,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "payload_kg": {
+   "cannot": 25,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "probe_contact": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tube_contact": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lid_gap_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ambient_c": {
+   "cannot": 64,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 98,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wall_ua_w_k": {
+   "cannot": 38,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 124,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 3,
+   "between": 1,
+   "sound": 64,
+   "spoils_from": {
+    "up": 42.1697,
+    "down": null
+   }
+  },
+  "delay_h": {
+   "cannot": 81,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "unpack_h": {
+   "cannot": 65,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rcv_fridge_off_c": {
+   "cannot": 37,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 9,
+   "between": 7,
+   "sound": 109,
+   "spoils_from": {
+    "up": 53.0884,
+    "down": 14.9624
+   }
+  },
+  "rcv_fridge_c": {
+   "cannot": 28,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 134,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pip_off_ul": {
+   "cannot": 0,
+   "shown": 27,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 135,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "treated_ul": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 10,
+   "spoiled": 18,
+   "between": 10,
+   "sound": 111,
+   "spoils_from": {
+    "up": null,
+    "down": 10.0
+   }
+  },
+  "control_ul": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 13,
+   "spoiled": 17,
+   "between": 11,
+   "sound": 108,
+   "spoils_from": {
+    "up": 18.8365,
+    "down": null
+   }
+  },
+  "std_ul": {
+   "cannot": 13,
+   "shown": 68,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "std_strength": {
+   "cannot": 38,
+   "shown": 67,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 57,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_off_c": {
+   "cannot": 23,
+   "shown": 28,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 111,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "plate_c": {
+   "cannot": 23,
+   "shown": 89,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reader_gain": {
+   "cannot": 0,
+   "shown": 29,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 133,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reader_zero_od": {
+   "cannot": 0,
+   "shown": 68,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_od": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1516,
+ "shown": 883,
+ "opposite": 31,
+ "spoiled": 65,
+ "between": 41,
+ "sound": 3620
+}

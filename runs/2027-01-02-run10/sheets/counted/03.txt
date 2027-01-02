@@ -1,0 +1,59 @@
+RIG: Plate reader growth curve
+An overnight bacterial culture is diluted into broth with a test compound or with vehicle alone, and a 96-well plate reader follows turbidity at 600 nm for ten hours at 37 C. The blank-subtracted curves are fitted in their exponential part. The result is the percent reduction in growth rate in the compound wells relative to the vehicle wells.
+
+STEPS, IN ORDER
+s1. Pick a colony into broth and grow it overnight in the shaking incubator at 37 C
+   Can be off here: shaker_off_c. Normally 0. A small error is 0.5. It cannot go below -17 or above 23.
+   Can be off here: overnight_od. Normally 4. A small error is 0.4. It cannot go below 0 or above 15. It can still change later.
+   Can be off here: contaminant_frac. Normally 0. A small error is 0.001. It cannot go below 0 or above 1.
+   Reading: thermometer in the shaking incubator, C. Accepted from 35.5 to 38.5. The number is only saved.
+s2. Pipette compound stock into one tube of broth and the same volume of vehicle into another, at twice the final concentration
+   Can be off here: stock_mm. Normally 10. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: p20_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.25.
+   Can be off here: stock_ul. Normally 20. A small error is 0.4. It cannot go below 0 or above 25.
+   Can be off here: vehicle_ul. Normally 20. A small error is 0.4. It cannot go below 0 or above 25.
+   Can be off here: broth_ml. Normally 10. A small error is 0.1. It cannot go below 0 or above 15.
+   Can be off here: broth_strength. Normally 1. A small error is 0.03. It cannot go below 0 or above 5.
+   Reading: broth level against the tube graduations, ml. Accepted from 9.5 to 10.5. The run stops if it is outside.
+s3. Read a 1 in 10 dilution of the overnight culture in the cuvette spectrophotometer and dilute the culture to the working inoculum
+   Can be off here: cuvette_culture_ul. Normally 100. A small error is 2. It cannot go below 0 or above 1000.
+   Can be off here: spec_zero_off_od. Normally 0. A small error is 0.005. It cannot go below -1 or above 1.
+   Can be off here: inoculum_od. Normally 0.0204. A small error is 0.002. It cannot go below 0 or above 15. It can still change later.
+   Reading: spectrophotometer OD600 of the 1 in 10 dilution. Accepted from 0.15 to 0.8. The run stops if it is outside.
+s4. Fill the 96-well plate with compound broth, vehicle broth, inoculum and broth-only blanks
+   Can be off here: p200_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: vehicle_mix_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: compound_mix_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: seed_vehicle_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: seed_compound_ul. Normally 100. A small error is 2. It cannot go below 0 or above 200.
+   Can be off here: blank_ul. Normally 200. A small error is 4. It cannot go below 0 or above 400.
+   Can be off here: blank_cells_od. Normally 0. A small error is 1e-05. It cannot go below 0 or above 15.
+   Can be off here: plate_swap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: lowest well level by eye, ul. Accepted from 150 to 250. The run stops if it is outside.
+   Reading: highest well level by eye, ul. Accepted from 150 to 250. The run stops if it is outside.
+s5. Put on the lid, load the plate in the reader and set 37 C, orbital shaking and 600 nm
+   Can be off here: chamber_off_c. Normally 0. A small error is 0.3. It cannot go below -19 or above 8.
+   Can be off here: chamber_c. Normally 37. A small error is 0.3. It cannot go below 18 or above 45. It can still change later.
+   Can be off here: shake_cpm. Normally 280. A small error is 10. It cannot go below 0 or above 1000. It can still change later.
+   Can be off here: read_nm. Normally 600. A small error is 2. It cannot go below 200 or above 1000.
+   Can be off here: lid_fog_od. Normally 0. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Reading: reader chamber temperature display, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+s6. Run the kinetic protocol for ten hours with a reading every 15 minutes
+   Can be off here: lamp_rel. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.3.
+   Can be off here: dark_counts. Normally 200. A small error is 10. It cannot go below 0 or above 65535.
+   Can be off here: stray_frac. Normally 0.0005. A small error is 0.0005. It cannot go below 0 or above 1.
+   Can be off here: evap_ul. Normally 10. A small error is 5. It cannot go below 0 or above 400.
+   Can be off here: run_hours. Normally 10. A small error is 0.25. It cannot go below 0 or above 10.
+   Reading: reader temperature log over the run, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: lamp reference channel, counts. Accepted from 20000 to 64000. The run stops if it is outside.
+   Reading: readings in the run file. Accepted from 41 to 41. The run stops if it is outside.
+   Reading: vehicle wells raw OD600 at the last reading. Accepted from 0.8 to 1.8. The number is only saved.
+s7. Assign the wells in the analysis template, subtract the blanks and set the fit window
+   Can be off here: blank_map_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: fit_low_od. Normally 0.03. A small error is 0.005. It cannot go below 0 or above 4.
+   Can be off here: fit_high_od. Normally 0.2. A small error is 0.02. It cannot go below 0 or above 4.
+   Reading: mean raw OD600 of the assigned blanks at the last reading. Accepted from 0.05 to 0.15. The run stops if it is outside.
+s8. Fit the growth rates and read the percent reduction in growth rate
+   Can be off here: control_misref_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: treated_misref_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: steepest one-hour growth rate of the control curve, per h. Accepted from 0.7 to 1.6. The run stops if it is outside.

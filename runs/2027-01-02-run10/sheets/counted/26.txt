@@ -1,0 +1,44 @@
+RIG: Intermittent-flow fish respirometer
+A fish sits in a sealed, temperature-controlled water chamber while an optical oxygen optode logs the fall in dissolved oxygen over a timed closed period. A blank period gives the background microbial rate, and the net fall is scaled by water volume and fish mass to report mass-specific oxygen uptake (MO2, mg O2 per kg per minute).
+
+STEPS, IN ORDER
+s1. Fill the chamber, run the chiller to the set temperature, and read temperature and salinity
+   Can be off here: chamber_volume_ml. Normally 500. A small error is 2. It cannot go below 0 or above 2000.
+   Can be off here: water_temp_c. Normally 15. A small error is 0.3. It cannot go below 0 or above 40. It can still change later.
+   Can be off here: temp_offset_c. Normally 0. A small error is 0.1. It cannot go below -5 or above 5.
+   Can be off here: salinity_ppt. Normally 0. A small error is 0.2. It cannot go below 0 or above 40.
+   Reading: thermistor water temperature, C. Accepted from 14 to 16. The run stops if it is outside.
+   Reading: fill volume against the mark, ml. Accepted from 450 to 550. The number is only saved.
+   Reading: refractometer salinity, ppt. Accepted from 0 to 5. The number is only saved.
+s2. Weigh the fish on the balance and store its mass
+   Can be off here: fish_mass_g. Normally 30. A small error is 0.05. It cannot go below 0 or above 5000.
+   Can be off here: balance_offset_g. Normally 0. A small error is 0.02. It cannot go below -100 or above 100.
+   Can be off here: balance_gain. Normally 1. A small error is 0.002. It cannot go below 0 or above 3.
+   Reading: balance reading, g. Accepted from 20 to 40. The run stops if it is outside.
+s3. Read the barometer and two-point calibrate the oxygen optode (zero solution and air-saturated water)
+   Can be off here: optode_cal_zero_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: optode_cal_air_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: optode_span_drift. Normally 1. A small error is 0.01. It cannot go below 0 or above 3. It can still change later.
+   Can be off here: baro_kpa. Normally 101.3. A small error is 0.3. It cannot go below 0 or above 120.
+   Reading: optode air-saturation reading, %. Accepted from 98 to 102. The run stops if it is outside.
+   Reading: barometer, kPa. Accepted from 95 to 106. The number is only saved.
+s4. Run a closed blank period on the empty chamber to get the background oxygen fall
+   Can be off here: background_rate_mgL_per_min. Normally 0.01. A small error is 0.003. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: leak_rate_mgL_per_min. Normally 0.005. A small error is 0.002. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: blank_start_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: blank background fall, mg/L/min. Accepted from 0 to 0.05. The run stops if it is outside.
+   Reading: blank start oxygen, %. Accepted from 90 to 105. The number is only saved.
+s5. Place the fish, seal and flush to air saturation, and read the starting oxygen
+   Can be off here: fish_volume_ml. Normally 20. A small error is 1. It cannot go below 0 or above 2000.
+   Can be off here: flush_start_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: mix_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: reseal_spike_mgL. Normally 0. A small error is 0.05. It cannot go below 0 or above 20.
+   Reading: starting oxygen, %. Accepted from 90 to 105. The run stops if it is outside.
+   Reading: fish volume by displacement, ml. Accepted from 0 to 100. The number is only saved.
+s6. Run the closed measurement period, log the oxygen fall, and read the MO2
+   Can be off here: meas_duration_offset_min. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: meas_o2_offset_mgL. Normally 0. A small error is 0.05. It cannot go below -20 or above 20.
+   Can be off here: slope_fit_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3.
+   Can be off here: report_scale. Normally 1. A small error is 0.005. It cannot go below 0 or above 100.
+   Reading: logged chamber temperature, C. Accepted from 14 to 16. The run stops if it is outside.
+   Reading: measurement duration, min. Accepted from 18 to 22. The number is only saved.

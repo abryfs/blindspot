@@ -1,0 +1,48 @@
+RIG: Langendorff heart rig
+An excised rodent heart is cannulated by the aorta and perfused backwards with warm, oxygenated Krebs-Henseleit buffer held at a set pressure, with a fluid-filled balloon in the left ventricle. After a drug infusion and a timed global ischemia, the recorder reports the left ventricular developed pressure recovered on reperfusion, in mmHg.
+
+STEPS, IN ORDER
+s1. Warm and oxygenate the Krebs-Henseleit buffer to 37 C
+   Can be off here: buffer_temp_c. Normally 37. A small error is 0.2. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: heater_offset_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20.
+   Can be off here: o2_partial_kpa. Normally 95. A small error is 3. It cannot go below 0 or above 150. It can still change later.
+   Can be off here: o2_electrode_offset_kpa. Normally 0. A small error is 2. It cannot go below -50 or above 50.
+   Reading: bath thermometer, C. Accepted from 36.5 to 37.5. The run stops if it is outside.
+   Reading: dissolved O2 electrode, kPa. Accepted from 80 to 110. The number is only saved.
+s2. Zero and span-calibrate the left-ventricular pressure transducer against a reference
+   Can be off here: transducer_zero_mmHg. Normally 0. A small error is 0.5. It cannot go below -100 or above 100.
+   Can be off here: transducer_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: calib_ref_mmHg. Normally 100. A small error is 1. It cannot go below 0 or above 400.
+   Reading: reference read-back before scaling, mmHg. Accepted from 95 to 105. The number is only saved.
+s3. Cannulate the aorta and start retrograde perfusion at the set pressure
+   Can be off here: perfusion_pressure_mmHg. Normally 70. A small error is 1.5. It cannot go below 0 or above 300. It can still change later.
+   Can be off here: pump_offset_mmHg. Normally 0. A small error is 1. It cannot go below -100 or above 100.
+   Can be off here: cannula_leak_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: aortic line pressure gauge, mmHg. Accepted from 65 to 75. The run stops if it is outside.
+s4. Insert and inflate the left-ventricular balloon to the set volume
+   Can be off here: balloon_volume_ul. Normally 80. A small error is 3. It cannot go below 0 or above 1000.
+   Can be off here: syringe_offset_ul. Normally 0. A small error is 2. It cannot go below -200 or above 200.
+   Can be off here: balloon_seat_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: balloon syringe graduation, uL. Accepted from 70 to 90. The number is only saved.
+s5. Stabilize and measure coronary flow by timed collection
+   Can be off here: coronary_flow_mlmin. Normally 14. A small error is 0.5. It cannot go below 0 or above 60.
+   Can be off here: flow_timer_offset_s. Normally 0. A small error is 1. It cannot go below -60 or above 60.
+   Can be off here: collect_offset_ml. Normally 0. A small error is 0.3. It cannot go below -10 or above 10.
+   Can be off here: heart_temp_c. Normally 37. A small error is 0.2. It cannot go below 0 or above 100. It can still change later.
+   Reading: coronary flow, timed collection, mL/min. Accepted from 8 to 20. The run stops if it is outside.
+   Reading: myocardial thermocouple, C. Accepted from 36.5 to 37.5. The number is only saved.
+s6. Infuse the treatment drug into the perfusion line
+   Can be off here: drug_conc_um. Normally 10. A small error is 0.3. It cannot go below 0 or above 1000.
+   Can be off here: infusion_pump_offset_frac. Normally 0. A small error is 0.03. It cannot go below -1 or above 5.
+   Can be off here: stock_conc_offset_um. Normally 0. A small error is 0.3. It cannot go below -10 or above 100.
+   No reading is taken at this step.
+s7. Clamp inflow for the set global ischemia, then reperfuse
+   Can be off here: ischemia_min. Normally 30. A small error is 0.5. It cannot go below 0 or above 600.
+   Can be off here: timer_offset_min. Normally 0. A small error is 0.3. It cannot go below -30 or above 600.
+   Can be off here: reoxy_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   No reading is taken at this step.
+s8. Record the left-ventricular developed pressure at reperfusion
+   Can be off here: amp_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: adc_zero_mmHg. Normally 0. A small error is 1. It cannot go below -200 or above 200.
+   Can be off here: recorder_offset_mmHg. Normally 0. A small error is 0.5. It cannot go below -50 or above 50.
+   No reading is taken at this step.

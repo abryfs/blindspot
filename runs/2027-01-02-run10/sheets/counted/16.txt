@@ -1,0 +1,80 @@
+RIG: Cryostat sectioning run
+Snap-frozen tissue blocks from a treated and a vehicle animal are cut in a cryostat, thaw-mounted on slides, stained with a fluorescent antibody and imaged. The result is the percent difference in mean marker fluorescence of the treated sections over the vehicle sections, after subtraction of a stored camera dark level.
+
+STEPS, IN ORDER
+s1. Cool isopentane on dry ice to -45 C and lower the two OCT-embedded tissue blocks into it for one minute
+   Can be off here: isopentane_c. Normally -45. A small error is 3. It cannot go below -79 or above 27. It can still change later.
+   Can be off here: bath_probe_off_c. Normally 0. A small error is 1.5. It cannot go below -30 or above 30.
+   Can be off here: dip_s. Normally 60. A small error is 5. It cannot go below 0 or above 3600.
+   Can be off here: delay_t_min. Normally 5. A small error is 2. It cannot go below 0 or above 1440.
+   Can be off here: delay_v_min. Normally 5. A small error is 2. It cannot go below 0 or above 1440.
+   Reading: thermocouple in the isopentane, C. Accepted from -55 to -38. The run stops if it is outside.
+   Reading: bench timer for the dip, s. Accepted from 45 to 90. The run stops if it is outside.
+   Reading: noted time from dissection to freezing, treated, min. Accepted from 0 to 15. The number is only saved.
+   Reading: noted time from dissection to freezing, vehicle, min. Accepted from 0 to 15. The number is only saved.
+s2. Lift out the frozen blocks, freeze them onto chucks and leave them to equilibrate in the cryostat chamber at -20 C
+   Can be off here: chamber_c. Normally -20. A small error is 1. It cannot go below -35 or above 30. It can still change later.
+   Can be off here: chamber_sensor_off_c. Normally 0. A small error is 1. It cannot go below -20 or above 20.
+   Can be off here: object_c. Normally -18. A small error is 1. It cannot go below -50 or above 30. It can still change later.
+   Can be off here: object_sensor_off_c. Normally 0. A small error is 1. It cannot go below -20 or above 20.
+   Can be off here: equil_min. Normally 45. A small error is 5. It cannot go below 0 or above 1440.
+   Reading: cryostat chamber display, C. Accepted from -23 to -17. The run stops if it is outside.
+   Reading: cryostat object head display, C. Accepted from -21 to -15. The run stops if it is outside.
+   Reading: timer for block equilibration, min. Accepted from 30 to 120. The run stops if it is outside.
+s3. Clamp the chucks, fit a blade, set the clearance angle and trim each block to the target level
+   Can be off here: block_c. Normally -19.6115. A small error is 1. It cannot go below -79 or above 30. It can still change later.
+   Can be off here: blade_sharp_frac. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.
+   Can be off here: clearance_deg. Normally 5. A small error is 0.5. It cannot go below 0 or above 20.
+   Can be off here: clamp_play_um. Normally 0. A small error is 0.5. It cannot go below 0 or above 500.
+   Can be off here: feed_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: trim_t_um. Normally 1200. A small error is 50. It cannot go below 0 or above 5000.
+   Can be off here: trim_v_um. Normally 1200. A small error is 50. It cannot go below 0 or above 5000.
+   Reading: clearance angle on the knife holder scale, deg. Accepted from 3 to 7. The run stops if it is outside.
+   Reading: level of a trial section against the atlas, treated, um from target. Accepted from -200 to 200. The run stops if it is outside.
+   Reading: level of a trial section against the atlas, vehicle, um from target. Accepted from -200 to 200. The run stops if it is outside.
+s4. Cut 14 um sections from the treated block and then from the vehicle block
+   Can be off here: section_t_um. Normally 14. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: section_v_um. Normally 14. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: whole_t_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: whole_v_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: cryostat chamber display while cutting, C. Accepted from -23 to -17. The run stops if it is outside.
+   Reading: cryostat object head display while cutting, C. Accepted from -21 to -15. The number is only saved.
+   Reading: section thickness shown by the cryostat from its feed setting, um. Accepted from 13 to 15. The number is only saved.
+   Reading: treated sections judged whole by eye, of 10. Accepted from 7 to 10. The run stops if it is outside.
+   Reading: vehicle sections judged whole by eye, of 10. Accepted from 7 to 10. The run stops if it is outside.
+s5. Thaw-mount the sections on labelled coated slides and leave them to air dry
+   Can be off here: slide_c. Normally 22. A small error is 1.5. It cannot go below -20 or above 60. It can still change later.
+   Can be off here: dry_min. Normally 45. A small error is 5. It cannot go below 0 or above 1440.
+   Can be off here: coating_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: swapped_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: timer for air drying, min. Accepted from 30 to 120. The run stops if it is outside.
+s6. Dilute the fluorescent antibody, cover the sections with it and leave the slides in the cold room overnight
+   Can be off here: stock_ug_ml. Normally 500. A small error is 25. It cannot go below 0 or above 2000.
+   Can be off here: small_pipette_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 2.5.
+   Can be off here: antibody_ug_ml. Normally 2. A small error is 0.1. It cannot go below 0 or above 2000.
+   Can be off here: cover_t_ul. Normally 200. A small error is 5. It cannot go below 0 or above 1000.
+   Can be off here: cover_v_ul. Normally 200. A small error is 5. It cannot go below 0 or above 1000.
+   Can be off here: incubation_c. Normally 4. A small error is 1. It cannot go below -5 or above 30. It can still change later.
+   Can be off here: coldroom_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -10 or above 10.
+   Can be off here: incubation_h. Normally 16. A small error is 0.5. It cannot go below 0 or above 96.
+   Reading: antibody concentration worked out from the tube label, ug/ml. Accepted from 1.5 to 2.5. The number is only saved.
+   Reading: cold room display at the start of incubation, C. Accepted from 2 to 8. The run stops if it is outside.
+s7. Take the slides out, wash off unbound antibody and coverslip them
+   Can be off here: wash_min. Normally 30. A small error is 2. It cannot go below 0 or above 600.
+   Can be off here: retained_t_frac. Normally 0.988891. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: retained_v_frac. Normally 0.988891. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: mountant_glow_counts. Normally 40. A small error is 5. It cannot go below 0 or above 4095.
+   Reading: cold room chart over the incubation, C. Accepted from 2 to 8. The number is only saved.
+   Reading: incubation time by the clock, h. Accepted from 12 to 20. The run stops if it is outside.
+   Reading: timer for the washes, min. Accepted from 20 to 60. The run stops if it is outside.
+   Reading: treated tissue still on the slides by eye, percent. Accepted from 70 to 100. The run stops if it is outside.
+   Reading: vehicle tissue still on the slides by eye, percent. Accepted from 70 to 100. The run stops if it is outside.
+s8. Take a dark frame, image the treated and vehicle slides at one exposure and read the percent difference in fluorescence
+   Can be off here: lamp_t_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: lamp_v_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: exposure_ms. Normally 100. A small error is 0.5. It cannot go below 0 or above 10000.
+   Can be off here: focus_off_um. Normally 0. A small error is 1. It cannot go below -500 or above 500.
+   Can be off here: camera_dark_counts. Normally 100. A small error is 2. It cannot go below 0 or above 4095.
+   Can be off here: stray_light_counts. Normally 0. A small error is 3. It cannot go below 0 or above 4095.
+   Reading: mean of the dark frame, counts. Accepted from 80 to 130. The run stops if it is outside.
+   Reading: fluorescent reference slide after the run, counts. Accepted from 1700 to 2500. The number is only saved.

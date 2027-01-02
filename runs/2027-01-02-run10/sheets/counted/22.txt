@@ -1,0 +1,80 @@
+RIG: Paraffin embedding and microtome run
+A treated and a control piece of tissue are fixed, processed into paraffin, embedded side by side in one block, cut on a rotary microtome, mounted and stained with picrosirius red. A slide scanner measures the mean optical density of each piece. The result is the density of the treated piece minus that of the control piece.
+
+STEPS, IN ORDER
+s1. Trim the treated and control tissue to 3 mm and put both into neutral buffered formalin for 24 h
+   Can be off here: formaldehyde_pct. Normally 4. A small error is 0.1. It cannot go below 0 or above 40.
+   Can be off here: formalin_ph. Normally 7. A small error is 0.1. It cannot go below 0 or above 14.
+   Can be off here: slice_mm. Normally 3. A small error is 0.3. It cannot go below 0 or above 20.
+   Can be off here: fix_h. Normally 24. A small error is 1. It cannot go below 0 or above 1000.
+   Reading: tissue thickness against a ruler, mm. Accepted from 2 to 4. The run stops if it is outside.
+   Reading: formalin pH by indicator strip. Accepted from 6.5 to 7.5. The run stops if it is outside.
+s2. Lift the cassette out of formalin and run it through graded ethanol and xylene in the tissue processor
+   Can be off here: last_ethanol_pct. Normally 99.5. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: dehydrate_min. Normally 60. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: xylene_ethanol_pct. Normally 2. A small error is 1. It cannot go below 0 or above 100.
+   Can be off here: clear_min. Normally 60. A small error is 1. It cannot go below 0 or above 1000.
+   Reading: time in formalin from the times written on the pot, h. Accepted from 18 to 48. The run stops if it is outside.
+   Reading: cassettes since reagent change, processor counter. Accepted from 0 to 300. The run stops if it is outside.
+   Reading: ethanol station time in the processor log, min. Accepted from 50 to 75. The number is only saved.
+   Reading: xylene station time in the processor log, min. Accepted from 50 to 75. The number is only saved.
+s3. Infiltrate with molten paraffin under vacuum in the processor retort
+   Can be off here: wax_c. Normally 60. A small error is 0.5. It cannot go below 15 or above 80. It can still change later.
+   Can be off here: wax_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: wax_melt_c. Normally 56. A small error is 0.5. It cannot go below 40 or above 70.
+   Can be off here: infiltrate_min. Normally 120. A small error is 2. It cannot go below 0 or above 2000.
+   Can be off here: wax_solvent_pct. Normally 1. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: retort_kpa. Normally 31.3. A small error is 2. It cannot go below 0 or above 106. It can still change later.
+   Reading: wax bath display, C. Accepted from 58 to 62. The run stops if it is outside.
+   Reading: retort vacuum gauge, kPa below room pressure. Accepted from 60 to 80. The run stops if it is outside.
+s4. Embed both pieces side by side in a mould at the embedding centre and set the block on the cold plate
+   Can be off here: embed_wax_c. Normally 62. A small error is 1. It cannot go below 15 or above 80.
+   Can be off here: tilt_deg. Normally 0. A small error is 3. It cannot go below -90 or above 90.
+   Can be off here: depth_diff_mm. Normally 0. A small error is 0.1. It cannot go below -10 or above 10.
+   Can be off here: cold_plate_c. Normally -5. A small error is 1. It cannot go below -20 or above 30. It can still change later.
+   Reading: wax bath temperature in the processor log at the end of infiltration, C. Accepted from 58 to 62. The run stops if it is outside.
+   Reading: retort vacuum in the processor log at the end of infiltration, kPa below room pressure. Accepted from 60 to 80. The number is only saved.
+   Reading: infiltration time in the processor log, min. Accepted from 100 to 150. The number is only saved.
+   Reading: embedding centre wax display, C. Accepted from 58 to 65. The run stops if it is outside.
+   Reading: cold plate display, C. Accepted from -8 to -2. The run stops if it is outside.
+s5. Clamp the chilled block in the microtome, face it and cut a ribbon at 4 um
+   Can be off here: block_c. Normally 3. A small error is 1.5. It cannot go below -20 or above 40. It can still change later.
+   Can be off here: feed_off_um. Normally 0. A small error is 0.2. It cannot go below -20 or above 20.
+   Can be off here: section_um. Normally 4. A small error is 0.3. It cannot go below 0 or above 60.
+   Can be off here: trimmed_mm. Normally 0.5. A small error is 0.05. It cannot go below 0 or above 15.
+   Can be off here: blade_edge_um. Normally 0.3. A small error is 0.1. It cannot go below 0 or above 50.
+   Can be off here: clearance_deg. Normally 5. A small error is 0.5. It cannot go below -10 or above 30.
+   Reading: tissue pieces seen in the faced block. Accepted from 2 to 2. The run stops if it is outside.
+   Reading: section thickness shown on the microtome, um. Accepted from 3 to 5. The run stops if it is outside.
+   Reading: clearance angle on the blade holder scale, degrees. Accepted from 3 to 7. The run stops if it is outside.
+   Reading: blocks cut on this part of the blade, by count. Accepted from 0 to 10. The number is only saved.
+s6. Float the ribbon on the warm water bath, pick it up on a coated slide and dry it in the oven
+   Can be off here: bath_c. Normally 42. A small error is 1. It cannot go below 10 or above 80. It can still change later.
+   Can be off here: bath_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 20.
+   Can be off here: oven_c. Normally 60. A small error is 1. It cannot go below 15 or above 100. It can still change later.
+   Can be off here: oven_sensor_off_c. Normally 0. A small error is 1. It cannot go below -30 or above 30.
+   Can be off here: dry_min. Normally 45. A small error is 2. It cannot go below 0 or above 2000.
+   Can be off here: slide_adhesion. Normally 0.95. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: water bath display, C. Accepted from 39 to 45. The run stops if it is outside.
+   Reading: slide oven display, C. Accepted from 56 to 64. The run stops if it is outside.
+s7. Take the slide from the oven, dewax it, stain with picrosirius red, rinse and coverslip
+   Can be off here: dewax_min. Normally 10. A small error is 0.5. It cannot go below 0 or above 500.
+   Can be off here: stain_pct. Normally 0.1. A small error is 0.005. It cannot go below 0 or above 5.
+   Can be off here: stain_ph. Normally 2. A small error is 0.1. It cannot go below 0 or above 14.
+   Can be off here: ph_meter_off. Normally 0. A small error is 0.05. It cannot go below -7 or above 7.
+   Can be off here: stain_min. Normally 60. A small error is 1. It cannot go below 0 or above 1000.
+   Can be off here: wash_min. Normally 2. A small error is 0.2. It cannot go below 0 or above 500.
+   Reading: slide oven display when the slide is taken out, C. Accepted from 56 to 64. The number is only saved.
+   Reading: drying time by bench timer, min. Accepted from 30 to 90. The run stops if it is outside.
+   Reading: picrosirius red pH on the pH meter. Accepted from 1.5 to 2.5. The run stops if it is outside.
+   Reading: staining time by bench timer, min. Accepted from 55 to 70. The run stops if it is outside.
+   Reading: share of the section left on the slide, judged by eye. Accepted from 0.6 to 1. The run stops if it is outside.
+s8. Take the white reference, scan the slide and read the optical density of treated minus control tissue
+   Can be off here: lamp_rel. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: white_dirt_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: stray_frac. Normally 0.01. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: focus_off_um. Normally 0. A small error is 0.5. It cannot go below -500 or above 500.
+   Can be off here: region_on_glass_frac. Normally 0.05. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: white reference level, camera counts. Accepted from 200 to 250. The run stops if it is outside.
+   Reading: scanner focus score, 0 to 1. Accepted from 0.7 to 1. The run stops if it is outside.
+   Reading: tissue area found by the scanner, share of expected. Accepted from 0.5 to 1.1. The number is only saved.

@@ -1,0 +1,69 @@
+RIG: Gel documentation and band quantification
+An ethidium bromide stained DNA gel is imaged on a UV transilluminator with a cooled camera, and the bands are boxed and integrated in software. The target band in the treated and control lanes is divided by the reference band in the same lane. The result is the treated over control fold change.
+
+STEPS, IN ORDER
+s1. Stain the gel in ethidium bromide for 30 minutes and destain in water for 20 minutes
+   Can be off here: stain_stock_mg_ml. Normally 10. A small error is 0.5. It cannot go below 0 or above 20.
+   Can be off here: stain_pipette_off_ul. Normally 0. A small error is 0.1. It cannot go below -5 or above 15.
+   Can be off here: stain_time_off_min. Normally 0. A small error is 2. It cannot go below -30 or above 1000.
+   Can be off here: destain_time_off_min. Normally 0. A small error is 2. It cannot go below -20 or above 1000.
+   Can be off here: band_dye_rel. Normally 0.951229. A small error is 0.05. It cannot go below 0 or above 1.6. It can still change later.
+   Can be off here: gel_bg_dye_rel. Normally 1. A small error is 0.1. It cannot go below 0 or above 40. It can still change later.
+   Reading: bench timer at the end of staining, min. Accepted from 20 to 45. The run stops if it is outside.
+   Reading: bench timer at the end of destaining, min. Accepted from 10 to 40. The run stops if it is outside.
+s2. Switch on the camera, cool the sensor to -30 C and take a bias frame
+   Can be off here: sensor_c. Normally -30. A small error is 0.5. It cannot go below -45 or above 45. It can still change later.
+   Can be off here: sensor_therm_off_c. Normally 0. A small error is 0.5. It cannot go below -15 or above 60.
+   Can be off here: bias_counts. Normally 100. A small error is 3. It cannot go below 0 or above 65535. It can still change later.
+   Can be off here: camera_gain_rel. Normally 1. A small error is 0.02. It cannot go below 0 or above 3.
+   Can be off here: camera_nonlin. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 0.5.
+   Reading: sensor temperature in the camera software, C. Accepted from -32 to -28. The run stops if it is outside.
+   Reading: mean of the bias frame, counts. Accepted from 80 to 130. The number is only saved.
+s3. Lay the gel on the transilluminator, centre and focus it under white light, and close the door
+   Can be off here: gel_x_off_mm. Normally 0. A small error is 2. It cannot go below -120 or above 120. It can still change later.
+   Can be off here: gel_y_off_mm. Normally 0. A small error is 2. It cannot go below -120 or above 120. It can still change later.
+   Can be off here: focus_off_mm. Normally 0. A small error is 1. It cannot go below -100 or above 100.
+   Can be off here: aperture_rel. Normally 1. A small error is 0.05. It cannot go below 0 or above 4.
+   Can be off here: bubble_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: lint_ng. Normally 0. A small error is 0.5. It cannot go below 0 or above 200.
+   Can be off here: door_gap_mm. Normally 0. A small error is 0.3. It cannot go below 0 or above 300. It can still change later.
+   Reading: gel centre against the screen grid, left to right, mm. Accepted from -10 to 10. The run stops if it is outside.
+   Reading: gel centre against the screen grid, top to bottom, mm. Accepted from -10 to 10. The run stops if it is outside.
+   Reading: width of the well edge in the white light preview, mm. Accepted from 0 to 0.7. The run stops if it is outside.
+   Reading: door interlock switch, 1 is closed. Accepted from 1 to 1. The run stops if it is outside.
+s4. Put the emission filter in place, switch on the UV lamp and let it warm up for 5 minutes
+   Can be off here: lamp_tube_rel. Normally 1. A small error is 0.05. It cannot go below 0 or above 1.5.
+   Can be off here: warmup_off_min. Normally 0. A small error is 0.5. It cannot go below -5 or above 120.
+   Can be off here: lamp_rel. Normally 0.98573. A small error is 0.03. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: lamp_tilt_rel. Normally 0. A small error is 0.03. It cannot go below -1 or above 1.
+   Can be off here: filter_leak_rel. Normally 0.002. A small error is 0.001. It cannot go below 0 or above 1.
+   Reading: UV lamp indicator, 1 is lit. Accepted from 1 to 1. The run stops if it is outside.
+   Reading: warm-up time on the bench timer, min. Accepted from 3 to 30. The number is only saved.
+s5. Take a UV preview and let the software choose the exposure from the brightest pixel
+   Can be off here: ladder_ng. Normally 80. A small error is 4. It cannot go below 0 or above 1000.
+   Can be off here: glare_cps. Normally 0. A small error is 200. It cannot go below 0 or above 1e+06.
+   Can be off here: preview_uv_s. Normally 20. A small error is 5. It cannot go below 0 or above 3600.
+   Can be off here: lens_vignette_rel. Normally 0.2. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: exposure chosen by the software, s. Accepted from 0.5 to 20. The run stops if it is outside.
+s6. Acquire and save the image
+   Can be off here: shutter_lag_s. Normally 0. A small error is 0.02. It cannot go below -60 or above 60.
+   Can be off here: vibration_mm. Normally 0. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: residual_image_counts. Normally 0. A small error is 50. It cannot go below 0 or above 65535.
+   Reading: brightest pixel in the saved image, counts. Accepted from 20000 to 64000. The run stops if it is outside.
+   Reading: background level between the lanes, counts. Accepted from 100 to 8000. The number is only saved.
+   Reading: sensor temperature in the image header, C. Accepted from -32 to -28. The number is only saved.
+   Reading: door interlock switch during the exposure, 1 is closed. Accepted from 1 to 1. The run stops if it is outside.
+s7. Apply the stored flat field, draw the band boxes and set the local background
+   Can be off here: box_y_off_mm. Normally 0. A small error is 0.3. It cannot go below -60 or above 60.
+   Can be off here: box_half_off_mm. Normally 0. A small error is 0.3. It cannot go below -4 or above 30.
+   Can be off here: flat_dust_rel. Normally 0. A small error is 0.02. It cannot go below 0 or above 0.95.
+   Can be off here: ring_smear_counts. Normally 0. A small error is 100. It cannot go below 0 or above 65535.
+   Reading: band peak to box centre in the lane profile, mm. Accepted from -1.5 to 1.5. The run stops if it is outside.
+   Reading: box half height in the software table, mm. Accepted from 2.5 to 6. The number is only saved.
+s8. Assign the lanes, normalise to the reference band and read the fold change
+   Can be off here: load_treated_ul. Normally 10. A small error is 0.3. It cannot go below 0 or above 25.
+   Can be off here: load_control_ul. Normally 10. A small error is 0.3. It cannot go below 0 or above 25.
+   Can be off here: ref_comigrant_ng. Normally 0. A small error is 0.5. It cannot go below 0 or above 200.
+   Can be off here: lane_label_swap. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: reference band, treated over control. Accepted from 0.7 to 1.4. The run stops if it is outside.
+   Reading: reference band volume in the control lane, counts. Accepted from 2000 to 60000. The number is only saved.

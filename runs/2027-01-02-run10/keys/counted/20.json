@@ -1,0 +1,476 @@
+{
+ "name": "Mouse rotarod session",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "room_c": "s1",
+  "room_probe_off_c": "s1",
+  "noise_db": "s1",
+  "acclim_min": "s1",
+  "balance_off_g": "s1",
+  "rod_moist_frac": "s2",
+  "odour_frac": "s2",
+  "rod_wear_frac": "s2",
+  "tilt_deg": "s2",
+  "encoder_gain": "s3",
+  "belt_slip_frac": "s3",
+  "motor_max_rpm": "s3",
+  "timer_gain": "s3",
+  "train_s": "s4",
+  "train_shaft_rpm": "s4",
+  "train_rest_min": "s4",
+  "stock_mg_ml": "s5",
+  "syringe_gain": "s5",
+  "injected_ml": "s5",
+  "leak_frac": "s5",
+  "syringe_swap_frac": "s5",
+  "wait_min": "s6",
+  "hold_s": "s6",
+  "wrong_facing_frac": "s6",
+  "shaft_start_rpm": "s7",
+  "shaft_end_rpm": "s7",
+  "ramp_s": "s7",
+  "trip_delay_s": "s7",
+  "missed_fall_frac": "s7",
+  "false_trip_frac": "s7",
+  "cling_frac": "s7",
+  "lane_mix_frac": "s8",
+  "blank_as_zero_frac": "s8",
+  "entry_off_s": "s8"
+ },
+ "later": [
+  "room_c",
+  "room_probe_off_c",
+  "noise_db",
+  "rod_moist_frac",
+  "odour_frac",
+  "tilt_deg",
+  "belt_slip_frac",
+  "motor_max_rpm",
+  "shaft_end_rpm"
+ ],
+ "things": {
+  "room_c": {
+   "cannot": 55,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 52,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_probe_off_c": {
+   "cannot": 42,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 6,
+   "sound": 114,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "noise_db": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 11,
+   "sound": 71,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "acclim_min": {
+   "cannot": 37,
+   "shown": 49,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 76,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_off_g": {
+   "cannot": 0,
+   "shown": 26,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rod_moist_frac": {
+   "cannot": 97,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 15,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "odour_frac": {
+   "cannot": 102,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 60,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rod_wear_frac": {
+   "cannot": 106,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 12,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tilt_deg": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 26,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "encoder_gain": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 12,
+   "sound": 137,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "belt_slip_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 11,
+   "between": 2,
+   "sound": 68,
+   "spoils_from": {
+    "up": 56.2341,
+    "down": null
+   }
+  },
+  "motor_max_rpm": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "timer_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "train_s": {
+   "cannot": 25,
+   "shown": 73,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "train_shaft_rpm": {
+   "cannot": 16,
+   "shown": 90,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "train_rest_min": {
+   "cannot": 40,
+   "shown": 41,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stock_mg_ml": {
+   "cannot": 20,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 11,
+   "between": 15,
+   "sound": 116,
+   "spoils_from": {
+    "up": 84.1395,
+    "down": 22.3872
+   }
+  },
+  "syringe_gain": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 7,
+   "between": 9,
+   "sound": 120,
+   "spoils_from": {
+    "up": null,
+    "down": 33.4965
+   }
+  },
+  "injected_ml": {
+   "cannot": 30,
+   "shown": 64,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_frac": {
+   "cannot": 101,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 7,
+   "between": 9,
+   "sound": 45,
+   "spoils_from": {
+    "up": 22.3872,
+    "down": null
+   }
+  },
+  "syringe_swap_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 9,
+   "spoiled": 12,
+   "between": 16,
+   "sound": 44,
+   "spoils_from": {
+    "up": 31.6228,
+    "down": null
+   }
+  },
+  "wait_min": {
+   "cannot": 33,
+   "shown": 85,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "hold_s": {
+   "cannot": 65,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 14,
+   "sound": 79,
+   "spoils_from": {
+    "up": 84.1395,
+    "down": null
+   }
+  },
+  "wrong_facing_frac": {
+   "cannot": 94,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "shaft_start_rpm": {
+   "cannot": 16,
+   "shown": 90,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "shaft_end_rpm": {
+   "cannot": 4,
+   "shown": 108,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ramp_s": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "trip_delay_s": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "missed_fall_frac": {
+   "cannot": 81,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "false_trip_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 13,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cling_frac": {
+   "cannot": 101,
+   "shown": 33,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lane_mix_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 9,
+   "spoiled": 12,
+   "between": 16,
+   "sound": 44,
+   "spoils_from": {
+    "up": 31.6228,
+    "down": null
+   }
+  },
+  "blank_as_zero_frac": {
+   "cannot": 81,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "entry_off_s": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 1,
+   "spoiled": 13,
+   "between": 15,
+   "sound": 133,
+   "spoils_from": {
+    "up": null,
+    "down": 47.3151
+   }
+  }
+ },
+ "cannot": 1777,
+ "shown": 953,
+ "opposite": 19,
+ "spoiled": 77,
+ "between": 191,
+ "sound": 2491
+}

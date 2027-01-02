@@ -1,0 +1,72 @@
+RIG: BCA protein assay
+Lysates from treated and untreated cultures are diluted, reacted with BCA reagent next to a BSA dilution series, and read at 562 nm in a single-beam spectrophotometer. A straight line fitted to the standards turns absorbance into protein concentration. The result is the treated lysate minus the untreated lysate, in mg/ml.
+
+STEPS, IN ORDER
+s1. Warm up the spectrophotometer, set 562 nm, store the dark signal and the air reference, and check the wavelength and a neutral filter
+   Can be off here: lamp_counts. Normally 50000. A small error is 300. It cannot go below 0 or above 65000. It can still change later.
+   Can be off here: dark_counts. Normally 200. A small error is 10. It cannot go below 0 or above 5000. It can still change later.
+   Can be off here: wavelength_off_nm. Normally 0. A small error is 0.5. It cannot go below -200 or above 200. It can still change later.
+   Can be off here: stray_frac. Normally 0.0005. A small error is 0.0003. It cannot go below 0 or above 1. It can still change later.
+   Reading: lamp energy at 562 nm, counts. Accepted from 25000 to 62000. The run stops if it is outside.
+   Reading: holmium peak position, nm. Accepted from 535.4 to 537.4. The run stops if it is outside.
+   Reading: neutral filter of 0.500, absorbance. Accepted from 0.49 to 0.51. The run stops if it is outside.
+s2. Dilute the BSA stock into standards of 0.25, 0.5, 1.0 and 1.5 mg/ml, with diluent alone as the zero
+   Can be off here: bsa_stock_mg_ml. Normally 2. A small error is 0.04. It cannot go below 0 or above 50.
+   Can be off here: stock_pipette_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: diluent_pipette_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: std1_mg_ml. Normally 0.25. A small error is 0.006. It cannot go below 0 or above 50.
+   Can be off here: std2_mg_ml. Normally 0.5. A small error is 0.01. It cannot go below 0 or above 50.
+   Can be off here: std3_mg_ml. Normally 1. A small error is 0.02. It cannot go below 0 or above 50.
+   Can be off here: std4_mg_ml. Normally 1.5. A small error is 0.03. It cannot go below 0 or above 50.
+   Reading: level in the top standard tube by eye, ul. Accepted from 320 to 480. The number is only saved.
+s3. Spin the treated and untreated lysates clear and dilute each one in five with buffer
+   Can be off here: spin_drive_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.2.
+   Can be off here: debris_a. Normally 0.00470178. A small error is 0.005. It cannot go below 0 or above 3.
+   Can be off here: treated_lysate_ul. Normally 40. A small error is 0.6. It cannot go below 0 or above 200.
+   Can be off here: control_lysate_ul. Normally 40. A small error is 0.6. It cannot go below 0 or above 200.
+   Can be off here: treated_buffer_ul. Normally 160. A small error is 2. It cannot go below 0 or above 1000.
+   Can be off here: control_buffer_ul. Normally 160. A small error is 2. It cannot go below 0 or above 1000.
+   Can be off here: dtt_mm. Normally 0. A small error is 0.05. It cannot go below 0 or above 100.
+   Reading: centrifuge display from the rotor tachometer, g. Accepted from 13000 to 15000. The run stops if it is outside.
+   Reading: level in the diluted treated tube by eye, ul. Accepted from 150 to 250. The number is only saved.
+   Reading: level in the diluted untreated tube by eye, ul. Accepted from 150 to 250. The number is only saved.
+s4. Mix reagent A and reagent B fifty to one to make the working reagent
+   Can be off here: reagent_a_ml. Normally 50. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: reagent_b_ml. Normally 1. A small error is 0.02. It cannot go below 0 or above 50.
+   Can be off here: reagent_a_activity. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.2.
+   Can be off here: reagent_b_copper. Normally 1. A small error is 0.03. It cannot go below 0 or above 2.
+   Reading: working reagent volume on the cylinder scale, ml. Accepted from 48 to 54. The run stops if it is outside.
+s5. Pipette 50 ul of each standard and sample into tubes and add 1 ml of working reagent
+   Can be off here: std_ul. Normally 50. A small error is 0.7. It cannot go below 0 or above 200.
+   Can be off here: treated_ul. Normally 50. A small error is 0.7. It cannot go below 0 or above 200.
+   Can be off here: control_ul. Normally 50. A small error is 0.7. It cannot go below 0 or above 200.
+   Can be off here: reagent_ml. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Reading: liquid level across the rack by eye, ml. Accepted from 0.85 to 1.25. The run stops if it is outside.
+s6. Put the capped tubes in the 37 C water bath and start the timer
+   Can be off here: bath_c. Normally 37. A small error is 0.5. It cannot go below 5 or above 100. It can still change later.
+   Can be off here: bath_probe_off_c. Normally 0. A small error is 0.3. It cannot go below -60 or above 60. It can still change later.
+   Can be off here: bath_contact. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: room_c. Normally 22. A small error is 1.5. It cannot go below 5 or above 45. It can still change later.
+   Reading: water bath display at the start, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: glass thermometer in the bath, C. Accepted from 35.5 to 38.5. The number is only saved.
+s7. Take the tubes out after 30 minutes and let them cool on the bench
+   Can be off here: incubation_min. Normally 30. A small error is 0.5. It cannot go below 0 or above 1440.
+   Can be off here: cooling_min. Normally 10. A small error is 1. It cannot go below 0 or above 1440.
+   Can be off here: tube_c. Normally 23.2313. A small error is 1. It cannot go below 0 or above 100. It can still change later.
+   Reading: water bath display at the end, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: incubation time on the bench timer, min. Accepted from 28 to 32. The run stops if it is outside.
+s8. Zero the spectrophotometer on the blank tube, read the standards and fit the standard curve
+   Can be off here: path_cm. Normally 1. A small error is 0.005. It cannot go below 0 or above 1.2.
+   Can be off here: blank_cuvette_haze_a. Normally 0. A small error is 0.004. It cannot go below 0 or above 3.
+   Can be off here: std_cuvette_haze_a. Normally 0. A small error is 0.004. It cannot go below 0 or above 3.
+   Reading: blank against air, absorbance. Accepted from 0.03 to 0.2. The run stops if it is outside.
+   Reading: top standard, absorbance. Accepted from 1 to 1.7. The run stops if it is outside.
+   Reading: standard curve R squared. Accepted from 0.99 to 1.0001. The run stops if it is outside.
+   Reading: standard curve slope, absorbance per mg/ml. Accepted from 0.7 to 1.1. The number is only saved.
+s9. Read the untreated and treated samples and calculate the difference in protein concentration from the curve
+   Can be off here: sample_lag_min. Normally 5. A small error is 2. It cannot go below 0 or above 1440.
+   Can be off here: treated_cuvette_haze_a. Normally 0. A small error is 0.004. It cannot go below 0 or above 3.
+   Can be off here: control_cuvette_haze_a. Normally 0. A small error is 0.004. It cannot go below 0 or above 3.
+   Reading: blank read again after the samples, absorbance. Accepted from -0.02 to 0.02. The run stops if it is outside.
+   Reading: untreated sample, absorbance. Accepted from 0.1 to 1.3. The run stops if it is outside.
+   Reading: time from standards to samples in the run log, min. Accepted from 0 to 15. The number is only saved.

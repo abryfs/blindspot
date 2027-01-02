@@ -1,0 +1,512 @@
+{
+ "name": "Treadmill VO2peak test with breath-by-breath gas analysis",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "owner": {
+  "room_c": "s1",
+  "room_rh_pct": "s1",
+  "pb_mmhg": "s1",
+  "barometer_off_mmhg": "s1",
+  "analyser_block_c": "s1",
+  "room_co2_pct": "s2",
+  "cyl_o2_pct": "s2",
+  "cyl_co2_pct": "s2",
+  "o2_cell_gain": "s2",
+  "o2_cell_zero_pct": "s2",
+  "co2_cell_gain": "s2",
+  "co2_cell_zero_pct": "s2",
+  "dryer_extra_h2o_frac": "s2",
+  "sample_flow_ml_min": "s2",
+  "turbine_pulses_per_l": "s3",
+  "syringe_l": "s3",
+  "syringe_stroke_frac": "s3",
+  "scale_off_kg": "s4",
+  "clothing_kg": "s4",
+  "mass_entry_slip_kg": "s4",
+  "hours_since_hard_exercise": "s4",
+  "mask_leak_frac": "s5",
+  "port_room_air_frac": "s5",
+  "strap_contact_frac": "s5",
+  "belt_kmh": "s6",
+  "belt_speed_err_frac": "s6",
+  "grade_err_pct": "s6",
+  "rail_support_frac": "s6",
+  "early_stop_min": "s7",
+  "turbine_spit_loss_frac": "s7",
+  "line_water_block_frac": "s7",
+  "lactate_meter_err_frac": "s8",
+  "sweat_dilution_frac": "s8",
+  "lactate_late_min": "s8",
+  "baseline_record_err_mlkgmin": "s9",
+  "stray_breath_frac": "s9"
+ },
+ "later": [
+  "room_c",
+  "room_rh_pct",
+  "pb_mmhg",
+  "analyser_block_c",
+  "room_co2_pct",
+  "o2_cell_gain",
+  "o2_cell_zero_pct",
+  "co2_cell_gain",
+  "co2_cell_zero_pct",
+  "dryer_extra_h2o_frac",
+  "sample_flow_ml_min",
+  "turbine_pulses_per_l",
+  "mask_leak_frac",
+  "port_room_air_frac",
+  "strap_contact_frac",
+  "belt_kmh",
+  "grade_err_pct",
+  "rail_support_frac"
+ ],
+ "things": {
+  "room_c": {
+   "cannot": 57,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 15,
+   "between": 24,
+   "sound": 66,
+   "spoils_from": {
+    "up": 15.8489,
+    "down": 11.2202
+   }
+  },
+  "room_rh_pct": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 13,
+   "sound": 66,
+   "spoils_from": {
+    "up": null,
+    "down": 6.6834
+   }
+  },
+  "pb_mmhg": {
+   "cannot": 22,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 13,
+   "between": 26,
+   "sound": 101,
+   "spoils_from": {
+    "up": 2.6607,
+    "down": null
+   }
+  },
+  "barometer_off_mmhg": {
+   "cannot": 0,
+   "shown": 50,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 4,
+   "sound": 108,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "analyser_block_c": {
+   "cannot": 4,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 13,
+   "sound": 143,
+   "spoils_from": {
+    "up": null,
+    "down": 7.0795
+   }
+  },
+  "room_co2_pct": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cyl_o2_pct": {
+   "cannot": 0,
+   "shown": 56,
+   "opposite": 1,
+   "spoiled": 16,
+   "between": 13,
+   "sound": 76,
+   "spoils_from": {
+    "up": null,
+    "down": 10.0
+   }
+  },
+  "cyl_co2_pct": {
+   "cannot": 0,
+   "shown": 55,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 6,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "o2_cell_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 1,
+   "between": 13,
+   "sound": 148,
+   "spoils_from": {
+    "up": 2.9854,
+    "down": null
+   }
+  },
+  "o2_cell_zero_pct": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 13,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "co2_cell_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "co2_cell_zero_pct": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dryer_extra_h2o_frac": {
+   "cannot": 90,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 72,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sample_flow_ml_min": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 30,
+   "between": 26,
+   "sound": 106,
+   "spoils_from": {
+    "up": 4.217,
+    "down": 3.9811
+   }
+  },
+  "turbine_pulses_per_l": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 121,
+   "spoils_from": {
+    "up": null,
+    "down": 5.0119
+   }
+  },
+  "syringe_l": {
+   "cannot": 28,
+   "shown": 52,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 13,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "syringe_stroke_frac": {
+   "cannot": 81,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "scale_off_kg": {
+   "cannot": 0,
+   "shown": 42,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 10,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clothing_kg": {
+   "cannot": 78,
+   "shown": 20,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 10,
+   "sound": 54,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mass_entry_slip_kg": {
+   "cannot": 0,
+   "shown": 42,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 10,
+   "sound": 110,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "hours_since_hard_exercise": {
+   "cannot": 44,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 93,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mask_leak_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 53,
+   "spoils_from": {
+    "up": 5.0119,
+    "down": null
+   }
+  },
+  "port_room_air_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 53,
+   "spoils_from": {
+    "up": 10.0,
+    "down": null
+   }
+  },
+  "strap_contact_frac": {
+   "cannot": 109,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "belt_kmh": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 5,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": 11.885
+   }
+  },
+  "belt_speed_err_frac": {
+   "cannot": 26,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 5,
+   "between": 5,
+   "sound": 86,
+   "spoils_from": {
+    "up": null,
+    "down": 11.885
+   }
+  },
+  "grade_err_pct": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 5,
+   "sound": 123,
+   "spoils_from": {
+    "up": null,
+    "down": 21.1349
+   }
+  },
+  "rail_support_frac": {
+   "cannot": 90,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 5,
+   "sound": 59,
+   "spoils_from": {
+    "up": 11.2202,
+    "down": null
+   }
+  },
+  "early_stop_min": {
+   "cannot": 106,
+   "shown": 19,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 5,
+   "sound": 32,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "turbine_spit_loss_frac": {
+   "cannot": 81,
+   "shown": 23,
+   "opposite": 15,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 15,
+   "spoils_from": {
+    "up": 5.0119,
+    "down": null
+   }
+  },
+  "line_water_block_frac": {
+   "cannot": 81,
+   "shown": 15,
+   "opposite": 28,
+   "spoiled": 14,
+   "between": 13,
+   "sound": 11,
+   "spoils_from": {
+    "up": 3.9811,
+    "down": null
+   }
+  },
+  "lactate_meter_err_frac": {
+   "cannot": 56,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sweat_dilution_frac": {
+   "cannot": 101,
+   "shown": 20,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lactate_late_min": {
+   "cannot": 81,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "baseline_record_err_mlkgmin": {
+   "cannot": 26,
+   "shown": 23,
+   "opposite": 22,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 63,
+   "spoils_from": {
+    "up": 3.3497,
+    "down": null
+   }
+  },
+  "stray_breath_frac": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 25,
+   "spoiled": 15,
+   "between": 13,
+   "sound": 96,
+   "spoils_from": {
+    "up": null,
+    "down": 5.0119
+   }
+  }
+ },
+ "cannot": 1536,
+ "shown": 572,
+ "opposite": 91,
+ "spoiled": 212,
+ "between": 310,
+ "sound": 3111
+}

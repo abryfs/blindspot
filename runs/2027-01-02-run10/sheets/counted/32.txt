@@ -1,0 +1,65 @@
+RIG: Blood gas analyser, arterial pO2
+Arterial blood is drawn from a ventilated rat with injured lungs, treated or untreated, and run on a bench blood gas analyser with a Clark pO2 electrode at 37 C. The electrode is calibrated on two humidified gases and checked with a control ampoule before the sample is run. The result is the arterial pO2 in mmHg, corrected to the entered body temperature; a working treatment raises it.
+
+STEPS, IN ORDER
+s1. Warm the measuring chamber to 37 C and read the built-in barometer
+   Can be off here: chamber_c. Normally 36.9917. A small error is 0.1. It cannot go below 10 or above 45. It can still change later.
+   Can be off here: thermistor_err_c. Normally 0. A small error is 0.1. It cannot go below -8 or above 15.
+   Can be off here: warm_min. Normally 60. A small error is 10. It cannot go below 0 or above 1440.
+   Can be off here: baro_mmhg. Normally 760. A small error is 5. It cannot go below 500 or above 800. It can still change later.
+   Can be off here: baro_err_mmhg. Normally 0. A small error is 1.5. It cannot go below -100 or above 100.
+   Reading: chamber temperature display, C. Accepted from 36.8 to 37.2. The run stops if it is outside.
+   Reading: analyser barometer, mmHg. Accepted from 720 to 790. The run stops if it is outside.
+s2. Calibrate the pO2 electrode on the zero gas and the 20 percent oxygen gas
+   Can be off here: gas_hi_o2_frac. Normally 0.2. A small error is 0.001. It cannot go below 0 or above 1.
+   Can be off here: gas_lo_o2_frac. Normally 0. A small error is 0.0005. It cannot go below 0 or above 1.
+   Can be off here: gas_humid_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: electrode_pa_per_mmhg. Normally 12. A small error is 0.2. It cannot go below 0 or above 40. It can still change later.
+   Can be off here: electrode_zero_pa. Normally 5. A small error is 2. It cannot go below -50 or above 200. It can still change later.
+   Can be off here: electrode_tau_s. Normally 8. A small error is 1.5. It cannot go below 1 or above 600. It can still change later.
+   Reading: calibration sensitivity, pA per mmHg. Accepted from 8 to 16. The run stops if it is outside.
+   Reading: calibration zero current, pA. Accepted from -10 to 25. The run stops if it is outside.
+s3. Open a quality control ampoule and run it against its assigned range
+   Can be off here: qc_po2_mmhg. Normally 100. A small error is 1.5. It cannot go below 0 or above 400.
+   Can be off here: qc_ampoule_c. Normally 25. A small error is 1. It cannot go below 0 or above 45.
+   Can be off here: qc_air_frac. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: control ampoule pO2, mmHg. Accepted from 92 to 108. The run stops if it is outside.
+s4. Note inspired oxygen and body temperature, clear the arterial line and draw 1 ml into a heparin syringe
+   Can be off here: inspired_o2_frac. Normally 0.3. A small error is 0.005. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: o2_monitor_err_frac. Normally 0. A small error is 0.005. It cannot go below -0.3 or above 0.3.
+   Can be off here: body_c. Normally 37. A small error is 0.3. It cannot go below 15 or above 43. It can still change later.
+   Can be off here: body_probe_err_c. Normally 0. A small error is 0.2. It cannot go below -15 or above 10.
+   Can be off here: venous_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: flush_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: drawn_ml. Normally 1. A small error is 0.1. It cannot go below 0 or above 3.
+   Can be off here: heparin_iu. Normally 50. A small error is 5. It cannot go below 0 or above 1000.
+   Reading: inspired oxygen monitor, fraction. Accepted from 0.28 to 0.32. The run stops if it is outside.
+   Reading: rectal probe, C. Accepted from 36 to 38.5. The run stops if it is outside.
+   Reading: blood volume on the syringe barrel, ml. Accepted from 0.7 to 1.3. The run stops if it is outside.
+s5. Expel the air, cap the syringe and turn it to mix the heparin
+   Can be off here: bubble_ml. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: mix_turns. Normally 10. A small error is 2. It cannot go below 0 or above 100.
+   Can be off here: clot_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Reading: air left in the syringe by eye, ml. Accepted from 0 to 0.05. The run stops if it is outside.
+   Reading: turns counted while mixing. Accepted from 5 to 20. The number is only saved.
+s6. Carry the capped syringe to the analyser at room temperature
+   Can be off here: delay_min. Normally 8. A small error is 3. It cannot go below 0 or above 240.
+   Can be off here: syringe_c. Normally 22. A small error is 1.5. It cannot go below 0 or above 40. It can still change later.
+   Can be off here: wall_leak_per_min. Normally 0.0005. A small error is 0.0002. It cannot go below 0 or above 0.05.
+   Can be off here: label_clock_err_min. Normally 0. A small error is 1. It cannot go below -120 or above 120.
+   Reading: minutes from the time on the label to the analyser clock. Accepted from 0 to 30. The run stops if it is outside.
+s7. Enter the body temperature and let the analyser aspirate the sample
+   Can be off here: pump_gain. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.5.
+   Can be off here: aspirated_ul. Normally 95. A small error is 3. It cannot go below 0 or above 300.
+   Can be off here: intake_air_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: rinse_left_frac. Normally 0.01. A small error is 0.005. It cannot go below 0 or above 1.
+   Can be off here: entry_err_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Reading: sample volume from the liquid sensor, ul. Accepted from 80 to 115. The run stops if it is outside.
+   Reading: air in the sample path from the bubble detector, fraction. Accepted from 0 to 0.08. The run stops if it is outside.
+   Reading: body temperature entered on the screen, C. Accepted from 30 to 43. The run stops if it is outside.
+s8. Let the electrode settle and read the temperature corrected pO2
+   Can be off here: read_s. Normally 60. A small error is 3. It cannot go below 0 or above 300.
+   Can be off here: amp_shift_pa. Normally 0. A small error is 3. It cannot go below -200 or above 200.
+   Can be off here: preheat_tau_s. Normally 10. A small error is 1.5. It cannot go below 1 or above 300.
+   Reading: chamber temperature display at the reading, C. Accepted from 36.8 to 37.2. The run stops if it is outside.
+   Reading: drift at the one point recalibration after the sample, mmHg. Accepted from -6 to 6. The run stops if it is outside.

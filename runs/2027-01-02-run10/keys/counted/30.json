@@ -1,0 +1,528 @@
+{
+ "name": "Gel documentation and band quantification",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "stain_stock_mg_ml": "s1",
+  "stain_pipette_off_ul": "s1",
+  "stain_time_off_min": "s1",
+  "destain_time_off_min": "s1",
+  "band_dye_rel": "s1",
+  "gel_bg_dye_rel": "s1",
+  "sensor_c": "s2",
+  "sensor_therm_off_c": "s2",
+  "bias_counts": "s2",
+  "camera_gain_rel": "s2",
+  "camera_nonlin": "s2",
+  "gel_x_off_mm": "s3",
+  "gel_y_off_mm": "s3",
+  "focus_off_mm": "s3",
+  "aperture_rel": "s3",
+  "bubble_frac": "s3",
+  "lint_ng": "s3",
+  "door_gap_mm": "s3",
+  "lamp_tube_rel": "s4",
+  "warmup_off_min": "s4",
+  "lamp_rel": "s4",
+  "lamp_tilt_rel": "s4",
+  "filter_leak_rel": "s4",
+  "ladder_ng": "s5",
+  "glare_cps": "s5",
+  "preview_uv_s": "s5",
+  "lens_vignette_rel": "s5",
+  "shutter_lag_s": "s6",
+  "vibration_mm": "s6",
+  "residual_image_counts": "s6",
+  "box_y_off_mm": "s7",
+  "box_half_off_mm": "s7",
+  "flat_dust_rel": "s7",
+  "ring_smear_counts": "s7",
+  "load_treated_ul": "s8",
+  "load_control_ul": "s8",
+  "ref_comigrant_ng": "s8",
+  "lane_label_swap": "s8"
+ },
+ "later": [
+  "band_dye_rel",
+  "gel_bg_dye_rel",
+  "sensor_c",
+  "bias_counts",
+  "gel_x_off_mm",
+  "gel_y_off_mm",
+  "bubble_frac",
+  "door_gap_mm",
+  "lamp_rel"
+ ],
+ "things": {
+  "stain_stock_mg_ml": {
+   "cannot": 56,
+   "shown": 2,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stain_pipette_off_ul": {
+   "cannot": 13,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 148,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "stain_time_off_min": {
+   "cannot": 33,
+   "shown": 65,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "destain_time_off_min": {
+   "cannot": 40,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 69,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "band_dye_rel": {
+   "cannot": 64,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 97,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gel_bg_dye_rel": {
+   "cannot": 40,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 122,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sensor_c": {
+   "cannot": 21,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 141,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "sensor_therm_off_c": {
+   "cannot": 21,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 141,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bias_counts": {
+   "cannot": 20,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 142,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "camera_gain_rel": {
+   "cannot": 13,
+   "shown": 4,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 145,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "camera_nonlin": {
+   "cannot": 26,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 136,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gel_x_off_mm": {
+   "cannot": 18,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 144,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gel_y_off_mm": {
+   "cannot": 18,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 144,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "focus_off_mm": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "aperture_rel": {
+   "cannot": 37,
+   "shown": 5,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 120,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "bubble_frac": {
+   "cannot": 101,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 8,
+   "between": 16,
+   "sound": 37,
+   "spoils_from": {
+    "up": 21.1349,
+    "down": null
+   }
+  },
+  "lint_ng": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "door_gap_mm": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_tube_rel": {
+   "cannot": 68,
+   "shown": 5,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 89,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "warmup_off_min": {
+   "cannot": 40,
+   "shown": 29,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 93,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_rel": {
+   "cannot": 51,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 111,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lamp_tilt_rel": {
+   "cannot": 40,
+   "shown": 22,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 99,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "filter_leak_rel": {
+   "cannot": 68,
+   "shown": 2,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 92,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ladder_ng": {
+   "cannot": 28,
+   "shown": 7,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 127,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "glare_cps": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "preview_uv_s": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "shutter_lag_s": {
+   "cannot": 0,
+   "shown": 1,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 161,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "vibration_mm": {
+   "cannot": 81,
+   "shown": 31,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "residual_image_counts": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 20,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lens_vignette_rel": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "box_y_off_mm": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "box_half_off_mm": {
+   "cannot": 36,
+   "shown": 65,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 61,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "flat_dust_rel": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 68,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ring_smear_counts": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 3,
+   "between": 16,
+   "sound": 62,
+   "spoils_from": {
+    "up": 89.1251,
+    "down": null
+   }
+  },
+  "load_treated_ul": {
+   "cannot": 33,
+   "shown": 43,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 86,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "load_control_ul": {
+   "cannot": 33,
+   "shown": 42,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 87,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "ref_comigrant_ng": {
+   "cannot": 81,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 15,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "lane_label_swap": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 4,
+   "spoiled": 21,
+   "between": 18,
+   "sound": 25,
+   "spoils_from": {
+    "up": 11.885,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1785,
+ "shown": 615,
+ "opposite": 4,
+ "spoiled": 32,
+ "between": 86,
+ "sound": 3634
+}

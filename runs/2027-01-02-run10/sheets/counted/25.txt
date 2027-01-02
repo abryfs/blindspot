@@ -1,0 +1,73 @@
+RIG: Automated immunostaining slide stainer
+Tissue sections from treated samples are baked, dewaxed, heat retrieved and stained for a marker with a primary antibody, an HRP polymer and DAB on an automated stainer. The coverslipped slide is scanned, and the result is the mean DAB optical density over the sample tissue. Marker raised by the treatment shows as a higher optical density.
+
+STEPS, IN ORDER
+s1. Cut 4 um sections of sample and control tissue, mount them on a slide and put it in the 60 C oven
+   Can be off here: microtome_off_um. Normally 0. A small error is 0.3. It cannot go below -4 or above 20.
+   Can be off here: section_um. Normally 4. A small error is 0.3. It cannot go below 0 or above 30.
+   Can be off here: oven_c. Normally 60. A small error is 1.5. It cannot go below 15 or above 100. It can still change later.
+   Can be off here: oven_sensor_off_c. Normally 0. A small error is 1. It cannot go below -40 or above 40.
+   Reading: oven display after loading, C. Accepted from 57 to 63. The run stops if it is outside.
+s2. Take the slide out after an hour, make up the wash buffer, and load slide, buffer and reagent vials on the stainer
+   Can be off here: tissue_held. Normally 0.98. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: buffer_ph. Normally 7.6. A small error is 0.05. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: ph_meter_off. Normally 0. A small error is 0.05. It cannot go below -3 or above 3.
+   Can be off here: ab_stock_ug_ml. Normally 4. A small error is 0.3. It cannot go below 0 or above 1000.
+   Can be off here: ab_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: vial_ab_ul. Normally 2000. A small error is 50. It cannot go below 0 or above 5000. It can still change later.
+   Can be off here: vial_foam_ul. Normally 0. A small error is 20. It cannot go below 0 or above 3000. It can still change later.
+   Reading: oven display at the end of the bake, C. Accepted from 57 to 63. The run stops if it is outside.
+   Reading: tissue present on the baked slide, judged by eye, fraction. Accepted from 0.8 to 1. The run stops if it is outside.
+   Reading: wash buffer on the bench pH meter, pH. Accepted from 7.4 to 7.8. The run stops if it is outside.
+   Reading: antibody vial volume from the probe level sense, ul. Accepted from 300 to 5500. The run stops if it is outside.
+   Reading: days to expiry from the antibody barcode. Accepted from 0 to 1000. The run stops if it is outside.
+s3. Dewax the slide, cover it with retrieval buffer and heat the slide pad to 97 C
+   Can be off here: dewax_strength. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: wax_left. Normally 0.02. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: pad_c. Normally 97. A small error is 0.7. It cannot go below 15 or above 105. It can still change later.
+   Can be off here: pad_sensor_off_c. Normally 0. A small error is 0.7. It cannot go below -30 or above 30. It can still change later.
+   Reading: slide pad thermistor at retrieval temperature, C. Accepted from 95 to 99. The run stops if it is outside.
+s4. Hold for 20 minutes of antigen retrieval, then cool the pad to 37 C and rinse
+   Can be off here: hold_clock_error_min. Normally 0. A small error is 0.2. It cannot go below -20 or above 120.
+   Can be off here: retrieval_ph. Normally 9. A small error is 0.1. It cannot go below 0 or above 14.
+   Can be off here: retrieval_evaporated. Normally 0.05. A small error is 0.05. It cannot go below 0 or above 1.
+   Reading: pad temperature log over the retrieval hold, C. Accepted from 95 to 99. The run stops if it is outside.
+   Reading: slide pad thermistor after cooling, C. Accepted from 35 to 39. The run stops if it is outside.
+s5. Dispense 100 ul of primary antibody on the slide and start the incubation
+   Can be off here: probe_delivery. Normally 1. A small error is 0.03. It cannot go below 0 or above 2.
+   Can be off here: ab_on_slide_ul. Normally 100. A small error is 4. It cannot go below 0 or above 300. It can still change later.
+   Can be off here: residual_buffer_ul. Normally 300. A small error is 25. It cannot go below 0 or above 1500. It can still change later.
+   Can be off here: ab_spread. Normally 0.98. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: fall in antibody vial level across the dispense, ul. Accepted from 80 to 120. The run stops if it is outside.
+   Reading: slide pad thermistor at the start of incubation, C. Accepted from 35 to 39. The run stops if it is outside.
+s6. End the incubation after 32 minutes, wash, block peroxidase and dispense the HRP polymer
+   Can be off here: inc_clock_error_min. Normally 0. A small error is 0.2. It cannot go below -32 or above 240.
+   Can be off here: wash_line_kpa. Normally 70. A small error is 4. It cannot go below 0 or above 200. It can still change later.
+   Can be off here: wash_residual. Normally 0.02. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: polymer_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: polymer_ul. Normally 100. A small error is 4. It cannot go below 0 or above 300.
+   Can be off here: peroxide_pct. Normally 3. A small error is 0.2. It cannot go below 0 or above 30.
+   Reading: pad temperature log over the primary incubation, C. Accepted from 35 to 39. The run stops if it is outside.
+   Reading: wash line pressure transducer, kPa. Accepted from 50 to 90. The run stops if it is outside.
+s7. Wash off the polymer, develop with DAB for 8 minutes and rinse
+   Can be off here: dab_strength. Normally 1. A small error is 0.05. It cannot go below 0 or above 3. It can still change later.
+   Can be off here: dab_clock_error_min. Normally 0. A small error is 0.1. It cannot go below -8 or above 60.
+   Can be off here: background_od. Normally 0.0384283. A small error is 0.01. It cannot go below 0 or above 3.
+   Reading: slide pad thermistor during DAB, C. Accepted from 35 to 39. The run stops if it is outside.
+   Reading: age of the DAB mix from the stainer log, min. Accepted from 0 to 240. The run stops if it is outside.
+s8. Counterstain with hematoxylin, dehydrate and coverslip
+   Can be off here: hema_rate_od_min. Normally 0.1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: hematoxylin_od. Normally 0.3. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: bubble_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: area under bubbles, judged by eye, fraction. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: blue counterstain depth, judged under the microscope, OD. Accepted from 0.1 to 0.6. The number is only saved.
+s9. Take the scanner white reference, scan the slide and read the mean DAB optical density of the sample tissue
+   Can be off here: lamp_level. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: white_patch_dirt. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: dark_counts. Normally 5. A small error is 0.5. It cannot go below 0 or above 255.
+   Can be off here: focus_error_um. Normally 0. A small error is 0.5. It cannot go below -100 or above 100.
+   Can be off here: unmix_leak. Normally 0.05. A small error is 0.02. It cannot go below -1 or above 1.
+   Reading: white reference on blank glass, counts. Accepted from 180 to 250. The run stops if it is outside.
+   Reading: scanner focus score. Accepted from 60 to 100. The run stops if it is outside.
+   Reading: DAB OD of the positive control tissue on the slide. Accepted from 0.35 to 1. The run stops if it is outside.
+   Reading: DAB OD of the no-primary control slide. Accepted from -0.05 to 0.15. The number is only saved.

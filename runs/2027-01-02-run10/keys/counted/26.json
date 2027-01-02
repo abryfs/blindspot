@@ -1,0 +1,313 @@
+{
+ "name": "Intermittent-flow fish respirometer",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "owner": {
+  "chamber_volume_ml": "s1",
+  "water_temp_c": "s1",
+  "temp_offset_c": "s1",
+  "salinity_ppt": "s1",
+  "fish_mass_g": "s2",
+  "balance_offset_g": "s2",
+  "balance_gain": "s2",
+  "optode_cal_zero_frac": "s3",
+  "optode_cal_air_frac": "s3",
+  "optode_span_drift": "s3",
+  "baro_kpa": "s3",
+  "background_rate_mgL_per_min": "s4",
+  "leak_rate_mgL_per_min": "s4",
+  "blank_start_frac": "s4",
+  "fish_volume_ml": "s5",
+  "flush_start_frac": "s5",
+  "mix_frac": "s5",
+  "reseal_spike_mgL": "s5",
+  "meas_duration_offset_min": "s6",
+  "meas_o2_offset_mgL": "s6",
+  "slope_fit_gain": "s6",
+  "report_scale": "s6"
+ },
+ "later": [
+  "water_temp_c",
+  "optode_span_drift",
+  "background_rate_mgL_per_min",
+  "leak_rate_mgL_per_min"
+ ],
+ "things": {
+  "chamber_volume_ml": {
+   "cannot": 0,
+   "shown": 50,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "water_temp_c": {
+   "cannot": 17,
+   "shown": 103,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "temp_offset_c": {
+   "cannot": 26,
+   "shown": 54,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "salinity_ppt": {
+   "cannot": 81,
+   "shown": 25,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "fish_mass_g": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_offset_g": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "optode_cal_zero_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "optode_cal_air_frac": {
+   "cannot": 81,
+   "shown": 53,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 28,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "optode_span_drift": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 17,
+   "spoiled": 21,
+   "between": 7,
+   "sound": 117,
+   "spoils_from": {
+    "up": 11.885,
+    "down": null
+   }
+  },
+  "baro_kpa": {
+   "cannot": 9,
+   "shown": 52,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 101,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "background_rate_mgL_per_min": {
+   "cannot": 60,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 102,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "leak_rate_mgL_per_min": {
+   "cannot": 65,
+   "shown": 0,
+   "opposite": 9,
+   "spoiled": 21,
+   "between": 7,
+   "sound": 60,
+   "spoils_from": {
+    "up": 18.8365,
+    "down": null
+   }
+  },
+  "blank_start_frac": {
+   "cannot": 81,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "fish_volume_ml": {
+   "cannot": 28,
+   "shown": 4,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 130,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "flush_start_frac": {
+   "cannot": 81,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 41,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "mix_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 17,
+   "between": 7,
+   "sound": 44,
+   "spoils_from": {
+    "up": null,
+    "down": 18.8365
+   }
+  },
+  "reseal_spike_mgL": {
+   "cannot": 81,
+   "shown": 43,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 38,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "meas_duration_offset_min": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "meas_o2_offset_mgL": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 13,
+   "spoiled": 20,
+   "between": 7,
+   "sound": 122,
+   "spoils_from": {
+    "up": 15.8489,
+    "down": null
+   }
+  },
+  "slope_fit_gain": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 18,
+   "between": 7,
+   "sound": 137,
+   "spoils_from": {
+    "up": null,
+    "down": 37.5837
+   }
+  },
+  "report_scale": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 5,
+   "between": 8,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": 79.4328
+   }
+  }
+ },
+ "cannot": 785,
+ "shown": 544,
+ "opposite": 39,
+ "spoiled": 102,
+ "between": 43,
+ "sound": 2051
+}

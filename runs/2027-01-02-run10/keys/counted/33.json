@@ -1,0 +1,367 @@
+{
+ "name": "Langendorff heart rig",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8"
+ ],
+ "owner": {
+  "buffer_temp_c": "s1",
+  "heater_offset_c": "s1",
+  "o2_partial_kpa": "s1",
+  "o2_electrode_offset_kpa": "s1",
+  "transducer_zero_mmHg": "s2",
+  "transducer_gain": "s2",
+  "calib_ref_mmHg": "s2",
+  "perfusion_pressure_mmHg": "s3",
+  "pump_offset_mmHg": "s3",
+  "cannula_leak_frac": "s3",
+  "balloon_volume_ul": "s4",
+  "syringe_offset_ul": "s4",
+  "balloon_seat_frac": "s4",
+  "coronary_flow_mlmin": "s5",
+  "flow_timer_offset_s": "s5",
+  "collect_offset_ml": "s5",
+  "heart_temp_c": "s5",
+  "drug_conc_um": "s6",
+  "infusion_pump_offset_frac": "s6",
+  "stock_conc_offset_um": "s6",
+  "ischemia_min": "s7",
+  "timer_offset_min": "s7",
+  "reoxy_frac": "s7",
+  "amp_gain": "s8",
+  "adc_zero_mmHg": "s8",
+  "recorder_offset_mmHg": "s8"
+ },
+ "later": [
+  "buffer_temp_c",
+  "o2_partial_kpa",
+  "perfusion_pressure_mmHg",
+  "heart_temp_c"
+ ],
+ "things": {
+  "buffer_temp_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "heater_offset_c": {
+   "cannot": 16,
+   "shown": 128,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 18,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "o2_partial_kpa": {
+   "cannot": 50,
+   "shown": 0,
+   "opposite": 2,
+   "spoiled": 5,
+   "between": 6,
+   "sound": 99,
+   "spoils_from": {
+    "up": null,
+    "down": 22.3872
+   }
+  },
+  "o2_electrode_offset_kpa": {
+   "cannot": 50,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 72,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "transducer_zero_mmHg": {
+   "cannot": 0,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "transducer_gain": {
+   "cannot": 13,
+   "shown": 117,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 32,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "calib_ref_mmHg": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "perfusion_pressure_mmHg": {
+   "cannot": 14,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 147,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "pump_offset_mmHg": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cannula_leak_frac": {
+   "cannot": 94,
+   "shown": 14,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 53,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balloon_volume_ul": {
+   "cannot": 23,
+   "shown": 97,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "syringe_offset_ul": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balloon_seat_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 8,
+   "between": 20,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "coronary_flow_mlmin": {
+   "cannot": 25,
+   "shown": 49,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 1,
+   "sound": 87,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "flow_timer_offset_s": {
+   "cannot": 18,
+   "shown": 26,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "collect_offset_ml": {
+   "cannot": 40,
+   "shown": 16,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "heart_temp_c": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 32,
+   "spoiled": 16,
+   "between": 40,
+   "sound": 74,
+   "spoils_from": {
+    "up": 26.6073,
+    "down": 26.6073
+   }
+  },
+  "drug_conc_um": {
+   "cannot": 20,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 20,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "infusion_pump_offset_frac": {
+   "cannot": 20,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 20,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "stock_conc_offset_um": {
+   "cannot": 20,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 4,
+   "between": 20,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "ischemia_min": {
+   "cannot": 9,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 2,
+   "between": 19,
+   "sound": 132,
+   "spoils_from": {
+    "up": 94.4061,
+    "down": null
+   }
+  },
+  "timer_offset_min": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 13,
+   "sound": 149,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "reoxy_frac": {
+   "cannot": 94,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 8,
+   "between": 20,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "amp_gain": {
+   "cannot": 13,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 8,
+   "between": 20,
+   "sound": 118,
+   "spoils_from": {
+    "up": null,
+    "down": 26.6073
+   }
+  },
+  "adc_zero_mmHg": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 3,
+   "spoiled": 8,
+   "between": 20,
+   "sound": 131,
+   "spoils_from": {
+    "up": null,
+    "down": 56.2341
+   }
+  },
+  "recorder_offset_mmHg": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 19,
+   "sound": 143,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 613,
+ "shown": 885,
+ "opposite": 46,
+ "spoiled": 67,
+ "between": 240,
+ "sound": 2361
+}

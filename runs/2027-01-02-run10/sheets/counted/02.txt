@@ -1,0 +1,62 @@
+RIG: Freezing-point osmometer, culture media
+Culture medium with a feed supplement and the same medium with plain vehicle are held for a day at 37 C, then read on a freezing-point osmometer calibrated with 50 and 850 mOsm/kg standards and checked with a 290 mOsm/kg reference. The result is the reported osmolality of the supplemented medium minus that of the vehicle control, in mOsm/kg, and shows whether the feed raises osmolality.
+
+STEPS, IN ORDER
+s1. Pipette 10 ml of medium into two tubes and add 0.5 ml of vehicle to one and 0.5 ml of feed to the other
+   Can be off here: medium_mosm. Normally 290. A small error is 3. It cannot go below 0 or above 3000.
+   Can be off here: vehicle_mosm. Normally 290. A small error is 3. It cannot go below 0 or above 3000.
+   Can be off here: feed_strength. Normally 1. A small error is 0.03. It cannot go below 0 or above 3.
+   Can be off here: ctrl_medium_off_ml. Normally 0. A small error is 0.1. It cannot go below -10 or above 4.
+   Can be off here: feed_medium_off_ml. Normally 0. A small error is 0.1. It cannot go below -10 or above 4.
+   Can be off here: vehicle_off_ml. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 0.5.
+   Can be off here: feed_off_ml. Normally 0. A small error is 0.01. It cannot go below -0.5 or above 0.5.
+   Reading: control tube level against the graduations, ml. Accepted from 10 to 11. The run stops if it is outside.
+   Reading: feed tube level against the graduations, ml. Accepted from 10 to 11. The run stops if it is outside.
+s2. Set the vented caps and place both tubes in the humidified incubator at 37 C
+   Can be off here: incubator_c. Normally 37. A small error is 0.3. It cannot go below 15 or above 60. It can still change later.
+   Can be off here: incubator_sensor_off_c. Normally 0. A small error is 0.3. It cannot go below -15 or above 20. It can still change later.
+   Can be off here: incubator_rh. Normally 0.95. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: ctrl_cap_gap. Normally 1. A small error is 0.2. It cannot go below 0 or above 20.
+   Can be off here: feed_cap_gap. Normally 1. A small error is 0.2. It cannot go below 0 or above 20.
+   Reading: incubator display, C. Accepted from 36 to 38. The run stops if it is outside.
+s3. Take the tubes out after 24 hours, let them cool and mix them by inversion
+   Can be off here: hold_off_h. Normally 0. A small error is 0.5. It cannot go below -24 or above 72.
+   Can be off here: ctrl_mixed_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: feed_mixed_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: incubator temperature log over the hold, C. Accepted from 36 to 38. The run stops if it is outside.
+   Reading: incubator humidity log over the hold, percent. Accepted from 85 to 100. The number is only saved.
+   Reading: hold time by the clock, h. Accepted from 22 to 26. The run stops if it is outside.
+s4. Switch on the osmometer and let the cooling block reach its set temperature
+   Can be off here: block_c. Normally -9. A small error is 0.2. It cannot go below -20 or above 40. It can still change later.
+   Can be off here: block_sensor_off_c. Normally 0. A small error is 0.2. It cannot go below -11 or above 30. It can still change later.
+   Reading: cooling block display, C. Accepted from -9.5 to -8.5. The run stops if it is outside.
+s5. Calibrate the osmometer with 20 ul each of the 50 and 850 mOsm/kg standards
+   Can be off here: probe_off_mc. Normally 0. A small error is 2. It cannot go below -2000 or above 2000. It can still change later.
+   Can be off here: probe_gain. Normally 1. A small error is 0.003. It cannot go below 0.5 or above 1.5. It can still change later.
+   Can be off here: strike_amp. Normally 1. A small error is 0.1. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: cal_low_mosm. Normally 50. A small error is 1. It cannot go below 0 or above 3000.
+   Can be off here: cal_high_mosm. Normally 850. A small error is 3. It cannot go below 0 or above 3000.
+   Can be off here: cal_low_vol_off_ul. Normally 0. A small error is 0.4. It cannot go below -20 or above 20.
+   Can be off here: cal_high_vol_off_ul. Normally 0. A small error is 0.4. It cannot go below -20 or above 20.
+   Reading: freezing plateau found for the 50 standard, 1 is yes. Accepted from 0.5 to 1.5. The run stops if it is outside.
+   Reading: freezing plateau found for the 850 standard, 1 is yes. Accepted from 0.5 to 1.5. The run stops if it is outside.
+   Reading: shift of the 50 point from the last calibration, mC. Accepted from -30 to 30. The run stops if it is outside.
+   Reading: shift of the 850 point from the last calibration, mC. Accepted from -50 to 50. The run stops if it is outside.
+s6. Wipe the probe and read 20 ul of the 290 mOsm/kg reference solution
+   Can be off here: ref_mosm. Normally 290. A small error is 1. It cannot go below 0 or above 3000.
+   Can be off here: ref_vol_off_ul. Normally 0. A small error is 0.4. It cannot go below -20 or above 20.
+   Can be off here: ref_probe_water_ul. Normally 0. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: ref_bubble_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: 290 reference reading, mOsm/kg. Accepted from 285 to 295. The run stops if it is outside.
+s7. Wipe the probe, read 20 ul of the vehicle control medium and save the value
+   Can be off here: ctrl_vol_off_ul. Normally 0. A small error is 0.4. It cannot go below -20 or above 20.
+   Can be off here: ctrl_probe_water_ul. Normally 0. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: ctrl_bubble_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: control sample level in the pipette tip by eye, ul. Accepted from 17 to 23. The run stops if it is outside.
+   Reading: control medium reading, mOsm/kg. Accepted from 270 to 320. The run stops if it is outside.
+s8. Wipe the probe, read 20 ul of the supplemented medium and report the difference from the control
+   Can be off here: feed_vol_off_ul. Normally 0. A small error is 0.4. It cannot go below -20 or above 20.
+   Can be off here: feed_probe_water_ul. Normally 0. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: feed_bubble_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: feed sample level in the pipette tip by eye, ul. Accepted from 17 to 23. The run stops if it is outside.
+   Reading: cooling block display at the last sample, C. Accepted from -9.5 to -8.5. The run stops if it is outside.

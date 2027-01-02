@@ -1,0 +1,63 @@
+RIG: TLC plate run with densitometer readout
+A treated reaction mixture and a weighed reference standard of the expected product are spotted on a silica gel F254 plate and developed in ethyl acetate and hexane. The dried plate is scanned at 254 nm, and the product peak in the sample lane is compared with the standard lane. The result is the apparent conversion to product in percent.
+
+STEPS, IN ORDER
+s1. Weigh the product reference standard and dissolve it in a 10 ml volumetric flask
+   Can be off here: std_mass_mg. Normally 10. A small error is 0.1. It cannot go below 0 or above 100.
+   Can be off here: balance_gain. Normally 1. A small error is 0.002. It cannot go below 0.5 or above 2.
+   Can be off here: std_flask_ml. Normally 10. A small error is 0.05. It cannot go below 0 or above 100.
+   Can be off here: std_purity. Normally 0.98. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: balance display with the 100 mg check weight, mg. Accepted from 99.5 to 100.5. The run stops if it is outside.
+   Reading: balance display for the standard, mg. Accepted from 9.7 to 10.3. The run stops if it is outside.
+s2. Put the silica plate in the oven at 110 C for 30 minutes to activate it
+   Can be off here: oven_c. Normally 110. A small error is 2. It cannot go below 15 or above 250. It can still change later.
+   Can be off here: oven_off_c. Normally 0. A small error is 2. It cannot go below -90 or above 140.
+   Can be off here: oven_min. Normally 30. A small error is 2. It cannot go below 0 or above 1000.
+   Can be off here: layer_um. Normally 200. A small error is 10. It cannot go below 10 or above 2000.
+   Reading: oven controller display, C. Accepted from 105 to 115. The run stops if it is outside.
+s3. Take the plate out, cool it on the bench and pencil the origin and the finish line
+   Can be off here: plate_water_frac. Normally 0.0297195. A small error is 0.005. It cannot go below 0 or above 0.4. It can still change later.
+   Can be off here: lab_rh_pct. Normally 45. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: origin_mm. Normally 10. A small error is 0.5. It cannot go below 0 or above 100.
+   Can be off here: finish_line_mm. Normally 80. A small error is 0.5. It cannot go below 0 or above 100.
+   Reading: oven controller display as the plate comes out, C. Accepted from 105 to 115. The run stops if it is outside.
+   Reading: oven timer at removal, min. Accepted from 25 to 45. The run stops if it is outside.
+   Reading: room hygrometer, %RH. Accepted from 25 to 60. The number is only saved.
+   Reading: ruler, bottom edge to origin line, mm. Accepted from 8.5 to 11.5. The run stops if it is outside.
+   Reading: ruler, bottom edge to finish line, mm. Accepted from 77 to 83. The run stops if it is outside.
+s4. Measure ethyl acetate and hexane, fill the lined chamber and leave it closed to saturate
+   Can be off here: etoac_ml. Normally 30. A small error is 0.5. It cannot go below 0 or above 250. It can still change later.
+   Can be off here: hexane_ml. Normally 70. A small error is 0.7. It cannot go below 0 or above 250. It can still change later.
+   Can be off here: eluent_depth_mm. Normally 5. A small error is 0.5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: chamber_sat. Normally 0.942567. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Reading: measuring cylinder, ethyl acetate, ml. Accepted from 29 to 31. The run stops if it is outside.
+   Reading: measuring cylinder, hexane, ml. Accepted from 68 to 72. The run stops if it is outside.
+   Reading: ruler against the chamber wall, solvent depth, mm. Accepted from 3 to 7. The run stops if it is outside.
+s5. Spot 2 ul of sample and 2 ul of standard on the origin with capillaries and let the spots dry
+   Can be off here: sample_ul. Normally 2. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: std_ul. Normally 2. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: spot_mm. Normally 3. A small error is 0.4. It cannot go below 0 or above 20.
+   Can be off here: spot_solvent_ul. Normally 0.05. A small error is 0.05. It cannot go below 0 or above 20. It can still change later.
+   Can be off here: sample_off_mm. Normally 0. A small error is 0.3. It cannot go below -10 or above 90.
+   Reading: dark spots seen at the origin under the 254 nm hand lamp. Accepted from 2 to 2. The run stops if it is outside.
+   Reading: ruler, spot diameter, mm. Accepted from 1.5 to 5. The run stops if it is outside.
+s6. Stand the plate in the chamber, close the lid and let the solvent rise
+   Can be off here: tank_c. Normally 22. A small error is 1. It cannot go below 5 or above 45. It can still change later.
+   Can be off here: plate_tilt_mm. Normally 0. A small error is 0.7. It cannot go below -40 or above 40.
+   Can be off here: lid_gap_mm. Normally 0. A small error is 0.2. It cannot go below 0 or above 50. It can still change later.
+   Reading: thermometer beside the chamber, C. Accepted from 18 to 26. The number is only saved.
+s7. Lift the plate out at the finish line, mark the solvent front and dry the plate in cool air
+   Can be off here: front_mm. Normally 80. A small error is 1. It cannot go below 0 or above 100.
+   Can be off here: front_over_mm. Normally 0. A small error is 1. It cannot go below -80 or above 20.
+   Can be off here: residual_solvent_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: ruler, bottom edge to solvent front, mm. Accepted from 75 to 85. The run stops if it is outside.
+   Reading: bench timer, development time, min. Accepted from 15 to 40. The number is only saved.
+s8. Measure origin and front, scan both lanes at 254 nm and read the conversion from the product peak
+   Can be off here: lamp_rel. Normally 1. A small error is 0.03. It cannot go below 0 or above 2.
+   Can be off here: stray_frac. Normally 0.002. A small error is 0.001. It cannot go below 0 or above 1.
+   Can be off here: wavelength_off_nm. Normally 0. A small error is 1. It cannot go below -64 or above 446.
+   Can be off here: stage_off_mm. Normally 0. A small error is 0.2. It cannot go below -100 or above 100.
+   Can be off here: scan_x_off_mm. Normally 0. A small error is 0.3. It cannot go below -100 or above 100.
+   Reading: densitometer signal on the blank track, counts. Accepted from 600 to 1400. The run stops if it is outside.
+   Reading: Rf of the standard peak on the scan. Accepted from 0.29 to 0.41. The run stops if it is outside.
+   Reading: area of the standard peak, AU mm. Accepted from 0.7 to 1.5. The run stops if it is outside.

@@ -1,0 +1,54 @@
+RIG: EDTA hardness titration of softened water
+Raw water and water from a softener cartridge are each titrated with EDTA at pH 10, using Eriochrome Black T as the indicator and a glass burette read by eye. The EDTA is first standardised against a calcium standard and a reagent blank is subtracted. The result is the hardness removed by the softener, in mg/L as CaCO3.
+
+STEPS, IN ORDER
+s1. Fill the 25 ml burette with 0.01 M EDTA, clear the tip, set the zero and watch the level for two minutes
+   Can be off here: edta_m. Normally 0.01. A small error is 0.0001. It cannot go below 0 or above 0.1.
+   Can be off here: tip_air_at_fill_ml. Normally 0. A small error is 0.05. It cannot go below 0 or above 2.
+   Can be off here: stopcock_weep_ml_min. Normally 0. A small error is 0.005. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: burette_scale_err. Normally 0. A small error is 0.002. It cannot go below -0.1 or above 0.1.
+   Reading: fall of the burette meniscus while standing, ml. Accepted from -0.001 to 0.051. The run stops if it is outside.
+s2. Pipette 10 ml of calcium standard, add buffer and indicator, titrate to blue and calculate the EDTA factor
+   Can be off here: std_mg_l. Normally 1000. A small error is 5. It cannot go below 0 or above 5000.
+   Can be off here: std_vol_ml. Normally 10. A small error is 0.02. It cannot go below 0 or above 100.
+   Can be off here: buffer_ph. Normally 10.1. A small error is 0.1. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: buffer_metal_mg. Normally 0.02. A small error is 0.01. It cannot go below 0 or above 20.
+   Can be off here: dye_active_frac. Normally 0.95. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: bench_lux. Normally 600. A small error is 100. It cannot go below 0 or above 100000. It can still change later.
+   Can be off here: std_overshoot_ml. Normally 0.03. A small error is 0.03. It cannot go below -10 or above 15.
+   Can be off here: std_read_err_ml. Normally 0. A small error is 0.03. It cannot go below -2 or above 2.
+   Reading: EDTA factor from the standard, mg CaCO3 per ml. Accepted from 0.96 to 1.04. The run stops if it is outside.
+s3. Titrate a 50 ml blank of deionised water with the same buffer and indicator
+   Can be off here: di_hardness_mg_l. Normally 0.3. A small error is 0.3. It cannot go below 0 or above 500.
+   Can be off here: blank_vol_ml. Normally 50. A small error is 0.5. It cannot go below 0 or above 250.
+   Can be off here: blank_overshoot_ml. Normally 0.03. A small error is 0.03. It cannot go below -1 or above 15.
+   Can be off here: blank_read_err_ml. Normally 0. A small error is 0.03. It cannot go below -2 or above 2.
+   Reading: blank titre on the burette, ml. Accepted from 0 to 0.25. The run stops if it is outside.
+s4. Draw raw and softened water from their taps and pipette 50 ml of each into flasks
+   Can be off here: raw_vol_ml. Normally 50. A small error is 0.05. It cannot go below 0 or above 250.
+   Can be off here: treated_vol_ml. Normally 50. A small error is 0.05. It cannot go below 0 or above 250.
+   Can be off here: raw_rinse_water_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: treated_carryover_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: treated_flask_residue_mg. Normally 0. A small error is 0.03. It cannot go below 0 or above 50.
+   Can be off here: treated_copper_mg_l. Normally 0.02. A small error is 0.03. It cannot go below 0 or above 50.
+   Can be off here: sample_c. Normally 20. A small error is 2. It cannot go below 0 or above 40. It can still change later.
+   Reading: thermometer in the sample bottle, C. Accepted from 15 to 28. The number is only saved.
+s5. Add 2 ml of ammonia buffer to each flask and check the pH with the meter
+   Can be off here: raw_ph. Normally 9.98095. A small error is 0.1. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: treated_ph. Normally 9.98095. A small error is 0.1. It cannot go below 0 or above 14. It can still change later.
+   Can be off here: ph_slope_mv. Normally 58. A small error is 0.6. It cannot go below 0 or above 62.
+   Can be off here: ph_zero_mv. Normally 0. A small error is 3. It cannot go below -500 or above 500.
+   Reading: pH meter in the raw water flask. Accepted from 9.7 to 10.3. The run stops if it is outside.
+   Reading: pH meter in the softened water flask. Accepted from 9.7 to 10.3. The run stops if it is outside.
+s6. Add a scoop of Eriochrome Black T mixture to each flask
+   Can be off here: raw_indicator_mg. Normally 30. A small error is 8. It cannot go below 0 or above 1000.
+   Can be off here: treated_indicator_mg. Normally 30. A small error is 8. It cannot go below 0 or above 1000.
+   No reading is taken at this step.
+s7. Titrate the raw water from wine red to blue and calculate its hardness
+   Can be off here: raw_overshoot_ml. Normally 0.03. A small error is 0.03. It cannot go below -12 or above 15.
+   Can be off here: raw_read_err_ml. Normally 0. A small error is 0.03. It cannot go below -2 or above 2.
+   Reading: raw water hardness from the titre, mg/L CaCO3. Accepted from 180 to 300. The run stops if it is outside.
+s8. Titrate the softened water to blue, calculate its hardness and read off the hardness removed
+   Can be off here: treated_overshoot_ml. Normally 0.03. A small error is 0.03. It cannot go below -12 or above 15.
+   Can be off here: treated_read_err_ml. Normally 0. A small error is 0.03. It cannot go below -2 or above 2.
+   No reading is taken at this step.

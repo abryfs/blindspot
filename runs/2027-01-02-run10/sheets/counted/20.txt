@@ -1,0 +1,65 @@
+RIG: Mouse rotarod session
+Mice are trained on a slowly turning rod, injected with a test drug or vehicle, and placed on the rod while it speeds up from 4 to 40 rpm. Trip plates under the lanes stop a timer when each mouse falls. The result is the mean latency to fall of the drug group minus that of the vehicle group, in seconds.
+
+STEPS, IN ORDER
+s1. Bring the cages into the test room, weigh the mice and leave them to settle for 60 minutes
+   Can be off here: room_c. Normally 22. A small error is 0.7. It cannot go below 10 or above 40. It can still change later.
+   Can be off here: room_probe_off_c. Normally 0. A small error is 0.4. It cannot go below -12 or above 12. It can still change later.
+   Can be off here: noise_db. Normally 50. A small error is 4. It cannot go below 25 or above 120. It can still change later.
+   Can be off here: acclim_min. Normally 60. A small error is 5. It cannot go below 0 or above 600.
+   Can be off here: balance_off_g. Normally 0. A small error is 0.1. It cannot go below -25 or above 25.
+   Reading: room wall display, C. Accepted from 19 to 25. The run stops if it is outside.
+   Reading: mean mouse weight on the balance, g. Accepted from 20 to 30. The run stops if it is outside.
+   Reading: settling time in the session log, min. Accepted from 30 to 120. The number is only saved.
+s2. Wipe the rod and lanes with ethanol and let them dry
+   Can be off here: rod_moist_frac. Normally 0.035674. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: odour_frac. Normally 0.082085. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: rod_wear_frac. Normally 0. A small error is 0.04. It cannot go below 0 or above 1.
+   Can be off here: tilt_deg. Normally 0. A small error is 0.4. It cannot go below -20 or above 20. It can still change later.
+   Reading: dampness of the rod to a gloved finger, 0 dry to 1 wet. Accepted from 0 to 0.25. The run stops if it is outside.
+s3. Switch on the rotarod, enter the 4 to 40 rpm program and run the empty rod up to top speed
+   Can be off here: encoder_gain. Normally 1. A small error is 0.01. It cannot go below 0.5 or above 2.
+   Can be off here: belt_slip_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: motor_max_rpm. Normally 80. A small error is 4. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: timer_gain. Normally 1. A small error is 0.002. It cannot go below 0.5 or above 2.
+   Reading: speed display with the empty rod at top speed, rpm. Accepted from 38 to 42. The run stops if it is outside.
+s4. Train the mice at a constant 4 rpm in three trials with rests between them
+   Can be off here: train_s. Normally 360. A small error is 15. It cannot go below 0 or above 3600.
+   Can be off here: train_shaft_rpm. Normally 4. A small error is 0.1. It cannot go below 0 or above 100.
+   Can be off here: train_rest_min. Normally 10. A small error is 1. It cannot go below 0 or above 240.
+   Reading: speed display during training, rpm. Accepted from 3.5 to 4.5. The run stops if it is outside.
+   Reading: mean training time on the lane timers, s. Accepted from 270 to 450. The run stops if it is outside.
+   Reading: rest between training trials in the log, min. Accepted from 5 to 30. The number is only saved.
+s5. Make up the drug solution and inject each mouse with drug or vehicle by body weight
+   Can be off here: stock_mg_ml. Normally 1. A small error is 0.03. It cannot go below 0 or above 50.
+   Can be off here: syringe_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 2.
+   Can be off here: injected_ml. Normally 0.25. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: leak_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: syringe_swap_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Reading: mean volume read on the syringe scale, ml. Accepted from 0.18 to 0.32. The run stops if it is outside.
+s6. Wait 30 minutes after injection, then place the mice on the rod turning at 4 rpm
+   Can be off here: wait_min. Normally 30. A small error is 2. It cannot go below 0 or above 600.
+   Can be off here: hold_s. Normally 10. A small error is 4. It cannot go below 0 or above 600.
+   Can be off here: wrong_facing_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Reading: time since injection on the bench timer, min. Accepted from 25 to 40. The run stops if it is outside.
+   Reading: share of mice seen facing the wrong way on the rod. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: dampness of the rod by eye, 0 dry to 1 wet. Accepted from 0 to 0.3. The run stops if it is outside.
+s7. Start the 300 second ramp and the lane timers, with trip plates armed to catch the falls
+   Can be off here: shaft_start_rpm. Normally 4. A small error is 0.1. It cannot go below 0 or above 100.
+   Can be off here: shaft_end_rpm. Normally 40. A small error is 0.5. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: ramp_s. Normally 300. A small error is 1. It cannot go below 0 or above 3600.
+   Can be off here: trip_delay_s. Normally 0. A small error is 0.2. It cannot go below 0 or above 300.
+   Can be off here: missed_fall_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: false_trip_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: cling_frac. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Reading: speed display at the start of the ramp, rpm. Accepted from 3.5 to 4.5. The run stops if it is outside.
+   Reading: share of fallen mice whose lane timer was seen still running. Accepted from 0 to 0.1. The run stops if it is outside.
+   Reading: share of mice noted as clinging and riding round. Accepted from 0 to 0.15. The number is only saved.
+s8. End the ramp, export the lane latencies and read the drug minus vehicle difference in the sheet
+   Can be off here: lane_mix_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: blank_as_zero_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: entry_off_s. Normally 0. A small error is 1. It cannot go below -300 or above 300.
+   Reading: top speed in the exported speed trace, rpm. Accepted from 38 to 42. The number is only saved.
+   Reading: ramp duration in the exported file, s. Accepted from 295 to 305. The number is only saved.
+   Reading: room wall display at the end of the session, C. Accepted from 19 to 25. The number is only saved.
+   Reading: share of expected latency cells filled in the sheet. Accepted from 0.95 to 1. The run stops if it is outside.

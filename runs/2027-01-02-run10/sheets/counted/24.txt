@@ -1,0 +1,67 @@
+RIG: LAMP run in a dry heat block
+A loop-mediated isothermal amplification reaction and a no-template control are held at 65 C in a dry heat block for 30 minutes, then heat-killed at 80 C. The double-stranded DNA made is measured with a dye in a two-point calibrated benchtop fluorometer. The result is the DNA concentration in the sample reaction, in ng/ul.
+
+STEPS, IN ORDER
+s1. Thaw the reagents on ice and make the master mix with enzyme, primers, magnesium and dNTPs
+   Can be off here: p20_gain. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: p200_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.5. It can still change later.
+   Can be off here: enzyme_activity. Normally 1. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: enzyme_u. Normally 8. A small error is 0.3. It cannot go below 0 or above 80.
+   Can be off here: primer_um. Normally 1.6. A small error is 0.05. It cannot go below 0 or above 20.
+   Can be off here: mg_mm. Normally 8. A small error is 0.2. It cannot go below 0 or above 100.
+   Can be off here: dntp_mm. Normally 1.4. A small error is 0.04. It cannot go below 0 or above 10.
+   No reading is taken at this step.
+s2. Mix and dispense 23 ul of master mix into the sample tube and the no-template control tube
+   Can be off here: mix_ul. Normally 23. A small error is 0.4. It cannot go below 0 or above 200.
+   Can be off here: ntc_mix_ul. Normally 23. A small error is 0.4. It cannot go below 0 or above 200.
+   Can be off here: mix_evenness. Normally 1. A small error is 0.04. It cannot go below 0 or above 1.
+   Reading: sample tube level by eye, ul. Accepted from 17 to 30. The run stops if it is outside.
+   Reading: control tube level by eye, ul. Accepted from 17 to 30. The run stops if it is outside.
+s3. Add 2 ul of template to the sample tube and 2 ul of water to the control, cap and spin down
+   Can be off here: template_ul. Normally 2. A small error is 0.1. It cannot go below 0 or above 20.
+   Can be off here: template_copies_per_ul. Normally 500. A small error is 75. It cannot go below 0 or above 1e+09.
+   Can be off here: carry_sample_copies. Normally 0. A small error is 0.02. It cannot go below 0 or above 1e+09.
+   Can be off here: carry_ntc_copies. Normally 0. A small error is 0.02. It cannot go below 0 or above 1e+09.
+   Can be off here: inhibition. Normally 0. A small error is 0.03. It cannot go below 0 or above 1.
+   Can be off here: cap_leak_ul_per_min. Normally 0. A small error is 0.02. It cannot go below 0 or above 2. It can still change later.
+   Reading: template seen in the pipette tip, ul. Accepted from 1 to 3. The run stops if it is outside.
+s4. Preheat the dry block to 65 C and check it with a probe in a water-filled tube
+   Can be off here: block_c. Normally 65. A small error is 0.3. It cannot go below 5 or above 110. It can still change later.
+   Can be off here: block_sensor_off_c. Normally 0. A small error is 0.3. It cannot go below -30 or above 30. It can still change later.
+   Can be off here: probe_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: room_c. Normally 22. A small error is 1.5. It cannot go below 5 or above 40. It can still change later.
+   Reading: block display, C. Accepted from 64 to 66. The run stops if it is outside.
+   Reading: probe in water-filled tube, C. Accepted from 63 to 66.5. The run stops if it is outside.
+s5. Seat the tubes in the block and start the bench timer
+   Can be off here: tube_gap_c. Normally 0.5. A small error is 0.3. It cannot go below 0 or above 43. It can still change later.
+   Can be off here: timer_rate. Normally 1. A small error is 0.001. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: start_delay_min. Normally 0. A small error is 0.3. It cannot go below 0 or above 120.
+   Reading: block display after loading, C. Accepted from 64 to 66. The run stops if it is outside.
+s6. When the timer reaches 30 minutes, move the tubes to the second block at 80 C
+   Can be off here: pull_late_min. Normally 0. A small error is 0.5. It cannot go below -30 or above 900.
+   Can be off here: kill_block_c. Normally 80. A small error is 0.5. It cannot go below 5 or above 110. It can still change later.
+   Can be off here: kill_sensor_off_c. Normally 0. A small error is 0.5. It cannot go below -30 or above 30. It can still change later.
+   Reading: bench timer when tubes were moved, min. Accepted from 29 to 33. The run stops if it is outside.
+   Reading: 65 C block display at the end of the hold, C. Accepted from 64 to 66. The run stops if it is outside.
+   Reading: 80 C block display, C. Accepted from 78 to 82. The run stops if it is outside.
+   Reading: sample tube level by eye after the hold, ul. Accepted from 18 to 32. The number is only saved.
+s7. After 5 minutes take the tubes out, cool them, and dilute 2 ul of each, and 10 ul of the DNA standard, into dye solution
+   Can be off here: product_ul. Normally 2. A small error is 0.08. It cannot go below 0 or above 20.
+   Can be off here: ntc_product_ul. Normally 2. A small error is 0.08. It cannot go below 0 or above 20.
+   Can be off here: std_ul. Normally 10. A small error is 0.15. It cannot go below 0 or above 20.
+   Can be off here: dye_ul. Normally 198. A small error is 2. It cannot go below 0 or above 500.
+   Can be off here: dye_strength. Normally 1. A small error is 0.03. It cannot go below 0 or above 5. It can still change later.
+   Can be off here: bench_min. Normally 10. A small error is 4. It cannot go below 0 or above 1440.
+   Reading: assay tube level by eye, ul. Accepted from 160 to 240. The run stops if it is outside.
+s8. Read the blank and the DNA standard to calibrate the fluorometer
+   Can be off here: std_ng_per_ul. Normally 100. A small error is 3. It cannot go below 0 or above 1000.
+   Can be off here: tube_glow_rfu. Normally 50. A small error is 5. It cannot go below 0 or above 65000. It can still change later.
+   Can be off here: lamp_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 3. It can still change later.
+   Reading: blank raw fluorescence, RFU. Accepted from 10 to 200. The run stops if it is outside.
+   Reading: standard over blank, ratio. Accepted from 10 to 1000. The run stops if it is outside.
+   Reading: standard raw fluorescence, RFU. Accepted from 3500 to 6500. The number is only saved.
+s9. Read the control and the sample in the fluorometer and record the DNA concentration
+   Can be off here: smear_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: read_tube_c. Normally 22. A small error is 1. It cannot go below 0 or above 95.
+   Can be off here: stray_rfu. Normally 0. A small error is 5. It cannot go below 0 or above 65000.
+   Reading: no-template control, ng/ul. Accepted from 0 to 50. The run stops if it is outside.

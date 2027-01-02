@@ -1,0 +1,448 @@
+{
+ "name": "Vacuum filtration and filter weighing",
+ "steps": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "owner": {
+  "filter_fibre_mg": "s1",
+  "blank_water_mg": "s1",
+  "loose_fibre_mg": "s1",
+  "balance_zero_mg": "s2",
+  "balance_span": "s2",
+  "check_weight_err_mg": "s2",
+  "tare_static_mg": "s2",
+  "room_rh": "s2",
+  "seat_gap_frac": "s3",
+  "leak_kpa": "s3",
+  "vacuum_kpa": "s3",
+  "gauge_off_kpa": "s3",
+  "suspension_ratio": "s4",
+  "cylinder_off_ml": "s4",
+  "aliquot_ml": "s4",
+  "clog_frac": "s5",
+  "wall_loss_frac": "s5",
+  "passed_ml": "s5",
+  "rinse_ml": "s6",
+  "salt_hold_mg": "s6",
+  "wet_water_mg": "s6",
+  "oven_c": "s7",
+  "oven_off_c": "s7",
+  "oven_thermometer_off_c": "s7",
+  "dry_min": "s7",
+  "cool_min": "s8",
+  "desiccator_rh": "s8",
+  "card_off_rh": "s8",
+  "filter_c": "s9",
+  "final_static_mg": "s9",
+  "handling_loss_mg": "s9",
+  "final_open_min": "s9"
+ },
+ "later": [
+  "balance_zero_mg",
+  "balance_span",
+  "room_rh",
+  "vacuum_kpa",
+  "oven_c",
+  "desiccator_rh"
+ ],
+ "things": {
+  "filter_fibre_mg": {
+   "cannot": 11,
+   "shown": 70,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "blank_water_mg": {
+   "cannot": 64,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 98,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "loose_fibre_mg": {
+   "cannot": 80,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 82,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_zero_mg": {
+   "cannot": 0,
+   "shown": 112,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 50,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "balance_span": {
+   "cannot": 0,
+   "shown": 106,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 56,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "check_weight_err_mg": {
+   "cannot": 0,
+   "shown": 50,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "tare_static_mg": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "room_rh": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 81,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "seat_gap_frac": {
+   "cannot": 82,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 10,
+   "between": 15,
+   "sound": 55,
+   "spoils_from": {
+    "up": 56.2341,
+    "down": null
+   }
+  },
+  "leak_kpa": {
+   "cannot": 93,
+   "shown": 32,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 37,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "vacuum_kpa": {
+   "cannot": 50,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 112,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "gauge_off_kpa": {
+   "cannot": 14,
+   "shown": 74,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 74,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "suspension_ratio": {
+   "cannot": 32,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 11,
+   "between": 15,
+   "sound": 104,
+   "spoils_from": {
+    "up": null,
+    "down": 11.2202
+   }
+  },
+  "cylinder_off_ml": {
+   "cannot": 26,
+   "shown": 40,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 96,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "aliquot_ml": {
+   "cannot": 0,
+   "shown": 122,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 40,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "clog_frac": {
+   "cannot": 122,
+   "shown": 9,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 31,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wall_loss_frac": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 10,
+   "between": 15,
+   "sound": 56,
+   "spoils_from": {
+    "up": 56.2341,
+    "down": null
+   }
+  },
+  "passed_ml": {
+   "cannot": 0,
+   "shown": 90,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 72,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "rinse_ml": {
+   "cannot": 40,
+   "shown": 80,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 42,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "salt_hold_mg": {
+   "cannot": 56,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 106,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "wet_water_mg": {
+   "cannot": 64,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 98,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "oven_c": {
+   "cannot": 1,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 161,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "oven_off_c": {
+   "cannot": 4,
+   "shown": 118,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 40,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "oven_thermometer_off_c": {
+   "cannot": 0,
+   "shown": 98,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 64,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "dry_min": {
+   "cannot": 28,
+   "shown": 72,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 62,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "cool_min": {
+   "cannot": 42,
+   "shown": 61,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 59,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "desiccator_rh": {
+   "cannot": 85,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 77,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "card_off_rh": {
+   "cannot": 50,
+   "shown": 66,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 46,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "filter_c": {
+   "cannot": 31,
+   "shown": 22,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 109,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "final_static_mg": {
+   "cannot": 0,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 162,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "handling_loss_mg": {
+   "cannot": 81,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 9,
+   "sound": 72,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  },
+  "final_open_min": {
+   "cannot": 68,
+   "shown": 0,
+   "opposite": 0,
+   "spoiled": 0,
+   "between": 0,
+   "sound": 94,
+   "spoils_from": {
+    "up": null,
+    "down": null
+   }
+  }
+ },
+ "cannot": 1286,
+ "shown": 1222,
+ "opposite": 0,
+ "spoiled": 31,
+ "between": 54,
+ "sound": 2591
+}

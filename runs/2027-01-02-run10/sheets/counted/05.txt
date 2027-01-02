@@ -1,0 +1,71 @@
+RIG: Refrigerated plasma shipment with temperature logger
+Plasma aliquots from treated and control groups are shipped at 2 to 8 C in an insulated box with conditioned ice packs and a temperature logger, then assayed by ELISA at the receiving lab. The result is the treated minus control difference in a heat-labile peptide, in pg/ml.
+
+STEPS, IN ORDER
+s1. Aliquot and label treated and control plasma, and put the tubes in the lab fridge overnight
+   Can be off here: treated_ml. Normally 0.5. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: control_ml. Normally 0.5. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: swap_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: bench_h. Normally 0.5. A small error is 0.25. It cannot go below 0 or above 72.
+   Can be off here: fridge_off_c. Normally 0. A small error is 0.5. It cannot go below -10 or above 30.
+   Can be off here: fridge_c. Normally 5. A small error is 0.5. It cannot go below -10 or above 40. It can still change later.
+   Reading: volume against the marks on the treated tubes, ml. Accepted from 0.4 to 0.6. The number is only saved.
+   Reading: volume against the marks on the control tubes, ml. Accepted from 0.4 to 0.6. The number is only saved.
+   Reading: lab fridge display, C. Accepted from 2 to 8. The run stops if it is outside.
+s2. Take the ice packs from the freezer and condition them on the bench until they sweat
+   Can be off here: room_c. Normally 22. A small error is 1. It cannot go below 5 or above 40. It can still change later.
+   Can be off here: freezer_off_c. Normally 0. A small error is 1. It cannot go below -20 or above 45.
+   Can be off here: condition_err_h. Normally 0. A small error is 0.1. It cannot go below -1 or above 24.
+   Can be off here: pack_kg. Normally 3. A small error is 0.05. It cannot go below 0 or above 6.
+   Can be off here: pack_c. Normally -0.994613. A small error is 0.5. It cannot go below -40 or above 60. It can still change later.
+   Can be off here: frozen_frac. Normally 1. A small error is 0.03. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: ir_off_c. Normally 0. A small error is 0.5. It cannot go below -15 or above 15.
+   Reading: infrared thermometer on an ice pack, C. Accepted from -5 to 2. The run stops if it is outside.
+s3. Set up the temperature logger, start it and let it settle in the fridge
+   Can be off here: logger_off_c. Normally 0. A small error is 0.3. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: logger_clock_off_h. Normally 0. A small error is 0.05. It cannot go below -24 or above 24. It can still change later.
+   Can be off here: logger_battery_v. Normally 3. A small error is 0.05. It cannot go below 0 or above 3.3. It can still change later.
+   Reading: logger display after settling in the fridge, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: logger battery at set-up, V. Accepted from 2.7 to 3.4. The run stops if it is outside.
+   Reading: logger clock minus lab clock, h. Accepted from -0.5 to 0.5. The number is only saved.
+s4. Pack tubes, refrigerated gel packs, spacer, ice packs and logger into the insulated box and close it
+   Can be off here: payload_c. Normally 5. A small error is 0.5. It cannot go below -40 or above 60. It can still change later.
+   Can be off here: payload_kg. Normally 4. A small error is 0.1. It cannot go below 0 or above 10.
+   Can be off here: probe_contact. Normally 0. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: tube_contact. Normally 0. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: lid_gap_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Reading: lab fridge display when the tubes are taken out, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: packed box on the shipping scale, kg. Accepted from 7.5 to 9.5. The run stops if it is outside.
+s5. Courier collects the box and carries it to the depot, 15 hours
+   Can be off here: ambient_c. Normally 22. A small error is 3. It cannot go below -40 or above 60. It can still change later.
+   Can be off here: wall_ua_w_k. Normally 0.4. A small error is 0.03. It cannot go below 0.05 or above 10. It can still change later.
+   Can be off here: leak_frac. Normally 0. A small error is 0.02. It cannot go below 0 or above 1. It can still change later.
+   No reading is taken at this step.
+s6. Box travels from depot to the receiving lab, is opened, the logger is stopped and downloaded, and the tubes go into the fridge
+   Can be off here: delay_h. Normally 0. A small error is 2. It cannot go below 0 or above 240.
+   Can be off here: unpack_h. Normally 0.25. A small error is 0.1. It cannot go below 0 or above 72.
+   Can be off here: rcv_fridge_off_c. Normally 0. A small error is 0.5. It cannot go below -10 or above 30.
+   Can be off here: rcv_fridge_c. Normally 5. A small error is 0.5. It cannot go below -10 or above 40. It can still change later.
+   Reading: lowest temperature in the logger file, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: highest temperature in the logger file, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: hours of data in the logger file, h. Accepted from 28 to 40. The run stops if it is outside.
+   Reading: volume against the marks on received tubes, ml. Accepted from 0.4 to 0.6. The number is only saved.
+   Reading: receiving fridge display, C. Accepted from 2 to 8. The run stops if it is outside.
+s7. Pipette samples, standards and kit control into the ELISA plate and incubate
+   Can be off here: pip_off_ul. Normally 0. A small error is 0.5. It cannot go below -50 or above 50.
+   Can be off here: treated_ul. Normally 50. A small error is 1. It cannot go below 0 or above 300.
+   Can be off here: control_ul. Normally 50. A small error is 1. It cannot go below 0 or above 300.
+   Can be off here: std_ul. Normally 50. A small error is 1. It cannot go below 0 or above 300.
+   Can be off here: std_strength. Normally 1. A small error is 0.04. It cannot go below 0 or above 3.
+   Can be off here: plate_off_c. Normally 0. A small error is 0.5. It cannot go below -20 or above 35.
+   Can be off here: plate_c. Normally 25. A small error is 0.5. It cannot go below 4 or above 60. It can still change later.
+   Reading: receiving fridge display when the tubes are taken out, C. Accepted from 2 to 8. The run stops if it is outside.
+   Reading: plate incubator display, C. Accepted from 23 to 27. The run stops if it is outside.
+s8. Stop the plate, read absorbance and calculate the treated minus control difference
+   Can be off here: reader_gain. Normally 1. A small error is 0.01. It cannot go below 0 or above 2.
+   Can be off here: reader_zero_od. Normally 0. A small error is 0.005. It cannot go below -0.5 or above 4.
+   Can be off here: bubble_od. Normally 0. A small error is 0.01. It cannot go below 0 or above 4.
+   Reading: plate incubator display at the end of incubation, C. Accepted from 23 to 27. The run stops if it is outside.
+   Reading: blank wells, OD. Accepted from 0 to 0.15. The run stops if it is outside.
+   Reading: top standard wells, OD. Accepted from 1 to 2.5. The run stops if it is outside.
+   Reading: kit control, pg/ml. Accepted from 80 to 120. The run stops if it is outside.

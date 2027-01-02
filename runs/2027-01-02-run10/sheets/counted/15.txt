@@ -1,0 +1,63 @@
+RIG: Vacuum filtration and filter weighing
+A treated water sample is drawn by vacuum through a pre-weighed glass fibre filter, and the filter is rinsed, dried, cooled and weighed again. The gain in filter mass divided by the sample volume gives the suspended solids in mg per litre, which is high if the treatment makes dissolved material precipitate and low if it does not.
+
+STEPS, IN ORDER
+s1. Wash a blank glass fibre filter, dry it in the oven and cool it in the desiccator
+   Can be off here: filter_fibre_mg. Normally 120. A small error is 2. It cannot go below 0 or above 300.
+   Can be off here: blank_water_mg. Normally 0.261705. A small error is 0.1. It cannot go below 0 or above 1000.
+   Can be off here: loose_fibre_mg. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 300.
+   No reading is taken at this step.
+s2. Check the balance with a 200 mg check weight, then weigh the blank filter and record the tare
+   Can be off here: balance_zero_mg. Normally 0. A small error is 0.05. It cannot go below -100 or above 100. It can still change later.
+   Can be off here: balance_span. Normally 1. A small error is 0.0005. It cannot go below 0.5 or above 1.5. It can still change later.
+   Can be off here: check_weight_err_mg. Normally 0. A small error is 0.02. It cannot go below -200 or above 50.
+   Can be off here: tare_static_mg. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Can be off here: room_rh. Normally 40. A small error is 5. It cannot go below 0 or above 100. It can still change later.
+   Reading: balance display with empty pan, mg. Accepted from -0.2 to 0.2. The run stops if it is outside.
+   Reading: balance display with 200 mg check weight, mg. Accepted from 199.5 to 200.5. The run stops if it is outside.
+   Reading: blank filter tare on the balance, mg. Accepted from 100 to 140. The run stops if it is outside.
+s3. Seat the filter in the funnel, clamp it and draw the vacuum
+   Can be off here: seat_gap_frac. Normally 0.005. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: leak_kpa. Normally 2. A small error is 2. It cannot go below 0 or above 101.
+   Can be off here: vacuum_kpa. Normally 65. A small error is 2. It cannot go below 0 or above 101. It can still change later.
+   Can be off here: gauge_off_kpa. Normally 0. A small error is 1.5. It cannot go below -101 or above 101.
+   Reading: vacuum gauge on the manifold, kPa below ambient. Accepted from 50 to 75. The run stops if it is outside.
+s4. Shake the treated sample and measure 250 ml in a graduated cylinder
+   Can be off here: suspension_ratio. Normally 1. A small error is 0.05. It cannot go below 0 or above 5.
+   Can be off here: cylinder_off_ml. Normally 0. A small error is 1. It cannot go below -50 or above 50.
+   Can be off here: aliquot_ml. Normally 250. A small error is 1. It cannot go below 0 or above 500.
+   Reading: meniscus against the cylinder graduations, ml. Accepted from 247 to 253. The run stops if it is outside.
+s5. Pour the sample into the funnel and filter it under vacuum
+   Can be off here: clog_frac. Normally 0.1. A small error is 0.1. It cannot go below 0 or above 1.
+   Can be off here: wall_loss_frac. Normally 0.01. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: passed_ml. Normally 250. A small error is 2. It cannot go below 0 or above 500.
+   Reading: vacuum gauge during filtration, kPa below ambient. Accepted from 50 to 75. The run stops if it is outside.
+   Reading: filtrate level against the flask graduations, ml. Accepted from 235 to 265. The run stops if it is outside.
+s6. Rinse the filter with 30 ml of deionised water and pull it dry with air
+   Can be off here: rinse_ml. Normally 30. A small error is 3. It cannot go below 0 or above 500.
+   Can be off here: salt_hold_mg. Normally 4. A small error is 1. It cannot go below 0 or above 200.
+   Can be off here: wet_water_mg. Normally 400. A small error is 50. It cannot go below 0 or above 2000.
+   Reading: rinse water used, read from the small cylinder, ml. Accepted from 20 to 40. The number is only saved.
+s7. Put the filter in the oven at 104 C and start the one hour timer
+   Can be off here: oven_c. Normally 104. A small error is 1. It cannot go below 5 or above 250. It can still change later.
+   Can be off here: oven_off_c. Normally 0. A small error is 1. It cannot go below -80 or above 145.
+   Can be off here: oven_thermometer_off_c. Normally 0. A small error is 0.5. It cannot go below -50 or above 50.
+   Can be off here: dry_min. Normally 60. A small error is 3. It cannot go below 0 or above 1440.
+   Reading: oven display at loading, C. Accepted from 101 to 107. The run stops if it is outside.
+s8. Take the filter out of the oven and put it in the desiccator to cool for 45 minutes
+   Can be off here: cool_min. Normally 45. A small error is 5. It cannot go below 0 or above 1440.
+   Can be off here: desiccator_rh. Normally 15. A small error is 4. It cannot go below 0 or above 100. It can still change later.
+   Can be off here: card_off_rh. Normally 0. A small error is 4. It cannot go below -100 or above 100.
+   Reading: oven display at unloading, C. Accepted from 101 to 107. The run stops if it is outside.
+   Reading: thermometer standing in the oven, written in the oven log, C. Accepted from 101 to 107. The number is only saved.
+   Reading: oven timer at unloading, min. Accepted from 50 to 90. The run stops if it is outside.
+   Reading: humidity card in the desiccator, percent RH. Accepted from 0 to 30. The run stops if it is outside.
+s9. Recheck the balance, weigh the dried filter and read the suspended solids in mg per litre
+   Can be off here: filter_c. Normally 22.2957. A small error is 1. It cannot go below 5 or above 250.
+   Can be off here: final_static_mg. Normally 0. A small error is 0.1. It cannot go below -20 or above 20.
+   Can be off here: handling_loss_mg. Normally 0. A small error is 0.2. It cannot go below 0 or above 500.
+   Can be off here: final_open_min. Normally 1. A small error is 0.5. It cannot go below 0 or above 1440.
+   Reading: time in the desiccator from the bench timer, min. Accepted from 30 to 90. The run stops if it is outside.
+   Reading: balance display with empty pan before the final weighing, mg. Accepted from -0.2 to 0.2. The run stops if it is outside.
+   Reading: balance display with 200 mg check weight before the final weighing, mg. Accepted from 199.5 to 200.5. The run stops if it is outside.
+   Reading: change of the balance display over 30 s with the filter on the pan, mg. Accepted from -0.3 to 0.3. The run stops if it is outside.

@@ -1,0 +1,65 @@
+RIG: Cone-and-plate rotational rheometer
+A liquid carrying a thickening additive is sheared between a 50 mm, 1 degree cone and a Peltier plate at 25 C on an air-bearing rotational rheometer. The instrument turns motor torque and cone speed into a shear viscosity using the stored cone geometry. The result is the viscosity of the treated liquid in mPa.s at 100 1/s, where the liquid without a working additive reads about 100.
+
+STEPS, IN ORDER
+s1. Open the air supply, switch on the rheometer and run the free-rotation torque check
+   Can be off here: air_bar. Normally 5. A small error is 0.1. It cannot go below 0 or above 10. It can still change later.
+   Can be off here: residual_torque_unm. Normally 0. A small error is 0.1. It cannot go below -200 or above 200. It can still change later.
+   Can be off here: torque_gain. Normally 1. A small error is 0.005. It cannot go below 0 or above 2. It can still change later.
+   Can be off here: encoder_gain. Normally 1. A small error is 0.001. It cannot go below 0.5 or above 1.5.
+   Reading: air supply gauge, bar. Accepted from 4.5 to 6. The run stops if it is outside.
+   Reading: torque in free rotation without a sample, uN.m. Accepted from -1 to 1. The run stops if it is outside.
+s2. Mount the 50 mm, 1 degree cone and load its stored geometry values
+   Can be off here: cone_radius_mm. Normally 25. A small error is 0.02. It cannot go below 10 or above 30.
+   Can be off here: cone_angle_deg. Normally 1. A small error is 0.005. It cannot go below 0.3 or above 5.
+   Can be off here: cone_trunc_mm. Normally 0.1. A small error is 0.001. It cannot go below 0 or above 0.5.
+   Reading: cone angle read from the cone's chip, deg. Accepted from 0.97 to 1.03. The number is only saved.
+   Reading: cone radius read from the cone's chip, mm. Accepted from 24.9 to 25.1. The number is only saved.
+s3. Start the coolant, set the Peltier plate to 25 C and let it settle
+   Can be off here: plate_c. Normally 25. A small error is 0.05. It cannot go below -40 or above 200. It can still change later.
+   Can be off here: pt100_off_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: coolant_lpm. Normally 0.6. A small error is 0.05. It cannot go below 0 or above 5. It can still change later.
+   Reading: Peltier plate temperature display, C. Accepted from 24.9 to 25.1. The run stops if it is outside.
+   Reading: coolant flow indicator, l/min. Accepted from 0.4 to 1.5. The number is only saved.
+s4. Wipe the plate and cone and zero the gap by touching down
+   Can be off here: zero_debris_mm. Normally 0. A small error is 0.002. It cannot go below 0 or above 2.
+   Can be off here: lift_gain. Normally 1. A small error is 0.005. It cannot go below 0.5 or above 1.5.
+   Reading: height of residue seen by eye on the plate, mm. Accepted from 0 to 0.049. The run stops if it is outside.
+s5. Measure a certified standard oil, compare it with its certificate, then clean and dry the plate and cone
+   Can be off here: oil_mpas. Normally 200. A small error is 1. It cannot go below 0 or above 2000.
+   Can be off here: oil_fill_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: solvent_left_ml. Normally 0. A small error is 0.003. It cannot go below 0 or above 2.
+   Reading: viscosity of the standard oil, certificate 200 mPa.s. Accepted from 190 to 210. The run stops if it is outside.
+   Reading: plate temperature display during the oil run, C. Accepted from 24.9 to 25.1. The run stops if it is outside.
+s6. Weigh the additive into the liquid, mix it, and pipette the sample onto the plate
+   Can be off here: dose_pct. Normally 1. A small error is 0.01. It cannot go below 0 or above 20.
+   Can be off here: dissolved_frac. Normally 1. A small error is 0.02. It cannot go below 0 or above 1.
+   Can be off here: sample_ml. Normally 0.65. A small error is 0.02. It cannot go below 0 or above 5.
+   Can be off here: bubble_frac. Normally 0. A small error is 0.005. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: sample_load_c. Normally 22. A small error is 1. It cannot go below 0 or above 100.
+   Reading: additive by balance, percent of the liquid. Accepted from 0.97 to 1.03. The run stops if it is outside.
+   Reading: additive dissolved, judged by eye as a fraction. Accepted from 0.8 to 1. The number is only saved.
+   Reading: bubbles seen in the loaded sample, fraction. Accepted from 0 to 0.029. The run stops if it is outside.
+s7. Lower the cone to the measuring gap and trim the excess at the rim
+   Can be off here: gap_mm. Normally 0.1. A small error is 0.001. It cannot go below 0 or above 200. It can still change later.
+   Can be off here: rim_fill_frac. Normally 1. A small error is 0.01. It cannot go below 0 or above 1. It can still change later.
+   Can be off here: overhang_mm. Normally 0. A small error is 0.1. It cannot go below 0 or above 10. It can still change later.
+   Reading: gap display, mm. Accepted from 0.098 to 0.102. The run stops if it is outside.
+   Reading: gap filled to the rim, judged by eye as a fraction. Accepted from 0.95 to 1. The run stops if it is outside.
+   Reading: sample standing out past the rim, by eye, mm. Accepted from 0 to 0.7. The run stops if it is outside.
+s8. Fit the solvent trap and start the rest for temperature and structure recovery
+   Can be off here: hold_s. Normally 180. A small error is 5. It cannot go below 0 or above 36000.
+   Can be off here: hood_off_c. Normally 0. A small error is 0.1. It cannot go below -20 or above 20. It can still change later.
+   Can be off here: trap_open_frac. Normally 0. A small error is 0.05. It cannot go below 0 or above 1. It can still change later.
+   Reading: plate temperature display at the start of the rest, C. Accepted from 24.9 to 25.1. The run stops if it is outside.
+   Reading: solvent trap seating, by eye, fraction open. Accepted from 0 to 0.3. The number is only saved.
+s9. End the rest, shear at 100 1/s and read the viscosity
+   Can be off here: motor_rad_s. Normally 1.74551. A small error is 0.002. It cannot go below 0 or above 314.
+   Can be off here: slip_frac. Normally 0. A small error is 0.01. It cannot go below 0 or above 1.
+   Can be off here: point_s. Normally 30. A small error is 1. It cannot go below 0 or above 3600.
+   Reading: plate temperature display through the rest and the run, C. Accepted from 24.9 to 25.1. The run stops if it is outside.
+   Reading: shear rate from the speed encoder, 1/s. Accepted from 99 to 101. The run stops if it is outside.
+   Reading: air supply pressure switch, bar. Accepted from 4.5 to 6. The run stops if it is outside.
+   Reading: rest time in the run log, s. Accepted from 170 to 200. The number is only saved.
+   Reading: measuring point duration in the run log, s. Accepted from 25 to 35. The number is only saved.
+   Reading: gap still filled to the rim after the run, by eye. Accepted from 0.95 to 1. The number is only saved.
