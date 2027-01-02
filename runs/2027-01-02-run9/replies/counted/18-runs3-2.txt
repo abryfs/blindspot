@@ -1,0 +1,29 @@
+powder_g | LEAVE | Balance reading holds it to about 1%
+balance_zero_g | LEAVE | Check weight stops any meaningful zero error
+balance_gain | LEAVE | Check weight limits it to under 1%
+powder_purity | MARK | Lowers dissolved share with every reading in range
+water_ml | LEAVE | Level reading limits it to about 10%
+cylinder_err_ml | LEAVE | Beaker graduations catch any large error
+beaker_residue_g | LEAVE | Adds a modest offset without shrinking the difference
+probe_immersed | MARK | Smaller shifts overheat unnoticed and could saturate dissolution
+probe_offset_c | MARK | A later drift cools the water with readings normal
+bar_coupling | MARK | A later loss of stirring passes every reading
+room_c | LEAVE | Result stayed normal under a large change
+water_c | LEAVE | Hold temperature readings catch changes that matter
+plate_heat_frac | LEAVE | Little effect on the result, even when halved
+water_lost_ml | LEAVE | Concentrates the sample, raising results rather than shrinking the difference
+motor_rpm | LEAVE | Speed displays at start and end catch it
+powder_in_frac | LEAVE | Boat residue reading reveals any large loss
+clumped_frac | MARK | Lumps within the accepted range, or just beyond, slow dissolution
+late_min | LEAVE | Bench timer reading catches it
+timer_gain | LEAVE | Limited timing shift, modest effect on the result
+draught_c | LEAVE | Lowest hold temperature exposes damaging draughts
+filter_leak_frac | LEAVE | Cloudiness catches leaks large enough to matter
+filter_held_frac | MARK | Lowers the result with no reading out of range
+pipette_gain | MARK | Under-delivery scales the result down unseen
+aliquot_ml | MARK | A short aliquot shrinks the result unseen
+diluted_ml | LEAVE | Meniscus reading holds it to 1%
+blank_off_abs | LEAVE | Blank and control standard checks catch it
+cuvette_path_cm | LEAVE | Control standard limits it to a few percent
+photometer_gain | LEAVE | Control standard limits it to a few percent
+stray_frac | LEAVE | Control standard fails before compression matters much

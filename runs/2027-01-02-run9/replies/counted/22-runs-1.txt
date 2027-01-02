@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | gauge and its log catch meaningful changes; internal standard compensates
+gauge_gain | LEAVE | only misreports pressure; doesn't affect the result
+source_c | LEAVE | thermocouple reading and log catch it
+source_tc_off_c | LEAVE | signal changes affect analyte and internal standard alike
+spray_kv | LEAVE | readback and log catch it
+spray_off_kv | LEAVE | internal standard ratio compensates; severe loss shows in areas
+source_clean | LEAVE | ratio compensates; large loss shows in internal standard area
+calibrant_mass_off_da | LEAVE | affects analyte and standard alike; large loss shows in areas
+mass_shift_da | LEAVE | same shift for both; internal standard area checks large loss
+peak_width_da | LEAVE | ratio compensates
+infusion_delivery | LEAVE | affects only the tuning intensity
+multiplier_gain | LEAVE | ratio cancels gain; practice showed large gain flagged
+organic_frac | LEAVE | retention time and pressure checks catch meaningful shifts
+pump_flow_ml_min | LEAVE | retention time and pressure checks
+leak_frac | LEAVE | pressure and retention time show it
+column_c | LEAVE | oven sensor and retention time cover it
+column_tc_off_c | LEAVE | retention time covers it; ratio holds
+column_block | LEAVE | pressure reading and trace catch it
+stock_ng_ml | LEAVE | independent QC catches errors large enough to matter
+cal_pipette_gain | LEAVE | weighed water check catches it
+balance_gain | LEAVE | check weight catches it
+cal_is_ul | MARK | low spike in calibrators and QC shrinks sample results by up to about a third within limits
+qc_ng_ml | LEAVE | affects only the QC check, not sample results
+sample_ul | MARK | up to about 30% less plasma passes the visual check
+sample_is_ul | MARK | excess standard lowers results while sample area stays within 150%
+sample_dilution | MARK | dilutes analyte but not the standard's amount; no reliable reading
+sample_intact_frac | MARK | analyte lost before the standard is added goes unseen
+sample_recovery | LEAVE | internal standard compensates; big losses are flagged
+recon_ul | LEAVE | analyte and standard are diluted equally
+carryover_frac | LEAVE | blank after top calibrator catches meaningful carryover
+inject_delivery | LEAVE | ratio compensates
+is_impurity_frac | LEAVE | constant offset cancels in treated minus control
+background_area | LEAVE | offset largely cancels in the difference
+autosampler_c | LEAVE | practice normal; tray readings show the warming
+autosampler_tc_off_c | LEAVE | practice normal; internal standard tracks losses
+swap_frac | MARK | mixed-up samples dilute the difference with no reading to show it
+matrix_suppression | LEAVE | internal standard compensates; severe suppression is flagged
+queue_hours | LEAVE | practice showed no effect at a long queue
+window_off_min | LEAVE | analyte and standard are cut alike; large offsets should show in standard area
+analyte_cut_frac | MARK | practice lowered the result with every reading in range
+is_cut_frac | LEAVE | raises the ratio, so it doesn't flatten the effect

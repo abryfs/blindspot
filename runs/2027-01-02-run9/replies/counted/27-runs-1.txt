@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | shared dosing of both; calibration and logs limit it
+ec_std_ms | LEAVE | practice run normal; affects both reservoirs alike
+std_temp_c | LEAVE | shifts both reservoirs equally
+probe_temp_off_c | LEAVE | common to both reservoirs
+ph_slope_mv | LEAVE | shared; little leverage near pH 5.8
+ph_offset_mv | LEAVE | shared; large shifts show in acid totals
+ph_buffer7 | LEAVE | slope reading catches large errors; affects both
+ph_buffer4 | LEAVE | slope reading catches large errors; affects both
+fill_meter_gain | LEAVE | same error in both reservoirs
+ctrl_water_l | LEAVE | sight tubes limit it; little effect on growth
+treat_water_l | LEAVE | sight tubes limit dilution to a minor amount
+source_ec_ms | LEAVE | shared water, and reading catches large errors
+chiller_off_c | LEAVE | shared, and temperature readings bound it
+water_c | LEAVE | temperature readings bound it
+stock_a_g_l | LEAVE | dosing to conductivity compensates, both alike
+stock_b_g_l | LEAVE | dosing to conductivity compensates, both alike
+pump_a_ml_s | LEAVE | controller stops at set point
+pump_b_ml_s | LEAVE | controller stops at set point
+ctrl_salt_a_g | LEAVE | conductivity limits keep the change modest
+ctrl_salt_b_g | LEAVE | conductivity limits keep the change modest
+treat_salt_a_g | LEAVE | conductivity limits keep the change modest
+treat_salt_b_g | LEAVE | conductivity limits keep the change modest
+raw_ph | LEAVE | controller corrects it in both
+acid_mol_l | LEAVE | controller corrects it in both
+ctrl_ph | LEAVE | tried low raised the result; does not hide the effect
+treat_ph | MARK | later rise gave a flat result with all readings in range
+supp_cylinder_gain | MARK | wrong graduations change the dose while level reads normal
+supp_stock_mg_ml | MARK | weak stock underdoses iron unseen
+supp_active_frac | MARK | degraded chelate is not measured by any reading
+treat_supp_mg | MARK | iron can be lost after the cylinder reading
+ctrl_supp_mg | MARK | iron contamination of control closes the gap unseen
+ctrl_seedling_g | MARK | heavier controls within range offset part of the effect
+treat_seedling_g | MARK | run showed a lower result with all readings in range
+ctrl_flow_l_min | LEAVE | extra flow likely adds little to controls
+treat_flow_l_min | MARK | run showed a lower result with all readings in range
+quantum_gain | LEAVE | same light error on both channels
+ctrl_ppfd | MARK | extra light after the check is never logged
+treat_ppfd | MARK | lost light lowers result and is unlogged later
+air_sensor_off_c | LEAVE | shared room; temperature readings bound it
+air_c | LEAVE | shared and logged
+oxygen_mg_l | LEAVE | shared conditions, little effect on the difference
+photoperiod_h | LEAVE | shared and logged
+harvest_slip_days | LEAVE | harvest log catches meaningful slips
+ctrl_wet_g | MARK | unblotted control shoots add mass with no check
+treat_wet_g | LEAVE | can only lose about 1 g downward; upward raises result
+balance_gain | LEAVE | check weight holds it tightly
+balance_zero_g | LEAVE | removed by taring
+tub_g | LEAVE | removed by taring
+ctrl_wilt_frac | LEAVE | more wilt raises result; less gains very little
+treat_wilt_frac | MARK | wilted treated shoots lose mass with no check

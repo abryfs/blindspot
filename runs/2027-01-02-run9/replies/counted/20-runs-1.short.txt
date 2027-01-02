@@ -1,0 +1,34 @@
+pnpp_mg | LEAVE | balance reading catches real weighing errors
+balance_off_mg | LEAVE | tried at 10 low, result normal; larger errors stay modest
+flask_ml | LEAVE | dilution changes rate only moderately
+buffer_ph | LEAVE | meter reading catches real pH errors
+ph_meter_off | MARK | real pH can sit well off while the display reads 9.0; lowered the result
+free_pnp_frac | LEAVE | tried, result normal; the background cancels in the blank
+bead_ul | LEAVE | the eye level reading bounds it and it scales the result only modestly
+bead_mg_ml | MARK | fewer beads means less catalyst; no reading checks it; lowered the result
+bead_settled_frac | MARK | tried, result went flat with every reading in range
+carryover_frac | MARK | catalyst in the blank wells cancels the difference; no reading checks it
+substrate_ul | LEAVE | the level reading bounds it; modest dilution effect
+start_lag_s | LEAVE | shifts all times together and does not flatten the result
+seal_open_frac | LEAVE | evaporation does not remove the effect
+shake_rpm | LEAVE | speed displays catch it, including at the end
+tach_gain | MARK | the display can read normal while the real speed is far off
+clamp_grip | MARK | can loosen later with no reading; poor shaking and heat transfer
+well_contact | MARK | can change later with no reading; lowered the result
+room_c | LEAVE | small effect on the plate temperature
+t1_slip_s | LEAVE | the timer reading catches slips of any size that matters
+t2_slip_s | LEAVE | the timer reading catches slips of any size that matters
+t3_slip_s | LEAVE | the timer reading catches slips of any size that matters
+aliquot_ul | MARK | a small aliquot scales the signal toward zero; no reading checks it
+stop_ul | LEAVE | the level reading catches large errors
+stop_m | LEAVE | tried at a lower value, result normal
+spin_rcf | LEAVE | the centrifuge display catches it
+spin_min | LEAVE | the run time reading catches it
+pellet_disturbed_frac | LEAVE | disturbance affects the blank and candidate similarly
+transfer_ul | LEAVE | the level reading bounds it; modest effect
+std_um | LEAVE | the standard reading catches large errors
+std_ul | LEAVE | the standard reading catches it
+reader_gain | LEAVE | cancels against the standard
+reader_off_a | LEAVE | the blank reading catches it and it cancels in the difference
+wavelength_off_nm | LEAVE | the standard reading catches it and it cancels
+stray_frac | LEAVE | too small to matter at these absorbances

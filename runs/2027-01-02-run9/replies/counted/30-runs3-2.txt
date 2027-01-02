@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | loading control normalisation absorbs unequal load
+lysate_treat_mg_ml | LEAVE | loading control normalisation absorbs unequal load
+bca_std_ratio | LEAVE | scales both lysates alike
+bca_interf_treat_abs | LEAVE | load shift normalised; practice run normal
+heat_block_off_c | LEAVE | large low error had no effect
+mix_ctrl_ug_ul | LEAVE | normalised; large error trips loading ratio
+mix_treat_ug_ul | LEAVE | normalised by loading control
+load_pipette_ratio | LEAVE | affects both lanes equally
+load_ctrl_ul | LEAVE | normalised by loading control
+load_treat_ul | LEAVE | large overload run was normal
+running_buffer_x | LEAVE | acts on both lanes; power readings watch it
+gel_volts_off | LEAVE | display and dye front catch it
+dye_front_mm | LEAVE | ruler reading bounds it
+transfer_buffer_x | LEAVE | both lanes alike; current reading
+methanol_frac | LEAVE | both lanes alike; practice normal
+transfer_volts_off | LEAVE | display and current catch large errors
+tank_c | LEAVE | affects both lanes alike
+bubble_target_ctrl_frac | LEAVE | raises fold change, doesn't flatten an increase
+bubble_target_treat_frac | MARK | removes treated target only, no reading sees it
+pvdf_wetted_frac | LEAVE | practice run normal
+memb_ctrl_ug | LEAVE | normalised; large errors trip loading readings
+memb_treat_ug | LEAVE | normalised; large errors trip loading ratio
+ponceau_strength | LEAVE | visual stain only, little effect on result
+milk_pct | LEAVE | both lanes alike; practice normal
+block_time_off_min | LEAVE | both lanes alike
+membrane_moist_frac | LEAVE | practice runs normal
+target_ab_ug_ml | MARK | near zero loses target band, no reading checks it
+ref_ab_ug_ml | LEAVE | loading band counts catch extremes
+target_ab_activity | MARK | dead antibody loses target band unseen
+ref_ab_activity | LEAVE | loading band counts catch loss
+cold_room_c | LEAVE | door display and logger watch it
+cold_room_sensor_off_c | LEAVE | both lanes alike, modest effect
+tray_cover_frac | LEAVE | practice normal; liquid coverage checked
+secondary_ug_ml | LEAVE | loading band counts catch loss
+wash_tween_pct | LEAVE | both lanes alike; background read
+wash_time_off_min | LEAVE | background reading covers poor washing
+azide_mm | LEAVE | loading counts fall if HRP inhibited
+hrp_activity | LEAVE | loading counts catch large loss
+peroxide_frac | LEAVE | both lanes; loading counts catch extremes
+ecl_activity | LEAVE | loading counts catch large loss
+ecl_ml | LEAVE | volume reading covers it
+ecl_wait_min | LEAVE | long waits trip loading counts
+ecl_cover_target_treat_frac | MARK | dims treated target only, unread
+ccd_c | LEAVE | temperature display catches it
+ccd_sensor_off_c | LEAVE | shows on temperature display
+focus_off_mm | LEAVE | loading counts drop out of range first
+flat_field_target_treat_ratio | MARK | biases treated target directly, unread
+stray_light_cps | LEAVE | large values trip background reading
+roi_target_treat_shift_mm | MARK | box misses treated target, unread
+shutter_time_ratio | LEAVE | same exposure for both lanes

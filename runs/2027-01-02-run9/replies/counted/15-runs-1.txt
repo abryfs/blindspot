@@ -1,0 +1,36 @@
+balance_gain | LEAVE | refractometer checks on both solutions catch meaningful errors
+light_pct | LEAVE | light-solution refractometer stops a real error
+heavy_pct | LEAVE | heavy-solution refractometer stops a real error
+refract_off_pct | LEAVE | changes only the readings, not the gradient
+gradient_ml | LEAVE | ruler and fraction count limit it to small changes
+mixed_frac | LEAVE | 0.6 tripped both fraction refractometer checks and left the result normal
+gradient_c | MARK | no reading of gradient temperature; a warm gradient could harm the complex (untested)
+sample_mg_ml | LEAVE | A280 reading holds it near normal
+nano_off_mg_ml | LEAVE | affects only the protein reading, not the sample
+sample_glycerol_pct | MARK | lowered the result with all readings in range; larger errors are likely worse
+pipette_gain | LEAVE | extra load was tolerated, and assay volume largely cancels in a percentage
+sample_ul | LEAVE | 660 ul still gave a normal result
+layer_mix_mm | MARK | lowered the result with no reading out of range
+imbalance_g | LEAVE | pan balance reading catches it
+pan_off_g | LEAVE | hidden imbalance is unlikely to move the sedimentation much
+rotor_start_c | LEAVE | a large error should show in the rotor temperature reading
+rotor_krpm | LEAVE | speed display and run log catch it
+speed_off_krpm | MARK | gave a flat result with every reading in range
+rotor_c | LEAVE | temperature display and run log catch it
+ir_off_c | MARK | true rotor temperature can be far off while display and log look normal
+vacuum_um | LEAVE | vacuum display and log catch it
+timer_off_h | LEAVE | logbook start and stop times would show it
+stop_jolt_mm | MARK | can remix the separated bands, and no reading directly checks it
+stand_h | LEAVE | 15 h extra standing still gave a normal result
+pump_gain | LEAVE | tube graduation and fraction count catch it
+fraction_ml | LEAVE | tube graduation and fraction count catch it
+dead_ml | LEAVE | fraction refractometer checks should limit the shift to a few fractions
+collect_mix_ml | MARK | lowered the result with every reading in range
+assay_ul | LEAVE | affects all fractions alike; large errors should show in the positive control
+plate_c | LEAVE | incubator display catches it
+plate_off_c | LEAVE | acts on all fractions alike; large errors should show in the positive control
+substrate_od | LEAVE | large shortfall in the test run left the result normal
+blank_extra_od | LEAVE | blank wells reading catches it
+read_late_min | LEAVE | positive control flags it, and the result stayed normal
+reader_gain | LEAVE | cancels in the percentage; large errors show in the positive control
+reader_off_od | LEAVE | blank wells reading and blank subtraction cover it

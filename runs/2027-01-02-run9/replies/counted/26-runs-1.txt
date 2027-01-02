@@ -1,0 +1,40 @@
+room_c | LEAVE | Logged, and temperature acts on all wells alike
+hvac_off_c | LEAVE | Shows on the bench logger; small uniform effect
+room_probe_off_c | LEAVE | Only shifts the reading, not the chemistry
+lamp_aged_frac | LEAVE | Affects all wells alike; standards compensate
+lamp_output | LEAVE | Affects all wells alike; standards compensate
+reagent_c | LEAVE | Uniform across wells
+manual_pip_gain | LEAVE | Dye strength is shared by standards and samples
+dye_stock_ul | LEAVE | Shared dye; large errors should upset the standards or control
+buffer_ml | LEAVE | Shared dye; volume reading catches large errors
+dye_potency | LEAVE | Acts on standards and samples alike
+trough_ml | LEAVE | Volume readings catch it; little effect on result
+disp_gain | LEAVE | Same for all wells; trough level shows large errors
+lld_off_mm | LEAVE | Practice error left result normal and tripped the trough level
+reagent_std_ul | LEAVE | Large shifts should fail the control DNA check
+reagent_smp_ul | LEAVE | Practice run left result normal and was flagged
+small_vol_gain | LEAVE | Cancels between standards and samples
+std_strength | LEAVE | Control DNA check limits the bias
+std_low_ul | LEAVE | R squared and control check limit it
+std_mid_ul | LEAVE | R squared and control check limit it
+std_high_ul | LEAVE | R squared and control check limit it
+blank_dna_ng | LEAVE | Blank reading flags it before the result suffers
+sample_ul | MARK | Affects only the extract; no reading measures its volume
+control_ul | LEAVE | Changes the control, not the extract
+control_strength | LEAVE | Does not reduce the extract signal
+tip_clog_frac | LEAVE | Pressure flags it near 0.3, while the effect still reads
+carryover_ng | LEAVE | Adds DNA rather than removing a real effect
+shaker_motor_frac | LEAVE | Tachometer watches the motor
+plate_slip_frac | MARK | Tachometer misses slip; total slip was not tested
+spin_frac | LEAVE | Centrifuge display records it
+mix_frac | MARK | Poor mixing has no direct reading
+smp_bubble_frac | MARK | Lowered result with all readings in range; larger would be worse
+plate_c | LEAVE | Warms or cools all wells alike
+edge_diff_c | MARK | Unflagged bias; the opposite direction should lower the result
+stray_klux | LEAVE | Bleaches standards and samples alike
+hold_timer_frac | LEAVE | Hold time is logged and affects all wells
+reader_gain | LEAVE | Cancels through the standard line
+dark_counts | LEAVE | Offset is absorbed by the line fit
+focus_off_mm | LEAVE | Affects all wells alike
+carrier_shift_mm | LEAVE | Affects all wells alike; standard readings show large shifts
+scan_lamp_drift | LEAVE | Control check should trip before the loss gets large

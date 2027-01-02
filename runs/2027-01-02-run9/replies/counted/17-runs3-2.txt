@@ -1,0 +1,37 @@
+room_c | LEAVE | temperature compensation should absorb it
+bath_c | LEAVE | bath readings and temperature compensation cover it
+bath_control_off_c | LEAVE | small temperature shifts are compensated
+bath_therm_off_c | LEAVE | only a small temperature shift, compensated
+cell_k_per_cm | LEAVE | calibration corrects it
+plate_fouling_ohm | LEAVE | even at the maximum, most of the effect remained
+lead_ohm | LEAVE | no visible change even at the maximum
+leak_us | LEAVE | small, and pushes the reading up rather than flat
+rinse_us | LEAVE | negligible effect on the result
+meter_gain | MARK | drift after calibration gave a flat result with all readings in range
+std_us25 | LEAVE | check standard catches errors large enough to matter
+std_ml | LEAVE | level reading limits it
+std_beaker_water_ml | LEAVE | raises the result, and the check standard catches large amounts
+std_wait_min | LEAVE | timer and compensation cover it
+std_c | LEAVE | compensated, and the temperature display catches large errors
+cal_depth_mm | LEAVE | shallow immersion trips the cell constant reading
+cal_bubble_frac | LEAVE | raises the result, and the check standard catches it
+cal_carry_ml | LEAVE | diluting the standard raises the result, not lowers it
+cal_settle_s | LEAVE | temperature display and check standard should expose it
+probe_therm_off_c | LEAVE | the sample temperature display limits the later error
+chk_us25 | LEAVE | check only, does not enter the result
+chk_lag_c | LEAVE | check only, does not enter the result
+chk_bubble_frac | LEAVE | check only, does not enter the result
+chk_carry_ml | LEAVE | check only, does not enter the result
+sample_ml | LEAVE | balance reading catches meaningful errors
+pipette_off_ml | LEAVE | balance reading catches it
+diluent_ml | LEAVE | balance reading catches it
+mix_frac | MARK | poor mixing gave a flat result with all readings in range
+balance_off_g | LEAVE | shifts the weighing only, not the liquid
+sample_wait_min | LEAVE | timer and temperature display catch a short wait
+sample_poured_ml | LEAVE | level reading limits it, with little effect on conductivity
+sample_beaker_water_ml | LEAVE | within the level limit, only a modest loss
+sample_c | LEAVE | compensated, and the temperature display catches large errors
+read_depth_mm | MARK | shallow cell gave a flat result with all readings in range
+read_bubble_frac | MARK | bubbles gave a flat result with all readings in range
+read_carry_ml | MARK | untested near its limit, where unseen dilution could remove about a quarter of the effect
+read_settle_s | LEAVE | short settling trips the drift or temperature readings

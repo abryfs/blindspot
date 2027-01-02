@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | Large drop left result normal, even when changed later
+text_contrast | LEAVE | Large drop left result about normal
+px_per_cm | LEAVE | Large error had no effect on result
+eye_screen_cm | MARK | Change after validation distorts gaze; tape and centre drift check can miss it
+eye_cam_cm | MARK | Untried; a later change could rescale gaze unseen after validation
+room_lux | LEAVE | Very bright room had no effect
+focus_err_mm | LEAVE | Damaging defocus shows in reflection width or lost samples
+ir_power_frac | LEAVE | Moderate loss harmless; severe loss should show in readings
+pupil_thresh_off | LEAVE | Damaging error shows as lost pupil samples
+stray_glint_frac | LEAVE | Lost samples go out of range as the effect drops
+cal_look_x_deg | LEAVE | Validation should catch a bad calibration
+cal_look_y_deg | LEAVE | Validation and drift checks catch it
+cal_undershoot_frac | LEAVE | Validation error goes far out of range
+val_look_x_deg | LEAVE | Affects only the validation check, not recorded gaze
+val_look_y_deg | LEAVE | Affects only the validation check, not recorded gaze
+val_undershoot_frac | LEAVE | Result stayed normal and validation flags it
+list_match_frac | MARK | Mismatched words would dilute the effect, with no reading to show it
+text_shift_x_px | MARK | A moderate shift could misassign words while the share stays in range
+text_shift_y_px | MARK | Lowered the effect with every reading in range
+head_shift_x_mm | MARK | A smaller shift could pass drift checks yet misplace fixations
+head_shift_y_mm | MARK | A smaller shift could pass drift checks yet lose fixations
+track_loss_frac | LEAVE | Loss big enough to matter goes out of range
+sample_hz | LEAVE | A large rate error would show in the saved sample rate
+trials_cut_frac | MARK | Lowered the effect with every reading in range
+sacc_thresh_deg_s | MARK | A high threshold lowered the effect with every reading in range
+region_shift_px | MARK | A moderate shift could pass the share reading and dilute the effect
+region_pad_px | MARK | Narrowed regions lowered the effect with every reading in range

@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | Practice run: one-place shift flattened result, all readings in range
+hand_swapped_frac | MARK | Swaps before labelling are invisible to the scanner and mix the groups
+tubes_loaded | LEAVE | Photocell stops the run if any tube is missing
+sample_ml | LEAVE | Fill volume doesn't change concentration; gross errors are caught
+printhead_c | LEAVE | Bad printing fails decoding; later changes don't matter
+printhead_sensor_off_c | LEAVE | Any print damage would show in barcode decoding
+label_feed_off_mm | LEAVE | Misplaced print fails decoding
+dead_dots_frac | LEAVE | Unreadable codes stop the run
+print_contrast | LEAVE | Poor print fails decoding; fading after scanning is harmless
+label_skew_deg | LEAVE | Badly skewed labels fail decoding
+label_lag_tubes | LEAVE | Offset labels mismatch the worklist positions and stop the run
+line_bar | LEAVE | Gauge is read at both labelling and sorting
+gauge_off_bar | LEAVE | Resulting pressure faults would show in decoding or tube counts
+label_adhesion_frac | LEAVE | Practice run was normal; total failure would stop at scanning
+scan_focus_off_mm | LEAVE | Poor focus shows in the decode rate
+scanner_window_clear_frac | LEAVE | Fouling shows in decoding; later fouling is harmless
+tube_turns | LEAVE | Too few turns leaves codes unread and stops the run
+gripper_x_off_mm | LEAVE | Missed or dropped tubes show in the output count
+sort_lag_tubes | MARK | Practice run: one-tube lag flattened result, all readings in range
+racks_swapped_frac | MARK | No reading checks which rack is which; swaps cancel or reverse the effect
+deck_c | LEAVE | Display and temperature log catch out-of-range temperatures
+deck_sensor_off_c | LEAVE | Large hidden warming in practice run left result about normal
+treated_bay_extra_c | MARK | Unread warming of treated tubes lowered result; larger would remove more
+hold_h | LEAVE | Damaging hold times show in the saved hold-time reading
+pipette_off_ul | LEAVE | Large volume errors should show in the aspiration trace
+aliquot_ul | MARK | A wrong set volume can still look like a full draw
+mix_turns | MARK | No mixing lowered result without any reading going out of range
+lamp_rel | LEAVE | Lamp energy reading and zeroing cover it
+blank_au | LEAVE | Blank is read, and a shared offset cancels in the difference
+colour_yield_rel | LEAVE | Quality control sample catches meaningful loss of colour
+stray_light_frac | LEAVE | Practice run at maximum size was about normal

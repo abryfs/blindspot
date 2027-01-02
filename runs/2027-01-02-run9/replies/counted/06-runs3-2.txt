@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | Changing later gave a flat result with every reading in range
+ph_slope | LEAVE | Slope reading catches large errors, and small ones do little
+buffer7_err | LEAVE | Slope reading goes out of range, and small errors matter little
+buffer4_err | LEAVE | A large error tripped nothing but left the result normal, and bigger sizes trip the slope reading
+do_zero_true | LEAVE | Zero reading flags a large error, and small errors do little
+do_span | LEAVE | Span reading catches large errors, and small ones do little
+do_air_err | LEAVE | Span reading catches large errors, and small ones do little
+broth_c | LEAVE | Temperature readings catch the big drops, and in-range drift is small
+rtd_off_c | MARK | Lowers the result with every reading in range, and larger sizes could go flat
+medium_l | LEAVE | Volume reading flags big errors, and a modest one left the result normal
+inoculum_l | LEAVE | Volume reading bounds the error, and a moderate one still gave an effect
+seed_viability | MARK | Flat result with every reading in range
+seed_od | LEAVE | Reading is at its limit, and the result was lower but still an effect
+broth_ph | LEAVE | The pH trace catches errors at the step, and a later change left the result normal
+broth_do | LEAVE | The DO trace catches errors at the step, and a later change left the result normal
+base_added_l | LEAVE | Result stayed normal
+spec_path_cm | LEAVE | Path-length reading bounds the error to about 10%
+spec_gain | MARK | Scales the titre directly and has no reading
+dil_err_frac | MARK | Dilution error has no reading, and an upward error would shrink the titre
+sample_l | LEAVE | Volume reading flags large errors, and small ones do little

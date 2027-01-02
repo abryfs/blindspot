@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | caliper limits it tightly; acts on both sets alike
+glass_id_mm | LEAVE | shifts both sets; set A range limits the loss to modest
+filament_offcentre_mm | LEAVE | eye check stops any sizeable error
+filament_gain | MARK | small drift between pulls may keep set B's heat time in range
+ramp_trip_off_units | LEAVE | acts on both sets; ramp and heat times guard it
+heat_shift_a_units | MARK | moderate shift could raise set A resistance within time limits
+heat_shift_b_units | MARK | flat at 30 units; smaller shift could pass the time check
+velocity_off_units | LEAVE | common to both sets; large error still showed an effect
+velocity_shift_b_units | MARK | directly cancels the test velocity; only heat time watches it
+tip_a_um | MARK | smaller A tip raises A resistance within accepted ranges
+tip_b_um | MARK | wider B tip removes the difference; no direct B check
+cone_a_deg | MARK | practice run went flat with all readings in range
+cone_b_deg | MARK | practice run went flat with all readings in range
+scope_scale | LEAVE | changes only the microscope reading, not the result
+tip_chip_a_um | LEAVE | lowers A resistance, which does not hide the effect
+tip_chip_b_um | MARK | lowers B resistance, possibly after inspection, unseen
+dust_a_frac | MARK | raises A resistance, which can stay within range
+dust_b_frac | LEAVE | raises B resistance, so does not hide the effect
+internal_mM | LEAVE | osmometer stops any large concentration error
+osmometer_off_mosm | LEAVE | only alters the reading, not the solution
+fill_height_mm | LEAVE | little effect on resistance within the accepted height
+bubble_a_frac | MARK | raises A resistance while possibly staying in range
+bubble_b_frac | LEAVE | raises B resistance, so does not hide the effect
+bath_temp_c | LEAVE | modest effect within the thermometer range
+wire_kohm | LEAVE | series resistance cancels or only raises set B
+ground_kohm | LEAVE | series resistance cancels or only raises set B
+holder_leak_ns | MARK | later leak gave flat result with all readings in range
+pulse_gain | LEAVE | scales both; set A range limits the loss to modest
+current_gain | MARK | change after set A lowers B reading, unseen
+electrode_offset_mv | LEAVE | pulse step cancels offset; leftover offset is recorded
+clog_a_frac | MARK | larger clog raises A resistance while still in range
+clog_b_frac | LEAVE | raises B resistance, so does not hide the effect
+tip_depth_b_mm | LEAVE | depth barely affects resistance and is range-checked

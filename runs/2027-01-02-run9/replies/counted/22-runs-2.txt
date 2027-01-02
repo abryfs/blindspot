@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | ion gauge and queue log catch meaningful changes
+gauge_gain | LEAVE | only distorts the pressure reading, not the result
+source_c | LEAVE | thermocouple and log hold it in a harmless range
+source_tc_off_c | LEAVE | analyte and internal standard affected alike, so ratio holds
+spray_kv | LEAVE | readback and log catch meaningful changes
+spray_off_kv | LEAVE | signal change is shared with internal standard
+source_clean | LEAVE | ratio corrects it; heavy loss shows in IS area
+calibrant_mass_off_da | LEAVE | analyte and IS lose signal together; calibration uses same setting
+mass_shift_da | LEAVE | later shift passed with no effect; ratio corrects, IS area catches big loss
+peak_width_da | LEAVE | affects analyte and IS alike
+infusion_delivery | LEAVE | only affects tuning infusion
+multiplier_gain | LEAVE | common gain cancels in the ratio
+organic_frac | LEAVE | retention readings catch large shifts; ratio covers small ones
+pump_flow_ml_min | LEAVE | retention and pressure catch it; ratio holds
+leak_frac | LEAVE | pressure and retention show it; ratio holds
+column_c | LEAVE | oven and retention readings; little effect on ratio
+column_tc_off_c | LEAVE | small retention effect, shared with internal standard
+column_block | LEAVE | pressure shows it; ratio holds
+stock_ng_ml | LEAVE | independent QC limits the error to about 15%
+cal_pipette_gain | LEAVE | water weighing limits it to about 3%
+balance_gain | LEAVE | check weight limits it to a trivial error
+cal_is_ul | MARK | less IS in calibrators shrinks sample results; QC shares it, IS check is wide
+qc_ng_ml | LEAVE | changes only the QC check, not sample results
+sample_ul | MARK | 30% short still passes by eye, and the result falls with it
+sample_is_ul | MARK | practice run lowered the result with every reading in range
+sample_dilution | MARK | dilutes analyte before IS is added; no reading sees it
+sample_intact_frac | MARK | analyte lost before IS is added is invisible
+sample_recovery | LEAVE | ratio corrects it; large loss shows in IS area
+recon_ul | LEAVE | concentrates analyte and IS equally
+carryover_frac | LEAVE | blank check catches levels large enough to matter
+inject_delivery | LEAVE | injection volume cancels in the ratio
+is_impurity_frac | LEAVE | constant offset cancels in treated minus control; large run was normal
+background_area | LEAVE | constant offset cancels; both practice timings were normal
+autosampler_c | LEAVE | tray sensor and saved log show warming
+autosampler_tc_off_c | LEAVE | degradation large enough to matter should fail closing QC
+swap_frac | MARK | mixing treated and control flattens the difference unseen
+matrix_suppression | LEAVE | IS corrects it; severe suppression fails IS area
+queue_hours | LEAVE | cooled samples stable enough; closing QC watches drift
+window_off_min | LEAVE | co-eluting IS is cut alike; large offsets should fail IS area
+analyte_cut_frac | MARK | loses analyte only, and no reading checks it
+is_cut_frac | LEAVE | raises the ratio, so it does not remove the effect

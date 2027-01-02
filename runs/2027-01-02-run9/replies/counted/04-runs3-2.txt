@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | temperature shifts are caught by the thermometer or only weaken the effect
+bath_c | LEAVE | drift shows on the thermometer; in range it only lowers the effect a little
+probe_off_c | LEAVE | only small temperature change; the thermometer catches large ones
+fill_mark_ml | LEAVE | bath level reading catches it; in range it is a small dilution change
+bath_ml | LEAVE | the level reading catches it; it raised the result or changed nothing
+gas_ml_min | LEAVE | the flow gauge is read again later and catches it
+gas_co2_pct | MARK | can change after the pH check, with no later reading, and could depress the response
+bicarb_mM | LEAVE | pH reading catches it; it only lowered the result
+calcium_mM | LEAVE | hardly changed the result; large errors would also show in the KCl plateau
+ph_meter_off | LEAVE | only the meter reading is wrong, not the bath
+sens_mv_mm | MARK | a later drop in sensitivity gave a lower result with every reading in range; a large drop could flatten it
+offset_mv | LEAVE | the baseline and rest readings catch it
+block_mm | LEAVE | the calibration factor reading catches it
+strip_mm | LEAVE | the ruler reading catches it
+viable_frac | LEAVE | the KCl plateau reading catches it; it left the ratio normal
+cold_h | LEAVE | the notebook reading catches it
+thread_arm_mm | LEAVE | no effect on the result at either timing
+knot_slip_mm | MARK | a slip after the KCl reading gave a flat result with every reading in range
+load_g | LEAVE | the load scale reading catches it
+beam_off_g | MARK | a later change lowered the result with every reading in range; a larger one could flatten it
+friction_g | MARK | a later increase lowered the result with every reading in range; a larger one could flatten it
+equil_min | LEAVE | the bench timer reading catches it
+kcl_pip_gain | LEAVE | a larger KCl response is capped by the plateau range; a smaller one raises the ratio
+kcl_ul | LEAVE | no effect on the result; the plateau reading bounds it
+kcl_stock_mM | LEAVE | a lower KCl dose raised the result
+kcl_wait_min | LEAVE | a shorter wait makes the KCl smaller, which raises the result
+wash_left_frac | LEAVE | no effect at a moderate size; a large residue would show in the baseline reading
+rest_min | MARK | a short rest gave a flat result; a modest shortfall stays inside the timer range
+cpd_pip_gain | MARK | a lower dose lowers the result with no reading to catch it
+cpd_ul | MARK | a lower dose volume could flatten the result with no reading to catch it
+cpd_stock_mM | MARK | a lower stock lowered the result with every reading in range; a large drop could flatten it
+cpd_active_frac | MARK | lower activity lowered the result with every reading in range; a large drop could flatten it
+cpd_wait_min | MARK | a much shorter wait misses the peak, and no reading catches it
+hum_mv | LEAVE | it raised the result, and the noise reading catches large values
+cursor_off_mm | MARK | a negative cursor error subtracts from the peak with every reading in range

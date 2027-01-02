@@ -1,0 +1,27 @@
+tc_off_c | MARK | A drop after the Curie check lowers the result with all readings in range; larger drops would erase it
+tc_gap_mm | LEAVE | 3 mm made no visible difference; a wider gap should mainly raise the apparent temperature
+curie_std_err_c | LEAVE | Only affects the verification reading, not the result
+balance_gain | MARK | A change after taring acts on the 200 mg pan and distorts the small sample's mass loss
+checkweight_err_mg | LEAVE | Only affects the check-weight reading
+mfc_gain | MARK | True flow could be near zero while the display looks normal, letting leaked air dominate
+cylinder_bar | LEAVE | Running out shows in the gauge or the logged purge flow
+n2_o2_pct | LEAVE | Even 100 times the small error is only about 0.05 % oxygen
+seal_leak_ml_min | MARK | A large leak adds oxygen during heating, and no reading sees it
+pan_mg | LEAVE | Tared out, and the gross mass is checked
+pan_residue_mg | MARK | The practice run went flat with every reading in range
+hang_drag_frac | MARK | A change after taring gave a flat result with every reading in range
+balance_zero_mg | MARK | A zero shift after the dry mass is stored looks like mass loss
+sample_mg | LEAVE | Held within limits by the mass reading, where it matters little
+moisture_mg | LEAVE | Dried off, and large amounts show in the drying loss
+static_mg | MARK | Charge that changes after weighing shifts the mass trace unseen
+treated_frac | MARK | Untreated or diluted powder gives a flat result that no reading detects
+furnace_c | LEAVE | The end-of-hold and ramp temperature readings should catch it
+heater_frac | LEAVE | A weak heater would show in the temperature or heating-rate readings
+hold_timer_off_min | LEAVE | Long holds did little, and the run log shows the length
+furnace_o2_pct | MARK | Up to about 1 % oxygen could lower the degradation temperature unseen
+rate_scale | LEAVE | The heating rate is read from the temperature trace
+buoyancy_mg | MARK | The practice run went flat with every reading in range
+vibration_mg | LEAVE | Large vibration shows in the saved noise reading
+ref_err_c | MARK | An error of a few degrees stays within the accepted range and subtracts from the effect
+cursor_off_pct | MARK | Reading at the wrong loss percentage changes the temperature, with no check on it
+smoothing_shift_c | MARK | Shifts the result directly, and no reading checks it

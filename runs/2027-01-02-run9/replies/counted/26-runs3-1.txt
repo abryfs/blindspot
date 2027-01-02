@@ -1,0 +1,40 @@
+room_c | LEAVE | Logger catches large shifts; temperature affects all wells alike
+hvac_off_c | LEAVE | Shows on bench logger; common to all wells
+room_probe_off_c | LEAVE | Only distorts a temperature reading
+lamp_aged_frac | LEAVE | Self-test catches it; standards compensate
+lamp_output | LEAVE | Standard line compensates; large loss shows in RFU
+reagent_c | LEAVE | Severe cold fails readings; milder shifts affect all wells
+manual_pip_gain | LEAVE | Dye strength is shared by standards and samples
+dye_stock_ul | LEAVE | Common to all wells; large shortfall still read normal
+buffer_ml | LEAVE | Common to all wells; volume readings limit it
+dye_potency | LEAVE | Common to all wells; practice run was normal
+trough_ml | LEAVE | Volume and level readings catch meaningful errors
+disp_gain | LEAVE | Affects all wells alike; level sensing catches large errors
+lld_off_mm | LEAVE | Large offset trips many readings; small one likely harmless
+reagent_std_ul | LEAVE | Little effect; control checks the standard line
+reagent_smp_ul | LEAVE | Dye volume tolerant; large errors show in trough level
+small_vol_gain | LEAVE | Standards and extracts scale together
+std_strength | LEAVE | Control limits the bias to a modest amount
+std_low_ul | LEAVE | R squared and control constrain it
+std_mid_ul | LEAVE | R squared and control constrain it
+std_high_ul | LEAVE | R squared and control catch large errors
+blank_dna_ng | LEAVE | Blank RFU and control limit the effect
+sample_ul | MARK | About half volume can still pass the pressure check
+control_ul | LEAVE | Changes only the control, which stops the run
+control_strength | LEAVE | Does not touch the extract result
+tip_clog_frac | MARK | Moderate clog stays in pressure range but loses DNA
+carryover_ng | LEAVE | Raises the result rather than flattening it
+shaker_motor_frac | LEAVE | Tachometer catches it
+plate_slip_frac | MARK | Tachometer misses slip; near-total slip may leave wells unmixed
+mix_frac | MARK | Severe poor mixing has no reading to reveal it
+spin_frac | LEAVE | Large losses show on the centrifuge display
+smp_bubble_frac | MARK | Lowered the result with every reading in range
+plate_c | LEAVE | Warms all wells alike; practice run was normal
+edge_diff_c | MARK | Opposite direction should lower the result, unseen by readings
+stray_klux | LEAVE | Even the maximum had no effect
+hold_timer_frac | LEAVE | Hold time log catches large errors
+reader_gain | LEAVE | Standard line compensates; RFU ranges catch extremes
+dark_counts | LEAVE | Offset is absorbed by the fit; extremes show in blank
+focus_off_mm | LEAVE | Affects all wells alike; standards compensate
+carrier_shift_mm | LEAVE | Small shift harmless; large one should upset standards
+scan_lamp_drift | LEAVE | Control reading bounds the bias

@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | a later shift lowered the result with all readings in range; a larger one could flatten it
+ph_slope | LEAVE | 0.06 low changed nothing, and larger errors push the slope reading out of range
+buffer7_err | LEAVE | the calibration slope reading goes out of range
+buffer4_err | LEAVE | no effect at 0.2 in range, and larger errors should show in the calibration readings
+do_zero_true | LEAVE | the DO zero reading goes out of range
+do_span | LEAVE | no effect at 0.06 low, and larger errors push the span reading out of range
+do_air_err | LEAVE | the span reading goes out of range
+broth_c | MARK | it can change later, after the temperature readings, and a large shift could hurt the culture
+rtd_off_c | MARK | 2 too high lowered the result with every reading in range, so a larger error could flatten it
+medium_l | LEAVE | the charge reading limits the error, and the effect within that range is small
+inoculum_l | LEAVE | the volume reading limits the error, and the result stayed an effect
+seed_viability | MARK | no reading covers it, and a large drop could flatten the result
+seed_od | LEAVE | the OD reading limits the error, and 0.25 low was still an effect
+broth_ph | MARK | 0.5 low flattened the result, and a smaller in-range error could still remove a good part
+broth_do | LEAVE | 15 low was still an effect, and the DO trace limits larger errors
+base_added_l | LEAVE | no effect at 0.2 high, and the reading limits larger errors
+spec_path_cm | LEAVE | no effect at 0.1 low, and the path reading limits larger errors
+spec_gain | MARK | no reading covers it, and 0.4 low already lowered the result, so a larger drop could flatten it
+dil_err_frac | MARK | no reading covers it, and a large error can swamp the effect
+sample_l | LEAVE | the sample volume reading goes out of range

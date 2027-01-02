@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | a large drop shows on the meter, calibration or resistor recheck
+meter_off_v | LEAVE | only alters the meter reading, not the signal
+amp_zero_us | LEAVE | constant offset cancels in the difference
+amp_gain_err | LEAVE | caught by calibration or by the resistor recheck
+ref_resistor_kohm | LEAVE | errors big enough to matter fail the calibration factor
+electrode_area_cm2 | MARK | result went flat with every reading in range
+electrode_contact_frac | MARK | lowered the effect unseen
+gel_salt_molar | MARK | more salt raised the result, so weak gel likely lowers it unseen
+electrode_bias_mv | MARK | a negative bias arising after the face-to-face check would likely cut the signal unseen
+skin_residue_frac | MARK | lowered the effect unseen
+site_off_cm | MARK | smaller misplacement likely cuts the response while resting and breath checks pass
+room_temp_c | MARK | cooling after the reading lowered the effect unseen
+room_thermostat_off_c | MARK | the opposite direction likely cools the room while the display looks normal
+room_humidity_pct | MARK | drying after the reading lowered the effect unseen
+gel_soak_min | LEAVE | small shortfall was harmless and larger ones show on the clock
+lead_series_kohm | MARK | lowered the effect unseen
+lead_leak_us | LEAVE | adds a steady offset that cancels in the difference
+mains_pickup_us | LEAVE | fast ripple is smoothed out and averages away
+adc_top_us | MARK | a much lower ceiling than tried could clip responses while the level stays in range
+marker_lag_s | MARK | an untested negative or larger lag after the photodiode test could miss responses
+clock_rate_err | MARK | lowered the effect unseen
+screen_lum_cd | MARK | dim screen lowered the effect unseen
+view_distance_cm | MARK | moving away after the tape measurement gave a flat result unseen
+hand_motion_us | LEAVE | damaging levels show as rejected trials
+trial_interval_s | LEAVE | harmful changes show in the trace length
+arousing_shown | LEAVE | marker count limits it, and fewer trials barely change the mean
+neutral_shown | LEAVE | marker count limits it, and fewer trials barely change the mean
+label_swap_frac | MARK | mixed labels shrink the difference and no reading checks them
+file_saved_frac | LEAVE | real losses show in marker count or trace length
+file_marker_shift_s | MARK | shifts somewhat smaller than tried could lower the effect with peak time in range
+score_window_err_s | MARK | lowered the effect unseen
+smooth_width_s | MARK | result went flat with every reading in range
+artefact_missed_frac | LEAVE | large miss rate left the result normal

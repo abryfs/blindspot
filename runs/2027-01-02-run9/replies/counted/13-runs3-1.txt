@@ -1,0 +1,21 @@
+water_temp_c | MARK | later drift within range lowered the result, and readings missed it
+salinity_psu | LEAVE | large error left the result normal
+baro_kpa | LEAVE | no change at the range limit, early or late
+dye_ksv | LEAVE | calibration absorbs it; large errors show in phase
+phase_offset_deg | LEAVE | calibrated out
+optode_gain | LEAVE | calibrated out
+zero_residual_sat | LEAVE | raises the result rather than flattening it; large values trip zero phase
+air_sat_true | LEAVE | raises the result, and large errors trip baseline readings
+air_cal_temp_c | LEAVE | little effect within the accepted range
+humidity_frac | LEAVE | very large error had no effect
+chamber_vol_ml | LEAVE | fill range limits the error to a few percent
+seal_leak_umol_per_h | MARK | a leak under the 2 umol/h limit can still remove much of the effect
+stir_mix | LEAVE | raised the result; larger losses stop the run
+baseline_sat_true | LEAVE | no real change, and large errors show at baseline
+sensor_temp_offset_c | LEAVE | large offset had no effect
+baseline_lag_sat | MARK | a small negative lag lowered the result with readings in range
+incubation_h | LEAVE | shorter raises the result; longer is limited by the time range
+microbial_umol_per_h | LEAVE | raises the result rather than flattening it
+logger_clock_gain | LEAVE | time readings limit it to a modest loss
+optode_drift_sat | MARK | flattened the result with every reading in range
+end_read_offset_sat | MARK | flattened the result with every reading in range

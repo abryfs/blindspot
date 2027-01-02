@@ -1,0 +1,36 @@
+balance_gain | LEAVE | refractometer limits bound any weighing error to a harmless size
+light_pct | LEAVE | refractometer stops any change large enough to matter
+heavy_pct | LEAVE | refractometer stops large errors; small ones barely matter
+refract_off_pct | LEAVE | distorts only the check readings, not the gradient
+gradient_ml | LEAVE | ruler catches big volume errors; 1 ml short was still normal
+mixed_frac | LEAVE | fraction refractometer readings flag it, even if it happens later
+gradient_c | LEAVE | gradient should re-cool in the rotor during the long run (judgement, untested)
+sample_mg_ml | LEAVE | A280 reading catches large errors
+nano_off_mg_ml | LEAVE | affects only the protein reading, not the sample
+sample_glycerol_pct | MARK | already weakened at 12 too high; more would sink the sample, with no reading to show it
+pipette_gain | LEAVE | result is a percentage, so volume scaling largely cancels
+sample_ul | LEAVE | doubling was harmless; only an almost empty load would matter
+layer_mix_mm | MARK | already weakened at 15 too high; larger disturbance goes unseen
+imbalance_g | LEAVE | pan balance reading stops it
+pan_off_g | LEAVE | hidden imbalance is at most about 1 g, unlikely to cost much (untested)
+rotor_start_c | LEAVE | temporary warmth, soon corrected by the centrifuge
+rotor_krpm | LEAVE | speed display and run log show it
+speed_off_krpm | MARK | 5 krpm low gave a flat result with all readings in range
+rotor_c | LEAVE | display and run log catch errors large enough to matter
+ir_off_c | MARK | 15 too high gave a flat result with all readings in range
+vacuum_um | LEAVE | harmless within range; larger values show on display and log
+timer_off_h | LEAVE | logbook times reveal any error big enough to matter
+stop_jolt_mm | MARK | flat result at 30 mm with all readings in range
+stand_h | LEAVE | 24 h of standing was still normal
+pump_gain | LEAVE | small errors harmless; large ones should show in tube volume or fraction count
+fraction_ml | LEAVE | tube volume and fraction count flag it before much is lost
+dead_ml | MARK | flat at 1.5 ml with one reading barely out; a slightly smaller error could pass
+collect_mix_ml | MARK | already weakened at 2 ml with all readings in range
+assay_ul | LEAVE | ratio cancels it; large errors should move the positive control
+plate_c | LEAVE | incubator display and positive control catch it
+plate_off_c | LEAVE | positive control catches large errors; ratio cancels small ones
+substrate_od | LEAVE | positive control flags depletion before the result suffers
+blank_extra_od | LEAVE | blank wells reading catches it
+read_late_min | LEAVE | positive control flags large timing errors
+reader_gain | LEAVE | positive control catches it; the ratio cancels gain
+reader_off_od | LEAVE | blank reading limits it to a negligible size

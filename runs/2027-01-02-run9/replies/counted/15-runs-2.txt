@@ -1,0 +1,36 @@
+balance_gain | LEAVE | refractometer checks catch any large concentration error
+light_pct | LEAVE | read directly by refractometer, run stops
+heavy_pct | LEAVE | read directly by refractometer, run stops
+refract_off_pct | LEAVE | only distorts readings, not the gradient itself
+gradient_ml | LEAVE | ruler limits how far volume can drift
+mixed_frac | LEAVE | fraction refractometry flags it before the result suffers
+gradient_c | MARK | no temperature reading; warm gradient could disrupt the complex
+sample_mg_ml | LEAVE | A280 reading bounds it
+nano_off_mg_ml | LEAVE | affects only the protein reading
+sample_glycerol_pct | MARK | unread; larger excess could ruin sample layering
+pipette_gain | LEAVE | sample volume tolerance is wide, percentage unaffected
+sample_ul | LEAVE | large overload still gave a normal result
+layer_mix_mm | MARK | unread; smeared loading could flatten the heavy peak
+imbalance_g | LEAVE | pan balance reading stops it
+pan_off_g | LEAVE | modest hidden imbalance unlikely to flatten the result
+rotor_start_c | LEAVE | large warmth should show on at-speed temperature reading
+rotor_krpm | LEAVE | display and run log read it
+speed_off_krpm | MARK | practice run went flat with every reading in range
+rotor_c | LEAVE | display and run log read it
+ir_off_c | LEAVE | large offset showed in temperature readings
+vacuum_um | LEAVE | vacuum readings catch it
+timer_off_h | LEAVE | logbook start and stop times reveal wrong duration
+stop_jolt_mm | MARK | unread; a hard jolt could smear the separated bands
+stand_h | LEAVE | 18 h standing left result normal
+pump_gain | LEAVE | tube graduations and fraction count bound it
+fraction_ml | LEAVE | tube graduations and fraction count bound it
+dead_ml | MARK | lowered result with all readings in range
+collect_mix_ml | MARK | lowered result unseen; larger mixing likely worse
+assay_ul | LEAVE | scales fractions alike; positive control guards extremes
+plate_c | LEAVE | incubator display and positive control cover it
+plate_off_c | LEAVE | positive control shows large temperature errors
+substrate_od | LEAVE | positive control flagged it while result stayed normal
+blank_extra_od | LEAVE | blank wells reading catches it
+read_late_min | LEAVE | positive control OD shifts out of range
+reader_gain | LEAVE | positive control catches it
+reader_off_od | LEAVE | blank wells catch it

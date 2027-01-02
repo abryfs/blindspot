@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | caliper stops errors large enough to matter
+glass_id_mm | LEAVE | large rise barely changed result, and ramp flags it
+filament_offcentre_mm | LEAVE | eye check limits it, and it affects both sets (untested)
+filament_gain | LEAVE | sizes that matter should show in ramp or heat-on time
+ramp_trip_off_units | LEAVE | only shifts the ramp reading and set heat, which heat-on time should catch (untested)
+heat_shift_a_units | MARK | flat at 20 units; somewhat smaller shift could pass readings and still cut effect
+velocity_off_units | MARK | a downward error could shrink the difference with no velocity reading (inferred)
+tip_a_um | MARK | narrower tip gave flat result, all readings in range
+cone_a_deg | MARK | flat result, all readings in range
+heat_shift_b_units | MARK | flat when low; a slightly smaller shift could keep heat-on time in range
+velocity_shift_b_units | MARK | lowers effect unseen; larger errors likely flatten it
+tip_b_um | MARK | flat result, all readings in range
+cone_b_deg | MARK | flat result, all readings in range
+scope_scale | LEAVE | changes only the inspection readings, not the pipettes
+tip_chip_a_um | LEAVE | chipping A lowers its resistance, which does not hide the effect
+tip_chip_b_um | MARK | flat result, unseen, even after inspection
+dust_a_frac | MARK | lowers effect with all readings in range
+dust_b_frac | LEAVE | raises B resistance, so it does not hide the effect
+internal_mM | LEAVE | osmometer stops errors large enough to matter
+osmometer_off_mosm | LEAVE | changes only the reading, not the solution
+fill_height_mm | LEAVE | little effect, and low fill is caught by eye
+bubble_a_frac | MARK | flat result, all readings in range
+bubble_b_frac | LEAVE | raises B resistance, so it does not hide the effect
+bath_temp_c | LEAVE | errors large enough to matter show on the thermometer
+wire_kohm | LEAVE | adds equally to both sets, or raises B if it starts later
+ground_kohm | LEAVE | adds equally to both sets, or raises B if it starts later
+holder_leak_ns | MARK | a leak arising after set A gave flat result unseen
+pulse_gain | MARK | a high gain could shrink the difference by roughly a quarter to a third in range (inferred)
+current_gain | MARK | a rise after set A gave flat result unseen
+electrode_offset_mv | LEAVE | result unchanged, and later drift is recorded
+clog_a_frac | MARK | lowers effect with all readings in range
+clog_b_frac | LEAVE | raises B resistance, so it does not hide the effect
+tip_depth_b_mm | LEAVE | little effect, and depth reading catches it

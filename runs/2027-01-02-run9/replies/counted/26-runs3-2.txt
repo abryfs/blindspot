@@ -1,0 +1,40 @@
+room_c | LEAVE | bench logger catches meaningful temperature excursions
+hvac_off_c | LEAVE | real temperature shifts show on the bench logger
+room_probe_off_c | LEAVE | only shifts the logger reading, not the chemistry
+lamp_aged_frac | LEAVE | scales all wells alike; self-test catches heavy ageing
+lamp_output | LEAVE | common scaling cancels against the standards
+reagent_c | LEAVE | severe cold flattens the run but fails the fluorescence readings
+manual_pip_gain | LEAVE | dye amount is shared by all wells
+dye_stock_ul | LEAVE | dye change affects standards and extract alike
+buffer_ml | LEAVE | common to all wells; volume check catches large errors
+dye_potency | LEAVE | half potency was harmless; severe loss should drop the top standard
+trough_ml | LEAVE | volume readings catch it, and wells are affected alike
+disp_gain | LEAVE | shared by all wells; trough level catches large errors
+lld_off_mm | LEAVE | practice faults were harmless or showed in readings
+reagent_std_ul | LEAVE | large errors should show in trough level or control value
+reagent_smp_ul | LEAVE | large volume changes left the result normal and showed in the trough
+small_vol_gain | LEAVE | standards and extract scale together
+std_strength | LEAVE | control value catches a large scaling error
+std_low_ul | LEAVE | little leverage on the result; large errors break the fit or control
+std_mid_ul | LEAVE | large errors break R squared or the control
+std_high_ul | LEAVE | modest lowering only before the control value fails
+blank_dna_ng | LEAVE | control or blank reading fails before much effect is lost
+sample_ul | MARK | about half the extract can be lost with pressure still in range
+control_ul | LEAVE | changes only the control, not the extract
+control_strength | LEAVE | changes only the control, not the extract
+tip_clog_frac | LEAVE | pressure goes out of range before most of the effect is lost
+carryover_ng | LEAVE | adds DNA, so it does not hide an effect
+shaker_motor_frac | LEAVE | tachometer catches it and the result stayed normal
+plate_slip_frac | LEAVE | result stayed normal and the top standard flagged it
+spin_frac | LEAVE | centrifuge display records any meaningful error
+mix_frac | LEAVE | large mixing shortfall left the result about normal
+smp_bubble_frac | MARK | flattens the result with every reading in range
+plate_c | LEAVE | large heating left the result normal
+edge_diff_c | MARK | negative difference lowers the result unseen, and more at larger sizes
+stray_klux | LEAVE | strong stray light left the result normal
+hold_timer_frac | LEAVE | hold time is logged and short holds were harmless
+reader_gain | LEAVE | cancels in the standard line; extremes show in the top standard
+dark_counts | LEAVE | offset cancels in the fit; extremes show in the blank
+focus_off_mm | LEAVE | result stayed normal and fluorescence readings flagged it
+carrier_shift_mm | LEAVE | small shift harmless; large ones should upset standards or control
+scan_lamp_drift | LEAVE | control value limits how much can be lost unseen

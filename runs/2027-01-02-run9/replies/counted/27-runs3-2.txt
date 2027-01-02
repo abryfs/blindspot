@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | Hits both reservoirs alike; 0.12 error changed nothing
+ec_std_ms | LEAVE | Shared shift; 10x error had no effect
+std_temp_c | LEAVE | Small shared conductivity shift
+probe_temp_off_c | LEAVE | Shifts both reservoirs' dosing alike
+ph_slope_mv | MARK | Later drift can shift true pH unseen
+ph_offset_mv | MARK | Later drift lowered result with readings in range
+ph_buffer7 | LEAVE | Slope reading catches large errors
+ph_buffer4 | LEAVE | Slope reading catches large errors
+fill_meter_gain | LEAVE | Both fills alike, sight tubes bound it
+ctrl_water_l | LEAVE | Volume changes within range matter little
+treat_water_l | LEAVE | 6 L error changed nothing
+source_ec_ms | LEAVE | Bounded by meter; no effect seen
+chiller_off_c | LEAVE | Water probe bounds it; temperature matters little
+water_c | LEAVE | 2 C change had no effect
+stock_a_g_l | LEAVE | Dosed to set point, both alike
+stock_b_g_l | LEAVE | Dosed to set point, both alike
+pump_a_ml_s | LEAVE | Shared by both reservoirs
+pump_b_ml_s | LEAVE | Shared by both reservoirs
+ctrl_salt_a_g | LEAVE | Extra base salt unlikely to lift control much
+ctrl_salt_b_g | LEAVE | Extra base salt unlikely to lift control much
+treat_salt_a_g | MARK | Later shortfall lowered result, readings in range
+treat_salt_b_g | MARK | Same hidden shortfall as stock A
+raw_ph | LEAVE | Acid dosing corrects it
+acid_mol_l | LEAVE | Dosing to pH set point compensates
+ctrl_ph | LEAVE | Control pH error tends to raise the difference
+treat_ph | MARK | Flat result with readings in range
+supp_cylinder_gain | MARK | Level reads right while iron dose is wrong
+supp_stock_mg_ml | MARK | Weak stock is unseen
+supp_active_frac | MARK | Inactive chelate lowers result unseen
+treat_supp_mg | MARK | Lost iron dose is unseen
+ctrl_supp_mg | MARK | Iron in control erodes the difference
+ctrl_seedling_g | MARK | Larger control seedlings can pass in range
+treat_seedling_g | MARK | Smaller seedlings lowered result, in range
+ctrl_flow_l_min | LEAVE | Extra control flow likely gains little
+treat_flow_l_min | MARK | Low flow lowered result, in range
+quantum_gain | MARK | True light can be far off, unseen
+ctrl_ppfd | MARK | Extra control light lowered result, in range
+treat_ppfd | MARK | Less treated light lowered result, in range
+air_sensor_off_c | MARK | Room can be far off while display agrees
+air_c | LEAVE | Temperature readings bound it
+oxygen_mg_l | LEAVE | Moderate drop had no effect, meter bounds it
+photoperiod_h | LEAVE | Logger bounds it; no effect seen
+harvest_slip_days | LEAVE | Harvest log bounds it
+ctrl_wet_g | MARK | Unblotted control water can cancel effect, unread
+treat_wet_g | LEAVE | Can only lose about 1 g
+balance_gain | LEAVE | Check weight catches meaningful errors
+balance_zero_g | LEAVE | Removed by taring
+tub_g | LEAVE | Removed by taring
+ctrl_wilt_frac | LEAVE | Control wilting cannot hide the effect
+treat_wilt_frac | MARK | Treated wilting lowers result unseen

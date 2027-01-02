@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | flow and pressure readings hold it; internal standard cancels the rest
+pressure_sensor_error_kpa | LEAVE | acts on sample and standard alike; retention times guard it
+column_length_m | LEAVE | shifts retention, not the ethanol to internal standard ratio
+inlet_leak_ml_min | LEAVE | both peaks and both vials lose alike
+inlet_c | LEAVE | display check, and the ratio cancels it
+inlet_sensor_error_c | LEAVE | affects sample and standard alike
+hydrogen_ml_min | LEAVE | response change cancels through the internal standard
+air_ml_min | LEAVE | response change cancels through the internal standard
+fid_gain | LEAVE | gain cancels in the ratio
+fid_background_pa | LEAVE | baseline readings catch large shifts
+ethanol_weighed_mg | LEAVE | weighing reading limits it to about 2%
+balance_error_mg | LEAVE | check weight catches anything that matters
+ethanol_purity_frac | LEAVE | low purity raises the result rather than hiding an increase
+stock_flask_ml | LEAVE | level check holds it to about 1%
+std_aliquot_ml | MARK | over-delivery lowers the result, and the standard area window allows a sizeable excess
+is_conc_mg_l | LEAVE | same solution goes into sample and standard
+pipette_error_frac | LEAVE | common pipetting bias largely cancels between sample and standard
+sample_ml | MARK | short sample lowers the result, and the level check is loose
+std_ml | MARK | extra standard lowers the result within the level window
+is_in_sample_ml | MARK | excess lowers the result with every reading in range
+is_in_std_ml | MARK | a shortfall lowers the sample result, and the area window allows it
+sample_salt_g | LEAVE | weighed check limits it, with a small effect on the ratio
+sample_cap_slack_mm | LEAVE | pushed the result up, and large slack trips readings
+std_cap_slack_mm | MARK | a slight leak in the standard would lower the sample result, possibly within range
+sample_uncapped_min | MARK | ethanol evaporates from the sample and no reading sees it
+stray_ethanol_mg_l | LEAVE | adds signal, and the blank run limits it
+hs_oven_c | LEAVE | display and log checks; both vials are affected alike
+hs_sensor_error_c | LEAVE | same temperature error for sample and standard
+hs_time_min | LEAVE | same for both vials
+shake_rpm | LEAVE | same for both vials
+vial_pressure_kpa | LEAVE | pressure readings, and the ratio cancels it
+vial_gauge_error_kpa | LEAVE | same for both vials
+loop_ml | LEAVE | both peaks scale together
+needle_block_frac | LEAVE | practice run showed no change, as the ratio cancels it
+carryover_frac | LEAVE | the blank run catches it
+transfer_line_c | LEAVE | display check, and the ratio cancels it
+transfer_sensor_error_c | LEAVE | affects sample and standard alike
+col_oven_c | LEAVE | display and retention checks
+col_oven_sensor_error_c | LEAVE | retention checks, and it acts on both
+split_vent_ml_min | LEAVE | split ratio cancels through the internal standard
+split_sensor_error_ml_min | LEAVE | split ratio cancels through the internal standard
+phase_retention_rel | LEAVE | retention time windows catch meaningful shifts
+start_signal_delay_min | LEAVE | retention time windows catch meaningful delays
+baseline_draw_error_pa | MARK | upward error raised the result, so a downward one would lower it unseen
+peak_cut_frac | MARK | lowers the result with every reading in range, and larger cuts could flatten it
+detector_noise_pa | LEAVE | noise and baseline readings show large noise

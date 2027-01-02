@@ -1,0 +1,37 @@
+room_c | LEAVE | bath holds temperature and meter compensates
+bath_c | LEAVE | bath and meter temperature readings expose meaningful shifts
+bath_control_off_c | LEAVE | controller error shows on thermometer or is compensated
+bath_therm_off_c | LEAVE | thermometer offset has little effect on result
+cell_k_per_cm | LEAVE | calibrated out, or caught by cell constant range
+plate_fouling_ohm | LEAVE | even maximum late fouling removes only a little
+lead_ohm | LEAVE | maximum resistance changes result only slightly
+leak_us | LEAVE | only raises readings, and only slightly
+rinse_us | LEAVE | adds little conductivity, does not hide effect
+meter_gain | MARK | can drop after check standard, unseen by later readings
+std_us25 | LEAVE | large errors fail the 500 check
+std_ml | LEAVE | level reading and check standard cover it
+std_beaker_water_ml | LEAVE | dilution raises later readings, and check catches large shifts
+std_wait_min | LEAVE | temperature effects are compensated or checked
+std_c | LEAVE | compensated, with temperature display and check
+cal_depth_mm | LEAVE | bad calibration shows in cell constant or check
+cal_bubble_frac | LEAVE | bad calibration shows in cell constant or check
+cal_carry_ml | LEAVE | calibration shift raises readings and is checked
+cal_settle_s | LEAVE | calibration error would show in check
+probe_therm_off_c | LEAVE | temperature display range limits loss to a few percent
+chk_us25 | LEAVE | affects only the check, not the result
+chk_lag_c | LEAVE | affects only the check reading
+chk_bubble_frac | LEAVE | affects only the check reading
+chk_carry_ml | LEAVE | affects only the check reading
+sample_ml | LEAVE | balance limits error to a few percent
+pipette_off_ml | LEAVE | balance catches meaningful volume error
+diluent_ml | LEAVE | balance limits error to a few percent
+mix_frac | MARK | practice run gave flat result with all readings in range
+balance_off_g | LEAVE | affects weighing readings, not actual dilution
+sample_wait_min | LEAVE | timer limits it and temperature is compensated
+sample_poured_ml | LEAVE | volume alone does not change conductivity
+sample_beaker_water_ml | LEAVE | level range limits dilution to a modest loss
+sample_c | LEAVE | compensated, and large errors show on display
+read_depth_mm | MARK | shallow cell gave flat result with readings in range
+read_bubble_frac | MARK | bubbles cut conductivity with no reading to catch them
+read_carry_ml | MARK | unseen dilution; at maximum, loses about a quarter of effect
+read_settle_s | LEAVE | short settling trips temperature drift readings

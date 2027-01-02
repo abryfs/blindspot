@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | 18 low was harmless; larger errors show on fill level
+int_fill_ul | LEAVE | even 100 uL low left result normal
+electrode_offset_v | MARK | later drift up gives flat result, unseen
+temp_c | MARK | can drift after thermistor reading and lower the response
+holding_v | LEAVE | 40 mV either way left result normal
+amp_offset_i_pa | LEAVE | moderate error harmless; large error shows in zero-current reading
+dac_gain | MARK | low gain cuts response with readings in range
+cell_count | MARK | too few cells gave flat result, unseen
+capture_suction_mbar | MARK | weak suction gave flat result, unseen
+aperture_res_mohm | LEAVE | harmless when tried; large errors stop the run
+seal_suction_mbar | LEAVE | 150 mbar low was harmless; a failed seal should show
+seal_res_gohm | MARK | poorer seal lowers response while still within accepted range
+leak_offset_pa | MARK | opposite sign could cancel the current; no later check
+breakin_suction_mbar | LEAVE | large errors harmless; failed break-in should show in capacitance
+series_res_mohm | MARK | rise after its reading lowers response, unseen
+membrane_cap_pf | LEAVE | harmless when tried; large errors go out of range
+compound_conc_um | MARK | weak or absent compound has no reading
+dispense_volume_ul | LEAVE | small shortfall harmless; large one shows on dispense reading
+mix_fraction | MARK | poor mixing lowers exposure, with no reading
+command_step_v | MARK | low step gave flat result, unseen
+amp_gain | MARK | low gain shrinks recorded current, unchecked
+filter_fraction | MARK | heavy filtering can remove the peak, unchecked
+adc_gain | MARK | low gain shrinks digitised current, unchecked

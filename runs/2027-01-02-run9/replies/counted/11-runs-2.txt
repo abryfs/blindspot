@@ -1,0 +1,27 @@
+tc_off_c | MARK | A later shift escapes the Curie check; 10 low already cut the result, so larger could flatten it
+tc_gap_mm | LEAVE | 6 mm extra, early or late, left the result about normal
+curie_std_err_c | LEAVE | Only affects the verification reading, not the sample result
+balance_gain | LEAVE | Mostly cancels in percent loss; even the largest late change is about 1%
+checkweight_err_mg | LEAVE | Only affects the check reading
+mfc_gain | MARK | Hidden from the flow readings; 0.8 low already cut the result, and near-zero flow could flatten it
+cylinder_bar | LEAVE | 30 bar was harmless; an empty cylinder should show in the gauge or logged flow
+n2_o2_pct | MARK | No reading sees oxygen; the largest error may remove much of the stabiliser's effect
+seal_leak_ml_min | MARK | 0.9 ml/min gave a flat result with every reading in range
+pan_mg | LEAVE | Tared out, and gross mass is checked
+pan_residue_mg | MARK | Tared residue that burns off during the ramp would look like early sample loss
+hang_drag_frac | LEAVE | At most 0.5% of mass, so little effect on the 5% point
+balance_zero_mg | MARK | A zero shift after taring or drying looks like mass loss and goes unread
+sample_mg | LEAVE | Mass reading limits it, and percent loss normalises it
+moisture_mg | LEAVE | Removed by drying, and large amounts show in the drying loss
+static_mg | MARK | 0.4 low raised the result, so the opposite sign would likely lower it unseen
+treated_frac | MARK | Wrong or diluted sample removes the effect, and no reading checks it
+furnace_c | LEAVE | Hold temperature is checked, and later changes have little left to affect
+heater_frac | LEAVE | A significant loss of power would show in hold, rate or end temperature
+hold_timer_off_min | LEAVE | A somewhat longer or shorter dry at 110 C matters little
+furnace_o2_pct | MARK | Can reach about 1% oxygen, well above the leak case that went flat, with no reading of it
+rate_scale | LEAVE | Errors large enough to matter put the heating rate out of range
+buoyancy_mg | MARK | Up to 1 mg of false mass change on a 10 mg sample, unread
+vibration_mg | LEAVE | Noise large enough to matter exceeds the saved noise limit
+ref_err_c | MARK | The accepted window can hide several degrees of the shift
+cursor_off_pct | MARK | Reading at the wrong loss level moves the temperature greatly, with no check
+smoothing_shift_c | MARK | Can shift the result by tens of degrees with no reading of it

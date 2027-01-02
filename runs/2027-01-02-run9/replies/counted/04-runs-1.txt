@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | thermometer catches real temperature shifts
+bath_c | LEAVE | thermometer read at several steps, so a large shift stops the run
+probe_off_c | MARK | probe offset hides a real temperature error
+fill_mark_ml | LEAVE | level reading bounds it; small dilution only
+bath_ml | LEAVE | level read at s8; small dilution only
+gas_ml_min | LEAVE | flow gauge read at several steps
+gas_co2_pct | MARK | can change later and the pH is only read at s1
+bicarb_mM | LEAVE | pH reading limits the shift
+calcium_mM | LEAVE | affects KCl and compound together; plateau reading catches large errors
+ph_meter_off | MARK | meter offset hides a real pH error
+sens_mv_mm | MARK | a later change lowered the result and passes every reading
+offset_mv | MARK | a later offset can cancel the peak and only the rest reading checks it
+block_mm | LEAVE | scales KCl and compound the same, so the ratio cancels
+strip_mm | LEAVE | ruler reading; cancels in the ratio
+viable_frac | LEAVE | low viability was caught by the KCl plateau reading
+cold_h | LEAVE | affects KCl and compound together, and the plateau reading catches it
+thread_arm_mm | LEAVE | practice run was normal and the KCl reading flagged it
+knot_slip_mm | MARK | a later slip gave a flat result with every reading in range
+load_g | LEAVE | load scale reading bounds it
+beam_off_g | MARK | a later load offset is unread and can cut shortening
+friction_g | MARK | a later friction change is unread and can cut shortening
+equil_min | LEAVE | timer reading bounds it
+kcl_pip_gain | LEAVE | a lower KCl dose raises the percentage, and the plateau reading checks it
+kcl_ul | LEAVE | practice run was normal
+kcl_stock_mM | LEAVE | the plateau reading checks it, and a saturating dose changes little
+kcl_wait_min | LEAVE | a short wait raises the percentage, not lowers it
+wash_left_frac | MARK | residual KCl lowered the result with readings in range
+rest_min | MARK | short rest leaves residual effect, and the timer is only saved
+cpd_pip_gain | MARK | under-dosing the compound has no reading
+cpd_ul | MARK | under-dosing the compound has no reading
+cpd_stock_mM | MARK | a weaker stock has no reading
+cpd_active_frac | MARK | inactive compound has no reading
+cpd_wait_min | MARK | a short wait gave a flat result in the practice run
+hum_mv | LEAVE | adds noise, which does not flatten the peak
+cursor_off_mm | MARK | cursor offset lowered the result with readings in range

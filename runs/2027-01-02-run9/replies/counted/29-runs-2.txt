@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | caliper limits it to a small error, shared by both sets
+glass_id_mm | LEAVE | scales both sets, and set A's range limits the loss to a modest share
+filament_offcentre_mm | LEAVE | checked by eye and shared by both sets
+filament_gain | MARK | a small drift after the ramp may keep heat times in range yet shrink the difference
+ramp_trip_off_units | LEAVE | shifts both programs, and ramp and heat-time readings limit it
+heat_shift_a_units | MARK | a moderate shift may pass the heat time and raise set A resistance
+velocity_off_units | LEAVE | common to both sets, so the velocity step between them remains
+tip_a_um | MARK | a narrower A tip can stay in both ranges and close the gap
+cone_a_deg | MARK | no direct reading, and a narrower A taper raises A resistance
+heat_shift_b_units | MARK | flat at size 10, and a somewhat smaller shift could stay within heat time
+velocity_shift_b_units | MARK | can cancel the treatment itself, and nothing reads velocity
+tip_b_um | MARK | a wider B tip lowers B resistance, and nothing reads it
+cone_b_deg | MARK | practice run was flat with every reading in range
+scope_scale | LEAVE | changes only the microscope readings, not the resistance
+tip_chip_a_um | LEAVE | lowers A resistance, which widens the difference
+tip_chip_b_um | MARK | chipping B after inspection lowers its resistance unseen
+dust_a_frac | MARK | partial blockage raises A resistance and can stay within range
+dust_b_frac | LEAVE | raises B resistance, which does not hide the effect
+internal_mM | LEAVE | osmometer range holds it to a small change
+osmometer_off_mosm | LEAVE | affects only the check, not the resistance
+fill_height_mm | LEAVE | range-checked and has little bearing on resistance
+bubble_a_frac | MARK | can raise A resistance within range and shrink the difference
+bubble_b_frac | LEAVE | raises B resistance, which does not hide the effect
+bath_temp_c | LEAVE | modest loss within the thermometer's accepted range
+wire_kohm | LEAVE | added series resistance cancels or only raises B
+ground_kohm | LEAVE | added series resistance cancels or only raises B
+holder_leak_ns | MARK | a leak arising after set A gave a flat result with readings in range
+pulse_gain | LEAVE | scales both sets, and set A's range limits the loss to a modest share
+current_gain | MARK | a change after set A gave a flat result with readings in range
+electrode_offset_mv | LEAVE | does not alter the pulse-step resistance in practice runs
+clog_a_frac | MARK | raises A resistance and lowered the result with readings in range
+clog_b_frac | LEAVE | raises B resistance, which does not hide the effect
+tip_depth_b_mm | LEAVE | depth within the accepted range barely changes resistance

@@ -1,0 +1,27 @@
+tc_off_c | MARK | a downward drift after the drying check can pass the ramp-end window and take several degrees
+tc_gap_mm | LEAVE | 6 mm made no difference, and large gaps should disturb the temperature checks
+curie_std_err_c | LEAVE | only disturbs the verification reading, not the result
+balance_gain | MARK | a change after taring acts on the 200 mg pan and mimics sample loss
+checkweight_err_mg | LEAVE | only affects the check reading
+mfc_gain | MARK | half flow was harmless, but a near-dead controller could let air in unseen
+cylinder_bar | LEAVE | low pressure should show on the gauge or the logged flow
+n2_o2_pct | LEAVE | largest plausible oxygen level is far below the 1% that did nothing
+seal_leak_ml_min | LEAVE | a plausible leak gives under 1% oxygen
+pan_mg | LEAVE | tared out, and gross mass is checked
+pan_residue_mg | MARK | tared out, then can burn off during the ramp and look like early loss
+hang_drag_frac | MARK | a change after taring acts on the whole pan mass
+balance_zero_mg | MARK | a later downward shift gave a flat result with all readings in range
+sample_mg | LEAVE | the mass window is checked, and percentage loss hardly depends on it
+moisture_mg | LEAVE | removed by drying, and large amounts show in the drying loss
+static_mg | MARK | a downward error raised the result, so a positive charge would lower it unseen
+treated_frac | MARK | untreated powder removes the effect and no reading shows it
+furnace_c | LEAVE | the hold temperature reading catches it, and it matters little afterwards
+heater_frac | LEAVE | the heating rate and end temperature would show it
+hold_timer_off_min | LEAVE | logged, and drying time matters little
+furnace_o2_pct | LEAVE | 1% oxygen gave a normal result
+rate_scale | LEAVE | the rate from the temperature trace should catch it
+buoyancy_mg | MARK | upward raised the result, so downward would lower it with no reading showing it
+vibration_mg | LEAVE | large vibration shows in the noise reading
+ref_err_c | MARK | an error within the reference window can remove several degrees of shift
+cursor_off_pct | MARK | reading at a lower loss level lowers the temperature, with no check
+smoothing_shift_c | MARK | shifts the result directly, and no reading shows it

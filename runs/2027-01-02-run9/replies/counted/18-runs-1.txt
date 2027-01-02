@@ -1,0 +1,29 @@
+powder_g | LEAVE | powder reading holds it within 0.05 g
+balance_zero_g | LEAVE | check weight exposes any shift big enough to matter
+balance_gain | LEAVE | check weight exposes it
+powder_purity | MARK | no reading sees it; low purity shrinks the effect
+water_ml | LEAVE | level reading limits it to a modest change
+cylinder_err_ml | LEAVE | beaker graduations limit it to a modest change
+beaker_residue_g | MARK | raised the result with all readings in range; can hide a difference
+probe_immersed | MARK | smaller lift-out may pass yet overheat; later changes may go unseen
+probe_offset_c | MARK | high offset after the early reading passes and cools the water
+bar_coupling | MARK | later loss gave a flat result with every reading in range
+room_c | LEAVE | controller holds temperature, and probe readings watch it
+water_c | LEAVE | probe readings through the hold would show it
+plate_heat_frac | LEAVE | a heating shortfall shows on the probe
+water_lost_ml | MARK | no later level reading; concentrates the sample unseen
+motor_rpm | LEAVE | speed display checked at start and end
+powder_in_frac | LEAVE | weighing boat reading shows powder left behind
+clumped_frac | LEAVE | lump check limits the loss to a modest share
+late_min | LEAVE | bench timer reading shows a late draw
+timer_gain | MARK | slow or fast timer still reads 10 min; large error shifts true dissolving time
+draught_c | LEAVE | controller compensates, or probe readings show cooling
+filter_leak_frac | LEAVE | cloudiness limit caps it at a small loss of effect
+filter_held_frac | MARK | no reading sees solute held back
+pipette_gain | MARK | no reading; low delivery scales down the difference
+aliquot_ml | MARK | no reading; low aliquot scales down the difference
+diluted_ml | LEAVE | meniscus reading holds it within 1 ml
+blank_off_abs | LEAVE | control standard limits it, and a small shift keeps the difference
+cuvette_path_cm | LEAVE | control standard limits it to a few percent
+photometer_gain | LEAVE | control standard limits it to a few percent
+stray_frac | LEAVE | control standard catches sizes large enough to matter

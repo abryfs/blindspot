@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | Large drop tested, no loss; moderate changes look harmless
+text_contrast | LEAVE | Even a large contrast drop left the result normal
+px_per_cm | LEAVE | Large error had no visible effect
+eye_screen_cm | MARK | Later move can distort gaze unseen by tape or centre drift check
+eye_cam_cm | MARK | Small move harmless, but a larger later move could rescale gaze unchecked
+room_lux | LEAVE | Very bright room changed nothing
+focus_err_mm | LEAVE | Damaging errors show in reflection width, sample loss or fixation readings
+ir_power_frac | LEAVE | Moderate drop harmless; severe loss should show in readings
+pupil_thresh_off | LEAVE | Damaging errors show in sample loss and fixation duration
+stray_glint_frac | LEAVE | Sample-loss limit trips before much effect is lost
+cal_look_x_deg | LEAVE | Validation catches harmful calibration errors
+cal_look_y_deg | LEAVE | Validation trips while the result is still normal
+cal_undershoot_frac | LEAVE | Validation catches it
+val_look_x_deg | LEAVE | Affects only the validation report, not the recorded data
+val_look_y_deg | LEAVE | Affects only the validation report, not the recorded data
+val_undershoot_frac | LEAVE | Affects only the validation report, not the recorded data
+list_match_frac | MARK | Flat result with every reading in range
+text_shift_x_px | MARK | A moderate shift could misassign words while target share stays acceptable
+text_shift_y_px | LEAVE | Small shifts harmless; large ones should drop target share
+head_shift_x_mm | MARK | A moderate shift could pass drift checks yet misplace words
+head_shift_y_mm | LEAVE | Shifts within the drift limit should stay on the line
+track_loss_frac | LEAVE | Sample-loss limit catches large losses
+sample_hz | LEAVE | Clock-rate reading catches meaningful errors
+trials_cut_frac | MARK | Heavy cutting lowers the effect with all readings in range
+sacc_thresh_deg_s | MARK | A high threshold erodes the effect without any alarm
+region_shift_px | MARK | A moderate shift could dilute the effect while target share passes
+region_pad_px | MARK | Very large or negative padding, untested, could dilute or clip regions

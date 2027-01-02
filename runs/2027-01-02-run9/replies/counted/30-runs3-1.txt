@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA-based mixing and loading control compensate
+lysate_treat_mg_ml | LEAVE | low values stop the run; mixing compensates
+bca_std_ratio | LEAVE | affects both lanes alike; slope is checked
+bca_interf_treat_abs | LEAVE | loading control corrects it; large errors show in Ponceau or BCA
+heat_block_off_c | LEAVE | hits both lanes alike; 20 C low was harmless
+mix_ctrl_ug_ul | LEAVE | normalisation corrects it; gross mismatch shows in Ponceau
+mix_treat_ug_ul | LEAVE | normalisation corrects it; gross mismatch shows in Ponceau
+load_pipette_ratio | LEAVE | loading control corrects volume differences
+load_ctrl_ul | LEAVE | loading control corrects it; large errors show in Ponceau
+load_treat_ul | LEAVE | 10 uL extra was harmless; normalisation covers it
+running_buffer_x | LEAVE | shows in gel current
+gel_volts_off | LEAVE | affects both lanes; dye front and current check it
+dye_front_mm | LEAVE | ruler limits catch a bad run
+transfer_buffer_x | LEAVE | shows in transfer current
+methanol_frac | LEAVE | acts on both lanes; moderate error was harmless
+transfer_volts_off | LEAVE | acts on both lanes; gross faults show in current or ladder
+tank_c | LEAVE | acts on both lanes; 30 C high was harmless
+bubble_target_ctrl_frac | MARK | removes control target signal only, unseen by any reading
+bubble_target_treat_frac | MARK | removes treated target signal only, unseen by any reading
+pvdf_wetted_frac | LEAVE | moderate loss was harmless; large loss should show on ladder
+memb_ctrl_ug | LEAVE | normalisation covers it; large excess flags the loading ratio
+memb_treat_ug | LEAVE | normalisation covers it; large excess flags the loading ratio
+ponceau_strength | LEAVE | only changes how the check stain looks
+milk_pct | LEAVE | acts on both lanes alike
+block_time_off_min | LEAVE | acts on both lanes; short block was harmless
+membrane_moist_frac | LEAVE | 30% drying was harmless, before or after the reading
+target_ab_ug_ml | MARK | very low loses the target, very high may saturate it; no reading sees the target
+ref_ab_ug_ml | LEAVE | loading band count limits catch gross errors
+target_ab_activity | MARK | a dead antibody loses the target while loading bands look fine
+ref_ab_activity | LEAVE | loading band counts catch weak or saturated signal
+cold_room_c | LEAVE | acts on both lanes; door display and logger check it
+cold_room_sensor_off_c | LEAVE | temperature shift acts on both lanes alike
+tray_cover_frac | LEAVE | 18% uncovered was harmless, before or after the reading
+secondary_ug_ml | LEAVE | excess was harmless; gross errors should show in loading counts
+wash_tween_pct | LEAVE | mainly background, which is checked
+wash_time_off_min | LEAVE | acts on both lanes; background is checked
+azide_mm | LEAVE | strong HRP inhibition should drop loading counts
+hrp_activity | LEAVE | shared by all bands; loading counts catch gross loss
+peroxide_frac | LEAVE | shared by all bands; loading counts catch gross loss
+ecl_activity | LEAVE | shared by all bands; loading counts catch gross loss
+ecl_ml | LEAVE | volume reading stops large errors
+ecl_wait_min | LEAVE | long waits drop loading counts out of range
+ecl_cover_target_treat_frac | MARK | dims only the treated target, unseen by any reading
+ccd_c | LEAVE | display and background readings cover it
+ccd_sensor_off_c | LEAVE | acts on the whole image; background is checked
+focus_off_mm | LEAVE | acts on both lanes; severe blur should lower peak counts
+flat_field_target_treat_ratio | MARK | directly scales treated against control target, unseen
+stray_light_cps | LEAVE | 100 cps was harmless, and more exceeds the background limit
+roi_target_treat_shift_mm | MARK | misplaced box loses treated target signal, unseen
+shutter_time_ratio | LEAVE | same for all bands; count limits catch gross errors

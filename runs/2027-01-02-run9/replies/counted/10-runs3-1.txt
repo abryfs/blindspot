@@ -1,0 +1,25 @@
+stock_ng_ul | LEAVE | Stock reading limits the range; shearing is only mildly sensitive to concentration
+stock_length_bp | LEAVE | Longer DNA was harmless; degraded DNA would tend to raise the fraction rather than flatten it (untested)
+fluorometer_gain | LEAVE | A 0.4 drop left the result normal
+dna_ul | LEAVE | A large excess was harmless; the level check limits bigger errors
+te_ul | LEAVE | The level check limits it, and concentration has little effect
+pipette_gain | LEAVE | Volume and concentration shifts this allows should matter little
+bath_c | LEAVE | A 10 C rise left the result normal
+thermometer_off_c | LEAVE | Only the temperature reading changes; the result stayed normal
+ice_gap_frac | LEAVE | A large gap left the result normal
+tip_height_mm | MARK | A large rise kills the result; a mid-sized shift after the visual checks might pass the remaining readings
+wall_gap_mm | LEAVE | A near-touching tip still gave a normal result
+amplitude_gain | LEAVE | Losses large enough to matter push power or energy out of range
+tip_pitting_frac | LEAVE | Damaging levels trip the energy or visual reading
+joint_loose_frac | MARK | A late loosening lowers the result with readings in range
+pulse_on_s | LEAVE | A small shortening was harmless; larger ones should show in timing or energy
+pulse_off_s | LEAVE | A 10 s shortening left the result normal
+foam_frac | MARK | Foaming after the visual check lowers the result unseen
+cycles_done | LEAVE | The cycle counter catches it, and losing 10 cycles was harmless
+lost_ul | LEAVE | Happens after shearing, and the level check catches large losses
+sample_load_ul | LEAVE | The result is a percentage, and loading limits are checked
+buffer_load_ul | LEAVE | Has little effect on a percentage, and the level is checked
+unmixed_frac | LEAVE | Half unmixed still gave a normal result
+ladder_scale | MARK | Sizing shifted upward lowers the result with all readings in range
+dye_gain | LEAVE | Cancels in a percentage, and the marker height is checked
+baseline_fu | MARK | A small offset was harmless, but a larger one could dilute the percentage while staying in range (untested)

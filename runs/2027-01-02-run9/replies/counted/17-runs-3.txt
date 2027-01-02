@@ -1,0 +1,37 @@
+room_c | LEAVE | temperature compensation absorbs room changes
+bath_c | LEAVE | compensated, and temperature readings catch large shifts
+bath_control_off_c | LEAVE | same as bath temperature, little effect on result
+bath_therm_off_c | LEAVE | little effect on the compensated result
+cell_k_per_cm | LEAVE | calibration absorbs it or shows it
+plate_fouling_ohm | LEAVE | late fouling at maximum takes only about a tenth
+lead_ohm | LEAVE | even at maximum, only a few percent
+leak_us | LEAVE | adds conductance, so cannot hide much effect
+rinse_us | LEAVE | carries little, and would raise the reading
+meter_gain | MARK | drop after the check standard goes unseen
+std_us25 | LEAVE | 500 check or cell constant exposes it
+std_ml | LEAVE | level reading limits it, little effect
+std_beaker_water_ml | LEAVE | raises result; check standard catches it
+std_wait_min | LEAVE | temperature is compensated, timer bounds it
+std_c | LEAVE | compensated, and display catches large errors
+cal_depth_mm | LEAVE | check standard would show a bad calibration
+cal_bubble_frac | LEAVE | pushes result up, and check catches it
+cal_carry_ml | LEAVE | pushes result up, and check catches it
+cal_settle_s | LEAVE | calibration shift is limited by the check standard
+probe_therm_off_c | LEAVE | temperature and check readings bound the loss
+chk_us25 | LEAVE | affects only the check, not the result
+chk_lag_c | LEAVE | affects only the check reading
+chk_bubble_frac | LEAVE | affects only the check reading
+chk_carry_ml | LEAVE | affects only the check reading
+sample_ml | LEAVE | balance reading catches meaningful errors
+pipette_off_ml | LEAVE | balance reading catches meaningful errors
+diluent_ml | LEAVE | final balance reading limits it
+mix_frac | MARK | poor mixing leaves weight and level normal
+balance_off_g | LEAVE | changes the readings, not the sample
+sample_wait_min | LEAVE | temperature compensated, timer bounds it
+sample_poured_ml | LEAVE | level range bounds it, conductivity unaffected
+sample_beaker_water_ml | LEAVE | level reading limits dilution to about a tenth
+sample_c | LEAVE | compensation holds, display catches large errors
+read_depth_mm | MARK | practice run gave flat with all readings normal
+read_bubble_frac | MARK | bubbles lower reading and nothing checks it
+read_carry_ml | MARK | large carried water dilutes sample unnoticed
+read_settle_s | LEAVE | short settling raises result and shows in temperature

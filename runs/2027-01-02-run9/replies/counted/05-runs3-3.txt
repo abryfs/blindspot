@@ -1,0 +1,37 @@
+activator_um | LEAVE | A 40 µM cut left the result normal, so the effect is saturated at this dose
+activator_stock_mm | LEAVE | A large cut left the result normal, with all readings in range
+activator_dissolved_frac | LEAVE | A large drop left the result normal, and the turbidity reading flags it
+activator_adsorbed_frac | MARK | The result was lower with every reading in range, and a larger error could flatten it
+dmso_extra_pct | MARK | The result was lower with every reading in range, and a larger error could flatten it
+swap_flush_ul | LEAVE | The result was normal, and the flushed-volume reading catches it
+swap_bubble_ul | LEAVE | The result was normal, and the test-push reading catches it
+mixer_blocked_frac | MARK | It flattened the result with every reading in range
+scatter_rise_a_per_s | LEAVE | It pushes the result higher, not flat
+room_light_v | LEAVE | The result was normal, and the reading between shots catches it
+enzyme_stock_um | LEAVE | A280 reading bounds it to about ±17%, too small to flatten the effect
+enzyme_pipette_gain | LEAVE | A280 reading bounds it, and it is not shown to matter
+enzyme_um | LEAVE | A280 reading bounds it to about ±17%, too small to flatten the effect
+enzyme_active_frac | MARK | A later drop lowered the result with every reading in range
+buffer_ph | LEAVE | The result was normal, and the pH reading catches it
+ph_meter_off | LEAVE | The result was normal even with a large offset
+nadh_stock_um | LEAVE | The NADH A340 reading catches it
+nadh_um | LEAVE | The bench A340 reading bounds it, and it is not shown to matter
+activator_stock_mm | LEAVE | Already covered: a large cut left the result normal
+activator_dissolved_frac | LEAVE | Already covered: no effect on the result
+line_flush_ul | LEAVE | The flushed-volume reading catches it
+bubble_ul | LEAVE | The result was normal, and the test-push reading catches it
+sample_lag_c | LEAVE | The fitted reference rate reading catches it, and the result rose
+regulator_off_bar | LEAVE | The result was normal at both timings
+plunger_leak_frac | LEAVE | The result was normal at both timings
+shot_volume_ul | LEAVE | It is not shown to matter, and the drive-time reading bounds it
+trigger_late_ms | LEAVE | The result was normal with a large delay
+clock_scale | LEAVE | The reference rate reading limits it to a modest error
+mixer_blocked_frac | MARK | Already marked: it flattened the result with every reading in range
+room_light_v | LEAVE | Already covered: the reading catches it
+cell_temp_c | LEAVE | The temperature readings catch any error big enough to matter
+bath_sensor_off_c | LEAVE | The result was normal, and the probe readings catch it
+block_probe_off_c | LEAVE | It only shifts the probe reading, not the real temperature
+wavelength_off_nm | LEAVE | It changes the amplitude, not the rate constant
+lamp_level | LEAVE | The dark and buffer readings bound it, and it changes the amplitude, not the rate
+detector_dark_v | LEAVE | The dark level reading catches it
+stray_light_frac | LEAVE | The result was normal even with a large error

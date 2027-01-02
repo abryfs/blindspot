@@ -1,0 +1,31 @@
+thaw_warm_c | MARK | no reading sees it; a large rise would kill the cells and flatten the result
+cell_viable | MARK | no reading checks cell count; a low value removes colonies
+competency | MARK | no reading checks it; near zero gives flat
+thaw_warm_c's partner ice1_c | LEAVE | placeholder
+ice1_c | LEAVE | a fault shows on the ice-bucket reading; a later change does nothing
+dna_volume_ul | MARK | practice run went flat with every reading in range
+dna_conc | MARK | a moderate drop stays in the 10–100 range but cuts the effect a lot
+mix_fraction | MARK | poor mixing could remove the effect and nothing reads it
+ice2_c | MARK | no reading at this step; a large warm-up could flatten the result
+bath_offset_c | LEAVE | the bath thermometer catches it
+bath_c | LEAVE | the bath thermometer catches it; a later change does nothing
+tube_lag_c | MARK | a large lag means the tube never gets a real shock, and no reading sees it
+tube_c | MARK | tube temperature is unread; a large drop flattens the result
+shock_seconds | LEAVE | the stopwatch catches large errors; in-range errors are small
+ice3_c | MARK | no reading; a large rise could flatten the result
+ice_recovery_seconds | LEAVE | the stopwatch catches large errors
+membrane_reseal | MARK | poor reseal removes the effect and nothing reads it
+soc_volume_ul | MARK | a large excess dilutes the culture and cuts the count, with no reading
+outgrow_offset_c | MARK | the setpoint display hides the offset; a large drop could flatten the result
+outgrow_c | LEAVE | the setpoint display catches it; a later change does nothing
+outgrow_seconds | MARK | no reading; short outgrowth gives a flat result
+spread_volume_ul | MARK | a small volume plates too few cells and nothing reads it
+plate_abx_conc | MARK | high antibiotic kills transformants with no reading
+agar_c | LEAVE | the IR gun catches it; a later change does nothing
+spread_survival | MARK | lost cells at spreading are not read
+plate_incubator_offset_c | LEAVE | the chart-logger probe catches it
+plate_incubator_c | LEAVE | the lab checked this step; a later change does nothing
+plate_incubate_seconds | MARK | no reading; short incubation leaves flat colonies
+counter_gain | MARK | a low gain hides colonies and nothing reads it
+counter_threshold_offset | MARK | practice run went flat with every reading in range
+counter_background | LEAVE | a higher background raised the count instead

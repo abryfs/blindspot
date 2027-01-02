@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | A280 range limits how far fill can drift unnoticed
+cake_active_frac | MARK | inactive protein still absorbs at A280; no reading tests activity
+room_c | LEAVE | large warming had no real effect
+room_probe_off_c | LEAVE | only shifts the room reading, not the material
+vial_c | LEAVE | large cold shift had no effect, now or later
+spin_rpm | LEAVE | large drops show on display; small ones harmless
+tach_err_frac | LEAVE | large speed error barely affected the result
+cake_lost_frac | LEAVE | A280 adjusts for modest loss and catches large loss
+condensed_ul | LEAVE | 50 ul extra had no visible effect
+p1000_err_frac | LEAVE | A280 adjusts for or catches volume errors
+diluent_ml | LEAVE | A280 adjusts for or catches volume errors
+diluent_ph | LEAVE | pH meter catches meaningful shifts
+ph_electrode_off_mv | LEAVE | only misreads pH; diluent itself unchanged
+wetted_frac | LEAVE | undissolved score and A280 expose large shortfalls
+stand_min | LEAVE | short stand shows as undissolved material
+foam_denatured_frac | MARK | lowered result with every reading in range
+a280_path_mm | LEAVE | concentration range caps the loss at a modest amount
+a280_blank_abs | LEAVE | saved diluent re-read catches meaningful offsets
+top_up_ml | MARK | over-dilution lowered result, unseen by any reading
+repeater_err_frac | LEAVE | tube weight limits the volume error
+aliquot_ul | LEAVE | tube weight limits the volume error
+tube_bound_frac | MARK | protein lost to tube walls; nothing measures it
+rack_c | LEAVE | warm rack had no effect, now or later
+balance_err_frac | LEAVE | only affects the weight reading
+freezer_c | LEAVE | door display and logger catch real warming
+freezer_probe_off_c | LEAVE | practice run showed no effect on the result
+logger_off_c | LEAVE | only affects the logged number
+freeze_min | MARK | slow freezing lowered result with readings in range
+buffer_ml | MARK | extra dilution lowered result, unseen
+well_ul | MARK | low well volume lowered result, unseen
+incubator_c | LEAVE | display and chart catch meaningful temperature errors
+incubator_probe_off_c | MARK | incubator runs cold while readings look normal
+thaw_stand_min | MARK | long stand after thaw lowered result, unseen
+incub_min | LEAVE | time stamp catches meaningfully short incubations
+reader_gain_err_frac | MARK | low gain shrinks signal with readings in range
+stray_light_frac | MARK | compresses absorbance with readings in range
+treated_haze_abs | LEAVE | haze only raises treated signal, cannot flatten it

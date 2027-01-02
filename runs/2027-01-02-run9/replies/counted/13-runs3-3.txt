@@ -1,0 +1,21 @@
+water_temp_c | MARK | Untried; can shift after the last temperature reading, leaving the end-point unchecked
+salinity_psu | LEAVE | Accepted range limits it to a small solubility error
+baro_kpa | MARK | Untried; a large change after s1 goes unread and could bias the end-point
+dye_ksv | LEAVE | Result normal both ways; large errors trip the span phase
+phase_offset_deg | LEAVE | Result normal both ways; large errors should trip the phase readings
+optode_gain | LEAVE | Result normal both ways at tested size
+zero_residual_sat | LEAVE | Raises the result, and large errors trip the zero phase
+air_sat_true | LEAVE | Raises the result, and baseline readings catch it
+air_cal_temp_c | LEAVE | Result normal; saved temperature limits it
+humidity_frac | LEAVE | Even a large error left the result normal
+chamber_vol_ml | LEAVE | Fill-volume range keeps the effect on the result small
+seal_leak_umol_per_h | LEAVE | Within the leak-test limit it only lowers the result modestly
+stir_mix | LEAVE | Raises the result, and the mixing reading limits it
+baseline_sat_true | LEAVE | Untried; the baseline saturation reading should expose a meaningful drop
+sensor_temp_offset_c | LEAVE | Large offset left result normal; logger temperature should bound it
+baseline_lag_sat | MARK | Lowered the result in range; slightly larger errors may still pass
+incubation_h | LEAVE | Logged-time limits keep any loss small
+microbial_umol_per_h | LEAVE | Can only go up, which raised the result
+logger_clock_gain | LEAVE | Logged-time limits keep any loss to about a tenth
+optode_drift_sat | MARK | Flattened the result with every reading in range
+end_read_offset_sat | MARK | Flattened the result with every reading in range

@@ -1,0 +1,27 @@
+tc_off_c | MARK | A later drift lowered the result with every reading in range; larger drifts would erase it.
+tc_gap_mm | LEAVE | A 4 mm increase changed nothing, either at its step or later.
+curie_std_err_c | LEAVE | A 3 C error left the result normal and tripped the Curie reading.
+balance_gain | LEAVE | The check weight catches it at s1, and a later gain error largely cancels in percent loss.
+checkweight_err_mg | LEAVE | It only affects the balance check, not the result.
+mfc_gain | MARK | Untested at large losses of flow, where air could get in while the display may still read normal.
+cylinder_bar | LEAVE | A 90 bar drop was harmless, and running empty should show on the gauge or flow log.
+n2_o2_pct | MARK | Oxygen in the gas lowered the result with no reading out of range.
+seal_leak_ml_min | MARK | It gave a flat result with every reading in range.
+pan_mg | LEAVE | The pan mass is tared out.
+pan_residue_mg | MARK | Untested; residue burning off during the ramp would look like early sample loss.
+hang_drag_frac | MARK | A change after taring gave a flat result unnoticed.
+balance_zero_mg | MARK | A later zero shift gave a flat result unnoticed.
+sample_mg | LEAVE | A low load was harmless, and large errors trip the mass reading.
+moisture_mg | LEAVE | Drying removes it, and large amounts trip the drying loss reading.
+static_mg | MARK | It gave a flat result with every reading in range.
+treated_frac | MARK | Untreated material would dilute the effect, and no reading checks it.
+furnace_c | LEAVE | Overheating during the hold trips the thermocouple reading, and a later change was harmless.
+heater_frac | LEAVE | A 30% power loss was harmless, and bigger losses should show in the ramp readings.
+hold_timer_off_min | LEAVE | Small errors were harmless, and larger ones show in the hold length.
+furnace_o2_pct | LEAVE | The largest possible error left the result normal.
+rate_scale | LEAVE | Small errors matter little, and large ones should trip the heating rate reading.
+buoyancy_mg | MARK | The opposite direction to the one tested would mimic early mass loss.
+vibration_mg | LEAVE | Noise large enough to matter should show in the saved noise reading.
+ref_err_c | MARK | An error within the accepted reference range lowered the result.
+cursor_off_pct | MARK | It lowered the result unnoticed, and larger errors could flatten it.
+smoothing_shift_c | MARK | It lowered the result unnoticed, and larger errors could flatten it.

@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | Caliper stops large errors; small ones affect both sets alike
+glass_id_mm | LEAVE | Large shift ran normal; acts on both sets alike
+filament_offcentre_mm | LEAVE | Centring reading catches it; affects both sets
+filament_gain | MARK | Small drop between pulls would shift only set B, likely within range
+ramp_trip_off_units | LEAVE | Shifts both sets; heat-on time limits the loss
+heat_shift_a_units | MARK | Practice run went flat with all readings in range
+velocity_off_units | LEAVE | Common to both sets; large errors show in heat-on time
+tip_a_um | MARK | Narrower A tip shrinks difference while readings pass
+cone_a_deg | MARK | No direct reading; narrower A cone could raise its resistance
+heat_shift_b_units | MARK | Flat at 10 units low, all readings in range
+velocity_shift_b_units | MARK | This is the treatment itself; a moderate loss could pass heat-on time
+tip_b_um | MARK | Flat with all readings in range
+cone_b_deg | MARK | Flat at 1.4 degrees with all readings in range
+scope_scale | LEAVE | Changes only the inspection readings, not the resistances
+tip_chip_a_um | LEAVE | Chipping A lowers its resistance, which does not hide the effect
+tip_chip_b_um | MARK | Flat with all readings in range, including later chipping
+dust_a_frac | MARK | Raises A resistance, shrinking the difference
+dust_b_frac | LEAVE | Raises B resistance, which enlarges the difference
+internal_mM | LEAVE | Osmometer limits it tightly; affects both sets
+osmometer_off_mosm | LEAVE | Changes only the reading, not the solution
+fill_height_mm | LEAVE | Checked by eye; little bearing on resistance
+bubble_a_frac | MARK | Raises A resistance, shrinking the difference
+bubble_b_frac | LEAVE | Practice run raised the result
+bath_temp_c | LEAVE | Changes within thermometer range have a modest effect
+wire_kohm | LEAVE | Adds very little series resistance at these sizes
+ground_kohm | LEAVE | Adds very little series resistance at these sizes
+holder_leak_ns | MARK | Large leak went flat with all readings in range
+pulse_gain | MARK | Larger gain error scales down the difference and can pass the seal check
+current_gain | MARK | Later change went flat with all readings in range
+electrode_offset_mv | LEAVE | Nulled or harmless to the pulse measurement
+clog_a_frac | MARK | Raises A resistance, shrinking the difference
+clog_b_frac | LEAVE | Raises B resistance, which enlarges the difference
+tip_depth_b_mm | LEAVE | Large shift ran normal

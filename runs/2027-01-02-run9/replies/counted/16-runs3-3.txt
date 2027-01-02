@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | meter, calibration or resistor recheck catches a meaningful drop
+meter_off_v | LEAVE | only affects the meter reading, not the recorded signal
+amp_zero_us | LEAVE | a constant offset cancels in the arousing minus neutral difference
+amp_gain_err | LEAVE | calibration or the resistor recheck shows a large gain error
+ref_resistor_kohm | LEAVE | calibration factor limits limit the error to a few percent
+electrode_area_cm2 | MARK | practice run went flat with all readings in range
+electrode_contact_frac | MARK | lowered the result unseen, and larger faults would lose more
+gel_salt_molar | MARK | result follows salt level, so weak gel likely lowers it unseen
+electrode_bias_mv | MARK | can drift after the gel check and oppose the excitation voltage
+skin_residue_frac | MARK | lowered the result with all readings in range
+site_off_cm | MARK | a smaller misplacement could pass the level checks and still lose response
+room_temp_c | MARK | cooling after the display reading lowers the result unseen
+room_thermostat_off_c | MARK | shifts real temperature unseen, so a cold offset would lower the result
+room_humidity_pct | LEAVE | likely only a minor influence on the response (untested)
+gel_soak_min | LEAVE | the clock reading catches soak times short enough to matter
+lead_series_kohm | MARK | lowered the result with all readings in range
+lead_leak_us | LEAVE | practice runs showed no loss even at the largest size
+mains_pickup_us | LEAVE | smoothing should remove ripple from the scored responses
+adc_top_us | MARK | a ceiling just above resting level could clip responses and still pass checks
+marker_lag_s | MARK | a moderate lag could keep peak time in range while missing responses
+clock_rate_err | MARK | moderate drift could lose later trials while median peak time stays in range
+screen_lum_cd | MARK | a dim screen gave a flat result with all readings in range
+view_distance_cm | MARK | can change after the tape check and weaken the pictures' effect
+hand_motion_us | LEAVE | motion large enough to matter shows as jumps or rejected trials
+trial_interval_s | LEAVE | the trace length reading catches meaningful changes
+arousing_shown | MARK | practice run went flat with all readings in range
+neutral_shown | MARK | same route as arousing count, diluting the contrast
+label_swap_frac | MARK | practice run went flat with all readings in range
+file_saved_frac | LEAVE | marker count and trace length catch meaningful data loss
+file_marker_shift_s | MARK | a moderate shift could stay within the peak time range and miss responses
+score_window_err_s | MARK | practice run went flat with all readings in range
+smooth_width_s | MARK | heavy smoothing gave a flat result with all readings in range
+artefact_missed_frac | LEAVE | practice run showed no loss even when most artefacts were missed

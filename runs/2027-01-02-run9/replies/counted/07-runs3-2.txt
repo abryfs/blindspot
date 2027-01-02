@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | pressure readings limit it; internal standard ratio cancels
+pressure_sensor_error_kpa | LEAVE | flow shifts cancel in ratio; retention times checked
+column_length_m | LEAVE | mainly shifts retention, which is checked
+inlet_leak_ml_min | LEAVE | 20 ml/min leak left result normal
+inlet_c | LEAVE | display limited; affects both peaks alike
+inlet_sensor_error_c | LEAVE | affects sample and standard alike
+hydrogen_ml_min | LEAVE | response change cancels in ratio
+air_ml_min | LEAVE | response change cancels in ratio
+fid_gain | LEAVE | cancels in ratio; large drops fail areas
+fid_background_pa | LEAVE | baseline reading catches it; little effect on ratio
+ethanol_weighed_mg | LEAVE | balance reading allows only 2%
+balance_error_mg | LEAVE | check weight limits it to trivial size
+ethanol_purity_frac | LEAVE | lower purity raises the result, not hides effect
+stock_flask_ml | LEAVE | only a tiny error is plausible within the mark
+std_aliquot_ml | MARK | high aliquot lowers result with readings in range
+is_conc_mg_l | LEAVE | same solution in both vials, cancels
+pipette_error_frac | LEAVE | cancels; 18% error left result normal
+sample_ml | LEAVE | level check limits loss to about 10%
+std_ml | MARK | overfill within level limits lowers result considerably
+is_in_sample_ml | MARK | excess within area limits lowers result considerably
+is_in_std_ml | MARK | shortfall within area limits lowers result considerably
+sample_salt_g | LEAVE | salt reading keeps the effect small
+sample_cap_slack_mm | LEAVE | leak hits both analytes; large slack is caught
+std_cap_slack_mm | LEAVE | leak largely cancels in ratio; cap check
+sample_uncapped_min | LEAVE | 100 minutes left result normal
+stray_ethanol_mg_l | LEAVE | raises the result, does not flatten it
+hs_oven_c | LEAVE | display limited; ratio cancels
+hs_sensor_error_c | LEAVE | ratio cancels; large error fails areas
+hs_time_min | LEAVE | logged, and result barely changes
+shake_rpm | LEAVE | halting shaking left result normal
+vial_pressure_kpa | LEAVE | pressure readings limit it; ratio cancels
+vial_gauge_error_kpa | LEAVE | affects both vials and both peaks alike
+loop_ml | LEAVE | same loop for all, cancels
+needle_block_frac | LEAVE | both peaks fall together, ratio holds
+carryover_frac | LEAVE | adds ethanol; blank run catches it
+transfer_line_c | LEAVE | display limited; little effect on ratio
+transfer_sensor_error_c | LEAVE | 75 C error left result normal
+col_oven_c | LEAVE | retention and display checks limit it
+col_oven_sensor_error_c | LEAVE | retention times catch large errors
+split_vent_ml_min | LEAVE | ratio cancels; large change fails areas
+split_sensor_error_ml_min | LEAVE | split change cancels in ratio
+phase_retention_rel | LEAVE | harmful shift fails retention or area checks
+start_signal_delay_min | LEAVE | small delay harmless; large shifts retention checks
+baseline_draw_error_pa | MARK | low baseline lowers result, no reading flags it
+peak_cut_frac | MARK | lowers result silently; larger cuts remove more
+detector_noise_pa | LEAVE | noise reading flags it; result stayed normal

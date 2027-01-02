@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | an odd shift likely mislabels groups like sort lag 1; the even shift of 48 hid this
+hand_swapped_frac | MARK | tubes swapped before labelling carry wrong identities that no reading can see
+tubes_loaded | LEAVE | photocell stops any missing tube
+sample_ml | LEAVE | fill check bounds it, and a small shortfall did no harm
+printhead_c | LEAVE | thermistor and scan checks catch harmful values
+printhead_sensor_off_c | LEAVE | a large offset trips decode and count readings; little effect on result
+label_feed_off_mm | LEAVE | misfeeds show in decode and rack counts
+dead_dots_frac | LEAVE | unreadable codes show at the scanner
+print_contrast | LEAVE | low contrast trips scanner readings; result held
+label_skew_deg | LEAVE | bad skew would show as failed decodes
+label_lag_tubes | LEAVE | code-to-position mismatch stops the run
+line_bar | LEAVE | air gauges catch it; result held
+gauge_off_bar | LEAVE | rack count caught a large offset; result held
+label_adhesion_frac | LEAVE | 30% loss left the result normal
+scan_focus_off_mm | LEAVE | decode reading catches it
+scanner_window_clear_frac | LEAVE | early fault trips readings; late fault left result normal
+tube_turns | LEAVE | too few turns would fail decoding
+gripper_x_off_mm | LEAVE | lost tubes trip the output count
+sort_lag_tubes | MARK | lag of 1 gave a flat result with all readings in range
+racks_swapped_frac | MARK | swapped groups cancel the effect without changing any count
+deck_c | LEAVE | start display and temperature log show warming
+deck_sensor_off_c | MARK | hides a warm deck; result fell with all readings in range
+treated_bay_extra_c | MARK | warms only treated tubes, unseen; larger sizes would lose more
+hold_h | LEAVE | damaging hold times show in the saved hold time
+pipette_off_ul | LEAVE | quality control sample catches large errors
+aliquot_ul | LEAVE | aspiration trace limits how large an unseen error can be
+mix_turns | MARK | poor mixing lowered the result with all readings in range
+lamp_rel | LEAVE | lamp reading bounds it; result held
+blank_au | LEAVE | blank reading bounds it; result held
+colour_yield_rel | LEAVE | quality control sample catches it
+stray_light_frac | LEAVE | even the largest error left the result normal

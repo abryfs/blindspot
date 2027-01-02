@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | hits both alike; pump time and logs limit it
+ec_std_ms | LEAVE | shared strength shift, bounded by cell factor and run time
+std_temp_c | LEAVE | small shared compensation error
+probe_temp_off_c | LEAVE | small shared effect, temperature readings limit it
+ph_slope_mv | MARK | later drift shifts true pH unseen by the same probe
+ph_offset_mv | MARK | later drift lowered the result with readings in range
+ph_buffer7 | MARK | shifts true pH while calibration and controller look normal
+ph_buffer4 | LEAVE | little pH shift within accepted slope
+fill_meter_gain | LEAVE | sight tubes bound it, shared by both
+ctrl_water_l | LEAVE | sight tube keeps the change small
+treat_water_l | LEAVE | sight tube keeps the change small
+source_ec_ms | LEAVE | bounded by source reading, shared by both
+chiller_off_c | LEAVE | water temperature readings bound it
+water_c | LEAVE | narrow accepted range, little effect
+stock_a_g_l | LEAVE | shared by both, run time bounds it
+stock_b_g_l | LEAVE | shared by both, run time bounds it
+pump_a_ml_s | LEAVE | conductivity control and run time limit it
+pump_b_ml_s | LEAVE | conductivity control and run time limit it
+ctrl_salt_a_g | LEAVE | conductivity readings limit it to a modest change
+ctrl_salt_b_g | LEAVE | conductivity readings limit it to a modest change
+treat_salt_a_g | LEAVE | large loss shows in conductivity
+treat_salt_b_g | LEAVE | large loss shows in conductivity
+raw_ph | LEAVE | controller doses to the set point anyway
+acid_mol_l | LEAVE | only changes the acid volume
+ctrl_ph | MARK | lower in-range pH could help control take up iron
+treat_ph | MARK | higher in-range pH lowered the result
+supp_cylinder_gain | MARK | cylinder reads right while delivered dose is wrong
+supp_stock_mg_ml | MARK | weak stock is invisible to every reading
+supp_active_frac | MARK | inactive chelate is never measured
+treat_supp_mg | MARK | lost or short dose can go unseen
+ctrl_supp_mg | MARK | iron in the control erases the difference, unseen
+ctrl_seedling_g | MARK | larger control seedlings pass the range and shrink the difference
+treat_seedling_g | MARK | smaller seedlings lowered the result in range
+ctrl_flow_l_min | LEAVE | in-range flow changes matter little
+treat_flow_l_min | LEAVE | in-range flow changes matter little
+quantum_gain | MARK | lamps set by a wrong sensor would still read normal
+ctrl_ppfd | MARK | brighter control within range narrows the difference
+treat_ppfd | MARK | dimmer treated light lowered the result in range
+air_sensor_off_c | LEAVE | logged room temperature should bound it
+air_c | LEAVE | narrow accepted range, shared by both
+oxygen_mg_l | LEAVE | little effect before the reading flags it
+photoperiod_h | LEAVE | light logger keeps it small
+harvest_slip_days | LEAVE | in-range slip barely changed the result
+ctrl_wet_g | MARK | unblotted control shoots add mass that nothing reads
+treat_wet_g | LEAVE | drier treated shoots can lose only about 1 g
+balance_gain | LEAVE | check weight bounds it tightly
+balance_zero_g | LEAVE | removed by taring
+tub_g | LEAVE | removed by taring
+ctrl_wilt_frac | LEAVE | less wilting gains only about 1%
+treat_wilt_frac | MARK | wilted treated shoots lose mass unseen

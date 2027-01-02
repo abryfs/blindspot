@@ -1,0 +1,37 @@
+block_c | LEAVE | display and end check catch any real drift
+block_sensor_off_c | LEAVE | probe limits true error to about 1 C
+probe_off_c | LEAVE | reading only, no effect on rate
+pnpp_mg | LEAVE | balance reading limits error, substrate likely saturating
+balance_off_mg | LEAVE | error limited by reading, small effect
+flask_ml | LEAVE | plausible error stays near saturating substrate
+buffer_ph | LEAVE | pH meter reading catches real error
+ph_meter_off | MARK | practice run flat, meter hides true pH shift
+free_pnp_frac | LEAVE | practice run normal, cancels in blank subtraction
+bead_ul | LEAVE | eye reading limits error to about 25%
+bead_mg_ml | MARK | no reading, less catalyst can erase effect
+bead_settled_frac | MARK | no reading, settled beads can cut activity
+carryover_frac | MARK | no reading, candidate in blank cancels effect
+substrate_ul | LEAVE | level reading limits it, saturating substrate
+start_lag_s | LEAVE | shifts all times equally, slope unaffected
+seal_open_frac | LEAVE | practice run higher, not flat
+shake_rpm | LEAVE | speed display catches real error
+tach_gain | MARK | practice run flat, true speed hidden
+clamp_grip | MARK | practice run flat, no reading catches it
+well_contact | MARK | practice run flat, no reading catches it
+room_c | LEAVE | practice run normal
+t1_slip_s | LEAVE | timer reading limits slip to about 30 s
+t2_slip_s | LEAVE | timer reading limits slip to about 30 s
+t3_slip_s | LEAVE | timer reading limits slip to about 30 s
+aliquot_ul | MARK | total level stays in range even near 0 ul
+stop_ul | LEAVE | level reading limits it, modest dilution only
+stop_m | LEAVE | practice run lower but still an effect
+spin_rcf | LEAVE | display limits error, pelleting still works
+spin_min | LEAVE | run time reading limits error
+pellet_disturbed_frac | LEAVE | affects candidate and blank alike
+transfer_ul | LEAVE | level reading limits error to a modest fraction
+std_um | LEAVE | standard reading limits error to about 15%
+std_ul | LEAVE | standard reading limits error to about 15%
+reader_gain | LEAVE | cancels against the standard
+reader_off_a | LEAVE | offset cancels in the difference and blank reading
+wavelength_off_nm | LEAVE | affects sample and standard alike
+stray_frac | LEAVE | low absorbances, little compression

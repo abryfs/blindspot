@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | ordinary changes unlikely to erase the word-frequency effect
+text_contrast | LEAVE | moderate loss unlikely to flatten the effect; extreme loss likely shows
+px_per_cm | LEAVE | mainly rescales degree measures; little effect on word assignment
+eye_screen_cm | MARK | a later move rescales gaze, which central drift checks miss
+eye_cam_cm | MARK | a later move changes gaze gain after the only tape check
+room_lux | LEAVE | pupil changes would mostly show in drift or loss readings
+focus_err_mm | LEAVE | damaging blur shows in glint width or sample loss
+ir_power_frac | LEAVE | damaging changes should show in glint readings or sample loss
+pupil_thresh_off | LEAVE | damaging offsets show as heavy sample loss
+stray_glint_frac | MARK | just under the loss limit it could still weaken the effect
+cal_look_x_deg | LEAVE | validation error and gain readings should catch it
+cal_look_y_deg | LEAVE | validation error readings should catch it
+cal_undershoot_frac | LEAVE | validation and gain readings should catch it
+val_look_x_deg | LEAVE | affects only the validation report, not the recorded data
+val_look_y_deg | LEAVE | affects only the validation report, not the recorded data
+val_undershoot_frac | LEAVE | affects only the validation report, not the recorded data
+list_match_frac | MARK | wrong target words remove the effect and no reading checks it
+text_shift_x_px | MARK | a word-sized shift could score neighbouring words while share stays in range
+text_shift_y_px | LEAVE | a damaging vertical shift should empty the target regions
+head_shift_x_mm | LEAVE | large shifts fail the drift checks; small ones cost little
+head_shift_y_mm | LEAVE | damaging shifts fail the drift check or target share
+track_loss_frac | MARK | loss just under 20 percent passes but may weaken the effect
+sample_hz | LEAVE | errors big enough to matter show in the sample-rate reading
+trials_cut_frac | MARK | the practice run lowered the effect with every reading in range
+sacc_thresh_deg_s | LEAVE | extreme values should push mean fixation duration out of range
+region_shift_px | MARK | larger shifts could land on neighbouring words with share in range
+region_pad_px | MARK | very wide regions take in neighbouring words and dilute the effect

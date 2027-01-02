@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | bath thermometer reads the real temperature, so an error shows in range
+bath_c | LEAVE | thermometer is read again at s8 and catches drift
+probe_off_c | MARK | probe offset can hide a real temperature error while readings stay in range
+fill_mark_ml | LEAVE | the level reading limits this to about 10%, too small to flatten the result
+bath_ml | LEAVE | level reading limits this to about 15%, too small a dilution
+gas_ml_min | LEAVE | flow gauge is read and flow has little effect
+gas_co2_pct | MARK | can drift after the pH reading and shift the real pH unseen
+bicarb_mM | LEAVE | the pH reading limits how far this can go
+calcium_mM | MARK | not read directly, and low calcium can cut the compound response
+ph_meter_off | MARK | a meter offset can hide a large real pH error within range
+sens_mv_mm | MARK | a later drop lowered the result with every reading in range
+offset_mv | LEAVE | a constant offset cancels in the peak-from-baseline measurement
+block_mm | LEAVE | the calibration factor reading limits this to about 15%
+strip_mm | LEAVE | strip length affects KCl and compound shortening alike, so the ratio cancels
+viable_frac | LEAVE | poor viability lowers KCl and compound equally, and the KCl plateau is read
+cold_h | MARK | long cold storage can lose receptor response, and the time is only saved, not checked
+thread_arm_mm | LEAVE | practice runs at the step and later showed no change
+knot_slip_mm | MARK | slip after the readings can eat the shortening unseen
+load_g | LEAVE | the load scale reading limits this to about 10%
+beam_off_g | MARK | can change later and alter the effective load unseen
+friction_g | MARK | can change later and resist shortening unseen
+equil_min | LEAVE | the equilibration timer reading limits this
+kcl_pip_gain | LEAVE | a lower KCl plateau raises the percentage, and the plateau is read
+kcl_ul | LEAVE | a lower KCl plateau raises the percentage, and the plateau is read
+kcl_stock_mM | LEAVE | practice run showed no change
+kcl_wait_min | LEAVE | plateau is read and the effect is not lowered
+wash_left_frac | LEAVE | practice run showed no change
+rest_min | LEAVE | the rest time and the baseline after washout are read
+cpd_pip_gain | MARK | a large down error can remove the dose with readings in range
+cpd_ul | MARK | a large down error can remove the dose with readings in range
+cpd_stock_mM | MARK | lowered the result at 15x, and a larger drop can flatten it
+cpd_active_frac | MARK | lowered the result at 15x, and a larger drop can flatten it
+cpd_wait_min | MARK | lowered the result at 8x, and a shorter wait can miss the peak
+hum_mv | LEAVE | hum adds noise rather than removing the effect
+cursor_off_mm | MARK | lowered the result at 30x, and a larger offset can flatten it

@@ -1,0 +1,36 @@
+balance_off_g | MARK | Display hides the true polymer mass; 0.5 g error already lowered the result
+polymer_g | LEAVE | Balance display stops any meaningful error
+water_ml | LEAVE | Cylinder level stops any meaningful error
+initiator_ml | MARK | No reading sees it; low dose lowered the result, near zero would be worse
+spacer_mm | LEAVE | Thickness is measured and range-checked
+lamp_mw_cm2 | LEAVE | Radiometer catches it
+radiometer_gain | LEAVE | Only distorts its own reading, and large errors stop the run
+cure_s | LEAVE | Exposure timer catches it
+bubble_frac | LEAVE | Visual bubble check limits it
+bath_ca_mm | MARK | This is the stiffening treatment itself, and nothing reads it
+incubator_off_c | LEAVE | Hidden from the display, but 15 C either way changed nothing; extremes untested
+bath_c | LEAVE | Incubator display shows it at loading or unloading
+soak_h | LEAVE | Notebook clock times catch short or long soaks
+strip_w_mm | LEAVE | Width is measured and range-checked
+strip_t_mm | LEAVE | Thickness is measured and range-checked
+nick_mm | LEAVE | Nicks within the accepted range did no harm
+film_mm | LEAVE | Thickness range limits the loss to a small amount
+caliper_off_mm | LEAVE | Closed-caliper reading catches it
+slide_pair_mm | LEAVE | Thickness range limits any lowering of the modulus
+press_frac | LEAVE | Pressing raises the modulus, and large values go out of range
+cell_gain | LEAVE | Check weight holds it to about 2 percent
+cell_zero_n | LEAVE | Tared out; later shifts show in the load readings
+check_mass_g | LEAVE | Affects only the check reading, within a tight range
+gap_off_mm | LEAVE | Steel ruler limits it to a few percent
+grip_gap_mm | LEAVE | Separation readings catch it
+tilt_deg | LEAVE | Alignment check limits it to a harmless size
+regulator_off_bar | MARK | Gauge hides true pressure, and 3 bar of excess gave a flat result via grip_bar
+grip_bar | LEAVE | Air gauge shows it
+bench_min | LEAVE | Drying raised the result rather than removing the effect
+slack_mm | MARK | Lowers the modulus unseen; larger slack would flatten it
+preload_n | LEAVE | Preload readout limits it
+room_rh | LEAVE | Little effect in the tested direction, and it is recorded
+room_c | LEAVE | Room thermometer records large errors
+speed_mm_min | LEAVE | Encoder reading catches it
+travel_gain | MARK | No reading sees it; the untested downward error should lower the modulus
+cell_drift_n_min | LEAVE | Damaging drift shows in the strip-removed load reading

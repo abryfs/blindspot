@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | photometer limits early error; later dimming unlikely to erase effect
+text_contrast | MARK | lowered result with all readings in range; larger drop worse
+px_per_cm | LEAVE | large error left result normal
+eye_screen_cm | MARK | later moderate move may misscale gaze past validation
+eye_cam_cm | MARK | unchecked later move beyond tested size could misscale gaze
+room_lux | LEAVE | large rise had no effect
+focus_err_mm | LEAVE | damaging blur shows in width or pupil loss
+ir_power_frac | LEAVE | moderate drop harmless; severe drop should show as loss
+pupil_thresh_off | LEAVE | damage shows as heavy sample loss
+stray_glint_frac | LEAVE | loss reading trips about when result suffers
+cal_look_x_deg | LEAVE | validation stops the run
+cal_look_y_deg | LEAVE | validation catches it
+cal_undershoot_frac | LEAVE | validation catches it
+val_look_x_deg | LEAVE | affects only the validation report
+val_look_y_deg | LEAVE | affects only the validation report
+val_undershoot_frac | LEAVE | affects only the validation report
+list_match_frac | MARK | flat result with every reading in range
+text_shift_x_px | MARK | moderate shift may dilute effect while word share passes
+text_shift_y_px | LEAVE | large shift kept effect and already tripped word share
+head_shift_x_mm | MARK | small sideways move may pass drift checks yet misassign words
+head_shift_y_mm | LEAVE | vertical shift large enough to matter should trip checks
+track_loss_frac | LEAVE | within accepted loss, effect mostly survives
+sample_hz | LEAVE | clock reading catches it; result unaffected
+trials_cut_frac | MARK | lowers result silently; larger cuts worse
+sacc_thresh_deg_s | MARK | lowered result with all readings in range
+region_shift_px | MARK | moderate shift may dilute effect while word share passes
+region_pad_px | MARK | untried; wide regions take in neighbouring words unnoticed

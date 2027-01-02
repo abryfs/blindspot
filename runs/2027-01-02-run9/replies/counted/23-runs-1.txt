@@ -1,0 +1,37 @@
+room_c | LEAVE | temperature change appears to be corrected for
+body_c | LEAVE | temperature display and correction should cover it
+thermistor_off_c | MARK | later drift lowers result with readings in range
+pressure_hpa | LEAVE | little effect on volume within accepted range
+baro_off_hpa | LEAVE | little effect on volume within accepted range
+hours_since_inhaler | MARK | recent dose blunts response, can stay in range
+recall_off_h | LEAVE | changes the report, not the actual timing
+sensor_gain | MARK | later gain drop lowers post FEV1 unseen
+screen_clog_frac | LEAVE | likely over-reads; earlier clog is calibrated out
+nonlin_per_l_s | MARK | later change can shrink post FEV1 unseen
+sensor_zero_l_s | LEAVE | re-zeroed before each set of blows
+filter_kpa_s_l | MARK | later rise gave a flat result unseen
+syringe_l | LEAVE | scales both values, limited by calibration check
+syringe_leak_l | LEAVE | small scaling within calibration limits
+pre_draft_l_s | MARK | can inflate baseline within zero limits
+pre_inhale_frac | LEAVE | poor baseline enlarges the change
+pre_effort_frac | LEAVE | poor baseline enlarges the change
+pre_leak_frac | LEAVE | leak lowers baseline, enlarging the change
+pre_slow_start_l | LEAVE | does not meaningfully shrink the change
+pre_blow_s | LEAVE | barely affects FEV1
+puff_miscount | LEAVE | affects the counter, not the dose
+puffs_given | LEAVE | counter stops any meaningful shortfall
+puff_ug | MARK | weak puffs have no reading
+spacer_loss_frac | MARK | lost dose has no reading
+lung_frac | MARK | poor delivery has no reading
+timer_off_min | LEAVE | display error with little effect on response
+wait_min | LEAVE | timer stops any large shortfall
+bench_warming_c | LEAVE | large warming gave a normal result
+smoked_cigs | MARK | gave a flat result with readings in range
+post_draft_l_s | MARK | opposite direction lowers post FEV1 within limits
+post_inhale_frac | MARK | incomplete breath lowers post FEV1
+post_effort_frac | MARK | weak effort lowers post FEV1
+post_leak_frac | MARK | leak lowers post FEV1 unseen
+post_slow_start_l | LEAVE | back-extrapolation limit keeps the loss small
+post_blow_s | LEAVE | barely affects FEV1
+copy_off_pre_l | LEAVE | form-versus-memory reading would show it
+copy_off_post_l | LEAVE | form-versus-memory reading would show it

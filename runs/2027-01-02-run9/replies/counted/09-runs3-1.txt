@@ -1,0 +1,30 @@
+cell_viable | MARK | big drop lowers count, no reading catches it
+competency | MARK | big drop lowers count, all readings in range
+thaw_warm_c | MARK | warm thaw lowered result, readings in range
+ice1_c | LEAVE | at its step the probe flags it; a later change has no effect
+dna_volume_ul | MARK | near zero DNA kills the effect, nanodrop unaffected
+dna_conc | LEAVE | nanodrop flags large drops; small ones barely matter
+mix_fraction | MARK | poor mixing cuts uptake, no reading
+ice2_c | MARK | warm ice lowered result, readings in range
+bath_offset_c | LEAVE | independent bath thermometer flags it
+bath_c | LEAVE | bath thermometer flags it; a later change has no effect
+tube_lag_c | MARK | lowered result with every reading in range
+tube_c | MARK | tube temperature is not read directly
+shock_seconds | LEAVE | stopwatch flags it
+ice3_c | MARK | warm ice lowered result, readings in range
+ice_recovery_seconds | LEAVE | stopwatch flags large changes; small ones are minor
+membrane_reseal | MARK | poor reseal cuts survival, no reading
+soc_volume_ul | MARK | large excess dilutes cells, no reading
+outgrow_offset_c | MARK | lowered result with no reading catching it
+outgrow_c | LEAVE | setpoint display flags it; a later change has no effect
+outgrow_seconds | MARK | short outgrowth lowered result, readings in range
+spread_volume_ul | MARK | less volume plated lowers count, readings in range
+plate_abx_conc | LEAVE | high dose had no effect
+agar_c | LEAVE | IR gun flags it; a later change has no effect
+spread_survival | MARK | cell loss in spreading, no reading
+plate_incubator_offset_c | LEAVE | chart-logger probe flags it; lab checked
+plate_incubator_c | LEAVE | probe flags it; a later change has no effect
+plate_incubate_seconds | MARK | short incubation lowered result, readings in range
+counter_gain | MARK | low gain lowered count, no reading
+counter_threshold_offset | MARK | higher threshold made result flat, readings in range
+counter_background | MARK | large background subtraction could erase counts

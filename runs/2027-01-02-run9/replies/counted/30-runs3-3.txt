@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and mixing compensates
+lysate_treat_mg_ml | LEAVE | BCA measures it and mixing compensates
+bca_std_ratio | LEAVE | shifts both lysates alike
+bca_interf_treat_abs | LEAVE | loading control normalises; large errors show
+heat_block_off_c | LEAVE | hits both lanes alike; large test normal
+mix_ctrl_ug_ul | LEAVE | normalised out; large errors show in Ponceau
+mix_treat_ug_ul | LEAVE | normalised out; large errors show in Ponceau
+load_pipette_ratio | LEAVE | affects both lanes equally
+load_ctrl_ul | LEAVE | normalised by loading control
+load_treat_ul | LEAVE | normalised by loading control
+running_buffer_x | LEAVE | current reading catches it
+gel_volts_off | LEAVE | display and dye front catch it
+dye_front_mm | LEAVE | ruler reading bounds it; test normal
+transfer_buffer_x | LEAVE | transfer current catches it
+methanol_frac | LEAVE | acts on both lanes; test normal
+transfer_volts_off | LEAVE | display catches it; lanes alike
+tank_c | LEAVE | lanes alike; large test normal
+bubble_target_ctrl_frac | LEAVE | would raise the fold change, not flatten it
+bubble_target_treat_frac | MARK | removes treated target only, unseen
+pvdf_wetted_frac | LEAVE | lanes alike; ladder catches severe loss
+memb_ctrl_ug | LEAVE | normalised; large errors show in lane ratios
+memb_treat_ug | LEAVE | normalised; test stayed normal
+ponceau_strength | LEAVE | stain only, not the result
+milk_pct | LEAVE | lanes alike; test normal
+block_time_off_min | LEAVE | acts on both lanes alike
+membrane_moist_frac | LEAVE | large test normal, both timings
+target_ab_ug_ml | MARK | extremes can lose or saturate target, unread
+ref_ab_ug_ml | LEAVE | loading band counts catch it
+target_ab_activity | MARK | dead antibody loses target with no reading
+ref_ab_activity | LEAVE | loading band counts catch it
+cold_room_c | LEAVE | door display and logger; lanes alike
+cold_room_sensor_off_c | LEAVE | temperature acts on both lanes alike
+tray_cover_frac | LEAVE | test normal; lanes likely alike
+secondary_ug_ml | LEAVE | lanes alike; large test normal
+wash_tween_pct | LEAVE | lanes alike; test normal
+wash_time_off_min | LEAVE | timer records it; lanes alike
+azide_mm | LEAVE | heavy inhibition dims loading bands too
+hrp_activity | LEAVE | lanes alike; large loss shows in counts
+peroxide_frac | LEAVE | lanes alike; test normal
+ecl_activity | LEAVE | lanes alike; large loss shows in counts
+ecl_ml | LEAVE | volume reading and band counts cover it
+ecl_wait_min | LEAVE | timer and band counts catch it
+ecl_cover_target_treat_frac | MARK | dims treated target only, unseen
+ccd_c | LEAVE | temperature display catches it
+ccd_sensor_off_c | LEAVE | background reading catches warming; lanes alike
+focus_off_mm | LEAVE | loading band counts fall out of range
+flat_field_target_treat_ratio | MARK | skews treated target only, unseen
+stray_light_cps | LEAVE | background reading catches it
+roi_target_treat_shift_mm | MARK | test read flat with all readings in range
+shutter_time_ratio | LEAVE | scales all bands alike

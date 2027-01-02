@@ -1,0 +1,23 @@
+ext_fill_ul | MARK | Fill level is only saved, so a large error passes and dilutes the compound.
+int_fill_ul | LEAVE | Little effect on the evoked current.
+electrode_offset_v | MARK | Practice run gave a flat result, and a later change leaves every reading in range.
+temp_c | MARK | A later change cuts the result and no reading catches it.
+holding_v | LEAVE | A large shift still gave a normal result.
+amp_offset_i_pa | LEAVE | An additive offset doesn't remove the evoked peak.
+dac_gain | MARK | Lowers the result and every reading stays in range; a larger error could flatten it.
+cell_count | LEAVE | Too few cells would fail the aperture and seal readings.
+capture_suction_mbar | MARK | Practice run gave a flat result with every reading in range.
+aperture_res_mohm | LEAVE | Reading stops the run for a large error; a small error does little.
+seal_suction_mbar | LEAVE | Acts through the seal reading, which stops the run.
+seal_res_gohm | LEAVE | The recording-seal reading stops the run before it can matter.
+leak_offset_pa | LEAVE | Additive baseline shift that doesn't remove the peak.
+breakin_suction_mbar | LEAVE | Practice run gave a normal result.
+series_res_mohm | MARK | A later change lowers the result and every reading stays in range.
+membrane_cap_pf | LEAVE | Reading stops the run, and it has little effect on the peak.
+compound_conc_um | MARK | Too low a dose flattens the result and no reading checks concentration.
+dispense_volume_ul | MARK | Reading is only saved, and a large error changes the dose.
+mix_fraction | MARK | Poor mixing cuts the dose and has no reading.
+command_step_v | MARK | A wrong step cuts the driving force and has no reading.
+amp_gain | MARK | Scales the signal and has no reading.
+filter_fraction | MARK | Heavy filtering cuts the peak and has no reading.
+adc_gain | MARK | Scales the recorded peak and has no reading.

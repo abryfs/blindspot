@@ -1,0 +1,33 @@
+ph_meter_off | MARK | the true pH can be off while the meter reads in range
+buffer_ph | LEAVE | an error would show on the pH meter reading
+enzyme_active_frac | MARK | enzyme can lose activity before the activator shots, and nothing reads it
+activator_stock_mm | MARK | less activator than intended weakens the effect, and no reading checks it
+activator_um | MARK | much less activator than intended leaves no effect, and no reading checks it
+activator_dissolved_frac | MARK | a later drop has no reading out of range and could go far past the size tried
+dmso_extra_pct | MARK | extra DMSO cut the effect with all readings in range
+activator_adsorbed_frac | MARK | more adsorption cut the effect with all readings in range, and a larger fault could flatten it
+mixer_blocked_frac | MARK | the practice run gave a flat result with every reading in range
+cell_temp_c | LEAVE | temperature shifts both sets of shots, and the probes would show a large change
+bath_sensor_off_c | LEAVE | the shift is small and affects reference and activator shots alike
+block_probe_off_c | LEAVE | the shift is small and affects reference and activator shots alike
+wavelength_off_nm | LEAVE | it changes the amplitude, not the rate constant
+lamp_level | LEAVE | it changes the amplitude, not the rate constant
+detector_dark_v | LEAVE | it is read, and it does not change the rate
+stray_light_frac | LEAVE | it changes the amplitude only
+enzyme_stock_um | LEAVE | the A280 reading limits the error, and the rates scale together
+enzyme_pipette_gain | LEAVE | the A280 reading limits the error, and the rates scale together
+enzyme_um | LEAVE | the A280 reading limits the error, and the rates scale together
+nadh_stock_um | LEAVE | the A340 reading limits the error, and the rate barely depends on NADH
+nadh_um | LEAVE | the A340 reading limits the error, and the rate barely depends on NADH
+line_flush_ul | LEAVE | the flush volume is read and limited
+bubble_ul | LEAVE | a similar bubble fault gave a normal result
+sample_lag_c | LEAVE | it shifts reference and activator shots alike
+regulator_off_bar | LEAVE | a drive fault would show in the drive time reading
+plunger_leak_frac | LEAVE | a leak would show in the drive time and early absorbance readings
+shot_volume_ul | LEAVE | it has little effect on the rate constant
+trigger_late_ms | LEAVE | a late trigger gave a normal result, and a large one would show in the early absorbance reading
+clock_scale | LEAVE | it scales both rates alike, and the reference rate reading limits it
+swap_flush_ul | LEAVE | the flush volume is read and limited
+swap_bubble_ul | LEAVE | a similar bubble fault gave a normal result
+room_light_v | LEAVE | it acts as an offset, and large values would show in the detector voltage
+scatter_rise_a_per_s | LEAVE | it raised the result, so it cannot hide a real effect

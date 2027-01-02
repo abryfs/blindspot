@@ -1,0 +1,33 @@
+stock_mM | MARK | no reading checks compound concentration
+stock_ul | MARK | tiny volume, invisible to the tube level check
+medium_ml | LEAVE | level check limits the dilution error to about 5%
+coating_ug_ml | LEAVE | result held; large loss shows in nuclei count
+channel_height_um | LEAVE | little effect on the ratio expected
+bubble_ul | MARK | a smaller late bubble could cut the effect within nuclei limits
+leak_frac | LEAVE | large leaks show in effluent mass or pressure
+pressure_off_mbar | LEAVE | sensor error only, no effect on cells
+chip_temp_c | LEAVE | display and log catch damaging shifts
+temp_sensor_off_c | MARK | true temperature can be wrong while display reads normal
+co2_pct | LEAVE | display and log catch meaningful shifts
+co2_sensor_off_pct | LEAVE | result held at 40x; larger errors should hit nuclei count
+cells_M_ml | LEAVE | counter density reading catches it
+viability_frac | LEAVE | trypan blue reading catches it
+counter_gain | LEAVE | nuclei count guards it; little effect on ratio
+attach_h | LEAVE | recorded in bench notes
+plunger_mm_min | LEAVE | effluent mass and pressure catch flow changes
+syringe_diam_mm | LEAVE | flow error shows in effluent mass or pressure
+syringe_fill_ml | LEAVE | barrel volume is read
+clog_factor | LEAVE | inlet pressure catches it
+lines_swapped_frac | MARK | swaps compound and vehicle with no reading to show it
+perfusion_h | LEAVE | run timer catches it
+sorbed_frac | MARK | compound lost into the chip, never measured
+degraded_frac | MARK | compound breakdown is never measured
+effluent_evap_ml | LEAVE | affects only the weighed effluent
+balance_off_g | LEAVE | weighing error only
+pfa_pct | LEAVE | result held at a 30x shortfall
+wash_retained_frac | MARK | lowered result with all readings in range; larger errors may do more
+lamp_rel | LEAVE | cancels in the ratio; vehicle grey guards extremes
+exposure_ms | LEAVE | result held at the 100x high error
+camera_dark_counts | MARK | extra offset compresses the ratio unnoticed
+stray_light_counts | MARK | added background compresses the ratio unnoticed
+defocus_um | LEAVE | sharpness check; mean brightness ratio barely affected

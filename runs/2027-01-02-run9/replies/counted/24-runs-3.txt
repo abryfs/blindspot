@@ -1,0 +1,21 @@
+cells_per_well | LEAVE | counter sees it; +7500 ran normal
+seed_pipette_off_ul | MARK | counter may miss delivery errors; large shortfall cuts signal
+media_depth_mm | LEAVE | +2 mm ran normal; weak influence expected
+probe_vol_ul | LEAVE | large loss should show in baseline counts
+probe_conc | LEAVE | baseline counts track it and catch large errors
+probe_pipette_off_ul | LEAVE | baseline counts should catch a large shortfall
+oil_vol_ul | LEAVE | volume reading stops the run
+seal_gap_frac | MARK | leak lets oxygen back in; no reading sees it
+oil_pipette_off_ul | LEAVE | moderate oil shortfall likely still seals
+plate_c | LEAVE | three temperature readings cover it
+thermostat_off_c | LEAVE | well temperature readings should show it
+temp_gradient_c | MARK | sensed spot may read fine while sample wells differ
+reader_gain | LEAVE | baseline counts catch large errors
+lamp_intensity | LEAVE | baseline counts catch large errors
+dark_offset | LEAVE | cancels in the rise; large values show at baseline
+elapsed_min | MARK | short incubation lowers the rate, unread
+o2_start_frac | LEAVE | 0.3 low ran normal; severe loss should show at baseline
+photobleach_frac | MARK | unread; larger bleaching could erase the rise
+refocus_off | MARK | affects only the endpoint read, with no check
+stray_light | LEAVE | large test of 0.6 ran normal
+endpoint_gain_drift | MARK | 0.2 low already lowered result, all readings in range

@@ -1,0 +1,21 @@
+water_temp_c | MARK | a drop within the 18–22 range can slow respiration and shift optode readings
+salinity_psu | LEAVE | in-range error changes oxygen solubility only slightly
+baro_kpa | LEAVE | in-range error is only a few percent
+dye_ksv | LEAVE | calibration largely absorbs it; large errors show in span phase
+phase_offset_deg | LEAVE | calibration absorbs it; large errors show in phases
+optode_gain | LEAVE | calibration absorbs it; large errors show in phases
+zero_residual_sat | LEAVE | raises the result rather than hiding the effect
+air_sat_true | LEAVE | pushes the rate up, and large errors show at baseline
+air_cal_temp_c | LEAVE | in-range error has only a small effect on the difference
+humidity_frac | LEAVE | effect on span calibration is very small
+chamber_vol_ml | LEAVE | fill reading limits the error to about 4%
+seal_leak_umol_per_h | MARK | a leak within the 2 µmol/h limit already lowers the result noticeably
+stir_mix | LEAVE | poor mixing raised the result, and larger faults show
+baseline_sat_true | LEAVE | baseline is measured, so a real shift is accounted for
+sensor_temp_offset_c | LEAVE | in-range offset mostly rescales the readings by a few percent
+baseline_lag_sat | MARK | a low baseline within range cuts the measured draw-down substantially
+incubation_h | LEAVE | actual duration is logged and used in the rate
+logger_clock_gain | MARK | a fast clock within the time range lowers the rate by over 10%
+microbial_umol_per_h | LEAVE | adds oxygen uptake, raising the result
+optode_drift_sat | MARK | upward drift shrinks the draw-down with no reading to catch it
+end_read_offset_sat | MARK | practice run went flat with every reading in range

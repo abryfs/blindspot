@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | labels follow positions, so wrong contents scan as correct
+hand_swapped_frac | MARK | swaps before labelling mix groups, unseen by any reading
+tubes_loaded | LEAVE | input photocell stops any missing tube
+sample_ml | LEAVE | fill check catches large errors; concentration unaffected by volume
+printhead_c | LEAVE | bad printing shows in thermistor or decode rate
+printhead_sensor_off_c | LEAVE | resulting poor print would fail decoding
+label_feed_off_mm | LEAVE | misprinted labels fail decoding
+dead_dots_frac | LEAVE | damaged codes fail decoding
+print_contrast | LEAVE | caught at scan; fading afterwards doesn't affect sorting
+label_skew_deg | LEAVE | bad skew shows as decode failures
+label_lag_tubes | LEAVE | scanner mismatch check catches offset labels
+line_bar | LEAVE | gauges at labelling and sorting catch meaningful changes
+gauge_off_bar | LEAVE | practice run: result normal, and rack count flagged it
+label_adhesion_frac | LEAVE | moderate loss harmless; heavy early loss fails decoding
+scan_focus_off_mm | LEAVE | shows as failed decodes
+scanner_window_clear_frac | LEAVE | decode rate catches it; later changes don't matter
+tube_turns | LEAVE | too few turns fails decoding
+gripper_x_off_mm | LEAVE | missed tubes show in output count
+sort_lag_tubes | MARK | small lag missorts tubes while counts stay in range
+racks_swapped_frac | MARK | mixes groups after the last identity check
+deck_c | LEAVE | display and temperature log cover the whole hold
+deck_sensor_off_c | LEAVE | at most about 24 C for both groups, likely modest loss
+treated_bay_extra_c | MARK | practice run lowered result with all readings in range
+hold_h | LEAVE | long holds show in the saved hold time
+pipette_off_ul | LEAVE | large volume errors show in pressure trace
+aliquot_ul | LEAVE | damaging shortfall flagged by pressure trace
+mix_turns | MARK | no mixing lowered result with all readings in range
+lamp_rel | LEAVE | zeroing compensates; lamp energy is monitored
+blank_au | LEAVE | blank reading guards it; offset cancels in difference
+colour_yield_rel | LEAVE | quality control sample limits the loss
+stray_light_frac | LEAVE | practice run at maximum size gave normal result

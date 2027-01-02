@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | A280 and top-up compensate; large shortfalls go out of range
+cake_active_frac | MARK | Inactive protein still absorbs at A280, so no reading shows it
+room_c | LEAVE | Thermometer catches early faults; later warmth likely harmless
+room_probe_off_c | LEAVE | Hidden room temperature error has little effect on activity
+vial_c | LEAVE | 20 C too warm gave a normal result, even later
+spin_rpm | LEAVE | Display catches it; lost cake shows at A280
+tach_err_frac | LEAVE | Any resulting cake loss is compensated or caught at A280
+cake_lost_frac | LEAVE | A280 top-up compensates; large losses go out of range
+condensed_ul | LEAVE | Small dilution, measured and corrected by A280
+p1000_err_frac | LEAVE | Volume error shows in A280 and is corrected
+diluent_ml | LEAVE | A280 corrects it or goes out of range
+diluent_ph | LEAVE | pH meter catches a meaningful shift
+ph_electrode_off_mv | LEAVE | Large offset stopped the run; result stayed normal
+wetted_frac | LEAVE | Undissolved material is visible, and A280 sees the shortfall
+stand_min | LEAVE | Short stands show as undissolved; longer stands do little harm
+foam_denatured_frac | MARK | Denatured protein still counts at A280
+a280_path_mm | LEAVE | In-range readings limit the over-dilution to a modest loss
+a280_blank_abs | LEAVE | Blank re-read and concentration range catch it
+top_up_ml | MARK | Excess diluent added after the last concentration reading
+repeater_err_frac | LEAVE | Tube weight catches volume errors beyond a few percent
+aliquot_ul | LEAVE | Tube weight catches it
+tube_bound_frac | MARK | Protein lost to tube walls is unmeasured
+rack_c | LEAVE | 30 C too warm gave a normal result, early or late
+balance_err_frac | LEAVE | Only affects the weight check, not the material
+freezer_c | LEAVE | Door display and storage logger catch damaging warmth
+freezer_probe_off_c | LEAVE | Independent logger would show a truly warm freezer
+logger_off_c | LEAVE | Only alters the record, not the samples
+freeze_min | MARK | Slow freezing lowered the result with all readings in range
+buffer_ml | MARK | Over-dilution at the assay has no reading
+well_ul | MARK | Wrong well volume can cut signal, unchecked
+incubator_c | LEAVE | Display and chart hold it within a narrow range
+incubator_probe_off_c | MARK | Hidden overheating lowered the result with readings in range
+thaw_stand_min | LEAVE | 120 min extra gave a normal result
+incub_min | LEAVE | Time stamp range limits the loss to little
+reader_gain_err_frac | MARK | Low gain shrank the result with readings in range
+stray_light_frac | MARK | Stray light lowered the result with readings in range
+treated_haze_abs | LEAVE | Haze only raises treated absorbance, so cannot flatten the result

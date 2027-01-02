@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | temperature limited by thermometer readings
+bath_c | LEAVE | drift shows on thermometer readings
+probe_off_c | LEAVE | thermometer readings limit how far it can go
+fill_mark_ml | LEAVE | bath level reading catches it
+bath_ml | LEAVE | bath level reading catches it
+gas_ml_min | LEAVE | flow gauge catches it
+gas_co2_pct | LEAVE | tried, result about normal
+bicarb_mM | LEAVE | pH reading catches it
+calcium_mM | LEAVE | tried, result about normal
+ph_meter_off | LEAVE | pH reading limits the size
+sens_mv_mm | MARK | later change lowered result with all readings in range
+offset_mv | MARK | later shift lowered result, can slip past late readings
+block_mm | LEAVE | calibration factor reading catches it
+strip_mm | LEAVE | ruler reading catches it
+viable_frac | LEAVE | KCl plateau reading catches it
+cold_h | LEAVE | dissection time reading catches it
+thread_arm_mm | LEAVE | tried, result about normal
+knot_slip_mm | MARK | later slip made result flat, readings in range
+load_g | LEAVE | load reading limits size
+beam_off_g | MARK | later change lowered result, readings in range
+friction_g | MARK | no reading sees it, large friction could block shortening
+equil_min | LEAVE | equilibration timer reading catches it
+kcl_pip_gain | LEAVE | tried, result about normal
+kcl_ul | LEAVE | tried, result about normal
+kcl_stock_mM | LEAVE | tried, result about normal
+kcl_wait_min | LEAVE | plateau reading and normal result likely
+wash_left_frac | MARK | leftover KCl lowered result, readings in range
+rest_min | LEAVE | rest timer reading catches it
+cpd_pip_gain | MARK | less compound delivered lowers result, readings in range
+cpd_ul | MARK | less compound delivered lowers result, readings in range
+cpd_stock_mM | MARK | weaker stock lowers result, readings in range
+cpd_active_frac | MARK | lower activity lowers result, readings in range
+cpd_wait_min | MARK | short wait lowers peak, readings in range
+hum_mv | LEAVE | raises result, noise reading catches it
+cursor_off_mm | MARK | cursor error lowers result, readings in range

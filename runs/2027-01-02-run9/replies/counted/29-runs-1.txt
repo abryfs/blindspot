@@ -1,0 +1,33 @@
+glass_od_mm | LEAVE | Caliper limits it, and it acts on both sets alike
+glass_id_mm | LEAVE | Shared by both sets; ramp catches large errors
+filament_offcentre_mm | LEAVE | Checked by eye and shared by both sets
+filament_gain | MARK | Drift between pulls acts on B alone; B time is only saved
+ramp_trip_off_units | LEAVE | Shared heat shift; heat-on times limit it
+heat_shift_a_units | MARK | Hotter A within time limits narrows the difference
+velocity_off_units | LEAVE | Shared by both sets; large errors show in heat-on time
+tip_a_um | MARK | Slightly small tip gave flat result with readings in range
+cone_a_deg | MARK | Narrower A cone raises A resistance; no reading of it
+heat_shift_b_units | MARK | Smaller shortfall than tested could stay in range and cut effect
+velocity_shift_b_units | MARK | Directly removes the treatment; moderate loss may pass heat-on time
+tip_b_um | MARK | Wider B tip lowers B resistance; tip never read
+cone_b_deg | MARK | Flat result with every reading in range
+scope_scale | LEAVE | Only affects inspection, not the resistance
+tip_chip_a_um | LEAVE | Lowers A resistance, which enlarges the difference
+tip_chip_b_um | MARK | Lowers B resistance, with no later tip check
+dust_a_frac | MARK | Raises A resistance and can stay within seal limits
+dust_b_frac | LEAVE | Raises B resistance, so does not hide the effect
+internal_mM | LEAVE | Osmometer limits it to a small change
+osmometer_off_mosm | LEAVE | Only changes the reading, not the pipettes
+fill_height_mm | LEAVE | Little influence on resistance within limits
+bubble_a_frac | MARK | Raises A resistance, shrinking the difference
+bubble_b_frac | LEAVE | Raises B resistance, so does not hide the effect
+bath_temp_c | LEAVE | Within thermometer limits the loss is small
+wire_kohm | LEAVE | Adds series resistance, which cancels or raises B
+ground_kohm | LEAVE | Adds series resistance, which cancels or raises B
+holder_leak_ns | MARK | Parallel leak compresses the difference while A passes
+pulse_gain | MARK | Tested high value lowered the result with readings in range
+current_gain | MARK | Can rise after A is read and lower B unnoticed
+electrode_offset_mv | LEAVE | Pulse-step current should not depend on a steady offset
+clog_a_frac | MARK | Lowered the result with every reading in range
+clog_b_frac | LEAVE | Raises B resistance, so does not hide the effect
+tip_depth_b_mm | LEAVE | Depth has little effect on tip resistance

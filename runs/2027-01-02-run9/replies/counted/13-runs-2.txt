@@ -1,0 +1,21 @@
+water_temp_c | MARK | shifts of about 2 °C pass and can noticeably change respiration
+salinity_psu | LEAVE | in-range error changes oxygen solubility only a few percent
+baro_kpa | LEAVE | in-range error is about 3%; sealed chamber limits later changes
+dye_ksv | LEAVE | practice run normal; calibration absorbs it
+phase_offset_deg | LEAVE | constant offset is absorbed by calibration
+optode_gain | LEAVE | set before both calibrations, so absorbed
+zero_residual_sat | MARK | biases result; somewhat below 0.1 should pass the zero-phase check
+air_sat_true | LEAVE | baseline saturation check limits it to a small scale error
+air_cal_temp_c | LEAVE | within accepted temperature, only a few percent
+humidity_frac | LEAVE | even a large error has only a small effect
+chamber_vol_ml | LEAVE | volume check limits error to about 4%
+seal_leak_umol_per_h | MARK | 1.8 umol/h lowered the result and passed the leak test
+stir_mix | MARK | mixing of 0.91 passed but raised the result
+baseline_sat_true | LEAVE | actual starting level is measured, and range-checked
+sensor_temp_offset_c | LEAVE | temperature and saturation checks should limit it to a modest error
+baseline_lag_sat | MARK | up to about 0.05 passes, a large share of the draw-down
+incubation_h | LEAVE | actual duration is logged and used in the rate
+microbial_umol_per_h | MARK | raised the result with every reading in range
+logger_clock_gain | LEAVE | time readings cap the bias at roughly 12-14%
+optode_drift_sat | MARK | shifts the end-point directly, and no reading checks it
+end_read_offset_sat | MARK | lowered the result with every reading in range

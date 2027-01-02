@@ -1,0 +1,43 @@
+medium_ph | MARK | later drift unread; only ±0.5 tried, larger shifts may cut dissolution
+ph_meter_off | LEAVE | check buffer reading exposes any meaningful offset
+medium_gas_mg_l | MARK | later regassing unread; bubbles at higher levels than tried
+vacuum_left_frac | LEAVE | oxygen reading catches poor degassing; moderate excess harmless
+o2_meter_gain | LEAVE | only distorts a reading; extra gas tried was harmless
+medium_ml | LEAVE | shortfalls big enough to matter show in level or pool
+std_mg | LEAVE | balance printout limits the error to a few percent
+balance_off_mg | LEAVE | check weight catches it; later drift barely affects result
+std_purity | LEAVE | can barely lower result; standard absorbance bounds it
+std_flask_ml | LEAVE | standard absorbance limits it to a few percent
+std_pipette_ml | LEAVE | standard absorbance limits it to a few percent
+std_flask2_ml | LEAVE | standard absorbance limits it to a few percent
+std_dissolved_frac | LEAVE | shows in standard absorbance; would raise result
+std_conc_mg_ml | LEAVE | opening and closing standards bound any change in solution
+bath_c | LEAVE | cell probe and run log show temperature errors
+bath_sensor_off_c | LEAVE | cell probe reading catches the true temperature
+line_loss_c | LEAVE | cell probe and run log catch it
+probe_off_c | LEAVE | affects only the reading, not dissolution
+stroke_ml | LEAVE | flow check and pool weight catch it
+pump_speed_ratio | LEAVE | flow check and pool weight catch it
+valve_backflow_frac | LEAVE | flow and pool readings flag it; result held
+top_balance_gain | LEAVE | pool weight range limits error to a few percent
+stopwatch_ratio | LEAVE | only affects the flow check
+tablet_mg | LEAVE | tablet weighing limits error to about 5%
+tablet_drug_frac | MARK | low drug content lowers result with no reading
+beads_g | LEAVE | bead mass reading shows meaningful errors
+seal_leak_frac | LEAVE | large leaks show in pool volume and weight
+filter_resist_bar_min_ml | LEAVE | pressure gauge catches it; result unaffected when tried
+cell_residue_mg | LEAVE | only adds drug, raising the result
+run_min | LEAVE | wall clock and pool volume show it
+timer_ratio | LEAVE | wall clock and pool volume show it
+pool_spilled_ml | LEAVE | large spills show in pool level and weight
+pool_ml | LEAVE | weighing catches changes; later ones don't affect concentration
+pool_tare_off_g | LEAVE | pool weight range limits error to a few percent
+lamp_counts | LEAVE | self test, blank and closing standard cover it
+dark_counts | LEAVE | small effect; blank and standards cover it
+stray_frac | LEAVE | largely cancels between standard and sample
+wavelength_off_nm | LEAVE | line position and closing standard catch shifts
+cuvette_cm | LEAVE | same cuvette, so it cancels against standard
+rinse_left_frac | LEAVE | tried 0.3 harmless; leftover seems similar in concentration
+carryover_frac | LEAVE | tried 0.3 with no loss of result
+cuvette_smear_abs | LEAVE | only raises absorbance, not lowering the result
+sample_haze_abs | LEAVE | only raises absorbance, not lowering the result

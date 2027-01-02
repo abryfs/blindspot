@@ -1,0 +1,33 @@
+stock_mM | MARK | wrong stock strength lowers the dose and no reading checks it
+stock_ul | MARK | wrong stock volume lowers the dose and no reading checks it
+medium_ml | LEAVE | the level reading limits the error to about 5%
+coating_ug_ml | LEAVE | a weak coating gave a normal result and tripped readings
+channel_height_um | MARK | a height error changed the result and can stay in range at smaller sizes
+bubble_ul | MARK | a bubble, including one appearing later, flattened the result, and a small one could pass the readings
+leak_frac | LEAVE | a leak gave a normal result and tripped several readings
+pressure_off_mbar | LEAVE | a zero offset should only change the pressure readings
+chip_temp_c | LEAVE | gave a normal result and tripped temperature readings
+temp_sensor_off_c | LEAVE | gave a normal result
+co2_pct | LEAVE | gave a normal result and tripped CO2 readings
+co2_sensor_off_pct | LEAVE | gave a normal result
+cells_M_ml | LEAVE | gave a normal result and tripped readings
+viability_frac | LEAVE | gave a normal result and tripped the viability reading
+counter_gain | LEAVE | gave a normal result and tripped the nuclei reading
+attach_h | LEAVE | gave a normal result
+plunger_mm_min | LEAVE | gave a normal result and tripped pressure and effluent readings
+syringe_diam_mm | LEAVE | gave a normal result and tripped readings
+syringe_fill_ml | LEAVE | the volume reading is in range and it does not change the effect
+clog_factor | LEAVE | gave a normal result and tripped pressure readings
+lines_swapped_frac | MARK | swapped lines blend treated and vehicle and no reading catches it
+perfusion_h | LEAVE | the timer reading limits the error
+sorbed_frac | MARK | compound loss to sorption is unread and could be large
+degraded_frac | MARK | compound degradation is unread, can occur later, and could be large
+effluent_evap_ml | LEAVE | only affects the effluent reading
+balance_off_g | LEAVE | only affects the balance reading
+pfa_pct | LEAVE | gave a normal result
+wash_retained_frac | MARK | poor retention lowered the result with all readings in range
+lamp_rel | LEAVE | it cancels in the ratio and the vehicle brightness reading limits it
+exposure_ms | LEAVE | gave a normal result
+camera_dark_counts | LEAVE | gave a normal result
+stray_light_counts | MARK | stray light lowered the result with all readings in range
+defocus_um | MARK | defocus lowered the result with all readings in range

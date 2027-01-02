@@ -1,0 +1,40 @@
+room_c | LEAVE | bench logger catches it; 20 C plate warming was harmless
+hvac_off_c | LEAVE | real room shifts show on the logger
+room_probe_off_c | LEAVE | only distorts the logger, not the chemistry
+lamp_aged_frac | LEAVE | self-test catches it; standards cancel the loss
+lamp_output | LEAVE | dims standards and samples alike
+reagent_c | LEAVE | affects all wells alike, so the standard line cancels it
+manual_pip_gain | LEAVE | dye amount is shared by all wells
+dye_stock_ul | LEAVE | 45 ul low was harmless; shared by all wells
+buffer_ml | LEAVE | shared by all wells; volume check catches large errors
+dye_potency | LEAVE | half potency was harmless
+trough_ml | LEAVE | volume checks; shared by all wells
+disp_gain | LEAVE | level sensing catches it
+lld_off_mm | LEAVE | level sensing catches it
+reagent_std_ul | LEAVE | control DNA check limits the bias
+reagent_smp_ul | LEAVE | 40 ul low was harmless; control shares any shift
+small_vol_gain | LEAVE | control check and tip pressure limit it
+std_strength | LEAVE | modest loss only; larger errors fail the control
+std_low_ul | LEAVE | R squared and control catch large errors
+std_mid_ul | LEAVE | R squared and control catch large errors
+std_high_ul | LEAVE | modest loss; larger errors should fail the line or control
+blank_dna_ng | LEAVE | little effect; large amounts show in blank RFU
+sample_ul | MARK | about half volume could pass the pressure check and lose much signal
+control_ul | LEAVE | does not change the extract; control check trips
+control_strength | LEAVE | does not change the extract
+tip_clog_frac | LEAVE | pressure flags it near 0.3, while the effect still reads
+carryover_ng | LEAVE | adds DNA rather than removing the effect
+shaker_motor_frac | LEAVE | tachometer catches it; 0.4 speed was harmless
+plate_slip_frac | LEAVE | 0.45 slip was harmless
+spin_frac | LEAVE | centrifuge display records it; little effect
+mix_frac | LEAVE | 0.2 low was harmless
+smp_bubble_frac | MARK | lowers the result with no reading out of range
+plate_c | LEAVE | 20 C high was harmless
+edge_diff_c | LEAVE | control check should limit any downward bias
+stray_klux | LEAVE | 2 klux was harmless
+hold_timer_frac | LEAVE | hold time log shows it
+reader_gain | LEAVE | cancels on the standard line; top standard flags it
+dark_counts | LEAVE | offset is absorbed by the fit
+focus_off_mm | LEAVE | affects all wells alike
+carrier_shift_mm | LEAVE | 1.6 mm was harmless; gross shifts should fail the fit
+scan_lamp_drift | LEAVE | control and R squared should limit a downward bias

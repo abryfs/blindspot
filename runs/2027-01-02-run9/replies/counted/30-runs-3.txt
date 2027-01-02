@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and mixing compensates
+lysate_treat_mg_ml | LEAVE | BCA measures it and mixing compensates
+bca_std_ratio | LEAVE | scales both lanes alike
+bca_interf_treat_abs | LEAVE | loading control corrects; large errors show in lane ratios
+heat_block_off_c | LEAVE | hits both samples alike
+mix_ctrl_ug_ul | LEAVE | normalisation corrects; large errors show in lane ratios or peaks
+mix_treat_ug_ul | LEAVE | normalisation corrects; large errors show in lane ratios or peaks
+load_pipette_ratio | LEAVE | common to both lanes
+load_ctrl_ul | LEAVE | normalised; large mismatch flagged
+load_treat_ul | LEAVE | practice normal even when large enough to be flagged
+running_buffer_x | LEAVE | current and dye front readings catch it
+gel_volts_off | LEAVE | affects both lanes; supply readings watch it
+dye_front_mm | LEAVE | ruler reading covers it
+transfer_buffer_x | LEAVE | current reading; affects both lanes alike
+methanol_frac | LEAVE | affects both lanes alike
+transfer_volts_off | LEAVE | both lanes alike; current reading catches large errors
+tank_c | LEAVE | affects both lanes alike
+bubble_target_ctrl_frac | MARK | removes control target only; no reading sees it
+bubble_target_treat_frac | MARK | removes treated target only; no reading sees it
+pvdf_wetted_frac | LEAVE | mostly common to both lanes; ladder and peaks watch it
+memb_ctrl_ug | LEAVE | loading control corrects; large errors flagged
+memb_treat_ug | LEAVE | loading control corrects; large errors flagged
+ponceau_strength | LEAVE | only changes the stain check
+milk_pct | LEAVE | common to both; practice normal
+block_time_off_min | LEAVE | common background effect
+membrane_moist_frac | LEAVE | common to both lanes; shows in loading peaks or background
+target_ab_ug_ml | MARK | too little loses target band, which has no intensity check
+ref_ab_ug_ml | LEAVE | loading peak readings catch large errors
+target_ab_activity | MARK | dead antibody loses target while all readings pass
+ref_ab_activity | LEAVE | loading peak readings catch it
+cold_room_c | LEAVE | common to both lanes; logger and door watch it
+cold_room_sensor_off_c | LEAVE | temperature shift affects both lanes alike
+tray_cover_frac | LEAVE | likely common to both strips and lanes
+secondary_ug_ml | LEAVE | common to both; practice normal when high
+wash_tween_pct | LEAVE | common background effect
+wash_time_off_min | LEAVE | common effect; timer recorded
+azide_mm | LEAVE | dims all bands; loading peaks flag large loss
+hrp_activity | LEAVE | dims all bands; loading peaks flag large loss
+peroxide_frac | LEAVE | common to all bands
+ecl_activity | LEAVE | common to all bands; peaks checked
+ecl_ml | LEAVE | volume reading and loading peaks cover it
+ecl_wait_min | LEAVE | practice showed timer or peaks flag it
+ecl_cover_target_treat_frac | MARK | dims treated target alone, unseen
+ccd_c | LEAVE | display and background readings catch it
+ccd_sensor_off_c | LEAVE | warm CCD mainly raises checked background
+focus_off_mm | LEAVE | blurs both lanes similarly
+flat_field_target_treat_ratio | MARK | biases treated target directly, unchecked
+stray_light_cps | LEAVE | background reading catches large values
+roi_target_treat_shift_mm | MARK | box can miss treated band, unchecked
+shutter_time_ratio | LEAVE | same exposure for all bands

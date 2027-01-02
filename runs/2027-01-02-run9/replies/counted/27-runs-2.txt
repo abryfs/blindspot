@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | EC shifts within limits barely change growth
+ec_std_ms | LEAVE | practice normal; large errors show in pump times
+std_temp_c | LEAVE | small EC shift only
+probe_temp_off_c | LEAVE | limited by temperature and EC readings
+ph_slope_mv | LEAVE | calibrated out; small pH effect near 5.8
+ph_offset_mv | MARK | later downward drift lowered result, all readings in range
+ph_buffer7 | LEAVE | slope and offset limits keep pH shift small
+ph_buffer4 | LEAVE | little leverage at pH 5.8
+fill_meter_gain | LEAVE | sight tubes limit it; affects both alike
+ctrl_water_l | LEAVE | volume limits too narrow to matter
+treat_water_l | LEAVE | volume limits too narrow to matter
+source_ec_ms | LEAVE | accepted range is harmlessly low
+chiller_off_c | LEAVE | water temperature readings bound it
+water_c | LEAVE | tightly bounded by readings
+stock_a_g_l | LEAVE | EC dosing compensates; large errors show in run time
+stock_b_g_l | LEAVE | EC dosing compensates; large errors show in run time
+pump_a_ml_s | LEAVE | mild A:B imbalance, shared by both reservoirs
+pump_b_ml_s | LEAVE | mild A:B imbalance, shared by both reservoirs
+ctrl_salt_a_g | LEAVE | EC limits keep the change modest
+ctrl_salt_b_g | LEAVE | EC limits keep the change modest
+treat_salt_a_g | LEAVE | EC limits keep the change modest
+treat_salt_b_g | LEAVE | EC limits keep the change modest
+raw_ph | LEAVE | pH control compensates
+acid_mol_l | LEAVE | pH control compensates
+ctrl_ph | MARK | in-range pH drift may improve control iron uptake
+treat_ph | MARK | in-range pH drift may weaken treated response
+supp_cylinder_gain | MARK | cylinder reads normal while delivered dose is wrong
+supp_stock_mg_ml | MARK | weak stock means little iron, unseen
+supp_active_frac | MARK | inactive chelate is unseen by any reading
+treat_supp_mg | MARK | missed or wrong dose can erase the effect
+ctrl_supp_mg | MARK | iron in the control erases the difference
+ctrl_seedling_g | MARK | larger control seedlings within range offset the effect
+treat_seedling_g | MARK | practice showed smaller seedlings lower result in range
+ctrl_flow_l_min | LEAVE | flow within limits matters little
+treat_flow_l_min | LEAVE | flow within limits matters little
+quantum_gain | MARK | true light can be far off while sensor reads normal
+ctrl_ppfd | MARK | later lamp change goes unread
+treat_ppfd | MARK | later dimming goes unread and lowered result
+air_sensor_off_c | MARK | true room temperature hidden from display and log
+air_c | LEAVE | room readings bound it
+oxygen_mg_l | LEAVE | in-range drop showed no effect
+photoperiod_h | LEAVE | light logger bounds it
+harvest_slip_days | LEAVE | in-range slip is too small
+ctrl_wet_g | MARK | unblotted water inflates control mass unseen
+treat_wet_g | LEAVE | can only lose about a gram downward
+balance_gain | LEAVE | check weight bounds it tightly
+balance_zero_g | LEAVE | removed by taring
+tub_g | LEAVE | removed by taring
+ctrl_wilt_frac | LEAVE | more wilting only enlarges the difference
+treat_wilt_frac | MARK | wilted treated shoots lose mass unseen

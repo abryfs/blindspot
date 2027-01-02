@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | labels follow worklist order, so wrong tubes still scan as matching
+hand_swapped_frac | MARK | swapped tubes get the wrong identity and no reading sees it
+tubes_loaded | LEAVE | photocell stops the run on any missing tube
+sample_ml | LEAVE | fill check catches large errors; smaller ones barely matter
+printhead_c | LEAVE | thermistor and decode rate catch bad printing
+printhead_sensor_off_c | LEAVE | resulting poor print would fail decoding
+label_feed_off_mm | LEAVE | misplaced print would fail decoding
+dead_dots_frac | LEAVE | damaged codes fail decoding
+print_contrast | LEAVE | decode check catches it; later fading doesn't affect sorting
+label_skew_deg | LEAVE | badly skewed labels would fail decoding
+label_lag_tubes | LEAVE | mismatch check catches even a one-tube lag
+line_bar | LEAVE | air gauges at labelling and sorting show it
+gauge_off_bar | LEAVE | pressure faults large enough to matter should show in decoding or tube count
+label_adhesion_frac | LEAVE | lost labels fail the scan; later loss doesn't change racks
+scan_focus_off_mm | LEAVE | poor focus lowers decode rate and stops the run
+scanner_window_clear_frac | LEAVE | decode rate catches it; after scanning it is irrelevant
+tube_turns | LEAVE | missed codes lower the decode rate
+gripper_x_off_mm | LEAVE | missed tubes show in the output count
+sort_lag_tubes | MARK | one-tube lag gave a flat result with all readings in range
+racks_swapped_frac | MARK | group mix-up cancels the effect and counts stay normal
+deck_c | LEAVE | temperature display and log show a harmful change
+deck_sensor_off_c | MARK | hides a warm deck; at its limit it matches the 24 C run that read lower
+treated_bay_extra_c | MARK | warms only treated tubes, lowering the result unseen
+hold_h | LEAVE | timestamps show long holds; holds within range are mild
+pipette_off_ul | LEAVE | aspiration trace should catch large volume errors
+aliquot_ul | LEAVE | harmful shortfall shows in the aspiration trace
+mix_turns | MARK | poor mixing lowered the result with no reading out of range
+lamp_rel | LEAVE | lamp energy reading and zeroing cover it
+blank_au | LEAVE | blank reading catches a significant rise
+colour_yield_rel | LEAVE | quality control sample catches a significant loss
+stray_light_frac | LEAVE | largest plausible error left the result normal

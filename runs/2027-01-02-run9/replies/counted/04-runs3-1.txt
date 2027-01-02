@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | thermometer reads the real temperature, and the reading range is tight
+bath_c | LEAVE | a big drop is caught by the thermometer, a small one changes little
+probe_off_c | MARK | probe error hides a real temperature shift while readings stay in range
+fill_mark_ml | LEAVE | level reading catches it, and the concentration change is small
+bath_ml | LEAVE | level reading catches it, and the concentration change is small
+gas_ml_min | LEAVE | flow gauge catches it, with little effect
+gas_co2_pct | MARK | a later rise lowered the result with every reading in range
+bicarb_mM | MARK | lowered the result, and a moderate size can stay inside the pH range
+calcium_mM | LEAVE | result was normal
+ph_meter_off | MARK | a wrong meter hides a real pH shift that lowers the effect
+sens_mv_mm | MARK | a later change lowered the result with every reading in range
+offset_mv | LEAVE | the baseline check catches it, and a small size has little effect
+block_mm | LEAVE | the calibration reading catches it, and the result is a ratio that cancels it
+strip_mm | LEAVE | the result is a ratio and the length is checked
+viable_frac | LEAVE | result was normal, and the KCl plateau reading flags it
+cold_h | LEAVE | result was normal, and the dissection time is flagged
+thread_arm_mm | MARK | a later change lowered the result with every reading in range
+knot_slip_mm | MARK | a later slip made the result flat with every reading in range
+load_g | LEAVE | the load reading catches it, and the result was normal
+beam_off_g | MARK | a later change lowered the result with every reading in range
+friction_g | MARK | a later rise lowered the result with every reading in range
+equil_min | LEAVE | the timer reading catches it
+kcl_pip_gain | LEAVE | a higher KCl dose gave a normal result
+kcl_ul | LEAVE | result was normal
+kcl_stock_mM | LEAVE | result was normal
+kcl_wait_min | LEAVE | a short wait would raise the result, not lower it
+wash_left_frac | MARK | leftover KCl lowered the result with every reading in range
+rest_min | LEAVE | a short rest is not in the range tried, and a long rest does no harm
+cpd_pip_gain | MARK | lowered the result with every reading in range
+cpd_ul | MARK | a larger cut in volume could lower the dose and the result
+cpd_stock_mM | MARK | lowered the result with every reading in range
+cpd_active_frac | MARK | lowered the result with every reading in range
+cpd_wait_min | MARK | a short wait made the result flat with every reading in range
+hum_mv | LEAVE | it raised the result, and the noise reading flags it
+cursor_off_mm | MARK | lowered the result with every reading in range

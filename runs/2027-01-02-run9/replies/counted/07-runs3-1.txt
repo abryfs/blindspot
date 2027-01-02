@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | Flow and retention checks limit it; ratio to standard cancels
+pressure_sensor_error_kpa | LEAVE | Large errors shift retention; ratio unaffected
+column_length_m | LEAVE | Shifts retention only, which is checked
+inlet_leak_ml_min | LEAVE | Loses ethanol and internal standard alike
+inlet_c | LEAVE | Internal standard and external standard compensate
+inlet_sensor_error_c | LEAVE | Same for sample and standard
+hydrogen_ml_min | LEAVE | Response change cancels in the ratios
+air_ml_min | LEAVE | Response change cancels in the ratios
+fid_gain | LEAVE | Cancels, and large drops fail area checks
+fid_background_pa | LEAVE | Baseline readings catch it, little effect on result
+ethanol_weighed_mg | LEAVE | Actual weight is read and entered
+balance_error_mg | LEAVE | Check weight limits it to a trivial error
+ethanol_purity_frac | LEAVE | Low purity raises the result rather than flattening it
+stock_flask_ml | LEAVE | Plausible unnoticed errors are only a few percent
+std_aliquot_ml | MARK | A richer standard lowers the result, and area limits allow a sizeable error
+is_conc_mg_l | LEAVE | Same solution goes into sample and standard
+pipette_error_frac | LEAVE | Shared pipetting error largely cancels
+sample_ml | LEAVE | Level check limits the loss to about 10%
+std_ml | MARK | Overfill within the accepted level lowers the result noticeably
+is_in_sample_ml | MARK | Excess within the area limits lowers the result by up to about a quarter
+is_in_std_ml | MARK | A shortfall within the area limits lowers the result substantially
+sample_salt_g | LEAVE | Salt reading confines it to a small effect
+sample_cap_slack_mm | LEAVE | Raised the result in the practice run
+std_cap_slack_mm | LEAVE | Slack small enough to pass the checks takes away little
+sample_uncapped_min | LEAVE | 60 min left the result about normal
+stray_ethanol_mg_l | LEAVE | Raises the result, does not flatten it
+hs_oven_c | LEAVE | Internal standard compensates, and readings catch large shifts
+hs_sensor_error_c | LEAVE | Affects sample and standard alike
+hs_time_min | LEAVE | Even a large shortfall left the result normal
+shake_rpm | LEAVE | No shaking left the result normal
+vial_pressure_kpa | LEAVE | Common to both vials, cancels
+vial_gauge_error_kpa | LEAVE | Common to both vials, cancels
+loop_ml | LEAVE | Same loop for sample and standard
+needle_block_frac | LEAVE | Internal standard compensates
+carryover_frac | LEAVE | Blank check catches meaningful carryover
+transfer_line_c | LEAVE | A cold line removes peaks and stops the run
+transfer_sensor_error_c | LEAVE | A cold line would fail the area checks
+col_oven_c | LEAVE | Retention checks catch damaging shifts
+col_oven_sensor_error_c | LEAVE | Retention windows catch damaging shifts
+split_vent_ml_min | LEAVE | Split change cancels in the ratios
+split_sensor_error_ml_min | LEAVE | Split change cancels in the ratios
+phase_retention_rel | LEAVE | Damaging shifts fail retention checks
+start_signal_delay_min | LEAVE | Shifts retention times, which are checked
+baseline_draw_error_pa | MARK | Lowered the result with every reading in range
+peak_cut_frac | MARK | Lowered the result with every reading in range
+detector_noise_pa | LEAVE | About normal even at a large size

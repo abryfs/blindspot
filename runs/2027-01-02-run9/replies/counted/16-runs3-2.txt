@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | meter, calibration and resistor recheck catch meaningful drops
+meter_off_v | LEAVE | affects only the meter reading, not the signal
+amp_zero_us | LEAVE | constant offset cancels in the response difference
+amp_gain_err | LEAVE | calibration and resistor recheck catch meaningful loss
+ref_resistor_kohm | LEAVE | calibration limits allow only a few percent error
+electrode_area_cm2 | MARK | a smaller reduction could pass the breath check yet lose much
+electrode_contact_frac | MARK | lowered the result with every reading in range
+gel_salt_molar | MARK | high salt raised result, so low salt likely lowers it unseen
+electrode_bias_mv | MARK | a later negative bias is unchecked and would shrink responses
+skin_residue_frac | MARK | slightly less residue would pass the breath check but lose much
+site_off_cm | MARK | a moderate misplacement could stay in range and lose much
+room_temp_c | MARK | later cooling lowers the result unseen
+room_thermostat_off_c | MARK | display hides a true temperature error
+room_humidity_pct | MARK | later drying lowers the result unseen
+gel_soak_min | LEAVE | clock reading catches a soak short enough to matter
+lead_series_kohm | MARK | lowered the result with every reading in range
+lead_leak_us | LEAVE | adds an offset; large leaks show in the level readings
+mains_pickup_us | LEAVE | noise is largely smoothed out and does not bias the difference
+adc_top_us | MARK | a ceiling just above resting level could clip responses unseen
+marker_lag_s | MARK | a later lag of about 1 s could keep peak time in range
+clock_rate_err | MARK | a smaller drift could keep median peak in range yet lose responses
+screen_lum_cd | MARK | flat result with every reading in range
+view_distance_cm | MARK | a later change gave a flat result unseen
+hand_motion_us | LEAVE | motion large enough to matter trips artefact rejection
+trial_interval_s | LEAVE | trace length catches changes large enough to matter
+arousing_shown | LEAVE | marker count catches all but trivial changes
+neutral_shown | LEAVE | marker count catches all but trivial changes
+label_swap_frac | MARK | swapped labels cancel the difference and no reading checks them
+file_saved_frac | LEAVE | marker count and trace length catch lost data
+file_marker_shift_s | MARK | a shift of about 1 s could pass the peak time check
+score_window_err_s | MARK | flat result with every reading in range
+smooth_width_s | MARK | flat result with every reading in range
+artefact_missed_frac | LEAVE | large increase left the result about normal

@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | shifts both reservoirs alike; large errors show in calibration or pump time
+ec_std_ms | LEAVE | both reservoirs alike; practice run showed no loss
+std_temp_c | LEAVE | affects both alike, little effect on growth
+probe_temp_off_c | LEAVE | large offsets show in water temperature; no loss seen
+ph_slope_mv | LEAVE | calibration and acid totals limit it; affects both alike
+ph_offset_mv | LEAVE | large shifts show in offset or acid totals; in-range loss modest
+ph_buffer7 | LEAVE | no loss seen; larger errors fail calibration
+ph_buffer4 | LEAVE | slope reading limits it; affects both alike
+fill_meter_gain | LEAVE | both reservoirs alike; sight tubes limit it
+ctrl_water_l | LEAVE | volume changes within range matter little
+treat_water_l | LEAVE | practice run showed no loss
+source_ec_ms | LEAVE | reading limits it; no loss seen
+chiller_off_c | LEAVE | no loss seen; water temperature is also read on the probe
+water_c | LEAVE | temperature readings limit it
+stock_a_g_l | LEAVE | pump run time shows large errors; both alike
+stock_b_g_l | LEAVE | pump run time shows large errors; both alike
+pump_a_ml_s | LEAVE | both alike; large errors show in run time
+pump_b_ml_s | LEAVE | both alike; large errors show in run time
+ctrl_salt_a_g | LEAVE | conductivity readings limit how far it can move
+ctrl_salt_b_g | LEAVE | conductivity readings limit how far it can move
+treat_salt_a_g | LEAVE | conductivity readings limit how far it can move
+treat_salt_b_g | LEAVE | conductivity readings limit how far it can move
+raw_ph | LEAVE | controller doses to set point; both alike
+acid_mol_l | LEAVE | only changes the acid volume used
+ctrl_ph | LEAVE | controller and logged pH limit it
+treat_ph | LEAVE | controller and logged pH limit it
+supp_cylinder_gain | MARK | cylinder reads normal while delivering less iron
+supp_stock_mg_ml | MARK | weak stock lowers the effect with no reading out
+supp_active_frac | MARK | inactive chelate is unread and lowers the effect
+treat_supp_mg | MARK | underdosing is unread and lowers the effect
+ctrl_supp_mg | MARK | iron in the control gave a flat result, all readings in range
+ctrl_seedling_g | MARK | heavier control seedlings, still in range, compound over growth
+treat_seedling_g | MARK | lighter treated seedlings lowered the result, all in range
+ctrl_flow_l_min | LEAVE | in-range flow changes matter little
+treat_flow_l_min | LEAVE | in-range flow changes matter little
+quantum_gain | LEAVE | shifts both channels' light alike
+ctrl_ppfd | MARK | can rise after the only light reading, unseen
+treat_ppfd | MARK | can fall after the only light reading, unseen
+air_sensor_off_c | MARK | a large offset hides true room temperature from both readings
+air_c | LEAVE | room display and log show it
+oxygen_mg_l | LEAVE | handheld reading limits it; no loss seen
+photoperiod_h | LEAVE | light logger limits it; no loss seen
+harvest_slip_days | LEAVE | harvest log limits it to a small slip
+ctrl_wet_g | MARK | unread water on control shoots can mask the difference
+treat_wet_g | LEAVE | can only remove about 1 g when low; extra water raises the result
+balance_gain | LEAVE | check weight catches meaningful errors
+balance_zero_g | LEAVE | removed by taring
+tub_g | LEAVE | removed by taring
+ctrl_wilt_frac | LEAVE | less wilting gains almost nothing; more wilting raises the difference
+treat_wilt_frac | MARK | unread wilting can strip much of the treated mass

@@ -1,0 +1,27 @@
+tc_off_c | MARK | Drift of 20 after verification gave flat with all readings in range
+tc_gap_mm | LEAVE | 4 mm extra had no effect at either time
+curie_std_err_c | LEAVE | Only affects the verification standard, not the sample result
+balance_gain | LEAVE | At most 1% scaling, too small to move the 5% point much
+checkweight_err_mg | LEAVE | Only affects the balance check, not the sample result
+mfc_gain | MARK | Near-total flow loss may hide behind a normal display and let oxygen in (inferred; 0.4 low was harmless)
+cylinder_bar | LEAVE | 90 bar drop harmless; an empty cylinder should show on the flow reading
+n2_o2_pct | MARK | Largest error lowered the result with all readings in range
+seal_leak_ml_min | MARK | Gave flat with all readings in range
+pan_mg | LEAVE | Tared out, and gross mass is checked
+pan_residue_mg | MARK | Gave flat with all readings in range
+hang_drag_frac | MARK | Change after taring gave flat unseen
+balance_zero_mg | MARK | Zero shift after taring gave flat unseen
+sample_mg | LEAVE | Mass reading limits it to a harmless range
+moisture_mg | LEAVE | Dried off, and large amounts show in the drying loss
+static_mg | MARK | Gave flat with all readings in range
+treated_frac | MARK | Less treated polymer removes the effect, and no reading checks it
+furnace_c | LEAVE | Large errors show at drying; a later change was harmless
+heater_frac | LEAVE | Moderate loss harmless; large loss should fail the temperature readings
+hold_timer_off_min | LEAVE | Hold length is logged and small errors matter little
+furnace_o2_pct | LEAVE | Largest error had no effect at drying
+rate_scale | LEAVE | Heating rate reading limits it to a small error
+buoyancy_mg | MARK | A downward error should mimic early mass loss (inferred from the upward run)
+vibration_mg | LEAVE | Noise reading exposes large values; small noise matters little
+ref_err_c | LEAVE | Reference range limits the hidden error to about 5 C
+cursor_off_pct | MARK | Larger downward errors would read far too early, with no reading to show it
+smoothing_shift_c | MARK | 9 C low already lowered the result unseen; larger errors could flatten it

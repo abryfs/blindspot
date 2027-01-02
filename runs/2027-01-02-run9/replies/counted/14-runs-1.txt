@@ -1,0 +1,34 @@
+soil_start_frac | LEAVE | heavy leftover soil should fail the water-break test
+uv_lamp_rel | LEAVE | a badly weak lamp should show in the water-break test
+uv_extra_min | LEAVE | timer catches meaningful timing errors
+soil_frac | LEAVE | water-break limits how much soil can pass
+silane_ml | LEAVE | syringe scale reads the volume
+stock_active_frac | MARK | inactive silane has no reading that would show it
+bath_water_ppm | LEAVE | 20x showed haze while the result stayed normal
+dip_extra_min | LEAVE | dip timer catches it
+oven_c | LEAVE | oven display catches it during the cure
+oven_sensor_off_c | MARK | practice run went flat with all readings in range
+loose_silane_ug | MARK | lowered the angle unseen at 50x; larger could be worse
+cure_extra_min | LEAVE | cure timer catches it
+air_film_frac | MARK | lowered the result unseen; larger films are possible
+mm_per_px | LEAVE | calibration checks it, and angle barely depends on scale
+ball_true_mm | LEAVE | affects scale only, not the angle
+pixel_aspect | LEAVE | 90 degree standard catches it; result stayed normal
+camera_roll_deg | LEAVE | needle lean and left-right difference show it; mean barely moves
+blur_px | LEAVE | edge width readings catch it
+backlight_rel | LEAVE | grey level readings catch it
+level_err_deg | LEAVE | bubble level reads it
+stage_tilt_deg | LEAVE | shifts left and right oppositely; mean barely moves
+finger_frac | MARK | contamination after the checks lowers the angle unseen
+humidity_pct | LEAVE | recorded, and little effect on the angle
+room_c | LEAVE | recorded, and little effect on the angle
+water_tension_mn_m | MARK | contamination after the tension check lowers the angle unseen
+syringe_air_ul | LEAVE | volume readings show it, with little angle effect
+pump_gain | LEAVE | volume readings show it
+drop_ul | LEAVE | volume is checked and barely affects the angle
+settle_extra_s | LEAVE | image time is recorded and would show long delays
+fall_mm | MARK | a high fall lowered the angle with no reading out
+drop_offset_mm | LEAVE | little effect on the angle
+baseline_off_px | MARK | only one direction and size tried; larger or opposite errors could lower the angle
+baseline_rot_deg | LEAVE | shows as left-right difference; mean barely moves
+threshold_off_frac | LEAVE | large offset still gave a normal result

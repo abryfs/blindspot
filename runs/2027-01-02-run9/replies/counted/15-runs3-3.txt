@@ -1,0 +1,36 @@
+balance_gain | LEAVE | refractometer checks on both solutions catch harmful errors
+light_pct | LEAVE | light solution reading stops a bad value
+heavy_pct | LEAVE | heavy solution reading stops a bad value
+refract_off_pct | LEAVE | only shifts readings, not the gradient
+gradient_ml | LEAVE | ruler reading limits the volume error
+mixed_frac | LEAVE | damaging mixing should show in fractions 2 and 22
+gradient_c | LEAVE | 15 C too warm had no effect; larger errors untested but judged minor
+sample_mg_ml | LEAVE | A280 stops it, and even a large excess read normal
+nano_off_mg_ml | LEAVE | only shifts the protein reading
+sample_glycerol_pct | MARK | lowered the result unseen; a denser sample would do worse
+pipette_gain | LEAVE | volume changes within reach should largely cancel in the percentage
+sample_ul | MARK | extreme underloading could leave no activity, with no reading to catch it (untested)
+layer_mix_mm | MARK | lowered the result with all readings in range
+imbalance_g | LEAVE | pan balance stops a real imbalance
+pan_off_g | LEAVE | only shifts the balance reading
+rotor_start_c | LEAVE | rotor should cool early in the long run (untested judgement)
+rotor_krpm | LEAVE | speed display and run log show it
+speed_off_krpm | MARK | gave a flat result with all readings in range
+rotor_c | LEAVE | damaging temperatures show on the display or run log
+ir_off_c | MARK | reading high lowered the result unseen
+vacuum_um | LEAVE | vacuum readings show it
+timer_off_h | LEAVE | damaging errors show in the logbook times
+stop_jolt_mm | MARK | lowered the result with all readings in range
+stand_h | LEAVE | 12 h extra standing read normal
+pump_gain | LEAVE | tube graduation and fraction count limit it
+fraction_ml | MARK | 0.05 low lowered the result, and slightly smaller errors may pass the checks
+dead_ml | MARK | lowered the result with all readings in range
+collect_mix_ml | MARK | lowered the result with all readings in range
+assay_ul | LEAVE | affects fractions alike, and large errors should show in the control
+plate_c | LEAVE | incubator display and control well show it
+plate_off_c | LEAVE | large errors show in the control well
+substrate_od | LEAVE | a large drop still read normal
+read_late_min | LEAVE | control well shows large timing errors
+reader_gain | LEAVE | cancels in the percentage, and large errors show in the control
+reader_off_od | LEAVE | blank range limits it and blank correction should cancel it
+blank_extra_od | LEAVE | blank wells catch large values, which raised the result rather than flattening it

@@ -1,0 +1,18 @@
+ph_offset_mv | MARK | a later drift lowered the result, and larger drifts could flatten it with no reading catching it
+ph_slope | LEAVE | result normal, and larger errors would push the slope reading out of range
+buffer7_err | LEAVE | result normal, and the slope reading goes out of range
+buffer4_err | LEAVE | result normal even at 10 times the small error
+do_zero_true | LEAVE | result normal, and the zero reading goes out of range
+do_span | LEAVE | result normal, and larger errors would push the span reading out of range
+do_air_err | LEAVE | result normal, and the span reading goes out of range
+rtd_off_c | MARK | the true temperature is shifted, the result fell, and the readings stayed in range
+inoculum_l | LEAVE | the volume reading goes out of range just past the size that was tried
+seed_viability | MARK | it has no reading, and a large loss would flatten the result
+seed_od | MARK | the result fell, and the OD reading stays in range down to 0.5, which is half the normal value
+broth_ph | MARK | the practice run flattened the result, and a smaller error stays in range and could still cut the effect
+broth_do | MARK | the result fell with readings in range, and a drop to about 20 is still accepted
+base_added_l | LEAVE | result normal with readings in range
+spec_path_cm | LEAVE | result normal, and the path reading goes out of range for larger errors
+spec_gain | MARK | it has no reading, and the result fell, so a larger drop would flatten it
+dil_err_frac | MARK | it has no reading, and a large negative error would skew the titre
+sample_l | LEAVE | the sample volume reading goes out of range

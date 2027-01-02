@@ -1,0 +1,33 @@
+stock_mM | MARK | no reading checks stock strength; a weak stock flattens the effect
+stock_ul | MARK | pipetted compound volume is unchecked and sets the dose
+medium_ml | LEAVE | tube level stops any dilution error big enough to matter
+coating_ug_ml | LEAVE | low coating showed in nuclei count, result unaffected
+channel_height_um | LEAVE | shows in nuclei count or pressure, little loss of effect
+bubble_ul | MARK | a later, mid-sized bubble could slip past gas and nuclei checks
+leak_frac | LEAVE | effluent weight catches it
+pressure_off_mbar | LEAVE | affects only pressure readings, not the cells
+chip_temp_c | LEAVE | display and temperature log show it
+temp_sensor_off_c | MARK | display hides it; large offsets untested and could blunt the response
+co2_pct | LEAVE | display and CO2 log show it
+co2_sensor_off_pct | MARK | display hides it; offsets beyond the tested 2 percent could harm cells
+cells_M_ml | LEAVE | cell counter density catches it
+viability_frac | LEAVE | trypan blue viability catches it
+counter_gain | LEAVE | large errors show in nuclei count, result unaffected
+attach_h | LEAVE | bench-note time records it
+plunger_mm_min | LEAVE | effluent weight catches flow errors
+syringe_diam_mm | LEAVE | effluent weight catches flow errors
+syringe_fill_ml | LEAVE | barrel reading catches a shortfall
+clog_factor | LEAVE | large clogs show in pressure log; small ones did no harm
+lines_swapped_frac | MARK | no reading detects swapped or mixed channels, which cancels the effect
+perfusion_h | LEAVE | run timer catches large errors, small ones harmless
+sorbed_frac | MARK | unread; already lowered the result, and higher would flatten it
+degraded_frac | MARK | unread loss of compound can remove the effect
+effluent_evap_ml | LEAVE | changes only the effluent weight
+balance_off_g | LEAVE | changes only the effluent weight
+pfa_pct | LEAVE | large drop in strength left result normal
+wash_retained_frac | MARK | lowered the result with every reading in range
+lamp_rel | LEAVE | lamp power and vehicle grey show large changes
+exposure_ms | LEAVE | large drop left result normal; vehicle grey bounds bigger errors
+camera_dark_counts | LEAVE | tested offset had no effect on result
+stray_light_counts | MARK | lowered the result with every reading in range
+defocus_um | MARK | lowered the result while sharpness still passed

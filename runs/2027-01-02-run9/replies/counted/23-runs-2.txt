@@ -1,0 +1,37 @@
+room_c | LEAVE | wall value only; barely touches result
+body_c | LEAVE | warming run harmless; large shifts show on display
+thermistor_off_c | MARK | late shift lowers result, all readings in range
+pressure_hpa | LEAVE | pressure correction too small to matter
+baro_off_hpa | LEAVE | little effect within plausible pressure range
+hours_since_inhaler | MARK | recent dose blunts response while report passes
+recall_off_h | LEAVE | changes only the report, not the response
+sensor_gain | MARK | late drop gave flat result, nothing flagged
+screen_clog_frac | LEAVE | late clog raises result; early one caught
+nonlin_per_l_s | MARK | late change distorts fast flows, unchecked after calibration
+sensor_zero_l_s | LEAVE | rezeroed before blows; run showed no effect
+filter_kpa_s_l | MARK | resistance rising between blows could lower second FEV1
+syringe_l | LEAVE | only rescales both; large errors fail calibration
+syringe_leak_l | LEAVE | only rescales both; large leaks fail calibration
+pre_draft_l_s | MARK | opposite direction to the run would shrink change
+pre_inhale_frac | LEAVE | poor baseline only enlarges the change
+pre_effort_frac | LEAVE | little room to shrink the change
+pre_leak_frac | LEAVE | lowers baseline, which enlarges the change
+pre_slow_start_l | LEAVE | can barely raise baseline
+pre_blow_s | LEAVE | does not materially affect FEV1
+puff_miscount | LEAVE | counter error alone leaves dose unchanged
+puffs_given | LEAVE | meaningful dose change shows on counter
+puff_ug | MARK | weak puffs cut dose, no reading sees it
+spacer_loss_frac | MARK | lost drug is invisible to readings
+lung_frac | MARK | poor lung delivery is invisible to readings
+timer_off_min | LEAVE | large timing errors show in record times
+wait_min | LEAVE | harmful waits fall outside timing ranges
+bench_warming_c | LEAVE | run showed normal result; extremes trip display
+smoked_cigs | MARK | bronchoconstriction can cancel response, no reading
+post_draft_l_s | MARK | draft after zeroing can lower second FEV1
+post_inhale_frac | MARK | incomplete breath lowers second FEV1; FVC range wide
+post_effort_frac | MARK | weak effort can lower second FEV1 unnoticed
+post_leak_frac | MARK | mouth leak lowers second FEV1 unnoticed
+post_slow_start_l | LEAVE | back-extrapolation limit stops large errors
+post_blow_s | LEAVE | does not materially affect FEV1
+copy_off_pre_l | LEAVE | meaningful copy error shows against memory
+copy_off_post_l | LEAVE | meaningful copy error shows against memory

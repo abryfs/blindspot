@@ -1,0 +1,33 @@
+cell_temp_c | LEAVE | probe readings go out of range when it is off
+bath_sensor_off_c | LEAVE | raised the result, and probe readings caught it
+block_probe_off_c | LEAVE | probe offset only shifts a reading, and the probe readings check it
+wavelength_off_nm | LEAVE | result about normal even at a large error
+lamp_level | LEAVE | a level change does not alter a rate constant
+detector_dark_v | LEAVE | dark level is checked and does not affect the rate
+stray_light_frac | LEAVE | result about normal at a large size
+buffer_ph | LEAVE | pH reading goes out of range
+ph_meter_off | MARK | real pH shifts with all readings in range, and the result fell
+enzyme_stock_um | LEAVE | the A280 reading should catch it
+enzyme_pipette_gain | LEAVE | the A280 reading should catch it
+enzyme_um | LEAVE | A280 goes out of range
+enzyme_active_frac | MARK | lowered the result with no reading out of range, and it can change later
+nadh_stock_um | LEAVE | NADH A340 catches it
+nadh_um | LEAVE | result about normal, and readings caught the large error
+activator_stock_mm | MARK | lowers the activator dose, with no reading to catch it
+activator_um | MARK | lowers the activator dose, with no reading to catch it
+activator_dissolved_frac | MARK | lowered the result, and a later change shows no readings out of range
+dmso_extra_pct | MARK | lowered the result with every reading in range
+line_flush_ul | LEAVE | flush volume reading catches it
+bubble_ul | LEAVE | bubbles gave about normal results
+sample_lag_c | LEAVE | raised the result, and the reference rate went out of range
+regulator_off_bar | LEAVE | result about normal, and drive time is out of range
+plunger_leak_frac | LEAVE | result about normal
+shot_volume_ul | LEAVE | result about normal, and drive time is out of range
+trigger_late_ms | LEAVE | result about normal
+clock_scale | LEAVE | it rescales time only by at most 2x, and the reference rate reading checks it
+swap_flush_ul | LEAVE | result about normal
+swap_bubble_ul | LEAVE | result about normal
+activator_adsorbed_frac | MARK | lowered the result with every reading in range, and it can change later
+mixer_blocked_frac | MARK | result went flat with every reading in range
+room_light_v | LEAVE | no evidence it hides an effect, and it is not tried
+scatter_rise_a_per_s | LEAVE | raised the result rather than lowering it

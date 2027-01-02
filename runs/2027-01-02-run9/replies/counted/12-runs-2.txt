@@ -1,0 +1,36 @@
+balance_off_g | MARK | Display still reads 2 g; a large offset means much less polymer, and +0.5 g already lowered the result.
+polymer_g | LEAVE | A wrong mass shows on the balance display.
+water_ml | LEAVE | The cylinder level catches meaningful errors.
+initiator_ml | MARK | No reading covers it; far too little could leave a weak, under-cured gel (only excess was tried).
+spacer_mm | LEAVE | A large error shows in the measured thickness.
+lamp_mw_cm2 | LEAVE | The radiometer reads it directly.
+radiometer_gain | LEAVE | A large error trips the radiometer range, and a small one matters little.
+cure_s | LEAVE | The exposure timer catches it.
+bubble_frac | LEAVE | Visible bubbles stop the run, and the amount that passes is small.
+bath_ca_mm | MARK | Nothing reads the calcium level, and the treatment depends on it.
+incubator_off_c | LEAVE | A hidden 8 C offset left the result about normal.
+bath_c | LEAVE | The incubator displays at loading and unloading should show it while the gel is soaking.
+soak_h | LEAVE | A short soak shows in the notebook times.
+strip_w_mm | LEAVE | Width is measured and entered.
+strip_t_mm | LEAVE | Thickness is measured and entered.
+nick_mm | LEAVE | Large nicks are seen, and small ones take little away.
+film_mm | LEAVE | A 0.2 mm film cost only part of the effect, and much thicker films should fail the thickness range.
+caliper_off_mm | LEAVE | The closed-caliper reading catches it.
+slide_pair_mm | LEAVE | The thickness range limits the error to about 10%.
+press_frac | LEAVE | The thickness range limits how much squeeze can pass, and its bias does not hide much stiffening.
+cell_gain | LEAVE | The check weight holds it within about 2%.
+cell_zero_n | LEAVE | A constant zero shift does not change the slope.
+check_mass_g | LEAVE | It only affects the check, not the test.
+gap_off_mm | LEAVE | The steel ruler limits the error to a few percent.
+grip_gap_mm | LEAVE | Both separation readings catch it.
+tilt_deg | LEAVE | Visible misalignment stops the run, and small tilt matters little.
+regulator_off_bar | MARK | The gauge can hide a large pressure error that causes slip or crushing; only one direction and size was tried.
+grip_bar | LEAVE | The air gauge reads it at clamping and at the end.
+bench_min | LEAVE | Drying raised the result rather than flattening it.
+slack_mm | MARK | It is unseen by any reading; 2 mm lowered the result, and larger slack could cover the whole fit window.
+preload_n | LEAVE | The preload readout catches it.
+room_rh | LEAVE | A large drop, including after the reading, left the result about normal.
+room_c | LEAVE | The room thermometer shows meaningful changes.
+speed_mm_min | LEAVE | The encoder speed reading catches it.
+travel_gain | LEAVE | A large scale error should show in the encoder speed, assuming both use the same conversion.
+cell_drift_n_min | LEAVE | The strip-removed load reading limits drift to a modest effect.

@@ -1,0 +1,40 @@
+room_c | LEAVE | logger catches big shifts; affects all wells alike
+hvac_off_c | LEAVE | bench logger limits it; common to all wells
+room_probe_off_c | LEAVE | only misreports temperature, no real signal loss
+lamp_aged_frac | LEAVE | common to all wells; standard line compensates
+lamp_output | LEAVE | common scaling, cancels against standards
+reagent_c | LEAVE | acts on all wells alike
+manual_pip_gain | LEAVE | dye amount shared by all wells
+dye_stock_ul | LEAVE | shared by all wells, standards compensate
+buffer_ml | LEAVE | shared dilution; volume check limits it
+dye_potency | LEAVE | 0.4 loss read normal; ratiometric
+trough_ml | LEAVE | volume checks; doesn't bias extract
+disp_gain | LEAVE | all wells alike; trough check limits it
+lld_off_mm | LEAVE | short dispense barely changes results
+reagent_std_ul | LEAVE | control check caps the bias
+reagent_smp_ul | LEAVE | trough check limits it to a modest effect
+small_vol_gain | LEAVE | standards and extracts scale together
+std_strength | LEAVE | control check caps bias near 20%
+std_low_ul | LEAVE | little leverage; control and R squared guard
+std_mid_ul | LEAVE | control and R squared guard it
+std_high_ul | LEAVE | control check caps slope bias
+blank_dna_ng | LEAVE | large contamination would trip fit or control checks
+sample_ul | MARK | about half volume can still pass pressure check
+control_ul | LEAVE | changes only the control, not the extract
+control_strength | LEAVE | changes only the control, not the extract
+tip_clog_frac | LEAVE | pressure trips before the effect is lost
+carryover_ng | LEAVE | adds DNA, unlikely to flatten a real effect
+shaker_motor_frac | LEAVE | tachometer watches it; poor mixing mattered little
+plate_slip_frac | LEAVE | poor mixing read as normal in practice
+spin_frac | LEAVE | centrifuge display shows weak spins
+mix_frac | LEAVE | large mixing loss still read normal
+smp_bubble_frac | MARK | lowers result unseen; larger bubbles could flatten
+plate_c | LEAVE | all wells alike; standards compensate
+edge_diff_c | MARK | unseen by readings; downward should lower result
+stray_klux | LEAVE | bleaching hits standards and extracts alike
+hold_timer_frac | LEAVE | hold time logged; affects all wells alike
+reader_gain | LEAVE | common gain cancels in standard line
+dark_counts | LEAVE | offset absorbed by the fit
+focus_off_mm | LEAVE | common to all wells
+carrier_shift_mm | LEAVE | plate-wide loss would show in standards and control
+scan_lamp_drift | LEAVE | control check limits the drop

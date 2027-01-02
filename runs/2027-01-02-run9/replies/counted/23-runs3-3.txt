@@ -1,0 +1,37 @@
+room_c | LEAVE | small shift had no effect; temperature readings bound larger ones
+body_c | LEAVE | large errors tripped temperature readings without losing effect
+thermistor_off_c | MARK | late offset lowered result with all readings in range
+pressure_hpa | LEAVE | little effect on volume within accepted range
+baro_off_hpa | LEAVE | pressure correction too small to matter
+hours_since_inhaler | MARK | recent dose blunts response while still passing the 4 h limit
+recall_off_h | LEAVE | changes only the report, not the response
+sensor_gain | MARK | late drop gave flat result, all readings in range
+screen_clog_frac | LEAVE | late clog raises the result; early clog trips calibration
+nonlin_per_l_s | MARK | large late change escapes the syringe check and may cut post FEV1
+sensor_zero_l_s | LEAVE | re-zeroing before blows removes it
+filter_kpa_s_l | MARK | late rise gave flat result, unseen
+syringe_l | LEAVE | calibration limits keep the scaling small
+syringe_leak_l | LEAVE | calibration limits keep the scaling small
+pre_draft_l_s | MARK | downward draft should inflate baseline, mirroring the practice runs
+pre_inhale_frac | LEAVE | shortfall raises the change; little room upward
+pre_effort_frac | LEAVE | weak baseline raises the change; little room upward
+pre_leak_frac | LEAVE | leak at baseline only raises the change
+pre_slow_start_l | LEAVE | worse start raises the change; improvement is tiny
+pre_blow_s | LEAVE | barely affects FEV1
+puff_miscount | LEAVE | dose counter reading guards it
+puffs_given | LEAVE | dose counter stops a wrong number
+puff_ug | MARK | weak or empty canister is not shown by any reading
+spacer_loss_frac | MARK | lost dose is not shown by any reading
+lung_frac | MARK | poor inhalation removes response unseen
+timer_off_min | LEAVE | large errors show in the recorded dose-to-blow time
+wait_min | LEAVE | timer limits keep the wait adequate
+bench_warming_c | LEAVE | large warming had no effect
+smoked_cigs | MARK | flat result with all readings in range
+post_draft_l_s | MARK | upward draft should lower the change unseen
+post_inhale_frac | MARK | flat result with all readings in range
+post_effort_frac | MARK | somewhat smaller shortfall could pass the spread limit yet hide effect
+post_leak_frac | MARK | flat result with all readings in range
+post_slow_start_l | LEAVE | little loss before back-extrapolation limit trips
+post_blow_s | LEAVE | short blows stop the run; FEV1 unaffected
+copy_off_pre_l | LEAVE | form-versus-memory reading catches it
+copy_off_post_l | LEAVE | form-versus-memory reading catches it

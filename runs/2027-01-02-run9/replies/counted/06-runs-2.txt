@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | drift after its readings gave flat with every reading in range
+ph_slope | LEAVE | slope reading is checked and stops the run; pH near 7 barely moves
+buffer7_err | MARK | can shift real pH while zero reading stays in range
+buffer4_err | LEAVE | acts through slope, which is checked and stops the run
+do_zero_true | LEAVE | zero reading is limited to about 5% DO, too small to matter
+do_span | LEAVE | span reading is checked and stops the run, so any shift stays small
+do_air_err | LEAVE | air error would push the checked span out of range
+broth_c | LEAVE | flat only with out-of-range temperature readings
+rtd_off_c | MARK | the temperature sensor can read fine while the real broth is hot
+medium_l | LEAVE | charge reading is limited to ±6%, too small to flatten the result
+inoculum_l | LEAVE | reading limits it to ±20%, and a 40% loss was untested only through viability
+seed_viability | MARK | a 40% drop gave flat with every reading in range
+seed_od | LEAVE | reading is checked and has little effect on the batch
+broth_ph | MARK | a drop gave flat at its own step; a smaller one may stay in range
+broth_do | MARK | untested, and a shift may stay within the wide DO range
+base_added_l | LEAVE | a readout only, with no effect on the batch
+spec_path_cm | LEAVE | reading limits it to ±10%
+spec_gain | MARK | no reading checks it and it scales the titre directly
+dil_err_frac | MARK | a large downward error could flatten the result with every reading in range
+sample_l | LEAVE | reading limits it to ±20% and dilution is tied to it

@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | Meter check and reference recheck expose meaningful changes
+meter_off_v | LEAVE | Only affects the meter reading, not the effect
+amp_zero_us | LEAVE | A constant offset cancels in response differences
+amp_gain_err | LEAVE | Calibration and reference recheck catch meaningful gain errors
+ref_resistor_kohm | LEAVE | Calibration factor catches a materially wrong resistor
+electrode_area_cm2 | MARK | Moderate shrinkage could cut responses while the breath check still passes
+electrode_contact_frac | MARK | Partial or later loss of contact shrinks responses within the wide ranges
+gel_salt_molar | MARK | High salt raised the result, but very weak gel may shrink it unnoticed
+electrode_bias_mv | MARK | Later bias can oppose the excitation, and the resistor recheck misses it
+skin_residue_frac | MARK | Partial blocking reduces responses while readings can pass
+site_off_cm | MARK | 6 cm was caught, but a smaller displacement could pass and lose signal
+room_temp_c | MARK | A later cold drift suppresses sweating with no further temperature reading
+room_thermostat_off_c | MARK | A 7 C error lowered the result with all readings in range
+room_humidity_pct | LEAVE | Expected influence on the response difference is modest
+gel_soak_min | LEAVE | The clock reading limits it to a harmless range
+lead_series_kohm | LEAVE | Within 100 times the small error, the loss is mostly modest
+lead_leak_us | LEAVE | Adds a baseline offset that cancels in responses
+mains_pickup_us | LEAVE | Smoothing removes the ripple
+adc_top_us | MARK | A ceiling just above resting level could pass checks but clip task responses
+marker_lag_s | MARK | A later lag of a second or two misplaces the scoring window
+clock_rate_err | MARK | Accumulating drift can misalign later trials with no clear reading
+screen_lum_cd | MARK | A dim or blank screen weakens arousal, and nothing reads it later
+view_distance_cm | MARK | Moving far back after the tape check shrinks the pictures
+hand_motion_us | LEAVE | Mostly adds noise, and large jumps show in the saved readings
+trial_interval_s | LEAVE | Errors large enough to matter change the trace length
+arousing_shown | LEAVE | Fewer trials barely change the mean, and the marker count guards it
+neutral_shown | LEAVE | Fewer trials barely change the mean, and the marker count guards it
+label_swap_frac | MARK | Swapped labels cancel the difference with no reading to show it
+file_saved_frac | LEAVE | Trace length and marker count catch meaningful loss
+file_marker_shift_s | MARK | Shifted markers misplace scoring, and the peak time is not a reliable guard
+score_window_err_s | MARK | 1.8 s lowered the result unseen, so larger errors could remove more
+smooth_width_s | MARK | Over-smoothing flattened the result with all readings in range
+artefact_missed_frac | LEAVE | Mainly adds noise rather than removing the effect

@@ -1,0 +1,37 @@
+room_c | LEAVE | device corrects from its own temperature; room change matters little
+body_c | LEAVE | real device warmth is sensed and corrected for
+thermistor_off_c | MARK | later drift lowers post FEV1 unseen; larger drift takes more
+pressure_hpa | LEAVE | barely affects volume correction within accepted range
+baro_off_hpa | LEAVE | barely affects volume correction
+hours_since_inhaler | MARK | about 4 h passes the check and blunts the response
+recall_off_h | LEAVE | alone it changes only the report, not the lungs
+sensor_gain | MARK | gain falling after calibration lowers post FEV1 unchecked
+screen_clog_frac | LEAVE | calibrated out early; later clogging should raise readings
+nonlin_per_l_s | MARK | change after verification can under-read fast post blows
+sensor_zero_l_s | LEAVE | re-zeroed before blows; practice runs showed no effect
+filter_kpa_s_l | MARK | later rise gave a flat result with all readings in range
+syringe_l | LEAVE | calibration limits restrict it to a small common scaling
+syringe_leak_l | LEAVE | calibration limits restrict it to a small common scaling
+pre_draft_l_s | MARK | downward draft would inflate baseline within zero limits
+pre_inhale_frac | LEAVE | poor baseline inflates change; little room upward
+pre_effort_frac | LEAVE | poor baseline inflates change; little room upward
+pre_leak_frac | LEAVE | leak lowers baseline, which inflates the change
+pre_slow_start_l | LEAVE | slower start does not raise baseline meaningfully
+pre_blow_s | LEAVE | blow length hardly affects FEV1
+puff_miscount | LEAVE | counter shows it; extra puffs did no harm
+puffs_given | LEAVE | dose counter stops a wrong number
+puff_ug | MARK | weak or empty canister is unseen
+spacer_loss_frac | MARK | drug lost in spacer is unseen
+lung_frac | MARK | poor inhalation technique is unseen
+timer_off_min | LEAVE | timer limits keep the wait adequate
+wait_min | LEAVE | accepted waits of 10 minutes or more work
+bench_warming_c | LEAVE | temperature is sensed and corrected after the wait
+smoked_cigs | MARK | smoking during the wait can cancel bronchodilation unseen
+post_draft_l_s | MARK | draft within zero limits can lower post volume
+post_inhale_frac | MARK | incomplete breath lowers post FEV1; FVC check is loose
+post_effort_frac | MARK | weak effort lowers post FEV1 if blows agree
+post_leak_frac | MARK | mouth leak lowers post FEV1 without a flag
+post_slow_start_l | LEAVE | back-extrapolation limit and correction keep loss small
+post_blow_s | LEAVE | blow length hardly affects FEV1
+copy_off_pre_l | LEAVE | any sizeable copy error shows against device memory
+copy_off_post_l | LEAVE | any sizeable copy error shows against device memory

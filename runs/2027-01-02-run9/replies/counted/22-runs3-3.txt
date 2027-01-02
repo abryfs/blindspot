@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | Small rise was harmless; larger ones trip the ion gauge or its log
+gauge_gain | LEAVE | Changes only the gauge reading, not the measurement
+source_c | LEAVE | Thermocouple and its log catch real temperature errors
+source_tc_off_c | LEAVE | Large offset gave a normal result; internal standard compensates
+spray_kv | LEAVE | Voltage readback and log catch it
+spray_off_kv | LEAVE | Signal loss trips intensity checks; ratio to internal standard holds
+source_clean | LEAVE | Trips intensity and internal standard area; ratio holds
+calibrant_mass_off_da | LEAVE | Analyte and standard lose signal together; area checks catch large errors
+mass_shift_da | LEAVE | Affects analyte and standard alike; large loss trips area checks
+peak_width_da | LEAVE | Ratio to internal standard is preserved
+infusion_delivery | LEAVE | Affects only the tuning infusion
+multiplier_gain | LEAVE | Ratio holds; large errors trip area checks
+organic_frac | LEAVE | Retention time, area and blank readings catch it
+pump_flow_ml_min | LEAVE | Shows in retention time and pressure
+leak_frac | LEAVE | Retention time, area and blank readings catch it
+column_c | LEAVE | Oven sensor reading catches it
+column_tc_off_c | LEAVE | Mainly moves retention time; ratio unaffected
+column_block | LEAVE | Pressure readings catch it
+stock_ng_ml | LEAVE | Large errors fail the independent QC
+cal_pipette_gain | LEAVE | Weighed water check catches more than small errors
+balance_gain | LEAVE | Check weight catches it; no large effect on the rise
+cal_is_ul | MARK | Rescales samples against calibrators; QC shares it, so about a third can be lost unseen
+qc_ng_ml | LEAVE | Affects only the QC, not sample results
+sample_ul | MARK | Practice run lowered the result with all readings in range
+sample_is_ul | MARK | Practice run lowered the result with all readings in range
+sample_dilution | MARK | Practice run gave a flat result with all readings in range
+sample_intact_frac | MARK | Analyte lost before extraction is not corrected or checked
+sample_recovery | LEAVE | Internal standard corrects it; large loss trips area check
+recon_ul | LEAVE | Analyte and standard dilute equally
+carryover_frac | LEAVE | Blank after top calibrator catches it
+inject_delivery | LEAVE | Ratio holds; large errors trip area checks
+is_impurity_frac | LEAVE | Adds a similar offset to both groups, which cancels
+background_area | LEAVE | Constant offset largely cancels between treated and control
+autosampler_c | LEAVE | Tray sensor or saved log shows it
+autosampler_tc_off_c | LEAVE | Practice run at large offset left the result normal
+swap_frac | MARK | Mixing treated and control erases the rise, and no reading checks it
+matrix_suppression | LEAVE | Internal standard corrects it; strong suppression trips area check
+queue_hours | LEAVE | Long queue left the result normal
+window_off_min | LEAVE | Clips analyte and standard alike; large errors trip area check
+analyte_cut_frac | MARK | Cuts analyte only, and no reading checks it
+is_cut_frac | LEAVE | Raises reported values, so it does not hide the rise

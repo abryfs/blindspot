@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | large errors show on fill level; in-range errors matter little
+int_fill_ul | LEAVE | untested; judged unlikely to cut current much, though no reading clearly covers it
+electrode_offset_v | MARK | later drift of 30 gave flat with all readings in range
+temp_c | MARK | later cooling lowered the result unseen; larger changes likely worse
+holding_v | MARK | 30 was harmless, but much larger errors could abolish current with no reading
+amp_offset_i_pa | LEAVE | large offsets show in the zero-current reading
+dac_gain | MARK | low gain reduced the result with all readings in range
+cell_count | MARK | too few cells likely goes unseen, as the capture failure did
+capture_suction_mbar | MARK | practice run gave flat with all readings in range
+aperture_res_mohm | LEAVE | aperture reading catches meaningful errors
+seal_suction_mbar | LEAVE | untested; a poor seal should show in the seal resistance
+seal_res_gohm | LEAVE | bad seals are caught by the readings at s4 and s7
+leak_offset_pa | MARK | large offset after the zero check could mask the current
+breakin_suction_mbar | MARK | 40 was harmless, but near-total loss of suction may block whole-cell access unseen
+series_res_mohm | MARK | later rise lowered the result unseen; larger rises likely worse
+membrane_cap_pf | LEAVE | capacitance reading covers it; little effect on peak
+compound_conc_um | MARK | no reading; low concentration removes the response
+dispense_volume_ul | LEAVE | large errors show in the dispense reading
+mix_fraction | MARK | poor mixing weakens the dose with no reading
+command_step_v | MARK | no reading; wrong step can remove the driving force
+amp_gain | MARK | scales the recorded current with no reading
+filter_fraction | MARK | heavy filtering cuts the peak with no reading
+adc_gain | MARK | scales the digitised value with no reading

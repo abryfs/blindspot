@@ -1,0 +1,34 @@
+activator_dissolved_frac | LEAVE | tried: no loss of effect, and the turbidity reading catches large faults
+cell_temp_c | LEAVE | the probe readings would show a drift
+bath_sensor_off_c | LEAVE | same shift in both shots, and the circulator reading catches it
+block_probe_off_c | LEAVE | same shift in both shots, so the difference cancels
+wavelength_off_nm | MARK | a later shift loses the signal, and no later absorbance check would show it
+lamp_level | LEAVE | lowers amplitude only, and the detector voltage reading shows it
+detector_dark_v | LEAVE | small offset, and the dark reading catches it
+stray_light_frac | LEAVE | tried at 100x: result about normal
+buffer_ph | LEAVE | the pH meter reading catches it
+ph_meter_off | MARK | the meter hides a true pH error that could remove the activation
+enzyme_stock_um | LEAVE | the A280 reading catches it, and it scales both shots alike
+enzyme_pipette_gain | LEAVE | the A280 reading catches it, and it scales both shots alike
+enzyme_um | LEAVE | the A280 reading catches it, and it scales both shots alike
+enzyme_active_frac | MARK | enzyme activity lost after the reference shots cancels the increase, with no reading to show it
+nadh_stock_um | LEAVE | the NADH A340 reading catches it
+nadh_um | MARK | a later change in the activator portion alters its rate, and nothing checks it
+activator_stock_mm | MARK | a low stock means less activator, and nothing reads concentration
+activator_um | MARK | less activator means less effect, and nothing reads concentration
+activator_dissolved_frac | LEAVE | tried: result about normal
+dmso_extra_pct | MARK | lowered the result at 30x, and a larger size could flatten it with all readings in range
+line_flush_ul | LEAVE | the flush volume reading catches it
+bubble_ul | LEAVE | the test push catches bubbles and the rate is little affected
+sample_lag_c | LEAVE | affects both shots alike, and the reference rate range limits it
+regulator_off_bar | LEAVE | the drive time reading catches it
+plunger_leak_frac | LEAVE | the drive time reading likely catches it
+shot_volume_ul | LEAVE | tried: result about normal, and the drive time reading flagged it
+trigger_late_ms | LEAVE | tried: result about normal
+clock_scale | LEAVE | scales both rates alike, so it cannot flatten the result
+swap_flush_ul | LEAVE | tried: result about normal
+swap_bubble_ul | LEAVE | the test push catches bubbles and the rate is little affected
+activator_adsorbed_frac | MARK | a later loss of activator to the walls removes the effect with no reading to show it
+mixer_blocked_frac | MARK | tried: result flat with all readings in range
+room_light_v | LEAVE | acts like stray light, which was tried, and the detector voltage reading shows it
+scatter_rise_a_per_s | MARK | a drift added only to the activator shots distorts the fit, and no reading shows it

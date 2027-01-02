@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | shift of 3 went flat with every reading in range
+hand_swapped_frac | MARK | swaps before labelling mix groups, and no reading sees it
+tubes_loaded | LEAVE | photocell stops the run if a tube is missing
+sample_ml | LEAVE | fill check catches large errors; small ones don't matter
+printhead_c | LEAVE | bad printing shows in thermistor or decode readings
+printhead_sensor_off_c | LEAVE | resulting poor print would fail barcode decoding
+label_feed_off_mm | LEAVE | misprinted labels fail decoding
+dead_dots_frac | LEAVE | damaged barcodes fail decoding
+print_contrast | LEAVE | low contrast trips decoding; later fading is harmless
+label_skew_deg | LEAVE | unreadable skewed labels fail decoding
+label_lag_tubes | LEAVE | worklist mismatch reading catches it
+line_bar | LEAVE | air gauges at labelling and sorting catch it
+gauge_off_bar | LEAVE | 1.5 bar either way was harmless; worse faults should show in counts
+label_adhesion_frac | LEAVE | moderate loss was harmless; lost labels should fail scan or count
+scan_focus_off_mm | LEAVE | poor focus fails decoding
+scanner_window_clear_frac | LEAVE | dirt trips decoding; after scanning it is harmless
+tube_turns | LEAVE | too few turns fails decoding
+gripper_x_off_mm | LEAVE | missed tubes show in the output count
+sort_lag_tubes | MARK | lag of 1 went flat with every reading in range
+racks_swapped_frac | MARK | swapped racks cancel the effect, and counts stay normal
+deck_c | LEAVE | deck display and temperature log catch warming
+deck_sensor_off_c | MARK | can hide a warm deck; large offsets may degrade the marker
+treated_bay_extra_c | MARK | lowered the effect with every reading in range
+hold_h | LEAVE | any harmful long hold shows in the logged hold time
+pipette_off_ul | LEAVE | quality control sample catches it
+aliquot_ul | LEAVE | aspiration trace catches large volume errors
+mix_turns | MARK | undermixing lowered the effect with every reading in range
+lamp_rel | LEAVE | harmless when moderate; lamp and control readings catch large errors
+blank_au | LEAVE | small offsets cancel in the difference; large ones trip the blank
+colour_yield_rel | LEAVE | quality control sample catches a meaningful loss
+stray_light_frac | LEAVE | even the largest error left the result normal

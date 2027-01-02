@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | gauge catches large changes; small ones cancel against internal standard
+gauge_gain | LEAVE | alters only the gauge reading, not the result
+source_c | LEAVE | thermocouple reading and log catch it
+source_tc_off_c | LEAVE | practice run normal; affects analyte and standard alike
+spray_kv | LEAVE | voltage readback and log catch it
+spray_off_kv | LEAVE | practice run normal; large loss should show in standard area
+source_clean | LEAVE | intensity and standard area catch it; ratio compensates
+calibrant_mass_off_da | LEAVE | shared by analyte and standard; large shift should lose standard area
+mass_shift_da | LEAVE | mass check and standard area catch it
+peak_width_da | LEAVE | width check at tune; later changes spared the result in practice
+infusion_delivery | LEAVE | affects only the tuning step
+multiplier_gain | LEAVE | cancels in the ratio to internal standard
+organic_frac | LEAVE | retention time catches it
+pump_flow_ml_min | LEAVE | retention time catches it
+leak_frac | LEAVE | retention time catches it
+column_c | LEAVE | oven sensor and retention time catch it
+column_tc_off_c | LEAVE | retention time catches it
+column_block | LEAVE | pump pressure catches it
+stock_ng_ml | LEAVE | opening QC limits the loss to about 15 percent
+cal_pipette_gain | LEAVE | pipette weighing catches it
+balance_gain | LEAVE | check weight only; no real path to the result
+cal_is_ul | LEAVE | QC limits how far the curve can shift
+qc_ng_ml | LEAVE | changes only the QC check, not sample results
+sample_ul | MARK | up to about 30 percent loss passes the eye check
+sample_is_ul | MARK | extra standard lowers results while its area stays accepted
+sample_dilution | MARK | dilutes the effect; no reading reliably stops it
+sample_intact_frac | MARK | analyte degradation before standard addition is unseen
+sample_recovery | LEAVE | standard corrects it; large losses fail the area check
+recon_ul | LEAVE | analyte and standard are diluted equally
+carryover_frac | LEAVE | blank after top calibrator catches it
+inject_delivery | LEAVE | cancels in the ratio to internal standard
+is_impurity_frac | LEAVE | constant offset, removed by the treated-control difference
+background_area | LEAVE | additive offset, largely cancels in the difference
+autosampler_c | LEAVE | tray sensor and closing QC cover it
+autosampler_tc_off_c | LEAVE | practice run normal; QC samples share the exposure
+swap_frac | MARK | mixed-up samples erase the effect with no reading
+matrix_suppression | LEAVE | internal standard is suppressed equally
+queue_hours | LEAVE | closing QC would show drift over the queue
+window_off_min | LEAVE | cuts both peaks; large offsets should fail area or retention checks
+analyte_cut_frac | MARK | lowers analyte alone, with no reading to show it
+is_cut_frac | LEAVE | inflates the ratios, so does not shrink the rise

@@ -1,0 +1,35 @@
+circ_off_c | LEAVE | temperature shift hits KCl and compound alike, and the ratio cancels it
+bath_c | LEAVE | the thermometer checks it, and an in-range drift is too small to matter
+probe_off_c | LEAVE | the probe offset only hides a small true temperature error
+fill_mark_ml | LEAVE | the level reading checks it and the dilution is small
+bath_ml | LEAVE | the level reading limits the dilution to about 15%
+gas_ml_min | LEAVE | the flow gauge checks it and it is unlikely to matter
+gas_co2_pct | MARK | can change later with no pH check, and acidic bath pH could cut the response
+bicarb_mM | LEAVE | the pH reading catches it
+calcium_mM | LEAVE | the practice run showed no change
+ph_meter_off | LEAVE | the pH error that hides in range is small
+sens_mv_mm | MARK | the practice run showed a later drop lowers the result with all readings in range
+offset_mv | LEAVE | an offset shifts the baseline and cancels out of the peak
+block_mm | LEAVE | the calibration factor reading checks it and the ratio cancels it
+strip_mm | LEAVE | it scales KCl and compound alike
+viable_frac | LEAVE | the practice run showed no change
+cold_h | LEAVE | it affects KCl and compound alike
+thread_arm_mm | MARK | it can change between the KCl and compound readings and rescale the shortening
+knot_slip_mm | LEAVE | slip shifts the baseline and does not remove contraction
+load_g | LEAVE | the scale reading checks it and it affects both contractions
+beam_off_g | LEAVE | it is a small load change
+friction_g | LEAVE | the practice run showed no change at either timing
+equil_min | LEAVE | the timer reading checks it
+kcl_pip_gain | LEAVE | KCl is saturating and the practice run showed no change
+kcl_ul | LEAVE | the practice run showed no change
+kcl_stock_mM | LEAVE | the KCl dose is saturating
+kcl_wait_min | LEAVE | a short wait would lower KCl and raise the ratio instead
+wash_left_frac | LEAVE | residual KCl would show in the baseline check
+rest_min | LEAVE | the timer reading checks it and it has little effect
+cpd_pip_gain | MARK | it sets the dose and a drop leaves the readings unchanged
+cpd_ul | MARK | it sets the dose and a drop leaves the readings unchanged
+cpd_stock_mM | MARK | it sets the dose and a drop leaves the readings unchanged
+cpd_active_frac | MARK | the practice run lowered the result with all readings in range
+cpd_wait_min | MARK | the practice run showed a short wait lowers the result
+hum_mv | LEAVE | it is noise that does not lower the peak
+cursor_off_mm | MARK | a negative offset lowers the peak, and the practice run showed it shifts the result

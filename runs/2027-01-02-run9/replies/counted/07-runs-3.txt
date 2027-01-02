@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | Shows in flow, pressure and retention readings; ratio to internal standard cancels
+pressure_sensor_error_kpa | LEAVE | Large errors shift retention times; sample and standard affected alike
+column_length_m | LEAVE | Moves retention only, not the ratio
+inlet_leak_ml_min | LEAVE | Loses ethanol and internal standard together
+inlet_c | LEAVE | Common to both peaks and both vials
+inlet_sensor_error_c | LEAVE | Common to sample and standard
+hydrogen_ml_min | LEAVE | Response change cancels in the ratio
+air_ml_min | LEAVE | Response change cancels in the ratio
+fid_gain | LEAVE | Gain cancels in the ratio
+fid_background_pa | LEAVE | Baseline readings catch it; little effect on areas
+ethanol_weighed_mg | LEAVE | Balance reading holds it within 2%
+balance_error_mg | LEAVE | Check weight limits it to a small error
+ethanol_purity_frac | LEAVE | Lower purity raises the result, so it does not hide a rise
+stock_flask_ml | LEAVE | Flask mark limits it to about 1%
+std_aliquot_ml | MARK | No direct reading; a rich standard lowers the result within the area limits
+is_conc_mg_l | LEAVE | Same solution in sample and standard, so it cancels
+pipette_error_frac | LEAVE | Shared pipetting error largely cancels
+sample_ml | LEAVE | Level check limits the loss to about 10%
+std_ml | MARK | Loose level check allows up to 6.5 ml, lowering the result substantially
+is_in_sample_ml | MARK | Extra internal standard lowers the result while its area stays in range
+is_in_std_ml | MARK | Too little lowers the result while its area stays in range
+sample_salt_g | LEAVE | Weighing limits it; small effect
+sample_cap_slack_mm | LEAVE | Raised the result in practice; large slack trips readings
+std_cap_slack_mm | LEAVE | Pressure reading limits slack to a modest effect
+sample_uncapped_min | LEAVE | Largest test left the result normal
+stray_ethanol_mg_l | LEAVE | Raised the result in practice rather than lowering it
+hs_oven_c | LEAVE | Display catches it; both vials heated alike
+hs_sensor_error_c | LEAVE | Both vials shifted alike, so it largely cancels
+hs_time_min | LEAVE | A 20 min shortfall left the result normal
+shake_rpm | LEAVE | Affects sample and standard alike
+vial_pressure_kpa | LEAVE | Pressure readings and internal standard cover it
+vial_gauge_error_kpa | LEAVE | Common to both vials, so it cancels
+loop_ml | LEAVE | Same loop for both, so it cancels
+needle_block_frac | LEAVE | Ratio stayed normal, and a large block trips the area limit
+carryover_frac | LEAVE | Blank catches large values; small ones matter little
+transfer_line_c | LEAVE | Displayed, and common to both peaks
+transfer_sensor_error_c | LEAVE | Common to sample and standard
+col_oven_c | LEAVE | Display and retention limits; ratio unaffected
+col_oven_sensor_error_c | LEAVE | Large errors move retention out of range
+split_vent_ml_min | LEAVE | Split changes cancel in the ratio
+split_sensor_error_ml_min | LEAVE | Split changes cancel in the ratio
+phase_retention_rel | LEAVE | A damaging shift trips the retention limits
+start_signal_delay_min | LEAVE | Only shifts retention times, which are limited
+baseline_draw_error_pa | MARK | A baseline drawn the other way from the test can lower a small ethanol peak unseen
+peak_cut_frac | LEAVE | Assumed to cut sample and standard alike; large cuts trip area limits
+detector_noise_pa | LEAVE | Noise reading shows it

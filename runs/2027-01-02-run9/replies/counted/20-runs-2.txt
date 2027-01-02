@@ -1,0 +1,37 @@
+block_c | LEAVE | display and probe readings catch real temperature shifts
+block_sensor_off_c | LEAVE | the true block error is limited by the probe range, so the effect is small
+probe_off_c | LEAVE | only the probe reading is off, and it would go out of range
+pnpp_mg | LEAVE | balance reading limits it, and the substrate is likely in excess
+balance_off_mg | LEAVE | practice run at a large size came out about normal
+flask_ml | LEAVE | concentration change is modest and substrate is likely not limiting
+buffer_ph | LEAVE | the pH display reading limits it to a small true shift
+ph_meter_off | MARK | the display stays in range while the true pH is off, and the practice run came out flat
+free_pnp_frac | LEAVE | practice run came out about normal, both at its step and later
+bead_ul | LEAVE | the level reading limits it, and the change is modest
+bead_mg_ml | MARK | enzyme load can drop a long way and no reading catches it
+bead_settled_frac | MARK | settled beads can cut the effective activity and no reading catches it
+carryover_frac | MARK | candidate carried into the blank wells subtracts the real effect
+substrate_ul | LEAVE | the level reading limits it, and the change is modest
+start_lag_s | LEAVE | practice run came out about normal
+seal_open_frac | LEAVE | a leaky seal concentrates the wells and does not cut the rate
+shake_rpm | LEAVE | speed displays at s5 and s6 catch real changes
+tach_gain | LEAVE | practice run came out about normal
+clamp_grip | MARK | practice run came out flat, both at its step and later, with every reading in range
+well_contact | MARK | practice run came out flat, both at its step and later, with every reading in range
+room_c | LEAVE | the heated block dominates, so room temperature barely matters
+t1_slip_s | LEAVE | the timer readings limit the slip to a small size
+t2_slip_s | LEAVE | the timer readings limit the slip to a small size
+t3_slip_s | LEAVE | the timer readings limit the slip to a small size
+aliquot_ul | MARK | a small aliquot cuts the signal and no reading catches it
+stop_ul | LEAVE | the level reading limits the dilution
+stop_m | LEAVE | a practice run at a near-full drop still read as an effect
+spin_rcf | LEAVE | the centrifuge display catches it
+spin_min | LEAVE | the run-time reading catches it
+pellet_disturbed_frac | LEAVE | stray beads add a similar signal to both the candidate and blank wells
+transfer_ul | LEAVE | the level reading limits it, and it scales both wells
+std_um | LEAVE | the standard reading range limits it
+std_ul | LEAVE | the standard reading range limits it
+reader_gain | LEAVE | it scales the standard and the samples alike, so it cancels
+reader_off_a | LEAVE | it cancels in the difference between candidate and blank
+wavelength_off_nm | LEAVE | it affects the standard and samples alike, so it mostly cancels
+stray_frac | LEAVE | it matters only at high absorbance, and absorbances here are low

@@ -1,0 +1,25 @@
+stock_ng_ul | LEAVE | accepted range limits the change; shearing little affected
+stock_length_bp | MARK | degraded stock can mask the effect; no reading checks length
+fluorometer_gain | LEAVE | large low error left result normal
+dna_ul | LEAVE | level and concentration checks bound it; modest effect
+te_ul | LEAVE | level check bounds it; modest effect
+pipette_gain | LEAVE | level check limits it to a mild change
+bath_c | LEAVE | thermometer readings catch warming; mild effect expected
+thermometer_off_c | LEAVE | changes only the reading, not the sample
+ice_gap_frac | MARK | sample may overheat while bath thermometer reads normal (untested)
+tip_height_mm | MARK | can shift after the eye check (untested)
+wall_gap_mm | MARK | no reading sees the tip near the wall (untested)
+amplitude_gain | MARK | a smaller drop than tested could pass power and energy limits
+tip_pitting_frac | LEAVE | tested level harmless; larger pitting should show in eye or power checks
+joint_loose_frac | MARK | a later loosening gave a flat result with all readings in range
+pulse_on_s | LEAVE | small loss before the timed pulse leaves its range
+pulse_off_s | LEAVE | longer is harmless; shorter expected to have a limited heating effect
+foam_frac | MARK | can build after the eye check; moderate foam already lowered the result
+cycles_done | LEAVE | counter reading catches it
+lost_ul | LEAVE | level check bounds it; little effect on a percentage
+sample_load_ul | LEAVE | percentage is a ratio; gross errors trip checks
+buffer_load_ul | LEAVE | percentage barely depends on dilution
+unmixed_frac | LEAVE | mainly changes signal amount, not the percentage
+ladder_scale | MARK | larger sizing errors than tested would shift the window unseen
+dye_gain | LEAVE | scales all signal alike; marker check catches extremes
+baseline_fu | MARK | a larger offset than tested could dilute the percentage within limits

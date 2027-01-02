@@ -1,0 +1,21 @@
+cells_per_well | LEAVE | large loss shows on the coulter count; in-range shortfall costs less than half
+seed_pipette_off_ul | MARK | the count may not see a dispensing error, so cells could be lost unnoticed
+media_depth_mm | MARK | nothing reads it; deeper was harmless, but very shallow could exhaust oxygen
+probe_vol_ul | LEAVE | volume and baseline readings catch large errors
+probe_conc | LEAVE | a big drop pushes the baseline out of range
+probe_pipette_off_ul | LEAVE | a large probe loss should show in the baseline
+oil_vol_ul | LEAVE | volume check stops the run
+seal_gap_frac | MARK | 0.3 already lowered the result unseen; larger gaps could flatten it
+oil_pipette_off_ul | LEAVE | moderately thin oil likely still seals
+plate_c | LEAVE | temperature readings should catch it, though a later change is less certain to be seen
+thermostat_off_c | LEAVE | all three temperature readings showed it
+temp_gradient_c | MARK | single temperature sensors may miss a difference across the plate (untested)
+reader_gain | LEAVE | baseline limits bound the loss, and large errors show
+lamp_intensity | LEAVE | baseline limits bound the loss, and large errors show
+dark_offset | LEAVE | mostly cancels between the two reads
+elapsed_min | MARK | no reading checks the time, and a short incubation shrinks the rise
+o2_start_frac | MARK | low starting oxygen could run out, possibly with the baseline still in range
+photobleach_frac | MARK | unseen at 0.3, and larger bleaching could erase the rise
+refocus_off | MARK | affects only the endpoint read, with nothing checking it
+stray_light | MARK | unseen in practice; a large added signal could mask the effect
+endpoint_gain_drift | MARK | distorts only the endpoint, with nothing checking it

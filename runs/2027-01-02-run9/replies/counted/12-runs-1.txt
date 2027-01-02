@@ -1,0 +1,36 @@
+balance_off_g | MARK | Display still reads 2 g while true polymer mass is wrong
+polymer_g | LEAVE | Balance display catches a wrong mass
+water_ml | LEAVE | Cylinder level catches a wrong volume
+initiator_ml | MARK | No reading; a larger shortfall would badly weaken the cure
+spacer_mm | LEAVE | Thickness is measured later and used in the calculation
+lamp_mw_cm2 | LEAVE | Radiometer catches a wrong intensity
+radiometer_gain | LEAVE | Changes only the reading, not the cure, and shows out of range
+cure_s | LEAVE | Exposure timer catches it
+bubble_frac | LEAVE | Small within the accepted range; larger amounts are seen
+bath_ca_mm | MARK | No reading, and it directly controls the stiffening
+incubator_off_c | LEAVE | Large practice error left the result normal
+bath_c | LEAVE | Incubator display at loading and unloading should show it
+soak_h | LEAVE | Notebook soak time catches it
+strip_w_mm | LEAVE | Width is measured and used
+strip_t_mm | LEAVE | Thickness is measured and used
+nick_mm | LEAVE | Accepted nicks had no effect; larger ones are seen
+film_mm | LEAVE | Only a modest thickness bias before going out of range
+caliper_off_mm | LEAVE | Closed-caliper reading catches it
+slide_pair_mm | LEAVE | Thickness range limits the bias to about 10 percent
+press_frac | LEAVE | Raises the modulus slightly; larger pressing shows in thickness
+cell_gain | LEAVE | Check weight catches it
+cell_zero_n | LEAVE | An offset does not change the slope
+check_mass_g | LEAVE | Does not affect the result
+gap_off_mm | LEAVE | Steel ruler limits the error to a few percent
+grip_gap_mm | LEAVE | Separation readings catch it
+tilt_deg | LEAVE | Accepted tilt has little effect
+regulator_off_bar | MARK | Gauge hides it; near-zero or excessive grip pressure could slip or crush the strip
+grip_bar | LEAVE | Air gauge shows it
+bench_min | LEAVE | Drying raised the result rather than flattening it
+slack_mm | MARK | Practice run went flat with every reading in range
+preload_n | LEAVE | Preload readout catches it
+room_rh | LEAVE | Large low-humidity change left the result normal
+room_c | LEAVE | Weak effect on modulus, and temperature is recorded
+speed_mm_min | LEAVE | Encoder speed catches it
+travel_gain | MARK | Scales the true strain, which no reading independently checks
+cell_drift_n_min | LEAVE | Drift large enough to matter should show in the final load readout

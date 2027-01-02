@@ -1,0 +1,33 @@
+stock_mM | MARK | the dose is not read, so an error here can silently cut the compound
+stock_ul | MARK | the dose is not read, so an error here can silently cut the compound
+medium_ml | LEAVE | the level reading catches large errors, and small ones change the dose too little
+coating_ug_ml | LEAVE | affects both channels alike, so it cancels in the ratio
+channel_height_um | LEAVE | affects both channels alike, and the pressure readings would catch large errors
+bubble_ul | MARK | the practice run lowered the result, and it can happen later without tripping a reading
+leak_frac | MARK | a leak can arise later and cut the delivered compound, and a moderate one may stay within the pressure range
+pressure_off_mbar | LEAVE | only shifts the sensor reading, not the biology
+chip_temp_c | MARK | real temperature can drift later, and the logs are only saved, so they cannot stop the run
+temp_sensor_off_c | LEAVE | the practice run showed a normal result and out-of-range readings
+co2_pct | MARK | real CO2 can drift later, and the logs are only saved
+co2_sensor_off_pct | LEAVE | the practice run showed a normal result
+cells_M_ml | LEAVE | both channels are seeded alike, and the counter reading checks it
+viability_frac | LEAVE | both channels are affected alike, and the viability reading checks it
+counter_gain | LEAVE | the practice run showed a normal result, and the count reading catches it
+attach_h | LEAVE | affects both channels alike
+plunger_mm_min | LEAVE | a flow change would show in the pressure and effluent readings
+syringe_diam_mm | LEAVE | a flow change would show in the pressure and effluent readings
+syringe_fill_ml | LEAVE | the barrel reading checks it
+clog_factor | LEAVE | a clog raises the pressure, which the logs catch
+lines_swapped_frac | MARK | swapped lines push the ratio toward 1, and no reading detects it
+perfusion_h | LEAVE | the pump timer reading catches it
+sorbed_frac | MARK | compound loss to sorption is unread and can be large
+degraded_frac | MARK | compound can degrade later with no reading
+effluent_evap_ml | LEAVE | only affects the effluent weight reading
+balance_off_g | LEAVE | only affects the effluent weight reading
+pfa_pct | LEAVE | the practice run showed a normal result
+wash_retained_frac | MARK | the practice run lowered the result, and a larger error could flatten it with no reading tripped
+lamp_rel | LEAVE | scales both channels alike, so it cancels in the ratio
+exposure_ms | LEAVE | the practice run showed a normal result
+camera_dark_counts | LEAVE | removed by background subtraction
+stray_light_counts | MARK | the practice run lowered the result with every reading in range
+defocus_um | LEAVE | the sharpness reading catches it

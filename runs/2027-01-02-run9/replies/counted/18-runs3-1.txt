@@ -1,0 +1,29 @@
+powder_g | LEAVE | powder display limits it to about 1%
+balance_zero_g | LEAVE | check weight holds the error to a trivial size
+balance_gain | LEAVE | check weight limits it to under 0.5%
+powder_purity | MARK | scales the result down, and no reading sees it
+water_ml | LEAVE | beaker graduations limit it to about 10%
+cylinder_err_ml | LEAVE | beaker level check bounds the volume error
+beaker_residue_g | LEAVE | adds a modest offset that shouldn't erase the difference
+probe_immersed | MARK | hotter water passes readings and can let untreated powder catch up
+probe_offset_c | MARK | a later shift changes the true temperature while all readings pass
+bar_coupling | MARK | a later loss of stirring went flat with every reading in range
+room_c | LEAVE | feedback control absorbed it, with about normal results
+water_c | LEAVE | probe readings hold the temperature close to 60
+plate_heat_frac | LEAVE | little effect, and large losses should show on the probe
+water_lost_ml | LEAVE | raises the reading but is unlikely to hide the difference
+motor_rpm | LEAVE | speed display at the end of the hold catches it
+powder_in_frac | LEAVE | boat weighing catches any sizeable loss
+clumped_frac | LEAVE | lump check caps it, and the effect still showed
+late_min | LEAVE | bench timer reading catches large delays
+timer_gain | LEAVE | even a 20% error left the effect readable
+draught_c | LEAVE | lowest probe reading catches a meaningful cooling
+filter_leak_frac | LEAVE | cloudiness check limits it to a small share
+filter_held_frac | MARK | a large hold-up removes the signal, and no reading sees it
+pipette_gain | MARK | a low delivery shrinks the result and passes all readings
+aliquot_ml | MARK | a small aliquot shrinks the result and passes all readings
+diluted_ml | LEAVE | meniscus check holds it within 1%
+blank_off_abs | LEAVE | blank and control standard catch it
+cuvette_path_cm | LEAVE | control standard catches a meaningful error
+photometer_gain | LEAVE | control standard limits it to about 5%
+stray_frac | LEAVE | control standard fails before much effect is lost

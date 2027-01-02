@@ -1,0 +1,31 @@
+tube_shift_pos | MARK | Labels follow position, so scan still matches while groups get mixed
+hand_swapped_frac | MARK | Swapped tubes get labelled by position, so no reading sees it
+tubes_loaded | LEAVE | Any missing tube stops the run at the photocell
+sample_ml | LEAVE | Small fill errors harmless; large ones stop the run
+printhead_c | LEAVE | Thermistor and decode catch it; later change harmless
+printhead_sensor_off_c | LEAVE | Damaging offsets show in barcode decoding
+label_feed_off_mm | LEAVE | Misplaced print should fail barcode decoding
+dead_dots_frac | LEAVE | Damaging print loss should fail decoding
+print_contrast | LEAVE | Decode and count readings catch it; later change harmless
+label_skew_deg | LEAVE | Damaging skew should fail decoding
+label_lag_tubes | LEAVE | Code-to-worklist mismatch stops the run
+line_bar | LEAVE | Pressure gauges catch it; little effect on result
+gauge_off_bar | LEAVE | Result held; large error showed in tube count
+label_adhesion_frac | LEAVE | Moderate loss harmless; severe loss should fail decoding
+scan_focus_off_mm | LEAVE | Poor focus shows in decode rate
+scanner_window_clear_frac | LEAVE | Decode readings catch it; later change harmless
+tube_turns | LEAVE | Too few turns shows in decode rate
+gripper_x_off_mm | LEAVE | Missed tubes show in output count
+sort_lag_tubes | MARK | Lag of 48 passed harmlessly, but other lags can scramble groups unseen
+racks_swapped_frac | MARK | Flattened the result with every reading in range
+deck_c | LEAVE | Display and temperature log catch damaging warmth
+deck_sensor_off_c | LEAVE | 15 degrees off left result normal; limited harm at maximum
+treated_bay_extra_c | MARK | Unseen, lowers treated tubes only; larger excess could remove much of effect
+hold_h | LEAVE | Damaging holds exceed the saved time range
+pipette_off_ul | LEAVE | Quality control sample catches large offsets
+aliquot_ul | LEAVE | Pressure trace limits unseen loss to about a fifth
+mix_turns | MARK | Poor mixing lowered result with every reading in range
+lamp_rel | LEAVE | Result normal; larger errors stop at lamp reading
+blank_au | LEAVE | Zeroing covers it; large blanks stop the run
+colour_yield_rel | LEAVE | Quality control stops any substantial loss
+stray_light_frac | LEAVE | Result normal even at the largest error

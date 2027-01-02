@@ -1,0 +1,37 @@
+block_c | LEAVE | display and probe show it, including at the end
+block_sensor_off_c | LEAVE | probe stops any large true temperature error
+probe_off_c | LEAVE | affects only the check, not the reaction
+pnpp_mg | LEAVE | balance display catches meaningful errors
+balance_off_mg | LEAVE | substrate stays ample; little effect on rate
+flask_ml | LEAVE | moderate concentration change barely affects difference
+buffer_ph | LEAVE | pH meter reading stops it
+ph_meter_off | MARK | hidden low pH; large offsets can kill activity
+free_pnp_frac | LEAVE | background cancels against blank and across times
+bead_ul | LEAVE | level check limits loss to about a quarter
+bead_mg_ml | MARK | no reading; large shortfall removes the effect
+bead_settled_frac | MARK | practice run went flat with all readings in range
+carryover_frac | MARK | candidate beads in blanks shrink difference unseen
+substrate_ul | LEAVE | level check bounds it; little effect
+start_lag_s | LEAVE | constant time shift barely changes slope
+seal_open_frac | LEAVE | evaporation does not much reduce the difference
+shake_rpm | LEAVE | speed display catches it at start and end
+tach_gain | MARK | display reads 700 while true shaking may be far slower
+clamp_grip | MARK | plate may barely shake while display reads normal
+well_contact | MARK | poor contact cools wells unseen; worse at larger sizes
+room_c | LEAVE | good block contact makes room temperature minor
+t1_slip_s | LEAVE | timer reading limits slip to about 30 s
+t2_slip_s | LEAVE | timer reading limits slip to about 30 s
+t3_slip_s | LEAVE | timer reading limits slip to about 30 s
+aliquot_ul | MARK | tiny aliquot still passes stop plate level check
+stop_ul | LEAVE | level check limits dilution change to modest
+stop_m | LEAVE | weak stop had little effect in practice
+spin_rcf | LEAVE | centrifuge display shows rotor speed errors
+spin_min | LEAVE | run time reading catches it
+pellet_disturbed_frac | LEAVE | bead scatter is roughly constant, so slope survives
+transfer_ul | LEAVE | level check bounds path length change
+std_um | LEAVE | standard absorbance range catches large errors
+std_ul | LEAVE | standard range limits scaling error
+reader_gain | LEAVE | cancels against standard; range limits it
+reader_off_a | LEAVE | removed by blank subtraction
+wavelength_off_nm | LEAVE | standard check limits it; ratio largely cancels
+stray_frac | LEAVE | minor compression at these absorbances

@@ -1,0 +1,41 @@
+pressure_utorr | LEAVE | Ion gauge and its queue log watch it
+gauge_gain | LEAVE | Changes only the gauge reading, not the result
+source_c | LEAVE | Thermocouple reading and log catch it
+source_tc_off_c | LEAVE | Large signal loss should show in intensity and IS areas
+spray_kv | LEAVE | Voltage readback and log catch it
+spray_off_kv | LEAVE | Practice run normal; severe loss should show in intensities
+source_clean | LEAVE | Tune intensity catches it; moderate later fouling had no effect
+calibrant_mass_off_da | LEAVE | Large mass error should collapse internal standard areas
+mass_shift_da | LEAVE | Small shift harmless; large shift should show in IS areas
+peak_width_da | LEAVE | Width check catches it; later change had no effect
+multiplier_gain | LEAVE | Cancels in the analyte to IS ratio
+infusion_delivery | LEAVE | Affects only the tuning infusion
+organic_frac | LEAVE | Retention time and blank readings catch it
+pump_flow_ml_min | LEAVE | Retention time catches it
+leak_frac | LEAVE | Pressure and retention time should show it
+column_c | LEAVE | Oven sensor, retention time and IS area catch it
+column_tc_off_c | LEAVE | A real temperature error should shift retention time
+column_block | LEAVE | Pump pressure shows it
+stock_ng_ml | LEAVE | QC readings go out of range
+cal_pipette_gain | LEAVE | Weighed water check catches it
+balance_gain | LEAVE | Check weight covers it
+cal_is_ul | MARK | Lowered the result with every reading in range
+qc_ng_ml | LEAVE | Affects only the QC check, not sample values
+sample_ul | MARK | Lowered the result unseen
+sample_is_ul | MARK | Lowered the result unseen
+sample_dilution | MARK | Lowered the result unseen
+sample_intact_frac | MARK | Analyte loss before IS correction has no reading
+sample_recovery | LEAVE | IS corrects it, and large losses trip the IS area
+recon_ul | LEAVE | Affects analyte and IS equally
+carryover_frac | LEAVE | Blank reading catches it
+inject_delivery | LEAVE | Cancels in the IS ratio
+is_impurity_frac | LEAVE | Constant offset that largely cancels between groups
+background_area | LEAVE | Offset cancels between groups; blank catches it early
+autosampler_c | LEAVE | Warm tray had no effect in practice
+autosampler_tc_off_c | LEAVE | Practice run showed no effect
+swap_frac | MARK | Mixed-up samples flatten the difference with no reading
+matrix_suppression | LEAVE | IS corrects it, and severe suppression trips the IS area
+queue_hours | LEAVE | Long queue had no effect
+window_off_min | LEAVE | Small offset harmless; large one should trip the IS area
+analyte_cut_frac | MARK | Lowered the result with every reading in range
+is_cut_frac | LEAVE | Raises the result rather than flattening it

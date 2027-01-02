@@ -1,0 +1,50 @@
+lysate_ctrl_mg_ml | LEAVE | BCA measures it and mixing compensates
+lysate_treat_mg_ml | LEAVE | BCA measures it and mixing compensates
+bca_std_ratio | LEAVE | Shifts both lysates alike
+bca_interf_treat_abs | LEAVE | Loading control corrects it; 15x run normal
+heat_block_off_c | LEAVE | Affects both samples alike
+mix_ctrl_ug_ul | LEAVE | Loading normalisation corrects it; large errors show
+mix_treat_ug_ul | LEAVE | Loading normalisation corrects it; large errors show
+load_pipette_ratio | LEAVE | Same for both lanes
+load_ctrl_ul | LEAVE | Normalised out; large errors show in Ponceau or counts
+load_treat_ul | LEAVE | Normalised out; large errors show in Ponceau or counts
+running_buffer_x | LEAVE | Affects both lanes alike
+gel_volts_off | LEAVE | Affects both lanes alike
+dye_front_mm | LEAVE | Both lanes alike, and ruler checks it
+transfer_buffer_x | LEAVE | Affects both lanes alike
+methanol_frac | LEAVE | Affects both lanes alike
+transfer_volts_off | LEAVE | Affects both lanes alike
+tank_c | LEAVE | Affects both lanes alike
+bubble_target_ctrl_frac | LEAVE | Lowers control, so raises the fold change
+bubble_target_treat_frac | MARK | Practice run went flat with all readings in range
+pvdf_wetted_frac | LEAVE | Expected to affect both lanes alike; ladder check
+memb_ctrl_ug | LEAVE | Loading control normalises it; large errors show
+memb_treat_ug | LEAVE | Normalised out; 100x run was caught and result normal
+ponceau_strength | LEAVE | Only changes the stain check
+milk_pct | LEAVE | Affects both lanes alike
+block_time_off_min | LEAVE | Affects both lanes alike
+membrane_moist_frac | LEAVE | Expected to affect both lanes alike
+target_ab_ug_ml | MARK | Too little could lose the target band, which has no count check
+ref_ab_ug_ml | LEAVE | Same for both lanes; loading counts checked
+target_ab_activity | MARK | Loss could erase target signal unseen
+ref_ab_activity | LEAVE | Same for both lanes; loading counts checked
+cold_room_c | LEAVE | Affects both lanes alike; logger checks it
+cold_room_sensor_off_c | LEAVE | Affects both lanes alike
+tray_cover_frac | LEAVE | Practice runs left the result normal
+secondary_ug_ml | LEAVE | Both lanes alike; 20x run normal
+wash_tween_pct | LEAVE | Affects both lanes alike
+wash_time_off_min | LEAVE | Affects both lanes alike
+azide_mm | LEAVE | Dims both lanes; loading counts would show it
+hrp_activity | LEAVE | Dims both lanes; loading counts would show it
+peroxide_frac | LEAVE | Both lanes alike; loading counts checked
+ecl_activity | LEAVE | Both lanes alike; loading counts checked
+ecl_ml | LEAVE | Volume and loading counts are checked
+ecl_wait_min | LEAVE | Long waits dim both lanes and show in counts
+ecl_cover_target_treat_frac | MARK | Can dim only the treated target, with no reading on it
+ccd_c | LEAVE | Affects both lanes alike
+ccd_sensor_off_c | LEAVE | Affects both lanes; background is checked
+focus_off_mm | LEAVE | Blurs both lanes alike
+flat_field_target_treat_ratio | MARK | Can directly suppress the treated target signal
+stray_light_cps | LEAVE | Background check catches large values; result stayed normal
+roi_target_treat_shift_mm | MARK | A misplaced box loses treated target signal unseen
+shutter_time_ratio | LEAVE | Same exposure for both lanes

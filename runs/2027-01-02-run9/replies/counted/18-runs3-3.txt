@@ -1,0 +1,29 @@
+powder_g | LEAVE | powder reading limits the error to about 1%
+balance_zero_g | LEAVE | check weight catches any meaningful shift
+balance_gain | LEAVE | check weight catches it
+powder_purity | MARK | lowers result with every reading in range
+water_ml | LEAVE | graduation check limits error to about 10%
+cylinder_err_ml | LEAVE | graduation check limits error to about 10%
+beaker_residue_g | LEAVE | adds a modest offset, unlikely to hide the difference
+probe_immersed | LEAVE | temperature readings expose it
+probe_offset_c | MARK | later drift cools the water while display looks right
+bar_coupling | MARK | later loss of stirring passes all readings
+room_c | LEAVE | little effect on result
+water_c | LEAVE | probe readings hold it within limits
+plate_heat_frac | LEAVE | little effect, or temperature readings catch it
+water_lost_ml | LEAVE | concentrates the sample, which raises results rather than hiding gains
+motor_rpm | LEAVE | speed display catches it
+powder_in_frac | LEAVE | boat reading limits loss to a few percent
+clumped_frac | MARK | slows dissolution while lumps still read in range
+late_min | LEAVE | bench timer catches it
+timer_gain | LEAVE | even the largest error barely changes the result
+draught_c | LEAVE | low-temperature reading catches a damaging draught
+filter_leak_frac | LEAVE | cloudiness check limits how much solid can pass
+filter_held_frac | MARK | filter can retain dissolved material with no reading to show it
+pipette_gain | MARK | under-delivery lowers result unseen
+aliquot_ml | MARK | short aliquot lowers result unseen
+diluted_ml | LEAVE | meniscus check limits it to about 1%
+blank_off_abs | LEAVE | blank reread catches it
+cuvette_path_cm | LEAVE | control standard limits it to about 5%
+photometer_gain | LEAVE | control standard limits it to about 5%
+stray_frac | LEAVE | control standard catches damaging levels

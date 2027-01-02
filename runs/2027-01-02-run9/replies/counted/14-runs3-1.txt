@@ -1,0 +1,34 @@
+soil_start_frac | LEAVE | 0.7 still cleaned to a normal result
+uv_lamp_rel | LEAVE | weak lamp fails water-break; effect still read
+uv_extra_min | LEAVE | timer limits it to harmless changes
+soil_frac | LEAVE | harmful amounts fail the water-break test
+silane_ml | LEAVE | syringe reading bounds the volume
+stock_active_frac | MARK | flat result with all readings in range
+bath_water_ppm | LEAVE | normal at 2000 ppm, and haze flags it
+dip_extra_min | LEAVE | dip timer bounds it tightly
+oven_c | LEAVE | oven display catches it, including later drift
+oven_sensor_off_c | MARK | reading high gives flat result, display looks normal
+loose_silane_ug | MARK | lowers angle with all readings in range
+cure_extra_min | LEAVE | cure timer bounds it
+air_film_frac | MARK | lowers result unseen, even after curing
+mm_per_px | LEAVE | result unaffected; scale and volume checks catch it
+ball_true_mm | LEAVE | affects scale only, not the angle
+pixel_aspect | LEAVE | 90 degree standard catches meaningful errors
+camera_roll_deg | LEAVE | mean angle unaffected; lean and left-right flag it
+blur_px | LEAVE | edge width readings catch it
+backlight_rel | LEAVE | grey level readings catch it
+level_err_deg | LEAVE | mean angle barely affected by tilt
+stage_tilt_deg | LEAVE | mean unaffected and left-right flags it
+finger_frac | MARK | lowers result with all readings in range
+humidity_pct | LEAVE | result stayed normal at a large change
+room_c | LEAVE | result stayed normal at a large change
+water_tension_mn_m | MARK | later contamination gives flat result, unseen
+syringe_air_ul | LEAVE | volume readings catch it
+pump_gain | LEAVE | volume readings bound it
+drop_ul | LEAVE | volume checked; angle barely depends on it
+settle_extra_s | LEAVE | result normal even at 100 s
+fall_mm | MARK | high fall lowers angle, readings in range
+drop_offset_mm | LEAVE | result normal; edge width flags large offsets
+baseline_off_px | MARK | shifts angle down with no reading out
+baseline_rot_deg | LEAVE | mean unaffected; left-right flags it
+threshold_off_frac | LEAVE | normal result in both directions

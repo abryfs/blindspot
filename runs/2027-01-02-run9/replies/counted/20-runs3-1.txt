@@ -1,0 +1,37 @@
+block_c | LEAVE | display, probe and end readings catch large errors
+block_sensor_off_c | LEAVE | handheld probe catches large errors
+probe_off_c | LEAVE | only the probe reading shifts, not the reaction
+pnpp_mg | LEAVE | balance reading catches large errors and the substrate is likely saturating
+balance_off_mg | LEAVE | practice run about normal
+flask_ml | LEAVE | practice run about normal
+buffer_ph | LEAVE | pH display catches it
+ph_meter_off | MARK | real pH shifts with no reading out of range, and the result fell
+free_pnp_frac | LEAVE | background is removed by the blank subtraction
+bead_ul | LEAVE | level check limits it and any loss is modest
+bead_mg_ml | MARK | flat result with every reading in range
+bead_settled_frac | MARK | flat result with every reading in range
+carryover_frac | MARK | lowered the result with every reading in range, and larger sizes could flatten it
+substrate_ul | LEAVE | level check limits it and the substrate is likely saturating
+start_lag_s | LEAVE | practice run about normal
+seal_open_frac | LEAVE | practice run about normal
+shake_rpm | LEAVE | speed display catches it
+tach_gain | MARK | true speed drops while the display stays in range, and the result fell
+clamp_grip | MARK | flat result with every reading in range
+well_contact | MARK | lowered the result with every reading in range, and larger sizes could flatten it
+room_c | LEAVE | the heated block dominates and the effect is small
+t1_slip_s | LEAVE | timer readings catch it
+t2_slip_s | LEAVE | timer readings catch it
+t3_slip_s | LEAVE | timer readings catch it
+aliquot_ul | MARK | no reading checks it and it scales the signal down
+stop_ul | LEAVE | level reading catches it
+stop_m | LEAVE | practice run about normal
+spin_rcf | LEAVE | practice run about normal
+spin_min | LEAVE | run-time reading catches it and pelleting is forgiving
+pellet_disturbed_frac | LEAVE | practice run about normal
+transfer_ul | LEAVE | transfer volume does not change concentration
+std_um | LEAVE | standard reading catches it
+std_ul | LEAVE | standard reading catches it
+reader_gain | LEAVE | standard reading catches it
+reader_off_a | LEAVE | offset cancels in the blank and rate difference
+wavelength_off_nm | LEAVE | standard reading catches it
+stray_frac | LEAVE | practice run about normal

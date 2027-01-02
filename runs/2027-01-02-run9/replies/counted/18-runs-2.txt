@@ -1,0 +1,29 @@
+powder_g | LEAVE | powder reading holds it within about 1%
+balance_zero_g | LEAVE | check weight and powder readings limit it
+balance_gain | LEAVE | 5 g check weight catches meaningful error
+powder_purity | MARK | no reading sees it; low purity shrinks the effect
+water_ml | LEAVE | level check limits it to a modest change
+cylinder_err_ml | LEAVE | beaker graduations catch large errors
+beaker_residue_g | LEAVE | mostly adds an offset, little loss of the difference
+probe_immersed | MARK | a partial lift may overheat within range and compress the effect
+probe_offset_c | MARK | later upward shift cools water with all readings normal
+bar_coupling | MARK | later slip weakens stirring unseen by motor speed display
+room_c | LEAVE | controller and probe readings cover it
+water_c | LEAVE | probe readings hold it close to 60 C
+plate_heat_frac | LEAVE | weak heating would show on the probe display
+water_lost_ml | LEAVE | loss raises the reading rather than flattening the effect
+motor_rpm | LEAVE | speed display is read at start and end
+powder_in_frac | LEAVE | boat reading limits the loss to a few percent
+clumped_frac | MARK | lumps within the accepted limit still slow dissolution
+late_min | LEAVE | bench timer reading limits it
+timer_gain | LEAVE | a 20% error barely changed the result
+draught_c | LEAVE | controller compensates, and probe extremes show failures
+filter_leak_frac | LEAVE | cloudiness check limits its influence
+filter_held_frac | MARK | retained solute lowers the result with no reading
+pipette_gain | MARK | under-delivery scales down the effect unseen
+aliquot_ml | MARK | wrong aliquot scales the result with no check
+diluted_ml | LEAVE | meniscus check holds it within 1%
+blank_off_abs | LEAVE | blank re-read catches it
+cuvette_path_cm | LEAVE | control standard catches meaningful error
+photometer_gain | LEAVE | control standard catches meaningful error
+stray_frac | LEAVE | control standard flags errors large enough to matter

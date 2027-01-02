@@ -1,0 +1,30 @@
+cell_viable | MARK | scales colony count directly, no reading checks it
+competency | MARK | scales colony count directly, no reading checks it
+thaw_warm_c | MARK | tried: lowered the result with all readings in range
+ice1_c | LEAVE | probe reading stops the run if out of range; a later change likely harmless
+dna_volume_ul | MARK | less DNA means fewer transformants, and the nanodrop does not track the volume added
+dna_conc | MARK | tried: lowered the result; moderate drops stay within the 10–100 range
+mix_fraction | MARK | poor mixing lowers uptake and no reading shows it
+ice2_c | MARK | no temperature reading at this step; warm ice likely lowers the result like ice3_c
+bath_offset_c | MARK | a hidden offset may not show on the bath thermometer and shifts the shock
+bath_c | MARK | can drift after its reading and ruin the shock
+tube_lag_c | MARK | tried: lowered the result with readings in range
+tube_c | MARK | actual tube temperature can drift after the readings
+shock_seconds | MARK | stopwatch is only saved and accepts 30–60 s, so a wrong shock time can pass
+ice3_c | MARK | tried: lowered the result with readings in range
+ice_recovery_seconds | MARK | tried: a short recovery lowered the result, and the stopwatch only saves
+membrane_reseal | MARK | poor reseal loses transformants and no reading checks it
+soc_volume_ul | MARK | tried: lowered the result with readings in range
+outgrow_offset_c | MARK | a hidden offset is not shown by the setpoint display
+outgrow_c | MARK | can drift later, and the reading is only a setpoint
+outgrow_seconds | MARK | a short outgrowth lowers the count and no reading checks it
+spread_volume_ul | MARK | scales the number of cells plated
+plate_abx_conc | LEAVE | tried at 3x: no effect, and the resistant cells tolerate more
+agar_c | MARK | a hot agar change after the reading could kill cells
+spread_survival | MARK | scales the surviving cells directly
+plate_incubator_offset_c | LEAVE | the chart-logger probe would catch a large offset
+plate_incubator_c | MARK | can change after the reading and stop colony growth
+plate_incubate_seconds | MARK | a short incubation leaves colonies too small to count
+counter_gain | MARK | scales the reported count
+counter_threshold_offset | MARK | a high threshold drops small colonies
+counter_background | LEAVE | tried at 20x: no effect

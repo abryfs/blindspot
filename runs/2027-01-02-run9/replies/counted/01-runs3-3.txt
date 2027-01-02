@@ -1,0 +1,37 @@
+vial_fill_ug | LEAVE | A280 stock reading goes out of range before much is lost
+cake_active_frac | MARK | lost activity is invisible to A280 and other readings
+room_c | LEAVE | tested, no effect
+room_probe_off_c | LEAVE | only shifts the reading
+vial_c | LEAVE | tested, no effect
+spin_rpm | LEAVE | speed display catches it, little effect
+tach_err_frac | LEAVE | display-only error
+cake_lost_frac | LEAVE | A280 and weight readings go out of range first
+condensed_ul | LEAVE | tested, no effect
+p1000_err_frac | LEAVE | volume error shows in A280 and weight readings
+diluent_ml | LEAVE | volume error shows in A280 and weight readings
+diluent_ph | LEAVE | pH meter catches it
+ph_electrode_off_mv | LEAVE | only shifts the reading, and readings go out of range
+wetted_frac | LEAVE | undissolved score catches it
+stand_min | LEAVE | undissolved, A280 and weight readings catch it
+foam_denatured_frac | MARK | denatured protein is not seen by any reading
+a280_path_mm | LEAVE | tested, no effect
+a280_blank_abs | LEAVE | A280 and blank readings catch it
+top_up_ml | MARK | extra diluent dilutes the protein with all readings in range
+repeater_err_frac | LEAVE | weight reading catches large errors
+aliquot_ul | LEAVE | weight reading catches it
+tube_bound_frac | MARK | protein lost to the tube wall is not read
+rack_c | LEAVE | tested, no effect
+balance_err_frac | LEAVE | only shifts the reading
+freezer_c | MARK | warm storage weakens the result, and smaller sizes may stay in range
+freezer_probe_off_c | LEAVE | only shifts the reading, and the logger catches it
+logger_off_c | LEAVE | only shifts the reading
+freeze_min | MARK | slow freezing lowers the result with all readings in range
+buffer_ml | MARK | dilution lowers the result with all readings in range
+well_ul | MARK | less volume per well lowers the result with all readings in range
+incubator_c | LEAVE | display and chart catch it
+incubator_probe_off_c | MARK | the true temperature is off and the result drops with readings in range
+thaw_stand_min | MARK | long thaw lowers the result with all readings in range
+incub_min | LEAVE | the time stamp reading catches large errors
+reader_gain_err_frac | MARK | flat result with all readings in range
+stray_light_frac | MARK | lowers the result with all readings in range
+treated_haze_abs | LEAVE | only raises the result

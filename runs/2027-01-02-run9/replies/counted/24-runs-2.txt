@@ -1,0 +1,21 @@
+cells_per_well | LEAVE | counter should catch large errors; in-range shifts are modest
+seed_pipette_off_ul | MARK | unseen by readings; larger shortfall removes most cells
+media_depth_mm | MARK | deeper passed, but very shallow is untested and unread
+probe_vol_ul | LEAVE | dispensed volume reading catches meaningful errors
+probe_conc | LEAVE | large errors should push baseline out of range
+probe_pipette_off_ul | LEAVE | should show in dispensed volume or baseline
+oil_vol_ul | LEAVE | oil volume check stops the run
+seal_gap_frac | MARK | in range at 0.2; larger leak could flatten
+oil_pipette_off_ul | LEAVE | should show in oil volume reading
+plate_c | LEAVE | temperature readings follow it, including later changes
+thermostat_off_c | LEAVE | practice run showed all temperatures out of range
+temp_gradient_c | MARK | unseen by readings; larger gradient cuts more
+reader_gain | LEAVE | large errors should push baseline out of range
+lamp_intensity | LEAVE | large errors should push baseline out of range
+dark_offset | LEAVE | constant offset largely cancels in the rise
+elapsed_min | MARK | short incubation shrinks the rise, unread
+o2_start_frac | MARK | 0.6 passed, but near-zero oxygen could flatten
+photobleach_frac | MARK | unseen, even later; larger bleaching erases signal
+refocus_off | MARK | alters only endpoint read, with no check
+stray_light | LEAVE | only adds signal; unlikely to remove effect
+endpoint_gain_drift | MARK | low endpoint gain erases the rise, unchecked

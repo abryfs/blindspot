@@ -1,0 +1,23 @@
+electrode_offset_v | MARK | A drift after the null gave a flat result with every reading in range.
+temp_c | MARK | A later drift is unread; 12 degrees low already lowered the result, and a larger drift could do more.
+holding_v | LEAVE | A 40 mV shift left the result about normal, though larger shifts were not tried.
+amp_offset_i_pa | LEAVE | 45 pA did no harm, and much larger offsets should show in the zero-current reading.
+dac_gain | MARK | Half gain lowered the result with every reading in range.
+cell_count | MARK | Too few cells gave a flat result, unseen by any reading.
+capture_suction_mbar | MARK | Low suction gave a flat result, unseen by any reading.
+aperture_res_mohm | LEAVE | No harm at 3.8 MOhm, and values beyond the accepted range should stop the run.
+seal_suction_mbar | LEAVE | A large drop did no harm, and a failed seal should show in the seal reading.
+seal_res_gohm | MARK | A weak seal that still passes lowered the result.
+leak_offset_pa | MARK | It shifts the result with no reading moving, so a negative offset could hide the effect.
+breakin_suction_mbar | MARK | Only a moderate drop was tried; no break-in or a damaged cell might go unread.
+series_res_mohm | MARK | A rise after its reading lowered the result, and a larger rise would do more.
+membrane_cap_pf | LEAVE | No harm near the upper limit, and larger errors should stop the run.
+compound_conc_um | MARK | No reading checks concentration, and too little compound would remove the effect.
+dispense_volume_ul | LEAVE | No harm at 41 uL, and larger shortfalls show in the dispense reading.
+mix_fraction | MARK | No reading checks mixing, and poor mixing would weaken the response.
+command_step_v | MARK | A low step gave a flat result with every reading in range.
+amp_gain | MARK | Low gain gave a flat result with every reading in range.
+filter_fraction | MARK | Heavy filtering gave a flat result with every reading in range.
+adc_gain | MARK | Low gain gave a flat result with every reading in range.
+int_fill_ul | LEAVE | A 90% shortfall left the result about normal.
+ext_fill_ul | LEAVE | A small shortfall did no harm, and larger ones show in the fill level reading.

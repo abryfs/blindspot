@@ -1,0 +1,35 @@
+name | decision | reason
+
+cell_temp_c | LEAVE | probe readings in range and the shift is common to both runs
+bath_sensor_off_c | LEAVE | practice run raised the result and readings went out of range
+block_probe_off_c | LEAVE | only the probe reading is affected, and it goes out of range
+wavelength_off_nm | LEAVE | changes amplitude, not the rate constant
+lamp_level | LEAVE | changes amplitude only
+detector_dark_v | LEAVE | offset only, not the rate constant
+stray_light_frac | LEAVE | practice run was normal
+buffer_ph | LEAVE | pH meter reading constrains it
+ph_meter_off | LEAVE | practice runs were normal in both directions
+enzyme_stock_um | LEAVE | A280 reading catches it
+enzyme_pipette_gain | LEAVE | reference rate reading catches it
+enzyme_um | LEAVE | A280 and reference rate readings catch it
+enzyme_active_frac | MARK | can drop later to near zero with readings in range
+nadh_stock_um | LEAVE | NADH A340 reading catches it
+nadh_um | LEAVE | practice runs were normal, and the A340 reading catches it
+activator_stock_mm | MARK | can cut the activator to near zero and only turbidity is saved
+activator_um | MARK | a large drop removes the activator and no stopping reading sees it
+activator_dissolved_frac | MARK | can fall later, and the turbidity reading is only saved
+dmso_extra_pct | MARK | lowered the result at 30x, and a larger error could flatten it
+line_flush_ul | LEAVE | flush reading catches it
+bubble_ul | LEAVE | test-push reading catches it at its step, and the effect is small later
+sample_lag_c | LEAVE | reference rate reading catches it
+regulator_off_bar | LEAVE | practice runs were normal
+plunger_leak_frac | LEAVE | practice runs were normal
+shot_volume_ul | LEAVE | drive time reading catches it
+trigger_late_ms | LEAVE | early absorbance reading catches it
+clock_scale | LEAVE | scales both runs equally and is bounded
+swap_flush_ul | LEAVE | flush reading catches it
+swap_bubble_ul | LEAVE | practice runs were normal
+activator_adsorbed_frac | MARK | lowered the result and can reach full loss, both at its step and later, with readings in range
+mixer_blocked_frac | MARK | practice run was flat with every reading in range
+room_light_v | LEAVE | practice run was normal
+scatter_rise_a_per_s | LEAVE | raises the result rather than flattening it

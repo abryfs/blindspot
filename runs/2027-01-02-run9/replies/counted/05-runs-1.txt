@@ -1,0 +1,35 @@
+ambient: none
+
+cell_temp_c | LEAVE | probe readings at s5 and s7 catch any real shift
+bath_sensor_off_c | LEAVE | offset hits both shots equally, no flattening
+block_probe_off_c | LEAVE | offset hits both shots equally, no flattening
+wavelength_off_nm | LEAVE | changes amplitude, not rate constant
+lamp_level | LEAVE | changes amplitude, not rate constant
+detector_dark_v | LEAVE | amplitude only, dark reading checked
+stray_light_frac | LEAVE | small effect on amplitude, not rate
+buffer_ph | LEAVE | pH meter reading catches it, and it affects both shots alike
+ph_meter_off | LEAVE | practice run at large size gave a normal result
+enzyme_stock_um | LEAVE | A280 reading bounds it, effect scales only modestly
+enzyme_pipette_gain | LEAVE | A280 reading bounds it, effect scales only modestly
+enzyme_um | LEAVE | A280 reading bounds it, effect scales only modestly
+enzyme_active_frac | MARK | can drop after the reference shots, unchecked, cancels the rise
+nadh_stock_um | LEAVE | A340 reading checks it
+nadh_um | LEAVE | A340 checked, rate nearly independent of NADH
+activator_stock_mm | MARK | low stock gives less activator, no reading checks it
+activator_um | MARK | low activator removes the effect, no reading checks it
+activator_dissolved_frac | LEAVE | practice run normal, and turbidity flags larger faults
+dmso_extra_pct | MARK | lowered the result at 50x, larger sizes could flatten it unseen
+line_flush_ul | LEAVE | flush volume reading catches it
+bubble_ul | LEAVE | drive time and jump readings likely catch it
+sample_lag_c | LEAVE | offset common to both shots
+regulator_off_bar | LEAVE | drive time reading catches it
+plunger_leak_frac | LEAVE | drive time reading catches it
+shot_volume_ul | LEAVE | drive time and rate readings constrain it
+trigger_late_ms | LEAVE | practice run normal
+clock_scale | LEAVE | rescales both rates, reference rate reading bounds it
+swap_flush_ul | LEAVE | practice run normal, and flush reading catches large faults
+swap_bubble_ul | LEAVE | drive time reading catches it
+activator_adsorbed_frac | MARK | can lose activator after readings, unchecked
+mixer_blocked_frac | MARK | practice run flat with all readings in range
+room_light_v | LEAVE | offset affects amplitude, not rate
+scatter_rise_a_per_s | LEAVE | raised the result, so it cannot flatten it

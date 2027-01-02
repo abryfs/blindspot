@@ -1,0 +1,23 @@
+ext_fill_ul | LEAVE | 20 low was normal; larger errors leave the accepted fill range
+int_fill_ul | LEAVE | even 100 uL low gave a normal result
+electrode_offset_v | MARK | a later drift gave a flat result with all readings in range
+temp_c | MARK | can drift unread after the thermistor check; a large drop could cost much
+holding_v | LEAVE | 0.05 V high had no effect on the result
+amp_offset_i_pa | LEAVE | errors big enough to matter should show in the zero-current reading
+dac_gain | MARK | low gain lowers the response and no reading shows it
+cell_count | MARK | no cells gave a flat result, all readings in range
+capture_suction_mbar | MARK | low suction gave a flat result, all readings in range
+aperture_res_mohm | LEAVE | 2 MOhm high was harmless; larger errors stop the run
+seal_suction_mbar | LEAVE | 150 mbar low was still normal
+seal_res_gohm | LEAVE | modest loss within range; bigger drops stop the run at s4 or s7
+leak_offset_pa | MARK | unread; a negative offset would likely cancel the evoked current
+breakin_suction_mbar | LEAVE | large errors in both directions gave normal results
+series_res_mohm | MARK | a later rise is unread and lowers the response
+membrane_cap_pf | LEAVE | 25 pF high was harmless; larger errors stop the run
+compound_conc_um | MARK | untried and unread; too little compound would give a flat result
+dispense_volume_ul | LEAVE | 10 uL low was normal; larger errors show in the dispense reading
+mix_fraction | MARK | poor mixing lowers the response with no reading to show it
+command_step_v | MARK | a low step gave a flat result, all readings in range
+amp_gain | MARK | untried; low gain would shrink the recorded current unread
+filter_fraction | MARK | lowers the response unread, more so at larger errors
+adc_gain | MARK | untried; low gain would shrink the digitised peak unread

@@ -1,0 +1,36 @@
+balance_gain | LEAVE | refractometer checks on both solutions catch any meaningful weighing error
+light_pct | LEAVE | light-solution refractometer stops the run
+heavy_pct | LEAVE | heavy-solution refractometer stops the run
+refract_off_pct | LEAVE | shifts only the readings, not the gradient or sample
+gradient_ml | LEAVE | ruler limits the volume closely enough
+mixed_frac | LEAVE | at 20x the fraction refractometer caught it and the result held
+gradient_c | LEAVE | 25x gave a normal result, both at the step and later
+sample_mg_ml | LEAVE | A280 reading bounds the protein load
+nano_off_mg_ml | LEAVE | error in the protein reading only, sample unchanged
+sample_glycerol_pct | MARK | practice run went flat with every reading in range
+pipette_gain | LEAVE | load volume hardly matters, and assay errors reach the positive control
+sample_ul | LEAVE | double load gave a normal result
+layer_mix_mm | MARK | silently lowered the result at 40x; larger faults likely worse
+imbalance_g | LEAVE | pan balance stops the run
+pan_off_g | LEAVE | hidden imbalance stays modest, unlikely to disturb the gradient (untested)
+rotor_start_c | LEAVE | brief starting temperature; temperature had little effect in the gradient test
+rotor_krpm | LEAVE | display and run log both check speed
+speed_off_krpm | LEAVE | judged a display error only, not a change in true speed
+rotor_c | LEAVE | display and run log both check temperature
+ir_off_c | LEAVE | judged a sensor reading error only, not a change in rotor temperature
+vacuum_um | LEAVE | display and run log check vacuum
+timer_off_h | LEAVE | logbook times would show a damaging duration error
+stop_jolt_mm | MARK | silently lowered the result at 40x; larger jolts likely worse
+stand_h | LEAVE | 24 h standing gave a normal result
+pump_gain | LEAVE | tube graduations and fraction count catch it
+fraction_ml | LEAVE | tube graduations and fraction count catch it
+dead_ml | MARK | an extra 1 ml could shift the peak about two fractions while readings pass (untested)
+collect_mix_ml | MARK | silently lowered the result at 40x; larger mixing may be worse
+assay_ul | LEAVE | ratio result, and large errors reach the positive control
+plate_c | LEAVE | incubator display stops the run
+plate_off_c | LEAVE | large temperature errors should show in the positive control (untested)
+substrate_od | LEAVE | result held at 16x, where the positive control already failed
+blank_extra_od | LEAVE | blank wells bound the background
+read_late_min | LEAVE | a damagingly late reading should push the positive control out of range
+reader_gain | LEAVE | positive control bounds it
+reader_off_od | LEAVE | blank wells bound it

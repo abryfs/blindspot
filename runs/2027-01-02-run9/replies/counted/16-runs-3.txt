@@ -1,0 +1,33 @@
+exc_volt_v | LEAVE | meter stops early errors; reference recheck exposes later ones
+meter_off_v | LEAVE | only distorts the meter reading, not the signal
+amp_zero_us | LEAVE | constant offset cancels in the difference
+amp_gain_err | LEAVE | calibration factor and reference recheck catch it
+ref_resistor_kohm | LEAVE | large errors show in the calibration factor
+electrode_area_cm2 | MARK | smaller area shrinks responses while level can stay in range
+electrode_contact_frac | MARK | lowered result with all readings in range; larger loss likely
+gel_salt_molar | LEAVE | likely only a modest effect on responses
+electrode_bias_mv | LEAVE | at most about a fifth lost, and early faults are caught
+skin_residue_frac | MARK | can weaken contact and responses without tripping the level check
+site_off_cm | MARK | 6 cm was caught, but a smaller offset could pass and lose much
+room_temp_c | MARK | later cooling is unseen and lowers the result
+room_thermostat_off_c | MARK | room can be cold while the display reads normal
+room_humidity_pct | LEAVE | little expected effect on gelled electrodes
+gel_soak_min | LEAVE | clock reading shows the soak time
+lead_series_kohm | LEAVE | at most a small loss within the error range
+lead_leak_us | LEAVE | adds a steady offset that cancels
+mains_pickup_us | LEAVE | fast ripple is removed by smoothing
+adc_top_us | LEAVE | harmful clipping mostly fails the level or breath checks
+marker_lag_s | MARK | a later lag can misplace scoring while peak time stays in range
+clock_rate_err | LEAVE | losses large enough to matter tend to shift peak time out of range
+screen_lum_cd | MARK | a dim screen weakens arousal and nothing reads it
+view_distance_cm | MARK | moving back after the tape check goes unseen
+hand_motion_us | LEAVE | mostly adds noise, and large jumps show
+trial_interval_s | LEAVE | trace length limits the error
+arousing_shown | LEAVE | marker count catches meaningful losses
+neutral_shown | LEAVE | marker count catches meaningful losses
+label_swap_frac | MARK | swapped labels cancel the difference with no reading affected
+file_saved_frac | LEAVE | marker count and trace length catch it
+file_marker_shift_s | MARK | a shift smaller than the one tried could pass and lose much
+score_window_err_s | MARK | a misplaced window can miss responses with peak time in range
+smooth_width_s | MARK | gave a flat result with every reading in range
+artefact_missed_frac | LEAVE | adds noise rather than removing the effect

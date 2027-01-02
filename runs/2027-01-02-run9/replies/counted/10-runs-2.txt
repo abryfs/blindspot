@@ -1,0 +1,25 @@
+stock_ng_ul | LEAVE | 16-size rise was normal; large errors stop the run
+stock_length_bp | MARK | degraded or odd input DNA is never read
+fluorometer_gain | LEAVE | only alters the stock reading, not the fixed volumes
+dna_ul | LEAVE | level and concentration limits bound it; little effect on shearing
+te_ul | LEAVE | level check bounds it; modest effect
+pipette_gain | LEAVE | level check keeps errors small
+bath_c | LEAVE | bath thermometer catches warming; mild effect within range
+thermometer_off_c | LEAVE | changes only the reading, not the sample
+ice_gap_frac | MARK | sample can heat while the bath reads cold
+tip_height_mm | MARK | a rise after the s5 checks may only partly lower saved energy
+wall_gap_mm | MARK | lowered result with every reading in range
+amplitude_gain | LEAVE | losses large enough to matter show in power or energy
+tip_pitting_frac | MARK | pitting after inspection lowers result unseen
+joint_loose_frac | MARK | loosening after the air pulse lowers result unseen
+pulse_on_s | LEAVE | timing and energy bound it to a small loss
+pulse_off_s | LEAVE | likely only modest heating effects
+foam_frac | MARK | lowers result in range; later foaming is never read
+cycles_done | LEAVE | counter reads it directly
+lost_ul | LEAVE | level check; little effect on the fragment percentage
+sample_load_ul | LEAVE | percentage is a ratio; gross errors are caught
+buffer_load_ul | LEAVE | percentage is a ratio; level check
+unmixed_frac | LEAVE | mainly changes signal strength, not the size share
+ladder_scale | MARK | shifts the size window and no reading checks sizing
+dye_gain | LEAVE | cancels in the percentage; extremes caught by peak height
+baseline_fu | LEAVE | 15-size rise was normal; larger ones likely move peak readings

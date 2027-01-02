@@ -1,0 +1,37 @@
+block_c | LEAVE | display and probe readings catch it
+block_sensor_off_c | LEAVE | probe reading catches large offsets
+probe_off_c | LEAVE | only affects the probe reading, not the chemistry
+pnpp_mg | LEAVE | balance reading catches it, and the result was normal
+balance_off_mg | LEAVE | result about as normal
+flask_ml | LEAVE | substrate likely saturating, so little effect
+buffer_ph | LEAVE | pH meter reading catches it
+ph_meter_off | MARK | real pH shifts, result drops, all readings in range
+free_pnp_frac | LEAVE | background is subtracted with the blank
+bead_ul | LEAVE | level check catches large errors
+bead_mg_ml | MARK | flat with all readings in range
+bead_settled_frac | MARK | flat with all readings in range
+carryover_frac | MARK | lowers the result with all readings in range
+substrate_ul | LEAVE | raised the result, not lowered
+start_lag_s | LEAVE | result about as normal
+seal_open_frac | LEAVE | result about as normal
+shake_rpm | LEAVE | speed display catches it
+tach_gain | MARK | display is misleading, result drops, readings in range
+clamp_grip | MARK | flat with all readings in range
+well_contact | MARK | large drop with readings in range, and it can go much lower
+room_c | LEAVE | small range and little effect
+t1_slip_s | LEAVE | timer readings catch it
+t2_slip_s | LEAVE | timer readings catch it
+t3_slip_s | LEAVE | timer readings catch it
+aliquot_ul | MARK | flat with all readings in range
+stop_ul | LEAVE | stop plate level check, and little effect
+stop_m | LEAVE | result about as normal
+spin_rcf | LEAVE | centrifuge display catches it
+spin_min | LEAVE | run time reading catches it
+pellet_disturbed_frac | LEAVE | result about as normal
+transfer_ul | LEAVE | level check, and it cancels as a scale factor
+std_um | LEAVE | standard absorbance reading catches it
+std_ul | LEAVE | standard absorbance reading catches it
+reader_gain | LEAVE | small range, and calibration cancels it
+reader_off_a | LEAVE | offset cancels against the blank
+wavelength_off_nm | LEAVE | standard reading catches it
+stray_frac | LEAVE | negligible effect at low absorbance

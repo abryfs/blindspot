@@ -1,0 +1,37 @@
+room_c | LEAVE | no effect seen; bath and temperature readings cover it
+bath_c | LEAVE | temperature is compensated, and large shifts show in readings
+bath_control_off_c | LEAVE | bath display and thermometer catch it; compensation covers the rest
+bath_therm_off_c | LEAVE | only affects a check thermometer, not the result
+cell_k_per_cm | LEAVE | calibration absorbs it or flags it
+plate_fouling_ohm | LEAVE | even the largest later fouling takes only a little
+lead_ohm | LEAVE | largest error has negligible effect
+leak_us | LEAVE | adds conductivity and doesn't remove the effect
+meter_gain | MARK | a large drop after calibration and check goes unseen
+rinse_us | LEAVE | adds conductivity; takes little from the effect
+std_us25 | LEAVE | calibration constant and check standard limit the error
+std_ml | LEAVE | level reading limits it; little influence
+std_beaker_water_ml | LEAVE | raises the result, and the check standard catches it
+std_wait_min | LEAVE | temperature is compensated and displayed
+std_c | LEAVE | compensated, and irrelevant after calibration
+cal_depth_mm | LEAVE | shallow cell raises the result and shows at the check
+cal_bubble_frac | LEAVE | raises the result, and the check catches it
+cal_carry_ml | LEAVE | raises the result, and the check catches large amounts
+cal_settle_s | LEAVE | temperature display and check standard catch it
+probe_therm_off_c | LEAVE | errors that stay in range change the result only slightly
+chk_us25 | LEAVE | affects only the check reading
+chk_lag_c | LEAVE | affects only the check reading
+chk_bubble_frac | LEAVE | affects only the check reading
+chk_carry_ml | LEAVE | affects only the check reading
+sample_ml | LEAVE | balance readings catch meaningful errors
+pipette_off_ml | LEAVE | balance readings catch meaningful errors
+diluent_ml | LEAVE | balance reading catches meaningful errors
+mix_frac | MARK | poor mixing flattened the result with all readings in range
+balance_off_g | LEAVE | shifts the weighing readings, not the actual dilution
+sample_wait_min | LEAVE | short wait had no effect; timer and temperature display cover it
+sample_poured_ml | LEAVE | level reading limits it; volume doesn't change conductivity
+sample_beaker_water_ml | LEAVE | amounts that pass the level reading dilute only modestly
+sample_c | LEAVE | compensated, and large shifts show on the display
+read_depth_mm | MARK | shallow cell flattened the result unseen
+read_bubble_frac | MARK | bubbles lower the reading unseen
+read_carry_ml | MARK | up to 10 ml of rinse water dilutes the sample unseen
+read_settle_s | LEAVE | short settling raises the result rather than lowering it

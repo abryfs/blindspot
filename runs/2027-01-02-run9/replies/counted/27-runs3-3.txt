@@ -1,0 +1,50 @@
+ec_cell_gain | LEAVE | shifts both reservoirs alike; result held
+ec_std_ms | LEAVE | shared by both; little effect
+std_temp_c | LEAVE | small calibration shift, shared by both
+probe_temp_off_c | LEAVE | shared by both, small effect
+ph_slope_mv | MARK | later drift can lower true pH unseen, shrinking the effect
+ph_offset_mv | MARK | later downward drift gave flat; moderate drift may stay in range
+ph_buffer7 | LEAVE | slope check catches large errors
+ph_buffer4 | LEAVE | slope check catches large errors
+fill_meter_gain | LEAVE | both reservoirs alike
+ctrl_water_l | LEAVE | sight tube limits it; minor
+treat_water_l | LEAVE | sight tube limits it; minor
+source_ec_ms | LEAVE | small within accepted range
+chiller_off_c | LEAVE | water readings catch it; later change had no effect
+water_c | LEAVE | logged temperature limits it
+stock_a_g_l | LEAVE | shared by both; result held
+stock_b_g_l | LEAVE | shared by both reservoirs
+pump_a_ml_s | LEAVE | shared by both reservoirs
+pump_b_ml_s | LEAVE | shared by both reservoirs
+ctrl_salt_a_g | LEAVE | extra salt barely changed result
+ctrl_salt_b_g | LEAVE | conductivity limits it; little effect
+treat_salt_a_g | LEAVE | conductivity limits the loss to modest
+treat_salt_b_g | LEAVE | conductivity limits the loss to modest
+raw_ph | LEAVE | controller still doses to set point
+acid_mol_l | LEAVE | controller compensates
+ctrl_ph | LEAVE | low pH raised the effect; high pH would too
+treat_ph | MARK | rise within logged range can cost much effect
+supp_cylinder_gain | MARK | cylinder reads normal while iron dose is short
+supp_stock_mg_ml | MARK | weak stock shows in no reading
+supp_active_frac | MARK | inactive chelate shows in no reading
+treat_supp_mg | MARK | lost iron shows in no reading
+ctrl_supp_mg | MARK | iron in control erases the difference, unseen
+ctrl_seedling_g | MARK | heavier controls within range offset effect
+treat_seedling_g | MARK | lighter seedlings lowered result, all in range
+ctrl_flow_l_min | LEAVE | rotameters limit it
+treat_flow_l_min | LEAVE | rotameters limit it to small changes
+quantum_gain | MARK | large error starves both of light, unseen
+ctrl_ppfd | MARK | later light rise has no reading
+treat_ppfd | MARK | later light drop has no reading
+air_sensor_off_c | LEAVE | room temperature logger should catch it
+air_c | LEAVE | logged temperature limits it
+oxygen_mg_l | LEAVE | meter reading catches harmful drops
+photoperiod_h | LEAVE | light logger limits it
+harvest_slip_days | LEAVE | harvest log limits it
+ctrl_wet_g | MARK | surface water on controls hides effect, unseen
+treat_wet_g | LEAVE | can only fall by about 1 g
+balance_gain | LEAVE | check weight limits it
+balance_zero_g | LEAVE | removed by taring
+tub_g | LEAVE | removed by taring
+ctrl_wilt_frac | LEAVE | can barely fall; more wilt raises effect
+treat_wilt_frac | MARK | wilting lowered result with all readings in range

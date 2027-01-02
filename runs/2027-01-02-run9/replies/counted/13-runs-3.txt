@@ -1,0 +1,21 @@
+water_temp_c | LEAVE | 18–22 limit keeps the rate change modest
+salinity_psu | LEAVE | accepted range shifts oxygen solubility only a few percent
+baro_kpa | LEAVE | mostly a proportional scale error, unlikely to flatten an effect
+dye_ksv | LEAVE | practice normal; two-point calibration largely absorbs it
+phase_offset_deg | LEAVE | calibration absorbs it; practice normal
+optode_gain | LEAVE | calibration absorbs it; large errors trip phase readings
+zero_residual_sat | LEAVE | raises the rate slightly; larger errors stop the run
+air_sat_true | LEAVE | baseline saturation check limits it to a small scale error
+air_cal_temp_c | LEAVE | saved range limits it to a few percent
+humidity_frac | LEAVE | only a very small calibration effect
+chamber_vol_ml | LEAVE | fill reading limits it to about 4%
+seal_leak_umol_per_h | MARK | in-range leak already lowered the result
+stir_mix | LEAVE | in-range error raised the result rather than erasing it
+baseline_sat_true | LEAVE | the optode measures the actual baseline, within narrow limits
+sensor_temp_offset_c | LEAVE | temperature reading limits it; small compensation error
+baseline_lag_sat | MARK | in-range baseline error can cancel much of the drawdown
+incubation_h | LEAVE | actual time is logged, so the rate accounts for it
+microbial_umol_per_h | MARK | unread background uptake can swamp or exhaust the oxygen signal
+logger_clock_gain | LEAVE | time reading limits the error to about 12%; practice normal
+optode_drift_sat | MARK | no reading catches drift that cancels the drawdown
+end_read_offset_sat | MARK | directly alters the drawdown, and nothing checks it

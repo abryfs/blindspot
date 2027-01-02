@@ -1,0 +1,34 @@
+glass_od_mm | LEAVE | caliper holds it close to normal
+glass_id_mm | LEAVE | even +0.4 left result about normal
+filament_offcentre_mm | LEAVE | read directly; little effect within limits
+filament_gain | LEAVE | heat-on times and ramp catch meaningful errors
+ramp_trip_off_units | LEAVE | shifts both sets; heat-on times limit it
+heat_shift_a_units | MARK | modest rise may pass heat time, narrowing difference
+heat_shift_b_units | MARK | modest drop may pass heat time, weakening set B
+velocity_off_units | LEAVE | hits both sets; heat time flags it
+velocity_shift_b_units | MARK | flat with every reading in range
+tip_a_um | MARK | flat with every reading in range
+cone_a_deg | MARK | flat with every reading in range
+heat_shift_b_units is listed under s4 above
+tip_b_um | MARK | flat with every reading in range
+cone_b_deg | MARK | flat with every reading in range
+scope_scale | LEAVE | affects only the microscope reading
+tip_chip_a_um | LEAVE | lowers set A resistance, which widens difference
+tip_chip_b_um | MARK | flat, unseen, even after inspection
+dust_a_frac | MARK | raises set A resistance unseen
+dust_b_frac | LEAVE | raises set B, so does not hide effect
+internal_mM | LEAVE | osmometer stops meaningful errors
+osmometer_off_mosm | LEAVE | changes only the reading, not resistance
+fill_height_mm | LEAVE | no real bearing on resistance
+bubble_a_frac | MARK | flat with every reading in range
+bubble_b_frac | LEAVE | raises set B, so does not hide effect
+bath_temp_c | LEAVE | large changes show on thermometer
+wire_kohm | LEAVE | adds series resistance; cannot shrink difference
+ground_kohm | LEAVE | adds series resistance; cannot shrink difference
+holder_leak_ns | MARK | flat with every reading in range
+pulse_gain | MARK | high gain shrinks difference while set A passes
+current_gain | MARK | later change flattens result unseen
+electrode_offset_mv | LEAVE | result stayed normal even at 30 mV
+clog_a_frac | MARK | raises set A resistance unseen
+clog_b_frac | LEAVE | raises set B, so does not hide effect
+tip_depth_b_mm | LEAVE | little effect on result

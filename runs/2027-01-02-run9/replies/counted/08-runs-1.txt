@@ -1,0 +1,27 @@
+screen_lum_cd | MARK | can dim after the photometer reading, hampering reading unseen
+text_contrast | MARK | no reading checks it; faint text could disrupt the effect
+px_per_cm | LEAVE | mainly rescales degree measures; moderate errors should cost little
+eye_screen_cm | MARK | later movement rescales gaze; central drift checks miss it
+eye_cam_cm | MARK | later movement changes gaze gain, unseen at screen centre
+room_lux | LEAVE | pupil-reflection tracking should tolerate lighting changes
+focus_err_mm | LEAVE | large defocus should show as width error or lost samples
+ir_power_frac | LEAVE | harmful power changes should show in image or loss readings
+pupil_thresh_off | LEAVE | damaging offsets should show as lost pupil samples
+stray_glint_frac | LEAVE | sizes that do real harm should push readings out of range
+cal_look_x_deg | LEAVE | validation should catch the offset
+cal_look_y_deg | LEAVE | validation should catch the offset
+cal_undershoot_frac | LEAVE | gain and validation readings should catch it
+val_look_x_deg | LEAVE | affects only the validation report, not the mapping
+val_look_y_deg | LEAVE | affects only the validation report, not the mapping
+val_undershoot_frac | LEAVE | affects only the validation report, not the mapping
+list_match_frac | MARK | mismatched words dilute the effect, with no reading to show it
+text_shift_x_px | MARK | moderate shift may misassign words while target share stays in range
+text_shift_y_px | MARK | 50 px lowered the result with every reading in range
+head_shift_x_mm | MARK | shift under 1 deg passes drift checks but misplaces words
+head_shift_y_mm | MARK | shift under 1 deg passes drift checks and can weaken the effect
+track_loss_frac | MARK | 0.16 too high lowered the result with all readings in range
+sample_hz | LEAVE | harmful rate errors should show in the saved sample rate
+trials_cut_frac | LEAVE | mostly loses data; heavy cutting should lower target share
+sacc_thresh_deg_s | MARK | high threshold lowered the result with all readings in range
+region_shift_px | MARK | 60 px was caught, but smaller shifts may pass and weaken the effect
+region_pad_px | LEAVE | wide padding left result normal; strong shrinking should lower target share

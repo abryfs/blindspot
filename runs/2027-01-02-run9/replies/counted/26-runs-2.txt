@@ -1,0 +1,40 @@
+room_c | LEAVE | Logger catches large shifts; standards share the temperature
+hvac_off_c | LEAVE | Acts through room temperature, which is logged and shared
+room_probe_off_c | LEAVE | Only distorts the temperature reading
+lamp_aged_frac | LEAVE | Photodiode check, and the standard line cancels it
+lamp_output | LEAVE | Scales all wells alike, so the line cancels it
+reagent_c | LEAVE | Affects standards and samples alike
+manual_pip_gain | LEAVE | Dye change is common to every well
+dye_stock_ul | LEAVE | Common to all wells, so largely cancels
+buffer_ml | LEAVE | Common to all wells; volume is checked
+dye_potency | LEAVE | Scales standards and samples alike
+trough_ml | LEAVE | Volume checked; dye is shared by all wells
+disp_gain | LEAVE | All wells alike; trough level catches large errors
+lld_off_mm | LEAVE | Mostly a plate-wide shortfall, seen by trough level or cancelled
+reagent_std_ul | LEAVE | A large shift in the line would fail the control
+reagent_smp_ul | MARK | Short dye in sample wells barely changes trough level; only the high side was tried
+small_vol_gain | LEAVE | Standards, control and samples shift together
+std_strength | LEAVE | Control range limits the bias
+std_low_ul | LEAVE | Small leverage; fit and control guard it
+std_mid_ul | LEAVE | R squared and control guard it
+std_high_ul | LEAVE | Slope errors show in the control
+blank_dna_ng | LEAVE | Little effect on a rich extract before the control or fit fails
+sample_ul | MARK | Less extract lowers the result, and nothing checks its volume
+control_ul | LEAVE | Affects only the control, not the extract
+control_strength | LEAVE | Affects only the control, not the extract
+tip_clog_frac | MARK | A moderate clog could stay under the pressure limit and lose much sample
+carryover_ng | LEAVE | Adds DNA rather than removing the effect
+shaker_motor_frac | LEAVE | Tachometer catches large errors, and poor mixing had little effect
+plate_slip_frac | LEAVE | Practice run was normal, and mixing loss seemed harmless
+spin_frac | LEAVE | Centrifuge display records meaningful errors
+mix_frac | LEAVE | Large drop still gave a normal result
+smp_bubble_frac | MARK | Gave a flat result with every reading in range
+plate_c | LEAVE | Logged room link, and plate-wide effects cancel
+edge_diff_c | LEAVE | Large shifts move the control out of range
+stray_klux | LEAVE | Bleaching is shared with standards and control
+hold_timer_frac | LEAVE | Hold time is logged and shared by all wells
+reader_gain | LEAVE | Cancels through the standard line
+dark_counts | LEAVE | Offset is absorbed by the line's intercept
+focus_off_mm | LEAVE | Affects all wells alike
+carrier_shift_mm | LEAVE | Moderate shift was normal; large ones should upset the fit or control
+scan_lamp_drift | LEAVE | A drift big enough to matter should push the control out of range

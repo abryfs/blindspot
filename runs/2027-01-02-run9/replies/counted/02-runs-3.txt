@@ -1,0 +1,33 @@
+stock_mM | MARK | a low stock cuts the dose, and no reading checks it
+stock_ul | MARK | too little stock cuts the dose, and no reading checks it
+medium_ml | LEAVE | the level reading catches any error large enough to matter
+coating_ug_ml | LEAVE | hits both channels equally, and the nuclei count would show a big loss
+channel_height_um | LEAVE | flow is set by the pump, so dose is unchanged
+bubble_ul | MARK | the practice run went flat, and a smaller bubble may stay in range
+leak_frac | LEAVE | less effluent or changed pressure would show in the readings
+pressure_off_mbar | LEAVE | only shifts the pressure reading, with no effect on the cells
+chip_temp_c | LEAVE | hits both channels, and the logs catch big shifts
+temp_sensor_off_c | LEAVE | the practice run at 3 C gave about normal, and both channels are hit alike
+co2_pct | LEAVE | hits both channels, and the logs catch big shifts
+co2_sensor_off_pct | LEAVE | the practice run gave about normal
+cells_M_ml | LEAVE | both channels are seeded alike, so the ratio holds
+viability_frac | LEAVE | both channels are seeded alike, and the viability reading catches big errors
+counter_gain | LEAVE | both channels are seeded alike, so the ratio holds
+attach_h | LEAVE | both channels are affected alike
+plunger_mm_min | LEAVE | a flow change shows in the effluent weight and pressure
+syringe_diam_mm | LEAVE | the practice run gave about normal, and the effluent reading was out of range
+syringe_fill_ml | LEAVE | does not change the dose delivered
+clog_factor | LEAVE | a clog shows in the pressure readings
+lines_swapped_frac | MARK | mixes treated and vehicle, diluting the effect, and no reading checks it
+perfusion_h | LEAVE | the timer reading catches meaningful errors
+sorbed_frac | MARK | compound lost to the tubing lowers the dose, and no reading checks it
+degraded_frac | MARK | compound breakdown can go up to total and no reading checks it
+effluent_evap_ml | LEAVE | only affects the balance reading
+balance_off_g | LEAVE | only affects the balance reading
+pfa_pct | LEAVE | the practice run gave about normal
+wash_retained_frac | MARK | the practice run lowered the result and stayed in range, so larger errors may flatten it
+lamp_rel | LEAVE | scales both channels alike, so the ratio cancels it
+exposure_ms | LEAVE | the practice run gave about normal
+camera_dark_counts | LEAVE | the offset is small next to the signal and is background-subtracted
+stray_light_counts | MARK | the practice run lowered the result with all readings in range
+defocus_um | LEAVE | the sharpness reading catches it

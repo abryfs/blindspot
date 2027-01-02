@@ -1,0 +1,37 @@
+block_c | LEAVE | drift shows in the block display and probe readings
+block_sensor_off_c | LEAVE | the probe reading goes out of range, and the result rose rather than fell
+probe_off_c | LEAVE | it only changes the probe reading, and the result was normal
+pnpp_mg | LEAVE | the balance reading goes out of range, and the result was normal
+balance_off_mg | LEAVE | the result was normal even at the largest offset
+flask_ml | LEAVE | the result was normal
+buffer_ph | LEAVE | the pH meter reading goes out of range, and a small in-range shift is too weak to flatten the result
+ph_meter_off | MARK | the result went flat with every reading in range, because the true pH is shifted
+free_pnp_frac | LEAVE | the result was normal, now or later
+bead_ul | LEAVE | the level check limits the error to about 25%, too little to flatten the result
+bead_mg_ml | MARK | the result went flat with every reading in range
+bead_settled_frac | MARK | the result went flat with every reading in range
+carryover_frac | MARK | the result dropped with every reading in range, and larger sizes could flatten it
+substrate_ul | LEAVE | the well level reading goes out of range
+start_lag_s | LEAVE | the result was normal
+seal_open_frac | LEAVE | no sign it flattens the result
+shake_rpm | LEAVE | the speed display goes out of range
+tach_gain | LEAVE | the result was normal
+clamp_grip | MARK | the result went flat with every reading in range, now or later
+well_contact | MARK | the result dropped with every reading in range, and larger sizes could flatten it
+room_c | LEAVE | the heated block dominates, so room temperature matters little
+t1_slip_s | LEAVE | the timer reading catches it
+t2_slip_s | LEAVE | the timer reading catches it, and the result was normal
+t3_slip_s | LEAVE | the timer reading catches it
+aliquot_ul | LEAVE | it scales the sample and blank alike, and the effect is small
+stop_ul | LEAVE | it scales the sample and blank alike, and the effect is small
+stop_m | LEAVE | pNP stays ionized even at low NaOH strength
+spin_rcf | LEAVE | the result was normal even with no spin
+spin_min | LEAVE | the run-time reading catches it, and pelleting is not limiting
+pellet_disturbed_frac | LEAVE | the result was normal, now or later
+transfer_ul | LEAVE | the level reading catches it
+std_um | LEAVE | the standard reading goes out of range
+std_ul | LEAVE | the standard reading catches it
+reader_gain | LEAVE | the standard calibrates it out
+reader_off_a | LEAVE | it cancels in the difference between candidate and blank
+wavelength_off_nm | LEAVE | the standard reading catches it
+stray_frac | LEAVE | absorbances are too low for stray light to matter

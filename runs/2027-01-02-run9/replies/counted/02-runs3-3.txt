@@ -1,0 +1,33 @@
+stock_mM | MARK | wrong dose, and no reading checks concentration
+stock_ul | MARK | little or no compound added passes unseen
+medium_ml | LEAVE | level check limits dilution error to about 5%
+coating_ug_ml | LEAVE | harmful low coating shows in nuclei count
+channel_height_um | MARK | changes result, pressure did not reveal it; lower height untested
+bubble_ul | MARK | late bubble lowered result with all readings in range
+leak_frac | LEAVE | balance and pressure catch leaks before much effect is lost
+pressure_off_mbar | LEAVE | affects only the pressure reading, not the biology
+chip_temp_c | LEAVE | display and temperature log catch meaningful drift
+temp_sensor_off_c | MARK | hides true temperature; large offsets untested and likely harmful
+co2_pct | LEAVE | display and CO2 log catch it
+co2_sensor_off_pct | LEAVE | large hidden offset tried, result stayed normal
+cells_M_ml | LEAVE | cell counter and nuclei count catch it
+viability_frac | LEAVE | trypan blue reading catches it
+counter_gain | LEAVE | wrong seeding shows in nuclei count
+attach_h | LEAVE | bench note records the actual time
+plunger_mm_min | LEAVE | effluent weight catches flow errors
+syringe_diam_mm | LEAVE | effluent weight catches flow errors
+syringe_fill_ml | LEAVE | barrel reading and effluent weight catch it
+clog_factor | LEAVE | small clogs harmless; large ones raise logged pressure
+lines_swapped_frac | MARK | swapped lines flatten the ratio, nothing reads it
+perfusion_h | LEAVE | run timer and effluent weight catch large errors
+sorbed_frac | MARK | compound lost to chip material, nothing measures it
+degraded_frac | MARK | compound can break down unseen
+effluent_evap_ml | LEAVE | affects only the collected effluent weight
+balance_off_g | LEAVE | affects only the weighing
+pfa_pct | LEAVE | large drop tried, result stayed normal
+wash_retained_frac | LEAVE | heavy cell loss shows in nuclei count
+lamp_rel | LEAVE | grey level and lamp power readings show it
+exposure_ms | LEAVE | possible errors are modest and had little effect
+camera_dark_counts | MARK | extra offset dilutes the ratio, all readings pass
+stray_light_counts | MARK | added background dilutes the ratio, all readings pass
+defocus_um | MARK | lowered result while sharpness stayed in range

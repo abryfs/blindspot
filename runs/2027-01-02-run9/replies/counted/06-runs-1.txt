@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | drift after calibration gave flat with all readings in range
+ph_slope | LEAVE | slope reading stops the run; in-range error is small
+buffer7_err | MARK | wrong buffer shifts true pH and only the saved zero reading is in range
+buffer4_err | LEAVE | acts on slope, which is checked and stops the run
+do_zero_true | LEAVE | practice run was normal, and the reading flags it anyway
+do_span | LEAVE | span reading stops the run; in-range error is small
+do_air_err | LEAVE | shows in the span reading; in-range error is small
+broth_c | LEAVE | readings catch any real temperature error that matters
+rtd_off_c | MARK | sensor offset hides a true temperature error behind in-range readings
+medium_l | LEAVE | reading bounds it to a small change
+inoculum_l | LEAVE | reading bounds it to a small change
+seed_viability | MARK | flat result with every reading in range
+seed_od | LEAVE | reading bounds it, and the effect is small
+broth_ph | MARK | can drift after its readings and kill the effect unseen
+broth_do | MARK | can drift after its readings and starve the culture unseen
+base_added_l | LEAVE | only a record of base added, no effect on the result
+spec_path_cm | LEAVE | reading bounds it to about 10%
+spec_gain | MARK | flat result with every reading in range
+dil_err_frac | MARK | error in the upward direction would cut the titre, and no reading checks it
+sample_l | LEAVE | reading bounds it, and the diluted sample scales out

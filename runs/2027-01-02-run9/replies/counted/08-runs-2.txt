@@ -1,0 +1,27 @@
+screen_lum_cd | LEAVE | Starting errors show on photometer; later dimming unlikely to erase effect
+text_contrast | LEAVE | Only near-invisible text would flatten it, likely disturbing fixation readings
+px_per_cm | LEAVE | Mainly rescales degree values; word assignment barely affected
+eye_screen_cm | MARK | Later movement distorts gaze scale; central drift checks miss it
+eye_cam_cm | MARK | Later change alters calibration gain, unseen at central target
+room_lux | LEAVE | Large changes would likely show as pupil loss or drift
+focus_err_mm | LEAVE | Damaging defocus showed up clearly in track loss and other readings
+ir_power_frac | LEAVE | Harmful levels should lose the pupil or reflection
+pupil_thresh_off | LEAVE | Harmful levels should show as pupil loss
+stray_glint_frac | LEAVE | Effect survived, and track loss went out of range
+cal_look_x_deg | LEAVE | Validation should catch a bad calibration
+cal_look_y_deg | LEAVE | Validation should catch a bad calibration
+cal_undershoot_frac | LEAVE | Gain limit and validation should catch it
+val_look_x_deg | LEAVE | Affects only the validation report, not recorded data
+val_look_y_deg | LEAVE | Affects only the validation report, not recorded data
+val_undershoot_frac | LEAVE | Affects only the validation report, not recorded data
+list_match_frac | MARK | Mismatched sentences dilute the effect, with no direct check
+text_shift_x_px | MARK | Shifts smaller than the tested one may pass and dilute the effect
+text_shift_y_px | MARK | Tested shift reduced effect with all readings in range
+head_shift_x_mm | MARK | Moderate shift may pass drift checks yet misassign words
+head_shift_y_mm | MARK | Moderate vertical shift may pass drift checks yet miss the line
+track_loss_frac | LEAVE | Loss within accepted limit removes little effect
+sample_hz | LEAVE | Large rate errors show in the samples-per-second reading
+trials_cut_frac | LEAVE | Mostly loses data rather than the difference; heavy cuts lower target share
+sacc_thresh_deg_s | MARK | High threshold reduced effect with all readings in range
+region_shift_px | MARK | Moderate shift may keep target share in range while diluting effect
+region_pad_px | LEAVE | Wide padding was harmless; heavy shrinking should lower target share

@@ -1,0 +1,30 @@
+cell_viable | MARK | fewer viable cells cuts colonies; no reading catches it
+competency | MARK | lower competency cuts transformants; no reading catches it
+thaw_warm_c | MARK | warm thaw lowered the result with all readings in range
+ice1_c | LEAVE | ice thermometer reading catches it; a later change had no effect
+dna_volume_ul | MARK | less DNA cuts transformants; nanodrop doesn't see the volume used
+dna_conc | MARK | a lower concentration cuts the effect and can still sit inside the 10-100 range
+mix_fraction | MARK | poor mixing cuts uptake; no reading catches it
+ice2_c | MARK | warm ice at its step lowered the result with readings in range
+bath_offset_c | LEAVE | the bath thermometer catches large errors; small ones take little away
+bath_c | LEAVE | bath thermometer reads it; the step is over before any later change
+tube_lag_c | MARK | a larger lag lowered the result with readings in range
+tube_c | MARK | tube temperature is not read, and it drives shock efficiency
+shock_seconds | MARK | the stopwatch is only saved, and a short shock reduces uptake
+ice3_c | MARK | recovery temperature is not read and may behave like ice2_c
+ice_recovery_seconds | LEAVE | stopwatch flags large errors; small ones matter little
+membrane_reseal | MARK | poor reseal cuts survival; no reading catches it
+soc_volume_ul | MARK | changes dilution of cells and the number plated; not read
+outgrow_offset_c | MARK | lowered the result with readings in range
+outgrow_c | MARK | the setpoint display doesn't show the actual temperature, and it can drift later
+outgrow_seconds | MARK | a short outgrowth cuts expression of resistance; not read
+spread_volume_ul | MARK | less volume plated means fewer colonies; not read
+plate_abx_conc | MARK | too much antibiotic lowered the result with readings in range
+agar_c | MARK | hot agar can kill cells; the IR gun reads only the surface and can miss it
+spread_survival | MARK | lost cells at spreading cut colonies; not read
+plate_incubator_offset_c | LEAVE | the logger reading covers it; in-range errors are small
+plate_incubator_c | LEAVE | the logger reading covers it; in-range errors are small
+plate_incubate_seconds | MARK | a short incubation gives tiny colonies; duration isn't read
+counter_gain | MARK | low gain scales the count down; no reading catches it
+counter_threshold_offset | MARK | a high threshold misses small colonies; no reading catches it
+counter_background | LEAVE | raised the count rather than lowering it

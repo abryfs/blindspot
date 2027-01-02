@@ -1,0 +1,46 @@
+head_pressure_kpa | LEAVE | Flow and pressure readings hold it to a narrow band
+pressure_sensor_error_kpa | LEAVE | Retention checks catch large errors; internal standard cancels the rest
+column_length_m | LEAVE | Retention time windows catch it
+inlet_leak_ml_min | LEAVE | Internal standard cancels the loss; practice run was normal
+inlet_c | LEAVE | Display limits it; affects both peaks alike
+inlet_sensor_error_c | LEAVE | Internal standard cancels it
+hydrogen_ml_min | LEAVE | Display limits it; ratio cancels response changes
+air_ml_min | LEAVE | Display limits it; ratio cancels response changes
+fid_gain | LEAVE | Cancels in the ratio; large shifts move areas out of range
+fid_background_pa | LEAVE | Baseline reading bounds it and it barely affects peak ratios
+ethanol_weighed_mg | LEAVE | Balance reading limits it to about 2%
+balance_error_mg | LEAVE | Check weight limits it to a trivial error
+ethanol_purity_frac | LEAVE | Lower purity raises the result, so it hides no effect
+stock_flask_ml | LEAVE | Flask level reading shows errors large enough to matter
+std_aliquot_ml | MARK | Richer standard lowered the result with all readings in range
+is_conc_mg_l | LEAVE | Same internal standard in sample and standard, so it cancels
+pipette_error_frac | LEAVE | Acts on both vials alike and cancels
+sample_ml | MARK | Can lose about 20% before the level by eye goes out of range
+std_ml | MARK | Can lower the result by about 20% while the level stays in range
+is_in_sample_ml | MARK | Extra internal standard can lower the result while its area stays in range
+is_in_std_ml | MARK | Lowered the result with every reading in range
+sample_salt_g | LEAVE | Salt reading limits it; practice run was normal
+sample_cap_slack_mm | LEAVE | Raised the result, and a clear leak shows in readings
+std_cap_slack_mm | LEAVE | Small loss of result within the pressure limits
+sample_uncapped_min | LEAVE | 60 times the small error had little effect
+stray_ethanol_mg_l | LEAVE | Raises the result rather than flattening it
+hs_oven_c | LEAVE | Displays and logs catch it; ratio cancels
+hs_sensor_error_c | LEAVE | Affects standard and sample alike
+hs_time_min | LEAVE | Logged, and even a large cut had little effect
+shake_rpm | LEAVE | Affects both vials alike; practice run was normal
+vial_pressure_kpa | LEAVE | Sensor readings limit it; ratio cancels
+vial_gauge_error_kpa | LEAVE | Affects both vials alike
+loop_ml | LEAVE | Internal standard cancels it
+needle_block_frac | LEAVE | Ratio cancels it and large blocks drop the area out of range
+carryover_frac | LEAVE | Blank run catches large values
+transfer_line_c | LEAVE | Ratio cancels it and large errors drop the areas
+transfer_sensor_error_c | LEAVE | Affects both peaks and both vials alike
+col_oven_c | LEAVE | Display and retention windows catch it
+col_oven_sensor_error_c | LEAVE | Retention windows catch shifts large enough to matter
+split_vent_ml_min | LEAVE | Internal standard cancels split changes
+split_sensor_error_ml_min | LEAVE | Internal standard cancels split changes
+phase_retention_rel | LEAVE | Damaging shifts show in retention times and internal standard areas
+start_signal_delay_min | LEAVE | Retention time windows catch it
+baseline_draw_error_pa | MARK | Lowered the result with every reading in range
+peak_cut_frac | MARK | Lowered the result with every reading in range
+detector_noise_pa | LEAVE | Noise report catches large values; moderate noise had little effect

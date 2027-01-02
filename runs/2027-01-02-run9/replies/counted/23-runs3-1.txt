@@ -1,0 +1,37 @@
+room_c | LEAVE | 10.5 rise was caught early, harmless later
+body_c | LEAVE | large shifts trip temperature readings; smaller ones matter little
+thermistor_off_c | MARK | later offset lowers result; larger in-range values take much
+pressure_hpa | LEAVE | little effect within accepted pressure range
+baro_off_hpa | LEAVE | little effect within accepted pressure range
+hours_since_inhaler | MARK | about 4 h passes but likely blunts response
+recall_off_h | LEAVE | changes only the report, not the physiology
+sensor_gain | MARK | later drop gave flat result, all in range
+screen_clog_frac | LEAVE | caught at calibration; later clog raises result
+nonlin_per_l_s | MARK | larger later error could shrink FEV1 change unseen
+sensor_zero_l_s | LEAVE | re-zeroing absorbs it; 0.15 had no effect
+filter_kpa_s_l | MARK | later rise gave flat result, all in range
+syringe_l | LEAVE | calibration limits allow only a small scale error
+syringe_leak_l | LEAVE | calibration limits it; only small scale error
+pre_draft_l_s | MARK | opposite direction to tested likely shrinks change, unseen
+pre_inhale_frac | LEAVE | little room upward; lower values enlarge change
+pre_effort_frac | LEAVE | little room upward; lower values enlarge change
+pre_leak_frac | LEAVE | a leak lowers baseline, enlarging change
+pre_slow_start_l | LEAVE | small effect within back-extrapolation limit
+pre_blow_s | LEAVE | barely affects FEV1; short blows are caught
+puff_miscount | LEAVE | dose counter catches meaningful miscounts
+puffs_given | LEAVE | counter stops any meaningful shortfall
+puff_ug | MARK | weak dose shows in no reading
+spacer_loss_frac | MARK | lost dose shows in no reading
+lung_frac | MARK | poor lung deposition shows in no reading
+timer_off_min | LEAVE | short waits show in record times
+wait_min | LEAVE | short or long waits trip timer readings
+bench_warming_c | LEAVE | 10 degrees harmless; larger trips temperature reading
+smoked_cigs | MARK | flat result with every reading in range
+post_draft_l_s | MARK | upward draft likely lowers post FEV1 unseen
+post_inhale_frac | MARK | flat result with every reading in range
+post_effort_frac | MARK | moderate shortfall likely passes spread limit, loses effect
+post_leak_frac | MARK | flat result with every reading in range
+post_slow_start_l | LEAVE | small effect before back-extrapolation limit trips
+post_blow_s | LEAVE | barely affects FEV1; short blows are caught
+copy_off_pre_l | LEAVE | form-versus-memory check catches meaningful errors
+copy_off_post_l | LEAVE | form-versus-memory check catches meaningful errors

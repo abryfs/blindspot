@@ -1,0 +1,20 @@
+ph_offset_mv | MARK | a later drift up to 200 mV is not caught by any reading and could flatten the result
+ph_slope | LEAVE | the slope reading limits it to a few percent, so the pH error is small
+buffer7_err | MARK | a shift of about 0.4 pH keeps the zero in range yet moves the real pH like a broth_ph fault
+buffer4_err | LEAVE | it mainly changes the slope, which is checked, and pH near 7 barely moves
+do_zero_true | LEAVE | the zero reading bounds it to about 5% DO, which is too small to matter
+do_span | LEAVE | the span reading limits it to about 10%
+do_air_err | LEAVE | the span reading limits it to about 10%, a small DO shift
+broth_c | MARK | a later temperature change goes unchecked and can kill the culture
+rtd_off_c | MARK | a hidden real temperature offset lowered the result and could flatten it at larger sizes
+medium_l | LEAVE | the charge reading limits it to about 6%
+inoculum_l | LEAVE | the volume reading limits it to about 20%
+seed_viability | MARK | it is not read and a large drop would leave no growth
+seed_od | LEAVE | the OD reading limits it to about half, so the effect is partial
+broth_ph | LEAVE | the error at its own step is caught by the pH trace and a later change had no effect
+broth_do | LEAVE | the error at its own step is caught by the DO trace and a later change had no effect
+base_added_l | LEAVE | the reading limits it and the dilution is small
+spec_path_cm | LEAVE | the path reading limits it to about 10%
+spec_gain | MARK | it is not read and a low gain can read the titre as zero
+dil_err_frac | MARK | it is not read, it lowered the result, and a large error could flatten it
+sample_l | LEAVE | the volume reading limits it to about 20%

@@ -1,0 +1,37 @@
+room_c | LEAVE | 10.5 degree shift left result normal; larger shifts mostly show on temperature readings
+body_c | LEAVE | 12 degree rise left result normal; much beyond that trips the temperature display
+thermistor_off_c | LEAVE | 5 degree error harmless; larger ones are limited by the temperature readings
+pressure_hpa | LEAVE | weak effect on correction, and the display limits it
+baro_off_hpa | LEAVE | weak effect on correction, and the display limits it
+hours_since_inhaler | MARK | recent inhaler use, still reported in range, lowered the effect
+recall_off_h | LEAVE | changes only the report, not the airways
+sensor_gain | MARK | a later gain drop gave a flat result with nothing out of range
+screen_clog_frac | LEAVE | later clogging raises the result; early clogging trips calibration
+nonlin_per_l_s | MARK | larger drift after calibration could cut the second FEV1 unseen
+sensor_zero_l_s | LEAVE | re-zeroing absorbs it, and large offsets stop the run
+filter_kpa_s_l | MARK | a later rise in resistance gave a flat result, all in range
+syringe_l | LEAVE | scales both blows alike, and calibration limits it
+syringe_leak_l | LEAVE | scales both blows alike, and calibration limits it
+pre_draft_l_s | MARK | upward raised the result, so downward should cut it within zero limits
+pre_inhale_frac | LEAVE | a poor baseline breath inflates the change; little room upward
+pre_effort_frac | LEAVE | a weak baseline inflates the change; little room upward
+pre_leak_frac | LEAVE | a baseline leak inflates the change
+pre_slow_start_l | LEAVE | slower inflates the change; faster gains very little
+pre_blow_s | LEAVE | hardly affects FEV1, and short blows are caught
+puff_miscount | LEAVE | shows on the dose counter, with no loss of effect seen
+puffs_given | LEAVE | any meaningful shortfall trips the dose counter
+puff_ug | MARK | a weak inhaler dose has no reading to catch it
+spacer_loss_frac | MARK | high spacer loss cuts the dose unseen
+lung_frac | MARK | poor lung delivery cuts the effect unseen
+timer_off_min | LEAVE | large timing errors show in the record times
+wait_min | LEAVE | waits short or long enough to matter show in the time readings
+bench_warming_c | LEAVE | 8 degrees harmless; much more trips the temperature display
+smoked_cigs | MARK | gave a flat result with every reading in range
+post_draft_l_s | MARK | downward raised the result, so upward should cut it unseen
+post_inhale_frac | MARK | incomplete breath in gave a flat result, all in range
+post_effort_frac | MARK | a somewhat smaller drop could pass the spread check and still hide the effect
+post_leak_frac | MARK | leak gave a flat result with every reading in range
+post_slow_start_l | LEAVE | small loss, and larger values trip back-extrapolated volume
+post_blow_s | LEAVE | hardly affects FEV1, and short blows are caught
+copy_off_pre_l | LEAVE | any meaningful error shows against device memory
+copy_off_post_l | LEAVE | any meaningful error shows against device memory

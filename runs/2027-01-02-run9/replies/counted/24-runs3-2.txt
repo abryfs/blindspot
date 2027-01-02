@@ -1,0 +1,21 @@
+cells_per_well | LEAVE | Coulter count should catch large errors; in-range loss is modest
+seed_pipette_off_ul | MARK | Count likely misses pipetting error; a large shortfall loses cells unseen
+media_depth_mm | MARK | Nothing reads depth; much deeper media could blunt the oxygen fall
+probe_vol_ul | LEAVE | Large errors show in the dispensed volume reading
+probe_conc | LEAVE | Large errors push baseline counts out of range
+probe_pipette_off_ul | LEAVE | Dispensed volume reading should show it, as the oil reading did
+oil_vol_ul | LEAVE | Run stops outside range; in-range loss is small
+seal_gap_frac | MARK | No reading sees a leak; a large gap lets oxygen back in
+oil_pipette_off_ul | LEAVE | Shows in the overlay oil volume reading
+plate_c | LEAVE | Temperature readings catch large errors, including later ones
+thermostat_off_c | LEAVE | Well temperature readings should show a large offset
+temp_gradient_c | MARK | Temperature readings missed a 1.6 C gradient; a larger one could slow respiration
+reader_gain | LEAVE | Large loss drops baseline out of range
+lamp_intensity | LEAVE | Large loss drops baseline out of range
+dark_offset | LEAVE | Mostly cancels in the rise; large offsets show at baseline
+elapsed_min | MARK | No reading checks time; a much shorter incubation shrinks the rise
+o2_start_frac | LEAVE | 30% low was harmless; much lower should raise baseline out of range
+photobleach_frac | MARK | Unseen by any reading; heavy bleaching erases the rise, even after baseline
+refocus_off | MARK | Only affects the endpoint, and no reading checks it
+stray_light | LEAVE | A 30-fold error left the result normal; it adds signal rather than removing the rise
+endpoint_gain_drift | MARK | Endpoint signal is unchecked; a large drop flattens the rise

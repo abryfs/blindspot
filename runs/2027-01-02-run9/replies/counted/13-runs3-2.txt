@@ -1,0 +1,21 @@
+water_temp_c | LEAVE | In-range shifts only trimmed the result; larger ones mostly trip temperature readings
+salinity_psu | LEAVE | Within the accepted range, solubility changes only slightly
+baro_kpa | LEAVE | Little effect on a sealed run; runs at this size read normal
+dye_ksv | LEAVE | Two-point calibration absorbs it; large errors should show in phase readings
+phase_offset_deg | LEAVE | Calibrated out; large offsets push phases out of range
+optode_gain | LEAVE | Calibrated out, and larger errors trip the phase readings
+zero_residual_sat | LEAVE | Small effect in range, and it tends to raise the rate rather than hide the effect
+air_sat_true | LEAVE | Can only go low, which raises the result and trips baseline readings
+air_cal_temp_c | LEAVE | In-range errors are too small to matter
+humidity_frac | LEAVE | Only a few percent effect even at the extreme
+chamber_vol_ml | LEAVE | The fill reading limits the error to a few percent
+seal_leak_umol_per_h | MARK | A leak near the 2 umol/h limit passes and noticeably lowers the rate
+stir_mix | LEAVE | Can only go low, which raised the result, within a narrow accepted range
+baseline_sat_true | LEAVE | The baseline reading limits it, and the in-range run read normal
+sensor_temp_offset_c | LEAVE | Normal result at 2 degrees; larger offsets should show in logger temperature
+baseline_lag_sat | MARK | A low baseline within range can remove a good part of the drawdown
+incubation_h | LEAVE | The logged-time limits keep the rate error to about 10 percent
+microbial_umol_per_h | LEAVE | Extra oxygen use raises the rate and cannot go below zero
+logger_clock_gain | LEAVE | A 10 percent error read normal, and the time reading limits larger ones
+optode_drift_sat | MARK | Made the result flat with every reading in range
+end_read_offset_sat | MARK | Made the result flat with every reading in range
